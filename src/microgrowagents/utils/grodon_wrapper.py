@@ -119,7 +119,7 @@ def predict_via_rpy2(
         raise RuntimeError(
             "gRodon2 prediction requires rpy2 and gRodon2 R package. "
             "Install the Python capability with: uv pip install "
-            "\"microgrowagents[grodon] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git\" "
+            "\"microgrowagents[grodon] @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git\" "
             "and then install R + gRodon2 with: "
             "R -e \"devtools::install_github('jlw-ecoevo/gRodon2')\""
         )

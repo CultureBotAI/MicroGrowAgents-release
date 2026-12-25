@@ -271,7 +271,7 @@ If using this cofactor reference in publications, please cite:
 ```
 MicroGrowAgents Cofactor Reference (2026)
 Generated from ChEBI, KEGG, and EC databases
-Available at: https://github.com/CultureBotAI/MicroGrowAgents
+Available at: https://github.com/CultureBotAI/MicroGrowAgents-release
 ```
 
 And cite the primary databases used (ChEBI, KEGG, EC, BRENDA - see Data Sources above).

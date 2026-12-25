@@ -14,13 +14,14 @@ this repository, no tag was pushed and no DOI was reserved.
 
 - **Destination:** a new public repository, recommended name
   `CultureBotAI/MicroGrowAgents-release`. The owner creates it and decides when it goes
-  public.
+  public. *(2026-12-24: created, private, on the owner's word; see "State of the release"
+  below.)*
 - **First tag:** `v1.3.0` (owner decision of 2026-11-20, #1603): public tags continue this
   repository's sequence (`v1.0.0` to `v1.2.0`) instead of restarting. The licence email of
   2026-10-30 names the disclosed software "MGA v1.0.0"; whether a later version needs a word
   with the IP Office is the owner's call.
 - **Archive:** from Zenodo's GitHub integration on that tag.
-- **Release reviewer:** named by the owner.
+- **Release reviewer:** named by the owner. *(2026-12-24: the owner.)*
 - **Scope:** Round 3 is not part of this release (owner decision of 2026-11-16, above).
 
 ## Owner decisions of 2026-11-17
@@ -738,7 +739,21 @@ they run.
 ## Release checklist for the owner
 
 Each step is the owner's. Steps 1 to 6 are local; steps 7 to 13 act on GitHub or Zenodo.
-No agent runs any of them.
+No agent runs any of steps 7 to 13 without the owner's yes to that step.
+
+**State of the release (2026-12-24)**
+
+- The owner chose `8a4a75dc` as the release commit. Its tree was built twice and passed every
+  gate and the suite (tree_sha256 `382690e83f09028f8900c926837f31fc07f54e19462250b9245e4aaf456e9b08`).
+- Steps 7 to 10 were done for that tree, each on the owner's yes. The repository is private with
+  Actions off; its first commit is `12f80f099377b3d7d67cc37ef1b361f99f9bb3cb`, and a fresh clone
+  equals the built tree.
+- Before step 11, the pushed tree was read as a visitor would read it. The setup texts told a
+  reader to clone and install from the private development repository
+  ([#2353](https://github.com/CultureBotAI/MicroGrowAgents/issues/2353)). The release commit
+  therefore moves to the merge of that fix. Steps 6, 9 and 10 are repeated for it, and the new
+  tree goes on top of the first commit as a second one, without rewriting what was pushed.
+- Steps 11 to 14 are not done.
 
 **Before building**
 
@@ -809,9 +824,19 @@ No agent runs any of them.
    - run `verify --tree <tree> --committed --expected-tree-sha256 <tree_sha256>` and push
      only if it reports `clear`;
    - push `main`.
+
+   **For a later tree,** once the repository has a commit
+   ([#2356](https://github.com/CultureBotAI/MicroGrowAgents/issues/2356)): do not run
+   `git init`, which makes an unrelated history that could only be force-pushed. Clone the
+   repository into a new directory, run `git rm -rq .` there so that files the new tree no
+   longer has go away, copy the new tree in (`cp -R <tree>/. <clone>/`), then add, commit,
+   verify and push as above.
 10. **Check what arrived:** clone the new repository into a fresh directory and run
     `verify --tree <clone> --committed --expected-tree-sha256 <tree_sha256>` there.
-11. **Make the repository public** when the owner decides. This comes before Zenodo is
+11. **Make the repository public** when the owner decides. First open the README on GitHub and
+    check that every install command names the new repository. Once it is public, run the clone
+    command and the untagged install command of the README signed out (#2353); the commands that
+    name `v1.3.0` wait for step 13 (#2355). This step comes before Zenodo is
     enabled: "Zenodo can only access public repositories"
     ([GitHub: referencing and citing content](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content)).
     *(2026-12-24, #2347: this was step 13, after the release.)*
@@ -830,7 +855,9 @@ No agent runs any of them.
     archive, install it in a fresh directory outside any Git repository and check that it
     reports `1.3.0` (step 4). `verify --tree` on the unpacked archive reports one mismatch,
     `.git_archival.json`, and exits 1: Git writes the commit and the tag into that file when it
-    makes an archive. Any other difference is a real one.
+    makes an archive. Any other difference is a real one. Last, run the commands of
+    `docs/GETTING_STARTED.md` and `docs/NEW_PROJECT_SETUP.md` that name `v1.3.0`, signed out: the
+    archive download and the tagged install (#2355).
 
 **After publication**
 

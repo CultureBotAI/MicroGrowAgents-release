@@ -1,6 +1,6 @@
 # Getting Started with MicroGrowAgents
 
-Guide for new collaborators to set up the repo and start working.
+Guide for new users and collaborators to set up the repo and start working.
 
 ## Prerequisites
 
@@ -19,9 +19,12 @@ first, as [described after option 1b](#after-unpacking-an-archive-make-a-git-che
 ### Option 1a: Clone the repo (recommended for development)
 
 ```bash
-git clone https://github.com/CultureBotAI/MicroGrowAgents.git
-cd MicroGrowAgents
+git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
+cd MicroGrowAgents-release
 ```
+
+Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents`,
+clone that one instead.
 
 > **Optional external tool — GapMind / PaperBLAST.** Not a Python package (Perl +
 > reference data), so it isn't managed by `uv`. It's optional — only GapMind
@@ -66,30 +69,20 @@ cd MicroGrowAgents
 > emulation, CI-class x86_64 hosts natively. A matching VS Code devcontainer
 > lives in `.devcontainer/`.
 
-### Option 1b: Install from a release build artifact (code only, no data)
+### Option 1b: Install from a release archive (code only, no data)
 
-Use this if you just want the released code without a git checkout. The
-**v1.0.0 release** of the private development repository (a public copy has its own releases,
-starting at `v1.3.0`, #1603) ships proper `uv build` artifacts (built from a clean tag, so
-they report the correct `1.0.0` version):
+Use this if you just want the released code without cloning. The public repository's releases
+start at `v1.3.0` (#1603). Each has a source archive with the full project tree (`src/`,
+`scripts/`, `docs/`, `tests/`, `justfile`, `pyproject.toml`). It holds **code and docs only, no
+MGA data** (see step 3) and no `external_tools/gapmind/PaperBLAST` contents (optional, see the
+note above).
 
-- `microgrowagents-1.0.0.tar.gz` — **sdist**: full project tree (`src/`,
-  `scripts/`, `docs/`, `tests/`, `justfile`, `pyproject.toml`).
-- `microgrowagents-1.0.0-py3-none-any.whl` — **wheel**: importable package plus the
-  equivalent `microgrowagents` and `MicroGrowAgents` command trees.
-
-Both contain **code and docs only — no MGA data** (data lives on Google Drive;
-see step 3) and no `external_tools/gapmind/PaperBLAST` contents (optional, see
-the note above).
-
-**Recommended — full project tree (gives you `just` recipes + scripts):**
+**Recommended: full project tree (gives you `just` recipes + scripts):**
 
 ```bash
-# Download and unpack the v1.0.0 sdist (the repository is private, so use an
-# authenticated `gh`; an unauthenticated curl of the asset URL returns 404)
-gh release download v1.0.0 -R CultureBotAI/MicroGrowAgents -p 'microgrowagents-1.0.0.tar.gz'
-tar -xzf microgrowagents-1.0.0.tar.gz
-cd microgrowagents-1.0.0
+curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents-release/archive/refs/tags/v1.3.0.tar.gz
+tar -xzf microgrowagents-1.3.0.tar.gz
+cd MicroGrowAgents-release-1.3.0
 ```
 
 Then make the tree a Git checkout, as [below](#after-unpacking-an-archive-make-a-git-checkout),
@@ -99,25 +92,22 @@ and continue with step 2. The contributor install enables the dependencies neede
 **Library / CLI only (no project tree, no `just` recipes):**
 
 ```bash
-# Download the wheel with an authenticated `gh` (private repository), then install it
-gh release download v1.0.0 -R CultureBotAI/MicroGrowAgents -p '*.whl'
-uv pip install ./microgrowagents-1.0.0-py3-none-any.whl
+uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git@v1.3.0"
 MicroGrowAgents --help
 ```
 
 The lowercase `microgrowagents` executable is equivalent and is the canonical spelling in
 new examples. The repository-root `run.py` is only a compatibility wrapper.
 
-> **Building your own?** Version is derived from git tags
-> (`uv-dynamic-versioning`). If you run `uv build` from a source tree with no
-> `.git` (e.g. an unpacked GitHub *source* tarball), the version falls back to
-> `0.0.0`. The release artifacts above avoid this because they were built from a
-> clean checkout of the `v1.0.0` tag.
+> **Building your own?** The version is derived from Git tags (`uv-dynamic-versioning`). The
+> archive of a tagged release carries its tag in `.git_archival.json`, so a build from it
+> reports the release's version. A source tree without that tag and without `.git` builds as
+> `0.0.0`.
 
 ### After unpacking an archive: make a Git checkout
 
-A tree unpacked from an archive has no `.git`. That includes the release build artifact
-above and a release source archive, such as the copy Zenodo keeps of a GitHub release.
+A tree unpacked from an archive has no `.git`. That includes the release archive above
+and the copy Zenodo keeps of a GitHub release.
 `just test` needs a Git checkout: some of its checks ask Git for the tracked files, and the
 link check also reads the tracked `.gitignore` rules through Git. Without one, those checks
 stop and say so (#1867). Make one right after unpacking, before installing anything or

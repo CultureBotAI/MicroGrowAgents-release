@@ -520,8 +520,8 @@ If you use this pipeline in publications, please cite the software and its prepr
 ## Contact
 
 For questions, issues, or contributions:
-- GitHub: https://github.com/CultureBotAI/MicroGrowAgents
-- Issues: https://github.com/CultureBotAI/MicroGrowAgents/issues
+- GitHub: https://github.com/CultureBotAI/MicroGrowAgents-release
+- Issues: https://github.com/CultureBotAI/MicroGrowAgents-release/issues
 
 ## License
 

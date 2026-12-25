@@ -22,17 +22,16 @@ For the full collaborator setup (entire AM1/CMM dataset), see
 
 **Option A — clone (for development):**
 ```bash
-git clone https://github.com/CultureBotAI/MicroGrowAgents.git
-cd MicroGrowAgents
+git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
+cd MicroGrowAgents-release
 uv sync --all-extras --group dev
 ```
 
 **Option B — release artifact (code only, no data):**
 ```bash
-# v1.0.0 sdist of the private development repository = full project tree, no data
-# (a public copy has its own releases, starting at v1.3.0, #1603)
-curl -L -O https://github.com/CultureBotAI/MicroGrowAgents/releases/download/v1.0.0/microgrowagents-1.0.0.tar.gz
-tar -xzf microgrowagents-1.0.0.tar.gz && cd microgrowagents-1.0.0
+# source archive of the v1.3.0 release = full project tree, no data
+curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents-release/archive/refs/tags/v1.3.0.tar.gz
+tar -xzf microgrowagents-1.3.0.tar.gz && cd MicroGrowAgents-release-1.3.0
 uv sync --all-extras --group dev
 ```
 (See [`GETTING_STARTED.md`](GETTING_STARTED.md) §1 for the wheel / version notes.)
@@ -53,6 +52,17 @@ Fetches the MP medium ingredient properties + compound→ChEBI mappings into
 `data/raw/`. Needed for concentration prediction. Small.
 
 ### 2b. Framework knowledge + database (needs shared-drive access)
+
+> **In the public copy of this repository** the Drive IDs of the private downloads are
+> withheld (#1602), so `just download` and `just download-project` fail there, even for
+> someone with Drive access. The prebuilt database is not part of the public release. Use
+> `just download-public` (2a), take the KG-Microbe tables and the embeddings from the data
+> deposit described in [ZENODO_DEPOSIT.md](ZENODO_DEPOSIT.md), and build a database with
+> `just build-db`. That build is not the prebuilt snapshot, and whether it completes from the
+> released inputs alone has not been tested; see
+> [DATABASE_SNAPSHOT.md](DATABASE_SNAPSHOT.md#not-part-of-the-public-release). The rest of
+> this section applies to the development repository.
+
 The knowledge graph, MediaDive, embeddings, precomputed genomes, and a
 **prebuilt database** live on the CultureBot shared Google Drive (service
 account `culturebot-data-downloader@…`). Ask the maintainer for access, then:

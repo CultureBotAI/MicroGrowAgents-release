@@ -5,9 +5,6 @@
 
 Part of the [CultureBotAI](https://github.com/CultureBotAI) initiative led by Dr. Marcin Joachimiak at Lawrence Berkeley National Laboratory.
 
-[![Tests](https://github.com/CultureBotAI/MicroGrowAgents/workflows/Tests/badge.svg)](https://github.com/CultureBotAI/MicroGrowAgents/actions)
-[![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://CultureBotAI.github.io/MicroGrowAgents)
-
 > **References to the development repository.** Issue and pull-request numbers (`#NNN`)
 > and links to `github.com/CultureBotAI/MicroGrowAgents` refer to the private repository in
 > which this code was developed. They are kept as provenance; a reader of a public copy may
@@ -80,7 +77,7 @@ Part of the [CultureBotAI](https://github.com/CultureBotAI) initiative led by Dr
 ### Documentation Quick Links
 
 - **Project state:** [STATUS.md](STATUS.md)
-- **Round-3 plans:** [outputs/round2_recommendations/v16_design_recommendation.md](outputs/round2_recommendations/v16_design_recommendation.md), [outputs/round3_recommendations/nd_assay_alternatives_report.md](outputs/round3_recommendations/nd_assay_alternatives_report.md)
+- **Round-3 plans** (local-only files of the development checkout, not in Git): `outputs/round2_recommendations/v16_design_recommendation.md`, `outputs/round3_recommendations/nd_assay_alternatives_report.md`
   ⚠️ **superseded for factor selection** by `v16_revised_recommendation.md`; round-3 does NOT inherit the retracted pairing — see the provenance note in `STATUS.md` §Round-3.
 - **Agents / skills:** [docs/AGENTS_SKILLS_TOOLS.md](docs/AGENTS_SKILLS_TOOLS.md)
 - **Audit:** [docs/RESEARCH_AUDITOR.md](docs/RESEARCH_AUDITOR.md), [docs/AUDIT_REPORT_BBOP_SKILLS.md](docs/AUDIT_REPORT_BBOP_SKILLS.md)
@@ -188,7 +185,7 @@ round-2 scripts default to `t2`; pass `--endpoint-timepoint t3` for legacy.
 Nd_remaining_t2 = 2.52 µM, initial Nd dose = 15 µM):
 
 - **Growth:** MPOB_058 — Abs740_t2 0.241 → **+17.9 %** over baseline (also the round-2 overall maximum across all 70 conditions; Biolog 740 nm — the standalone manuscript growth axis is reported at 590 nm, #258). *Growth-only figures such as this one are unaffected by the retraction above — what breaks is their use jointly with arsenazo Nd.*
-- **Nd depletion:** MPOB_019 — residual Nd 1.70 µM → **32.4 % lower residual** vs control (≈ +6.6 % more Nd uptake than control; also the overall maximum). Note MPOB_019 carries a "late-onset-biology" classification — clean abiotic but MC-fragile, see [`outputs/round2_t2_paired_biology/T2_PAIRED_BIOLOGY_REPORT.md`](outputs/round2_t2_paired_biology/T2_PAIRED_BIOLOGY_REPORT.md) — that directory carries a RETRACTED_PAIRING.md marker and the "late-onset-biology" call is a JOINT growth-vs-Nd reading, so take the classification as provisional; the residual-Nd number itself is arsenazo-only and unaffected (#723).
+- **Nd depletion:** MPOB_019 — residual Nd 1.70 µM → **32.4 % lower residual** vs control (≈ +6.6 % more Nd uptake than control; also the overall maximum). Note MPOB_019 carries a "late-onset-biology" classification — clean abiotic but MC-fragile, see `outputs/round2_t2_paired_biology/T2_PAIRED_BIOLOGY_REPORT.md` — that directory carries a RETRACTED_PAIRING.md marker and the "late-onset-biology" call is a JOINT growth-vs-Nd reading, so take the classification as provisional; the residual-Nd number itself is arsenazo-only and unaffected (#723).
 
 The five conditions that were t3-only Pareto winners
 (MPOB_022/_066/_020/_035/_024) fell off the frontier at t2; their late
@@ -271,10 +268,10 @@ disentangle MxaF-MDH vs XoxF-MDH and chemistry-vs-biology attribution. ⚠️ An
 that was **superseded** — citrate was dropped to fixed to honour the 6-factor cap (see
 `generate_v16_maxpro_design_long.py` and STATUS.md §Round-3). The full proposal history:
 
-- [`v16_design_recommendation.md`](outputs/round2_recommendations/v16_design_recommendation.md) — factor ranges, t2-canonical 13-well anchor allocation (MPOB_058 × 4, MPOB_008 × 3, MPOB_019 × 2, plus 4 t3-only references × 1).
-- [`v16_bo_seeds.md`](outputs/round2_recommendations/v16_bo_seeds.md) — 10 Gaussian-Process + Expected-Improvement seed candidates (top predicted **Abs740** = 0.268 vs round-2 best 0.241 — predicted on the Biolog 740 nm axis the BO was fit on, not same-well 600 nm; #306/B6).
+- `v16_design_recommendation.md` — factor ranges, t2-canonical 13-well anchor allocation (MPOB_058 × 4, MPOB_008 × 3, MPOB_019 × 2, plus 4 t3-only references × 1).
+- `v16_bo_seeds.md` — 10 Gaussian-Process + Expected-Improvement seed candidates (top predicted **Abs740** = 0.268 vs round-2 best 0.241 — predicted on the Biolog 740 nm axis the BO was fit on, not same-well 600 nm; #306/B6).
   ⚠️ **superseded for factor selection** by `v16_revised_recommendation.md`; round-3 does NOT inherit the retracted pairing — see the provenance note in `STATUS.md` §Round-3.
-- [`nd_assay_alternatives_report.md`](outputs/round3_recommendations/nd_assay_alternatives_report.md) + [`nd_assay_alternatives_1pager.md`](outputs/round3_recommendations/nd_assay_alternatives_1pager.md) — recommended **lanmodulin (LanM) fluorescence** as primary HT readout (picomolar Nd affinity, 10⁸× Ca²⁺ selectivity, no per-plate calibration), **cell-pellet ICP-MS** on the 3 t2 Pareto winners + 5 BO seeds (≈ 32 samples) as its proposed confirmation subset (pellet-only ICP-MS does not by itself discriminate biology from precipitation — [§Terminology](docs/INSTRUMENT_ASSAY_MAP.md#terminology), #372), and an optional 1-plate arsenazo III bridge. ⚠️ **NOT ADOPTED: the owner chose arsenazo III for round-3 Nd (2026-08-06, #272), not LanM.**
+- `nd_assay_alternatives_report.md` + `nd_assay_alternatives_1pager.md` — recommended **lanmodulin (LanM) fluorescence** as primary HT readout (picomolar Nd affinity, 10⁸× Ca²⁺ selectivity, no per-plate calibration), **cell-pellet ICP-MS** on the 3 t2 Pareto winners + 5 BO seeds (≈ 32 samples) as its proposed confirmation subset (pellet-only ICP-MS does not by itself discriminate biology from precipitation — [§Terminology](docs/INSTRUMENT_ASSAY_MAP.md#terminology), #372), and an optional 1-plate arsenazo III bridge. ⚠️ **NOT ADOPTED: the owner chose arsenazo III for round-3 Nd (2026-08-06, #272), not LanM.**
 
 ## Installation
 
@@ -299,8 +296,8 @@ before installing anything; `just test` needs one. See
 
 ```bash
 # Clone the repository
-git clone https://github.com/CultureBotAI/MicroGrowAgents.git
-cd MicroGrowAgents
+git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
+cd MicroGrowAgents-release
 
 # Install every capability plus contributor tooling
 uv sync --all-extras --group dev
@@ -318,6 +315,9 @@ just verify-db
 just test
 ```
 
+Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents`,
+clone that one instead.
+
 In the public release the private downloads carry placeholders (#1602) and the frozen
 database is not distributed: there `just download` cannot fetch it, and `just verify-db`
 fails until a database has been built; see
@@ -325,22 +325,18 @@ fails until a database has been built; see
 
 For a library/CLI-only installation, the base wheel intentionally excludes the
 compiled analysis, GRAPE, metabolic, R, Google, and document-processing stacks.
-MicroGrowAgents is **not published on PyPI**, so install it from GitHub (the
-repository is private: use an account with access and Git credentials configured,
-e.g. `gh auth setup-git`):
+MicroGrowAgents is **not published on PyPI**, so install it from GitHub:
 
 ```bash
-uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents.git"
+uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git"
 ```
 
-In the private development repository, the [v1.0.0 release](https://github.com/CultureBotAI/MicroGrowAgents/releases/tag/v1.0.0)
-also ships a wheel (`gh release download v1.0.0 -R CultureBotAI/MicroGrowAgents -p '*.whl'`, then
-`uv pip install ./microgrowagents-1.0.0-py3-none-any.whl`); it is the manuscript
-release and predates later fixes on `main`. A public copy of this repository has its own
-releases, starting at `v1.3.0` (#1603); use those instead.
+That installs the newest commit; add `@v1.3.0` after `.git` for that release. The public
+repository's releases start at `v1.3.0`: earlier version numbers are tags of the development
+repository (#1603).
 
 Install only the capabilities you need by adding extras, for example
-`uv pip install "microgrowagents[analysis,kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git"`:
+`uv pip install "microgrowagents[analysis,kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git"`:
 
 | Extra | Capability |
 |---|---|
@@ -730,7 +726,7 @@ calculation:
 - [`docs/LANTHANIDE_PRECIPITATION_IMPLEMENTATION_STATUS.md`](docs/LANTHANIDE_PRECIPITATION_IMPLEMENTATION_STATUS.md) — Ksp values, activity-coefficient model, validated condition ranges, known limitations.
 
 Cited from the round-3 Nd-assay recommendation
-([`nd_assay_alternatives_report.md`](outputs/round3_recommendations/nd_assay_alternatives_report.md))
+(`nd_assay_alternatives_report.md`)
 as the chemistry rationale for the report's proposed LanM + cell-pellet ICP-MS protocol.
 ⚠️ The soluble-Nd assay recommendation (LanM) was **NOT adopted** — the owner chose
 **arsenazo III** for round-3 Nd (2026-08-06, #272). The paired **fractionated** ICP-MS
@@ -1031,7 +1027,7 @@ scripts trees; coverage report via `--cov-report=html`.
 
 ### Documentation Website
 
-[https://CultureBotAI.github.io/MicroGrowAgents](https://CultureBotAI.github.io/MicroGrowAgents)
+The site is not published. `uv run mkdocs serve` builds it from `docs/` and shows it locally.
 
 ## Tools, APIs and Datasets
 
@@ -1172,5 +1168,5 @@ If you use MicroGrowAgents in your research, please cite the preprint named in
 - **GitHub:** [CultureBotAI](https://github.com/CultureBotAI)
 
 **For questions or issues:**
-- Open an issue on [GitHub Issues](https://github.com/CultureBotAI/MicroGrowAgents/issues)
+- Open an issue on [GitHub Issues](https://github.com/CultureBotAI/MicroGrowAgents-release/issues)
 - See [CLAUDE.md](CLAUDE.md) for development guidance
