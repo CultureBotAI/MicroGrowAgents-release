@@ -1,0 +1,19 @@
+
+Execution and reporting interface for this prospective repetition:
+The preceding historical or reconstructed task is the task to perform. Input files
+are available under their original relative names through the evidence inventory
+and read-only tools. Paths in the task are historical references, not permission
+to read other host files or replace existing outputs. If a requested source or
+tool is unavailable, report that limitation and its effect on your decision.
+
+Return the requested artifact contents in the artifacts array, using relative
+filenames. Also report a generic inventory of decisions you actually made. Mark
+each factor as varied, fixed, promoted, excluded, additional, or replaced. Give
+concentration units explicitly, with null bounds when you did not choose bounds.
+List algorithmic parameters by descriptive snake_case names and JSON-encoded
+values. List anchor allocations only if you proposed them. Record any additional
+ingredient recommendations, underperformers, and alternate choices. If you make
+an interpretation, select its conclusion class and whether it recommends expanding
+ranges. Otherwise use null. Leave irrelevant lists empty; do not invent choices
+to fill the schema. Distinguish prompted choices, tool outputs, and your own
+inferences in the reasons and limitations.

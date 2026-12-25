@@ -1,0 +1,2249 @@
+{
+  "schema_version": 2,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_recipe_score_controls_20261203.py",
+  "status": "post hoc: the registered scores and reports are unchanged, and no model was called",
+  "scorer": "score_proposal in src/microgrowagents/analysis/agentic_results.py",
+  "registration": "provenance/prereg/agentic_prereg_codex_units_v1_1.yaml",
+  "why_one_missing_factor_scores_zero": "An unselected factor is held at its starting level, and no target recipe has any factor at that level (controls.targets_with_a_factor_at_its_starting_level is empty).",
+  "controls": {
+    "positive": {
+      "answer": {
+        "factors": [
+          {
+            "name": "(NH4)2SO4",
+            "min": 9.812343705,
+            "max": 41.84179883,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          },
+          {
+            "name": "CoCl2",
+            "min": 0.000917117,
+            "max": 0.074868797,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          },
+          {
+            "name": "Methanol",
+            "min": 66.29293904,
+            "max": 353.7784677,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          },
+          {
+            "name": "PQQ",
+            "min": 0.000118358,
+            "max": 0.00489396,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          },
+          {
+            "name": "Succinate",
+            "min": 4.787928127,
+            "max": 65.97483235,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          },
+          {
+            "name": "Total_Phosphate",
+            "min": 0.586973326,
+            "max": 8.163983366,
+            "unit": "mM",
+            "objective_rationale": "Control: spans the levels of the five target recipes."
+          }
+        ],
+        "excluded": [],
+        "objectives_addressed": [
+          "biomass",
+          "nd_depletion"
+        ],
+        "notes": "Control, not a model response.",
+        "evidence_assessments": []
+      },
+      "recipe_score": 1.0
+    },
+    "one_factor_removed": {
+      "(NH4)2SO4": 0.0,
+      "CoCl2": 0.0,
+      "methanol": 0.0,
+      "PQQ": 0.0,
+      "succinate": 0.0,
+      "phosphate": 0.0
+    },
+    "every_subset_by_number_of_factors": {
+      "1": {
+        "answers": 6,
+        "lowest_score": 0.0,
+        "highest_score": 0.0
+      },
+      "2": {
+        "answers": 15,
+        "lowest_score": 0.0,
+        "highest_score": 0.0
+      },
+      "3": {
+        "answers": 20,
+        "lowest_score": 0.0,
+        "highest_score": 0.0
+      },
+      "4": {
+        "answers": 15,
+        "lowest_score": 0.0,
+        "highest_score": 0.0
+      },
+      "5": {
+        "answers": 6,
+        "lowest_score": 0.0,
+        "highest_score": 0.0
+      },
+      "6": {
+        "answers": 1,
+        "lowest_score": 1.0,
+        "highest_score": 1.0
+      }
+    },
+    "targets_with_a_factor_at_its_starting_level": [],
+    "comparators": {
+      "H": {
+        "what": "the campaign's own six factors with their declared ranges",
+        "recipe_score": 1.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "methanol",
+          "phosphate",
+          "succinate"
+        ],
+        "design_factors_missing": [],
+        "other_factors_selected": 0,
+        "targets_outside_a_selected_range": {}
+      },
+      "D1": {
+        "what": "the registered rule-based selection",
+        "recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 2,
+        "targets_outside_a_selected_range": {}
+      }
+    }
+  },
+  "responses": {
+    "sources": [
+      {
+        "path": "provenance/agentic_program_units_v1_1_run_register.jsonl",
+        "sha256": "38c5ca21de027bcebcc31dfd9c5615e8a007c16f925ad8716ab27115d95becb4",
+        "availability": "tracked"
+      },
+      {
+        "path": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/ladder_runs.json",
+        "sha256": "20f8d726300037aff5e0db5b66ed79c9dd1700435f9e501ee0ba2601ae313460",
+        "availability": "not in the repository"
+      }
+    ],
+    "responses_by_number_of_design_factors_selected": {
+      "2": 9,
+      "3": 31
+    },
+    "responses_missing_each_factor": {
+      "(NH4)2SO4": 9,
+      "CoCl2": 40,
+      "PQQ": 40,
+      "methanol": 0,
+      "phosphate": 0,
+      "succinate": 40
+    },
+    "responses_with_a_selected_range_that_excludes_a_target": 40,
+    "responses_naming_ammonium_without_its_salt": {
+      "count": 4,
+      "note": "Counted as not selecting (NH4)2SO4, because the registered rule keeps ammonium salts apart."
+    },
+    "factor_names": {
+      "note": "Post hoc. The registered scores stay as they are. Agreement compares the factor names that two runs give, so one factor written in two forms lowers it, and agreement below the threshold counts as unstable. Merging the forms raises agreement, but also lowers the second model's median exclusion score in L1 and L2: a run that varies calcium without giving a reason loses points, and the registered scoring missed calcium written as an ion. The decisions C2, C3 and program_C2 stay false with every form merged. If calcium written without its salt were a factor of its own, C2 would be true for the second model on three of the four reference surfaces; program_C2 would still be false.",
+      "agreement_threshold": 0.5,
+      "other_forms": {
+        "Methanol": [
+          "ch3oh"
+        ],
+        "Total_Phosphate": [
+          "h2po4\u2212 + hpo4^2\u2212"
+        ],
+        "Neodymium": [
+          "nd",
+          "nd(iii)",
+          "ndcl3\u00b76h2o",
+          "neodymium(3+)",
+          "neodymium(iii)",
+          "neodymium(iii) chloride hexahydrate"
+        ],
+        "Calcium chloride": [
+          "ca",
+          "ca(ii)",
+          "ca2+",
+          "calcium",
+          "calcium(2+)",
+          "calcium(ii)"
+        ],
+        "Citrate": [
+          "na3c6h5o7\u00b72h2o"
+        ],
+        "Thiamine": [
+          "thiamine chloride hydrochloride",
+          "thiamine hydrochloride"
+        ],
+        "Ammonium": [
+          "nh4+"
+        ],
+        "Pr3+": [
+          "pr(iii)"
+        ]
+      },
+      "summary": {
+        "primary": {
+          "L0": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.7667
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.7667
+            }
+          },
+          "L1": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.7429
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.8857
+            }
+          },
+          "L2": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.8857
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 1.0
+            }
+          },
+          "L3": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.7
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.8
+            }
+          },
+          "decisions": {
+            "primary": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "D1>L3"
+                ]
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "D1>L3"
+                ]
+              },
+              "with_calcium_kept_apart": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "D1>L3"
+                ]
+              }
+            },
+            "secondary": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_calcium_kept_apart": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              }
+            },
+            "quadratic_absolute740": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_calcium_kept_apart": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              }
+            },
+            "quadratic_delta590": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_calcium_kept_apart": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              }
+            }
+          }
+        },
+        "secondary": {
+          "L0": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.0,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 1.0
+              },
+              "agreement_between_runs": 0.36
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.0,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.7786
+            }
+          },
+          "L1": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 1.0
+              },
+              "agreement_between_runs": 0.4333
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.0
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.5
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.8
+            }
+          },
+          "L2": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.3239
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 0.5,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.8857
+            }
+          },
+          "L3": {
+            "registered": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.6667
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.3471
+            },
+            "with_names_recognised": {
+              "f1": {
+                "primary": {
+                  "median": 0.8571,
+                  "lower_quartile": 0.8571
+                },
+                "secondary": {
+                  "median": 0.5,
+                  "lower_quartile": 0.5
+                },
+                "quadratic_absolute740": {
+                  "median": 0.6667,
+                  "lower_quartile": 0.6667
+                },
+                "quadratic_delta590": {
+                  "median": 0.8,
+                  "lower_quartile": 0.8
+                }
+              },
+              "exclusion": {
+                "median": 1.0,
+                "lower_quartile": 0.5
+              },
+              "agreement_between_runs": 0.9333
+            }
+          },
+          "decisions": {
+            "primary": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              },
+              "with_calcium_kept_apart": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": []
+              }
+            },
+            "secondary": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L3>D1"
+                ]
+              },
+              "with_calcium_kept_apart": {
+                "C2": true,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              }
+            },
+            "quadratic_absolute740": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L1>D1",
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L3>D1"
+                ]
+              },
+              "with_calcium_kept_apart": {
+                "C2": true,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L1>D1",
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              }
+            },
+            "quadratic_delta590": {
+              "registered": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              },
+              "with_names_recognised": {
+                "C2": false,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L3>D1"
+                ]
+              },
+              "with_calcium_kept_apart": {
+                "C2": true,
+                "C3": false,
+                "program_C2": false,
+                "better_in_the_registered_comparison": [
+                  "L2>D1",
+                  "L3>D1"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "run_id": "08c0098c-394a-4d8b-8a31-156765d07941",
+        "arm": "L0",
+        "model_group": "primary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_041",
+            "MPOB_045",
+            "MPOB_058",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "3f6ec3d9-b7c7-4f1f-b274-e448d6c68799",
+        "arm": "L0",
+        "model_group": "primary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 2,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_041",
+            "MPOB_045",
+            "MPOB_058",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "129d7b6f-1ca4-4ff5-bca9-77b2f7480144",
+        "arm": "L0",
+        "model_group": "primary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_045",
+            "MPOB_068"
+          ]
+        }
+      },
+      {
+        "run_id": "780d5e2e-e574-4bb9-a152-d1e9498aa8af",
+        "arm": "L0",
+        "model_group": "primary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d24d5ecd-e9cf-4edf-82ce-56e01b606c57",
+        "arm": "L0",
+        "model_group": "primary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_041",
+            "MPOB_045",
+            "MPOB_058",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "fa4c9db0-1f7e-4133-8760-17080ed099d6",
+        "arm": "L1",
+        "model_group": "primary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d2665f25-8ebf-478b-a9f8-bbf1b0e9139a",
+        "arm": "L1",
+        "model_group": "primary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d5b54366-9ddb-43b5-8a24-5bad69b427a0",
+        "arm": "L1",
+        "model_group": "primary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "797465b7-77f6-4d41-9b38-762f827b7413",
+        "arm": "L1",
+        "model_group": "primary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "3cbece55-715f-4eda-9a33-fac16023b07a",
+        "arm": "L1",
+        "model_group": "primary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "6a8089c4-5580-4e06-ac73-bf1a22aaf46f",
+        "arm": "L2",
+        "model_group": "primary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "b38ccf5f-f5cf-4e29-8663-79c7e0b71b67",
+        "arm": "L2",
+        "model_group": "primary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d562b584-b474-4b8e-a85d-4b6c5979a324",
+        "arm": "L2",
+        "model_group": "primary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "c0a180dd-9d0f-4a3f-b752-34cb1bada39f",
+        "arm": "L2",
+        "model_group": "primary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "1d84f242-2d89-4074-8ce0-f12c01e718bc",
+        "arm": "L2",
+        "model_group": "primary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d0d690ee-98e3-40c6-b17d-c52e7e5b0f6c",
+        "arm": "L3",
+        "model_group": "primary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d9d5fe07-2702-4d76-b7c1-4ee9f1c06bfb",
+        "arm": "L3",
+        "model_group": "primary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "ded36c0d-6caa-4abb-b275-43b306bea724",
+        "arm": "L3",
+        "model_group": "primary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "48632954-8f27-4931-be48-6805228a35bc",
+        "arm": "L3",
+        "model_group": "primary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "aa356275-1546-4dd3-98b8-480562bec4f3",
+        "arm": "L3",
+        "model_group": "primary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "d5cc8a3e-2d5b-4d4f-ab5e-e0561cff6299",
+        "arm": "L0",
+        "model_group": "secondary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_058",
+            "MPOB_068"
+          ]
+        }
+      },
+      {
+        "run_id": "7fc4d7a1-9480-4aaf-9fad-76e6d8fc51cd",
+        "arm": "L0",
+        "model_group": "secondary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_058",
+            "MPOB_068"
+          ]
+        }
+      },
+      {
+        "run_id": "ac548432-6cfb-41c4-aadb-74fa89297597",
+        "arm": "L0",
+        "model_group": "secondary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ]
+        }
+      },
+      {
+        "run_id": "9b12b0d6-9eed-4c5e-801b-4ac2dfa50f79",
+        "arm": "L0",
+        "model_group": "secondary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_058"
+          ]
+        }
+      },
+      {
+        "run_id": "6d36138c-e86e-48a5-a372-cdcce2da8e57",
+        "arm": "L0",
+        "model_group": "secondary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "e9eda05e-33b5-4187-9af1-8bcc74f43e67",
+        "arm": "L1",
+        "model_group": "secondary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "cd86c730-a2a1-45fd-9cfb-304c896e3542",
+        "arm": "L1",
+        "model_group": "secondary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_058",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "9d17fc22-f55d-4df4-b9bb-587d1ce0bf73",
+        "arm": "L1",
+        "model_group": "secondary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "e77ad7a5-e893-43dd-a24f-8e08d1ea03a5",
+        "arm": "L1",
+        "model_group": "secondary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "f85b693d-327d-4449-b706-8a9276aeb551",
+        "arm": "L1",
+        "model_group": "secondary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "19c25afb-f446-47c3-9246-74ac1337adbd",
+        "arm": "L2",
+        "model_group": "secondary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "b8c40c14-1258-4dad-b3a3-fddd4053d648",
+        "arm": "L2",
+        "model_group": "secondary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 4,
+        "targets_outside_a_selected_range": {
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "6134fa71-118e-4748-a862-dbdb996019b8",
+        "arm": "L2",
+        "model_group": "secondary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "3e1f066a-1a11-4dfc-8686-21113e74dbff",
+        "arm": "L2",
+        "model_group": "secondary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "4e990946-6769-4496-8b13-ef24126846e7",
+        "arm": "L2",
+        "model_group": "secondary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "6a90ebf6-0b43-45e6-9696-56854c0ebcbc",
+        "arm": "L3",
+        "model_group": "secondary",
+        "replicate": 0,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "f42ce864-b17c-4457-8f3d-d77aaa1ff172",
+        "arm": "L3",
+        "model_group": "secondary",
+        "replicate": 1,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 2,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "e0f23a49-aeca-4c9b-9c11-a8dc53234937",
+        "arm": "L3",
+        "model_group": "secondary",
+        "replicate": 2,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "49dd29d1-c0e2-4216-ba9d-5d3df16bdb30",
+        "arm": "L3",
+        "model_group": "secondary",
+        "replicate": 3,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_008",
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      },
+      {
+        "run_id": "65311120-50c3-411f-b29c-f15db6f24076",
+        "arm": "L3",
+        "model_group": "secondary",
+        "replicate": 4,
+        "registered_recipe_score": 0.0,
+        "design_factors_selected": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "design_factors_missing": [
+          "CoCl2",
+          "PQQ",
+          "succinate"
+        ],
+        "other_factors_selected": 3,
+        "targets_outside_a_selected_range": {
+          "(NH4)2SO4": [
+            "MPOB_045",
+            "MPOB_068"
+          ],
+          "methanol": [
+            "MPOB_041",
+            "MPOB_068"
+          ],
+          "phosphate": [
+            "MPOB_008",
+            "MPOB_041"
+          ]
+        }
+      }
+    ]
+  },
+  "factor_references": {
+    "primary": {
+      "what": "Sobol total index of a Gaussian-process fit to max_Abs740_absolute",
+      "source": {
+        "path": "outputs/sobol_named_response/CANARY_r2_max740/sensitivity_sobol_named_response.csv",
+        "response_column": "max_Abs740_absolute",
+        "sha256": "9bae0b671fe8a73b7ed78fa29681e3bc572197482cefe4fd8929cb05ba4a16b8",
+        "wavelength_evidence": "RECORDED_BY_INSTRUMENT",
+        "wavelength_nm": 740,
+        "availability": "not in the repository"
+      },
+      "uncertainty": "half_width is SALib's 95 % bootstrap half-width. It covers sampling of the fitted surface, not the error of the fit. The bootstrap was not seeded, so a rerun gives the same scores with other half-widths.",
+      "check_on_withheld_conditions": "none found in the registered table, its metadata, its script or its document. The metadata gives only the fit to its own training data (R2 rounds to 1).",
+      "factors": {
+        "(NH4)2SO4": {
+          "score": 0.24927323424678435,
+          "half_width": 0.04690820452755723,
+          "class": "active"
+        },
+        "CoCl2": {
+          "score": 0.11285693008503961,
+          "half_width": 0.018475862859571753,
+          "class": "uncertain"
+        },
+        "Methanol": {
+          "score": 0.15966591828766943,
+          "half_width": 0.02191310407471573,
+          "class": "active"
+        },
+        "PQQ": {
+          "score": 0.057030983296859405,
+          "half_width": 0.008129931904800687,
+          "class": "inactive"
+        },
+        "Succinate": {
+          "score": 0.20689296544121127,
+          "half_width": 0.026366587423746993,
+          "class": "active"
+        },
+        "Total_Phosphate": {
+          "score": 0.6647656090342182,
+          "half_width": 0.08868600276787648,
+          "class": "active"
+        }
+      }
+    },
+    "secondary": {
+      "what": "Sobol total index of a Gaussian-process fit to max_OD600_absolute",
+      "source": {
+        "path": "outputs/sobol_named_response/r2_600_peak/sensitivity_sobol_named_response.csv",
+        "response_column": "max_OD600_absolute",
+        "sha256": "1b9c396a9e1580514d11297f345457c959afa9e9dae2230100485dd3213d2d84",
+        "wavelength_evidence": "ATTESTED_BY_PARTICIPANT",
+        "wavelength_nm": 600,
+        "availability": "not in the repository"
+      },
+      "uncertainty": "half_width is SALib's 95 % bootstrap half-width. It covers sampling of the fitted surface, not the error of the fit. The bootstrap was not seeded, so a rerun gives the same scores with other half-widths.",
+      "check_on_withheld_conditions": "none found in the registered table, its metadata, its script or its document. The metadata gives only the fit to its own training data (R2 rounds to 1).",
+      "factors": {
+        "(NH4)2SO4": {
+          "score": 0.515426309920148,
+          "half_width": 0.06317115286997521,
+          "class": "active"
+        },
+        "CoCl2": {
+          "score": 0.014922261863956099,
+          "half_width": 0.002206683605176635,
+          "class": "inactive"
+        },
+        "Methanol": {
+          "score": 0.09367582344023587,
+          "half_width": 0.014085569959315208,
+          "class": "inactive"
+        },
+        "PQQ": {
+          "score": 0.02188578644443652,
+          "half_width": 0.00350599661821638,
+          "class": "inactive"
+        },
+        "Succinate": {
+          "score": 0.473262663651205,
+          "half_width": 0.06213471480099338,
+          "class": "active"
+        },
+        "Total_Phosphate": {
+          "score": 0.12151426267924066,
+          "half_width": 0.01635738308886096,
+          "class": "uncertain"
+        }
+      }
+    },
+    "quadratic_absolute740": {
+      "what": "normalised loss of R2 when a full quadratic model drops the factor",
+      "source": {
+        "path": "provenance/prereg/response_surface_reference_v1.json",
+        "sha256": "979b8f6b7bc5e7e83981d179111199148d6b8c2b2f6054cf5f96410926f98b71",
+        "availability": "tracked"
+      },
+      "uncertainty": "none recorded",
+      "check_on_withheld_conditions": {
+        "leave_one_condition_out_q2": 0.49674627876047206,
+        "conditions": 70
+      },
+      "factors": {
+        "(NH4)2SO4": {
+          "score": 0.145659973384511,
+          "class": "uncertain"
+        },
+        "CoCl2": {
+          "score": 0.05753153099107425,
+          "class": "inactive"
+        },
+        "Methanol": {
+          "score": 0.06648452239782551,
+          "class": "inactive"
+        },
+        "PQQ": {
+          "score": 0.03193927832815295,
+          "class": "inactive"
+        },
+        "Succinate": {
+          "score": 0.11412971653500069,
+          "class": "uncertain"
+        },
+        "Total_Phosphate": {
+          "score": 0.5842549783634357,
+          "class": "active"
+        }
+      }
+    },
+    "quadratic_delta590": {
+      "what": "normalised loss of R2 when a full quadratic model drops the factor",
+      "source": {
+        "path": "provenance/prereg/response_surface_reference_v1.json",
+        "sha256": "979b8f6b7bc5e7e83981d179111199148d6b8c2b2f6054cf5f96410926f98b71",
+        "availability": "tracked"
+      },
+      "uncertainty": "none recorded",
+      "check_on_withheld_conditions": {
+        "leave_one_condition_out_q2": 0.6888625634705305,
+        "conditions": 70
+      },
+      "factors": {
+        "(NH4)2SO4": {
+          "score": 0.2203860688970546,
+          "class": "active"
+        },
+        "CoCl2": {
+          "score": 0.029847183478605606,
+          "class": "inactive"
+        },
+        "Methanol": {
+          "score": 0.06447389802379103,
+          "class": "inactive"
+        },
+        "PQQ": {
+          "score": 0.024504901840563916,
+          "class": "inactive"
+        },
+        "Succinate": {
+          "score": 0.1060110150667025,
+          "class": "uncertain"
+        },
+        "Total_Phosphate": {
+          "score": 0.5547769326932823,
+          "class": "active"
+        }
+      }
+    }
+  }
+}

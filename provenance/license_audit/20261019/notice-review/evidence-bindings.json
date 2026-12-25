@@ -1,0 +1,51 @@
+{
+  "purpose": "Manual technical notice inventory bindings for reviewer disposition; not a legal-clearance assertion",
+  "issue": 1462,
+  "parent_issue": 1457,
+  "date": "2026-10-19",
+  "reviewed_commit": "d031f6326f3ce23855ab6dd7acebb56f7cbc5353",
+  "candidate_code_executed": false,
+  "candidate_or_scientific_artifacts_changed": false,
+  "legal_clearance_asserted": false,
+  "records": [
+    {"path": "provenance/license_audit/20261019/incorporation/matplotlib.json", "sha256": "0afeb34cc6c71cce4c4edeb24c7f6b39b06f4ba394d24b2512469233d425bf08"},
+    {"path": "provenance/license_audit/20261019/incorporation/duckdb.json", "sha256": "255b73c2ea61b3255d62300662fda59dab984955b8fd932a11070f0e235fd020"},
+    {"path": "provenance/license_audit/20261019/audit-scope.json", "sha256": "148b6133912f84b61a141fa47ca915571b879be56acafd04ac6b20385b46c03a"}
+  ],
+  "source_archives": {
+    "matplotlib-3.10.8": "2299372c19d56bcd35cf05a2738308758d32b9eaed2371898d8f5bd33f084aa3",
+    "freetype-2.6.1": "0a3c7dfbda6da1e8fce29232e8e96d987ababbbf71ebc8c75659e4132c367014",
+    "qhull-8.0.2": "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b",
+    "duckdb-1.4.3": "fea43e03604c713e25a25211ada87d30cd2a044d8f27afab5deba26ac49e5268"
+  },
+  "members": [
+    {"id": "E1", "archive": "matplotlib-3.10.8", "path": "LICENSE/LICENSE", "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"},
+    {"id": "E2", "archive": "matplotlib-3.10.8", "path": "extern/agg24-svn/src/copying", "sha256": "8142eedcb45844b6d082766cb02caef344ae444b806607d50d0f2bb8b5e8719c"},
+    {"id": "E3", "archive": "matplotlib-3.10.8", "path": "extern/agg24-svn/include/agg_basics.h", "sha256": "f711647c2b8caa78cac5d0993b59eed97f661c2369cb3e4fe1bcad2a5e575266"},
+    {"id": "E4", "archive": "freetype-2.6.1", "path": "docs/FTL.TXT", "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"},
+    {"id": "E5", "archive": "freetype-2.6.1", "path": "docs/LICENSE.TXT", "sha256": "f6333b3a9106f10190e96d9f994f934deb7a5632851a1aaf846b94651a80f4da"},
+    {"id": "E6", "archive": "qhull-8.0.2", "path": "COPYING.txt", "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"},
+    {"id": "E7", "archive": "matplotlib-3.10.8", "path": "src/_tkmini.h", "sha256": "b43291fdf1806a7bc1de8cf2e338031c32578d9024ce666e6ebf247e0b5d8d8b"},
+    {"id": "E8", "archive": "duckdb-1.4.3", "path": "external/duckdb/third_party/libpg_query/LICENSE", "sha256": "2780b6375a5ab1901472b7694958dd0c8c1381a21f0765cbb64e1923d94c6717"},
+    {"id": "E9", "archive": "duckdb-1.4.3", "path": "external/duckdb/third_party/libpg_query/src_backend_parser_gram.cpp", "sha256": "5301d139ed9751aa119bd875919c6fb5bd42ebe8a90bc9ab2a91c9da3e98c86a", "bison_locator": "lines 1-34", "postgresql_copyright_locator": "around line 1122"},
+    {"id": "E10", "archive": "duckdb-1.4.3", "path": "external/duckdb/extension/jemalloc/jemalloc/LICENSE", "sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53"},
+    {"id": "E11", "archive": "duckdb-1.4.3", "path": "external/duckdb/extension/icu/third_party/icu/LICENSE", "sha256": "f0e4446e54a2cee165d69e007f4787183d497c709664e79d6955691bfeb3f837"}
+  ],
+  "wheels": [
+    {"package": "matplotlib", "profile": "linux-aarch64-cp313", "sha256": "646d95230efb9ca614a7a594d4fcacde0ac61d25e37dd51710b36477594963ce"},
+    {"package": "matplotlib", "profile": "macos-arm64-cp313", "sha256": "56271f3dac49a88d7fca5060f004d9d22b865f743a12a23b1e937a0be4818ee1"},
+    {"package": "duckdb", "profile": "linux-aarch64-cp313", "sha256": "006aca6a6d6736c441b02ff5c7600b099bb8b7f4de094b8b062137efddce42df"},
+    {"package": "duckdb", "profile": "macos-arm64-cp313", "sha256": "1e5457dda91b67258aae30fb1a0df84183a9f6cd27abac1d5536c0d876c6dfa1"}
+  ],
+  "inventory_receipt_for_E3_E7": {
+    "path_in_prior_owned_worktree": "tmp/incorporation-cpp/matplotlib-v1/receipt.json",
+    "sha256": "5e606f0045b942fe57c5459f6c1ed9621574c21cd1f6685e9292dbd439795b14",
+    "member_path_prefix": "matplotlib-3.10.8/"
+  },
+  "scope_limits": [
+    "The exact source grants support conditional packaging actions; applicability to the final delivery contract requires reviewer disposition.",
+    "No full-notice content is reproduced in this draft.",
+    "Current complete-wheel marker observations do not prove absence of alternative wording or external notice materials.",
+    "The selected custom numerical wheel delivery route remains unresolved; this focused inventory concerns Matplotlib and DuckDB only."
+  ]
+}

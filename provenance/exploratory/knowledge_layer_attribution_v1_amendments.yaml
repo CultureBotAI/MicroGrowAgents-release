@@ -1,0 +1,180 @@
+# Amendments to provenance/exploratory/knowledge_layer_attribution_v1.yaml (WP8).
+#
+# Every amendment below was decided AFTER the first results (run of 2026-11-20T04:41:52Z at
+# 892c80d3) were seen. AM1-AM8 answered the adversarial reviews of #1685; AM9 applies an owner
+# scope decision (#1707). None changes a registered rule, assignment or label: the registered
+# results are reported unchanged, and each amendment adds a labelled, separate output beside them
+# or corrects presentation or code safety. An amendment that changes an output is run into a new
+# output directory; the earlier runs' outputs are kept. AM9 changes no output and has no run.
+# AM10 (#2280) adds start points for A1 after the bench operator described the plated medium; its
+# results are written to separate files beside the registered ones.
+schema_version: 1
+plan_id: exploratory-knowledge-layer-attribution-v1
+amends_commit: 892c80d325dda2aa88661628af4ee205cea045c9
+
+amendments:
+  - id: AM1
+    issue: '#1687'
+    decided: after_results
+    reason: >-
+      The plan copied the exploratory ANOVA plan's pre-amendment bootstrap wording (raw
+      residuals). That ANOVA's own amendment moved rule-bearing intervals to HC2
+      (leverage-adjusted, e/sqrt(1-h)) residuals, and the work order asked for "the ANOVA's
+      wild-bootstrap scheme".
+    change: >-
+      Linear-model intervals are reported under both schemes. The registered raw-residual
+      intervals and labels stay the registered results; HC2 intervals and the labels they give
+      are reported beside them, labelled AM1.
+  - id: AM2
+    issue: '#1686, #1693, #1694'
+    decided: after_results
+    reason: pre-data design records with growth statements were missed by the registered extraction
+    change: >-
+      provenance/exploratory/knowledge_layer_attribution_v1_added_statements.yaml adds them. They
+      are labelled with the plan's rules in a separate table marked "added after results" and are
+      never merged into the registered scorecard. The same file records the MP_plus v5-v9 files
+      dated between the two Round-1 dates (unscored), a correction to the P4 excerpt and missing
+      Nd-depletion predictions (out of scope).
+  - id: AM3
+    issue: '#1691'
+    decided: after_results
+    reason: >-
+      P2 and P3 claim PQQ is required ("cannot function" without it). No design has PQQ at 0, so
+      the registered dose-response test (0.068 -> 1 uM) does not address that claim, and P2 and
+      P3 state one claim twice.
+    change: >-
+      The registered labels for P2 and P3 stand and are reported. Beside them, a post hoc
+      reclassification NOT TESTABLE (essentiality at zero untested) is reported, labelled AM3, and
+      summaries count P2/P3 as one claim.
+  - id: AM4
+    issue: '#1690'
+    decided: after_results
+    reason: the runner hashed its tracked inputs but compared them with nothing
+    change: >-
+      The runner refuses to run if any tracked input (plan, recipes, registered statements,
+      prereg references, docs/SOBOL_NAMED_RESPONSE.md) differs from its content at the plan
+      commit 892c80d3. The amendment files are read but are not plan inputs.
+  - id: AM5
+    issue: '#1694'
+    decided: after_results
+    reason: review nits in labels and records
+    change: >-
+      Sensitivity agreement is split as M3 a/3 and GP b/4 (the plan's wording). The 48-well
+      ratio label names each response's own wavelength. Run metadata records when fitting
+      started and when all results were complete, instead of calling the latter the first result.
+      The design minima of every response table are compared with the MP point, and a point
+      below a table's minimum is labelled extrapolation for that response.
+  - id: AM6
+    issue: '#1688, #1689, #1692'
+    decided: after_results
+    reason: report text went beyond the planned outputs
+    change: >-
+      The report drops the unplanned descriptive check (MPOB_008/MPOB_058 values, correlation),
+      lists the possible explanations of the sign difference from the 48-well run without
+      choosing one (unattributed ingredients, model error at MP just outside the design,
+      format-by-factor interactions), and states that A2's share of the six-factor total gives
+      the historical set 1.0 by construction; the partial eta squared share is dropped because
+      partial eta squared does not partition.
+  - id: AM7
+    issue: '#1695, #1696, #1697, #1698, #1699'
+    decided: after_results
+    reason: >-
+      The review of the amendments found that AM2 had scored the added phosphate statements with a
+      rule their sources do not support (they claim harm only above 20 mM and call 20 mM safe),
+      chosen after phosphate's result was known, while treating X3 and P2/P3 the other way.
+    change: >-
+      The added phosphate statements (now X1/X2) are NOT TESTABLE, like X3 and AM3, and their
+      omitted context is restored; the AM2 SUPPORTED label is withdrawn. The v5-v9 note is
+      corrected (they include PQQ recommendations) and its file list completed. Summaries count
+      P2/P3 once. Added ids carry the prefix X. A test now exercises the AM4 changed-input check.
+      The nickel line leaves the Nd list. No registered rule, assignment or label changes.
+  - id: AM8
+    issue: '#1706, #1708'
+    decided: after_results
+    reason: >-
+      The third review of #1685 found that AM6's reason for dropping the partial eta squared
+      share, that the measure does not partition, applies equally to the other non-quadratic
+      measures: in the run of record the six-factor totals are 1.07 (E1 unique fraction),
+      1.24-1.92 (Sobol total-effect indices, including the two L0-L3 Sobol references) and 2.99
+      (partial eta squared); only the two quadratic references sum to 1. A share of a
+      non-partitioning total counts interactions more than once. AM6 had also been applied to
+      the report text only; the table still carried every share.
+    change: >-
+      A2_captured.tsv gains measure_partitions_AM8 and share_of_six_AM8 beside the registered
+      share_of_six, which is kept unchanged. share_of_six_AM8 is the share for a measure whose
+      six values sum to 1 (within 1e-9) and is empty otherwise. The report states A2's shares
+      from the two quadratic references only and gives the superseded range (Det-MD-A 60-87%,
+      Det-MD-B 17-65% by chemical identity and 57-84% with ammonium grouped) as superseded; the
+      captured importance of every measure stays in the table. Separately (#1708), the
+      changed-input check now refuses with a reason when the plan commit is not in the
+      repository history, instead of raising an uncaught CalledProcessError. No registered
+      rule, assignment or label changes.
+  - id: AM9
+    issue: '#1707'
+    decided: after_results
+    reason: >-
+      Owner decision of 2026-11-20 on #1707: the WP8 records ship in the public release, but not
+      with content about the material the owner moved to the follow-up paper (#1670).
+    change: >-
+      The A0 layer map drops one boundary case (its model file, metrics, the link of its
+      recommendations to the follow-up rounds' wells, the owner question on its model count and
+      the searches that served it); the report's boundary-case line drops it too. The registered
+      plan and plan page are unchanged. No output, rule, assignment or label changes, and no
+      new run is needed.
+  - id: AM10
+    issue: '#2280'
+    decided: after_results
+    approved: owner, 2026-12-12 (to follow the operator's methanol answer); confirmed 2026-12-18
+    reason: >-
+      The registered MP point is a labelled assumption (plan, A1.points.mp_source): the MGA MP
+      table, with methanol at 150 mM. The bench operator has since answered that the published-MP
+      wells of the 48-well plate held 50 mM methanol (2026-12-04) as the only carbon source
+      (2026-12-16), with CoCl2 as published (2026-12-11); see section 0h of
+      docs/EXPERIMENTALIST_QS_RESOLVED.md. MP_plus has 125 mM methanol, so from 150 mM the MP to
+      MP_plus move lowers methanol and from 50 mM it raises it: the registered A1 describes a
+      different methanol move from the one that was plated, and the directional rule's expected
+      sign for methanol depends on it. The phosphate level of those wells is open: the published
+      recipe has 3.33 mM in total, and a table the operator sent on 2026-12-16 gives 30, which is
+      not confirmed (section 0h, "Still open", item 7).
+    change: >-
+      A1 is also computed from the start points below, each to the registered mp_plus point, with
+      the registered models, responses, seeds and interval schemes. The results are written to
+      A1_AM10.json and A1_decomposition_AM10.tsv. The directional statements scored as priors are
+      labelled again at each start point with the plan's own rule and written to
+      A4_directional_AM10.tsv, each beside its registered expected sign and label. The registered
+      point, results, scorecard and labels are unchanged and are reproduced in the same run. A2
+      and the importance statements do not read the MP point. The plan and the recipes record are
+      registered files and are left as written.
+    start_points:   # mM, the units of the plan's A1.points; each runs to the plan's mp_plus
+      mp_plated:
+        basis: >-
+          the registered mp_primary and mp_zero_sensitivity points with methanol at the operator's
+          50 mM; phosphate at the published recipe's 3.33 mM, which the operator has not confirmed
+          for these wells
+        primary: {Phosphate: 3.33, NH4: 8.0, Co: 0.002, Succinate: 0.903783908, Methanol: 50.0, PQQ: 0.0000678}
+        zero_level_extrapolation: {Phosphate: 3.33, NH4: 8.0, Co: 0.002, Succinate: 0.0, Methanol: 50.0, PQQ: 0.0}
+      mp_plated_phosphate30:
+        basis: >-
+          as mp_plated, with phosphate at 30 mM, the value in the operator's table of 2026-12-16;
+          NOT CONFIRMED (section 0h, "Still open", item 7). Run so that the answer to item 7
+          selects one of the two start points instead of needing another run.
+        primary: {Phosphate: 30.0, NH4: 8.0, Co: 0.002, Succinate: 0.903783908, Methanol: 50.0, PQQ: 0.0000678}
+        zero_level_extrapolation: {Phosphate: 30.0, NH4: 8.0, Co: 0.002, Succinate: 0.0, Methanol: 50.0, PQQ: 0.0}
+  - id: AM11
+    issue: '#2030'
+    decided: after_results
+    approved: owner, 2026-12-22 (to record the operator's reply, as the earlier replies were recorded)
+    reason: >-
+      AM10 ran two plated start points because the phosphate level of the published-MP wells was
+      open: the published recipe gives 3.33 mM in total and a table the operator sent on
+      2026-12-16 gave 30. On 2026-12-22 the operator answered that those wells held 3.33 mM and
+      that the 30 was a typo in the earlier email, and that the rest of their medium was the same
+      as the published recipe (section 0h of docs/EXPERIMENTALIST_QS_RESOLVED.md, the reply of
+      2026-12-22). That answer is the one AM10 said would select a start point.
+    change: >-
+      The answer selects mp_plated, the start point with phosphate at 3.33 mM, as the plated MP
+      point; mp_plated_phosphate30 is superseded and is kept as the record of what was run. This
+      amendment adds no start point and needs no new run: both were computed under AM10 on
+      2026-12-18, and every registered point, result, scorecard and label stays as it is. AM10's
+      own text is left as it was written, including its statement that the value was not confirmed
+      when it ran.

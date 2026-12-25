@@ -1,0 +1,76 @@
+# Output directories carrying a retraction or retirement marker (#723).
+#
+# WHY THIS FILE EXISTS. `outputs/` is gitignored in its entirety, so on a clean checkout
+# nothing can tell a reader that a directory the prose points at was retracted -- the
+# marker file lives inside the directory they do not have. This registry is the tracked
+# copy of that fact, and `scripts/check_advertised_outputs.py` uses it two ways:
+#
+#   * on ANY checkout: tracked prose that cites one of these directories must carry a
+#     visible caveat in the same block, so a reader cannot follow a pointer into
+#     retracted material without being told;
+#   * on a checkout that HAS `outputs/`: the registry is checked against the disk in both
+#     directions, so a new marker cannot appear without being registered and a registered
+#     marker cannot quietly vanish.
+#
+# `scope` is load-bearing. Two of these four are retracted WHOLLY; the other two carry the
+# same marker text, which retracts only JOINT growth-vs-Nd use and says in terms that
+# "Growth-only content is unaffected". A caveat on a growth-only citation of those two is
+# therefore honest as a pointer to the scope, not an admission that the number is wrong.
+
+retracted:
+  - directory: outputs/round2_3way_pareto
+    markers: [RETIRED.md, RETRACTED_PAIRING.md]
+    scope: whole
+    reason: >-
+      Joint Abs740 x Abs590 x Nd Pareto computed ACROSS PLATES: 24 h Biolog 740 nm biomass
+      paired with 6 h arsenazo Nd, two physical plates on two time bases (#306). It
+      describes no culture that ever existed.
+    superseded_by: outputs/round2_mc_pareto_samewell
+
+  - directory: outputs/round2_mc_pareto
+    markers: [RETRACTED_PAIRING.md]
+    scope: whole
+    reason: >-
+      Monte-Carlo Pareto stability on the same cross-plate pairing. Recomputed on the
+      arsenazo plate's own same-well 600 nm read the membership frequencies move
+      substantially (MPOB_058 0.922 -> 0.278, MPOB_020 0.076 -> 0.871).
+    superseded_by: outputs/round2_mc_pareto_samewell
+
+  - directory: outputs/round2_recommendations
+    markers: [RETRACTED_PAIRING.md]
+    scope: joint_growth_nd
+    reason: >-
+      The v16 design recommendation's JOINT growth-vs-Nd reasoning rests on the retracted
+      pairing. The marker states that growth-only content is unaffected, so a growth-only
+      citation (e.g. the Abs740 BO seeds) stands and needs only the axis caveat.
+    superseded_by: outputs/round2_mc_pareto_samewell
+
+  - directory: outputs/round2_t2_paired_biology
+    markers: [RETRACTED_PAIRING.md]
+    scope: joint_growth_nd
+    reason: >-
+      The (biotic - abiotic) t2 contrast is a joint growth-vs-Nd reading and rests on the
+      retracted pairing; its "late-onset-biology" classification is joint by construction.
+    superseded_by: outputs/round2_mc_pareto_samewell
+
+# Words that count as a visible caveat in the block around a citation. A citation of a
+# retracted directory that carries none of these is what the gate fails on.
+#
+# Every entry STATES a retraction or supersession. `⚠️`, `CONTESTED` and `cross-plate` were
+# here and are not: a block carrying a warning about something else satisfied the
+# requirement (#811). Measured over the repository's 22 current citations, each is covered
+# by a word below, so narrowing cost nothing and removed what could pass by accident.
+#
+# KNOWN LIMIT: a caveat is not tied to the directory it accompanies, so a block citing a
+# retracted directory AND carrying a retraction caveat about a different subject still
+# passes. Tying prose to its subject is not mechanically decidable; this gate's job is to
+# make an UNCAVEATED pointer impossible, not to judge what a caveat is about.
+caveat_markers:
+  - RETRACTED
+  - RETIRED
+  - SUPERSEDED
+  - WITHDRAWN
+  - "⛔"
+  - retracted
+  - retired
+  - superseded

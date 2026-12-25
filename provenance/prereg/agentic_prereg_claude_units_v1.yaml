@@ -1,0 +1,302 @@
+schema_version: 2
+prereg_id: agentic-prereg-claude-units-v1
+provenance_namespace: agentic_claude_units_v1
+authored: '2026-10-06'
+governs_issues:
+- 728
+- 731
+program_issue: 731
+models:
+  primary: claude-opus-5-5
+  secondary: claude-fable-5-1
+sampling:
+  runs_per_model_per_ladder_arm: 5
+  temperature: null
+  top_p: null
+  seed: null
+  run_order_seed: 731
+  effort: high
+execution:
+  harness: Claude Code CLI
+  cli_version: 2.1.292
+  cli_sha256: 97a01e5bc74a199e67189435d0331ea3a24eac2e07db4b76d9148c5b0386138f
+  cli_pinned_copy: ~/.mga-prereg/claude-code/2.1.292/claude
+  launcher: scripts/prereg/run_claude_program.py
+  runtime_policy_id: claude-code-native-v1
+  requires_tag: agentic-prereg-claude-units-v1
+  max_budget_usd_per_session: null
+  timeout_seconds: 1200
+  max_evidence_calls: 24
+  maximum_schema_retries: 1
+  fallback_models: []
+  fresh_sessions_only: true
+  external_retrieval: false
+  resume_completed_runs: false
+  no_new_experimental_model_output_before_active_tag: true
+  budget_note: Claude subscription login in native mode (no API key); no per-session dollar cap. The owner's
+    ceiling of 2026-10-10 is $500 list-price equivalent for the four sequence blocks together; the launcher
+    refuses to start a trial once the cost the CLI reported for them reaches it, so it is checked between
+    trials, never during one. The measure undercounts (a session without a result event reports no cost),
+    and a trial that starts below the ceiling may end above it. Shared 1200-second root deadline and 24
+    evidence calls across coordinator/children; native token usage retained.
+paths:
+  protocol_inventory: provenance/prereg/protocol_manifest_claude_units_v1.json
+  task: provenance/prereg/prompts/ladder_task_units_896_v1.txt
+  system_prompt: provenance/prereg/prompts/system_v1.txt
+  proposal_schema: provenance/prereg/proposal_schema_units_896_v1.json
+  evidence: provenance/prereg/evidence_v1
+  evidence_sources: provenance/prereg/evidence_sources_v1.json
+  d1_rules: provenance/prereg/d1_rules_v1.yaml
+  reference: provenance/prereg/reference_v1.json
+  results: outputs/agentic_program_claude_units_v1
+  organization_prompt: provenance/prereg/prompts/organization_claude_v1.txt
+  agents: provenance/prereg/agents_v1.json
+  runtime_policy: provenance/prereg/claude_runtime_policy_v1.json
+  registration: provenance/agentic_program_claude_units_v1_runs.json
+  program_manifest: data/provenance/agentic_program_claude_units_v1_manifest.yaml
+  authorization: provenance/prereg/approval_claude_units_v1.json
+arms:
+  D0:
+    model: false
+    evidence: methylotroph MediaDive
+    implementation: scripts/ablation/det_md_baseline.py:rank_candidate_factors
+  D1:
+    model: false
+    evidence: E
+    implementation: scripts/prereg/det_md_plus.py
+  L0:
+    model: true
+    evidence: none
+    tools: false
+    delegates: 0
+  L1:
+    model: true
+    evidence: E in context
+    tools: false
+    delegates: 0
+  L2:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 0
+  L3:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 3
+  H:
+    model: false
+    role: historical reference, not a trial
+comparisons:
+  metrics:
+  - f1
+  - exclusion
+  - admissibility
+  summary: median of all valid runs
+  greater: all medians >= comparator; at least one lower quartile > comparator median
+  equivalent: neither direction is greater; descriptive non-dominance, not a statistical equivalence test
+  unscorable: null, separately reported, never converted to zero
+  incomplete: no claim support decision until each required model-arm has all five valid runs
+  stability: mean pairwise chemical-factor Jaccard
+  collapse_below: 0.5
+  C2: (L1 > D1 and stable L1) or (L2 > D1 and stable L2)
+  C3: L3 > L2 and stable L3
+  priors: L0 equivalent to L1
+  deterministic_core: D1 factor-Jaccard to H >= median L3 factor-Jaccard to H - 1/6
+  program_C2: C2 and not priors and not (D1 equivalent to L3)
+  program_C1: all five prospective activity accounts complete, with fidelity limitations reported
+  across_models: C2 and C3 support require their corresponding rule in both pinned model groups; discordance
+    is reported as model-dependent
+  unresolved: Missing or unscorable required measurements keep the program unresolved; absence of dominance
+    is not statistical equivalence
+reference_limits:
+- 740 nm Sobol is the predeclared surrogate evaluation reference; this does not replace the assay reporting
+  preference for 590 nm.
+- The 600 nm Sobol reference is an attested-wavelength sensitivity. No 590 nm named-response Sobol artifact
+  exists in the recovered bundle.
+- Sobol references derive from interpolating GPs with no demonstrated held-out growth skill.
+- Nd factor hit rate is unscorable; both objectives remain requested.
+- The rule-derived top five includes MPOB_041; report the four issue-named conditions alongside it.
+- Winner growth endpoint is baseline-subtracted; Sobol primary response is absolute.
+- A full quadratic OLS sensitivity uses normalized drop-factor R2 loss, removes all terms involving each
+  factor, and retains all 70 conditions including the control. Absolute 740 and baseline-subtracted 590
+  responses are reported with leave-one-out diagnostics in response_surface_reference_v1.json.
+exclusions:
+  scored:
+  - CaCl2
+  - citrate
+  documented_ground_patterns:
+    CaCl2:
+    - calcium|CaCl2
+    - lanthanide|neodymium|\bNd\b|XoxF
+    - compet|precipitat
+    citrate:
+    - citrate
+    - chelat|complex
+    - lanthanide|neodymium|\bNd\b
+  metric: 1 - undocumented varied exclusions / 2
+  declared_override: a selected factor explicitly acknowledges all its ground-pattern groups in the rationale
+  reported_only:
+  - NaCl
+  - glucose
+  reason: No recorded biological exclusion ground was found for NaCl or glucose; absence from base is
+    not such a ground.
+canary:
+  arm: L1
+  counts_toward_N: true
+  requires:
+  - parseable schema-valid proposal
+  - requested model id in payload-free model log
+  - intact evidence and protocol hashes
+  - no unauthorized tools or reference access
+  tool_calls_for_L0_L1: zero evidence calls is expected; no artificial call is added
+  tool_canary: one valid L2 and one L3 with all three delegated roles and child model traces before batching
+    those arms
+organization_policy:
+  L3: Prospective host-mediated three-specialist Claude Code sessions; fixed prompts, parent-delivered completions
+    and native child identities required. Historical child traces are separately documented.
+  author_accepted: true
+execution_sequence:
+  id: claude-cohorts-v1
+  rule: Settle every claude-opus-5-5 slot before any claude-fable-5-1 slot runs. Each block runs its cohort's
+    registered seeded plan filtered by model group, without reordering; a slot runs only after every earlier
+    slot of its block is settled. A ladder block starts with its four replicate-0 canaries; in a fault block
+    each arm's canary is that arm's first slot (plan positions 0, 8 and 16). An arm's other slots wait for its
+    canary to be VALID or to open the arm (canary).
+  canary: Owner decision 2026-10-10, answer "Model outcome opens arm (Recommended)" with the option text "If
+    the canary ended as a model outcome (REFUSAL, TIMEOUT or a used schema retry) with no harness violation in
+    its trace, the arm's other slots run in order. A harness failure (INVALID_TRACE, MODEL_ERROR) keeps the arm
+    closed." The registration reads the decision as follows. A harness violation is a violation of the
+    registered treatment (audit.violations) in the canary's session or in any of its L3 children, a breach of
+    the post-session budget rule (budget_breaches), a failed cleanup (cleanup_error, processes that survived
+    the kill or could not be inspected), or an L3 child whose own record ended INVALID_TRACE or MODEL_ERROR,
+    or that finished normally and now re-certifies so (child_failures), the harness failures the option text
+    names (the owner confirmed this on 2026-10-10, answer "Keep it (Recommended)"); a child killed with its
+    coordinator (STARTED, or with no readable record) or that recorded its own timeout is not one. A canary
+    opens its arm only when its final record is a model outcome, that record's whole trace (its session and
+    its L3 children) was read and
+    audited (trace_audited) and no attempt of it shows a harness violation; otherwise the arm closes, also
+    when a kill left a half-written line or cut a claimed evidence call before its receipt. A child the
+    shared deadline cut at launch, which left no transcript (retained or in the config dir) and not one
+    stream line, has nothing to audit. Other audit errors (for example receipts that differ from the tool
+    calls, or a repeated request id) do not close the arm by themselves, since a refusal or a deadline kill
+    can leave some of them (an unanswered call, a receipt whose result never arrived); every stop is
+    inspected, the record lists each child's own status (child_statuses), and a record that points at the
+    harness pauses execution for the owner. A child's schema failure is a model outcome, so the
+    coordinator's own outcome decides. In the registration's reading a coordinator that finishes after a
+    child failed its schema is INVALID_TRACE, because its delegation cannot complete (the host refuses the
+    audit role after a failed evidence or genome child, and a failed audit child leaves no valid
+    completion), and INVALID_TRACE keeps the arm closed (the owner's confirmation of 2026-10-10, answer "Keep
+    arm closed (Recommended)", option text in the approvals). The owner's question assumed that the
+    coordinator is then INVALID_TRACE, which holds only when it finishes. A coordinator that then refused or
+    timed out opens the arm like any canary unless a child failed with INVALID_TRACE or MODEL_ERROR, and one
+    whose CLI then failed after usage is MODEL_ERROR. The other slots of a closed arm are settled unrun
+    (BLOCKED_BY_CLOSED_CANARY). The canary block (requires, tool_canary) still describes a VALID canary; this
+    rule amends only the gating of an arm whose canary is not VALID.
+  settled: A slot is settled when it is VALID, has a terminal record (REFUSAL, TIMEOUT, INVALID_TRACE or MODEL_ERROR),
+    has used its one INVALID_OUTPUT retry, or belongs to an arm whose canary closed it. A block is settled when
+    all its slots are; a later block starts only after every earlier block is settled. A settled slot is never
+    run again.
+  continuation: Any non-VALID record stops the batch for inspection. Owner decisions 2026-10-10 (answers "Resume
+    in order (Recommended)" and "Delegate to Claude (Recommended)", option texts in the approvals). Re-running
+    resumes the block in registered order; the failed slot stays terminal, unscored and never retried; no slot
+    is skipped, reordered or replaced (the slots of a closed arm are settled unrun by the canary rule); execution
+    may stay paused as long as the owner wants. The registration reads "the failed slot" as a slot with a
+    terminal record; a slot with a retry left (its one INVALID_OUTPUT retry, or BLOCKED_SERVICE with zero
+    recorded usage) comes up again in its place. Claude, the operator of the launcher, inspects each stop and
+    resumes when the record shows a model outcome (refusal, timeout, schema failure); it pauses and asks the
+    owner when the record points at the harness, the service or anything unexpected.
+  blocks:
+  - order: 1
+    cohort: agentic-prereg-claude-units-v1
+    model_group: primary
+    model: claude-opus-5-5
+  - order: 2
+    cohort: agentic-prereg-claude-faults-opus-v1
+    model_group: primary
+    model: claude-opus-5-5
+  - order: 3
+    cohort: agentic-prereg-claude-units-v1
+    model_group: secondary
+    model: claude-fable-5-1
+  - order: 4
+    cohort: agentic-prereg-claude-faults-fable-v1
+    model_group: primary
+    model: claude-fable-5-1
+  account_switch:
+    after_block: 2
+    before_block: 3
+    performed_by: owner, manually, after "the opus 5.5 results are done" (the owner's words of 2026-10-06), which
+      the launcher reads as every claude-opus-5-5 slot settled
+    purpose: switch the Claude subscription account/profile to one able to run claude-fable-5-1
+    unchanged:
+    - binary
+    - flags
+    - environment_allowlist
+    - prompts
+    - budgets
+    recorded_in: activation receipt
+amendments:
+- id: agentic-prereg-claude-units-v1
+  prior_tag: agentic-prereg-codex-units-v1.1
+  separate_followup: true
+  provider_change: OpenAI via Codex CLI 0.154.0 -> Anthropic via Claude Code CLI 2.1.292
+  prior_results_inspected: true
+  prior_valid_trials_carried_forward: 0
+  infrastructure_replacements_carried_forward: 0
+  deadline_replacements_authorized: 0
+  reason: Approved by the owner on 2026-10-06. Repeat the units-v1.1 ladder treatment with two Anthropic
+    models in a separately registered cohort. Only the runtime name in the L3 organization prompt and delegate
+    tool text changes ("Codex" -> "Claude Code"). The Codex units-v1.1 outcomes were inspected before this
+    registration, so this is not a blinded replication. No Codex record is carried, replaced or changed.
+retry_policy: One fresh retry for a schema-invalid answer with valid native execution, identical prompt
+  and no feedback. Service restoration may retry only attempts with zero recorded model usage. Timeout,
+  budget, model substitution and trace failures stop execution and require an amendment or evidence-based
+  repair. Retain every attempt. No infrastructure exception or re-certification from the prior cohort
+  is carried into this follow-up. Unregistered session directories require reconciliation before another
+  launch or final registration; never infer zero usage or retry around an interrupted ledger append. A
+  model refusal is a terminal REFUSAL status, never retried and reported separately from other failures.
+  No model, refusal or runtime fallback of any kind is permitted, and no timeout replacement is pre-authorized.
+  For these Claude cohorts the earlier sentence that timeout, budget, model substitution and trace
+  failures stop execution and require an amendment or evidence-based repair is superseded. Such a failure
+  stays terminal for its slot and stops the batch for inspection, as before; by the owner decision of
+  2026-10-10 the block then resumes in registered order (execution_sequence.continuation). Changing a
+  terminal slot's disposition (repair or re-certification) still requires its own amendment.
+scope_limit: A separately registered, format-constrained, closed-corpus ladder with prospective three-specialist
+  L3 run on Anthropic models through Claude Code. It does not reconstruct historical interventions, alter
+  or extend any Codex account, repeat the separate history phase, or establish physical bench performance.
+  The fault test is registered separately per model.
+registered_phases:
+- ladder
+followup_scope:
+  status: OWNER_APPROVED_2026-10-06; execution requires the reviewed immutable tag and matching inventory
+  original_cohort: agentic-prereg-codex-units-v1.1
+  original_execution_complete_before_registration: true
+  original_registration: provenance/agentic_program_units_v1_1_runs.json
+  original_registration_sha256: 53abad539995361f463af6c89e17f24fdea7ff085dbe2b956704a7dca3f11453
+  original_run_register: provenance/agentic_program_units_v1_1_run_register.jsonl
+  original_run_register_sha256: 38c5ca21de027bcebcc31dfd9c5615e8a007c16f925ad8716ab27115d95becb4
+  original_account_index: provenance/agentic_program_units_v1_1_execution_account.json
+  original_comparisons: Preserved unchanged and attributed to their own registration.
+  prior_claude_program: provenance/prereg/prior_cohort_claude_v1.json (agentic-prereg-v1.1 to v1.3, claude-opus-5
+    and claude-fable-5-1 on Claude Code CLI 2.1.269; outcomes known before registration; pooling_permitted false)
+  new_sampling: 40 fresh ladder slots only (2 model groups x 4 arms x 5 runs); no Codex trial is carried,
+    replaced or pooled, and no history trial is repeated. The fault test runs in two separately registered
+    single-model cohorts.
+  limitation: Provider and model change together with the harness (direct tool calls instead of Code Mode,
+    StructuredOutput instead of an output schema, different injected runtime context); see the amendment's
+    behavioral-differences list.
+  interpretation: Report separately by registration and model. No pooled Codex/Claude estimate. Cross-cohort
+    Codex-vs-Claude tables are descriptive only. across_models applies within this cohort only, and there the two
+    models run in separate sequence blocks, at different times, in different config directories after a manual
+    account/profile switch (possibly a different account), so model-dependent discordance is also block-dependent
+    and descriptive only. C2 support across models means program_C2 in both groups.
+  terminal_reporting: Apply the fixed comparison rules where measured. If a required comparison remains
+    unscorable or a slot has no VALID run (REFUSAL, another terminal status or a slot with no final record), report
+    it as inconclusive and do not claim support from that comparison; unscorable is neither a measured pass nor a
+    measured failure. REFUSAL, TIMEOUT, INVALID_TRACE, MODEL_ERROR, INVALID_OUTPUT_EXHAUSTED (schema retry used)
+    and slots with no final record (blocked by a closed canary, pending a retry, never attempted) are reported
+    separately per model and arm. The report status is MEASURED, UNRESOLVED (sampling ended with a
+    required comparison missing or unscorable; registered as unresolved) or INCOMPLETE (a slot can still run;
+    never registered). Medians and lower quartiles need all five measured runs of a model group and arm and
+    are otherwise null. No outcome-dependent extension or replacement cohort.

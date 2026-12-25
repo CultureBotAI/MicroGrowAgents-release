@@ -1,0 +1,220 @@
+{
+  "checks": [
+    {
+      "command": "uv run python scripts/provenance/build_ingredient_corpus.py provenance/corpus/ingredient_properties/2026-09-16.1 --check",
+      "outcome": "passed; all four generated artifacts match deterministic generation"
+    },
+    {
+      "command": "just check-critical-tier",
+      "outcome": "passed; 173 modules, generated tier unchanged"
+    },
+    {
+      "command": "just format",
+      "outcome": "passed"
+    },
+    {
+      "command": "just check-docs",
+      "outcome": "passed; strict local documentation build"
+    },
+    {
+      "command": "uv run mypy src/microgrowagents/corpus.py scripts/provenance/build_ingredient_corpus.py tests/test_ingredient_corpus.py",
+      "outcome": "passed; no errors in three files"
+    },
+    {
+      "command": "just mypy-scopes",
+      "outcome": "passed in aggregate: source clean; tests 3 existing baselined errors, maintained scripts 26 existing baselined errors"
+    },
+    {
+      "command": "just check-manuscript-content",
+      "outcome": "passed; tracked and staged content"
+    },
+    {
+      "command": "git diff --cached --check",
+      "outcome": "passed"
+    },
+    {
+      "command": "MPLBACKEND=Agg uv run pytest -q tests/test_ingredient_corpus.py tests/test_docs_build_contract.py",
+      "outcome": "52 passed in 15.73s after final documentation and validation-record additions"
+    }
+  ],
+  "default_gate": {
+    "causes": [
+      "Missing ignored compound mappings and reference data.",
+      "Sandbox denies process enumeration used by subprocess-cleanup tests.",
+      "An empty local DuckDB created during test execution enables sentinel-gated tests without required tables/data.",
+      "A local output directory created during tests lacks archived retirement markers."
+    ],
+    "command": "MPLBACKEND=Agg just test",
+    "earlier_run": {
+      "command": "just test",
+      "outcome": "19 failed, 3724 passed, 705 skipped, 1 deselected, 4 errors in 388.53s",
+      "resolution": "Fixed the new documentation-link failure. The macOS plotting abort reproduced on unchanged main and passed with MPLBACKEND=Agg. The final run used Agg; the earlier run had created an empty database sentinel, enabling additional missing-data tests."
+    },
+    "error_test_ids": [
+      "tests/scripts/test_generate_cofactor_reference.py::TestIdentifierExtraction::test_extracts_chebi_ids",
+      "tests/scripts/test_generate_cofactor_reference.py::TestIdentifierExtraction::test_extracts_cas_rn",
+      "tests/scripts/test_generate_cofactor_reference.py::TestIdentifierExtraction::test_extracts_pubchem_id",
+      "tests/scripts/test_generate_cofactor_reference.py::TestIdentifierExtraction::test_extracts_formula"
+    ],
+    "exit_code": 1,
+    "failed_test_ids": [
+      "tests/scripts/test_generate_cofactor_reference.py::TestLoadDataSources::test_loads_compound_mappings",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_generates_complete_reference",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_output_tsv_format",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_metals_subset_correct_count",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_metals_subset_includes_lanthanides",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_coverage_statistics",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_precursor_relationships",
+      "tests/scripts/test_generate_cofactor_reference.py::TestReferenceGeneration::test_metal_requirements",
+      "tests/skills/test_base_skill_audit.py::test_skill_without_validate_outputs_skips_audit",
+      "tests/test_agent_smoke.py::test_agent_constructs[AnalogyReasoningAgent]",
+      "tests/test_agents/test_cofactor_media_agent.py::test_ingredient_cofactor_mapping_loaded",
+      "tests/test_agents/test_ingredient_cooccurrence_agent.py::TestIngredientCooccurrenceAgent::test_find_associations_for_glucose",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_xoxf_genes",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_tonb_receptors",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_siderophore_genes",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_pqq_genes",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_formaldehyde_metabolism_genes",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_find_all_categories",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_confidence_classification",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_confidence_filtering",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_confidence_distribution",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_summary_statistics",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_gene_deduplication",
+      "tests/test_agents/test_lanthanide_genes_agent.py::TestLanthanideGenesAgent::test_query_params_recorded",
+      "tests/test_agents/test_media_formulation_agent.py::TestMediaFormulationAgent::test_concentration_predictions",
+      "tests/test_agents/test_sensitivity_advanced.py::TestSensitivityWithOsmoticProperties::test_mp_medium_with_osmotic",
+      "tests/test_agents/test_sensitivity_advanced.py::TestSensitivityWithAllAdvancedProperties::test_mp_medium_with_all_properties",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestHierarchicalIngredientSearch::test_search_ingredient_hierarchical_finds_biotin",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestHierarchicalIngredientSearch::test_search_ingredient_hierarchical_finds_thiamine",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestHierarchicalIngredientSearch::test_count_media_hierarchical_biotin",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestHierarchicalIngredientSearch::test_search_nonexistent_ingredient",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestQueryIngredientWithHierarchical::test_query_ingredient_with_validation_uses_hierarchical_by_default",
+      "tests/test_agents/test_sql_agent_hierarchical.py::TestQueryIngredientWithHierarchical::test_query_ingredient_legacy_direct_search",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_find_transporters_basic",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_find_transporters_with_substrate",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_find_transporters_with_type",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_find_transporters_returns_classification",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_find_transporters_returns_type_distribution",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_annotate_transporters_basic",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_annotate_transporters_statistics",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_run_method_find_transporters",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_run_method_annotate",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_error_handling_invalid_organism",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_multiple_substrate_search",
+      "tests/test_agents/test_transporter_agent.py::TestTransporterAgent::test_metadata_structure",
+      "tests/test_codex_program_runtime.py::test_root_completion_terminates_an_unfinished_descendant",
+      "tests/test_codex_session_cleanup.py::test_root_cleanup_stops_separately_grouped_mcp_descendant[return]",
+      "tests/test_codex_session_cleanup.py::test_root_cleanup_stops_separately_grouped_mcp_descendant[timeout]",
+      "tests/test_codex_session_cleanup.py::test_cleanup_inspection_failure_preserves_execution_failure_class[return]",
+      "tests/test_codex_session_cleanup.py::test_cleanup_inspection_failure_preserves_execution_failure_class[timeout]",
+      "tests/test_codex_wall_deadline.py::test_clock_jump_stops_live_process_before_it_continues[False]",
+      "tests/test_codex_wall_deadline.py::test_completion_after_clock_jump_is_still_a_timeout[False]",
+      "tests/test_codex_wall_deadline.py::test_repeated_waits_deliver_complete_stdin_once",
+      "tests/test_genome_integration.py::TestGenomeDataLoading::test_genome_tables_exist",
+      "tests/test_genome_integration.py::TestGenomeDataLoading::test_genome_count",
+      "tests/test_genome_integration.py::TestGenomeDataLoading::test_annotation_coverage",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_find_enzymes_by_ec_wildcard",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_find_enzymes_by_product",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_detect_auxotrophies",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_check_pathway_completeness",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_find_cofactor_requirements",
+      "tests/test_genome_integration.py::TestGenomeFunctionAgent::test_find_transporters",
+      "tests/test_genome_integration.py::TestKGReasoningIntegration::test_genome_enzymes_query",
+      "tests/test_genome_integration.py::TestKGReasoningIntegration::test_genome_auxotrophies_query",
+      "tests/test_genome_integration.py::TestKGReasoningIntegration::test_genome_transporters_query",
+      "tests/test_genome_integration.py::TestEndToEnd::test_genome_to_media_workflow",
+      "tests/test_release_consistency_gates.py::test_the_real_repository_is_clean_and_its_registry_matches_the_disk",
+      "tests/test_skills/test_analyze_cooccurrence.py::TestAnalyzeCooccurrenceSkill::test_run_no_parameters",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_execute_basic",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_execute_with_categories",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_execute_with_confidence_filter",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_markdown_output_format",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_json_output_format",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_tsv_output_format",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_markdown_includes_interpretation",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_markdown_includes_references",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_xoxf_detection_in_output",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_summary_statistics_in_output",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_category_tables_in_markdown",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_metadata_in_result",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_all_categories_analysis",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_output_format_default",
+      "tests/test_skills/test_analyze_lanthanide_genes.py::TestAnalyzeLanthanideGenesSkill::test_confidence_default",
+      "tests/test_skills/test_recommend_media_validation.py::TestRecommendMediaValidationWorkflow::test_workflow_m_extorquens_nd_depletion",
+      "tests/test_skills/test_search_mediadive_validation.py::TestSearchMediaDiveValidation::test_execute_no_results_includes_warnings",
+      "tests/test_skills/test_search_mediadive_validation.py::TestSearchMediaDiveValidation::test_execute_includes_validation_by_default"
+    ],
+    "preceding_checks": {
+      "content_policy": "passed",
+      "exception_policy": "passed",
+      "frozen_baseline": "exit 0; 0 matches, 0 drifted, 60 missing artifacts. Those 60 were not verified; the three task inputs were checked separately at their original locations.",
+      "instrument_assay": "passed; 4 instruments, 2 assay types, 2 plans, 6 objectives, 8 modalities",
+      "markdown_links": "390 files checked; one recorded pre-existing break ignored",
+      "phrasing": "passed; six pinned figures checked against committed baseline; seven artifact hash anchors and local manifest closure counts unavailable",
+      "ruff": "passed",
+      "typing_scopes": "passed with existing debt only"
+    },
+    "pytest_outcome": "86 failed, 4018 passed, 344 skipped, 1 deselected, 4 errors in 426.84s",
+    "unchanged_main_reproduction": {
+      "command": "MPLBACKEND=Agg uv run pytest -q <each failed_test_ids and error_test_ids above>",
+      "environment": "Unchanged tracked main source in a separate temporary tree; same dependencies, sandbox, empty database and output-directory sentinels.",
+      "main_commit": "388459c700731ff8ce97f6da29c06c9a3e92e7a2",
+      "outcome": "86 failed, 4 errors in 18.89s",
+      "same_failure_and_error_ids": true
+    }
+  },
+  "failing_test_first": [
+    {
+      "before_implementation": "Collection failed with ModuleNotFoundError for microgrowagents.corpus.",
+      "command": "uv run pytest -q tests/test_ingredient_corpus.py"
+    },
+    {
+      "before_correction": "4 failed, 2 passed, 37 deselected; source-artifact binding, missing gaps and CLI selection/exclusion diagnostics.",
+      "command": "uv run pytest -q tests/test_ingredient_corpus.py -k 'broken_lineage or cli_'"
+    }
+  ],
+  "focused_tests": {
+    "command": "MPLBACKEND=Agg uv run pytest -q tests/test_ingredient_corpus.py tests/test_cli.py tests/test_agents/test_gen_media_conc_agent.py tests/test_docs_build_contract.py",
+    "new_corpus_tests": 45,
+    "outcome": "119 passed in 20.53s"
+  },
+  "frozen_inputs": [
+    {
+      "after_matches": true,
+      "before_matches": true,
+      "logical_id": "legacy_lexical_review",
+      "sha256": "c422cff1cd717394b4b9b48ffe601ddae0c724674ae7ec17f08031af1e3cb0b8"
+    },
+    {
+      "after_matches": true,
+      "before_matches": true,
+      "logical_id": "ingredient_properties_with_roles",
+      "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e"
+    },
+    {
+      "after_matches": true,
+      "before_matches": true,
+      "logical_id": "prior_citation_dispositions",
+      "sha256": "4d0470c88a65c153b8eabca8b09cac3366465f609217efd86b9a8040d6a908f0"
+    }
+  ],
+  "ledger_sha256": "421c7594fa87eb961b08919c22e553818a1884731fae55fb88c61fa3f37d46db",
+  "log_sha256": {
+    "mga-corpus-default-headless.log": "f07fc381127606551ef15604d4792d5c10fb18e7f494957fe206bf3a70440623",
+    "mga-corpus-focused-final.log": "4ad34d17f0f3d88f49d77af09bd50f207c829979b0becb91ff64f1b3c4069be5",
+    "mga-corpus-main-exact-failures.log": "6dc86435c24a8aaf91744808509f69738ea45b5ff498a03c1a123911b15740a3"
+  },
+  "not_run_or_unavailable": [
+    "No live model experiments, completed-study reruns or rescoring, growth experiments, integration gate or doctest gate.",
+    "Local round manifests are absent; no generation over completed-study artifacts. The corpus has its own deterministic manifest.",
+    "Canonical database, embedding caches and exports were inventoried, not rebuilt or independently validated."
+  ],
+  "original_audit_manifest": {
+    "all_unchanged": true,
+    "artifacts_checked": 651
+  },
+  "review_method": "Codex/OpenAI-assisted source curation and software checks; not independent human validation.",
+  "validated_at_utc": "2026-09-17T00:46:23.758578+00:00",
+  "version": "2026-09-16.1"
+}

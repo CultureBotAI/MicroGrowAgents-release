@@ -1,0 +1,19 @@
+gap_id: gap:naive_timestamps
+gap_type: MISSING_PARAMETER
+severity: MINOR
+status: OPEN
+identified_at: '2026-07-24'
+description: Timestamps copied from design metrics, decision logs and correction filenames were stored
+  as naive local time with no UTC offset.
+consequence: Event ordering within this record is reliable, but ordering against externally-timestamped
+  events (collaborator deliveries, instrument clocks) cannot be established to better than a few hours.
+remediation: 'SCOPE IT DOWN - ''every script that logs one'' is why this has not been done. Most timestamps
+  in this repository (filenames, caches, log lines) do not need an offset, and sweeping them in makes
+  the task look large and get deferred. CONCRETE STEPS: (1) require offset-bearing ISO-8601 only for NEWLY
+  generated PROVENANCE timestamps - activity started_at/ended_at, LLM invocation times, correction and
+  decision-log timestamps; src/microgrowagents/provenance/tracker.py still emits naive UTC strings and
+  is the first place to fix. (2) Do NOT retro-fit existing naive values with a guessed offset: mark them
+  explicitly timezone-unknown, or annotate one only where a source document establishes it. A guessed
+  offset is a fabricated fact, which is worse than the ambiguity it removes. (3) Add a schema/integrity
+  test that new provenance records carry an offset. DONE WHEN: new records fail validation without an
+  offset, and existing naive values are labelled unknown rather than silently reinterpreted.'

@@ -1,0 +1,58 @@
+# Instrument record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+instrument_id: agent:plate_reader_r1
+name: BioTek Synergy H4 (round-1 reader; operator, 2026-12-11)
+identity_status: ATTESTED
+plate_format: 96-deep-well
+culture_regime: SHAKEN
+channels:
+  - wavelength_nm: 600
+    quantity: cell_density
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      Attested 2026-12-14 (the reply of that date, docs/EXPERIMENTALIST_QS_RESOLVED.md
+      section 0h): asked what wavelength round 1's growth was read at on the
+      H4, in a question that named none, the operator answered "For Round 1,
+      growth was also read at 600 nm on the Synergy H4." The READER had been
+      attested on 2026-12-11 (answer 3: "Synergy H4"), when the 600 nm was the
+      question's premise and not part of the answer; the wavelength stayed
+      inferred until the reply of 2026-12-14 (#2112, #2234). The round-1
+      workbook is not an instrument export, so this is an attestation, not a
+      machine record. mod:r1_od600 carries the same class.
+  - wavelength_nm: 660
+    quantity: nd_remaining
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      Attested 2026-12-11 (answer 2 of section 0h): "yes same wavelength for
+      both rounds. the data files value are correct". The answer points to the
+      files' labels (Abs660 in the round-1 workbook) and states no number of
+      its own; it reverses the 650 nm of the answer of 2026-12-10 and agrees
+      with the July answer 2d (660 nm). That the Synergy H4 also took these
+      reads is the record's reading of the same answer's "yes". mod:r1_nd
+      carries the same class.
+constraints:
+  - >-
+    Round-1 Nd_uM is uncalibrated rescaled absorbance (100·Abs660 − 8.57) at a
+    ~2 uM dose; only rank comparison with round 2 is meaningful.
+  - >-
+    The owner's earlier answer (2026-08-05, "round1 - hamilton") named the
+    Hamilton system; the operator's answer of 2026-12-11 names the reader on
+    it as a BioTek Synergy H4, a device of another maker. The Hamilton Vantage
+    liquid handler (agent:hamilton_vantage) therefore stays a separate agent.
+    Whether the reader sat on the Vantage deck is not stated.
+  - >-
+    A model name is not an export header: the serial, firmware and read
+    settings of the round-1 runs remain unrecorded, and whether this is the
+    same physical Synergy H4 as the round-2 arsenazo reader
+    (agent:arsenazo_plate_reader) is not stated. Do not merge the two agents.
+provenance_note: >-
+  Reader from the operator's answers of 2026-12-11 (answers 2 and 3,
+  docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h); the 600 nm growth
+  wavelength from the operator's reply of 2026-12-14 (same section); the earlier "round1 -
+  hamilton" and "for hamilton we used 600nm" (the owner, 2026-08-05; verbatim
+  in the local file outputs/codex_reviews/EVIDENCE_241_axis_decision.md,
+  section 8, and summarised in docs/INSTRUMENT_ASSAY_MAP.md); culture regime
+  from the harvested answer
+  "30C shaking incubator", 200 rpm (docs/EXPERIMENTALIST_QS_RESOLVED.md;
+  manifest wet_lab incubation_shaking_rpm: 200.0, incubation_duration_hours:
+  46.0); wavelength evidence standing from measurement_modalities.yaml;
+  device-level detail tracked under gap:missing_instrument_detail.

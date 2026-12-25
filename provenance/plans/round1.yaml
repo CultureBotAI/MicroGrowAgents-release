@@ -1,0 +1,31 @@
+# Experiment plan (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+plan_id: plan:round1
+round_id: DBTL1
+description: >-
+  Round-1 execution of the v10 MaxPro design at a ~2 uM Nd dose, on the
+  Hamilton system, read on a BioTek Synergy H4 (reader attested by the
+  operator, 2026-12-11). The 660 nm arsenazo wavelength is attested by the
+  operator, and so is the 600 nm growth wavelength (2026-12-14, #2234). The
+  workbook is not an instrument export; device-level detail is tracked under
+  gap:missing_instrument_detail.
+design_ref: data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long
+nd_dose_um: 2.0
+endpoint_convention: >-
+  Three timepoints t1/t2/t3 over the 46 h incubation attested in the round-1
+  manifest (incubation_duration_hours: 46.0); no abiotic pairing existed,
+  which is part of why round 2 added it.
+objectives:
+  - objective_id: obj:r1_growth
+    goal: Maximise biomass across the design space.
+    analysis_axis: Synergy H4 600 nm OD (reader attested by the operator, 2026-12-11; wavelength attested by the operator, 2026-12-14)
+    instrument: agent:plate_reader_r1
+    assay: assay:od_biomass
+    modality: mod:r1_od600
+  - objective_id: obj:r1_nd_depletion
+    goal: >-
+      Maximise soluble-Nd depletion (uncalibrated 660 nm proxy; rank
+      comparison only vs round 2 — different dose, uncalibrated transform).
+    analysis_axis: 660 nm arsenazo proxy, 100·Abs660 − 8.57 (wavelength attested by the operator, 2026-12-11)
+    instrument: agent:plate_reader_r1
+    assay: assay:arsenazo_nd
+    modality: mod:r1_nd

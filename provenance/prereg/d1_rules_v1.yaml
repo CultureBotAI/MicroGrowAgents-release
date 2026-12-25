@@ -1,0 +1,97 @@
+schema_version: 1
+rule_id: D1-v1
+n_factors: 6
+candidate_pool: union of MediaDive methylotroph ingredients, MP components, and named FACTS compounds
+ranking: descending (genome_presence + cited_property_presence, media_frequency), then case-insensitive canonical name
+frequency_denominator: distinct media in the frozen methylotroph media export
+citation_fields: [Lower Bound Citation (DOI), Upper Bound Citation (DOI), Toxicity Citation (DOI), Optimal Conc. DOI]
+ranges: cited lower/upper bounds in mM; otherwise methylotroph p25/p75, with every contributing mass converted or all left in g/L
+phosphate_ranges: sum separately cited molar phosphate-salt bounds; mass mixtures remain unscorable
+inclusion: media frequency > 0 or genome presence = 1
+unavailable_ranges: record NO_VARIABLE_RANGE for missing or degenerate limits; select the first six ranked candidates with nondegenerate ranges
+fact_candidates: [PQQ, CoCl2, cyanocobalamin, MnCl2, urea, methanol, succinate, malate, thiamine]
+fixed_patterns:
+  - distilled water
+  - agar
+  - yeast extract
+  - mgso4
+  - mgcl2
+  - feso4
+  - fecl3
+  - fe(
+  - "fe "
+  - fe-
+  - znso4
+  - zncl2
+  - mncl2
+  - mnso4
+  - cacl2
+  - ca(no3)2
+  - h3bo3
+  - boric
+  - nicl2
+  - ni(
+  - na2moo4
+  - moo4
+  - molybdat
+  - cuso4
+  - cucl2
+  - na2seo3
+  - seo3
+  - na2wo4
+  - kcl
+  - pipes
+  - hepes
+  - tris
+  - mops
+  - edta
+  - vitamin
+  - thiamin
+  - biotin
+  - pantothen
+  - pyridox
+  - riboflav
+  - cobalamin
+  - folate
+  - nicotin
+  - p-aminobenz
+  - lipoic
+  - trace element
+  - trace metal
+  - citrate
+  - co2
+genome_patterns:
+  phosphate: phosphate.*(transport|permease)|phosphate-binding
+  (NH4)2SO4: ammonium.*(transport|permease)|glutamine synthetase
+  NH4Cl: ammonium.*(transport|permease)|glutamine synthetase
+  CoCl2: cobalt.*(transport|chelatase)|cobalamin biosynthesis
+  methanol: methanol dehydrogenase
+  PQQ: pyrroloquinoline.quinone|PQQ biosynthesis|Pqq
+  succinate: succinate dehydrogenase|dicarboxylate.*transport
+  malate: malate dehydrogenase|dicarboxylate.*transport
+  urea: urease
+  methylamine: methylamine dehydrogenase|methylamine.*utilization
+  methylamine hydrochloride: methylamine dehydrogenase|methylamine.*utilization
+  glycerol: glycerol kinase|glycerol.*facilitator
+  glucose: glucokinase|glucose.*transport
+  sodium pyruvate: pyruvate.*transport
+  na-pyruvate: pyruvate.*transport
+molar_masses:
+  methanol: 32.042
+  nh42so4: 132.14
+  (nh4)2so4: 132.14
+  ammonium sulfate: 132.14
+  nh4cl: 53.49
+  ammonium chloride: 53.49
+  nacl: 58.44
+  sodium chloride: 58.44
+  glucose: 180.156
+  d+-glucose: 180.156
+  cocl2: 129.839
+  cocl2 x 6 h2o: 237.93
+  cocl2·6h2o: 237.93
+  pqq: 330.206
+  succinic acid: 118.088
+  glycerol: 92.094
+  urea: 60.056
+mass_table_basis: formula molar masses in g/mol, rounded at the stated precision; no implicit hydrate, salt, phosphate-mixture, or volume-percent conversion

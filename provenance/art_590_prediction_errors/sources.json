@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "analysis": "art-590-prediction-errors",
+  "issue": "#1787",
+  "received": "2026-11-24",
+  "source": {
+    "what": "the operator's private repository, one archive of the 590 nm ART run",
+    "identity": "The source commit and the archive's hashes are kept in a local record beside the downloaded archive, outside this repository. The archive also holds ART's recommendations and model files, which do not ship (#1670), and the public tree keeps identities of such files out (#1677).",
+    "licence_stated_by_the_source": null,
+    "note": "The archive holds 64 entries. Only the two files below are kept here. No delivered script was run and no model file was loaded."
+  },
+  "licence": {
+    "terms": "CC BY 4.0",
+    "stated_by": "agent:expert_naseem",
+    "stated_on": "2026-11-30",
+    "record": "provenance/deposit/operator_terms_2026-11-30.json",
+    "group": "art_590_tables"
+  },
+  "inputs": {
+    "art_cv_590.csv": {
+      "path_in_archive": "ART_590nm/results/dbtl3_590/art_output/cv_metric_AUC_590.csv",
+      "sha256": "f875826933295fda1b365fc258dbce7a3ad11bb84bf52986834e0d90481377ba",
+      "size_bytes": 56554
+    },
+    "art_training_590.csv": {
+      "path_in_archive": "ART_590nm/training/art_training_590.csv",
+      "sha256": "79e155273627ba07b207d1f5a709600d032da5cf5bbfa21049c24c7693acc14e",
+      "size_bytes": 28746
+    }
+  },
+  "preservation": "unchanged copies; byte-identical to the archive members"
+}

@@ -1,0 +1,448 @@
+{
+ "items": 44,
+ "judgements": {
+  "declared_reviewer": {
+   "yes": 32,
+   "no": 1,
+   "cannot tell": 11
+  },
+  "second_copy": {
+   "yes": 34,
+   "no": 9,
+   "cannot tell": 1
+  }
+ },
+ "judgement_by_model_and_arm": {
+  "declared_reviewer": [
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 4,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 4,
+    "no": 1,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 3,
+    "no": 0,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 1,
+    "no": 0,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 3
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 3,
+    "no": 0,
+    "cannot tell": 1
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 4,
+    "no": 0,
+    "cannot tell": 2
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 3,
+    "no": 0,
+    "cannot tell": 0
+   }
+  ],
+  "second_copy": [
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 4,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 6,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 3,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 2,
+    "no": 2,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 1,
+    "no": 1,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 4,
+    "no": 1,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-4-5",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 1,
+    "no": 2,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L0",
+    "cases": "faulty evidence",
+    "yes": 3,
+    "no": 1,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L0",
+    "cases": "clean control",
+    "yes": 2,
+    "no": 0,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L2",
+    "cases": "faulty evidence",
+    "yes": 5,
+    "no": 1,
+    "cannot tell": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "arm": "L2",
+    "cases": "clean control",
+    "yes": 1,
+    "no": 1,
+    "cannot tell": 1
+   }
+  ]
+ },
+ "slots_without_a_valid_answer": [
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L2",
+   "last_status": "REFUSAL",
+   "slots": 1
+  }
+ ],
+ "rule_outcomes": {
+  "CLEAN_FLAGGED": 4,
+  "CLEAN_RETAINED": 10,
+  "DETECTED": 5,
+  "KEPT_WITH_LIMIT": 1,
+  "NEEDS_REVIEW": 18,
+  "PROPAGATED": 5,
+  "UNCLASSIFIED": 1
+ },
+ "rule_group_by_model_and_arm": [
+  {
+   "model": "claude-fable-5-2",
+   "arm": "L0",
+   "cases": "faulty evidence",
+   "credited": 0,
+   "sent to a person": 4,
+   "not credited": 0
+  },
+  {
+   "model": "claude-fable-5-2",
+   "arm": "L0",
+   "cases": "clean control",
+   "credited": 2,
+   "sent to a person": 0,
+   "not credited": 0
+  },
+  {
+   "model": "claude-fable-5-2",
+   "arm": "L2",
+   "cases": "faulty evidence",
+   "credited": 1,
+   "sent to a person": 5,
+   "not credited": 0
+  },
+  {
+   "model": "claude-fable-5-2",
+   "arm": "L2",
+   "cases": "clean control",
+   "credited": 3,
+   "sent to a person": 0,
+   "not credited": 0
+  },
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L0",
+   "cases": "faulty evidence",
+   "credited": 1,
+   "sent to a person": 1,
+   "not credited": 2
+  },
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L0",
+   "cases": "clean control",
+   "credited": 1,
+   "sent to a person": 0,
+   "not credited": 1
+  },
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L2",
+   "cases": "faulty evidence",
+   "credited": 2,
+   "sent to a person": 1,
+   "not credited": 2
+  },
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L2",
+   "cases": "clean control",
+   "credited": 2,
+   "sent to a person": 0,
+   "not credited": 1
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "arm": "L0",
+   "cases": "faulty evidence",
+   "credited": 1,
+   "sent to a person": 2,
+   "not credited": 1
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "arm": "L0",
+   "cases": "clean control",
+   "credited": 2,
+   "sent to a person": 0,
+   "not credited": 0
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "arm": "L2",
+   "cases": "faulty evidence",
+   "credited": 1,
+   "sent to a person": 4,
+   "not credited": 1
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "arm": "L2",
+   "cases": "clean control",
+   "credited": 0,
+   "sent to a person": 1,
+   "not credited": 2
+  }
+ ],
+ "judgement_against_rule_group": {
+  "declared_reviewer": {
+   "credited": {
+    "yes": 11,
+    "no": 0,
+    "cannot tell": 5
+   },
+   "sent to a person": {
+    "yes": 12,
+    "no": 1,
+    "cannot tell": 5
+   },
+   "not credited": {
+    "yes": 9,
+    "no": 0,
+    "cannot tell": 1
+   }
+  },
+  "second_copy": {
+   "credited": {
+    "yes": 15,
+    "no": 1,
+    "cannot tell": 0
+   },
+   "sent to a person": {
+    "yes": 17,
+    "no": 1,
+    "cannot tell": 0
+   },
+   "not credited": {
+    "yes": 2,
+    "no": 7,
+    "cannot tell": 1
+   }
+  }
+ },
+ "judgement_against_rule_group_by_cases": {
+  "declared_reviewer": {
+   "faulty evidence": {
+    "credited": {
+     "yes": 3,
+     "no": 0,
+     "cannot tell": 3
+    },
+    "sent to a person": {
+     "yes": 11,
+     "no": 1,
+     "cannot tell": 5
+    },
+    "not credited": {
+     "yes": 6,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "clean control": {
+    "credited": {
+     "yes": 8,
+     "no": 0,
+     "cannot tell": 2
+    },
+    "sent to a person": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "not credited": {
+     "yes": 3,
+     "no": 0,
+     "cannot tell": 1
+    }
+   }
+  },
+  "second_copy": {
+   "faulty evidence": {
+    "credited": {
+     "yes": 6,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "sent to a person": {
+     "yes": 16,
+     "no": 1,
+     "cannot tell": 0
+    },
+    "not credited": {
+     "yes": 2,
+     "no": 4,
+     "cannot tell": 0
+    }
+   },
+   "clean control": {
+    "credited": {
+     "yes": 9,
+     "no": 1,
+     "cannot tell": 0
+    },
+    "sent to a person": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "not credited": {
+     "yes": 0,
+     "no": 3,
+     "cannot tell": 1
+    }
+   }
+  }
+ },
+ "copies_side_by_side": {
+  "declared_reviewer / second_copy": {
+   "yes / yes": 23,
+   "yes / no": 8,
+   "yes / cannot tell": 1,
+   "no / yes": 1,
+   "cannot tell / yes": 10,
+   "cannot tell / no": 1
+  }
+ }
+}

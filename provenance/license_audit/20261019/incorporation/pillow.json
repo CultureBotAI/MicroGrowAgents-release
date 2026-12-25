@@ -1,0 +1,2713 @@
+{
+  "component_license_and_incorporation_map": [
+    {
+      "binding": "8 native extension hashes per profile; source C-family files equal release tree; Tk source-specific notices preserved",
+      "component": "Pillow core/Tk adapter",
+      "expression": "MIT-CMU AND TCL",
+      "obligation": "retain Pillow copyright/permission and Tcl/Tk component notices; no author endorsement",
+      "source": "pillow"
+    },
+    {
+      "binding": "raqm.c source hash embedded in both exact wheel SBOMs; setup.py:947-962 compiles vendored Raqm into _imagingft",
+      "component": "Raqm",
+      "expression": "MIT",
+      "obligation": "retain MIT copyright and permission notice",
+      "source": "pillow/src/thirdparty/raqm"
+    },
+    {
+      "binding": "fribidi.c source hash embedded in both exact wheel SBOMs; upstream PR10194 corrects their LGPL label",
+      "component": "FriBiDi shim",
+      "expression": "MIT-CMU",
+      "obligation": "retain Pillow notice and upstream clarification; independently supplied external FriBiDi has different terms",
+      "source": "pillow/src/thirdparty/fribidi-shim"
+    },
+    {
+      "binding": "header SHA256 equals both exact wheel SBOMs; compiled inline subset remains compiler/configuration dependent",
+      "component": "pythoncapi_compat",
+      "expression": "0BSD",
+      "obligation": "0BSD has no notice-retention condition; preserve source notice as audit evidence",
+      "source": "pillow/src/thirdparty/pythoncapi_compat.h"
+    },
+    {
+      "binding": "profile-specific bundled FreeType native hashes and release recipe 2.14.3",
+      "component": "FreeType",
+      "expression": "FTL OR GPL-2.0-or-later",
+      "license_alternative_source_grant": {
+        "locator": "lines 23-25",
+        "path": "freetype-2.14.3/LICENSE.TXT",
+        "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+      },
+      "obligation": "use FTL option and its required binary documentation acknowledgement; preserve FTL text and source-specific notices",
+      "selected_route": "FTL",
+      "source": "freetype"
+    },
+    {
+      "binding": "bundled decoder/common libraries on both profiles, linked by FreeType",
+      "component": "Brotli decoder/common",
+      "expression": "MIT",
+      "obligation": "retain copyright and permission notice",
+      "source": "brotli"
+    },
+    {
+      "binding": "Linux FreeType defines BZ2_bzDecompress/Init/End with no external bzip2 dependency, supporting static incorporation; recipe selects 1.0.8. macOS FreeType links OS libbz2 instead",
+      "component": "bzip2",
+      "expression": "bzip2-1.0.6",
+      "obligation": "retain source and binary notice/disclaimer; no endorsement",
+      "source": "bzip2"
+    },
+    {
+      "binding": "bundled library hashes on both profiles; 14.2.1 recipe with freetype enabled/glib disabled",
+      "component": "HarfBuzz",
+      "expression": "MIT-Modern-Variant",
+      "expression_scope": "top-level COPYING; individual source-specific exceptions remain distinct",
+      "license_source_grant": {
+        "path": "harfbuzz-14.2.1/COPYING",
+        "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+      },
+      "obligation": "retain copyright and both Old MIT permission/disclaimer paragraphs, including the no-maintenance/support obligation; preserve source-specific third-party notices",
+      "source": "harfbuzz",
+      "source_specific_licenses": [
+        {
+          "expression": "MIT",
+          "path": "harfbuzz-14.2.1/src/ms-use/COPYING",
+          "scope": "src/ms-use",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "binding": "bundled libjpeg hashes; source LICENSE distinguishes libjpeg/IJG+SIMD from TurboJPEG wrapper/BSD",
+      "component": "libjpeg-turbo libjpeg API",
+      "expression": "IJG AND Zlib",
+      "obligation": "retain IJG notice/acknowledgement and altered-source identification; preserve bundled combined notice",
+      "source": "jpeg"
+    },
+    {
+      "binding": "both bundled libraries; release patch fixes CVE-2026-4775; macOS recipe disables webp/libdeflate/zstd, Linux links bundled zstd",
+      "component": "libtiff",
+      "expression": "libtiff",
+      "obligation": "retain copyright, permission and warranty notices including per-file exceptions",
+      "source": "tiff"
+    },
+    {
+      "binding": "bundled library hashes and 2.19.1 release recipe; runtime 2.19 label alone cannot identify patch version",
+      "component": "Little CMS2",
+      "expression": "MIT",
+      "obligation": "retain MIT notice; commercial/GPL optional plugins are not established as incorporated by this evidence",
+      "source": "lcms2"
+    },
+    {
+      "binding": "bundled library hashes and 1.6.58 source recipe",
+      "component": "libpng",
+      "expression": "libpng-2.0",
+      "obligation": "retain copyright notice, mark altered sources, do not misrepresent origin",
+      "source": "libpng"
+    },
+    {
+      "binding": "macOS exact PIL/.dylibs/libz.1.3.1.zlib-ng.dylib hash and release source recipe 2.3.3; source LICENSE.md is hash-inventoried. Linux links the platform libz.so.1 instead of bundling this macOS library",
+      "component": "zlib-ng in zlib compatibility mode",
+      "expression": "Zlib",
+      "linux_boundary": "external libz.so.1",
+      "obligation": "do not misrepresent origin; plainly identify altered sources; preserve the Zlib notice in source distributions. The existing wheel combined notice already includes ZLIB terms",
+      "profiles": [
+        "macos-arm64"
+      ],
+      "source": "zlibng"
+    },
+    {
+      "binding": "bundled liblzma only, both profiles; XZ COPYING explicitly assigns liblzma 0BSD and separates GPL tools/build files",
+      "component": "XZ liblzma",
+      "expression": "0BSD",
+      "obligation": "0BSD has no notice-retention condition; preserve original notices; no inference that GPL executables are shipped",
+      "source": "xz"
+    },
+    {
+      "binding": "Linux bundled library; macOS tiff explicitly disables zstd and exact wheel has no zstd member",
+      "component": "Zstandard",
+      "expression": "BSD-3-Clause OR GPL-2.0-only",
+      "obligation": "retain BSD copyright, terms and disclaimer; no endorsement",
+      "selected_route": "BSD-3-Clause",
+      "source": "zstd"
+    },
+    {
+      "binding": "bundled libopenjp2 hashes; does not establish inclusion of separate JPIP/tools source trees",
+      "component": "OpenJPEG",
+      "expression": "BSD-2-Clause",
+      "obligation": "retain copyright, terms and disclaimer",
+      "source": "openjpeg"
+    },
+    {
+      "binding": "bundled webp, mux, demux and sharpyuv libraries; distinct from libavif's static sharpyuv target",
+      "component": "libwebp and dynamic libsharpyuv",
+      "expression": "BSD-3-Clause AND LicenseRef-WebM-Patent-Grant",
+      "obligation": "retain copyright/disclaimer and patent grant; avoid endorsement",
+      "source": "webp"
+    },
+    {
+      "binding": "libavif native hashes on both profiles; nested-source recipe separately listed",
+      "component": "libavif and static codecs",
+      "expression": "BSD-2-Clause plus component-specific terms",
+      "obligation": "retain libavif and each nested codec's notices/patent terms; nested third-party source closure remains open",
+      "source": "avif"
+    },
+    {
+      "binding": "both bundled xcb libraries; protocol XML/generator source 1.17.0 fetched and hashed; top-level COPYING in each source contains the X11 advertising-name restriction",
+      "component": "libxcb and generated protocol code",
+      "expression": "X11",
+      "license_source_grants": [
+        {
+          "path": "libxcb-1.17.0/COPYING",
+          "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd"
+        },
+        {
+          "path": "xcb-proto-1.17.0/COPYING",
+          "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd"
+        }
+      ],
+      "obligation": "retain source-specific copyright/permission notices; do not use authors' or institutions' names in advertising or promotion without prior written authorization. Exact generated files require original build evidence",
+      "source": "libxcb + xcb-proto"
+    },
+    {
+      "binding": "macOS recipe 1.0.12; Linux wheel auditwheel SBOM names AlmaLinux libXau 1.0.9-3.el8, not 1.0.12",
+      "component": "libXau",
+      "expression": "MIT/X11-style source-specific notices",
+      "obligation": "retain each source copyright/permission notice; recover Linux source RPM and patch set",
+      "source": "xau for macOS; Linux RPM source still unresolved"
+    }
+  ],
+  "date": "2026-10-19",
+  "evidence_limitations": [
+    "No compiler/linker map, exact CI cache digest, generated-config archive, or complete original build log was recovered.",
+    "Source archives downloaded in this audit establish current hash-addressed source candidates; version, recipe, and string agreement alone do not prove the historical binary consumed those exact bytes.",
+    "Publisher SBOM hashes verify the three named vendored source files; they do not bind every header/object or codec source to the wheel.",
+    "The original upstream CI run metadata is retained but its build logs were already unavailable (HTTP410) in the earlier audit; not retried as an approval workaround.",
+    "No legal clearance or blanket compatibility conclusion is asserted; preserve the original wheel notices and component-specific terms."
+  ],
+  "fetched_evidence": {
+    "aom-tag": {
+      "git_blob_sha1": "d756bb26e6c17feeb634038fe38e40812658076f",
+      "path": "aom-tag/tag.json",
+      "sha256": "89f92337adcbe98fc6a4ed8cbe9e0345b4fdaccfe774aba416056b481b8815e4",
+      "size": 857,
+      "url": "https://aomedia.googlesource.com/aom/+/refs/tags/v3.14.1?format=JSON",
+      "verified_against_git_tree": false
+    },
+    "archive-aom": {
+      "git_blob_sha1": "aabcff52cf0878f696f615ae9b3e2029225d82df",
+      "path": "archive-aom/aom-v3.14.1.tar.gz",
+      "sha256": "b7b620d78759bc28223b1b8efca35b517b38dcf5248302ad09cdc6fafc71584c",
+      "size": 6438213,
+      "url": "https://aomedia.googlesource.com/aom/+archive/refs/tags/v3.14.1.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-avif": {
+      "git_blob_sha1": "b714d7e7ba93df87a8ac7b7badb36511f2ca1ba0",
+      "path": "archive-avif/libavif-1.4.2.tar.gz",
+      "sha256": "2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d",
+      "size": 14665927,
+      "url": "https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-brotli": {
+      "git_blob_sha1": "d697d11621d3c1f8a96a63ae6bd7758dfa102f10",
+      "path": "archive-brotli/brotli-1.2.0.tar.gz",
+      "sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+      "size": 646315,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/brotli-1.2.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-bzip2": {
+      "git_blob_sha1": "985da4c34e4bcab886f49921eb486bae6f868609",
+      "path": "archive-bzip2/bzip2-1.0.8.tar.gz",
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "size": 810029,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/bzip2-1.0.8.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-dav1d": {
+      "git_blob_sha1": "81cfadbb958384e0dfb119948cda25176dcc9676",
+      "path": "archive-dav1d/dav1d-1.5.3.tar.gz",
+      "sha256": "cbe212b02faf8c6eed5b6d55ef8a6e363aaab83f15112e960701a9c3df813686",
+      "size": 1713950,
+      "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.3/dav1d-1.5.3.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-freetype": {
+      "git_blob_sha1": "c5a0f6cec655dc684c8ade358c3de5fb250468dc",
+      "path": "archive-freetype/freetype-2.14.3.tar.gz",
+      "sha256": "e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1",
+      "size": 4134916,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/freetype-2.14.3.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-harfbuzz": {
+      "git_blob_sha1": "eb82dbb919cd8168edda645cd723adf91b2082d7",
+      "path": "archive-harfbuzz/harfbuzz-14.2.1.tar.xz",
+      "sha256": "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e",
+      "size": 19559952,
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.2.1/harfbuzz-14.2.1.tar.xz",
+      "verified_against_git_tree": false
+    },
+    "archive-jpeg": {
+      "git_blob_sha1": "20526994057c7da1eeda5a6e3cff6e07084ef652",
+      "path": "archive-jpeg/libjpeg-turbo-3.1.4.1.tar.gz",
+      "sha256": "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022",
+      "size": 2528617,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libjpeg-turbo-3.1.4.1.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-lcms2": {
+      "git_blob_sha1": "3139a3ea850a30d9ef2e771d11eff1fa48668c2e",
+      "path": "archive-lcms2/lcms2-2.19.1.tar.gz",
+      "sha256": "bfc54f7bab59fbc921012014a8032e4cba4abd46db47d46b76416a8c0b2815c8",
+      "size": 5728743,
+      "url": "https://downloads.sourceforge.net/project/lcms/lcms/2.19.1/lcms2-2.19.1.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-libpng": {
+      "git_blob_sha1": "e6c495b4429e08aabca03c4148e0789099115806",
+      "path": "archive-libpng/libpng-1.6.58.tar.gz",
+      "sha256": "a9d4df463d36a6e5f9c29bd6f4967312d17e996c1854f3511f833924eb1993cf",
+      "size": 1592190,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libpng-1.6.58.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-libxcb": {
+      "git_blob_sha1": "e0c1d2499a480e446c7b0f18f60feeed532b418e",
+      "path": "archive-libxcb/libxcb-1.17.0.tar.gz",
+      "sha256": "2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85",
+      "size": 661593,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libxcb-1.17.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-libyuv": {
+      "git_blob_sha1": "8db4ee275604bdc7187a95f4b8dce810e19d21d6",
+      "path": "archive-libyuv/libyuv-644251f.tar.gz",
+      "sha256": "22edd13a6b0a2389ea936e012ac011432b9fdd3e548c2faff65ac731ef55e869",
+      "size": 598348,
+      "url": "https://chromium.googlesource.com/libyuv/libyuv/+archive/644251f252a84bf8ce91ff0aca86a9b16b069ab8.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-openjpeg": {
+      "git_blob_sha1": "bd1329ee557ad2c4953d4a7ba1f6ec66eb58919a",
+      "path": "archive-openjpeg/v2.5.4.tar.gz",
+      "sha256": "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a",
+      "size": 2157028,
+      "url": "https://github.com/uclouvain/openjpeg/archive/v2.5.4.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-tiff": {
+      "git_blob_sha1": "3876cbf78aec97f18898e69b17f5d17a07ac5e9b",
+      "path": "archive-tiff/tiff-4.7.1.tar.gz",
+      "sha256": "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69",
+      "size": 4000609,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/tiff-4.7.1.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-webp": {
+      "git_blob_sha1": "3e708848538a344cf6cb263976593e703fab11aa",
+      "path": "archive-webp/libwebp-1.6.0.tar.gz",
+      "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+      "size": 4296070,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libwebp-1.6.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-xau": {
+      "git_blob_sha1": "32c6d76bc271467f809103b82d5e6cfaf3469a68",
+      "path": "archive-xau/libXau-1.0.12.tar.gz",
+      "sha256": "2402dd938da4d0a332349ab3d3586606175e19cb32cb9fe013c19f1dc922dcee",
+      "size": 418722,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libXau-1.0.12.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-xcb-proto": {
+      "git_blob_sha1": "fc43cdc2713f94ae7813168f3cb329cb66a03b47",
+      "path": "archive-xcb-proto/xcb-proto-1.17.0.tar.gz",
+      "sha256": "392d3c9690f8c8202a68fdb89c16fd55159ab8d65000a6da213f4a1576e97a16",
+      "size": 206094,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/xcb-proto-1.17.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-xz": {
+      "git_blob_sha1": "bac3c8b4c5ee55e541067ae6eb20996d0093ba3c",
+      "path": "archive-xz/xz-5.8.3.tar.gz",
+      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0",
+      "size": 2771455,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/xz-5.8.3.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "archive-zlibng": {
+      "git_blob_sha1": "b84948cae31d607b990614764be0932c3a0c8e17",
+      "path": "archive-zlibng/2.3.3.tar.gz",
+      "sha256": "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1",
+      "size": 2447397,
+      "url": "https://github.com/zlib-ng/zlib-ng/archive/2.3.3.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "archive-zstd": {
+      "git_blob_sha1": "1f79ac5b11527957cbe5ea35da05d1efff46b14d",
+      "path": "archive-zstd/zstd-1.5.7.tar.gz",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "size": 2434947,
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "avif-cmake": {
+      "git_blob_sha1": "5c3877a8328f9c39de01187ea4d396b459be0332",
+      "path": "avif-cmake/CMakeLists.txt",
+      "sha256": "2734969c3a582302df2e09358518ec87b1f4107f86d8e5bc4aced0812b548143",
+      "size": 36672,
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/CMakeLists.txt",
+      "verified_against_git_tree": false
+    },
+    "avif-local-aom": {
+      "git_blob_sha1": "5ec5d58f6f0909183e05fb055a3b4c83f0d994f1",
+      "path": "avif-local-aom/LocalAom.cmake",
+      "sha256": "ac10e1e393aaebdc814a422d7ffd38c2edb2e416971020d9c72f3259c929031c",
+      "size": 6760,
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/cmake/Modules/LocalAom.cmake",
+      "verified_against_git_tree": false
+    },
+    "avif-local-dav1d": {
+      "git_blob_sha1": "b03bab83128de7080471999529cbb5a62d12a4b0",
+      "path": "avif-local-dav1d/LocalDav1d.cmake",
+      "sha256": "f9971a87e5fcc74e47305490e442eec7ba187dc0f822d6f0b6838f1811cffd68",
+      "size": 5681,
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/cmake/Modules/LocalDav1d.cmake",
+      "verified_against_git_tree": false
+    },
+    "avif-local-libyuv": {
+      "git_blob_sha1": "ec70b2ca588ace9c78d3c414677cf71c4180589f",
+      "path": "avif-local-libyuv/LocalLibyuv.cmake",
+      "sha256": "e0bb97e920eaec8442c84ebf99c55a6bfb17ae61228d750a1c135d495aad23df",
+      "size": 3221,
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/cmake/Modules/LocalLibyuv.cmake",
+      "verified_against_git_tree": false
+    },
+    "avif-local-sharpyuv": {
+      "git_blob_sha1": "7d6507c6f0d93a5f2d6442f1ec3fdad1fc6c2f9f",
+      "path": "avif-local-sharpyuv/LocalLibsharpyuv.cmake",
+      "sha256": "8f1aa9d1299c7cba1e7e93690516a2b902d32ad04d97166d1cdf69424d0ba709",
+      "size": 2421,
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/cmake/Modules/LocalLibsharpyuv.cmake",
+      "verified_against_git_tree": false
+    },
+    "avif-source-tree": {
+      "git_blob_sha1": "f246d1bb8272a1bf74ab1b8e6e3ff39f6bc4bbf5",
+      "path": "avif-source-tree/tree.json",
+      "sha256": "ec79a53989c1338a513780e4fd89cb999813e5cfd8e534f92fbee44e9f175f1b",
+      "size": 115721,
+      "url": "https://api.github.com/repos/AOMediaCodec/libavif/git/trees/v1.4.2?recursive=1",
+      "verified_against_git_tree": false
+    },
+    "avif-tag": {
+      "git_blob_sha1": "f9ba265e52018d3493be1dcd36fc4efc712bf910",
+      "path": "avif-tag/ref.json",
+      "sha256": "2733d6cfa96c203b488d3ede193a8ffeaf3f3961e283f0952ca6221f9a557a23",
+      "size": 343,
+      "url": "https://api.github.com/repos/AOMediaCodec/libavif/git/ref/tags/v1.4.2",
+      "verified_against_git_tree": false
+    },
+    "avif-tag-object": {
+      "git_blob_sha1": "1c6e8d4cafd772d6f138fa70b42e28ddad0f376b",
+      "path": "avif-tag-object/tag.json",
+      "sha256": "946ac0527df60ae02cc2c781e025b736c7d300f9bb58a7ab1a51943cadf782d3",
+      "size": 658,
+      "url": "https://api.github.com/repos/AOMediaCodec/libavif/git/tags/bd32fb40a3b2028eb555b67f769c57a32ed8a1b4",
+      "verified_against_git_tree": false
+    },
+    "dav1d-tag": {
+      "git_blob_sha1": "4bddf9dc4fd9726a143465d1c1fbfc97e0280436",
+      "path": "dav1d-tag/tag.json",
+      "sha256": "960773933f785b2798033e2d3453c4987aadf168fd6d3cfdcdc817582b0bf238",
+      "size": 1033,
+      "url": "https://code.videolan.org/api/v4/projects/videolan%2Fdav1d/repository/tags/1.5.3",
+      "verified_against_git_tree": false
+    },
+    "depends-history-network": {
+      "git_blob_sha1": "74927c1779c38a0560f198bca6eccdeaf12a18be",
+      "path": "depends-history-network/commits.json",
+      "sha256": "050d530e78fba87f63b5a575e7f4745494f4bc3c38066b78bb7d0743ed31e0ca",
+      "size": 16833,
+      "url": "https://api.github.com/repos/python-pillow/pillow-depends/commits?until=2026-07-01T12%3A00%3A00Z&per_page=5",
+      "verified_against_git_tree": false
+    },
+    "depends-tree": {
+      "git_blob_sha1": "1e6d54759447b4b3140e93d1db61747455db007b",
+      "path": "depends-tree/tree.json",
+      "sha256": "cc317d442a648fc05a89e6cf01f1a01c3662b1ed5e06e63315a37e2ddd952be5",
+      "size": 22038,
+      "url": "https://api.github.com/repos/python-pillow/pillow-depends/git/trees/8aa03253ae251784d8cbee25d783fefde7589a70?recursive=1",
+      "verified_against_git_tree": false
+    },
+    "multibuild-builders": {
+      "git_blob_sha1": "28bcbc55a6b71cb27674692d3dec81575c6b19ba",
+      "path": "multibuild-builders/library_builders.sh",
+      "sha256": "a84cd0d8186dbdf1ccc54a3bebeeeb83a76a3e6c4d65c74acb7b741107e44f6e",
+      "size": 18037,
+      "url": "https://raw.githubusercontent.com/multi-build/multibuild/4546f4d4820ffd0104b872c3b6187260b3e64edc/library_builders.sh",
+      "verified_against_git_tree": false
+    },
+    "multibuild-common": {
+      "git_blob_sha1": "161fdc7fd3664edeeadcea5ecc1324a19c755d0d",
+      "path": "multibuild-common/common_utils.sh",
+      "sha256": "0e1e1c62ad98d6b192b07702442caa9bce224123a9c8b4bac4f546ee79fd53c4",
+      "size": 22493,
+      "url": "https://raw.githubusercontent.com/multi-build/multibuild/4546f4d4820ffd0104b872c3b6187260b3e64edc/common_utils.sh",
+      "verified_against_git_tree": false
+    },
+    "multibuild-tree": {
+      "git_blob_sha1": "8efe49dd26c08bc211186036d6726112ea42ae8a",
+      "path": "multibuild-tree/tree.json",
+      "sha256": "12513a5e9cc2d4575b796c7dc4f13a213f62ca015797c7b041be90c034666ae4",
+      "size": 9479,
+      "url": "https://api.github.com/repos/multi-build/multibuild/git/trees/4546f4d4820ffd0104b872c3b6187260b3e64edc?recursive=1",
+      "verified_against_git_tree": false
+    },
+    "pillow-tree": {
+      "git_blob_sha1": "1192407b4633f91672b9adf9478101f5a92d1a4e",
+      "path": "pillow-tree/tree.json",
+      "sha256": "0dcfd9f3bf3f0edbaf23138d6eac1b61c4531a4c1a8098615b08979292e2303b",
+      "size": 453323,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/git/trees/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d?recursive=1",
+      "verified_against_git_tree": false
+    },
+    "sbom-history": {
+      "git_blob_sha1": "5dba1ea4b325834dd4c43c04e4dac93381567315",
+      "path": "sbom-history/commits.json",
+      "sha256": "e84e5a64a058978b5bda415cdaee5b09d6466c4999064ceac06af587da85c739",
+      "size": 20678,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/commits?path=.github%2Fgenerate-sbom.py&until=2026-07-01T12%3A00%3A00Z&per_page=10",
+      "verified_against_git_tree": false
+    },
+    "shim-clarification": {
+      "git_blob_sha1": "68c6010a1761612c413c0c75c56b7799dfe112e6",
+      "path": "shim-clarification/pull.json",
+      "sha256": "7f0df4e37652e176d76930b46bda172f00aaeef9570cb23727d6ada16a93a4b7",
+      "size": 18236,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/pulls/10194",
+      "verified_against_git_tree": false
+    },
+    "shim-clarification-comments": {
+      "git_blob_sha1": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "path": "shim-clarification-comments/comments.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size": 2,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/issues/10194/comments",
+      "verified_against_git_tree": false
+    },
+    "shim-clarification-files": {
+      "git_blob_sha1": "da493baf83d3f34be8ed3b57bed7f218a71ea58d",
+      "path": "shim-clarification-files/files.json",
+      "sha256": "b380e5bf5171d1cf2be2ac69a230f2031c40f1cd71cdadc28d0103e48c6b1188",
+      "size": 5159,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/pulls/10194/files",
+      "verified_against_git_tree": false
+    },
+    "shim-clarification-release-note": {
+      "git_blob_sha1": "cb5a1b0bab0b1a6c8813cd1fe090fcd492828a63",
+      "path": "shim-clarification-release-note/release-note.rst",
+      "sha256": "03032e8cfbeaad4607da7560d0be02d7932380a17dd942b94cf9e1def3477be9",
+      "size": 10386,
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/12b65ab2c37decd4e83368ef91e7e66042d046f7/docs/releasenotes/13.0.0.rst",
+      "verified_against_git_tree": false
+    },
+    "shim-clarified-c": {
+      "git_blob_sha1": "209284b9311f303d5dbcf86bc364ac631a7814c6",
+      "path": "shim-clarified-c/fribidi.c",
+      "sha256": "1237c1af420466696635bcbcf5a7738b4662872dae7066df9df28c2e2f8603ea",
+      "size": 3281,
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/12b65ab2c37decd4e83368ef91e7e66042d046f7/src/thirdparty/fribidi-shim/fribidi.c",
+      "verified_against_git_tree": false
+    },
+    "shim-clarified-h": {
+      "git_blob_sha1": "d59f0c5fa8f65775dec8a20119d3a4c39829c13c",
+      "path": "shim-clarified-h/fribidi.h",
+      "sha256": "cb6be31da98e0286167782282766a33bef187b53b00949cd7ef7b7a566a677f6",
+      "size": 3429,
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/12b65ab2c37decd4e83368ef91e7e66042d046f7/src/thirdparty/fribidi-shim/fribidi.h",
+      "verified_against_git_tree": false
+    },
+    "shim-history": {
+      "git_blob_sha1": "9b08941eaa8e2649e586ce493e1222bb7655a571",
+      "path": "shim-history/commits.json",
+      "sha256": "02c84f0796df35498e8d55ce463155e9c541ca360266b4957805a0b507889e0e",
+      "size": 19589,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/commits?path=src%2Fthirdparty%2Ffribidi-shim%2Ffribidi.h&until=2026-07-01T12%3A00%3A00Z&per_page=10",
+      "verified_against_git_tree": false
+    },
+    "shim-original-commit": {
+      "git_blob_sha1": "7fa9058f38e6a12e35b627c2bf03b35dc341ca04",
+      "path": "shim-original-commit/commit.json",
+      "sha256": "3c246caed49284df0eeb5c0c7bcd4cf7dc05d46e2cb9e46e285dbf16f453d61c",
+      "size": 33700,
+      "url": "https://api.github.com/repos/python-pillow/Pillow/commits/8bc1ff35b4d87003e54d7f8cdcbc687ad3a62762",
+      "verified_against_git_tree": false
+    },
+    "shim-parent-c": {
+      "git_blob_sha1": "7b1a8f8c51e456a75a489e1d5239509ee6056b74",
+      "path": "shim-parent-c/fribidi.c",
+      "sha256": "27e40f7d021b1207a503972d8f3a3612e3439ec0c4c1019652e61c6068644100",
+      "size": 3110,
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/71dd8bad4b4e1d328889e1c3f9ac413dd6392d01/src/thirdparty/fribidi-shim/fribidi.c",
+      "verified_against_git_tree": false
+    },
+    "shim-parent-h": {
+      "git_blob_sha1": "bbd3c23b98e6c93bd465ef6f0cbba44c5d5e22f5",
+      "path": "shim-parent-h/fribidi.h",
+      "sha256": "054813f488c180990c29e27653f380be823ad522b97536bf0c0f1caa7585ab7a",
+      "size": 2966,
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/71dd8bad4b4e1d328889e1c3f9ac413dd6392d01/src/thirdparty/fribidi-shim/fribidi.h",
+      "verified_against_git_tree": false
+    }
+  },
+  "generator_sha256": "02a0a11ffa03457f01dd960497f78e1e596907b69e8f184f5670c8ffc35fccad",
+  "historical_dependency_cache": {
+    "actual_url": "https://github.com/python-pillow/pillow-depends/archive/main.zip",
+    "known_fallbacks": [
+      "libavif-1.4.2.tar.gz",
+      "harfbuzz-14.2.1.tar.xz",
+      "lcms2-2.19.1.tar.gz",
+      "zstd-1.5.7.tar.gz",
+      "v2.5.4.tar.gz",
+      "2.3.3.tar.gz"
+    ],
+    "locator": "common_utils.sh:249-299; library_builders.sh:55-94; wheels-dependencies.sh ARCHIVE_SDIR/build blocks",
+    "lookup": "fetch_unpack first checks exact archive basename in pillow-depends, then pinned multibuild archives, then downloads URL; no checksum in this path",
+    "multibuild_revision": "4546f4d4820ffd0104b872c3b6187260b3e64edc",
+    "revision": "8aa03253ae251784d8cbee25d783fefde7589a70",
+    "status": "correlated; latest reachable commit dated before build, not a recorded consumed archive digest"
+  },
+  "inputs": [
+    {
+      "path": "aom-tag/receipt.json",
+      "sha256": "f3bfce251fb7502ab0d4d1b17cc40c871921a321d8e91b945185f3d913add422"
+    },
+    {
+      "path": "aom-tag/tag.json",
+      "sha256": "89f92337adcbe98fc6a4ed8cbe9e0345b4fdaccfe774aba416056b481b8815e4"
+    },
+    {
+      "path": "archive-aom/receipt.json",
+      "sha256": "a8f3d2bbf6b663fc688619aad76c835f76fe2f431a16af6adb9ec6c4cb547d22"
+    },
+    {
+      "path": "archive-aom/aom-v3.14.1.tar.gz",
+      "sha256": "b7b620d78759bc28223b1b8efca35b517b38dcf5248302ad09cdc6fafc71584c"
+    },
+    {
+      "path": "archive-avif/receipt.json",
+      "sha256": "90e3bd04e2b4876c26ea344e7027e277ace03bd7a63d243a8189fb1e59baf8f7"
+    },
+    {
+      "path": "archive-avif/libavif-1.4.2.tar.gz",
+      "sha256": "2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d"
+    },
+    {
+      "path": "archive-brotli/receipt.json",
+      "sha256": "a6566488ea12c6b4b2be5195c3b1d8ae4c49afcec6b10a83c8a6aec404bded72"
+    },
+    {
+      "path": "archive-brotli/brotli-1.2.0.tar.gz",
+      "sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec"
+    },
+    {
+      "path": "archive-bzip2/receipt.json",
+      "sha256": "25b8eefdfdb1b5e3c4eb03e7f8149248b96e0df28d53fdd3968fafcdc7894c28"
+    },
+    {
+      "path": "archive-bzip2/bzip2-1.0.8.tar.gz",
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+    },
+    {
+      "path": "archive-dav1d/receipt.json",
+      "sha256": "86e56f4a43d0219aeeb6ddcc61c53f34522ca425fb7b28f5244434a30d74a362"
+    },
+    {
+      "path": "archive-dav1d/dav1d-1.5.3.tar.gz",
+      "sha256": "cbe212b02faf8c6eed5b6d55ef8a6e363aaab83f15112e960701a9c3df813686"
+    },
+    {
+      "path": "archive-freetype/receipt.json",
+      "sha256": "fc7ff63984856e83a123df71160c89621e993f142f7962e3f123aca9b4e151c2"
+    },
+    {
+      "path": "archive-freetype/freetype-2.14.3.tar.gz",
+      "sha256": "e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1"
+    },
+    {
+      "path": "archive-harfbuzz/receipt.json",
+      "sha256": "7499bc8d25c42341625b6a58297676a1c5b03e7355feff7c969e0460fe3ae553"
+    },
+    {
+      "path": "archive-harfbuzz/harfbuzz-14.2.1.tar.xz",
+      "sha256": "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e"
+    },
+    {
+      "path": "archive-jpeg/receipt.json",
+      "sha256": "8313e5e8b95c6e129993c32e27c5be6381ba0b48d7b9ff52a56c4c939e39aa43"
+    },
+    {
+      "path": "archive-jpeg/libjpeg-turbo-3.1.4.1.tar.gz",
+      "sha256": "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022"
+    },
+    {
+      "path": "archive-lcms2/receipt.json",
+      "sha256": "c1b6840c4b73100eaba69815f0185b49006987e44338f222fe5243e297445beb"
+    },
+    {
+      "path": "archive-lcms2/lcms2-2.19.1.tar.gz",
+      "sha256": "bfc54f7bab59fbc921012014a8032e4cba4abd46db47d46b76416a8c0b2815c8"
+    },
+    {
+      "path": "archive-libpng/receipt.json",
+      "sha256": "b000b1cd4110483f69f02eee618f163dfb298de0bf37736c5509d469a2823ffa"
+    },
+    {
+      "path": "archive-libpng/libpng-1.6.58.tar.gz",
+      "sha256": "a9d4df463d36a6e5f9c29bd6f4967312d17e996c1854f3511f833924eb1993cf"
+    },
+    {
+      "path": "archive-libxcb/receipt.json",
+      "sha256": "0a9b999c9e5674fd6ffaffd6f3cc328c1f9ee991aabf233930b5c31c8a597dd0"
+    },
+    {
+      "path": "archive-libxcb/libxcb-1.17.0.tar.gz",
+      "sha256": "2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85"
+    },
+    {
+      "path": "archive-libyuv/receipt.json",
+      "sha256": "f151b69e09a0988cf7de90871766a978fb8661933034878109d0fdd41a90ef40"
+    },
+    {
+      "path": "archive-libyuv/libyuv-644251f.tar.gz",
+      "sha256": "22edd13a6b0a2389ea936e012ac011432b9fdd3e548c2faff65ac731ef55e869"
+    },
+    {
+      "path": "archive-openjpeg/receipt.json",
+      "sha256": "609966d4ceaac7b206cc6b12202e7da13f9368b56795d624856ec3803efeaf17"
+    },
+    {
+      "path": "archive-openjpeg/v2.5.4.tar.gz",
+      "sha256": "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+    },
+    {
+      "path": "archive-tiff/receipt.json",
+      "sha256": "e572d7e3ec503d13b8029b5f922dcea65ba025e6b81c425d6c1f094be75109b7"
+    },
+    {
+      "path": "archive-tiff/tiff-4.7.1.tar.gz",
+      "sha256": "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69"
+    },
+    {
+      "path": "archive-webp/receipt.json",
+      "sha256": "912e8541142ebb57ec94147ed588068a3ab56d1bd0c2c097650f6eeb262c5afc"
+    },
+    {
+      "path": "archive-webp/libwebp-1.6.0.tar.gz",
+      "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564"
+    },
+    {
+      "path": "archive-xau/receipt.json",
+      "sha256": "cf0b59896f8e8f9ee728e0473caf6a9ffcbf07bf7a00cd8ccdd7560a36e2c016"
+    },
+    {
+      "path": "archive-xau/libXau-1.0.12.tar.gz",
+      "sha256": "2402dd938da4d0a332349ab3d3586606175e19cb32cb9fe013c19f1dc922dcee"
+    },
+    {
+      "path": "archive-xcb-proto/receipt.json",
+      "sha256": "fbd66e43b84e435531a3953e8da70f0f2337eca221eea51954b1c8e5f3c637cf"
+    },
+    {
+      "path": "archive-xcb-proto/xcb-proto-1.17.0.tar.gz",
+      "sha256": "392d3c9690f8c8202a68fdb89c16fd55159ab8d65000a6da213f4a1576e97a16"
+    },
+    {
+      "path": "archive-xz/receipt.json",
+      "sha256": "aa5f1385c8f299e1e0f605167620452fc3e0e0447e7eb47221d411978229b13b"
+    },
+    {
+      "path": "archive-xz/xz-5.8.3.tar.gz",
+      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+    },
+    {
+      "path": "archive-zlibng/receipt.json",
+      "sha256": "5a2a8e11c8f92aa4e05603d43f7febe4459efc36035dc6d0f2a4833998f6943f"
+    },
+    {
+      "path": "archive-zlibng/2.3.3.tar.gz",
+      "sha256": "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1"
+    },
+    {
+      "path": "archive-zstd/receipt.json",
+      "sha256": "a11720ad7155fe5d93674382283469dca6c6c8d53b891e6b4f0f9891bef71b46"
+    },
+    {
+      "path": "archive-zstd/zstd-1.5.7.tar.gz",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+    },
+    {
+      "path": "avif-cmake/receipt.json",
+      "sha256": "38ac44dd37016ed86efe7ec5cdca5dfdf8a1a3c595747a52dc0037c882b1d7ca"
+    },
+    {
+      "path": "avif-cmake/CMakeLists.txt",
+      "sha256": "2734969c3a582302df2e09358518ec87b1f4107f86d8e5bc4aced0812b548143"
+    },
+    {
+      "path": "avif-local-aom/receipt.json",
+      "sha256": "7327d42157c99bf12f2ad221c97d30925492a759b481ecbf91a45f5c189d8358"
+    },
+    {
+      "path": "avif-local-aom/LocalAom.cmake",
+      "sha256": "ac10e1e393aaebdc814a422d7ffd38c2edb2e416971020d9c72f3259c929031c"
+    },
+    {
+      "path": "avif-local-dav1d/receipt.json",
+      "sha256": "e13c6c6d8cc7bfac8bfe84f1056a670b6b47177dcb1c46565cec35dce3cac33a"
+    },
+    {
+      "path": "avif-local-dav1d/LocalDav1d.cmake",
+      "sha256": "f9971a87e5fcc74e47305490e442eec7ba187dc0f822d6f0b6838f1811cffd68"
+    },
+    {
+      "path": "avif-local-libyuv/receipt.json",
+      "sha256": "25bfcdb9f707716f17b4da6567ab24b66606b6a7a504f302ed3445acb225f3e3"
+    },
+    {
+      "path": "avif-local-libyuv/LocalLibyuv.cmake",
+      "sha256": "e0bb97e920eaec8442c84ebf99c55a6bfb17ae61228d750a1c135d495aad23df"
+    },
+    {
+      "path": "avif-local-sharpyuv/receipt.json",
+      "sha256": "a40453c30f894a0ab9cffe2060fc1dcefc8fd3e51e281467a02bba8eb605c6d9"
+    },
+    {
+      "path": "avif-local-sharpyuv/LocalLibsharpyuv.cmake",
+      "sha256": "8f1aa9d1299c7cba1e7e93690516a2b902d32ad04d97166d1cdf69424d0ba709"
+    },
+    {
+      "path": "avif-source-tree/receipt.json",
+      "sha256": "d1f541937a39b9c7a4707ac8740cd2546af1e2aec017b12ebf3005b0711b673c"
+    },
+    {
+      "path": "avif-source-tree/tree.json",
+      "sha256": "ec79a53989c1338a513780e4fd89cb999813e5cfd8e534f92fbee44e9f175f1b"
+    },
+    {
+      "path": "avif-tag/receipt.json",
+      "sha256": "0df4cfd780969787d81bcaefbbaa7deca8902166aee68bcb07821470a9a7bc8e"
+    },
+    {
+      "path": "avif-tag/ref.json",
+      "sha256": "2733d6cfa96c203b488d3ede193a8ffeaf3f3961e283f0952ca6221f9a557a23"
+    },
+    {
+      "path": "avif-tag-object/receipt.json",
+      "sha256": "6d2fa991a54156a473566aefca9e433ee8b8c49ef17e3c4418d8262b7095f778"
+    },
+    {
+      "path": "avif-tag-object/tag.json",
+      "sha256": "946ac0527df60ae02cc2c781e025b736c7d300f9bb58a7ab1a51943cadf782d3"
+    },
+    {
+      "path": "canary-linux-wheel/receipt.json",
+      "sha256": "e44bf0646aedf3708c7264e0d62f53185c374144f788e389d7b4c14d5edeca16"
+    },
+    {
+      "path": "dav1d-tag/receipt.json",
+      "sha256": "7423ec237b5de82a1a407914c1cf70e44b3d57573ff451b598ec735d61e22e95"
+    },
+    {
+      "path": "dav1d-tag/tag.json",
+      "sha256": "960773933f785b2798033e2d3453c4987aadf168fd6d3cfdcdc817582b0bf238"
+    },
+    {
+      "path": "depends-history-network/receipt.json",
+      "sha256": "1715a414aa203b0119268051f201d17c491c2ff79d47367eb3a71e8fa16a48fe"
+    },
+    {
+      "path": "depends-history-network/commits.json",
+      "sha256": "050d530e78fba87f63b5a575e7f4745494f4bc3c38066b78bb7d0743ed31e0ca"
+    },
+    {
+      "path": "depends-tree/receipt.json",
+      "sha256": "93559c15da217950c0e6a27406fb94df5fa38d75e67fdf162673c048358b42a4"
+    },
+    {
+      "path": "depends-tree/tree.json",
+      "sha256": "cc317d442a648fc05a89e6cf01f1a01c3662b1ed5e06e63315a37e2ddd952be5"
+    },
+    {
+      "path": "macos-wheel/receipt.json",
+      "sha256": "28cd9051048bea9cd576d8f9d907c39f7289e12264f01fa55d6584677dd1f247"
+    },
+    {
+      "path": "multibuild-builders/receipt.json",
+      "sha256": "57b3f5b6b11403a4cb2ea94597eca0c02536d2814008ee5a0d16e4bd23ebec80"
+    },
+    {
+      "path": "multibuild-builders/library_builders.sh",
+      "sha256": "a84cd0d8186dbdf1ccc54a3bebeeeb83a76a3e6c4d65c74acb7b741107e44f6e"
+    },
+    {
+      "path": "multibuild-common/receipt.json",
+      "sha256": "7d31ad4553465b55fd9f5b3153048879284a6cabcfec12abf9256168f9a25c1a"
+    },
+    {
+      "path": "multibuild-common/common_utils.sh",
+      "sha256": "0e1e1c62ad98d6b192b07702442caa9bce224123a9c8b4bac4f546ee79fd53c4"
+    },
+    {
+      "path": "multibuild-tree/receipt.json",
+      "sha256": "e3f4ab67d2eb322abddb0acfb182a2afb8fb202ca38c7ab4113bd71e09765927"
+    },
+    {
+      "path": "multibuild-tree/tree.json",
+      "sha256": "12513a5e9cc2d4575b796c7dc4f13a213f62ca015797c7b041be90c034666ae4"
+    },
+    {
+      "path": "pillow-tree/receipt.json",
+      "sha256": "23a1a4a46ab99e60cea047b07a7cb287e099de1960f2986df9ab116834198a2e"
+    },
+    {
+      "path": "pillow-tree/tree.json",
+      "sha256": "0dcfd9f3bf3f0edbaf23138d6eac1b61c4531a4c1a8098615b08979292e2303b"
+    },
+    {
+      "path": "sbom-history/receipt.json",
+      "sha256": "974d221e1c194bcfabe4abb9fa181c38650d31828a213afaa9653313d9eac332"
+    },
+    {
+      "path": "sbom-history/commits.json",
+      "sha256": "e84e5a64a058978b5bda415cdaee5b09d6466c4999064ceac06af587da85c739"
+    },
+    {
+      "path": "shim-clarification/receipt.json",
+      "sha256": "37f6beb2b9d94d181610ddc6f318d70549e24e3c110923be19f047b35eabad67"
+    },
+    {
+      "path": "shim-clarification/pull.json",
+      "sha256": "7f0df4e37652e176d76930b46bda172f00aaeef9570cb23727d6ada16a93a4b7"
+    },
+    {
+      "path": "shim-clarification-comments/receipt.json",
+      "sha256": "43f41dc7af6cfe42d54290f318a4ec9d694e28bf560501f3eb93f848f2584298"
+    },
+    {
+      "path": "shim-clarification-comments/comments.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "shim-clarification-files/receipt.json",
+      "sha256": "590f275c38e21ec5725396b732251a8d1c51de40a20e1b561c40a91154b19a37"
+    },
+    {
+      "path": "shim-clarification-files/files.json",
+      "sha256": "b380e5bf5171d1cf2be2ac69a230f2031c40f1cd71cdadc28d0103e48c6b1188"
+    },
+    {
+      "path": "shim-clarification-release-note/receipt.json",
+      "sha256": "93152afd0f447fb69737fec6ccb2d28c0dfda1e18c3fe4ccf975e9ddfd157514"
+    },
+    {
+      "path": "shim-clarification-release-note/release-note.rst",
+      "sha256": "03032e8cfbeaad4607da7560d0be02d7932380a17dd942b94cf9e1def3477be9"
+    },
+    {
+      "path": "shim-clarified-c/receipt.json",
+      "sha256": "e828c722064c425a50e4d1472d133f33363c2ff96868812c7a12a7476e2f0e6e"
+    },
+    {
+      "path": "shim-clarified-c/fribidi.c",
+      "sha256": "1237c1af420466696635bcbcf5a7738b4662872dae7066df9df28c2e2f8603ea"
+    },
+    {
+      "path": "shim-clarified-h/receipt.json",
+      "sha256": "799182617850050376358106a1cc58a38587e9efa6a8998116c7cdafb7805285"
+    },
+    {
+      "path": "shim-clarified-h/fribidi.h",
+      "sha256": "cb6be31da98e0286167782282766a33bef187b53b00949cd7ef7b7a566a677f6"
+    },
+    {
+      "path": "shim-history/receipt.json",
+      "sha256": "d01c3d91dba54af5bf40ff93b278e7e7d8bc73e6a31a7968fd5514b8bfd0b758"
+    },
+    {
+      "path": "shim-history/commits.json",
+      "sha256": "02c84f0796df35498e8d55ce463155e9c541ca360266b4957805a0b507889e0e"
+    },
+    {
+      "path": "shim-original-commit/receipt.json",
+      "sha256": "64c364ccfa9a9d9b2c53a2a87e1508cad577841c2006edaf2daee3a83c7dd32e"
+    },
+    {
+      "path": "shim-original-commit/commit.json",
+      "sha256": "3c246caed49284df0eeb5c0c7bcd4cf7dc05d46e2cb9e46e285dbf16f453d61c"
+    },
+    {
+      "path": "shim-parent-c/receipt.json",
+      "sha256": "c5ba00068a73ff48ad35a38664cc4b4e4b4ff1ff7b35bf916ecc3410852a8caf"
+    },
+    {
+      "path": "shim-parent-c/fribidi.c",
+      "sha256": "27e40f7d021b1207a503972d8f3a3612e3439ec0c4c1019652e61c6068644100"
+    },
+    {
+      "path": "shim-parent-h/receipt.json",
+      "sha256": "10646c90b7fd5734b3eceb92b7f691570b4654e4a8d9fd531515a09232025ba4"
+    },
+    {
+      "path": "shim-parent-h/fribidi.h",
+      "sha256": "054813f488c180990c29e27653f380be823ad522b97536bf0c0f1caa7585ab7a"
+    },
+    {
+      "path": "source-brotli/receipt.json",
+      "sha256": "b24b73fbe093d5fe5bbbea8f12cbff9478c7c2913cd3fb25024ff5b75380c664"
+    },
+    {
+      "path": "retained/pypi/pillow-12.3.0.json",
+      "sha256": "63159d6013cf20f98ff9caeb8b0b210b7f5877975587f4265397ffb0fd8c72a0"
+    },
+    {
+      "path": "retained/pillow-12.3.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "f7401aebd7f581d7f83a439d87d474999317ee099218e5ad25d125290990ba65"
+    },
+    {
+      "path": "retained/linux-arm64-candidate-audit.json",
+      "sha256": "60b17b95b157d402d04be9be7ab58addfd8782ca5dc2c16f36f6d18f07f714d6"
+    },
+    {
+      "path": "retained/pillow-12.3.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "d69141514cc30b774ceea5e3ed3a6635c8d8a96edf664689b890f4089111fb35"
+    },
+    {
+      "path": "retained/macos-arm64-candidate-audit.json",
+      "sha256": "f33c3c6acd1b9153f5e6cb69ef19162e019d8fdb002b73c2b5589a06cf577ff3"
+    },
+    {
+      "path": "retained/sources/pillow.json",
+      "sha256": "e6a2681fb11623b674b8354a1ce4404348a97358f09447ec963347769dc4de22"
+    },
+    {
+      "path": "pillow-sdist/src/thirdparty/fribidi-shim/fribidi.c",
+      "sha256": "7e8cfa78dcd21cebeb0ad91c0cd23e0dba6496c0fbd66e1ec3d25c5b1b365d11"
+    },
+    {
+      "path": "pillow-sdist/src/thirdparty/pythoncapi_compat.h",
+      "sha256": "97b0e62657965bd01a783b93422a6f7138d64c48546657feacc218ec8319ee0b"
+    },
+    {
+      "path": "pillow-sdist/src/thirdparty/raqm/raqm.c",
+      "sha256": "5549e7458674077ca4794033ade277910ba0ad6989651787eba1a8b5513a9f9d"
+    },
+    {
+      "path": "pillow-release/.github/workflows/wheels.yml",
+      "sha256": "d4c6e27c23a6df75fdbbd4a9548093f57afec21d0c30cf2ea86812d803798e91"
+    },
+    {
+      "path": "pillow-release/.github/workflows/wheels-dependencies.sh",
+      "sha256": "62c923ff840790cb4f6e27c96437a7541124a5aee3445f29136358bffd988f8a"
+    },
+    {
+      "path": "pillow-release/.github/dependencies.json",
+      "sha256": "8366ffa27ce82527124bd471c0181c2670595d37e3a80ddccaf2868c4fdb01a6"
+    },
+    {
+      "path": "pillow-release/.github/generate-sbom.py",
+      "sha256": "70441f3114a3514f17dbc2b085482e14994cfe4eee910b1095aae9f0d9898e27"
+    },
+    {
+      "path": "pillow-release/.github/embed-sbom.py",
+      "sha256": "e7a515b51ce84491b6bd3f2ba1a88c2d7c1ccc5a11aa0419443cd7e1c9d59de0"
+    },
+    {
+      "path": "pillow-sdist/pyproject.toml",
+      "sha256": "05cc5da41429246aab480eb186717819d735e68f05cbba9b352cb4a2df90a69c"
+    },
+    {
+      "path": "pillow-sdist/setup.py",
+      "sha256": "9d85d71d62769373d6fcedf35daea8f898724c1a3a7575c053e7f1f939b4bb52"
+    }
+  ],
+  "issue": 1457,
+  "libavif_static_recipe": {
+    "components": [
+      {
+        "license_expression": "BSD-2-Clause AND LicenseRef-AOM-Patent-License",
+        "name": "AOM",
+        "revision_or_tag": "v3.14.1",
+        "settings": [
+          "static target",
+          "AV1 decoder disabled",
+          "AV1 encoder enabled",
+          "high-bit-depth encoding disabled",
+          "tests/tools/examples/webm-io disabled"
+        ]
+      },
+      {
+        "license_expression": "BSD-2-Clause",
+        "name": "dav1d",
+        "revision_or_tag": "1.5.3",
+        "settings": [
+          "default-library=static",
+          "ASM enabled",
+          "tools/examples/tests disabled"
+        ]
+      },
+      {
+        "license_expression": "BSD-3-Clause AND LicenseRef-libyuv-Patent-Grant",
+        "name": "libyuv",
+        "revision_or_tag": "644251f252a84bf8ce91ff0aca86a9b16b069ab8",
+        "settings": [
+          "static yuv target",
+          "JPEG dependency disabled"
+        ]
+      },
+      {
+        "license_expression": "BSD-3-Clause AND LicenseRef-WebM-Patent-Grant",
+        "name": "libsharpyuv",
+        "revision_or_tag": "v1.6.0",
+        "settings": [
+          "static sharpyuv target from libwebp",
+          "webp tools/extras disabled"
+        ]
+      }
+    ],
+    "revision": "c5240fc79fe5c2407e10afd35f5505ef6333ea49",
+    "source_version": "1.4.2",
+    "status": "verified recipe; binary strings and missing dynamic codec dependencies corroborate incorporation; exact linked source-object closure unresolved",
+    "upstream_sbom_limit": "Pillow's generic SBOM omits these nested codec entries and includes optional unsupported libraries; it is not an exact linker inventory."
+  },
+  "native_inventory_verifier_sha256": "823c76ab4d6ea269b72a9d50832a24efd4693b3a8b91aa844dd203c74d970570",
+  "package": "Pillow",
+  "profiles": {
+    "linux-arm64": {
+      "binding_status": "verified: native hashes equal scientifically tested retained candidate records",
+      "marker_limit": "Positive strings corroborate linked components; missing strings are not absence proof.",
+      "native_count": 26,
+      "native_members_verified": [
+        {
+          "defined_symbol_count": 42,
+          "links": [
+            "libavif-f796425e.so.16.4.2",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_avif.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "591f22836e87e0c244371343929da7c7addf72897de9bbbec3e1675ca006ca49"
+        },
+        {
+          "defined_symbol_count": 993,
+          "links": [
+            "libtiff-fb36a6b9.so.6.2.0",
+            "libjpeg-f7df23c0.so.62.4.0",
+            "libopenjp2-0ec72a70.so.2.5.4",
+            "libz.so.1",
+            "libxcb-d77ff8de.so.1.1.0",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imaging.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "646f093143dbe5864b2ac39fe98a1c0f42726afe8862678792feadbeca0d2af3"
+        },
+        {
+          "defined_symbol_count": 96,
+          "links": [
+            "liblcms2-ba35981c.so.2.0.19",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imagingcms.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "819378555e4e18136a0ca8d496aac9840611db4b18736e4bd06431c1bb80864c"
+        },
+        {
+          "defined_symbol_count": 106,
+          "links": [
+            "libfreetype-c6d69da6.so.6.20.6",
+            "libharfbuzz-905f7917.so.0.61421.0",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imagingft.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {
+            "fribidi_get_par_embedding_levels": [
+              "fribidi_get_par_embedding_levels",
+              "fribidi_get_par_embedding_levels_ex",
+              "fribidi_get_par_embedding_levels_ex_compat"
+            ],
+            "load_fribidi": [
+              "load_fribidi"
+            ],
+            "raqm_create": [
+              "raqm_create"
+            ]
+          },
+          "positive_string_markers": {
+            "fribidi_get_par_embedding_levels": 8,
+            "load_fribidi": 2,
+            "raqm_create": 5
+          },
+          "sha256": "570109a4cd530e65b19ce7f8ebf3249aafd4d8918fc952bad0a4b3c1ccda49b4"
+        },
+        {
+          "defined_symbol_count": 69,
+          "links": [
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imagingmath.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "428e078524ad3e7f3172e3cbdea06b44067ca2386dd6ef4a1e4953ea64a1e08c"
+        },
+        {
+          "defined_symbol_count": 29,
+          "links": [
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imagingmorph.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "55839c73c367f143b5bde1b9d4e765f71d697c69c6e703129041afb5dd6ba1ca"
+        },
+        {
+          "defined_symbol_count": 40,
+          "links": [
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_imagingtk.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "5fda0a348416da6cd38ede300a63a182d9f1f44a9863e5c8ff0fbf19c379693c"
+        },
+        {
+          "defined_symbol_count": 57,
+          "links": [
+            "libwebp-bac0fc6b.so.7.2.0",
+            "libwebpmux-fec2c160.so.3.1.2",
+            "libwebpdemux-b0a60f8c.so.2.0.17",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "PIL/_webp.cpython-313-aarch64-linux-gnu.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "a03dcb56d63e1650ee3190a319d1b6dc0e8418ecae911771c9a1c7056f21f6ef"
+        },
+        {
+          "defined_symbol_count": 15,
+          "links": [
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "path": "pillow.libs/libXau-7926f62a.so.6.0.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "c7088cf9b8e8043b951c8cdcef1c2a1707d7952546e8d142545d5db5abd5a92b"
+        },
+        {
+          "defined_symbol_count": 126,
+          "links": [
+            "libdl.so.2",
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libavif-f796425e.so.16.4.2",
+          "positive_defined_symbol_markers": {
+            "SharpYuv": [
+              "SharpYuvComputeConversionMatrix",
+              "SharpYuvConvert",
+              "SharpYuvConvertWithOptions",
+              "SharpYuvGetConversionMatrix",
+              "SharpYuvGetVersion",
+              "SharpYuvInit",
+              "SharpYuvOptionsInitInternal"
+            ],
+            "dav1d": [
+              "dav1d_apply_grain",
+              "dav1d_close",
+              "dav1d_data_create",
+              "dav1d_data_props_unref",
+              "dav1d_data_unref",
+              "dav1d_data_wrap",
+              "dav1d_data_wrap_user_data",
+              "dav1d_default_settings",
+              "dav1d_flush",
+              "dav1d_get_decode_error_data_props",
+              "dav1d_get_event_flags",
+              "dav1d_get_frame_delay",
+              "dav1d_get_picture",
+              "dav1d_open",
+              "dav1d_parse_sequence_header",
+              "dav1d_picture_unref",
+              "dav1d_send_data",
+              "dav1d_set_cpu_flags_mask",
+              "dav1d_version",
+              "dav1d_version_api"
+            ]
+          },
+          "positive_string_markers": {
+            "1.5.3": 1,
+            "3.14.1": 1,
+            "SharpYuv": 7,
+            "aom_codec": 9,
+            "dav1d": 21
+          },
+          "sha256": "b41a92bcf1ce37bae4067e74a683c3833ff668e38609954a71e3eb1164a5a48d"
+        },
+        {
+          "defined_symbol_count": 11,
+          "links": [
+            "libm.so.6",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libbrotlicommon-f79e5820.so.1.2.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "4fdb2876b5b6ff2aa5068e33fcb3cfe031f76b3a2863e7070e2268ca7278e8e0"
+        },
+        {
+          "defined_symbol_count": 14,
+          "links": [
+            "libm.so.6",
+            "libbrotlicommon-f79e5820.so.1.2.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libbrotlidec-53ab751a.so.1.2.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "209889d4e37718e8c2dc21d446a0ae8b7c21bd44ef5dd88a22854c81e912b4f6"
+        },
+        {
+          "defined_symbol_count": 2605,
+          "links": [
+            "libpng16-5a20c924.so.16.58.0",
+            "libz.so.1",
+            "libm.so.6",
+            "libdl.so.2",
+            "libbrotlidec-53ab751a.so.1.2.0",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libfreetype-c6d69da6.so.6.20.6",
+          "positive_defined_symbol_markers": {
+            "BZ2_bzDecompress": [
+              "BZ2_bzDecompress",
+              "BZ2_bzDecompressEnd",
+              "BZ2_bzDecompressInit"
+            ]
+          },
+          "positive_string_markers": {
+            "BZ2_bzDecompress": 6
+          },
+          "sha256": "f6f00e7b1e0219e3562f6bbc85184a5237e59b7ee9acd731ed3a5d9f9cfbd301"
+        },
+        {
+          "defined_symbol_count": 545,
+          "links": [
+            "libm.so.6",
+            "libfreetype-c6d69da6.so.6.20.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libharfbuzz-905f7917.so.0.61421.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "82dac4dd891dce97aa695d920ae66da99af7a3ee5559197f49484292bd47aca8"
+        },
+        {
+          "defined_symbol_count": 193,
+          "links": [
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libjpeg-f7df23c0.so.62.4.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "543efcabfed7699011cd724e1631429a711e780a011885a68a25fe8078861d5d"
+        },
+        {
+          "defined_symbol_count": 382,
+          "links": [
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/liblcms2-ba35981c.so.2.0.19",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "0d603bc4fb45bcba0de351ce737446d15f16902794f576f0bdaa3de2fbdb7168"
+        },
+        {
+          "defined_symbol_count": 121,
+          "links": [
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/liblzma-d6711707.so.5.8.3",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "e75533349dd5aafd624f883fef265be5f8bebbd51bd9cd72ae645f3f1a17fabb"
+        },
+        {
+          "defined_symbol_count": 260,
+          "links": [
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libopenjp2-0ec72a70.so.2.5.4",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "2b64551d10c8475dbde5ae9be1baa2055efe55de3b5c12a41567e28354960caf"
+        },
+        {
+          "defined_symbol_count": 257,
+          "links": [
+            "libz.so.1",
+            "libm.so.6",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libpng16-5a20c924.so.16.58.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "2c9b85d06704c3cbe603fa13f9a754de50651b49d42d76eb32ab0806cce56ce1"
+        },
+        {
+          "defined_symbol_count": 7,
+          "links": [
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libsharpyuv-5dac68d0.so.0.1.2",
+          "positive_defined_symbol_markers": {
+            "SharpYuv": [
+              "SharpYuvComputeConversionMatrix",
+              "SharpYuvConvert",
+              "SharpYuvConvertWithOptions",
+              "SharpYuvGetConversionMatrix",
+              "SharpYuvGetVersion",
+              "SharpYuvInit",
+              "SharpYuvOptionsInitInternal"
+            ]
+          },
+          "positive_string_markers": {
+            "SharpYuv": 7
+          },
+          "sha256": "e9540bde3bef3280f8a1154b238c3aa839d6530b8b95a14bc42f3dbe68632e82"
+        },
+        {
+          "defined_symbol_count": 203,
+          "links": [
+            "libzstd-a93d6be8.so.1.5.7",
+            "liblzma-d6711707.so.5.8.3",
+            "libjpeg-f7df23c0.so.62.4.0",
+            "libz.so.1",
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libtiff-fb36a6b9.so.6.2.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "73d459525e34ce575e0ab576672feb5f67c67a9780fad642adc3ab63b39d3ca5"
+        },
+        {
+          "defined_symbol_count": 86,
+          "links": [
+            "libsharpyuv-5dac68d0.so.0.1.2",
+            "libm.so.6",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libwebp-bac0fc6b.so.7.2.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {
+            "SharpYuv": 3
+          },
+          "sha256": "2e20402cfbe7a8acc8dc2bc4b8a35f76c8fb62c84604b2ecb20ce13410512e3e"
+        },
+        {
+          "defined_symbol_count": 20,
+          "links": [
+            "libwebp-bac0fc6b.so.7.2.0",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libwebpdemux-b0a60f8c.so.2.0.17",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "dcce264eb0bf39314bad39a92840acfed22fb968262486a383b86b1e380b1832"
+        },
+        {
+          "defined_symbol_count": 27,
+          "links": [
+            "libm.so.6",
+            "libwebp-bac0fc6b.so.7.2.0",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libwebpmux-fec2c160.so.3.1.2",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "59d54ac689699db0a859c62e2b6e8a2b5672df8f67c38030a52f66a0b4fd8116"
+        },
+        {
+          "defined_symbol_count": 683,
+          "links": [
+            "libXau-7926f62a.so.6.0.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libxcb-d77ff8de.so.1.1.0",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "451478f6c0feb09e1637bde9e5f670f342b5299e68c2f8848f6cf3ae964c431d"
+        },
+        {
+          "defined_symbol_count": 187,
+          "links": [
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "path": "pillow.libs/libzstd-a93d6be8.so.1.5.7",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "1e08e46977ddc422e2e055e7d009ae36159cf762d2762a45a4599869007c13f9"
+        }
+      ],
+      "notice": {
+        "bytes": 70307,
+        "path": "pillow-12.3.0.dist-info/licenses/LICENSE",
+        "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+      },
+      "publisher_sbom": {
+        "path": "pillow-12.3.0.dist-info/sboms/pillow-12.3.0.cdx.json",
+        "sha256": "40fa909b0f23405a7b97a6d91671a639a40acea7671b04387da22ba3e9fca50a"
+      },
+      "sha256": "f7401aebd7f581d7f83a439d87d474999317ee099218e5ad25d125290990ba65",
+      "url": "https://files.pythonhosted.org/packages/1f/01/e18aff37cb0b4aac47ac90f016d347a49aca667ef97f190b06ac2aabc928/pillow-12.3.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel": "pillow-12.3.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    "macos-arm64": {
+      "binding_status": "verified: native hashes equal scientifically tested retained candidate records",
+      "marker_limit": "Positive strings corroborate linked components; missing strings are not absence proof.",
+      "native_count": 26,
+      "native_members_verified": [
+        {
+          "defined_symbol_count": 48,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imagingmath.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "3f297b3b30911b3e1498af5d954ad0f46cf8e5718646096ec5803ff0a35f8003"
+        },
+        {
+          "defined_symbol_count": 898,
+          "links": [
+            "@loader_path/.dylibs/libtiff.6.dylib (compatibility version 9.0.0, current version 9.0.0)",
+            "@loader_path/.dylibs/libjpeg.62.4.0.dylib (compatibility version 62.0.0, current version 62.4.0)",
+            "@loader_path/.dylibs/libopenjp2.2.5.4.dylib (compatibility version 7.0.0, current version 2.5.4)",
+            "@loader_path/.dylibs/libz.1.3.1.zlib-ng.dylib (compatibility version 1.0.0, current version 1.3.1)",
+            "@loader_path/.dylibs/libxcb.1.1.0.dylib (compatibility version 3.0.0, current version 3.0.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imaging.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "e01c11b87293f9b61d312908680e6fd5f957cf5e48ff2bc7815d3295dd8f513a"
+        },
+        {
+          "defined_symbol_count": 34,
+          "links": [
+            "@loader_path/.dylibs/libwebp.7.dylib (compatibility version 10.0.0, current version 10.0.0)",
+            "@loader_path/.dylibs/libwebpmux.3.dylib (compatibility version 5.0.0, current version 5.2.0)",
+            "@loader_path/.dylibs/libwebpdemux.2.dylib (compatibility version 3.0.0, current version 3.17.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_webp.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "a2d25ba5c8acb7f4c56b132c7eb4e703d0226aeb7cc5944c6ad8c5f1048a9f00"
+        },
+        {
+          "defined_symbol_count": 74,
+          "links": [
+            "@loader_path/.dylibs/liblcms2.2.dylib (compatibility version 3.0.0, current version 3.19.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imagingcms.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "a67a619d00bc144bd5513bfa50d807b06480c13e1d25af55abaaaa522027e37d"
+        },
+        {
+          "defined_symbol_count": 80,
+          "links": [
+            "@loader_path/.dylibs/libfreetype.6.dylib (compatibility version 27.0.0, current version 27.6.0)",
+            "@loader_path/.dylibs/libharfbuzz.0.dylib (compatibility version 61421.0.0, current version 61421.0.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imagingft.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {
+            "fribidi_get_par_embedding_levels": [
+              "_fribidi_get_par_embedding_levels",
+              "_fribidi_get_par_embedding_levels_ex",
+              "_fribidi_get_par_embedding_levels_ex_compat"
+            ],
+            "load_fribidi": [
+              "_load_fribidi"
+            ],
+            "raqm_create": [
+              "_raqm_create"
+            ]
+          },
+          "positive_string_markers": {
+            "fribidi_get_par_embedding_levels": 5,
+            "load_fribidi": 1,
+            "raqm_create": 2
+          },
+          "sha256": "9046ddcdffcb33a852975f3afb6fe0de132685472950734189e132baa2c928d3"
+        },
+        {
+          "defined_symbol_count": 8,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imagingmorph.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "4e8c1067959e0a74e09704a6ca603b74c277cb7d52f420dcc95ed2c8a3964523"
+        },
+        {
+          "defined_symbol_count": 13,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_imagingtk.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "ce1fb1f0ba9bd63ca5afdfd84113610b54eb5202ab6cce77eb19efb636bfb3a3"
+        },
+        {
+          "defined_symbol_count": 22,
+          "links": [
+            "@loader_path/.dylibs/libavif.16.4.2.dylib (compatibility version 16.0.0, current version 16.4.2)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/_avif.cpython-313-darwin.so",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "440a31bf562ca77ff7975069beda01a5ac15ad90b521c50adcde17f73ff21062"
+        },
+        {
+          "defined_symbol_count": 19,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libbrotlicommon.1.2.0.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "3f4843c17f3cccc986279a4c9ac8a11dc3077c412fd856d1bad8231bf027a25f"
+        },
+        {
+          "defined_symbol_count": 53,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+            "@loader_path/libbrotlicommon.1.2.0.dylib (compatibility version 1.0.0, current version 1.2.0)"
+          ],
+          "path": "PIL/.dylibs/libbrotlidec.1.2.0.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "351fa4a2f4faed4147dfead81a8b0f5500ada31db64f74c8368bc1ab894f0dd1"
+        },
+        {
+          "defined_symbol_count": 1295,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/liblcms2.2.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "6c472f0956c937e85747a4f7c5987dec7c54a6c807006f50fe2e1df1e82ec5e5"
+        },
+        {
+          "defined_symbol_count": 563,
+          "links": [
+            "@loader_path/libz.1.3.1.zlib-ng.dylib (compatibility version 1.0.0, current version 1.3.1)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libpng16.16.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "92d120e199c0981bc26d71af66450cb1fc4f0764ce3ceb18369881e6e1c5861c"
+        },
+        {
+          "defined_symbol_count": 1018,
+          "links": [
+            "@loader_path/libXau.6.dylib (compatibility version 7.0.0, current version 7.0.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libxcb.1.1.0.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "d7929b6650537224be0161cee998a0bf44f6d05b547ca86cbfbf6e93368726fd"
+        },
+        {
+          "defined_symbol_count": 563,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libjpeg.62.4.0.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "cf7c4e5c2d2c007fc51afcb95b649415cfe0bc4d7137ace897a6eff6550fa967"
+        },
+        {
+          "defined_symbol_count": 2419,
+          "links": [
+            "/usr/lib/libbz2.1.0.dylib (compatibility version 1.0.0, current version 1.0.8)",
+            "@loader_path/libpng16.16.dylib (compatibility version 75.0.0, current version 75.0.0)",
+            "@loader_path/libz.1.3.1.zlib-ng.dylib (compatibility version 1.0.0, current version 1.3.1)",
+            "@loader_path/libbrotlidec.1.2.0.dylib (compatibility version 1.0.0, current version 1.2.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libfreetype.6.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {
+            "BZ2_bzDecompress": 6
+          },
+          "sha256": "996f9be86f5cee9a44924dba75e3db7ad8a1e83ec1695505c60d314f269b6109"
+        },
+        {
+          "defined_symbol_count": 5526,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+            "@loader_path/libfreetype.6.dylib (compatibility version 27.0.0, current version 27.6.0)"
+          ],
+          "path": "PIL/.dylibs/libharfbuzz.0.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "7e6800c210dcc2b6faa1e05ef42d1d4fdd0bb0dc88cd4640c7cd86ac715c51fd"
+        },
+        {
+          "defined_symbol_count": 31,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libsharpyuv.0.dylib",
+          "positive_defined_symbol_markers": {
+            "SharpYuv": [
+              "_InitSharpYuvNEON",
+              "_InitSharpYuvSSE2",
+              "_SharpYuvComputeConversionMatrix",
+              "_SharpYuvConvert",
+              "_SharpYuvConvertWithOptions",
+              "_SharpYuvFilterRow",
+              "_SharpYuvFilterRow_NEON",
+              "_SharpYuvGammaToLinear",
+              "_SharpYuvGetCPUInfo",
+              "_SharpYuvGetConversionMatrix",
+              "_SharpYuvGetVersion",
+              "_SharpYuvInit",
+              "_SharpYuvInitDsp",
+              "_SharpYuvInitGammaTables",
+              "_SharpYuvLinearToGamma",
+              "_SharpYuvOptionsInitInternal",
+              "_SharpYuvUpdateRGB",
+              "_SharpYuvUpdateRGB_NEON",
+              "_SharpYuvUpdateY",
+              "_SharpYuvUpdateY_NEON"
+            ]
+          },
+          "positive_string_markers": {
+            "SharpYuv": 21
+          },
+          "sha256": "6b2d464413fc35783c79936f1e6be631585448a37765cf79c238be2ea5e5505b"
+        },
+        {
+          "defined_symbol_count": 675,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libopenjp2.2.5.4.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "ad0cb293fe3da9efcd8e3c5128c37e012d5abc88289f43c2721020e9cf408bdd"
+        },
+        {
+          "defined_symbol_count": 126,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libavif.16.4.2.dylib",
+          "positive_defined_symbol_markers": {
+            "SharpYuv": [
+              "_SharpYuvComputeConversionMatrix",
+              "_SharpYuvConvert",
+              "_SharpYuvConvertWithOptions",
+              "_SharpYuvGetConversionMatrix",
+              "_SharpYuvGetVersion",
+              "_SharpYuvInit",
+              "_SharpYuvOptionsInitInternal"
+            ],
+            "dav1d": [
+              "_dav1d_apply_grain",
+              "_dav1d_close",
+              "_dav1d_data_create",
+              "_dav1d_data_props_unref",
+              "_dav1d_data_unref",
+              "_dav1d_data_wrap",
+              "_dav1d_data_wrap_user_data",
+              "_dav1d_default_settings",
+              "_dav1d_flush",
+              "_dav1d_get_decode_error_data_props",
+              "_dav1d_get_event_flags",
+              "_dav1d_get_frame_delay",
+              "_dav1d_get_picture",
+              "_dav1d_open",
+              "_dav1d_parse_sequence_header",
+              "_dav1d_picture_unref",
+              "_dav1d_send_data",
+              "_dav1d_set_cpu_flags_mask",
+              "_dav1d_version",
+              "_dav1d_version_api"
+            ]
+          },
+          "positive_string_markers": {
+            "1.5.3": 1,
+            "3.14.1": 2,
+            "SharpYuv": 8,
+            "aom_codec": 10,
+            "dav1d": 22
+          },
+          "sha256": "ee0124cb07fb6419ed743cf9658b25211f7cc87d9081ad3e9416100db02c3c09"
+        },
+        {
+          "defined_symbol_count": 229,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libz.1.3.1.zlib-ng.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "39ffbe6a87460a579cf414c3ee668e449b32c2cdc2cc0b64921d53fd59cb56ed"
+        },
+        {
+          "defined_symbol_count": 851,
+          "links": [
+            "@loader_path/libsharpyuv.0.dylib (compatibility version 2.0.0, current version 2.2.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libwebp.7.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {
+            "SharpYuv": 6
+          },
+          "sha256": "0a2ba0179e6bcc1bccc1a88c38b7d8efd0302d45a1bfc1eb4cf1f1f03ede73f0"
+        },
+        {
+          "defined_symbol_count": 17,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libXau.6.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "002a604dc76919d6606c610be703a6547d78dd0f401639c9e95e5a79227190bf"
+        },
+        {
+          "defined_symbol_count": 76,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+            "@loader_path/libwebp.7.dylib (compatibility version 10.0.0, current version 10.0.0)"
+          ],
+          "path": "PIL/.dylibs/libwebpmux.3.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "f9c291035190c3af29494ce9fb62987c25ee78c4365c92c323ccc5ec8740143d"
+        },
+        {
+          "defined_symbol_count": 31,
+          "links": [
+            "@loader_path/libwebp.7.dylib (compatibility version 10.0.0, current version 10.0.0)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libwebpdemux.2.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "f5ec6b6750ee91ff032ba62b18afc5f37c7bc842bfc9b2d325df41bc656ea066"
+        },
+        {
+          "defined_symbol_count": 531,
+          "links": [
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/liblzma.5.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "a978dfb290d948f53867b6e3915fff71800062c770f176419391ccc95defd53b"
+        },
+        {
+          "defined_symbol_count": 1115,
+          "links": [
+            "@loader_path/liblzma.5.dylib (compatibility version 14.0.0, current version 14.3.0)",
+            "@loader_path/libjpeg.62.4.0.dylib (compatibility version 62.0.0, current version 62.4.0)",
+            "@loader_path/libz.1.3.1.zlib-ng.dylib (compatibility version 1.0.0, current version 1.3.1)",
+            "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+          ],
+          "path": "PIL/.dylibs/libtiff.6.dylib",
+          "positive_defined_symbol_markers": {},
+          "positive_string_markers": {},
+          "sha256": "e8988717b7470394a47d5ccd343130796b24ee70b6d885d3818e0e0b53238be1"
+        }
+      ],
+      "notice": {
+        "bytes": 70307,
+        "path": "pillow-12.3.0.dist-info/licenses/LICENSE",
+        "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+      },
+      "publisher_sbom": {
+        "path": "pillow-12.3.0.dist-info/sboms/pillow-12.3.0.cdx.json",
+        "sha256": "40fa909b0f23405a7b97a6d91671a639a40acea7671b04387da22ba3e9fca50a"
+      },
+      "sha256": "d69141514cc30b774ceea5e3ed3a6635c8d8a96edf664689b890f4089111fb35",
+      "url": "https://files.pythonhosted.org/packages/10/76/8803c13605b763d33d156c4678fc77f8443389c0c51c8aef707bb02015f4/pillow-12.3.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel": "pillow-12.3.0-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  },
+  "release_recipes": {
+    ".github/dependencies.json": {
+      "git_blob_sha1": "cc6e74fbac5f96fe795f653aa107bff4d9554c32",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "8366ffa27ce82527124bd471c0181c2670595d37e3a80ddccaf2868c4fdb01a6",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/.github/dependencies.json"
+    },
+    ".github/embed-sbom.py": {
+      "git_blob_sha1": "64c4b4b124d774739cce4ef7a256f352c551cfd9",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "e7a515b51ce84491b6bd3f2ba1a88c2d7c1ccc5a11aa0419443cd7e1c9d59de0",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/.github/embed-sbom.py"
+    },
+    ".github/generate-sbom.py": {
+      "git_blob_sha1": "e0324d1429e3bedec3f03accfb8afeb3890ffb41",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "70441f3114a3514f17dbc2b085482e14994cfe4eee910b1095aae9f0d9898e27",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/.github/generate-sbom.py"
+    },
+    ".github/workflows/wheels-dependencies.sh": {
+      "git_blob_sha1": "8f47b3dea6ab2e2876744aeaf6bf9b26dc6f282c",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "62c923ff840790cb4f6e27c96437a7541124a5aee3445f29136358bffd988f8a",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/.github/workflows/wheels-dependencies.sh"
+    },
+    ".github/workflows/wheels.yml": {
+      "git_blob_sha1": "f3c44f1f5178035bdc2a2eafe368f1da0a9cba97",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "d4c6e27c23a6df75fdbbd4a9548093f57afec21d0c30cf2ea86812d803798e91",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/.github/workflows/wheels.yml"
+    },
+    "pyproject.toml": {
+      "git_blob_sha1": "a2366e717ff315e0bf1ea85f3a50ee35a8b308f7",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "05cc5da41429246aab480eb186717819d735e68f05cbba9b352cb4a2df90a69c",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/pyproject.toml"
+    },
+    "setup.py": {
+      "git_blob_sha1": "f015a03ac83289d304679d0e3a997235c29637c4",
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "9d85d71d62769373d6fcedf35daea8f898724c1a3a7575c053e7f1f939b4bb52",
+      "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/setup.py"
+    }
+  },
+  "schema": "mga-incorporation-package-v1",
+  "scope": "retained scientifically tested cp313 ARM64 Linux and macOS candidate wheels",
+  "shim_license_resolution": {
+    "comparisons": [
+      {
+        "clarification_change": "leading license comment only relative to PR base",
+        "clarification_parent_sha256": "27e40f7d021b1207a503972d8f3a3612e3439ec0c4c1019652e61c6068644100",
+        "clarified_sha256": "1237c1af420466696635bcbcf5a7738b4662872dae7066df9df28c2e2f8603ea",
+        "file": "fribidi.c",
+        "intervening_change": "October source additionally loads/declares fribidi_get_par_direction; no equivalence to the July implementation is claimed",
+        "original_body_equal_to_october_parent": false,
+        "original_sha256": "7e8cfa78dcd21cebeb0ad91c0cd23e0dba6496c0fbd66e1ec3d25c5b1b365d11"
+      },
+      {
+        "clarification_change": "leading license comment only relative to PR base",
+        "clarification_parent_sha256": "054813f488c180990c29e27653f380be823ad522b97536bf0c0f1caa7585ab7a",
+        "clarified_sha256": "cb6be31da98e0286167782282766a33bef187b53b00949cd7ef7b7a566a677f6",
+        "file": "fribidi.h",
+        "intervening_change": "October source additionally loads/declares fribidi_get_par_direction; no equivalence to the July implementation is claimed",
+        "original_body_equal_to_october_parent": false,
+        "original_sha256": "1751c311ab8a3017e30cace05c48e08abe75a3597dd897c0f53d2dbee9293329"
+      }
+    ],
+    "license_expression": "MIT-CMU",
+    "obsolete_sbom_label": "LGPL-2.1-or-later",
+    "revision": "12b65ab2c37decd4e83368ef91e7e66042d046f7",
+    "scope": "Upstream explicitly names Pillow12.3.0's erroneous shim label; external FriBiDi is separate.",
+    "status": "verified upstream clarification explicitly addressing the 12.3.0 SBOM; no binary changes",
+    "url": "https://github.com/python-pillow/Pillow/pull/10194"
+  },
+  "source_archives": {
+    "aom": {
+      "files": 1445,
+      "git_blob_sha1": "aabcff52cf0878f696f615ae9b3e2029225d82df",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "77be2e510a8ad51b770e9be2596b7e135f9bd0fafe2b30e83418878ae5ba462d",
+      "license_files": [
+        {
+          "git_blob_sha1": "fc340c37643472ced912d5acc4ec21a722505e30",
+          "path": "LICENSE",
+          "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+          "size": 1316
+        },
+        {
+          "git_blob_sha1": "fc4de9edf8952978e0a84b51cab0f1e37fc47ef7",
+          "path": "PATENTS",
+          "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+          "size": 5701
+        },
+        {
+          "git_blob_sha1": "ee48fe6809000c2acad51285ed1ba978790addf0",
+          "path": "third_party/fastfeat/LICENSE",
+          "sha256": "499041ddee5227b6f29ca06c17803e5fe24d60f243c69635cd76b7ba08d0ddd5",
+          "size": 1504
+        },
+        {
+          "git_blob_sha1": "1941a11f8ce94389160b458927a29ba217542818",
+          "path": "third_party/googletest/src/LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+          "size": 1475
+        },
+        {
+          "git_blob_sha1": "51d1bd4b412d3796c53935452c27ff251b9586ce",
+          "path": "third_party/highway/LICENSE-BSD3",
+          "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2",
+          "size": 1515
+        },
+        {
+          "git_blob_sha1": "7a6f99547d4d6b4c5e6d5321acfaeba313e08de3",
+          "path": "third_party/libwebm/LICENSE.TXT",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+          "size": 1496
+        },
+        {
+          "git_blob_sha1": "caedf607e95ae4c3dc84d057fddcc301cd0e4863",
+          "path": "third_party/libwebm/PATENTS.TXT",
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+          "size": 1436
+        },
+        {
+          "git_blob_sha1": "c911747a6b53f063503992c3903d932f54cf6c57",
+          "path": "third_party/libyuv/LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+          "size": 1506
+        },
+        {
+          "git_blob_sha1": "afcb9f00a5364b0af2b0473d0d19e8c1dd8418d5",
+          "path": "third_party/vector/LICENSE",
+          "sha256": "ff6c857ce2708e87701323078aef115c1872a1f80a9649f86dc899b48083bc60",
+          "size": 1084
+        },
+        {
+          "git_blob_sha1": "7d07645a17151fb6d220a669c4c56abe1f8a6097",
+          "path": "third_party/x86inc/LICENSE",
+          "sha256": "719d8fa235f2068e0ae6d6a7dceb0a7720d7840f0f0ebed29957989e6ded3cd8",
+          "size": 936
+        }
+      ],
+      "path": "archive-aom/aom-v3.14.1.tar.gz",
+      "sha256": "b7b620d78759bc28223b1b8efca35b517b38dcf5248302ad09cdc6fafc71584c",
+      "size": 6438213,
+      "url": "https://aomedia.googlesource.com/aom/+archive/refs/tags/v3.14.1.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "avif": {
+      "files": 417,
+      "git_blob_sha1": "b714d7e7ba93df87a8ac7b7badb36511f2ca1ba0",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "973500dde17478297297a9470a3768cf0ec386823ecd5b970353b0cc8475190b",
+      "license_files": [
+        {
+          "git_blob_sha1": "350eb9d15ce1553438b09b8cd14c803e86da316b",
+          "path": "libavif-1.4.2/LICENSE",
+          "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+          "size": 20415
+        }
+      ],
+      "path": "archive-avif/libavif-1.4.2.tar.gz",
+      "sha256": "2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d",
+      "size": 14665927,
+      "url": "https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "brotli": {
+      "files": 167,
+      "git_blob_sha1": "d697d11621d3c1f8a96a63ae6bd7758dfa102f10",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "36b7fb66aec9c96ba96f822d5c7d460c53fdae17f27cb31e328a2a0d538ed35a",
+      "license_files": [
+        {
+          "git_blob_sha1": "33b7cdd2dbaeddce1e35aa1a13f63d71154dc42f",
+          "path": "brotli-1.2.0/LICENSE",
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+          "size": 1084
+        }
+      ],
+      "path": "archive-brotli/brotli-1.2.0.tar.gz",
+      "sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+      "size": 646315,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/brotli-1.2.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "bzip2": {
+      "files": 56,
+      "git_blob_sha1": "985da4c34e4bcab886f49921eb486bae6f868609",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "82405213e0e03beb973fb578552c1a56b39ed2094e7313d6446ed9e3af9c572c",
+      "license_files": [
+        {
+          "git_blob_sha1": "81a37eab7a5be1a34456f38adb74928cc9073e9b",
+          "path": "bzip2-1.0.8/LICENSE",
+          "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+          "size": 1896
+        }
+      ],
+      "path": "archive-bzip2/bzip2-1.0.8.tar.gz",
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "size": 810029,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/bzip2-1.0.8.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "dav1d": {
+      "files": 359,
+      "git_blob_sha1": "81cfadbb958384e0dfb119948cda25176dcc9676",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "f20149eabea92cd73716a65aeae0a2d7518527eabbeda30182694bd03bd67911",
+      "license_files": [
+        {
+          "git_blob_sha1": "8d4d6418c1ab4adf0a05bddfc11182216d5238a1",
+          "path": "dav1d-1.5.3/COPYING",
+          "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+          "size": 1317
+        },
+        {
+          "git_blob_sha1": "d57102a5d4f2f69ccf968c189031c18d31c93f77",
+          "path": "dav1d-1.5.3/doc/PATENTS",
+          "sha256": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+          "size": 5730
+        }
+      ],
+      "path": "archive-dav1d/dav1d-1.5.3.tar.gz",
+      "sha256": "cbe212b02faf8c6eed5b6d55ef8a6e363aaab83f15112e960701a9c3df813686",
+      "size": 1713950,
+      "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.3/dav1d-1.5.3.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "freetype": {
+      "files": 855,
+      "git_blob_sha1": "c5a0f6cec655dc684c8ade358c3de5fb250468dc",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "233f6f56f5d7ee8a13be47911e69934b2d1929884f1485fba5b93896de135049",
+      "license_files": [
+        {
+          "git_blob_sha1": "b9e8cbd66ffff526113350953f4a2f4252a92f49",
+          "path": "freetype-2.14.3/docs/FTL.TXT",
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+          "size": 6743
+        },
+        {
+          "git_blob_sha1": "0f9df2177a47a3e463e45d295afdcc783766836e",
+          "path": "freetype-2.14.3/LICENSE.TXT",
+          "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+          "size": 2149
+        }
+      ],
+      "path": "archive-freetype/freetype-2.14.3.tar.gz",
+      "sha256": "e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1",
+      "size": 4134916,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/freetype-2.14.3.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "harfbuzz": {
+      "files": 3719,
+      "git_blob_sha1": "eb82dbb919cd8168edda645cd723adf91b2082d7",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "2f7240d089b1405e1823c364764145dec927465dc11605366aeb86de22970ab3",
+      "license_files": [
+        {
+          "git_blob_sha1": "1dd917e9f2e72167de69e3b5dadbc4e7db417da1",
+          "path": "harfbuzz-14.2.1/COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+          "size": 1971
+        },
+        {
+          "git_blob_sha1": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "path": "harfbuzz-14.2.1/src/ms-use/COPYING",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "size": 1141
+        },
+        {
+          "git_blob_sha1": "52c48c4428f7429c6a952268715c0ab62b91cdb4",
+          "path": "harfbuzz-14.2.1/test/COPYING",
+          "sha256": "9b35b8485f69cd298fccbb3c40a827dc06cf1185553bef827903497d2944a8d7",
+          "size": 4370
+        },
+        {
+          "git_blob_sha1": "d000f23b25232768f4b7f69fa4ab3758a1375cd2",
+          "path": "harfbuzz-14.2.1/test/shape/data/aots/COPYING",
+          "sha256": "f55f74bf740db07bb032a90aa74af4307adea3d489c1ccba12453cf0c0a764cb",
+          "size": 593
+        },
+        {
+          "git_blob_sha1": "7758b2e5978aab144fbc343bd2fa764e2b7aa412",
+          "path": "harfbuzz-14.2.1/test/shape/data/text-rendering-tests/COPYING",
+          "sha256": "d24039e4d22c9bc72096f6174374539d92a3d6e1163938546ec59179fe095e6f",
+          "size": 584
+        }
+      ],
+      "path": "archive-harfbuzz/harfbuzz-14.2.1.tar.xz",
+      "sha256": "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e",
+      "size": 19559952,
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.2.1/harfbuzz-14.2.1.tar.xz",
+      "verified_against_git_tree": false
+    },
+    "jpeg": {
+      "files": 633,
+      "git_blob_sha1": "20526994057c7da1eeda5a6e3cff6e07084ef652",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "d8f31a0a527719e47347ed8bd5a0424febe6290c63923161ed8795c401e8847b",
+      "license_files": [
+        {
+          "git_blob_sha1": "2ca7680d46e5d3013ff1f3ed38eabee8b221248a",
+          "path": "libjpeg-turbo-3.1.4.1/LICENSE.md",
+          "sha256": "e10114e6e40f3d0311c401ca25245ac5ef459a43c20f976fd63f03e816f5741f",
+          "size": 5622
+        },
+        {
+          "git_blob_sha1": "8b400c7ab81b7b18baff3f81d597f5e511883134",
+          "path": "libjpeg-turbo-3.1.4.1/java/doc/legal/LICENSE",
+          "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+          "size": 19274
+        },
+        {
+          "git_blob_sha1": "5073a27f7a7a3339f8681314194a881da548502b",
+          "path": "libjpeg-turbo-3.1.4.1/release/License.rtf",
+          "sha256": "d26120ab237f87dea10aa4fa7fd4243cadffd26e54eb2f3903d5fb0f8ed336b2",
+          "size": 2178
+        }
+      ],
+      "path": "archive-jpeg/libjpeg-turbo-3.1.4.1.tar.gz",
+      "sha256": "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022",
+      "size": 2528617,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libjpeg-turbo-3.1.4.1.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "lcms2": {
+      "files": 340,
+      "git_blob_sha1": "3139a3ea850a30d9ef2e771d11eff1fa48668c2e",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "dbaf81ce3f3c88898954a7f35206e117823d8a0f01ea5942508958e595216d35",
+      "license_files": [
+        {
+          "git_blob_sha1": "85480b50b0c5860b541dc3b0032084c55ca91dcd",
+          "path": "lcms2-2.19.1/LICENSE",
+          "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+          "size": 1080
+        },
+        {
+          "git_blob_sha1": "20d40b6bceca3a6c0237d7455ebf1820aeff3680",
+          "path": "lcms2-2.19.1/plugins/fast_float/COPYING.GPL3",
+          "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271",
+          "size": 35146
+        },
+        {
+          "git_blob_sha1": "20d40b6bceca3a6c0237d7455ebf1820aeff3680",
+          "path": "lcms2-2.19.1/plugins/threaded/COPYING.GPL3",
+          "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271",
+          "size": 35146
+        },
+        {
+          "git_blob_sha1": "dffd80b51e56ce679c2d69f33d84160eb2aa2137",
+          "path": "lcms2-2.19.1/utils/jpgicc/LICENSE_iccjpeg",
+          "sha256": "8baac37d14eed89b82ffcb041677dd701164eb5cc0f26e165fe47eb11afa0dca",
+          "size": 3234
+        }
+      ],
+      "path": "archive-lcms2/lcms2-2.19.1.tar.gz",
+      "sha256": "bfc54f7bab59fbc921012014a8032e4cba4abd46db47d46b76416a8c0b2815c8",
+      "size": 5728743,
+      "url": "https://downloads.sourceforge.net/project/lcms/lcms/2.19.1/lcms2-2.19.1.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "libpng": {
+      "files": 610,
+      "git_blob_sha1": "e6c495b4429e08aabca03c4148e0789099115806",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "d68a8bee096b0eab89469ab840770c9f9baca8fd73d31691d2b5f1f4c21f08ba",
+      "license_files": [
+        {
+          "git_blob_sha1": "1b765ae9f96abea77d3d9a88c543e3b5f4725813",
+          "path": "libpng-1.6.58/LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+          "size": 5345
+        },
+        {
+          "git_blob_sha1": "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4",
+          "path": "libpng-1.6.58/ci/LICENSE_MIT.txt",
+          "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+          "size": 1036
+        },
+        {
+          "git_blob_sha1": "a3e977479693b9733e870e5806b04366bc95bc3f",
+          "path": "libpng-1.6.58/contrib/gregbook/COPYING",
+          "sha256": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572",
+          "size": 18097
+        },
+        {
+          "git_blob_sha1": "d9567178cb69a14d00f2932db407baeb0be8153b",
+          "path": "libpng-1.6.58/contrib/gregbook/LICENSE",
+          "sha256": "b6a03c1803eb58ffb1f1278d5c7d4096c4c116e66dce8a7553e8c77d163c3438",
+          "size": 2373
+        },
+        {
+          "git_blob_sha1": "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4",
+          "path": "libpng-1.6.58/contrib/pngexif/LICENSE_MIT.txt",
+          "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+          "size": 1036
+        },
+        {
+          "git_blob_sha1": "6bdb4f87983084cffaa09ca53d3601a07be8eef9",
+          "path": "libpng-1.6.58/contrib/pngminus/LICENSE.txt",
+          "sha256": "1806f1f10d393e9e377b3a8d1b968452b54f1a90378f14eeef45426946ace330",
+          "size": 1164
+        }
+      ],
+      "path": "archive-libpng/libpng-1.6.58.tar.gz",
+      "sha256": "a9d4df463d36a6e5f9c29bd6f4967312d17e996c1854f3511f833924eb1993cf",
+      "size": 1592190,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libpng-1.6.58.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "libxcb": {
+      "files": 91,
+      "git_blob_sha1": "e0c1d2499a480e446c7b0f18f60feeed532b418e",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "d3420ae56523769e82ffc1eb914c449754ab9d6e41fd19b3c10d1aa388147a60",
+      "license_files": [
+        {
+          "git_blob_sha1": "54bfbe5b02074d0c276959c9140072ccba0dc670",
+          "path": "libxcb-1.17.0/COPYING",
+          "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+          "size": 1337
+        }
+      ],
+      "path": "archive-libxcb/libxcb-1.17.0.tar.gz",
+      "sha256": "2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85",
+      "size": 661593,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libxcb-1.17.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "libyuv": {
+      "files": 187,
+      "git_blob_sha1": "8db4ee275604bdc7187a95f4b8dce810e19d21d6",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "b0812eefa13a0f11467fee9f6d71fbd332ec591f29ee356c881ead89445aca84",
+      "license_files": [
+        {
+          "git_blob_sha1": "c911747a6b53f063503992c3903d932f54cf6c57",
+          "path": "LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+          "size": 1506
+        },
+        {
+          "git_blob_sha1": "64aa5c90d8fd97484876870a6722163468e9c0e7",
+          "path": "PATENTS",
+          "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+          "size": 1387
+        }
+      ],
+      "path": "archive-libyuv/libyuv-644251f.tar.gz",
+      "sha256": "22edd13a6b0a2389ea936e012ac011432b9fdd3e548c2faff65ac731ef55e869",
+      "size": 598348,
+      "url": "https://chromium.googlesource.com/libyuv/libyuv/+archive/644251f252a84bf8ce91ff0aca86a9b16b069ab8.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "openjpeg": {
+      "files": 466,
+      "git_blob_sha1": "bd1329ee557ad2c4953d4a7ba1f6ec66eb58919a",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "5d84cd5a12817d28865bf29ea08495e34a87ef379bcc86ea9e1a3fcb9544f2ad",
+      "license_files": [
+        {
+          "git_blob_sha1": "e8fa41040dfbe8be524cac5b1bb19d60c6eb0320",
+          "path": "openjpeg-2.5.4/LICENSE",
+          "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+          "size": 2112
+        },
+        {
+          "git_blob_sha1": "919566d171c4ccc0a552222b118aaea5b17ecba6",
+          "path": "openjpeg-2.5.4/src/bin/wx/OPJViewer/source/license.txt",
+          "sha256": "8081c33f6953950dcf424aa844714658b73ada0fcaea16e4487f5fa07ef0960d",
+          "size": 1683
+        },
+        {
+          "git_blob_sha1": "cb356f6404ddafeae5d2b87faf0c0ca837b4a9bc",
+          "path": "openjpeg-2.5.4/thirdparty/astyle/LICENSE.md",
+          "sha256": "2e8480e753b7a1d100c80920f4250b1bc9f93a18c6a5953c42b11445218cd0fb",
+          "size": 1094
+        },
+        {
+          "git_blob_sha1": "fda5c9eb57ded9b5c7df8a2560fc18e80b04c76f",
+          "path": "openjpeg-2.5.4/thirdparty/liblcms2/COPYING",
+          "sha256": "c725daac91a9259ce5e195683c0eeb797d345035c36ac5ba114c9fa80e11639a",
+          "size": 1078
+        },
+        {
+          "git_blob_sha1": "25f298f0fcfd8757bbd9a6386d8fcb2d644cfce9",
+          "path": "openjpeg-2.5.4/thirdparty/libpng/LICENSE",
+          "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+          "size": 5345
+        }
+      ],
+      "path": "archive-openjpeg/v2.5.4.tar.gz",
+      "sha256": "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a",
+      "size": 2157028,
+      "url": "https://github.com/uclouvain/openjpeg/archive/v2.5.4.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "pillow": {
+      "c_family_files_equal_release_tree": 112,
+      "inventory_sha256": "e52879edb4cee0cd153d97eb873a62c00dab4858fb84ee52f9e9cf0939758cbb",
+      "license_files": [
+        {
+          "git_blob_sha1": "c011511a4ab6bd2bc901608e6b4c0fad95fc410f",
+          "path": "pillow-12.3.0/LICENSE",
+          "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+          "size": 1457
+        },
+        {
+          "git_blob_sha1": "be6a4d84ce8e1db9d499b12161aff26f695bc127",
+          "path": "pillow-12.3.0/Tests/fonts/DejaVuSans/LICENSE.txt",
+          "sha256": "ba4aee7ef5b2ebc285e76df2497953d8a6e7480bc249f4e0a55f1199a3396622",
+          "size": 4950
+        },
+        {
+          "git_blob_sha1": "94989af9035ae7a277b6a5a923dcdb37f2abb0fc",
+          "path": "pillow-12.3.0/Tests/fonts/LICENSE.txt",
+          "sha256": "b79f6f6a2fc060b2e0a6e7a6946c446ae199bec07b92a3df1295975e25c4d96b",
+          "size": 1676
+        },
+        {
+          "git_blob_sha1": "7119461ed81624792916c461ed5bc7df8ba12856",
+          "path": "pillow-12.3.0/Tests/icc/LICENSE.txt",
+          "sha256": "09e62757edb34e284bc11c54e3429b438d9db37f46c9cb36bd57b1b25ae36184",
+          "size": 1160
+        },
+        {
+          "git_blob_sha1": "1852f9e47868f2c181a70005771572f052815c96",
+          "path": "pillow-12.3.0/docs/COPYING",
+          "sha256": "d44ce2bbf81806be0eb34ec0ecb0cb013ccd56a94057daf214fb7381adde8f0c",
+          "size": 1475
+        },
+        {
+          "git_blob_sha1": "964318a8ae70073d119eeb02431df6f8e7a61896",
+          "path": "pillow-12.3.0/src/thirdparty/raqm/COPYING",
+          "sha256": "4a574f631d5aee5223d108d3f7ec4f717343685d8a8904f42591be72c907ecba",
+          "size": 1180
+        }
+      ],
+      "revision": "bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d",
+      "sha256": "3b8182a766685eaa002637e28b4ec8d6b18819a0c71f579bf0dbaa5830297cce",
+      "url": "https://files.pythonhosted.org/packages/1c/3d/bb7fca845737cf9d7dbde16ed1843984665ff2e0a518f5db43e77ec540b9/pillow-12.3.0.tar.gz"
+    },
+    "tiff": {
+      "files": 1047,
+      "git_blob_sha1": "3876cbf78aec97f18898e69b17f5d17a07ac5e9b",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "b4bab060c073c3c0bb18dff3d2d80fae1043918873f596921b8a9b29c44bf790",
+      "license_files": [
+        {
+          "git_blob_sha1": "9c928bff63b0727a92555a97b46540dc95cf657d",
+          "path": "tiff-4.7.1/doc/html-prebuilt/_sources/project/license.rst.txt",
+          "sha256": "02e86af3b805e0f2075ebb5ac512831f6ab2a97ddeb186de076c418956418ba1",
+          "size": 1181
+        },
+        {
+          "git_blob_sha1": "c66ab90b38c70b32a41ecf59eaa1d74cca6902a7",
+          "path": "tiff-4.7.1/doc/html-prebuilt/project/license.html",
+          "sha256": "c5bc827b485b77932fd610bbedf8ec7fe9fbbc6fa6e9cf944e9c5a7446e885a6",
+          "size": 5718
+        },
+        {
+          "git_blob_sha1": "9c928bff63b0727a92555a97b46540dc95cf657d",
+          "path": "tiff-4.7.1/doc/project/license.rst",
+          "sha256": "02e86af3b805e0f2075ebb5ac512831f6ab2a97ddeb186de076c418956418ba1",
+          "size": 1181
+        },
+        {
+          "git_blob_sha1": "12d5ef231021c5da19f3b5af44192fb6f4184542",
+          "path": "tiff-4.7.1/LICENSE.md",
+          "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+          "size": 2416
+        }
+      ],
+      "path": "archive-tiff/tiff-4.7.1.tar.gz",
+      "sha256": "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69",
+      "size": 4000609,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/tiff-4.7.1.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "webp": {
+      "files": 367,
+      "git_blob_sha1": "3e708848538a344cf6cb263976593e703fab11aa",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "4a38db346ea8c513e94e1b3d0b392c2ab5bc5acbbba2f7370e74afe84f4afcba",
+      "license_files": [
+        {
+          "git_blob_sha1": "caedf607e95ae4c3dc84d057fddcc301cd0e4863",
+          "path": "libwebp-1.6.0/PATENTS",
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+          "size": 1436
+        },
+        {
+          "git_blob_sha1": "7a6f99547d4d6b4c5e6d5321acfaeba313e08de3",
+          "path": "libwebp-1.6.0/COPYING",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+          "size": 1496
+        }
+      ],
+      "path": "archive-webp/libwebp-1.6.0.tar.gz",
+      "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+      "size": 4296070,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libwebp-1.6.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "xau": {
+      "files": 49,
+      "git_blob_sha1": "32c6d76bc271467f809103b82d5e6cfaf3469a68",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "31d754816e3903fc393d77d5ae8ac3f1995a49e630464896a23338589c19d5d0",
+      "license_files": [
+        {
+          "git_blob_sha1": "64492ad8091f917787b14f12ba236e56de7addd2",
+          "path": "libXau-1.0.12/COPYING",
+          "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+          "size": 1148
+        }
+      ],
+      "path": "archive-xau/libXau-1.0.12.tar.gz",
+      "sha256": "2402dd938da4d0a332349ab3d3586606175e19cb32cb9fe013c19f1dc922dcee",
+      "size": 418722,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/libXau-1.0.12.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "xcb-proto": {
+      "files": 60,
+      "git_blob_sha1": "fc43cdc2713f94ae7813168f3cb329cb66a03b47",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "79759b9a39ed1698b86f1daf3f7900c430dd8be80b52e33e84c19bbffedafbfe",
+      "license_files": [
+        {
+          "git_blob_sha1": "54bfbe5b02074d0c276959c9140072ccba0dc670",
+          "path": "xcb-proto-1.17.0/COPYING",
+          "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+          "size": 1337
+        }
+      ],
+      "path": "archive-xcb-proto/xcb-proto-1.17.0.tar.gz",
+      "sha256": "392d3c9690f8c8202a68fdb89c16fd55159ab8d65000a6da213f4a1576e97a16",
+      "size": 206094,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/xcb-proto-1.17.0.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "xz": {
+      "files": 649,
+      "git_blob_sha1": "bac3c8b4c5ee55e541067ae6eb20996d0093ba3c",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "62de4100553bb9f3cfd05cfde56a861a45f779edb00077649b6ba3e9a89a9415",
+      "license_files": [
+        {
+          "git_blob_sha1": "ef3371389d7d45db6593a146fd9e027347f3122c",
+          "path": "xz-5.8.3/COPYING",
+          "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+          "size": 3119
+        },
+        {
+          "git_blob_sha1": "4322122aecf1aecff317bd50334ba206dcb9ac41",
+          "path": "xz-5.8.3/COPYING.0BSD",
+          "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+          "size": 607
+        },
+        {
+          "git_blob_sha1": "9efa6fbc962836e243e20f7f23db062e2c077d28",
+          "path": "xz-5.8.3/COPYING.GPLv2",
+          "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+          "size": 17984
+        },
+        {
+          "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "path": "xz-5.8.3/COPYING.GPLv3",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        },
+        {
+          "git_blob_sha1": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+          "path": "xz-5.8.3/COPYING.LGPLv2.1",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "size": 26419
+        },
+        {
+          "git_blob_sha1": "e994233ec7e45195ffeaa0bb323c32ef9252ecf1",
+          "path": "xz-5.8.3/build-aux/license-check.sh",
+          "sha256": "2b3fa1d23cb2ab084f3d919908159473cc0e1eed059d106e2a2857c0ec8af98a",
+          "size": 5127
+        }
+      ],
+      "path": "archive-xz/xz-5.8.3.tar.gz",
+      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0",
+      "size": 2771455,
+      "url": "https://raw.githubusercontent.com/python-pillow/pillow-depends/8aa03253ae251784d8cbee25d783fefde7589a70/xz-5.8.3.tar.gz",
+      "verified_against_git_tree": true
+    },
+    "zlibng": {
+      "files": 355,
+      "git_blob_sha1": "b84948cae31d607b990614764be0932c3a0c8e17",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "1ceaf9324fb1271f6353d1ca12789e9995c1139783d07e88ad726ebdae4fe36f",
+      "license_files": [
+        {
+          "git_blob_sha1": "e866d7ac18620a2229727e3a0512ab688176cbd8",
+          "path": "zlib-ng-2.3.3/LICENSE.md",
+          "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+          "size": 867
+        }
+      ],
+      "path": "archive-zlibng/2.3.3.tar.gz",
+      "sha256": "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1",
+      "size": 2447397,
+      "url": "https://github.com/zlib-ng/zlib-ng/archive/2.3.3.tar.gz",
+      "verified_against_git_tree": false
+    },
+    "zstd": {
+      "files": 637,
+      "git_blob_sha1": "1f79ac5b11527957cbe5ea35da05d1efff46b14d",
+      "incorporation_status": "correlated: source recipe and artifact/version evidence; original compiler input digest not retained",
+      "inventory_sha256": "af6f0a451fd148dc1e9f41341101a8da8d9dce991fcff9f9687ef0ea9beb59f8",
+      "license_files": [
+        {
+          "git_blob_sha1": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+          "path": "zstd-1.5.7/COPYING",
+          "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+          "size": 18091
+        },
+        {
+          "git_blob_sha1": "75800288cc243f164b9d130f125e2ffae28f8e39",
+          "path": "zstd-1.5.7/LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+          "size": 1549
+        },
+        {
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "zstd-1.5.7/build/LICENSE",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "path": "archive-zstd/zstd-1.5.7.tar.gz",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "size": 2434947,
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "verified_against_git_tree": false
+    }
+  },
+  "source_selection": {
+    "absence_limit": "No negative symbol/string search is used to prove an optional component absent; release flags are source selection evidence, not original compiler logs.",
+    "binary_definition_evidence": [
+      "Both libavif binaries define dav1d and SharpYuv functions",
+      "Both _imagingft binaries define Raqm and shim loader functions",
+      "Linux FreeType defines BZ2 decompressor functions"
+    ],
+    "locators": [
+      "pyproject.toml tool.cibuildwheel.config-settings",
+      "setup.py vendored Raqm/FriBiDi source lists",
+      ".github/workflows/wheels-dependencies.sh platform dependency and libavif build blocks"
+    ],
+    "platform_notes": [
+      "macOS also disables platform guessing and excludes Homebrew from PATH",
+      "Linux native links leave libz.so.1 external; macOS bundles zlib-ng 2.3.3",
+      "macOS tiff configuration disables webp/libdeflate/zstd; Linux bundles zstd"
+    ],
+    "status": "verified release recipe; execution/configuration binding remains correlated",
+    "wheel_config": [
+      "raqm=enable",
+      "raqm=vendor",
+      "fribidi=vendor",
+      "imagequant=disable"
+    ]
+  },
+  "status": "partial source incorporation recovered; exact historical full build inputs remain unresolved",
+  "vendored_source_hash_matches": [
+    {
+      "name": "fribidi-shim",
+      "original_sbom_license": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "sha256": "7e8cfa78dcd21cebeb0ad91c0cd23e0dba6496c0fbd66e1ec3d25c5b1b365d11",
+      "source_path": "src/thirdparty/fribidi-shim/fribidi.c",
+      "source_url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/src/thirdparty/fribidi-shim/fribidi.c",
+      "status": "verified: source bytes equal hashes embedded in both exact wheels"
+    },
+    {
+      "name": "pythoncapi_compat",
+      "original_sbom_license": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ],
+      "sha256": "97b0e62657965bd01a783b93422a6f7138d64c48546657feacc218ec8319ee0b",
+      "source_path": "src/thirdparty/pythoncapi_compat.h",
+      "source_url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/src/thirdparty/pythoncapi_compat.h",
+      "status": "verified: source bytes equal hashes embedded in both exact wheels"
+    },
+    {
+      "name": "raqm",
+      "original_sbom_license": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "sha256": "5549e7458674077ca4794033ade277910ba0ad6989651787eba1a8b5513a9f9d",
+      "source_path": "src/thirdparty/raqm/raqm.c",
+      "source_url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/src/thirdparty/raqm/raqm.c",
+      "status": "verified: source bytes equal hashes embedded in both exact wheels"
+    }
+  ],
+  "version": "12.3.0"
+}

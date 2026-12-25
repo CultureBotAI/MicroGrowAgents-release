@@ -1,0 +1,42 @@
+gap_id: gap:r2_status_doc_stale
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-25'
+affected_entities:
+- ent:r2_v16_revised_recommendation
+description: 'REOPENED 2026-07-27 by independent audit: its own consequence still says the 13-versus-14
+  anchor base count is unresolved, and this manifest still calls Option B a 22-well allocation while STATUS.md
+  says Option B is 19 wells and 22 belongs to the unchosen Option C. Closing it was premature. Originally:
+  RESOLVED 2026-07-25. STATUS.md (then under docs/) presented the 13-well v16 anchor allocation as authoritative
+  and did not mention v16_revised_recommendation.md (2026-05-19). STATUS.md now records the deployed Option
+  B factor set (verified against factors_v16.json) and the 19-well allocation, and flags that the 22-well
+  figure belongs to the unchosen Option C.'
+consequence: 'TWO discrepancies remain, not one. (1) ARITHMETIC, OURS not the bench''s (B2 withdrawn 2026-08-06,
+  see remediation): the revised document counts a 13-well base, while the per-condition list in STATUS.md
+  sums to 14 - a paper-proposal slip, since no anchor base was ever plated. (2) LIVE Nd CLAIMS, for the
+  authors - WIDENED 2026-08-04, this record said ''One arithmetic discrepancy remains'' and counted only
+  (1). Blocker B1 of repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md - ''Nd claims still asserted, SS2.1/SS2.3/SS2.4
+  must be rewritten before the paper describes any Nd optimisation result'' - maps to THIS document too,
+  not only to the manuscript. ✅ PARTLY CORRECTED: STATUS.md''s summary block previously stated ''Joint
+  OD600 x Nd Pareto: 8 winners''; it now reports the 4 same-well winners (1 stable, MPOB_020) with the
+  three-way frontier retired. The cross-cluster double-winner line was also moved to the same-well 600
+  nm axis on observed wells (#241, resolved for the join): ''only MPOB_008'' is superseded (now strict
+  MPOB_020/063, majority MPOB_008/058/068), so it no longer rests on Biolog-740. The ''top predicted OD600
+  = 0.268'' BO bullet was RELABELED Abs740 in STATUS and README (#306) - it is a predicted Biolog 740
+  nm value, now named as such - so the B6 mislabelled-axis problem (gap:r2_joint_axis_unconfirmed) is
+  CLOSED. No fresh 8-winner overclaim remains.'
+remediation: 'RETARGETED 2026-08-06: the anchor-base half is NO LONGER a bench question. B2 asked the
+  bench whether MPOB_035 is in the 13-vs-14 base; he answered ''i am not sure what this means'', and investigation
+  showed why: no anchor base was ever plated. The deployed v16 protocol (data/designs/.../pipetting_protocol_v16.csv)
+  has 70 conditions x 4 reps + 16 controls and ZERO anchor-labelled rows, so the ''13-well base'' is a
+  paper proposal only, the ''13 vs 14'' is our own arithmetic (the enumerated list sums to 14; the ''19-well
+  Option B'' inherits the slip), and the allocation is on-hold (''do not plate as written'') with round-3
+  EXECUTION (the wet-lab run and its factor ranges) deferred to ART post-manuscript (B1) - note the MGA
+  v16 DESIGN itself remains a separate manuscript-reportable artifact (#259). B2 is WITHDRAWN; fix the
+  count in our own notes if it matters, do not re-ask. This gap now tracks ONLY its remaining TECHNICAL
+  half. The ''8 joint winners'' summary was corrected to the 4 same-well winners, and the cross-cluster
+  double-winner line was moved to the same-well 600 nm axis (#241, resolved for the join); and the BO
+  ''top predicted OD600'' bullet was RELABELED Abs740 (#306) - it is a predicted Biolog 740 nm value.
+  So the B6 axis-label residual is CLOSED and gap:r2_joint_axis_unconfirmed is closed. Superseded wording:
+  ''this gap is now ONLY the part that needs the bench - reconcile the 13-versus-14 anchor base count''.'

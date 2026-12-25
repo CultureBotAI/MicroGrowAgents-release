@@ -1,0 +1,762 @@
+{
+  "_generated_by": "scripts/build_agent_inventory.py -- GENERATED, do not hand-edit; see the docstring",
+  "summary": {
+    "classes": 33,
+    "base_agent_subclasses": 27,
+    "in_taxonomy": 24,
+    "released": 24,
+    "held_back": 5,
+    "not_in_taxonomy": 4,
+    "calls_model": 0,
+    "campaign_used": [
+      "AnalogyReasoningAgent",
+      "MaxProOptBlockAgent",
+      "SQLAgent"
+    ],
+    "campaign_failed": [
+      "GapMindAgent",
+      "LiteratureAgent"
+    ],
+    "campaign_cited_only": [],
+    "campaign_none": 28,
+    "role_classes": {
+      "deterministic-tool": [
+        "AlternateIngredientAgent",
+        "AnalogyReasoningAgent",
+        "CSVAllDOIsEnrichmentAgent",
+        "ChemistryAgent",
+        "CofactorMediaAgent",
+        "GenMediaConcAgent",
+        "GenomeFunctionAgent",
+        "IngredientCooccurrenceAgent",
+        "IngredientEffectsEnrichmentAgent",
+        "KGReasoningAgent",
+        "LanthanideGenesAgent",
+        "LiteratureAgent",
+        "MaxProOptBlockAgent",
+        "MediaMatchAgent",
+        "MediaPhCalculator",
+        "MediaRoleAgent",
+        "MetabolicSourceAgent",
+        "PDFEvidenceExtractor",
+        "ReconcileAgent",
+        "SQLAgent",
+        "SensitivityAnalysisAgent",
+        "SheetQueryAgent",
+        "TransporterAgent"
+      ],
+      "model-wrapper": [
+        "EnsembleOptimizationAgent",
+        "GEMsemblerAgent",
+        "GapMindAgent",
+        "GrowthCodonAgent"
+      ],
+      "orchestrator": [
+        "EvidenceExtractionOrchestrator",
+        "MediaFormulationAgent",
+        "ResearchAuditor",
+        "SchemaReviewAgent"
+      ],
+      "harness-invoked": [
+        "DesignRecommendationAgent",
+        "ExperimentalInterpretationAgent"
+      ]
+    }
+  },
+  "warnings": [
+    "v13 decision log agents_used names that match no class under agents/: ['ExperimentalDataAnalysis']"
+  ],
+  "agents": [
+    {
+      "class_name": "AlternateIngredientAgent",
+      "module": "microgrowagents/agents/alternate_ingredient_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B + T✓: `find-alternates` ran in the agentic pipeline",
+      "skills": [
+        "find-alternates",
+        "optimize-medium"
+      ]
+    },
+    {
+      "class_name": "AnalogyReasoningAgent",
+      "module": "microgrowagents/agents/analogy_reasoning_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Analysis & Interpretation",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [
+        "act:r1_v13_agentic: cited",
+        "ent:r1_v13_alternates: cited",
+        "act:r1_v13_agentic (decision log agents_used): used"
+      ],
+      "campaign_outcome": "used",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "T✓: v13 native direct-index queries and four successful child `run(\"similar\")` calls; see the paired tool outcomes and score-attribution erratum (#1198).",
+      "skills": []
+    },
+    {
+      "class_name": "DesignRecommendationAgent",
+      "module": "microgrowagents/agents/analysis/design_recommendation_agent.py",
+      "base_agent": false,
+      "taxonomy_category": "not listed",
+      "release_status": "not-in-taxonomy",
+      "calls_model": false,
+      "role_class": "harness-invoked",
+      "role_source": "override",
+      "role_reason": "invoked from a session, not from a replayed activity; its contribution-map evidence is flagged for owner review (#1282)",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE *(memo frozen as delivered; its “Cell-pellet ICP-MS is the only assay that settles \"biology vs chemistry\"” (L57) is corrected by docs/INSTRUMENT_ASSAY_MAP.md §Terminology: only a paired fractionated mass balance attributes the loss — #373)*",
+      "contribution_map_evidence": "A: `outputs/round3_recommendations/round3_decision_memo.md`. Flagged for owner review, 2026-10-08: this memo is a v16 round-3 artifact that does not name the agent, and v16 is not in the manuscript (#1282). The agent's recorded round-1 use is the v11 range recommendations (`data/provenance/historical_recovery/r1_interpretation_20260213/v11_recommendation_observation.txt`, local), whose defects are #1285. Verdict unchanged until the owner decides.",
+      "skills": [
+        "recommend-next-design"
+      ]
+    },
+    {
+      "class_name": "ExperimentalInterpretationAgent",
+      "module": "microgrowagents/agents/analysis/experimental_interpretation_agent.py",
+      "base_agent": false,
+      "taxonomy_category": "not listed",
+      "release_status": "not-in-taxonomy",
+      "calls_model": false,
+      "role_class": "harness-invoked",
+      "role_source": "override",
+      "role_reason": "assembles the interpretation report an analyst session writes up (act:r1_interpretation / act:r2_interpretation are agent:claude_code activities); not a BaseAgent subclass, no campaign script runs it",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "not in map",
+      "contribution_map_evidence": "",
+      "skills": []
+    },
+    {
+      "class_name": "ResearchAuditor",
+      "module": "microgrowagents/agents/analysis/research_auditor.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "not-in-taxonomy",
+      "calls_model": false,
+      "role_class": "orchestrator",
+      "role_source": "override",
+      "role_reason": "cross-cutting workflow monitor that runs ProvenanceAuditor and the report generator over other agents' executions (base_skill routes every skill through it)",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (operational)",
+      "contribution_map_evidence": "S: cross-cutting audit/meta (operational)",
+      "skills": [
+        "base_skill (every skill)"
+      ]
+    },
+    {
+      "class_name": "SchemaReviewAgent",
+      "module": "microgrowagents/agents/analysis/schema_review_agent.py",
+      "base_agent": false,
+      "taxonomy_category": "not listed",
+      "release_status": "not-in-taxonomy",
+      "calls_model": false,
+      "role_class": "orchestrator",
+      "role_source": "override",
+      "role_reason": "runs SchemaReviewSkill and ValidateLinkMLSkill over every schema file and merges their reports; a development aid, never a campaign step",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "not in map",
+      "contribution_map_evidence": "",
+      "skills": []
+    },
+    {
+      "class_name": "ChemistryAgent",
+      "module": "microgrowagents/agents/chemistry_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Chemistry & Analysis",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B + T✓: `calculate-chemistry` ran in the agentic pipeline",
+      "skills": [
+        "calculate-chemistry",
+        "ingredient-report"
+      ]
+    },
+    {
+      "class_name": "CofactorMediaAgent",
+      "module": "microgrowagents/agents/cofactor_media_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "not in map",
+      "contribution_map_evidence": "",
+      "skills": [
+        "analyze-cofactors"
+      ]
+    },
+    {
+      "class_name": "CSVAllDOIsEnrichmentAgent",
+      "module": "microgrowagents/agents/csv_all_dois_enrichment_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Evidence & Enrichment",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/csv_all_dois_report.md`",
+      "skills": []
+    },
+    {
+      "class_name": "EnsembleOptimizationAgent",
+      "module": "microgrowagents/agents/ensemble_optimization_agent.py",
+      "base_agent": false,
+      "taxonomy_category": "Chemistry & Analysis",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "model-wrapper",
+      "role_source": "override",
+      "role_reason": "fits GP + polynomial + random-forest response surfaces and returns their R2-weighted prediction; not a BaseAgent subclass",
+      "external": [
+        "model"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `docs/ENSEMBLE_OPTIMIZATION.md` — GP+Polynomial+RF ensemble, R²-weighted; Random Forest (trees) most predictive (R² 0.75–0.90 vs GP 0.70–0.85, Poly 0.50–0.70); feeds the optimization/recommendation pipeline. *(2026-10-14, owner, #1317: ART's DBTL3 ensemble (15 base models stacked by an L1 ensemble, per ART's metric tables), from the external run `act:r2_art_run` (`agent:art`, `agent:analyst`), is not evidence for this agent, and neither are the permutation importances that the ART bundle's `analyze_dbtl3.py` later computed on it. The owner kept the INCLUDE verdict; this row has no campaign trace.)*",
+      "skills": [
+        "design/media/optimize_growth_conditions.py"
+      ]
+    },
+    {
+      "class_name": "EvidenceExtractionOrchestrator",
+      "module": "microgrowagents/agents/evidence_extraction_orchestrator.py",
+      "base_agent": true,
+      "taxonomy_category": "Evidence & Enrichment",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "orchestrator",
+      "role_source": "override",
+      "role_reason": "coordinates OrganismExtractor and EvidenceSnippetExtractor over the DOI-mapped markdown corpus and merges the extractions into the ingredient CSV",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/FULL_EXTRACTION_RESULTS.md`",
+      "skills": []
+    },
+    {
+      "class_name": "GapMindAgent",
+      "module": "microgrowagents/agents/gapmind_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "held-back",
+      "calls_model": false,
+      "role_class": "model-wrapper",
+      "role_source": "override",
+      "role_reason": "wraps the GapMind pathway-completeness tool via subprocess; held back because the reference databases are not installed (v13 returned placeholder 0 pathways)",
+      "external": [
+        "db",
+        "subprocess"
+      ],
+      "campaign_use": [
+        "act:r1_v13_agentic (decision log agents_used): FAILED -- Returned placeholder data (0 pathways found); supplemented with expert biochemistry knowledge"
+      ],
+      "campaign_outcome": "failed",
+      "contribution_map_verdict": "HELD BACK (unimplemented ≠ scientific negative result)",
+      "contribution_map_evidence": "T✗ (v13: placeholder DB, 0 pathways, \"results not usable\")",
+      "skills": [
+        "analyze-gaps",
+        "check-carbon-sources",
+        "compare-auxotrophy-methods",
+        "compare-gap-fba"
+      ]
+    },
+    {
+      "class_name": "GEMsemblerAgent",
+      "module": "microgrowagents/agents/gemsembler_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Modeling",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "model-wrapper",
+      "role_source": "override",
+      "role_reason": "wraps CarveMe/GEMsembler reconstruction and COBRA FBA; the FBA solution is the result (recorded as a negative result in the contribution map)",
+      "external": [
+        "model",
+        "subprocess"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (negative result)",
+      "contribution_map_evidence": "N: GEM reconstruction + FBA attempted, not useful, not carried forward — `notes/MODEL_RECONSTRUCTION_FINAL_REPORT.md`, `fba_validation_report.json`",
+      "skills": [
+        "compare-auxotrophy-methods",
+        "growth-prediction-dashboard",
+        "predict-growth",
+        "reconstruct-model"
+      ]
+    },
+    {
+      "class_name": "GenMediaConcAgent",
+      "module": "microgrowagents/agents/gen_media_conc_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/MEDIADIVE_CONCENTRATION_ANALYSIS.md`",
+      "skills": [
+        "ingredient-report",
+        "optimize-medium",
+        "predict-concentration"
+      ]
+    },
+    {
+      "class_name": "GenomeFunctionAgent",
+      "module": "microgrowagents/agents/genome_function_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Modeling",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (core)",
+      "contribution_map_evidence": "KG + B: genome annotation / EC analysis over the KG; feeds lanthanide-genes work",
+      "skills": [
+        "analyze-genome",
+        "compare-auxotrophy-methods"
+      ]
+    },
+    {
+      "class_name": "GrowthCodonAgent",
+      "module": "microgrowagents/agents/growthcodon_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "held-back",
+      "calls_model": false,
+      "role_class": "model-wrapper",
+      "role_source": "override",
+      "role_reason": "wraps gRodon2 codon-usage growth prediction; held back because gRodon2 is absent and the wrapper returns a mock 0.0",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "HELD BACK",
+      "contribution_map_evidence": "none: gRodon2 absent; mock 0.0",
+      "skills": [
+        "analyze-limitations",
+        "growth-prediction-dashboard",
+        "predict-growth-cub",
+        "predict-growth-hybrid"
+      ]
+    },
+    {
+      "class_name": "IngredientCooccurrenceAgent",
+      "module": "microgrowagents/agents/ingredient_cooccurrence_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Experimental Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (core)",
+      "contribution_map_evidence": "KG + B: TF-IDF over MediaDive formulations in DuckDB; feeds `validate-formulation-comprehensive` + `analyze-cooccurrence`",
+      "skills": [
+        "analyze-ingredient-cooccurrence"
+      ]
+    },
+    {
+      "class_name": "IngredientEffectsEnrichmentAgent",
+      "module": "microgrowagents/agents/ingredient_effects_enrichment_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Evidence & Enrichment",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/ENRICHMENT_SUMMARY.md`",
+      "skills": []
+    },
+    {
+      "class_name": "KGReasoningAgent",
+      "module": "microgrowagents/agents/kg_reasoning_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "held-back",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "HELD BACK",
+      "contribution_map_evidence": "none: reasoner unimplemented; no functional contribution",
+      "skills": [
+        "query-knowledge-graph"
+      ]
+    },
+    {
+      "class_name": "LanthanideGenesAgent",
+      "module": "microgrowagents/agents/lanthanide_genes_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Modeling",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/LANTHANIDE_CORE_GENES_COMPLETE.md` (real AM1 xoxF/xoxG)",
+      "skills": [
+        "analyze-lanthanide-genes"
+      ]
+    },
+    {
+      "class_name": "LiteratureAgent",
+      "module": "microgrowagents/agents/literature_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "held-back",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "http"
+      ],
+      "campaign_use": [
+        "act:r1_v13_agentic (decision log agents_used): FAILED -- HTTP 429 Too Many Requests (rate limit); supplemented with expert knowledge of published M. extorquens media"
+      ],
+      "campaign_outcome": "failed",
+      "contribution_map_verdict": "HELD BACK",
+      "contribution_map_evidence": "T✗ (v13: HTTP 429, PubMed 0 results, fell back to expert knowledge) — a runtime failure, NOT a negative result",
+      "skills": [
+        "ingredient-report",
+        "search-literature"
+      ]
+    },
+    {
+      "class_name": "MaxProOptBlockAgent",
+      "module": "microgrowagents/agents/maxpro_optblock_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Experimental Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [
+        "act:r1_design_generation (via scripts/generate_v10_maxpro_design_long.py): used"
+      ],
+      "campaign_outcome": "used",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: MaxPro design tarballs from v7_maxprooptblock (2026-01-22) to v16 + provenance (the LHS v5–v7 packages of 2026-01-21 came from standalone LHS scripts); engine of both executed designs — round 1's v10 design and the 2026-01-29 matrix that round 2 ran (errata) — through its unblocked selection path; the blocked optimiser never ran for either (E9). v16 is not in the manuscript (#1282).",
+      "skills": [
+        "design-maxpro-optblock"
+      ]
+    },
+    {
+      "class_name": "MediaFormulationAgent",
+      "module": "microgrowagents/agents/media_formulation_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "orchestrator",
+      "role_source": "override",
+      "role_reason": "composes ingredient selection with the compatibility validators (CompetitiveInteractionValidator, ContradictionDetector) and merges their verdicts into one formulation",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B + T✓: `validate-media` / `validate-formulation-comprehensive` ran in the agentic pipeline",
+      "skills": [
+        "recommend-media-comprehensive"
+      ]
+    },
+    {
+      "class_name": "MediaPhCalculator",
+      "module": "microgrowagents/agents/media_ph_calculator.py",
+      "base_agent": false,
+      "taxonomy_category": "Chemistry & Analysis",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (small-but-used effect)",
+      "contribution_map_evidence": "A: pH-impact result \"All pH impacts minimal\" (`data/designs/MP_plus/MP_plus_v6/GENERATION_SUMMARY.md`); pH-compatibility validation 15/15 @ pH 6.8–7.0 (`MP_plus_v5`), used as a design criterion (v5/v6/v8)",
+      "skills": []
+    },
+    {
+      "class_name": "MediaRoleAgent",
+      "module": "microgrowagents/agents/media_role_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "A: `notes/media_role_classification_report.md`; T✓ (`classify-role`)",
+      "skills": [
+        "classify-role",
+        "ingredient-report"
+      ]
+    },
+    {
+      "class_name": "MediaMatchAgent",
+      "module": "microgrowagents/agents/mediamatch_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Media Design",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B + T✓: `recommend-media-quick` ran in the agentic pipeline",
+      "skills": [
+        "recommend-media",
+        "recommend-media-quick",
+        "search-mediadive",
+        "validate-media"
+      ]
+    },
+    {
+      "class_name": "MetabolicSourceAgent",
+      "module": "microgrowagents/agents/metabolic_source_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Analysis & Interpretation",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B + T✓: `analyze-electron-balance` ran in the agentic pipeline (electron/redox). *Nutrient-tracing (GapMind) part remains future work*",
+      "skills": [
+        "analyze-carbon-sources",
+        "analyze-electron-balance",
+        "analyze-metabolic-requirements",
+        "analyze-nitrogen-sources",
+        "analyze-phosphate-sources",
+        "analyze-sulfur-sources"
+      ]
+    },
+    {
+      "class_name": "PDFEvidenceExtractor",
+      "module": "microgrowagents/agents/pdf_evidence_extractor.py",
+      "base_agent": false,
+      "taxonomy_category": "Evidence & Enrichment",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "http"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B: engine behind FULL_EXTRACTION_RESULTS + `csv_all_dois_report.md`",
+      "skills": []
+    },
+    {
+      "class_name": "ReconcileAgent",
+      "module": "microgrowagents/agents/reconcile_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "not listed",
+      "release_status": "held-back",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "HELD BACK",
+      "contribution_map_evidence": "none: placeholder inputs; no artifact",
+      "skills": [
+        "reconcile-growth-predictions"
+      ]
+    },
+    {
+      "class_name": "SensitivityAnalysisAgent",
+      "module": "microgrowagents/agents/sensitivity_analysis_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Chemistry & Analysis",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE",
+      "contribution_map_evidence": "B: appears in `outputs/recommendations/v14_generation_provenance.json` (response-surface / sensitivity)",
+      "skills": [
+        "analyze-sensitivity",
+        "optimize-medium"
+      ]
+    },
+    {
+      "class_name": "SheetQueryAgent",
+      "module": "microgrowagents/agents/sheet_query_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Knowledge & Database",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (core)",
+      "contribution_map_evidence": "KG: loads real `data/sheets_cmm/` sheets into the pipeline",
+      "skills": [
+        "sheet-query"
+      ]
+    },
+    {
+      "class_name": "SQLAgent",
+      "module": "microgrowagents/agents/sql_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Knowledge & Database",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [
+        "act:r1_v13_agentic (decision log agents_used): used"
+      ],
+      "campaign_outcome": "used",
+      "contribution_map_verdict": "INCLUDE (core)",
+      "contribution_map_evidence": "KG + T✓: v13 native lookup returns 24 selected `kg_nodes` rows; see the paired tool outcomes.",
+      "skills": [
+        "analyze-ingredient-cooccurrence",
+        "query-database"
+      ]
+    },
+    {
+      "class_name": "TransporterAgent",
+      "module": "microgrowagents/agents/transporter_agent.py",
+      "base_agent": true,
+      "taxonomy_category": "Modeling",
+      "release_status": "released",
+      "calls_model": false,
+      "role_class": "deterministic-tool",
+      "role_source": "default",
+      "role_reason": "",
+      "external": [
+        "db"
+      ],
+      "campaign_use": [],
+      "campaign_outcome": "none",
+      "contribution_map_verdict": "INCLUDE (core)",
+      "contribution_map_evidence": "KG + B: transport prediction; feeds `metabolic_source_agent`; skills `predict-transport-requirements`/`annotate-transporters`/`analyze-transporters`",
+      "skills": [
+        "analyze-transporters",
+        "annotate-transporters",
+        "predict-transport-requirements"
+      ]
+    }
+  ]
+}

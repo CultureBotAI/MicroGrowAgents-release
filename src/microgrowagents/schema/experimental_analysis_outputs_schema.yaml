@@ -1,0 +1,450 @@
+id: https://w3id.org/monarch/microgrowagents/experimental-analysis-outputs
+name: experimental-analysis-outputs
+title: Experimental Analysis Outputs Schema
+description: >-
+  Schema for validating outputs from the experimental analysis pipeline.
+  Defines expected files for both absolute and relative analysis modes,
+  including data files, visualizations, and clustering outputs.
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  microgrowagents: https://w3id.org/monarch/microgrowagents/
+
+default_prefix: microgrowagents
+
+imports:
+  - linkml:types
+
+classes:
+  AnalysisOutputSet:
+    description: >-
+      Complete set of outputs from experimental analysis pipeline.
+      Includes both absolute and relative modes, plus clustering results.
+    attributes:
+      absolute_analysis:
+        description: Absolute analysis outputs (raw measurement values)
+        range: AnalysisOutput
+        required: true
+      relative_analysis:
+        description: Relative analysis outputs (variation vs baseline)
+        range: AnalysisOutput
+        required: true
+      absolute_clustering:
+        description: Clustering based on absolute measurements
+        range: ClusteringOutput
+        required: true
+      relative_clustering:
+        description: Clustering based on relative measurements
+        range: ClusteringOutput
+        required: true
+      response_surfaces:
+        description: Response surface analyses for each measurement
+        range: ResponseSurfaceOutput
+        multivalued: true
+        required: false
+      source_data_id:
+        description: Source data identifier
+        range: string
+        required: true
+
+  AnalysisOutput:
+    description: >-
+      Output files from a single analysis mode (absolute or relative)
+    attributes:
+      mode:
+        description: Analysis mode
+        range: AnalysisMode
+        required: true
+      measurement_type:
+        description: Type of measurement (OD600, Nd_uM, Abs660, etc.)
+        range: MeasurementType
+        required: true
+      data_files:
+        description: Data files in TSV format
+        range: DataFile
+        multivalued: true
+        required: true
+      visualization_files:
+        description: Visualization files (PNG and PDF)
+        range: VisualizationFile
+        multivalued: true
+        required: true
+
+  DataFile:
+    description: >-
+      TSV data file containing processed experimental data
+    attributes:
+      file_type:
+        description: Type of data file
+        range: DataFileType
+        required: true
+      file_path:
+        description: Path to file
+        range: string
+        required: true
+      row_count:
+        description: Number of data rows (excluding header)
+        range: integer
+        required: false
+      column_count:
+        description: Number of columns
+        range: integer
+        required: false
+
+  VisualizationFile:
+    description: >-
+      Visualization file (plot or figure)
+    attributes:
+      plot_type:
+        description: Type of plot
+        range: PlotType
+        required: true
+      file_path:
+        description: Path to file
+        range: string
+        required: true
+      format:
+        description: File format
+        range: ImageFormat
+        required: true
+
+  ClusteringOutput:
+    description: >-
+      Output files from hierarchical clustering analysis
+    attributes:
+      mode:
+        description: Analysis mode used for clustering
+        range: AnalysisMode
+        required: true
+      cluster_assignments:
+        description: CSV file with cluster assignments
+        range: string
+        required: true
+      clustered_heatmap_png:
+        description: Clustered heatmap (PNG format)
+        range: string
+        required: true
+      clustered_heatmap_pdf:
+        description: Clustered heatmap (PDF format)
+        range: string
+        required: true
+      cluster_descriptions:
+        description: Text file with cluster descriptions
+        range: string
+        required: true
+      cluster_summary_pdf:
+        description: PDF with cluster summaries
+        range: string
+        required: false
+
+  ResponseSurfaceOutput:
+    description: >-
+      Response surface analysis outputs using Gaussian Process models
+    attributes:
+      measurement_type:
+        description: Type of measurement (OD600, Nd_uM, etc.)
+        range: MeasurementType
+        required: true
+      mode:
+        description: Analysis mode (absolute or relative)
+        range: AnalysisMode
+        required: true
+      predictions_file:
+        description: CSV with surface predictions over design space
+        range: string
+        required: true
+      surface_plot_3d_pdf:
+        description: 3D response surface plot (PDF)
+        range: string
+        required: true
+      surface_plot_3d_png:
+        description: 3D response surface plot (PNG)
+        range: string
+        required: true
+      optimization_report:
+        description: Text report with optimization results
+        range: string
+        required: true
+      pareto_frontier_file:
+        description: CSV with Pareto-optimal conditions (for joint analysis)
+        range: string
+        required: false
+      pareto_plot_pdf:
+        description: Pareto frontier plot (PDF)
+        range: string
+        required: false
+      pareto_plot_png:
+        description: Pareto frontier plot (PNG)
+        range: string
+        required: false
+
+  EuclideanDistanceOutput:
+    description: >-
+      Euclidean distance exploratory analysis outputs.
+      Computes pairwise distances between conditions in ingredient space,
+      measurement space, and combined space.
+    attributes:
+      mode:
+        description: Analysis mode (absolute or relative)
+        range: AnalysisMode
+        required: true
+
+      # Distance matrices
+      pairwise_distances_ingredients:
+        description: Distance matrix for ingredient space (CSV)
+        range: string
+        required: true
+      pairwise_distances_measurements:
+        description: Distance matrix for measurement space (CSV)
+        range: string
+        required: true
+      pairwise_distances_combined:
+        description: Distance matrix for combined space (CSV)
+        range: string
+        required: true
+
+      # Nearest neighbors
+      nearest_neighbors_ingredients:
+        description: K-nearest neighbors in ingredient space (CSV)
+        range: string
+        required: true
+      nearest_neighbors_measurements:
+        description: K-nearest neighbors in measurement space (CSV)
+        range: string
+        required: true
+      nearest_neighbors_combined:
+        description: K-nearest neighbors in combined space (CSV)
+        range: string
+        required: true
+
+      # Summary statistics
+      distance_summary_ingredients:
+        description: Summary statistics for ingredient distances (TSV)
+        range: string
+        required: true
+      distance_summary_measurements:
+        description: Summary statistics for measurement distances (TSV)
+        range: string
+        required: true
+      distance_summary_combined:
+        description: Summary statistics for combined distances (TSV)
+        range: string
+        required: true
+
+      # Visualizations
+      distance_heatmap_ingredients_pdf:
+        description: Ingredient distance heatmap (PDF)
+        range: string
+        required: true
+      distance_heatmap_ingredients_png:
+        description: Ingredient distance heatmap (PNG)
+        range: string
+        required: true
+      distance_heatmap_measurements_pdf:
+        description: Measurement distance heatmap (PDF)
+        range: string
+        required: true
+      distance_heatmap_measurements_png:
+        description: Measurement distance heatmap (PNG)
+        range: string
+        required: true
+      distance_heatmap_combined_pdf:
+        description: Combined distance heatmap (PDF)
+        range: string
+        required: true
+      distance_heatmap_combined_png:
+        description: Combined distance heatmap (PNG)
+        range: string
+        required: true
+
+      distance_distribution_ingredients_pdf:
+        description: Ingredient distance distribution plot (PDF)
+        range: string
+        required: true
+      distance_distribution_ingredients_png:
+        description: Ingredient distance distribution plot (PNG)
+        range: string
+        required: true
+      distance_distribution_measurements_pdf:
+        description: Measurement distance distribution plot (PDF)
+        range: string
+        required: true
+      distance_distribution_measurements_png:
+        description: Measurement distance distribution plot (PNG)
+        range: string
+        required: true
+      distance_distribution_combined_pdf:
+        description: Combined distance distribution plot (PDF)
+        range: string
+        required: true
+      distance_distribution_combined_png:
+        description: Combined distance distribution plot (PNG)
+        range: string
+        required: true
+
+      # Report
+      distance_analysis_report:
+        description: Summary report (TXT)
+        range: string
+        required: true
+
+enums:
+  AnalysisMode:
+    description: Analysis mode for experimental data
+    permissible_values:
+      absolute:
+        description: Raw measurement values (no control subtraction)
+      relative:
+        description: Fold-change, difference, and percent change vs baseline
+      norm:
+        description: Legacy normalized mode
+
+  MeasurementType:
+    description: Type of measurement assay
+    permissible_values:
+      OD600:
+        description: Optical density at 600nm (growth)
+      Nd_uM:
+        description: Neodymium concentration in micromolar (REE depletion)
+      Abs660:
+        description: Absorbance at 660nm (arsenazo III–Nd binding readout)
+      Abs590:
+        description: Absorbance at 590nm (2nd biomass OD wavelength; standard plates, not a redox/dye readout — #263)
+      Abs740:
+        description: Absorbance at 740nm (Biolog biomass / turbidity)
+
+  DataFileType:
+    description: >-
+      Type of TSV data file. The annotations on each value drive output
+      validation: filename suffixes are templated with {mode} and the
+      analysis_output flag determines whether the file is part of the main
+      experimental_analysis_{mode}/ directory (vs. a subdirectory like
+      response_surfaces/).
+    permissible_values:
+      processed_data:
+        description: Processed plate data with all wells
+        annotations:
+          analysis_output: "true"
+          suffix_template: "processed_data_{mode}"
+          extension: "tsv"
+          extra_files: "processed_data_raw"
+      replicate_statistics:
+        description: Replicate statistics (mean, std, CV)
+        annotations:
+          analysis_output: "true"
+          suffix_template: "replicate_statistics_{mode}"
+          extension: "tsv"
+      control_statistics:
+        description: Control well statistics
+        annotations:
+          analysis_output: "true"
+          suffix_template: "control_statistics"
+          extension: "tsv"
+      response_surface_predictions:
+        description: Predicted values over design space from GP model
+        annotations:
+          analysis_output: "false"
+      pareto_frontier:
+        description: Pareto-optimal conditions for multi-objective optimization
+        annotations:
+          analysis_output: "false"
+      optimization_report:
+        description: Text report with optimization results and model parameters
+        annotations:
+          analysis_output: "false"
+
+  PlotType:
+    description: >-
+      Type of visualization plot. Plot files in the main analysis directory
+      are named {prefix}_{suffix_template}.{ext} for ext in {png, pdf}.
+    permissible_values:
+      growth_curves:
+        description: Growth curves by condition
+        annotations:
+          analysis_output: "true"
+          suffix_template: "growth_curves"
+      dose_response_curves:
+        description: Dose-response curves by ingredient
+        annotations:
+          analysis_output: "true"
+          suffix_template: "dose_response_curves"
+      heatmaps:
+        description: Heatmaps of media compositions
+        annotations:
+          analysis_output: "true"
+          suffix_template: "heatmaps"
+      replicate_variability:
+        description: Replicate variability analysis
+        annotations:
+          analysis_output: "true"
+          suffix_template: "replicate_variability"
+      pca_ingredient_space:
+        description: PCA based on ingredient concentrations
+        annotations:
+          analysis_output: "true"
+          suffix_template: "pca_ingredient_space"
+      pca_measurement_space:
+        description: PCA based on measurement profiles (timepoints)
+        annotations:
+          analysis_output: "true"
+          suffix_template: "pca_measurement_space"
+      summary_statistics:
+        description: Summary statistics and distributions
+        annotations:
+          analysis_output: "true"
+          suffix_template: "summary_statistics"
+      response_surface_3d:
+        description: 3D response surface plot showing predicted responses
+        annotations:
+          analysis_output: "false"
+      response_surface_contour:
+        description: 2D contour plot of response surface
+        annotations:
+          analysis_output: "false"
+      pareto_frontier:
+        description: Pareto frontier for multi-objective optimization
+        annotations:
+          analysis_output: "false"
+
+  ClusteringFileType:
+    description: >-
+      Type of file emitted by the clustering pipeline into
+      experimental_analysis_clustering_{mode}/.
+    permissible_values:
+      cluster_assignments_growth:
+        description: CSV with per-condition cluster assignments
+        annotations:
+          suffix_template: "cluster_assignments_growth"
+          extension: "csv"
+      cluster_descriptions_growth:
+        description: Text file describing each cluster
+        annotations:
+          suffix_template: "cluster_descriptions_growth"
+          extension: "txt"
+      clustered_heatmap_growth_pdf:
+        description: Clustered heatmap (PDF)
+        annotations:
+          suffix_template: "clustered_heatmap_growth"
+          extension: "pdf"
+      clustered_heatmap_growth_png:
+        description: Clustered heatmap (PNG)
+        annotations:
+          suffix_template: "clustered_heatmap_growth"
+          extension: "png"
+      cluster_summary_growth_pdf:
+        description: Cluster summary (PDF)
+        annotations:
+          suffix_template: "cluster_summary_growth"
+          extension: "pdf"
+
+  ImageFormat:
+    description: Image file format
+    permissible_values:
+      PNG:
+        description: Portable Network Graphics
+        annotations:
+          extension: "png"
+      PDF:
+        description: Portable Document Format
+        annotations:
+          extension: "pdf"

@@ -1,0 +1,63 @@
+gap_id: gap:dbtl0_design_step_unrepresented
+gap_type: MISSING_PROTOCOL
+severity: MINOR
+status: CLOSED
+identified_at: '2026-08-12'
+affected_activities:
+- act:r0_mp_plus_design
+description: 'RESOLVED 2026-08-12 (#518): the MP_plus design step is now modelled as DBTL0
+  (round0_manifest.yaml; act:r0_mp_plus_design generates the frozen ent:ctrl_media_recipe;
+  DBTL0 is a PRECEDING_ROUND of DBTL1). See remediation for the full resolution. The original
+  finding follows. The campaign provenance represented only DBTL1 and DBTL2 (campaign_index.yaml
+  had exactly those two round manifests), but the medium the whole campaign departs from -
+  ctrl_media - is itself the standard point of MP_plus, an AGENT-DRIVEN medium design dated
+  2026-01-24 (data/designs/MP_plus/VERSION_HISTORY.md: "Agent-driven recommendation using
+  comprehensive prompt"), four days before the round-1 v10 design (2026-01-28). That design
+  step - a knowledge/reasoning-driven Design with no data-driven Build-Test-Learn of its own,
+  i.e. effectively a DBTL0 - is modelled NOWHERE as an activity: ctrl_media appears in the
+  manifests only as a control (control_types, within-plate Nd/growth comparator), never as
+  the designed artifact it is. Its six-factor recipe (25 / 50 / 0.001 / 15 / 125 / 0.001)
+  is the MP_plus standard, NOT published MP (which has ~3.3 mM phosphate, 8 mM ammonium, zero
+  succinate, zero added PQQ); the PQQ addition, XoxF-MDH / lanthanide targeting and N/P
+  enrichment were evidence-cited design moves at the DBTL0 step, and MP_plus''s stated goal
+  is Nd depletion (">95% Nd depletion while maintaining robust growth", on an MP-Nd-10 base).
+  So ctrl_media was DESIGNED and EXPECTED to grow well and deplete Nd - it is not a naive or
+  unoptimised baseline. Raised from #518 (with #517, the docs/MP_MEDIUM_COMPARISON_REPORT.md
+  mislabel that annotated the MP_plus values as "Standard MP").'
+consequence: 'Two effects. (1) ATTRIBUTION: on the 48-well validation ctrl_media ALONE is
+  already +76.7% above published MP on the PRIMARY robust-peak estimator (od_peak_robust,
+  0.5624 vs 0.3182), so that gain is the DBTL0/MP_plus contribution, shared by the control and
+  present before any DBTL1/2 designed condition; the data-driven rounds added the
+  ctrl_media->best increment of +23.2% on the SAME estimator (MPOB_008, Holm p=0.0019).
+  CORRECTED 2026-08-12, same day, during the manuscript-side pass: this read "~70% above
+  published MP (robust peak 0.497 vs 0.293)". Those VALUES are od_final (endpoint OD600), whose
+  ratio is +69.7% - they were quoted under a robust-peak LABEL and then paired with a +23% taken
+  from robust peak, so the decomposition mixed two metrics in one sentence. That is precisely
+  what gap:metric_heterogeneity_across_layers exists to prevent, occurring inside the correction
+  meant to fix an attribution error. Both halves are now od_peak_robust, which is the primary
+  48-well estimator (a 5-read centred median; the raw-peak estimator is contaminated by a control
+  spike) and the only one on which the DBTL1/2 increment is Holm-significant. Recomputed from
+  outputs/round2_48well_validation/validation_vs_control.csv. On the endpoint metric the same
+  decomposition reads +69.7% then +39.5%, and od_final is tiered DESCRIPTIVE ONLY in
+  metric_sensitivity_baseline.json because it penalises media that peak then decline (the
+  MPOB_058 case) - so quote the robust-peak pair and give the endpoint pair as a stated
+  sensitivity, not as an alternative headline. A "70% improvement in two DBTL rounds" claim
+  credits the DBTL1/2 loop with the DBTL0 formulation gain (tracked for the manuscript as
+  #496). (2) LANGUAGE: this
+  document and the manuscript audit repeatedly call ctrl_media the "unoptimised baseline" /
+  "unoptimised control"; that is shorthand for "not optimised by the DBTL1/2 loop" and is
+  misleading read literally, because ctrl_media is the knowledge-optimised MP_plus design.'
+remediation: 'CLOSED 2026-08-12 (#518) by option (a): the MP_plus design step is now modelled
+  as DBTL0. round0_manifest.yaml carries act:r0_mp_plus_design (DESIGN_GENERATION,
+  NONDETERMINISTIC_GENERATIVE) which GENERATES ent:ctrl_media_recipe (frozen under SHA256 - the
+  six-factor recipe 25/50/0.001/15/125/0.001 with its rationale) and ent:mp_plus_design_record,
+  from ent:published_mp_reference; DBTL0 is a PRECEDING_ROUND of DBTL1 in campaign_index.yaml and
+  DBTL1 carries it in derived_from_manifests. ctrl_media''s designed origin is therefore on record
+  and the +76.7% MP_plus-over-published-MP gain has a round to attribute it to. Option (b) (document
+  out of scope) was rejected. The manuscript-side half - report the growth gain decomposed by
+  phase, BOTH HALVES ON od_peak_robust (DBTL0 +76.7% vs published MP; DBTL1/2 +23.2% vs MP_plus,
+  Holm p=0.0019) rather than collapsed - remains #496. Authors chose the robust-peak pair
+  2026-08-12; see the consequence field for why the earlier "~70% / +23%" pairing was two metrics.
+  Superseded wording (the open decision): ''DECISION, not a defect to silently patch - recorded as
+  #518 DONE-WHEN 2: either (a) represent the MP_plus design step as DBTL0 ... or (b) document
+  explicitly why DBTL0 is out of scope.'''

@@ -1,0 +1,73 @@
+gap_id: gap:missing_environment_capture
+gap_type: MISSING_ENVIRONMENT
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-24'
+description: 'PARTIALLY RESOLVED 2026-07-27. A complete ExecutionEnvironment is now captured and recorded
+  as env:mga_current_2026_07 - interpreter build, OS version, git commit and dirty flag, hardware, the
+  numerically relevant package versions (numpy 2.2.6, scipy 1.16.3, scikit-learn 1.8.0, pandas 2.3.3)
+  and the BLAS thread variables, all of which were previously absent. The project lead states the environment
+  is unchanged from the round-1 and round-2 runs and will remain so, which makes it the canonical reference
+  for replaying either round. WHAT REMAINS: it is POST-HOC. It snapshots the machine on 2026-07-27, not
+  the moment each historical analysis ran, so for rounds 1 and 2 it rests on that statement rather than
+  on a contemporaneous record - a third party must take the no-drift claim on trust. Regenerate with scripts/capture_execution_environment.py;
+  future runs should emit their own at start time. As raised: no per-run capture of the interpreter build,
+  resolved dependency versions, git commit or BLAS thread settings.'
+consequence: Replay can be attempted but bitwise equality is not guaranteed for numerical steps; this
+  is why GP fitting is classed TOLERANCE_REPRODUCIBLE rather than DETERMINISTIC.
+remediation: 'SPLIT THE TWO HALVES; ONLY ONE IS CLOSEABLE. (a) HISTORICAL: a record taken now cannot become
+  a record taken then. The captured env:mga_current_2026_07 is a PROXY resting on the project lead''s
+  statement that the machine is unchanged. That is the ceiling for rounds 1 and 2; say so in the manuscript
+  and stop counting it as open work. (b) FUTURE: scripts/capture_execution_environment.py exists but is
+  not yet a control, for four specific reasons, each with a fix. (1) It hardcodes environment_id ''env:mga_current_2026_07''
+  and the 2026-07-27 date in its own description - derive both from the run instead. (2) It writes ONE
+  fixed path, environment_current.json, so a second run overwrites the first; key the output to the activity/run
+  id. (3) Nothing invokes it - no justfile analysis recipe calls it, so it only ever runs when someone
+  remembers. Invoke it at the start of each replayable analysis recipe and link the record through the
+  activity''s environment_ref. (4) It records `git_dirty: true` but not WHAT was dirty, which is the part
+  a replayer needs; store the diff or its SHA256. DONE WHEN: two consecutive analysis runs leave two distinct
+  environment records, each referenced from the activity it describes, and a dirty tree yields a recoverable
+  diff rather than a boolean.FUTURE HALF RESOLVED 2026-07-29; the historical half is now a STATED PERMANENT
+  LIMITATION rather than an open task, because a record taken now cannot become a record taken then. What
+  changed: (a) environment_id is derived per run as env:mga_run_<UTC timestamp>_<short commit> instead
+  of the constant env:mga_current_2026_07; (b) the 2026-07-27 date baked into the description is gone
+  - the description now states the actual capture instant; (c) records are written per run to data/provenance/environments/<id>.json
+  instead of a single environment_current.json slot that every run overwrote, so two analyses a month
+  apart now leave two records; environment_current.json is retained only as a pointer to the newest; (d)
+  `git status --porcelain` output is PERSISTED as dirty_paths with status codes rather than discarded
+  to git_dirty: true - a dirty tree makes git_commit an incomplete description of what ran, and the replayer
+  needs to know HOW it differed; (e) capture is wired into the four replayable analysis recipes and runs
+  BEFORE the analysis, so the record describes the run that follows. A PARSING BUG was found and fixed
+  while doing (d): _run strips its output, so the first porcelain line loses its leading space and a fixed
+  line[3:] offset ate one character of the first path ONLY - producing "nvironment_current.json", which
+  still looks like a path and passes any truthiness check. Now tokenised and cross-checked against git
+  itself in a test. ROUNDS 1 AND 2 KEEP env:mga_round1_2026_02 and env:mga_round2_2026_05 and remain post-hoc
+  proxies; repointing them at a record captured later would convert a stated limitation into an implied
+  fact, and a test asserts they are not repointed. REOPENED 2026-08-04 by independent Codex review, which
+  called this the clearest dangerous false-close in the set, and it was right. The ''FUTURE HALF RESOLVED''
+  claim above is WITHDRAWN: two of this record''s own DONE WHEN conditions are NOT met. (i) ''each referenced
+  from the activity it describes'' - no activity references a per-run env:mga_run_* id; every environment_ref
+  in both manifests still points at the round-level proxies, so capture writes records nothing reads.
+  (ii) ''a dirty tree yields a recoverable diff'' - dirty_paths stores git status codes and paths, which
+  says WHICH files differed but not HOW, so the executed tree cannot be reconstructed; status codes were
+  an improvement on the boolean but are not the stated criterion. (iii) Separately, the wiring added in
+  (e) used ''>/dev/null 2>&1 || true'' in all four recipes, so a capture failure was silent and the analysis
+  proceeded with no record at all - a control that cannot fail is not a control. That third one is FIXED
+  2026-08-04: the four recipes now fail loudly. The linkage and diff conditions remain tracked as issue #92,
+  NARROWED 2026-08-11: per-run ids no longer collide within a second (uuid tail, PR 472) and every
+  run_dual_analysis output directory now carries environment_ref.json naming its environment_id and
+  record path (PR 479) - the ANALYSIS-OUTPUT half of the linkage is DONE. DIRTY-CONTENT HALF DONE
+  2026-08-11 (PR 512): each dirty_paths entry now carries content_sha256 of the working-tree bytes
+  and the git diff inline when at most 8 KiB (renames record the new name, PR 512 review), so a
+  dirty tree is reconstructable - the stated criterion. MANIFEST half SETTLED AS A DESIGN
+  DETERMINATION 2026-08-11 (#92 closed on it): rounds 1 and 2 KEEP their proxy environment_refs
+  permanently. No output they reference carries an environment_ref.json (none has been regenerated
+  through the capture-wired recipes since PR 479), and a sidecar written during any FUTURE
+  regeneration describes the REGENERATION environment, not the run the activity records - so
+  harvesting it into these manifests would repoint historical activities at later captures, the
+  exact proxy-inflation this record already forbids and a test already blocks. The wiring point is
+  the ROUND-3 manifest: its activities will be contemporaneous with their sidecars, and when that
+  manifest is authored their environment_ref slots must name the per-run env:mga_run_* ids
+  harvested from environment_ref.json, not an era proxy. The schema needs no change for this -
+  ReplaySpec.environment_ref already ranges over ExecutionEnvironment and the manifest carries an
+  environments list.'

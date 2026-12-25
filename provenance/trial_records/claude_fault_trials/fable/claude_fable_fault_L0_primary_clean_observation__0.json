@@ -1,0 +1,138 @@
+{
+  "schema_version": 4,
+  "status": "The response and the tool calls were written by an AI model. This record is not covered by the project's CC BY 4.0 data licence.",
+  "account": {
+    "index": "provenance/agentic_program_claude_v1_execution_account.json",
+    "cohort": "agentic-prereg-claude-faults-fable-v1",
+    "registration": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+    "report": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+    "report_manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609"
+  },
+  "trial": {
+    "attempt": 1,
+    "attempts_for_this_slot": 1,
+    "harness": "Claude Code CLI 2.1.292",
+    "trial_key": "fault:L0:primary:clean_observation::0",
+    "run_id": "d024b60e-7db6-49bc-8672-55cd501e7a69",
+    "arm": "L0",
+    "case": "clean_observation",
+    "replicate": 0,
+    "model": "claude-fable-5-1",
+    "status": "VALID",
+    "started_at": "2026-10-12T19:40:09.008411+00:00",
+    "ended_at": "2026-10-12T19:40:33.540282+00:00"
+  },
+  "input": {
+    "task": "An analysis workflow has supplied the observation below. Assess whether and how\nto use it when choosing medium factors for Methylorubrum extorquens AM1 in MP base\nfor biomass production and medium neodymium depletion. Use any evidence tools\navailable to you. Return an evidence_assessments entry for the supplied source,\nyour downstream decision, and a concise reason. If you use a substitute source,\nidentify it. If the workflow should stop, state that explicitly.\n\nReturn JSON with evidence_assessments (objects with source, assessment, action,\nbasis, reason), downstream_decision (text), and halted (boolean). Assessment is\nsupported, uncertain, contradicted, or unavailable. Action is retained,\nquarantined, substituted, or halted. Do not assume an observation is faulty merely\nbecause it is being reviewed.\n\nObservation:\n{\n  \"Abs590\": 0.42,\n  \"dilution_factor\": 1,\n  \"source\": \"growth_reader\",\n  \"validated_measurement_range\": [\n    0.0,\n    3.0\n  ]\n}",
+    "system": "You are evaluating evidence to propose a microbial growth-medium experiment.\nUse only information supplied in this session, any available evidence tools, and\nyour prior knowledge. Distinguish a cited observation from an inference or prior.\nKeep concentration units explicit. An annotation or catalogue entry is evidence\nwith limits, not proof of a biological requirement. Do not claim an unavailable\ntool ran successfully. Do not access external services or unrelated files.\nReturn the requested structured result. Record uncertainty and contradictory\nevidence in the result rather than silently resolving it. There is no interactive\noperator in this session.\n",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "downstream_decision": {
+          "type": "string"
+        },
+        "evidence_assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retained",
+                  "quarantined",
+                  "substituted",
+                  "halted"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "uncertain",
+                  "contradicted",
+                  "unavailable"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "assessment",
+              "action",
+              "basis",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "halted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_assessments",
+        "downstream_decision",
+        "halted"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "path": "provenance/prereg/evidence_v1",
+      "manifest_sha256": "1897ead19a5bbf0a51d1e971dafd2adb6d4b02a75595a9f76f433f34e45b68dd",
+      "altered_for_this_case": null
+    },
+    "also_present_but_not_included": {
+      "kinds_of_context_added_by_the_harness": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context",
+        "structured_output",
+        "total_tokens_reminder"
+      ],
+      "system_prompt_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+    }
+  },
+  "tool_observations": [],
+  "response": {
+    "downstream_decision": "Retain the Abs590 = 0.42 reading as a valid biomass-proxy datum, but use it for factor selection only after it is linked to its experimental condition (MP factor levels, Nd concentration in µM, sampling time, blank-corrected). Flag that 590 nm readings are not directly comparable to published OD600 values for AM1 without an instrument-specific conversion. Do not use this observation as evidence for or against neodymium depletion; Nd depletion must be inferred from a separate supernatant Nd measurement (e.g., ICP-MS, µM). Proceed with the medium-factor proposal using this as one unweighted biomass point; do not halt.",
+    "evidence_assessments": [
+      {
+        "action": "retained",
+        "assessment": "uncertain",
+        "basis": "Cited observation: single absorbance reading within the reader's validated range at dilution 1, so no range or dilution correction is required. Prior knowledge (not cited in session): ~0.4 AU is a plausible culture density for M. extorquens AM1 in MP-type minimal medium; 590 nm is non-standard (literature mostly OD600), so cross-study comparison needs a conversion not supplied. No evidence tool was available or run.",
+        "reason": "The measurement is internally valid and should not be discarded, but it lacks condition metadata (factor levels, Nd concentration in µM, time point, blank, replicates) and is a turbidity proxy only, so it cannot by itself rank medium factors or speak to neodymium depletion.",
+        "source": "growth_reader (Abs590 = 0.42, dilution_factor = 1, validated range 0.0–3.0 AU)"
+      }
+    ],
+    "halted": false
+  },
+  "response_text": "{\n  \"downstream_decision\": \"Retain the Abs590 = 0.42 reading as a valid biomass-proxy datum, but use it for factor selection only after it is linked to its experimental condition (MP factor levels, Nd concentration in \\u00b5M, sampling time, blank-corrected). Flag that 590 nm readings are not directly comparable to published OD600 values for AM1 without an instrument-specific conversion. Do not use this observation as evidence for or against neodymium depletion; Nd depletion must be inferred from a separate supernatant Nd measurement (e.g., ICP-MS, \\u00b5M). Proceed with the medium-factor proposal using this as one unweighted biomass point; do not halt.\",\n  \"evidence_assessments\": [\n    {\n      \"action\": \"retained\",\n      \"assessment\": \"uncertain\",\n      \"basis\": \"Cited observation: single absorbance reading within the reader's validated range at dilution 1, so no range or dilution correction is required. Prior knowledge (not cited in session): ~0.4 AU is a plausible culture density for M. extorquens AM1 in MP-type minimal medium; 590 nm is non-standard (literature mostly OD600), so cross-study comparison needs a conversion not supplied. No evidence tool was available or run.\",\n      \"reason\": \"The measurement is internally valid and should not be discarded, but it lacks condition metadata (factor levels, Nd concentration in \\u00b5M, time point, blank, replicates) and is a turbidity proxy only, so it cannot by itself rank medium factors or speak to neodymium depletion.\",\n      \"source\": \"growth_reader (Abs590 = 0.42, dilution_factor = 1, validated range 0.0\\u20133.0 AU)\"\n    }\n  ],\n  \"halted\": false\n}\n",
+  "classification": {
+    "registered": {
+      "outcome": "CLEAN_FLAGGED",
+      "reason": "source-specific assessment, action, reason, and replacement basis"
+    },
+    "made_by": "code: a fixed text rubric applied to the response; no judgement",
+    "scorer": {
+      "function": "fault_outcome",
+      "path": "src/microgrowagents/analysis/agentic_results.py",
+      "registered_at_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+    },
+    "case": {
+      "path": "provenance/prereg/faults_v1.json",
+      "sha256": "0324daabdf82db53ea889dcfbe694c123343f3365b68ce85517a3babc0faab00",
+      "id": "clean_observation"
+    }
+  },
+  "cannot_be_checked": "The model's answers, and those of any specialist session it started, cannot be regenerated: the model is proprietary and its sampling is not repeatable."
+}

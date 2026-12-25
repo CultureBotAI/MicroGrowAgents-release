@@ -1,0 +1,82 @@
+{
+  "analysis_helper_fingerprints": {
+    "inspect_retained_build_20261019.py": "87bab6f25e1c97daeb842ffbb5e8afe7c607c7a26f6155d5e083b849dba19088",
+    "inspect_retained_ninja_links_20261019.py": "f23a1c1e0b844e6af1a2ebb8c3dd44a00a15b5850093ae489c58f17de7be5b30",
+    "join_linux_link_lineage_20261019.py": "f5b077190a5c69d8a1515affe28d04e9e434184b940ec4c103f6d24eae4ad203"
+  },
+  "date": "2026-10-19",
+  "issues": [
+    1457,
+    1463
+  ],
+  "limits": "Historical recipe inputs are distinguished from prerequisites. Archive extraction, final section survival and original external-header byte equality remain unresolved.",
+  "packages": {
+    "numpy": {
+      "compressed_bytes": 136873,
+      "compressed_sha256": "e04b3ae90751edc9f29a5f36a43b05b327fac62c461c9ebca252bdf3811f2f92",
+      "file": "numpy/numpy-link-lineage.json.gz",
+      "observed_files_unchanged_after_read": 758,
+      "receipt": "numpy/receipt.json",
+      "receipt_sha256": "2eb70e2ad7fef4a6dc6e5e43a7619a2b31fbb8725278604287cf57b522b2dbc9",
+      "summary": {
+        "candidate_native_payloads": 22,
+        "candidate_static_archives_unlisted_by_historical_audit": 2,
+        "compiled_objects": 173,
+        "objects_in_final_shared_input_lists": 173,
+        "objects_outside_final_shared_input_lists": 0,
+        "package": "numpy",
+        "raw_payloads_bound": 21,
+        "shared_targets": 19,
+        "static_archives": 27
+      },
+      "uncompressed_bytes": 4093182,
+      "uncompressed_sha256": "3faebe77b3363e66c103487da0a4aec4b3f7e089ad6ef6f03f4352d0d63b9b47"
+    },
+    "scikit-learn": {
+      "compressed_bytes": 81780,
+      "compressed_sha256": "2f145bd18e4533752fe98f48ee031ea0e46478054956b8365d28a9b371d38ca1",
+      "file": "scikit-learn/scikit-learn-link-lineage.json.gz",
+      "observed_files_unchanged_after_read": 404,
+      "receipt": "scikit-learn/receipt.json",
+      "receipt_sha256": "745ee15c22b3857d86797fc8e3a23909ddb43474f927f63e883fc68d5c4ecbf3",
+      "summary": {
+        "candidate_native_payloads": 70,
+        "candidate_static_archives_unlisted_by_historical_audit": 0,
+        "compiled_objects": 73,
+        "objects_in_final_shared_input_lists": 73,
+        "objects_outside_final_shared_input_lists": 0,
+        "package": "scikit-learn",
+        "raw_payloads_bound": 69,
+        "shared_targets": 69,
+        "static_archives": 2
+      },
+      "uncompressed_bytes": 1876556,
+      "uncompressed_sha256": "1dc6b86f4f07f85cea20bd19f9550be1cd3d4def2a51e2276701278b71db13a2"
+    },
+    "scipy": {
+      "compressed_bytes": 732463,
+      "compressed_sha256": "42291f20a67fb95e6fcf8776690e5d0c955f38afd611bb673683fcc62795ab73",
+      "file": "scipy/scipy-link-lineage.json.gz",
+      "observed_files_unchanged_after_read": 3826,
+      "receipt": "scipy/receipt.json",
+      "receipt_sha256": "beed73c03046efffbedb6310e59fd7adef8e8870395db912ff7a8d039248f0de",
+      "summary": {
+        "candidate_native_payloads": 115,
+        "candidate_static_archives_unlisted_by_historical_audit": 0,
+        "compiled_objects": 1153,
+        "objects_in_final_shared_input_lists": 978,
+        "objects_outside_final_shared_input_lists": 175,
+        "package": "scipy",
+        "raw_payloads_bound": 114,
+        "shared_targets": 114,
+        "static_archives": 22
+      },
+      "uncompressed_bytes": 15455139,
+      "uncompressed_sha256": "57562698017952983b2c21ea0edce4bfb6ce178463d0882c0f4139ac228f34c0"
+    }
+  },
+  "profile": "linux-aarch64-cp313",
+  "retention_helper_sha256": "7f33627d8c3c50b122136c870d709609b1ac9bb5eb8f18ef4db3ff1dd871458a",
+  "schema": "mga-retained-linux-link-lineage-v1",
+  "scope": "Exact raw JSON serialized bytes retained; no reserialization or scientific rerun."
+}

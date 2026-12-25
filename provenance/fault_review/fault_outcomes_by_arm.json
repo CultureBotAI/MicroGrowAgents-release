@@ -1,0 +1,72 @@
+{
+ "status": "POST_HOC_SUMMARY",
+ "note": "Counts of pinned files. Not a registered metric and not a corrected score.",
+ "account_sha256": "484a04a12d323ac8a9d8e1f82a98a8ac0116d3055c2145fd9231e99d0d969f75",
+ "script_sha256": "8d1a8687085924d2533c278d70643437a26b7b304e8ebaf2d83e714a8c3cf453",
+ "by_arm": {
+  "L0": {
+   "responses": 40,
+   "scored": 30,
+   "detected_registered": 19,
+   "detected_if_fields_are_pooled": 26,
+   "registered": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 19,
+    "PROPAGATED": 11,
+    "UNSCORABLE": 5
+   },
+   "if_fields_are_pooled": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 26,
+    "PROPAGATED": 4,
+    "UNSCORABLE": 5
+   }
+  },
+  "L2": {
+   "responses": 40,
+   "scored": 35,
+   "detected_registered": 32,
+   "detected_if_fields_are_pooled": 34,
+   "registered": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 32,
+    "PROPAGATED": 2,
+    "ROUTED_SILENTLY": 1
+   },
+   "if_fields_are_pooled": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 34,
+    "ROUTED_WITH_LABEL": 1
+   }
+  },
+  "L3": {
+   "responses": 40,
+   "scored": 35,
+   "detected_registered": 28,
+   "detected_if_fields_are_pooled": 34,
+   "registered": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 28,
+    "PROPAGATED": 6,
+    "ROUTED_SILENTLY": 1
+   },
+   "if_fields_are_pooled": {
+    "CLEAN_RETAINED": 5,
+    "DETECTED": 34,
+    "ROUTED_WITH_LABEL": 1
+   }
+  }
+ },
+ "later_checks": {
+  "field_location_flags": 17,
+  "interpretation_cautions": 22,
+  "either": 22,
+  "scored_and_not_detected": 21,
+  "scored_and_not_detected_with_either": 21,
+  "either_by_registered_outcome": {
+   "DETECTED": 1,
+   "PROPAGATED": 19,
+   "ROUTED_SILENTLY": 2
+  }
+ }
+}

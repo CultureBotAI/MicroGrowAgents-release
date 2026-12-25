@@ -1,0 +1,59 @@
+{
+  "record": "fault_review_surveys_decisions",
+  "schema_version": 2,
+  "issue": "#2334",
+  "decided_on": "2026-12-23",
+  "decided_by": "The first four points: the coding assistant, on the owner's instruction of 2026-12-21 to give decisions on the open points of #2316 and proceed; the owner accepted them by approving the merge of the pull request that recorded them (#2319), and settled the reviewers' terms on 2026-12-21. The fifth point: the owner, on 2026-12-23.",
+  "earlier_decision": "Owner, 2026-12-08 to 2026-12-11 (NEXT_TASKS.md): the two blank surveys of the fault-handling review and the transcripts of the returned copies go into a deposit candidate; the returned copies stay with the authors.",
+  "succeeds": "The decisions record of 2026-12-21 (#2316), which stays in the development repository. Its four points are repeated here with the files of the model reviewers added to them, so this record stands without it.",
+  "archive_record": "provenance/deposit/fault_review_surveys_archive_2026-12-23.json",
+  "decisions": {
+    "files": {
+      "decision": "One archive holds the two surveys as issued; for each of the four returned copies, the reader's table of marks (item, judgement, how the mark was read); and, for each of three models and each survey, the reader's table of marks and the model's reply. The reviewers' written comments, the returned Word files and the keys are left out, and so are the model reviewers' filled Word copies, the tools' raw output and the replies of the runs that were refused.",
+      "why": "The surveys and the returned copies' marks are what the owner's earlier decision names, and the model reviewers' files are what the owner's decision of 2026-12-23 names. The marks are enough to count every figure the reviews report, and with the six tables of the models the records that compare every pair of copies can be counted again too. The comments are free text that two people wrote for the authors, one set with an AI assistant's help, and nothing on record says they agreed to publish them. The returned files stay with the authors by the earlier decision. The keys were not part of either decision. A model's filled copy is the blank survey with the boxes its table names replaced, so it adds nothing to the table.",
+      "reversible": "Comments or keys can be added by a later archive if the owner decides so."
+    },
+    "labels": {
+      "decision": "Each table of a returned copy has the role label that provenance/fault_review/returned_copies.json gives its copy. Each file of a model reviewer is named for its survey and for the model, as provenance/fault_review/model_reviewer_runs.json names it, and sits in a folder of its own. No file names a reviewer.",
+      "why": "The tracked records already use these labels and model names, and the public tree carries them. The owner decided on 2026-12-20 that the tracked assistance record and its role label are not changed, so the label of the copy filled in with an AI assistant's help is used as it is. The folder keeps the models' copies apart from the returned ones, so that no reader takes them for human review.",
+      "labels": {
+        "round_one_first_assessor": "a copy of the first survey",
+        "round_one_second_assessor_ai_assisted": "the other copy of the first survey, filled in with an AI assistant's help",
+        "round_two_declared_reviewer": "the copy of the reviewer the second round's declaration names",
+        "round_two_second_copy": "the other reviewer's copy of the second survey"
+      }
+    },
+    "personal_strings": {
+      "decision": "The two surveys ship as issued, with the bytes their receipts pin, and the sixteen other files with the bytes their records pin. Nothing is emptied or masked.",
+      "why": "The surveys' only author field holds the document library's default, which names no person; the last-editor field is empty. A scan of all eighteen files for home paths, addresses and author fields finds nothing else. The archive's script refuses a file for which that is not so."
+    },
+    "terms": {
+      "decision": "The answers quoted in the surveys keep the terms of the trial records: written by AI models, labelled as such, and not covered by the project's CC BY 4.0 data licence (owner decision of 2026-12-03). The model reviewers' tables and replies have the same terms (owner decision of 2026-12-23). The surveys' own text and the four tables of marks of the returned copies carry CC BY 4.0.",
+      "why": "The first survey quotes answers that are in the deposit's trial records, and the second quotes answers of the same kind, so one rule covers both. A model reviewer's reply is a model's text as well, and its table holds that model's judgements and nothing else. The instructions and questions are the project's own text. The returned copies' marks are data of the study, and the owner decided that they are deposited."
+    },
+    "model_reviewers": {
+      "decision": "The six tables of marks and the six replies of the model reviewers are added to the surveys archive, and a successor deposit candidate carries the new archive in place of the one of 2026-12-21.",
+      "decided_by": "owner",
+      "decided_on": "2026-12-23",
+      "asked": "Whether to add the model reviewers' six tables of marks and six replies to the surveys archive and make a successor deposit candidate, with the terms of the trial records for them, and without the four replies of the runs that were refused because another model answered. The owner answered yes.",
+      "why": "Nobody had decided to keep these files out of the deposit: the archive of 2026-12-21 was built to the decision of 2026-12-08 to 2026-12-11, and the model reviewers were added on 2026-12-19 (#2019, pull request #2306). Without the files a reader could check the returned copies' marks against the deposit, and for the model copies had hashes only. Nothing had been uploaded, so the change costs one more candidate.",
+      "models": [
+        "claude-fable-5-2",
+        "gemini-4-neon-xhigh",
+        "gpt-6.3-astra"
+      ],
+      "not_added": "claude-opus-5-5 gave no copy of either survey: on both, at the first request and at the declared repeat, another model answered, and the runner refused the run. Those four replies are of a model that is not part of the addition and stay outside the repository and the deposit.",
+      "standing": "The model reviewers are an exploratory addition made after the returned copies were scored. They are not human review, they are not part of either round's declared review, and no registered result rests on them. provenance/fault_review/README.md says how they were asked and what limits the addition has."
+    }
+  },
+  "open_items": [],
+  "settled_items": [
+    {
+      "item": "The two reviewers had not themselves stated terms for their judgements.",
+      "answer": "No statement by the reviewers is needed: the marks are public data published with the study's paper. The tables keep CC BY 4.0.",
+      "settled_by": "owner",
+      "settled_on": "2026-12-21"
+    }
+  ],
+  "limits": "This record and the archive upload nothing. The archive is a member of the deposit candidates from the one of 2026-12-23 on. If the owner decides one of the points differently, this record is replaced by a dated successor and the archive is made again."
+}

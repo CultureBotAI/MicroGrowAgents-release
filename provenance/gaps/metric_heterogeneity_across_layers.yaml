@@ -1,0 +1,120 @@
+gap_id: gap:metric_heterogeneity_across_layers
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+# DISCLOSURE-RULE SCOPE, owner decision of 2026-11-16. Recorded as a comment so that no
+# field of this record changes: under the consistency freeze the fields are pinned through
+# the Round-2 manifest digest, and comments do not reach the manifest.
+# - Primary measurements, and every number that compares measurements, carry their metric,
+#   wavelength and elapsed time (or observation window) once per sentence, caption or
+#   table header.
+# - Derived statistics inherit all three from that same sentence, caption or table header.
+# The full record and the route to closure are in docs/METRIC_DISCLOSURE_SCOPE_20261116.md
+# and issue #1595. The status stays OPEN until then.
+identified_at: '2026-07-26'
+affected_activities:
+- act:r2_pareto
+- act:r2_mc_pareto
+- act:r2_kinetic_fits
+- act:r2_v16_recommendation
+- act:r2_48well_validation
+description: 'CURRENT SCOPE: the channel roles and response definitions are settled in
+  docs/INSTRUMENT_ASSAY_MAP.md and docs/GROWTH_AUC_ANALYSIS.md. The growth screen uses 590 nm
+  and validation uses 600 nm. Primary growth time-course responses follow the recorded
+  observed-window AUC definitions, including their distinct dense and sparse observation
+  windows; the joint Nd analysis retains its separate 6 h OD600 coordinate. The sensitivity work below has been
+  delivered. This gap remains OPEN only for the pending disclosure audit, not for another
+  measurement choice, optional 740 nm reference publication, or a repeat of that analysis.
+
+  HISTORICAL DESCRIPTION (preserved; superseded scope does not reopen settled choices):
+  Different layers of the analysis consume different aspects of the same kinetic data, without
+  this being stated anywhere. Round-2 growth: the Pareto and Monte-Carlo layers use a SINGLE READ at one
+  endpoint - originally the ~24 h Biolog timepoint, and since the 2026-07-27 correction the 6 h same-well
+  arsenazo OD600, the 24 h cross-plate pairing having been retracted; either way a single read, which
+  is the point here. The recommendation layer (v16) ranks on FULL-KINETIC summaries - max_delta_740_mean
+  (peak), AUC_740_mean (integral), mu_max_740 (rate) and doubling time; the ART model trains on AUC_740
+  alone. The 48-well validation uses peak and endpoint of a 600 nm trace. Nd runs on 660 nm arsenazo at
+  3/6/9 h, and the 2nd biomass OD channel on 590 nm.'
+consequence: 'A condition can rank differently at each layer without any disagreement being visible -
+  a medium that peaks early then declines scores well on peak and AUC but poorly on a 24 h or 48 h single
+  read. MPOB_058 is exactly this case: 2nd by AUC_740, -36% against control on 48-well endpoint, +7.5%
+  on 48-well peak. The manuscript should not present these layers as if they measure the same quantity.'
+remediation: 'CURRENT REMAINING ACTION: independently check reported response identities and
+  their disclosure against the recorded metric, wavelength and observation window, including
+  both the main and supplementary reporting surfaces. That audit belongs in the separate
+  manuscript repository; this technical clarification does not establish its completion.
+  Keep this gap OPEN until that scoped audit is recorded. Do not rerun the delivered sensitivity
+  panel, change frozen results, or reinterpret peak responses as AUC to close a disclosure gap.
+
+  HISTORICAL REMEDIATION (preserved; the current action above governs):
+  RECLASSIFIED TECHNICAL 2026-07-28 - it had been filed as bench work on the grounds that
+  round-3 assay timing is a bench decision, but nothing below needs the bench. TWO DELIVERABLES. (1) DISCLOSURE,
+  and this one is a manuscript blocker in practice: every reported growth number must state its metric
+  AND its elapsed time. ''OD600 at t2'' is not a measurement - t2 means 24 h on the Biolog and 6 h on
+  the arsenazo plate, and the column called OD600 is 740 nm in one and 600 nm in the other (see gap:od600_is_a_placeholder_name).
+  Fix the captions, the Methods and any table that reaches the manuscript. (2) SENSITIVITY PANEL: show
+  how the winner set changes across single-read / peak / AUC. No new data is needed, but CHECK THE COLUMN
+  NAMES - an earlier version of this remediation sent the reader to the wrong file, found 2026-07-28.
+  outputs/round2_kinetic_fits/per_condition_compare_gompertz_740nm.tsv carries AUC_740_mean, mu_max_740_mean_per_h
+  and doubling_time_740_mean_h for all 69 conditions but does NOT carry max_delta_740_mean; the peak metric
+  is in outputs/round3_recommendations/art_dbtl3/input1.csv - so the panel draws on two files, not one,
+  covering peak, integral, rate and doubling time for all 69 conditions - a plot over columns we already
+  have. MPOB_058 is the worked example to lead with, because it is where the layers disagree hardest:
+  2nd by AUC_740, -36% against control on the 48-well ENDPOINT, and +7.5% on the 48-well PEAK. Whether
+  it looks like a winner depends entirely on which summary you pick, and the manuscript currently does
+  not say which it picked. DONE WHEN: no growth figure in the manuscript reports a number without its
+  wavelength and elapsed time, and the panel exists showing the winner set is metric-dependent.PANEL DELIVERED
+  2026-07-29: `just metric-sensitivity` -> outputs/round2_metric_sensitivity/. Fourteen measures rank
+  the same 69 conditions; median Kendall tau 0.24 across 105 pairs, median top-5 Jaccard 0.43. MPOB_058
+  is 1st by within-plate AUC_740 and 9th by OD600 at 6 h, and the three 48-well peak estimators on the
+  SAME wells disagree on sign (+7.5 / -8.0 / -35.7 percent). Each measure is scored against an explicit
+  rubric and tiered PRIMARY / SUPPORTING / DESCRIPTIVE. THREE FINDINGS NOT IN THIS GAP''S ORIGINAL TEXT:
+  (a) two different quantities are both called AUC_740 - the per-well Gompertz integral ranks MPOB_058
+  1st, the condition-level ART training input ranks it 2nd; (b) the 48-well wavelength was NOT missing
+  - it is 600 nm, machine-written in the raw export header as the read-mode label `T deg abs600:600`,
+  145 reads over ~48 h at 30 C, and mod:r2_validation_48well has been corrected accordingly; (c) doubling
+  time is an exact reciprocal of mu_max per well but NOT redundant after within-plate subtraction, disagreeing
+  on 54 of 69 conditions. STILL OPEN: the DISCLOSURE half - manuscript captions and Methods must state
+  metric, wavelength and elapsed time for every growth number. The table supplies the text; someone must
+  put it in the paper.PANEL CORRECTED 2026-07-29 after an independent review of PR #88, and the correction
+  matters more than the panel. The first version ranked on metrics that were wrong: (a) it used the RAW
+  `AUC` column from fit_kinetic_curves.py, which integrates unblanked OD and so measures the starting
+  inoculum as much as growth - on the raw version 3 conditions cleared q<0.10 and NONE positively, on
+  the blank-corrected integral 32 clear it and 18 positively, and MPOB_008/MPOB_058 swap 1st and 2nd;
+  the corrected counts were ALREADY recorded in repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md, so the panel
+  contradicted this repo. (b) It presented mu_max as a specific growth rate and ln(2)/mu_max as a doubling
+  time; in the Zwietering parameterisation mu_max is a maximum SLOPE in OD/h, so the quotient is hours-per-OD
+  - median 164 h against the collaborator 4.19 h for the same wells. Both are fixed: AUC_above_baseline
+  is emitted beside AUC, mu_max is renamed max_slope, and the doubling metric is removed from the ranking.
+  A CLAIMED FINDING IS RETRACTED: "two quantities both called AUC_740 disagree on the winner" was not
+  measurement heterogeneity, it was our own error - against the blank-corrected integral the two agree
+  to 5e-4 with Spearman 1.0. ALSO CORRECTED: concordance was pooled across incomparable candidate universes
+  (11 measures rank 69 conditions, 5 rank 6, sharing 5) which deflates Kendall tau while inflating winner-set
+  overlap - now reported per universe, full-field tau 0.381; the robustness check varied only rubric weights,
+  which cannot unseat a measure scoring 1.0 on every criterion, so its "zero drops" result was an algebraic
+  identity - now varies threshold and partial scores too, and all three baseline PRIMARY members can lose
+  the tier; and the 48-well example omitted the prespecified outlier correction, which had made a peak-estimator
+  sign disagreement look larger than the evidence supports. DISCLOSURE HALF: CLOSURE CLAIMED 2026-08-12 AND WITHDRAWN THE SAME DAY - an INDEPENDENT audit
+  (Codex, read-only, given the rule and both documents with no knowledge of the claim) returned
+  INCOMPLETE - 29 violations, and two were re-verified by hand as hard: the ONE bare t-label left
+  in either document sat in the SI body, and the phase-decomposed headline carried neither
+  wavelength nor elapsed time in the SI although the manuscript version of the same sentence
+  carried both. Both are now fixed. THE STRUCTURAL FINDING IS THE SCOPE, NOT THE COUNT: the audit
+  behind the closure covered MANUSCRIPT captions and MANUSCRIPT bare t-labels. It never scanned the
+  SI body at all, and it did not check body-text growth numbers beyond t-labels. A clean result
+  from an audit that does not cover the surface is not evidence about the surface. Remaining
+  violations are mostly derived statistics (correlations, Sobol indices) whose metric or elapsed
+  time is not restated locally; whether the rule reaches those is an authors'' call, but it is NOT
+  settled by the audit that claimed closure. Superseded wording follows. DISCLOSURE HALF CLOSED
+  2026-08-12, audited against the live
+  document rather than against the tracking docs: every growth-bearing caption states its wavelength
+  AND its elapsed time, and the only bare t1/t2/t3 remaining in the body are the three inside the
+  Methods sentence that DEFINES them. Wavelength phrases are rendered by describe_wavelength() rather
+  than typed, so a bench correction still propagates. Two gaps were found and fixed in that audit that
+  earlier passes had missed - a Results paragraph still using bare t2/t3, and a caption carrying its
+  wavelength but not its elapsed window. WHAT REMAINS of this gap is the SENSITIVITY half''s
+  presentation decision: which measure the manuscript names as its headline growth ranking. That is an
+  analysis choice, not a disclosure gap, which is why the gap stays OPEN at lower practical severity
+  rather than closing outright. Superseded wording: THE DISCLOSURE HALF REMAINS OPEN - captions and
+  Methods must still state metric, wavelength and elapsed time for every growth number. Six further
+  review findings are tracked as GitHub issues #89-#94.'

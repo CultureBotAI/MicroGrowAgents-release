@@ -1,0 +1,600 @@
+id: https://w3id.org/microgrow/mp-plus-output-manifest
+name: mp-plus-output-manifest
+title: MP_plus Output File Manifest
+description: >-
+  Complete specification of ALL required output files for MP_plus recommendations.
+  This manifest defines the expected file structure, formats, and validation criteria.
+
+version: "1.0"
+date: "2026-02-03"
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  microgrow: https://w3id.org/microgrow/
+
+default_prefix: microgrow
+
+# Output file categories
+categories:
+  core_recommendations:
+    description: Main recommendation files (YAML, TSV, JSON)
+    required: true
+
+  computational_analyses:
+    description: Computational agent outputs (GapMind, FBA, Transporter, Synergy)
+    required: false
+    notes: Required if respective agents are used (v6+)
+
+  similarity_analyses:
+    description: Similarity-based validation and analogy discovery
+    required: true
+    notes: MANDATORY in v7+ for Categories 6-7
+
+  evidence_documentation:
+    description: Evidence summaries, validation reports, provenance
+    required: true
+
+  supporting_documentation:
+    description: README, generation summary, implementation notes
+    required: true
+
+# Complete file manifest
+files:
+
+  # CORE RECOMMENDATIONS (8 files, all REQUIRED)
+
+  recommendations_v7.yaml:
+    category: core_recommendations
+    required: true
+    format: YAML
+    schema: src/microgrowagents/schema/mp_plus_schema.yaml
+    description: >-
+      Main recommendations file with complete v7 schema including metadata,
+      additional_ingredients, alternate_forms, and all v7 MANDATORY fields
+      (cosine_similarity, reference_compounds, novelty_assessment)
+    validation:
+      - Must have 'metadata' section with version, prompt, organism, date
+      - Must have 'additional_ingredients' list (may be empty)
+      - Must have 'alternate_forms' list (may be empty)
+      - All Category 6/7 recommendations must have cosine_similarity
+      - All Category 6/7 recommendations must have ≥2 reference_compounds
+      - All Category 6/7 recommendations must have novelty_assessment
+
+  recommendations_additional.tsv:
+    category: core_recommendations
+    required: true
+    format: TSV
+    description: Tabular format of additional ingredients for analysis
+    columns:
+      - id
+      - category
+      - ingredient
+      - chebi_id
+      - concentration
+      - priority
+      - cosine_similarity
+      - num_references
+      - novelty_assessment
+      - rationale
+    validation:
+      - Header row must match columns list
+      - All rows must have non-empty id, category, ingredient
+      - cosine_similarity must be 0.0-1.0 for Categories 6-7
+      - num_references must be ≥2 for Categories 6-7
+
+  recommendations_alternates.tsv:
+    category: core_recommendations
+    required: true
+    format: TSV
+    description: Tabular format of alternate chemical forms
+    columns:
+      - id
+      - ingredient
+      - chebi_id
+      - current_form
+      - concentration
+      - cosine_similarity_to_original
+      - similarity_interpretation
+      - num_references
+      - novelty_assessment
+      - advantages
+      - disadvantages
+    validation:
+      - All rows must have cosine_similarity_to_original >0.70
+      - similarity_interpretation must be valid enum value
+      - num_references must be ≥2
+
+  recommendations_full.json:
+    category: core_recommendations
+    required: true
+    format: JSON
+    description: Complete structured data with all metadata (JSON version of YAML)
+    validation:
+      - Must be valid JSON
+      - Should match YAML structure
+
+  recommendations_summary_table.csv:
+    category: core_recommendations
+    required: true
+    format: CSV
+    description: Spreadsheet-ready summary with key fields
+    columns:
+      - id
+      - category
+      - ingredient
+      - chebi_id
+      - concentration_min
+      - concentration_max
+      - concentration_unit
+      - priority
+      - rationale
+    validation:
+      - Must be valid CSV with header
+      - All rows must have non-empty id, ingredient, priority
+
+  ingredient_recommendations.md:
+    category: core_recommendations
+    required: true
+    format: Markdown
+    description: Detailed human-readable descriptions of each recommendation
+    sections:
+      - Header with metadata
+      - Category-by-category recommendations
+      - Rationale for each ingredient
+      - Concentration recommendations
+      - Experimental validation notes
+    validation:
+      - Must have markdown headers for each category
+      - Must include all ingredients from YAML
+
+  baseline_formulation.yaml:
+    category: core_recommendations
+    required: true
+    format: YAML
+    description: MP medium v2/v8 baseline specification for reference
+    validation:
+      - Must list all FIXED ingredients
+      - Must list all VARIED ingredients with ranges
+      - Must list EXCLUDED ingredients
+
+  kg_microbe_query_results_raw.json:
+    category: core_recommendations
+    required: true
+    format: JSON
+    description: Raw KG-Microbe database query results
+    validation:
+      - Must be valid JSON
+      - Should include query parameters and results for each ingredient
+
+  # COMPUTATIONAL ANALYSES (8 files, required if agents used)
+
+  gap_analysis.tsv:
+    category: computational_analyses
+    required: false
+    required_if_agent: GapMindAgent
+    format: TSV
+    description: GapMind pathway completeness analysis
+    columns:
+      - pathway_type
+      - compound
+      - confidence
+      - enzymes_present
+      - enzymes_total
+      - pathway_id
+      - missing_enzymes
+      - status
+      - recommendation
+      - concentration_range
+    validation:
+      - Must have header row
+      - confidence must be high|medium|low|gap
+      - status must be prototroph|auxotroph|partial|in_baseline
+
+  gap_analysis_results.json:
+    category: computational_analyses
+    required: false
+    required_if_agent: GapMindAgent
+    format: JSON
+    description: Detailed gap analysis results with enzyme annotations
+    validation:
+      - Must be valid JSON
+      - Should include pathway details for each compound
+
+  fba_predictions.tsv:
+    category: computational_analyses
+    required: false
+    required_if_agent: GEMsemblerAgent
+    format: TSV
+    description: FBA-based growth predictions and flux analysis
+    columns:
+      - rank
+      - ingredient
+      - chebi_id
+      - test_concentration
+      - test_unit
+      - baseline_growth_rate
+      - predicted_growth_rate
+      - growth_improvement_abs
+      - growth_improvement_pct
+      - shadow_price
+      - essential
+      - limiting_reactions_resolved
+      - priority
+    validation:
+      - rank must be sequential starting from 1
+      - growth rates must be ≥0
+      - growth_improvement_pct must be ≥0
+
+  fba_predictions.json:
+    category: computational_analyses
+    required: false
+    required_if_agent: GEMsemblerAgent
+    format: JSON
+    description: Detailed FBA results with flux distributions
+    validation:
+      - Must be valid JSON
+      - Should include flux_distribution_changes for each ingredient
+
+  transporter_analysis.tsv:
+    category: computational_analyses
+    required: false
+    required_if_agent: TransporterAgent
+    format: TSV
+    description: Transporter-based bioavailability validation
+    columns:
+      - ingredient
+      - substrate
+      - transporter_count
+      - gene_ids
+      - transporter_types
+      - km_values_um
+      - affinity
+      - bioavailability
+      - recommended_concentration_min
+      - recommended_concentration_max
+      - uptake_expected
+      - notes
+    validation:
+      - transporter_count must be ≥0
+      - affinity must be valid enum
+      - bioavailability must be valid enum
+
+  transporter_analysis.json:
+    category: computational_analyses
+    required: false
+    required_if_agent: TransporterAgent
+    format: JSON
+    description: Detailed transporter analysis with gene annotations
+    validation:
+      - Must be valid JSON
+
+  statistical_synergy.tsv:
+    category: computational_analyses
+    required: false
+    required_if_agent: IngredientCooccurrenceAgent
+    format: TSV
+    description: Statistical synergy validation (TF-IDF co-occurrence)
+    columns:
+      - ingredient_a
+      - ingredient_b
+      - chebi_a
+      - chebi_b
+      - media_with_a
+      - media_with_b
+      - media_with_both
+      - tfidf_score
+      - fisher_p_value
+      - fisher_odds_ratio
+      - statistical_significance
+      - embedding_similarity
+      - pathway_proximity
+      - combined_score
+      - synergy_type
+      - mechanism
+      - interpretation
+    validation:
+      - tfidf_score must be 0.0-1.0
+      - fisher_p_value must be 0.0-1.0
+      - combined_score must be 0.0-1.0
+      - statistical_significance must be valid enum
+
+  statistical_synergy.json:
+    category: computational_analyses
+    required: false
+    required_if_agent: IngredientCooccurrenceAgent
+    format: JSON
+    description: Detailed synergy analysis with mechanisms
+    validation:
+      - Must be valid JSON
+
+  # SIMILARITY ANALYSES (4 files, REQUIRED in v7+)
+
+  analogy_discovery_details.tsv:
+    category: similarity_analyses
+    required: true
+    version_required: v7+
+    format: TSV
+    description: Detailed analogy query results for Category 7
+    columns:
+      - recommendation_id
+      - query_pattern
+      - query_description
+      - ingredient
+      - chebi_id
+      - cosine_similarity
+      - analogy_score
+      - num_references
+      - novelty
+    validation:
+      - Must have ≥3 rows (minimum 3 Category 7 ingredients)
+      - query_pattern must be Pattern_1|Pattern_2|Pattern_3|Pattern_4
+      - cosine_similarity must be ≥0.65
+      - num_references must be ≥2
+
+  similarity_validation_report.tsv:
+    category: similarity_analyses
+    required: true
+    version_required: v7+
+    format: TSV
+    description: Validation metrics for all Categories 6-7 recommendations
+    columns:
+      - recommendation_id
+      - category
+      - ingredient
+      - max_similarity
+      - num_references_above_0.7
+      - novelty_assessment
+      - validation_status
+      - notes
+    validation:
+      - All rows must have validation_status = PASS or FAIL
+      - Category 6: max_similarity must be >0.70 for PASS
+      - Category 7: max_similarity must be >0.65 for PASS
+      - num_references_above_0.7 must be ≥2 for PASS
+
+  analogy_evidence_summary.json:
+    category: similarity_analyses
+    required: true
+    version_required: v5+
+    format: JSON
+    description: All analogy queries and results with embeddings
+    validation:
+      - Must be valid JSON
+      - Should include query parameters, candidates, and scores
+
+  organism_transfer_analysis.md:
+    category: similarity_analyses
+    required: false
+    version_required: v5+
+    format: Markdown
+    description: Organism similarity analysis (Pattern 4)
+    validation:
+      - If Pattern 4 used, this file is REQUIRED
+
+  # EVIDENCE DOCUMENTATION (6 files, all REQUIRED)
+
+  validation_report.md:
+    category: evidence_documentation
+    required: true
+    format: Markdown
+    description: Comprehensive validation results
+    sections:
+      - KG-Microbe validation (pathway presence)
+      - Similarity validation (v7+)
+      - Computational validation (FBA, GapMind, Transporter)
+      - Literature cross-references
+      - Final validation status (PASS/FAIL per ingredient)
+    validation:
+      - Must have section for each validation type performed
+      - Must include overall validation status
+
+  evidence_summary.tsv:
+    category: evidence_documentation
+    required: true
+    format: TSV
+    description: Comprehensive evidence for each recommendation
+    columns:
+      - recommendation_id
+      - ingredient
+      - tier_1_mechanistic
+      - tier_2a_computational
+      - tier_2b_analogical
+      - tier_2c_empirical
+      - tier_3_literature
+      - combined_evidence_score
+      - confidence
+      - priority
+    validation:
+      - All evidence tiers must be scored 0.0-1.0
+      - combined_evidence_score must be weighted average
+
+  kg_microbe_query_results.md:
+    category: evidence_documentation
+    required: true
+    format: Markdown
+    description: Human-readable KG-Microbe query summary
+    validation:
+      - Must list all ingredients queried
+      - Must show pathway presence/absence
+
+  experimental_integration_plan.md:
+    category: evidence_documentation
+    required: true
+    format: Markdown
+    description: Testing strategies and integration with plate design
+    sections:
+      - Priority ranking for experimental testing
+      - Integration with MaxPro/OptBlock design
+      - Concentration recommendations
+      - Expected outcomes
+      - Controls and validation experiments
+    validation:
+      - Must have priority-ranked testing order
+      - Must include concentration recommendations
+
+  provenance.md:
+    category: evidence_documentation
+    required: true
+    format: Markdown
+    description: Audit trail of generation process
+    sections:
+      - Generation timestamp and command
+      - Prompt version used
+      - Agents invoked with parameters
+      - Database versions
+      - Embedding versions
+      - Tool versions
+      - User who generated
+    validation:
+      - Must have timestamp
+      - Must list prompt version
+      - Must list all agents used
+
+  prioritization_ranking.tsv:
+    category: evidence_documentation
+    required: true
+    format: TSV
+    description: Priority-ranked list of all recommendations
+    columns:
+      - rank
+      - recommendation_id
+      - ingredient
+      - category
+      - priority
+      - combined_evidence_score
+      - novelty_assessment
+      - experimental_feasibility
+      - estimated_cost
+      - rationale
+    validation:
+      - rank must be sequential 1-N
+      - Must include ALL recommendations
+      - Must be sorted by priority/evidence score
+
+  # SUPPORTING DOCUMENTATION (3 files, all REQUIRED)
+
+  README.md:
+    category: supporting_documentation
+    required: true
+    format: Markdown
+    description: Quick reference and overview
+    sections:
+      - Overview of generation
+      - File listing with descriptions
+      - Summary statistics
+      - Validation status
+      - Usage examples
+      - Next steps
+    validation:
+      - Must list all files generated
+      - Must have summary statistics
+
+  GENERATION_SUMMARY.md:
+    category: supporting_documentation
+    required: true
+    format: Markdown
+    description: Generation process summary
+    sections:
+      - Generation metadata
+      - Summary statistics by category
+      - Query patterns used (v7+)
+      - Validation results
+      - Files generated
+      - Next steps
+    validation:
+      - Must have generation timestamp
+      - Must have category breakdown
+      - Must have validation summary
+
+  VALIDATION_REPORT.md:
+    category: supporting_documentation
+    required: true
+    format: Markdown
+    description: Overall validation status report
+    sections:
+      - v7 mandatory requirements status
+      - Similarity validation summary
+      - Computational validation summary (if applicable)
+      - Missing files check
+      - Error summary
+      - Overall status (PASS/FAIL)
+    validation:
+      - Must check all v7 requirements
+      - Must list any missing required files
+      - Must have overall PASS/FAIL status
+
+# Validation rules
+validation_rules:
+
+  minimum_files_v7:
+    description: Minimum files required for v7 (without computational agents)
+    files:
+      - recommendations_v7.yaml
+      - recommendations_additional.tsv
+      - recommendations_alternates.tsv
+      - recommendations_full.json
+      - recommendations_summary_table.csv
+      - ingredient_recommendations.md
+      - baseline_formulation.yaml
+      - kg_microbe_query_results_raw.json
+      - analogy_discovery_details.tsv
+      - similarity_validation_report.tsv
+      - analogy_evidence_summary.json
+      - validation_report.md
+      - evidence_summary.tsv
+      - kg_microbe_query_results.md
+      - experimental_integration_plan.md
+      - provenance.md
+      - prioritization_ranking.tsv
+      - README.md
+      - GENERATION_SUMMARY.md
+      - VALIDATION_REPORT.md
+    count: 20
+
+  complete_files_v7_with_agents:
+    description: Complete file set for v7 with all agents
+    count: 28
+    includes:
+      - All minimum_files_v7
+      - gap_analysis.tsv
+      - gap_analysis_results.json
+      - fba_predictions.tsv
+      - fba_predictions.json
+      - transporter_analysis.tsv
+      - transporter_analysis.json
+      - statistical_synergy.tsv
+      - statistical_synergy.json
+
+  category_7_minimum:
+    description: Category 7 minimum recommendations
+    requirement: ≥3 ingredients in Category 7
+    validation:
+      - analogy_discovery_details.tsv must have ≥3 rows
+      - All must have cosine_similarity ≥0.65
+      - All must have num_references ≥2
+      - Must use 3-4 query patterns
+
+  category_6_similarity:
+    description: Category 6 similarity requirement
+    requirement: ALL alternates must have cosine_similarity >0.70
+    validation:
+      - recommendations_alternates.tsv: all cosine_similarity_to_original >0.70
+      - similarity_validation_report.tsv: all Category 6 validation_status = PASS
+
+  reference_compounds:
+    description: Reference compounds requirement
+    requirement: ≥2 reference compounds per Category 6/7 recommendation
+    validation:
+      - recommendations_additional.tsv: num_references ≥2 for Categories 6-7
+      - recommendations_alternates.tsv: num_references ≥2
+      - similarity_validation_report.tsv: num_references_above_0.7 ≥2
+
+# Error messages
+error_messages:
+  missing_required_file: "ERROR: Required file {filename} not found"
+  invalid_format: "ERROR: File {filename} has invalid {format} format"
+  missing_field: "ERROR: File {filename} missing required field {field}"
+  validation_failed: "ERROR: File {filename} failed validation: {reason}"
+  insufficient_category_7: "ERROR: Category 7 has {count} ingredients, need ≥3"
+  low_similarity: "ERROR: {ingredient} has similarity {score}, need ≥{threshold}"
+  insufficient_references: "ERROR: {ingredient} has {count} references, need ≥2"

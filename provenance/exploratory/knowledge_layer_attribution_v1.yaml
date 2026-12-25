@@ -1,0 +1,225 @@
+# Pre-specified plan: post hoc, exploratory attribution of the Round-0 (DBTL0) symbolic
+# knowledge layer with existing data (WP8, owner decision D5 of 2026-11-19).
+#
+# This plan, its recipe record and its Round-0 statements file were committed and pushed
+# BEFORE any new prediction, decomposition, importance score or scorecard label was
+# computed. Every result under it is POST HOC and EXPLORATORY. It changes no frozen input,
+# output, pin, reported number or claim status, adds nothing to frozen_baseline.json, and adds
+# no claim to the DBTL0 manifest or the campaign reasoning trace. Amendments after this plan go
+# in knowledge_layer_attribution_v1_amendments.yaml, each with its reason and whether it was
+# decided before or after any result was seen. Prose companion:
+# docs/exploratory/KNOWLEDGE_LAYER_ATTRIBUTION_PLAN.md.
+schema_version: 1
+plan_id: exploratory-knowledge-layer-attribution-v1
+status: EXPLORATORY_POST_HOC
+authored: '2026-11-19'
+requested_by: repository owner (decision D5, manuscript-session handoff of 2026-11-19)
+analyses: [A0, A1, A2, A4]   # A3 (surrogate ablation) is not requested
+blinding:
+  blind_to:
+    - every A1 prediction, Shapley value, one-at-a-time change and interval (none computed)
+    - every A2 per-set capture or rank table (none computed)
+    - every A4 label (none computed)
+  not_blind_to:
+    - the existing exploratory ANOVA results (E1 global and per-factor tests and fractions, read
+      while choosing the A2 primary measure; they are inputs, not refitted)
+    - the existing Sobol named-response indices and the L0-L3 scoring references
+    - the 48-well contrasts (+161.2% on auc_above_first, +76.7% on peak_robust), cited, not recomputed
+    - the A0 layer-map research (records only)
+  canary_rerun: >-
+    Step 0 reran the existing ANOVA runner (canary, then stage-b E1) into .temp/ only:
+    H_int F(15, 42) = 4.8349104, p = 2.619e-05, bootstrap p = 0.0005 (B = 9999), equal to
+    results/E1/global_tests.tsv to its 10 significant digits (max |diff| over the main tables 4.2e-09).
+
+terminology:   # owner, 2026-11-19; used as labels in every WP8 record
+  symbolic_knowledge_layer: curated explicit knowledge (KG-Microbe, MediaDive, ChEBI and other
+    ontologies, FACTS sheets, curated literature evidence, ingredient-property tables, genome annotations)
+  neural_agentic_layer: language-model agents and their tool use
+  model_layer: classical machine learning and computational biology (Sobol, MaxPro, curve fitting,
+    ANOVA, GP/RF/GBM surrogates, ART, ModelSEED-type analyses)
+  neurosymbolic: symbolic knowledge layer + neural agentic layer
+  owner_to_classify: [ART ensemble MLPRegressor ("Neural Regressor"), DeepWalk skip-gram graph embeddings]
+
+inputs:   # relative to the maintainer checkout (gitignored data/, outputs/, tmp/); read only
+  r2_per_well_590:
+    path: outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv
+    sha256: 8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0
+    shared_with: anova_factor_decomposition_v1.yaml
+  r2_condition_table:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv
+    sha256: 0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6
+    shared_with: anova_factor_decomposition_v1.yaml
+  r2_peak_740:
+    path: outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/v10_maxprooptblock_long__round2_results_replicate_statistics_absolute.tsv
+    sha256: 68c7caafe7d1190421fbc7030495533b184a8cb0bbef73317bdaaf04fc5009d8
+    response: max_Abs740_absolute
+  r2_auc_740:
+    path: outputs/sobol_named_response/inputs/r2_740_auc_joined.tsv
+    sha256: 9e4c7e59bfe5dc73769d27f32a47a90306686c141af3933b8b0134c54ae81bc5
+    response: AUC_740_mean
+  r2_peak_600:
+    path: outputs/plate_designs_v10_maxprooptblock_long__round2_results_asezuran_samewell_od600_experimental_analysis_absolute/v10_maxprooptblock_long__round2_results_asezuran_samewell_od600_replicate_statistics_absolute.tsv
+    sha256: 8526f0ee1fdd98140175c8d25b33eb3ce66fcea824adfd179968cc87e1e2bd10
+    response: max_OD600_absolute
+  anova_e1_fractions:
+    path: outputs/exploratory/anova_factor_decomposition_20261007/results/E1/fractions.tsv
+    sha256: 74edfa2e726c1c169bc72b47b4193a47b1b4b0b96071288f0f1ee43e1b51d256
+    pinned_by: provenance/exploratory/anova_factor_decomposition_20261007_outputs.sha256
+  anova_e1_tests:
+    path: outputs/exploratory/anova_factor_decomposition_20261007/results/E1/tests.tsv
+    sha256: 9cd3f335946ce6cf04c2655ce17d396bbd8aef27a3e720ef5c47efca2eb8468a
+    pinned_by: provenance/exploratory/anova_factor_decomposition_20261007_outputs.sha256
+  det_md_chemical_identity:
+    path: outputs/ablation_det_md_chemical_identity/METRICS.json
+    sha256: e32e62c464082e869e8a7c20ac50119a7136d1ba25be69bdd1e51686d2f315f2
+    note: the run named by the handoff; the older outputs/ablation_det_md/ run (RESULTS.json
+      458d0b78...) is not used; which run the records cite is split (A0) and is an owner question
+  sobol_reference: provenance/prereg/reference_v1.json   # tracked; sha256 c9ee42de...
+  response_surface_reference: provenance/prereg/response_surface_reference_v1.json   # tracked; sha256 979b8f6b...
+  sobol_named_response_table: docs/SOBOL_NAMED_RESPONSE.md   # tracked, section 3
+  mp_table:
+    path: data/raw/mp_medium_ingredient_properties.csv
+    sha256: a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4
+  contrasts_48well:   # cited, never recomputed into a tracked file
+    path: tmp/handoffs/codex-reproduction-2026-10-04/architecture-canary/outputs/reproduction/growth-auc-primary/48well_contrasts.csv
+    sha256: 8d4f7beeb57803077151bc4624c05f856db29762fe3a55110c32ba008974c646
+    producer: scripts/analyze_growth_auc_primary.py (REPRODUCIBILITY.md row growth-auc-primary)
+    row: ctrl_media vs MP, metric auc_above_first (18.707 vs 7.163 OD*h, +161.16%)
+  recipes: provenance/exploratory/knowledge_layer_attribution_v1_recipes.yaml   # tracked, with this plan
+  round0_statements: provenance/exploratory/knowledge_layer_attribution_v1_round0_statements.yaml   # tracked, with this plan
+
+A0:
+  method: records only, no computation; component-to-layer and arm-to-layer tables, each cell with
+    evidence; mixed components carry every layer they use; the two boundary cases are reported as
+    facts and listed as owner_to_classify
+  arms: [historical six-factor selection (Round 0), Det-MD-A, Det-MD-B, D1, L0, L1, L2, L3]
+  rule: if a record does not show which layers produced an arm, it says so; no inference from names
+
+A1:
+  points:   # units of r2_condition_table (mM); recipes file holds the full ingredient comparison
+    mp_plus: {Phosphate: 25.0, NH4: 50.0, Co: 0.001, Succinate: 15.0, Methanol: 125.0, PQQ: 0.001}
+    mp_primary: {Phosphate: 3.33, NH4: 8.0, Co: 0.002, Succinate: 0.903783908, Methanol: 150.0, PQQ: 0.0000678}
+    mp_zero_sensitivity: {Phosphate: 3.33, NH4: 8.0, Co: 0.002, Succinate: 0.0, Methanol: 150.0, PQQ: 0.0}
+    mp_source: MGA MP table (mp_table), a LABELLED ASSUMPTION; the plated MP recipe is not recorded
+    out_of_design: Succinate and PQQ are 0 in MP; the primary decomposition moves them to the Round-2
+      design minimum (0.903783908 mM and 6.78e-05 mM); the zero-level decomposition is a separately
+      labelled extrapolation sensitivity. The runner asserts that these minima equal the minima of
+      the 69 designed rows of r2_condition_table (to 1e-9) instead of trusting the literals.
+  responses:
+    primary: E1 (590 nm AUC above own first read, 0-47.67 h; r2_per_well_590), cell means, 73 cells
+    sensitivity: [max_Abs740_absolute (740 nm peak), AUC_740_mean (740 nm AUC), max_OD600_absolute (600 nm peak)]
+    never: an unnamed or max-over-columns response
+  models:
+    primary: M3 of the exploratory ANOVA (linear mM coding, z with the 69 designed conditions'
+      constants, plate fixed effect for E1), fitted by its own code. The ANOVA's E1 decision.json
+      records fallback none, so M3 is its supported primary model.
+    sensitivity_models: [MQ, M1]
+    sensitivity_responses_coding: condition-level rows (69 designs + ctrl_media); no plate term
+      (the tables carry no plate); same z coding from that table's 69 designs
+    plate_handling: predictions use equal-weight plate averages; plate terms cancel in every difference
+    gp_surrogate: model sensitivity; scripts/recompute_sobol_named_response.py configuration
+      (StandardScaler; ConstantKernel(1.0,(1e-3,1e3)) * RBF(1.0,(1e-2,1e2)); alpha 1e-6; no noise
+      kernel; 10 restarts; normalize_y; random_state 0), trained on condition means (for E1, the 4
+      ctrl_media cells averaged into one row)
+  decomposition:
+    value_function: v(S) = prediction at MP with the factors in S moved to their MP_plus levels
+    shapley: exact, all 2^6 = 64 subsets; sums to v(all) - v(none) = f(MP_plus) - f(MP)
+    one_at_a_time: [from MP (move one factor to MP_plus), from MP_plus (move one factor back to MP)]
+  intervals:
+    gp_note: the GP interpolates (alpha 1e-6, no noise kernel), so its posterior intervals reflect
+      model uncertainty between design points and exclude measurement noise
+    linear_models: wild bootstrap of the fitted model (unrestricted residuals, Rademacher,
+      control cells share one cluster for E1, every row its own cluster otherwise), B = 9999,
+      seed 20261007; 95% percentile intervals of every Shapley and one-at-a-time value
+    gp: 4000 joint posterior draws at the 64 points, random_state 20261119; 95% percentile intervals
+  distance:
+    - Mahalanobis distance of mp_primary and mp_zero_sensitivity from the 69 designs in linear z space,
+      with the designs' median and maximum distance for scale
+    - leverage under the E1 M1 and M3 fits, with the designs' maximum leverage
+  labels:
+    scope: within-screen estimate of how the six varied factors contribute to the modelled response
+      between MP-like and MP_plus levels; NOT a decomposition of the 48-well +161%
+    unattributable: every ingredient difference outside the six factors is listed by name (recipes
+      file) and never folded into a residual
+    48well_comparison: only as a ratio of percentage changes, predicted (f(MP_plus)-f(MP))/f(MP) over
+      observed +161.16%, labelled qualitative (format differs - static 96-well 590 nm vs shaken
+      48-well 600 nm); undefined and reported as such when f(MP) <= 0
+
+A2:
+  factor_sets:   # ingredient -> varied factor; None = never varied in Round 2
+    MGA_historical_six: {phosphate: Phosphate, (NH4)2SO4: NH4, CoCl2: Co, succinate: Succinate, methanol: Methanol, PQQ: PQQ}
+    Det-MD-A: {phosphate: Phosphate, (NH4)2SO4: NH4, CoCl2: Co, methanol: Methanol, nacl: null, glucose: null}
+    Det-MD-B_chemical_identity: {phosphate: Phosphate, methanol: Methanol, NH4Cl: null, na2s x 9 h2o: null, nacl: null, nahco3: null}
+    Det-MD-B_ammonium_grouped: {phosphate: Phosphate, methanol: Methanol, NH4Cl: NH4, na2s x 9 h2o: null, nacl: null, nahco3: null}
+    source: det_md_chemical_identity (shared, det_only and mga_only factor lists); read and checked at run time
+  measures:   # existing records only; none refitted
+    primary:
+      - E1 unique fraction of D for each factor's 7-df set (anova_e1_fractions, unique:factor:<F>)
+      - E1 partial eta squared of that set (peta2:unique:factor:<F>)
+    sensitivity:
+      - Sobol ST, 740 nm peak, 740 nm AUC, 600 nm peak and Round 1 (docs/SOBOL_NAMED_RESPONSE.md section 3)
+      - >-
+        L0-L3 scoring references - reference_v1.json indices.primary (740 nm Sobol) and indices.secondary
+        (600 nm Sobol), which carry the same numbers as the Sobol 740 nm peak and 600 nm peak columns
+        and are therefore not independent of them; response_surface_reference_v1.json
+        quadratic_absolute740 and quadratic_delta590 normalized_contributions (normalized drop-factor
+        R2 loss, the quantity its method names)
+    if_missing: a measure not in an existing record is computed under this plan and labelled so
+  report: each selected ingredient's value and rank (1 = most important of the six) on every measure;
+    importance captured = sum over the set's distinct assessed factors, with its share of the sum over all six
+  not_assessed: ingredients never varied in Round 2 (NaCl, glucose, NH4Cl by chemical identity,
+    Na2S*9H2O, NaHCO3) are labelled "not assessed" - never zero, never imputed; the screen cannot say
+    whether they would have mattered
+  layers: each set labelled with the layers A0 found for it
+
+A4:
+  statements: round0_statements file (extracted from the design records, each with source path,
+    sha256, date and date evidence, excerpt, direction and test data); fixed with this plan
+  date_gate: a statement is a Round-0 prior only if its evidence shows it was recorded before the data
+    it is scored against; later statements go to a "recorded later" table and are not scored as priors
+  date_evidence_classes:
+    pass: [commit date of a tracked copy, date written in the document itself]
+    unscored: file modification time alone ("date not established" table, never scored as a prior)
+  out_of_scope: Nd-depletion predictions are listed separately and not scored
+  labels: [SUPPORTED, NOT SUPPORTED, CONTRADICTED, NOT TESTABLE]
+  assignment: every statement's rule type (directional, importance, not_testable), factor, predicted
+    sign of RAISING the factor, and date-gate class are fixed in the round0_statements file, which is
+    committed with this plan; none is assigned after a result exists
+  rules:
+    directional:   # "adding / raising X increases growth" and the like
+      measure: A1 primary (E1, M3) Shapley value of the factor for the MP -> MP_plus move, with its
+        95% bootstrap interval
+      expected_sign: (predicted sign of raising the factor) x sign(MP_plus level - MP level); MP_plus
+        lowers Co (2 -> 1 uM) and Methanol (150 -> 125 mM), so for those factors a prediction that
+        raising them helps expects a negative Shapley value
+      SUPPORTED: interval entirely on the expected sign
+      CONTRADICTED: interval entirely on the opposite sign
+      NOT SUPPORTED: interval contains 0
+    importance:   # "X matters / is a key driver" without a direction
+      measure: E1 H_tot (7 df) Holm-adjusted p (anova_e1_tests)
+      threshold_source: the exploratory ANOVA plan's own multiplicity rule (Holm over the 6 H_tot at
+        0.05); adopted although these p-values were seen before this plan (disclosed under blinding)
+      SUPPORTED: Holm p < 0.05
+      NOT SUPPORTED: 'Holm p >= 0.05; never CONTRADICTED, because no equivalence margin was set'
+    NOT TESTABLE: >-
+      the ingredient or condition was not varied in Rounds 1-2, or the statement is about
+      Nd depletion, or no measure above addresses it
+    qualifiers:
+      extrapolation_limited: Succinate or PQQ, whose MP level lies outside the design
+      sensitivity_agreement: for directional statements, the number of the three sensitivity
+        responses (M3) and of the four GP fits giving the same label is reported beside the label; it
+        never changes the label. Importance statements have no sensitivity agreement (no existing
+        record tests the sensitivity responses factor by factor), and this is reported as not available.
+      round1_only: a statement testable only against Round 1 is reported descriptively, unscored
+  separation: the scorecard is its own exploratory record; nothing is added to the DBTL0 manifest or
+    the reasoning trace (13 interpretive claims, none from Round 0)
+
+seeds: {bootstrap: 20261007, gp_fit: 0, gp_posterior: 20261119}
+
+outputs:
+  directory: outputs/exploratory/knowledge_layer_attribution_20261119/   # gitignored; maintainer checkout
+  runner: scripts/run_knowledge_layer_attribution.py (logic in src/microgrowagents/analysis/knowledge_layer_attribution.py)
+  refuses: an existing output directory, a plan or input whose sha256 differs, a dirty git tree
+  hash_record: provenance/exploratory/knowledge_layer_attribution_20261119_outputs.sha256
+  tracked_report: docs/exploratory/KNOWLEDGE_LAYER_ATTRIBUTION_20261119.md
+  frozen_baseline: unchanged

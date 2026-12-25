@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_round2_fit_quality_20261203.py",
+  "fitted_with": {
+    "path": "scripts/fit_kinetic_curves.py",
+    "sha256": "6b14a7501df842c1544d6954380c5e84b290c9f0ea474e5bdc1ce6d434b0e19c"
+  },
+  "inputs": {
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv": "eebcd006a53336050373fa4ed1198b274a5877563145f154dd42a318aba7d2d2",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv": "da970e3eae004bbad6fd585bc785ad300c21fae73fe294a710d3bf7608647a60",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv": "9ea77975e0b9cf6de5a6e4a043b1c4f42cfa5d1ecf8f144c64f8e48cdf8cf830",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv": "c5ea356e224479a7b5c6525aff615c57dc50ff703eedc836b4d8e87d72aaaba1",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx": "c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04"
+  },
+  "per_well_table": {
+    "path": "provenance/reproduction/round2_fit_quality_2026-12-03.tsv",
+    "sha256": "c9622d08c3e7dc9ae97c37eb0be03cdff4b50cfb0e817e5a30277dfd2f9c8f61"
+  },
+  "note": "R2 describes how closely a fitted curve follows one well's reads. Wells below the threshold keep their measured growth area; only their fitted parameters are left out.",
+  "summary": {
+    "590": {
+      "wells": 292,
+      "wells_above_0.99": 162,
+      "wells_below_0.9": {
+        "MPOB_001": 2,
+        "MPOB_009": 4,
+        "MPOB_024": 2
+      },
+      "median": 0.9912,
+      "smallest_and_largest": {
+        "MPOB_008": {
+          "wells": 4,
+          "r2": [
+            0.9945,
+            0.9961
+          ]
+        },
+        "ctrl_media on the same plate": {
+          "wells": 4,
+          "r2": [
+            0.9958,
+            0.9974
+          ]
+        },
+        "the five media carried forward": {
+          "wells": 20,
+          "r2": [
+            0.9906,
+            0.9989
+          ]
+        }
+      }
+    },
+    "740": {
+      "wells": 292,
+      "wells_above_0.99": 139,
+      "wells_below_0.9": {
+        "MPOB_001": 3,
+        "MPOB_009": 4,
+        "MPOB_024": 3
+      },
+      "median": 0.9895,
+      "smallest_and_largest": {
+        "MPOB_008": {
+          "wells": 4,
+          "r2": [
+            0.9933,
+            0.9948
+          ]
+        },
+        "ctrl_media on the same plate": {
+          "wells": 4,
+          "r2": [
+            0.9933,
+            0.9962
+          ]
+        },
+        "the five media carried forward": {
+          "wells": 20,
+          "r2": [
+            0.9862,
+            0.9989
+          ]
+        }
+      }
+    }
+  },
+  "stored_tables": {
+    "590": {
+      "path": "outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv",
+      "sha256": "8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0",
+      "largest_difference_in_r2": 0.0
+    },
+    "740": {
+      "path": "outputs/round2_kinetic_fits/per_well_gompertz_740nm.tsv",
+      "sha256": "f96fd1b8ffc2fad660d686aab4ae2d1cb51de9d14366e640abeef9ccace09681",
+      "largest_difference_in_r2": 0.0
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "artifact": {
+    "source_path": "provenance/ingredient_cofactor_mapping/ingredient_cofactor_mapping.csv",
+    "destination": "data/processed/ingredient_cofactor_mapping.csv",
+    "sha256": "0b14a14b63e27056f5417b2239242cf59d4bdae352df6506b8b6e6bd187b9270",
+    "size_bytes": 1259,
+    "records": 12
+  },
+  "attribution": {
+    "status": "reconstructed",
+    "input": {
+      "path": "data/raw/mp_medium_ingredient_properties.csv",
+      "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4"
+    },
+    "generator": {
+      "path": "scripts/generate_ingredient_cofactor_mapping.py",
+      "commit": "47c10bcb5e97115935141d312daab3272fb106f2",
+      "blob_sha1": "3733dfb94015cdf3563222c20864210b5ba8eaf7",
+      "sha256": "251c93a0a6e52d9f7612819c4b613c7d9498900212c2d4d9ceb3d616056dd921"
+    },
+    "evidence": "All retained rows agree with the historical literal rule pairs, source Component/Database_ID columns and source row order. The original execution command, runtime and hash seed were not recorded. This does not establish byte-identical regeneration.",
+    "retained_file_mtime_utc": "2026-01-10T09:15:54.413697+00:00",
+    "independent_retained_receipt": {
+      "path": "outputs/731-code-corrections/906-20260914T205356Z/mga-904-test-inputs-receipt.json",
+      "recorded_at_utc": "2026-09-14T20:21:37.304328+00:00",
+      "availability": "local-only; corroborates the artifact SHA256 and size"
+    }
+  },
+  "preservation": {
+    "regenerate": false,
+    "reason": "Historical input state retained for reproducibility. Later producer corrections and unordered set serialization can change output bytes.",
+    "immutable_manifests_unchanged": [
+      "input_data_manifest.json",
+      "frozen_baseline.json",
+      "kg_artifacts_manifest.json"
+    ]
+  },
+  "errata": [
+    {
+      "cofactor_key": "molybdenum_cofactor",
+      "column": "Cofactor_IDs",
+      "retained": "CHEBI:25374",
+      "corrected": "CHEBI:21437",
+      "issue": 685,
+      "producer_fix_pr": 697,
+      "disposition": "Retain historical bytes; any corrected artifact is a separate post-submission version."
+    },
+    {
+      "cofactor_key": "cobalamin",
+      "column": "Cofactor_IDs",
+      "retained": "CHEBI:16335",
+      "corrected": "CHEBI:176843",
+      "issue": 685,
+      "producer_fix_pr": 697,
+      "disposition": "Retain historical bytes; any corrected artifact is a separate post-submission version."
+    }
+  ]
+}

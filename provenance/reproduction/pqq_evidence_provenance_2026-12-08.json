@@ -1,0 +1,57 @@
+{
+  "generator_sha256": "e6a563618d7dfcd59dfad7bc22ce5451863faf2f87dca9cf23ecd4355c988e07",
+  "inputs_sha256": {
+    "tsv": "d5a7b802526cdcbb3db3ba0fb9fb319eb67c796b97696cf5a427bccf4a6df239",
+    "json": "f39c3820734aea0ec69d4f277db18c0502c59bdcdc5f2fb3bc3f753d350d1afa",
+    "agent_run": "48c50493909943cef40f96ded7f36aa84e318a9462c8b68b3a18b9a319b3cd61"
+  },
+  "marked_categories": 7,
+  "marked_category_names": [
+    "Embedding_Similarity",
+    "Genome_Annotation",
+    "Metabolic_Gap_Analysis",
+    "C1_Pathway",
+    "Published_Media",
+    "Established_Biochemistry",
+    "LLM_Inference"
+  ],
+  "edges": 12,
+  "components": [
+    {
+      "component": "kg",
+      "name": "KG-Microbe term lookup",
+      "agent": true,
+      "resources": [
+        "KG-Microbe ChEBI · GO · UniPathway"
+      ]
+    },
+    {
+      "component": "lit",
+      "name": "Literature search",
+      "agent": true,
+      "resources": [
+        "Papers 6 cited",
+        "PDB 6OC6"
+      ]
+    },
+    {
+      "component": "llm",
+      "name": "LLM reasoning",
+      "agent": true,
+      "resources": [
+        "Claude Sonnet 4.5"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.12",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0"
+  },
+  "outputs_sha256": {
+    "edges.tsv": "c3b4312c46048b849613d801f35a0cb23a97b40ee991e0645ea620b71e29ae2d",
+    "pqq_evidence_provenance.png": "5ffe8ba4613ce42293825f87f5f1dcc9217af1227b7b187d2c01f682f94ee56d",
+    "pqq_evidence_provenance.pdf": "4039042562dd28442dc2e9efbbf49d58f19a4f3c90cd5d08b7efbcf6872025d0"
+  }
+}

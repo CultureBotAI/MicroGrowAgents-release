@@ -1,0 +1,19 @@
+gap_id: gap:r2_reproducibility_doc_misattributes_figure7
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-25'
+affected_entities:
+- ent:r2_figure7_source_image
+description: 'RESOLVED 2026-07-26 by correcting both rows in REPRODUCIBILITY.md. As raised: the doc stated
+  the Figure 7 source image was ''assembled by scripts/analyze_round2_t2_paired_biology.py --validation-only'',
+  but that script contains no --validation-only flag and no reference to validation at all, so the stated
+  command cannot have produced the image; and the Figure 5 row cited data/experimental/round2/Biolog_Odin/,
+  which does not exist. Figure 7 is now rebuilt from the supplied raw export by scripts/analyze_round2_48well_validation.py
+  and Figure 5 cites the real Biolog export path.'
+consequence: The documented reproduction path for two manuscript figures is wrong. Anyone following it
+  will fail, and may conclude the figures are irreproducible for the wrong reason.
+remediation: 'Done 2026-07-26. Both rows in REPRODUCIBILITY.md now describe the actual provenance. Figure
+  7 no longer cites the non-existent --validation-only flag: it is rebuilt from the supplied raw export
+  by scripts/analyze_round2_48well_validation.py, replay-verified. The Figure 5 row now cites the real
+  Biolog export path in place of the absent data/experimental/round2/Biolog_Odin/.'

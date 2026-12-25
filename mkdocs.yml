@@ -1,0 +1,66 @@
+---
+site_name: "MicroGrowAgents"
+theme:
+  name: material
+  # palette:
+  #  scheme: slate
+  #  primary: cyan
+  features:
+    - content.tabs.link
+
+# for adding extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
+
+plugins:
+  - search
+
+# A link to an anchor its page does not have is a warning, so `just check-docs` (--strict)
+# fails on it; mkdocs only mentions it by default (#2325).
+validation:
+  links:
+    anchors: warn
+
+# Notebooks are published as downloadable source files. Keep the site build
+# deterministic: do not execute them here, and vendor any future browser assets
+# instead of fetching JavaScript from a CDN during the build.
+
+#watch:
+#  - src/microgrowagents/schema
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation and setup: GETTING_STARTED.md
+      - Start a new project: NEW_PROJECT_SETUP.md
+      - Apply MGA to a new organism: APPLY_MGA_TO_NEW_ORGANISM.md
+      - Organism project format: ORGANISM_PROJECT_FORMAT.md
+      - Isolated organism workspaces: ORGANISM_WORKSPACES.md
+  - User guides:
+      - Experimental analysis: EXPERIMENTAL_ANALYSIS_PIPELINE.md
+      - Optimization: OPTIMIZATION_GUIDE.md
+      - Genome functions: GENOME_FUNCTION.md
+      - Cofactors: COFACTOR_REFERENCE.md
+      - MaxPro tutorial: tutorials/MAXPRO_USER_GUIDE.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Agents, skills, and tools: AGENTS_SKILLS_TOOLS.md
+      - Agentic principles: MGA_AGENTIC_PRINCIPLES.md
+  - Provenance and reproducibility:
+      - Provenance model: PROVENANCE_MANIFEST.md
+      - Design-lineage errata: DESIGN_LINEAGE_ERRATA.md
+      - Measurement and assay map: INSTRUMENT_ASSAY_MAP.md
+      - Technical gaps: TECHNICAL_GAPS.md
+      - Bench gaps: BENCH_GAPS.md
+      - Artifact cleanup: ARTIFACT_CLEANUP_POLICY.md
+  - Contributing:
+      - Content guidelines: CONTENT_GUIDELINES.md
+      - Naming conventions: NAMING_CONVENTIONS.md
+      - Design versioning: DESIGN_VERSIONING_GUIDE.md
+      - Design directory provenance: DESIGN_DIRECTORY_PROVENANCE.md
+      - GitHub contribution guide: https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md
+  - About: about.md
+
+exclude_docs: |
+  /templates-linkml/
+
+site_url: https://CultureBotAI.github.io/MicroGrowAgents
+repo_url: https://github.com/CultureBotAI/MicroGrowAgents

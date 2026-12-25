@@ -1,0 +1,31 @@
+gap_id: gap:r1_factor_identity_unresolved
+gap_type: CONFLICTING_RECORD
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-27'
+affected_activities:
+- act:r1_label_correction
+- act:r1_analysis
+affected_entities:
+- ent:r1_plate1
+- ent:r1_plate2
+- ent:r1_plate3
+- ent:r1_pipetting_protocol
+description: 'RESOLVED 2026-07-27 by the experimentalist, corroborated by the data. Raised when two round-1
+  records were found exactly transposed on Methanol/Succinate across all 69 conditions: plate{1,2,3}.tsv
+  (carrying the OD600 responses) against pipetting_protocol_v10.tsv. The wet-lab operator resolved it:
+  ''discard pipetting protocol that was suggested by claude. I used the concentration designs and built
+  my own hamilton vantage files'' (Google Doc comment, 2026-07-27). The data agrees independently - plate{1,2,3}.tsv
+  matches design_matrix_v10.csv EXACTLY (Methanol 15.83-149.28 mM, Succinate 1.69-148.96 mM) while the
+  pipetting protocol is the transposed one. plate{1,2,3}.tsv is authoritative; the protocol file was a
+  generated suggestion that never reached the bench. The earlier alarm that round-1 methanol reached 1.69
+  mM, below the design''s 15 mM floor, was an artefact of the discarded file: that column is succinate,
+  and the design''s methanol floor is 15.83 mM.'
+consequence: None remaining. Every round-1 factor-to-response conclusion was computed from plate{1,2,3}.tsv,
+  the authoritative file, and the residual mistake-it-for-the-dispensing-record risk is now mitigated
+  by README_FACTOR_IDENTITY.md in that directory, which states which file is authoritative and explains
+  the trap the transposed file sets.
+remediation: Done 2026-07-27. data/experimental/plate_designs_v10_maxprooptblock_long__results/README_FACTOR_IDENTITY.md
+  states which file is authoritative, shows the three-way range comparison, and explains the trap the
+  transposed file sets (it makes methanol look as though it went below the design's own floor). The transposed
+  file is retained rather than deleted so the README has something to explain.

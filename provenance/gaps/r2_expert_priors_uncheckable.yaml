@@ -1,0 +1,25 @@
+gap_id: gap:r2_expert_priors_uncheckable
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-25'
+affected_entities:
+- ent:r2_expert_prior_ln_phosphate
+- ent:r2_expert_prior_nd_pqq
+description: 'RESOLVED 2026-08-06: both priors are now checkable against named publications. The Nd-PQQ
+  prior was archived 2026-07-25 (DOI 10.1002/chem.202002653) at data/references/nd_pqq_precipitation_reference.yaml
+  with a verbatim abstract excerpt. The Nd-phosphate prior - previously correspondence-only - is supported
+  by Oliva et al. 2024 (Microorganisms 12(8):1531, DOI 10.3390/microorganisms12081531), which states lanthanides
+  show ''poor solubility and consequent precipitation at low concentrations in mineral solution, caused
+  by the reaction with phosphate, sulfate, or carbonate ions'', with the NdPO4 solubility product itself
+  in Poitrasson et al. 2004 (Geochim. Cosmochim. Acta 68(10):2207-2221, DOI 10.1016/j.gca.2003.12.010).
+  The citation was found from the literature rather than supplied by the bench (asked as C7, the operator
+  could not parse the request). Verbatim: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0d.'
+consequence: Attribution now rests on checkable publications rather than on this record alone. Both priors
+  are general chemistry a reviewer can assess against a named publication.
+remediation: CLOSED on IDENTIFICATION AND VERIFICATION of the sources - the priors are now checkable against
+  DOI-backed publications, which is the whole of what this gap ('uncheckable prior') asked. Archiving
+  the open-access Oliva 2024 PDF into data/references/ or data/pdfs/ and the authors' choice to cite it
+  are manuscript-governance follow-ups tracked SEPARATELY, not conditions of this closure - a DOI-backed
+  prior is already checkable without them. (This corrects an earlier self-contradiction that read 'Done'
+  and 'CLOSES on adoption' at once.)

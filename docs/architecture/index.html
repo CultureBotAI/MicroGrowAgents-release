@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroGrowAgents Architecture</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 2000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        .diagram-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+        .diagram-container svg {
+            width: 100%;
+            height: auto;
+            max-width: 2000px;
+            display: block;
+            margin: 0 auto;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .path-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .path-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .path-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .path-card.red {
+            border-color: #d32f2f;
+        }
+        .path-card.blue {
+            border-color: #1976d2;
+        }
+        .path-card.green {
+            border-color: #388e3c;
+        }
+        .path-card.purple {
+            border-color: #7b1fa2;
+        }
+        .path-card h4 {
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .path-card.red h4 { color: #d32f2f; }
+        .path-card.blue h4 { color: #1976d2; }
+        .path-card.green h4 { color: #388e3c; }
+        .path-card.purple h4 { color: #7b1fa2; }
+        .path-step {
+            margin: 10px 0;
+            padding: 8px 12px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .arrow {
+            text-align: center;
+            color: #999;
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧬 MicroGrowAgents Architecture</h1>
+        <p class="subtitle">AI Framework for Microbial Growth Media Design</p>
+
+        <div class="info-box">
+            <h3>Framework Overview</h3>
+            <p>
+                MicroGrowAgents is a multi-agent AI framework that automates the design of microbial growth media.
+                It combines knowledge graphs, genome analysis, metabolic modeling, and machine learning to generate
+                evidence-based media recommendations with predicted concentrations.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">28</div>
+                <div class="stat-label">Specialized Agents</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">40K+</div>
+                <div class="stat-label">Organisms in KG-Microbe</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1,800+</div>
+                <div class="stat-label">Media Formulations</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">6</div>
+                <div class="stat-label">External Tool Integrations</div>
+            </div>
+        </div>
+
+        <div class="diagram-container">
+            <object data="microgrow_agents_framework.svg" type="image/svg+xml" style="width: 100%; height: auto;">
+                <img src="microgrow_agents_framework.svg" alt="MicroGrowAgents Framework Architecture">
+            </object>
+        </div>
+
+        <h2>Example Workflow Paths</h2>
+        <p>The diagram shows four example paths through the agent network, each solving a different task:</p>
+
+        <div class="path-examples">
+            <div class="path-card red">
+                <h4>Path 1: Media Recommendation</h4>
+                <p><strong>Input:</strong> Organism ID (e.g., <code>M. extorquens AM1</code>)</p>
+                <div class="path-step">1. SQL Agent: Query organism data</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">2. GenomeFunction: Identify auxotrophies</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">3. Gapmind: Find pathway gaps</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">4. KG Reasoning: Find similar organisms</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">5. MediaFormulation: Combine requirements</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">6. GenMediaConc: Predict concentrations</div>
+                <div class="arrow">↓</div>
+                <p><strong>Output:</strong> Complete medium recipe with evidence</p>
+            </div>
+
+            <div class="path-card blue">
+                <h4>Path 2: Concentration Prediction</h4>
+                <p><strong>Input:</strong> Ingredient list</p>
+                <div class="path-step">1. Cooccurrence: Find typical pairs (TF-IDF)</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">2. GenMediaConc: Predict amounts and ranges</div>
+                <div class="arrow">↓</div>
+                <p><strong>Output:</strong> Concentrations with confidence intervals</p>
+            </div>
+
+            <div class="path-card green">
+                <h4>Path 3: Alternate Ingredient</h4>
+                <p><strong>Input:</strong> Replace ingredient (e.g., glucose)</p>
+                <div class="path-step">1. MetabolicSource: Identify role (C-source)</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">2. Analogy/Chemistry: Find similar compounds</div>
+                <div class="arrow">↓</div>
+                <p><strong>Output:</strong> Ranked alternatives with evidence</p>
+            </div>
+
+            <div class="path-card purple">
+                <h4>Path 4: Add Ingredient (Cofactor)</h4>
+                <p><strong>Input:</strong> Organism + existing medium</p>
+                <div class="path-step">1. GenomeFunction: Check vitamin pathways</div>
+                <div class="arrow">↓</div>
+                <div class="path-step">2. CofactorMedia: Add missing cofactors</div>
+                <div class="arrow">↓</div>
+                <p><strong>Output:</strong> Enhanced recipe with vitamins</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Key Design Principles</h3>
+            <ul>
+                <li><strong>Modularity:</strong> Each agent has a specific, well-defined responsibility</li>
+                <li><strong>Evidence-Based:</strong> All recommendations backed by citations with confidence scores</li>
+                <li><strong>Data Integration:</strong> Seamlessly combines KG-Microbe, MediaDive, and external tools</li>
+                <li><strong>Validation:</strong> Multi-constraint checking (osmolarity, pH, element balance)</li>
+                <li><strong>Reproducibility:</strong> Provenance tracking and deterministic outputs</li>
+            </ul>
+        </div>
+
+        <h2>Technology Stack</h2>
+        <ul>
+            <li><strong>Database:</strong> DuckDB (KG-Microbe knowledge graph)</li>
+            <li><strong>Agents:</strong> Python with LinkML schemas</li>
+            <li><strong>External Tools:</strong> Bakta, Gapmind, GEMSembler, BLAST</li>
+            <li><strong>DOE:</strong> MaxPro + OptBlock algorithms</li>
+            <li><strong>Validation:</strong> Multi-constraint optimization</li>
+        </ul>
+
+        <footer>
+            <p>MicroGrowAgents v1.0 | <a href="README.md">Full Documentation</a> | <a href="../../README.md">Project Home</a></p>
+        </footer>
+    </div>
+</body>
+</html>

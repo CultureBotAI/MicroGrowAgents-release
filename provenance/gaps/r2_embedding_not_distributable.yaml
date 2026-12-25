@@ -1,0 +1,50 @@
+gap_id: gap:r2_embedding_not_distributable
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-27'
+description: 'PARTIALLY RESOLVED 2026-07-27. The v2 DeepWalk embedding (2026-04-25, 5.69 GB) was absent
+  from Google Drive, so a fresh clone could not obtain it. It has now been uploaded (gdrive:withheld-1602-30-not-public)
+  and verified byte-exact after transfer - Drive-reported md5 f5d51d51... equals the local md5 and the
+  size matches at 5,693,643,085 bytes. download.yaml carries both embeddings under their correct filenames.
+  What REMAINS is that a Drive ID behind a service account is not a citable identifier: it serves collaborators
+  with access, not a reviewer following a data availability statement. Originally discovered 2026-07-27
+  while checking a standing TODO in download.yaml: the entry named ''..._v2_2026-04-25_...'' pointed at
+  Drive ID 12ZvVKo..., which the Drive metadata shows is titled ''..._2026-02-01_05_54_01.tsv.gz'' and
+  is 3,481,466,528 bytes - byte-identical in size to the local 2026-02-01 file. So `run.py download` was
+  saving the older embedding under the v2 filename. The local_name has been corrected and a placeholder
+  entry added for v2.'
+consequence: 'Citable distribution for third parties is missing, which is what a manuscript data availability
+  statement requires: a Drive ID behind a service account serves collaborators who already have access,
+  not a reviewer following a citation. SUPERSEDED CLAUSE, corrected 2026-07-28 and kept as history: this
+  consequence used to add that ''a fresh clone still does not place them where the verifier expects''.
+  True when written, false now - gap:r2_onboarding_paths_broken is CLOSED, and setup_collaborator.py relocates
+  both embeddings and the KG tarball and calls verify_kg_artifacts(). Leaving it in place made this gap''s
+  consequence contradict its own remediation, which says the same thing was fixed.'
+remediation: 'NARROW THE TITLE, THEN DEPOSIT. Two corrections to this gap''s own framing first. (1) Its
+  consequence still says a fresh clone misplaces the artifacts; that was fixed and gap:r2_onboarding_paths_broken
+  is CLOSED. Only citable distribution remains. (2) The gap now covers four campaign artifacts (two embeddings,
+  two KG snapshots) under a name about one embedding - rename it to campaign data distribution or split
+  it, because a gap whose title understates its scope gets under-prioritised. CONCRETE STEPS: (1) deposit
+  both embeddings and both KG snapshots under a citable DOI (Zenodo); (2) deposit alongside them the checksum
+  manifest kg_artifacts_manifest.json, a license, and a README mapping each artifact to the round and
+  activity that used it - a bare DOI with four unlabelled blobs does not let a reviewer tell which one
+  round 1 used, which is the actual question; (3) point download.yaml at the DOI rather than at Drive
+  IDs; (4) verify by downloading from the DOI on a clean machine and running `just verify-kg-artifacts`.
+  SEVERITY NOTE: MAJOR is defensible only if this gates submission. If the data availability statement
+  can ship with a Drive link plus checksums, this is MINOR. DONE WHEN: a fresh clone obtains every artifact
+  from a citable identifier and the checksums verify. AMENDED 2026-12-01 (UTC), as the owner chose
+  that day (#1858): two owner decisions change what the deposit carries, so the steps above apply to
+  five files. First, decision 2 of the KG terms review of 2026-11-29 (provenance/deposit/kg_embeddings_terms_review_2026-11-29.json)
+  leaves the v2 embedding out of the next dated candidate, because it adds GTDB (CC BY-SA 4.0) to
+  BactoTraits (CC BY-NC-SA 4.0) and no single licence meets both share-alike terms. It stays identified
+  by size and SHA-256 in provenance/reproduction/embedding_identity_2026-10-06.json and is not deposited;
+  its download.yaml entry keeps its present source. Second, on 2026-12-01 the owner decided that the
+  deposit carries cleaned copies of the two edge files, without the stray carriage returns of #1842,
+  recording the identity of each original and of each copy; kg_artifacts_manifest.json keeps pinning
+  the originals. The five deposited files are the 2026-02-01 embedding and the node and edge files of
+  both KG snapshots. Step (2) deposits the record of both identities beside kg_artifacts_manifest.json;
+  step (3) points the download.yaml entries of the five at the DOI; step (4) checks each downloaded file
+  against the identity the deposit records for it, with python scripts/hash_kg_artifacts.py verify --paths
+  for the three files deposited unchanged. The DONE WHEN above now reads: a fresh clone obtains those
+  five files from a citable identifier and each matches its recorded identity.'

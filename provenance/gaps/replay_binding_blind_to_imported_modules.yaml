@@ -1,0 +1,45 @@
+gap_id: gap:replay_binding_blind_to_imported_modules
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-29'
+affected_activities:
+- act:r2_metric_sensitivity
+- act:r2_round_comparison
+description: 'A replay''s VERIFIED stamp is bound to the SHA256 of the scripts named on its command line,
+  and to nothing they import. resolve_code_sha256 in scripts/run_provenance_replay.py tokenises the command
+  and hashes the .py/.sh files it recognises; imported repository modules and config files are outside
+  the digest. So editing the module that holds the substantive logic leaves every stamp that depends on
+  it reading VERIFIED.
+
+  This is not hypothetical for the current tree. scripts/build_metric_sensitivity_table.py is a thin driver:
+  the ranking, concordance, within-plate contrast and rubric all live in src/microgrowagents/analysis/metric_sensitivity.py,
+  which the digest does not cover. The same holds for microgrowagents/analysis/columns.py and microgrowagents/provenance/modality.py,
+  and for the tracked modality registry measurement_modalities.yaml, for the replays that read it without
+  binding it.
+
+  CORRECTED 2026-12-15 (#2245): this said a wavelength could be corrected in the registry ''and every replay
+  would still claim to be current''. Since #2199 the five round-2 adapters (act:r2_adapt_growth, act:r2_adapt_nd,
+  act:r2_adapt_redox, act:r2_adapt_growth_t369, act:r2_adapt_growth_samewell) declare the registry in bound_source_files,
+  so an edit to it marks those five receipts STALE; the edit of 2026-12-15 (#2234) did. Two replayed activities
+  whose command-line scripts load the registry themselves still bind nothing beyond those scripts: act:r2_metric_sensitivity
+  and act:r2_round_comparison (listed by scripts/adhoc/list_registry_readers_among_replays_20261215.py, a
+  text search of each command''s own scripts, so a reader reached only through a further import is not
+  counted). For those two, for any reader reached through an import, and for every imported module, the
+  statement stands. Since 2026-12-15 (#2250) both are listed as affected activities and the gap is listed
+  for round 2, whose activities these are, as well as for round 1. A gap now acknowledges only the integrity
+  error codes it states, and this gap states none, so naming an activity here excuses no error on it.'
+consequence: 'The automatic invalidation that gap:replay_binding_blind_to_just_recipes was closed on is
+  narrower than that gap''s own text claims: it says no stamp can survive an edit to ''the code behind''
+  a replay, which is true only for code reachable by filename from the command. A reader takes the closed
+  gap as covering the whole dependency, and it does not.'
+remediation: 'Either widen the digest or narrow the claim; do not leave the gap between them unrecorded.
+  WIDENING: after a replay, resolve the invoked script''s in-repo imports (ast.parse the module, follow
+  first-party imports transitively) and hash those too, plus any tracked data file the command reads.
+  NARROWING: restate gap:replay_binding_blind_to_just_recipes to say the binding covers command-line scripts
+  only, and keep this gap open for the rest. The widening is preferable and is not large - the import
+  graph here is shallow - but it must not silently miss dynamic imports, so a test that edits an imported
+  module and asserts the stamp is invalidated is the real deliverable either way.
+
+  IDENTIFIED 2026-07-29 by an open-ended review of the gap register, which ran after the review prompts
+  were rewritten to stop enumerating what to check. The previous directive prompt had not surfaced it.'

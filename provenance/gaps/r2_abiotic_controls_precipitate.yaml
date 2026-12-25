@@ -1,0 +1,41 @@
+gap_id: gap:r2_abiotic_controls_precipitate
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-08-04'
+affected_activities:
+- act:r2_abiotic_correction
+- act:r2_measurement_nd
+- act:r2_precipitation_model
+description: 'ANSWERED BY THE BENCH 2026-08-05, harvested 2026-08-06: about 90% of the Nd precipitates
+  in the ABIOTIC wells, and the microbe INCREASES Nd solubility. Asked as C8, the operator replied ''the
+  Nd gets precipitated in solution, and we see close to 90% precipitation in abiotic conditions. There
+  is bioavailability in the presence of the microbe, because microbe is able to increase the solubility
+  of the Nd.'' So the abiotic control is NOT a stable chemistry-without-biology reference: it loses ~90%
+  of Nd to precipitation, and the biotic-minus-abiotic difference is CONFOUNDED by microbial solubilisation
+  (and by a positive cell-scattering offset at 660 nm), so it cannot be read as clean uptake and the favourable
+  SIGN is not established - uptake, solubilisation, adsorption and scattering remain unseparated. Verbatim:
+  docs/EXPERIMENTALIST_QS_RESOLVED.md SS0d. ORIGINAL STATEMENT OF THE PROBLEM: The abiotic control wells
+  are themselves precipitating Nd, and by how much is unrecorded. Volunteered by the operator on 2026-08-03
+  20:12 in answer to D1 - a question about something else - and harvested 2026-08-04: ''not sure about
+  biological reasoning. the Nd data is prone to error, moreover there is precipitation in non-biotic control.''
+  Two facts, both new. This record carries the second; the first is the known calibration problem. Verbatim
+  answer and provenance: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0-pre.'
+consequence: 'Abiotic correction assumes the paired abiotic well measures chemistry WITHOUT biology, so
+  subtracting it isolates the biological signal. If that well is itself losing Nd to precipitation, the
+  quantity being subtracted is not a fixed chemical baseline, and every abiotic-corrected round-2 contrast
+  inherits an unquantified term. ⚠️ SUPERSEDED CLAUSE 2026-08-06: this record previously said ''the direction
+  is not even determined ... depending on whether the abiotic well precipitates more or less than the
+  biotic one, which is exactly what is not recorded''. C8 now gives the direction: the microbe INCREASES
+  Nd solubility, so the biotic well retains MORE soluble Nd than the abiotic one, and ''biotic minus abiotic''
+  is a relative-solubilisation signal, not clean uptake - so a low ''Nd remaining'' is not simply favourable.
+  The magnitude of the abiotic term is ~90% (still not split from adsorption). This also bears on act:r2_precipitation_model,
+  whose test against paired abiotic controls assumed those controls were precipitation-free.'
+remediation: 'ANSWERED 2026-08-05 (C8): ~90% abiotic precipitation, and the microbe increases Nd solubility.
+  The bench half is done. RESIDUAL WORK, ours: every abiotic-corrected round-2 contrast must be reread
+  - the subtracted abiotic well is not precipitation-free, so ''biotic minus abiotic'' is a SOLUBILISATION
+  signal, not clean uptake, and the direction is now known (the microbe raises solubility, so the biotic
+  well retains more soluble Nd). This is a wording/interpretation constraint on act:r2_abiotic_correction
+  and act:r2_precipitation_model and on the manuscript Nd sections, tracked with gap:r2_nd_loss_not_apportioned
+  (report DEPLETION/SOLUBILISATION, not uptake). Superseded wording: ''Ask for the abiotic-well precipitation
+  magnitude, or a statement that no number exists.'''

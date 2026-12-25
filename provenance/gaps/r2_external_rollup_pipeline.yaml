@@ -1,0 +1,41 @@
+gap_id: gap:r2_external_rollup_pipeline
+gap_type: EXTERNAL_DEPENDENCY
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-24'
+affected_entities:
+- ent:r2_condition_rollup
+- ent:r2_nd_predictions
+description: 'RESOLVED 2026-07-31 - both halves are now independently reproduced in this repository, so
+  the external code is no longer load-bearing and the request for it has been withdrawn. The calibration
+  refit reproduces the delivered Nd_uM_remaining to 5.0e-07 uM at t2/t3 across all 292 sample wells (`just
+  refit-arsenazo-calibration`), and the rollup''s per-condition ordering reproduces exactly from the raw
+  Biolog exports (Spearman rho = 1.000, n = 69). See the remediation for what remains and why it does
+  not hold this open. AS RAISED: the per-condition kinetic rollup and the arsenazo III calibration model
+  were computed by the collaborator with code that is not in this repository. NARROWED 2026-07-27 - the
+  two halves are no longer equivalent. The ROLLUP is independently checkable: recomputing AUC_740 from
+  the retained raw Biolog exports reproduces the delivered per-condition ranking exactly (Spearman rho
+  = 1.000, n = 69; see repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md section 3.3). The CALIBRATION is not: absorbance-to-uM
+  has no in-repo reimplementation and no way to check it, and every uM figure in the Nd arm depends on
+  it. Treating both as equally unreplayable overstated the gap and led us to ask the collaborator for
+  code we did not need.'
+consequence: 'SUPERSEDED 2026-07-31 and kept for the record - this was written when neither half was checkable
+  and is no longer true of the calibration, which IS now replayable here via `just refit-arsenazo-calibration`.
+  AS ORIGINALLY WRITTEN: the step from absorbance to uM cannot be replayed or checked from this record,
+  so the absolute uM scale of every Nd result is trusted as delivered. The rollup''s absolute values are
+  likewise unreplayable, but its per-condition ORDERING - which is what the analyses actually use - has
+  been independently confirmed, so the growth arm does not rest on trust in the same way.'
+remediation: 'CLOSED 2026-07-31 on the SECOND branch of its own DONE WHEN - against the in-repo reimplementation,
+  not against the scripts arriving. Both halves are independently reproduced here, and the request to
+  the collaborator was WITHDRAWN in v3.5 of the published questions document rather than left standing.
+  CALIBRATION: `just refit-arsenazo-calibration` refits from the 48 retained row-B standards per plate
+  and per timepoint and reproduces the delivered Nd_uM_remaining to 5.0e-07 uM at t2 and t3 across all
+  292 sample wells; re-run 2026-07-31, t2/t3 slope 1.0000 and mean difference 0.0000 uM. t1 diverges,
+  which confirms the README''s documented unequilibrated-colour artifact. Closed separately as gap:r2_arsenazo_calibration_not_reimplemented.
+  ROLLUP: per-condition ordering independently confirmed by recomputing AUC_740 from the retained raw
+  Biolog exports, Spearman rho = 1.000, n = 69. WHAT REMAINS AND WHY IT DOES NOT KEEP THIS OPEN: neither
+  original script is in this repository, so the ABSOLUTE values cannot be traced to the code that first
+  produced them. Once the numbers are independently reproduced to floating-point agreement that is a provenance
+  nicety, and it is deliberately not being pursued - asking for code we did not need was the original
+  error this gap was narrowed twice to correct. If the scripts are ever volunteered, check them in; do
+  not request them.'

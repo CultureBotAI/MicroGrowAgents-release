@@ -1,0 +1,2143 @@
+{
+  "schema_version": 1,
+  "issue": 1457,
+  "date": "2026-10-19",
+  "package": "statsmodels",
+  "version": "0.14.6",
+  "source_archive": {
+    "url": "https://files.pythonhosted.org/packages/0d/81/e8d74b34f85285f7335d30c5e3c2d7c0346997af9f3debf9a0a9a63de184/statsmodels-0.14.6.tar.gz",
+    "sha256": "4d17873d3e607d398b85126cd4ed7aad89e4e9d89fc744cdab1af3189a996c2a",
+    "metadata_record": "provenance/license_alternatives/20261015-upstream-review/sources/statsmodels.json",
+    "metadata_sha256": "b7f2567b2d146114a77545994abaed0b5dc5483f548f948d7d709466e1caad57",
+    "archive_file_count": 2201
+  },
+  "binary_profiles": [
+    {
+      "native_members": [
+        {
+          "member": "statsmodels/nonparametric/_smoothers_lowess.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "77fa2992627d0d1d050233fec8dd091c3f0056cacce1c0ca97aa6d88eaccd79f"
+        },
+        {
+          "member": "statsmodels/nonparametric/linbin.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "2591c2fbc5f508c386c12677bddab9b5828eac1d9df42ac4b88837460f734f54"
+        },
+        {
+          "member": "statsmodels/robust/_qn.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "713fdafd2e429b4845eca60bd8284c150bd727d148098b846a232599d1e37b54"
+        },
+        {
+          "member": "statsmodels/tsa/_innovations.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "34cefff2bb52f9d40cb6235c97652778a8713b8854a7c91fd34b1aeffa63c8c6"
+        },
+        {
+          "member": "statsmodels/tsa/exponential_smoothing/_ets_smooth.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "72e8aeb1151cb8798a3e02db7bab6a368a239957eb4d3a15986b9afaf901ec5f"
+        },
+        {
+          "member": "statsmodels/tsa/holtwinters/_exponential_smoothers.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "05c2a72cdbffec5ebad98386653dcfeb8b9be1b79de76c107ffb3c2955bfc32a"
+        },
+        {
+          "member": "statsmodels/tsa/innovations/_arma_innovations.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "e9981769883cc424d717d96b4533f0b8bdd713ee2d4a1f4153864702f6d9f801"
+        },
+        {
+          "member": "statsmodels/tsa/regime_switching/_hamilton_filter.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "7c4b9ebc3735e1b6f98c5d4c9b32f3364aa30697dcc37fcae48a54f758ddce1b"
+        },
+        {
+          "member": "statsmodels/tsa/regime_switching/_kim_smoother.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "dbfdda7df3d6786a8567cf229cdb432ec9b3f4125e76cd8bb2357c0e30eca3e6"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "f89c0b5fddd001a6c700047e05a725dcb7150a258d060c3a5ce8b4ab360e2d95"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_initialization.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "ee68ee35def86502745c280db70dc786a673106ee5c3200316f6a7f267fb7218"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_kalman_filter.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "835f8566e0f11cb3002a9fd44f3373a0955358f08d75ebb33ad7044072b74320"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_kalman_smoother.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "317fd37aa526568b77502c03cbdcf80439eb8c4ce992e0c1dd2050aba97768eb"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_representation.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "0ceb1e926607a532ac4848b4257b9309b08eae13ad5359bac44b107dfa730f6b"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_simulation_smoother.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "573e3d01e2a03f78c215adf78dfbd2c7bf969f906235449b83b23b74692df7fe"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_tools.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "c59cb18f94cc9e5f134e49cc66911ded3e28cb6f934cb3ced7d6868e1d615f7c"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_conventional.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "6f44cc42b6e23e410f226947ffbaa70ebdfe11b4304c3333bfb5351880d59adb"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_inversions.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "a0d54142e8c4db2e47e481a812881866091c104e90cccb331331845b3b55f01a"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_univariate.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "131feec24b5b22f49d20ca0e21260038cd42d92ef8feca49465a0466875c3aff"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "848242ebcfafc5b1cf2c8611ccafe12b29d87f814b7b68b5057156105eca1aab"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_alternative.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "ab4c159dc6ed52d73bb97c8ad4d07f7bbe46ea295fbfe4a1fb883b9f343d75d0"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_classical.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "25d2a47b88c97b9b092c44d482adebbab564a9d5352a38b57f1e75118b2d6177"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_conventional.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "9b6a13d271e06985552de25bd11d74580c60060c55672c115fb19901b8f910d9"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_univariate.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "1a4f51f232a111ef42d82ca119e90c48738f12a7e2bf16ac497327dcb2872732"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "a11200205451b5c54bc65ef8fe4fcb177a7705974d80b68943c18541c39285a0"
+        },
+        {
+          "member": "statsmodels/tsa/stl/_stl.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "477e1e35a0c708f049ab29cfa4866c08d316fee3cbcdd47111b25c74dda7401a"
+        }
+      ],
+      "profile": "linux-aarch64-cp313",
+      "text_members": [
+        {
+          "bytes": 1636,
+          "member": "statsmodels/LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+        },
+        {
+          "bytes": 1566,
+          "member": "statsmodels/stats/libqsturng/LICENSE.txt",
+          "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85"
+        },
+        {
+          "bytes": 9538,
+          "member": "statsmodels-0.14.6.dist-info/METADATA",
+          "sha256": "cbf436009e40693a0e2811aa5c55808a37baa2dbb6871e6dbf47e55c2bca1336"
+        },
+        {
+          "bytes": 193,
+          "member": "statsmodels-0.14.6.dist-info/WHEEL",
+          "sha256": "5d2b66caf3caad798b3e613b6cba859dffad99bfa37360e97c48712659009c6b"
+        },
+        {
+          "bytes": 151717,
+          "member": "statsmodels-0.14.6.dist-info/RECORD",
+          "sha256": "a5dcd717de9861aa5a736ddf44805066d909c1249b5b79add442014e21f6eb9a"
+        },
+        {
+          "bytes": 1636,
+          "member": "statsmodels-0.14.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+        }
+      ],
+      "wheel": "statsmodels-0.14.6-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel_sha256": "89ee7d595f5939cc20bf946faedcb5137d975f03ae080f300ebb4398f16a5bd4",
+      "wheel_url": "https://files.pythonhosted.org/packages/ee/77/0ec96803eba444efd75dba32f2ef88765ae3e8f567d276805391ec2c98c6/statsmodels-0.14.6-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    {
+      "native_members": [
+        {
+          "member": "statsmodels/robust/_qn.cpython-313-darwin.so",
+          "sha256": "f5949b9ae41a4f32d2c79e9735f3a7f59fb31bf116cf2d51d18727f15d0e93f4"
+        },
+        {
+          "member": "statsmodels/nonparametric/linbin.cpython-313-darwin.so",
+          "sha256": "8041b068a03ea1e897e6ba8759313968ffb5a2c1cdb486a6062d070c990f671f"
+        },
+        {
+          "member": "statsmodels/nonparametric/_smoothers_lowess.cpython-313-darwin.so",
+          "sha256": "2d5db63751e5f2a94ae10fa632bf1c3d70a0c3c6e6dd07900597ac564fa6a547"
+        },
+        {
+          "member": "statsmodels/tsa/_innovations.cpython-313-darwin.so",
+          "sha256": "1d3e296bb249114b842cb08e522dd898a80f55de26c96bbb5631262dbbf9f4a1"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_simulation_smoother.cpython-313-darwin.so",
+          "sha256": "da70c8d1f975134064dfb639b963fe4bf948eef395dfa13d4bbd98557b69a9f3"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_tools.cpython-313-darwin.so",
+          "sha256": "df7eed73a48ab017be828d96e54faae8a523d01dd9ce2f2f94117d4526c9c26f"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.cpython-313-darwin.so",
+          "sha256": "c24f56684e3f59b4fa8b111ca023a758d01b3963c6f76093e36e76a1628735ce"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_representation.cpython-313-darwin.so",
+          "sha256": "a60b4e157320a852a34f2adb9e7243b3af1a30c78729d432e3cca7114824029d"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_kalman_smoother.cpython-313-darwin.so",
+          "sha256": "95ee8bd6906b40ed01d72e2bfe0a6380f0d8b0df37046ad732a6f17bd787a763"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_kalman_filter.cpython-313-darwin.so",
+          "sha256": "abb7b6d13eeb8dae8d600d0b1a83af0baf5e644e0e813db7eb17aa2748f6c063"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_initialization.cpython-313-darwin.so",
+          "sha256": "fe625c72ee0eec80b3da51aad52c0800c2f476892303298a91e4a2340a8ca5bf"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.cpython-313-darwin.so",
+          "sha256": "35aa7e4e342508f53075a9396cb7f1b51451fe1b61ba68d59364934edea9a57a"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_alternative.cpython-313-darwin.so",
+          "sha256": "2197ceb18f567c8a71071fcbaef2913885ae27341f5424b2c35813ee576a0750"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_classical.cpython-313-darwin.so",
+          "sha256": "028d61eb665567ab70d2d4a9616a9508ba73e347fb5f4108a90666a9658d276f"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_conventional.cpython-313-darwin.so",
+          "sha256": "5cb9a788ea51a1bf63eb36b88941a89e2dcb65f870ca088af24757a04091f358"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_smoothers/_univariate.cpython-313-darwin.so",
+          "sha256": "c49cd9235eed3bfa2c4ebea61339768c9a61786d6955271026f94f6822f6a50d"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.cpython-313-darwin.so",
+          "sha256": "0edc1d9dd3f22b05feb68119f65d8e73e8ef9d65b69e249cbb4a00dd4f56b027"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_inversions.cpython-313-darwin.so",
+          "sha256": "cef915dd67240d1e66ddb7d830aabc420318c9ed1c527fcdbfdddfd6e474e37e"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_conventional.cpython-313-darwin.so",
+          "sha256": "da618aaab83a428fccbf8d7c8c7a9d6845d3aa2c0dc3f4e897eec0f17df59eb5"
+        },
+        {
+          "member": "statsmodels/tsa/statespace/_filters/_univariate.cpython-313-darwin.so",
+          "sha256": "c7dc8233d223e3e7623c7ac3196495406e7d2888c3322922c672f4cad4c710d1"
+        },
+        {
+          "member": "statsmodels/tsa/regime_switching/_kim_smoother.cpython-313-darwin.so",
+          "sha256": "fce49926c4b8de3411a9635524090fac35c2ebe1ba67c1cdb99b9d2819299dbb"
+        },
+        {
+          "member": "statsmodels/tsa/regime_switching/_hamilton_filter.cpython-313-darwin.so",
+          "sha256": "b25622f9c9ee40b1baeabf8fe9a4ef7c357e5ea7f8106149c8a45dc245f0986e"
+        },
+        {
+          "member": "statsmodels/tsa/innovations/_arma_innovations.cpython-313-darwin.so",
+          "sha256": "110e59851cca52ec1ec55fd5f8e88e95ad728c3fd8e8d0728db51a59ac619c05"
+        },
+        {
+          "member": "statsmodels/tsa/stl/_stl.cpython-313-darwin.so",
+          "sha256": "9cb1fb9f80d25033cc03a2ac3e338d16d241be6e9d9be1ef0490a693cd9a0db4"
+        },
+        {
+          "member": "statsmodels/tsa/holtwinters/_exponential_smoothers.cpython-313-darwin.so",
+          "sha256": "d96a0b3b0a254acf2f2dbf0aa22f4472f8b4b609713f96403af0fc8af8c244d7"
+        },
+        {
+          "member": "statsmodels/tsa/exponential_smoothing/_ets_smooth.cpython-313-darwin.so",
+          "sha256": "ecc2ac1db1e95a75b0f41c8b73c0ddd3267ef0a761e415d138847895eb69bd0e"
+        }
+      ],
+      "profile": "macos-arm64-cp313",
+      "text_members": [
+        {
+          "bytes": 151433,
+          "member": "statsmodels-0.14.6.dist-info/RECORD",
+          "sha256": "1a0747fa95b0a96de5ec605c0eba766170af66f4cc4f56dc2c881d1d1446b8bf"
+        },
+        {
+          "bytes": 136,
+          "member": "statsmodels-0.14.6.dist-info/WHEEL",
+          "sha256": "a2a1890a91bad456499afc99dc2ff4682bfeda675f718f5eddf5efc9436659f3"
+        },
+        {
+          "bytes": 9538,
+          "member": "statsmodels-0.14.6.dist-info/METADATA",
+          "sha256": "cbf436009e40693a0e2811aa5c55808a37baa2dbb6871e6dbf47e55c2bca1336"
+        },
+        {
+          "bytes": 1636,
+          "member": "statsmodels-0.14.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+        },
+        {
+          "bytes": 1636,
+          "member": "statsmodels/LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+        },
+        {
+          "bytes": 1566,
+          "member": "statsmodels/stats/libqsturng/LICENSE.txt",
+          "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85"
+        }
+      ],
+      "wheel": "statsmodels-0.14.6-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel_sha256": "aa60d82e29fcd0a736e86feb63a11d2380322d77a9369a54be8b0965a3985f71",
+      "wheel_url": "https://files.pythonhosted.org/packages/53/dd/d8cfa7922fc6dc3c56fa6c59b348ea7de829a94cd73208c6f8202dd33f17/statsmodels-0.14.6-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  ],
+  "scope": "Retained Linux AArch64 CPython3.13 and macOS ARM64 CPython3.13 candidate wheel bytes.",
+  "candidate_code_executed": false,
+  "rebuild_performed": false,
+  "exact_static_source_completeness_asserted": false,
+  "legal_clearance_asserted": false,
+  "status_definitions": {
+    "verified": "The identified byte-bound record or observable property was checked, within the stated scope.",
+    "correlated": "Source/build evidence supports attribution without proving exact historical compiled bytes.",
+    "unresolved": "The specified historical execution or content binding is not established by these records."
+  },
+  "components": [
+    {
+      "name": "Cython-generated support code",
+      "version": "3.2.2",
+      "presence_status": "verified",
+      "version_scope": "Version marker in each selected platform's native payload.",
+      "historical_generated_source_bytes_status": "unresolved",
+      "source_status": "correlated",
+      "source": {
+        "url": "https://files.pythonhosted.org/packages/29/17/55fc687ba986f2210298fa2f60fec265fa3004c3f9a1e958ea1fe2d4e061/cython-3.2.2.tar.gz",
+        "file": "cython-3.2.2.tar.gz",
+        "sha256": "c3add3d483acc73129a61d105389344d792c17e7c1cee24863f16416bd071634"
+      },
+      "license_evidence": [
+        {
+          "bytes": 756,
+          "member": "cython-3.2.2/COPYING.txt",
+          "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+        },
+        {
+          "bytes": 10174,
+          "member": "cython-3.2.2/LICENSE.txt",
+          "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+        }
+      ],
+      "selected_license_terms": [
+        "Apache-2.0 for compiler source; explicit upstream generated-output permission"
+      ],
+      "notice_actions": [
+        "Preserve the upstream COPYING.txt output-permission statement in the evidence record; it says embedded compilation snippets do not impose Cython licensing restrictions on generated output.",
+        "Review separately incorporated project code, declarations and headers; the Cython statement does not license third-party input code."
+      ]
+    },
+    {
+      "name": "statsmodels generated extension sources",
+      "source_status": "correlated",
+      "selected_license_terms": [
+        "BSD-3-Clause"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad",
+          "bytes": 1636
+        }
+      ],
+      "notice_actions": [
+        "Retain statsmodels and Scipy developer copyright, BSD redistribution conditions and disclaimer."
+      ],
+      "additional_source_review": "capsule.h acknowledges NumPy-derived compatibility code; the current selected generated sources must be checked before asserting that this historical compatibility header was incorporated."
+    }
+  ],
+  "recovered_evidence": [
+    {
+      "status": "verified",
+      "claim": "Both platform native inventories contain the Cython ABI marker _cython_3_2_2.",
+      "limit": "A marker identifies the generator ABI declaration, not all original generated translation-unit bytes."
+    },
+    {
+      "status": "verified",
+      "claim": "The retained sdist includes 26 Cython3.2.2 generated translation units and metadata source mappings, matching the count of native modules on each selected platform.",
+      "limit": "The sdist metadata names a Python3.12 generation environment; these are not asserted to be exact historical CPython3.13 wheel build inputs."
+    },
+    {
+      "status": "verified",
+      "claim": "setup.py initializes NUMPY_MATH_LIBS.libraries to an empty list; _tools.pyx imports SciPy Cython BLAS/LAPACK interfaces.",
+      "locators": [
+        "setup.py:264-268",
+        "statsmodels/tsa/statespace/_tools.pyx:19-20"
+      ],
+      "limit": "A SciPy runtime interface is not proof of static BLAS source incorporation into this wheel. NumPy/SciPy declarations and headers still require version/content attribution."
+    },
+    {
+      "status": "verified",
+      "kind": "linux_tools_dwarf",
+      "binary_sha256": "c59cb18f94cc9e5f134e49cc66911ded3e28cb6f934cb3ced7d6868e1d615f7c",
+      "output_sha256": "0f3f61965597352ceda91a249b1b8ef56d92113b37280ab06260c8b56eab8978",
+      "referenced_files": []
+    }
+  ],
+  "source_selection": [
+    {
+      "member": "LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad",
+      "bytes": 1636
+    },
+    {
+      "member": "setup.py",
+      "sha256": "095ed8d6e33ac1e0a84987699902e95b07a34005296a0e5f3c93a6cd7bf14a78",
+      "bytes": 12627
+    },
+    {
+      "member": "statsmodels/nonparametric/_smoothers_lowess.c",
+      "sha256": "03f95c998c349d15e2af106dd5794cf663c017dd95c3f2b1aa05e84afd61fe18",
+      "bytes": 1367913
+    },
+    {
+      "member": "statsmodels/nonparametric/_smoothers_lowess.pyx",
+      "sha256": "997727c9ea174a3e2bbf9186ee79bdbcad39b564cfdc7e7e45649e60fcd4a674",
+      "bytes": 22570
+    },
+    {
+      "member": "statsmodels/nonparametric/linbin.c",
+      "sha256": "8f653f5b6f7f05b583db930dd5f3fa74eaaf7b8871aabfee05ae05ff24fa2dd6",
+      "bytes": 499228
+    },
+    {
+      "member": "statsmodels/nonparametric/linbin.pyx",
+      "sha256": "2d35e995ce8f0e9c9595accc491fdc54e41f97346bd18d5a0934ef3189403945",
+      "bytes": 1134
+    },
+    {
+      "member": "statsmodels/robust/_qn.c",
+      "sha256": "4efc58c771e9356215de26af8e291b1c97cb599ea6c7bba2fb997685994a5388",
+      "bytes": 1121247
+    },
+    {
+      "member": "statsmodels/robust/_qn.pyx",
+      "sha256": "c0276bf58e6619e8ac21c85110afdeb4633eb7cc1e26a4bd5a680c13cd4d3e45",
+      "bytes": 4531
+    },
+    {
+      "member": "statsmodels/src/_complex_shim.h",
+      "sha256": "6ad697db2af01a5034892aa6deccb1259418a0fef988538d18ecaf5cd9d96559",
+      "bytes": 410
+    },
+    {
+      "member": "statsmodels/src/blas_lapack.pxd",
+      "sha256": "f7474d9b693a0e96de49cae78a0211861f2e1a8b27ee07a64cf02985cfab920c",
+      "bytes": 42477
+    },
+    {
+      "member": "statsmodels/src/capsule.h",
+      "sha256": "027f64e96db1d090a68b6d5bd95f94251484df9428c6c7dd4f7dd8d56f14716e",
+      "bytes": 381
+    },
+    {
+      "member": "statsmodels/src/math.pxd",
+      "sha256": "b95d4c2e724a6ab4a25655bae404ecd2ed00785066ed6d35194e0841a9c68011",
+      "bytes": 985
+    },
+    {
+      "member": "statsmodels/tsa/_innovations.c",
+      "sha256": "1104ccf2aa1a6d6df75a2f6fe7c584f222bf1de6230f2bf13d9ec721de79a6dd",
+      "bytes": 1108549
+    },
+    {
+      "member": "statsmodels/tsa/_innovations.pyx",
+      "sha256": "6813f76570127854902f6aad33e6c289dfc4a55f116a0dccd12c0104a75b100c",
+      "bytes": 5307
+    },
+    {
+      "member": "statsmodels/tsa/exponential_smoothing/_ets_smooth.c",
+      "sha256": "302f337086d122c93fb2d458ad04aeac3a579e9d4d9efb47221a307598101b95",
+      "bytes": 2014268
+    },
+    {
+      "member": "statsmodels/tsa/exponential_smoothing/_ets_smooth.pyx",
+      "sha256": "ca0de5ae1475e1cac2e07dbc6d81be97655acb6fe076bb81a7ddf009dbd23f56",
+      "bytes": 7547
+    },
+    {
+      "member": "statsmodels/tsa/holtwinters/_exponential_smoothers.c",
+      "sha256": "5c6f9e3c49d971ea9b6539baeed8416a0e5615616c4ed531631cc38a54225295",
+      "bytes": 1590871
+    },
+    {
+      "member": "statsmodels/tsa/holtwinters/_exponential_smoothers.pyx",
+      "sha256": "4c6be507f39712506981f5c25ad9be20d776bfe19b8405c1f17e2f7eaa4f6737",
+      "bytes": 12400
+    },
+    {
+      "member": "statsmodels/tsa/innovations/_arma_innovations.c",
+      "sha256": "98e01bfe5b47ca569cc802f6f4e26a5b248a337bdeaa63ea8c4148528d10d41e",
+      "bytes": 1784715
+    },
+    {
+      "member": "statsmodels/tsa/innovations/_arma_innovations.pyx",
+      "sha256": "50ba6e72abd2cdb654b1bb101c60521b00510f2bb20d4c175fa40a0121d9e240",
+      "bytes": 61597
+    },
+    {
+      "member": "statsmodels/tsa/innovations/_arma_innovations.pyx.in",
+      "sha256": "3a8bca7d3c6d33b640ca781c26d168eefb4a7c5488354d74127aa254d8a59578",
+      "bytes": 16432
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_hamilton_filter.c",
+      "sha256": "1cd12216a9114a5635418f7309dfcb1e19bf466b8b6e2e8be37261821d63c264",
+      "bytes": 1462485
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_hamilton_filter.pxd",
+      "sha256": "b680c79da506f1f355920af6519a5fdf6bcbbb261888989b0557d505bba51c47",
+      "bytes": 3363
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_hamilton_filter.pyx",
+      "sha256": "b8967ceb7032eb404e026e11911220ede66daf7ab4b006075e7cf9c69b82e889",
+      "bytes": 30576
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_hamilton_filter.pyx.in",
+      "sha256": "5edf7d453a3187fa01818b28ccfcacc50fe5a24bb4da8b1ace8729fe6b81e5ab",
+      "bytes": 8934
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_kim_smoother.c",
+      "sha256": "aeae9699f16acd30d3d8231e0a9789290357ee18e59c5908ed971869e74365c4",
+      "bytes": 1372460
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_kim_smoother.pxd",
+      "sha256": "3c9ae006900555ad94263f0fff3cce05304041ee5e6dd5d538ce0c9d04a1ea3b",
+      "bytes": 3747
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_kim_smoother.pyx",
+      "sha256": "fd82b68c5e699ecb2f8165dea0b0114a7c00a23a72eff5513e0bcf9bde2c09b8",
+      "bytes": 19037
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_kim_smoother.pyx.in",
+      "sha256": "dbbfaa733c18102baa930701e17674c64ede232481d6d923a9177203fda50404",
+      "bytes": 5807
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.c",
+      "sha256": "b298795acba0de86e9d144e282c47ccb1994cfa5681cfdc2fdd3d31246e8ff8d",
+      "bytes": 2637429
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.pxd",
+      "sha256": "751cb6027682fe792738feed1171e1a28f59658b5d549eb6776a059f2df19681",
+      "bytes": 4426
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.pyx",
+      "sha256": "e03fc97f0848a4e02e7dbe935981b891c8bf98965164f2beb5dc6accb6d022d7",
+      "bytes": 73239
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.pyx.in",
+      "sha256": "1ba499a05446a64f7ef3796e67a36f311430198281f4fa30bdab81a621a1a4b5",
+      "bytes": 20077
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_conventional.c",
+      "sha256": "8740e432074937d229bc5556932e944b20783210c30b18173f9e70cd7ad363dc",
+      "bytes": 1526629
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_conventional.pxd",
+      "sha256": "f28c3de906196f6497e25bdc0085635e039a845ffbb5ae7289df0c62196cbed1",
+      "bytes": 4568
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_conventional.pyx",
+      "sha256": "a9d7cf640e27b38a0e9796a4d80a2999516da253d8d390f79ac78fdd81a61559",
+      "bytes": 64457
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_conventional.pyx.in",
+      "sha256": "c0eb5d4c700e64cbca379a1780efaa9aa503840b738853ebfed1806f67a9d3e9",
+      "bytes": 18321
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_inversions.c",
+      "sha256": "ac895e4f355fa6a29ae00bcc89bd6ac567ac45a2ad64da4889b1930faab80b53",
+      "bytes": 1625277
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_inversions.pxd",
+      "sha256": "2ebd5213bf616dff0e2d584d098c148e6977e14234d457c5037eec07197fed7e",
+      "bytes": 3709
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_inversions.pyx",
+      "sha256": "a078b6c37f49258cc88b5a861ab9562bad1356432af7a19e54b26acf4415f9cf",
+      "bytes": 68680
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_inversions.pyx.in",
+      "sha256": "c7dc32c0e7781513ba7372ca8d5f3d3812c3b2429966f74d82bdd3e569823bc5",
+      "bytes": 18742
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate.c",
+      "sha256": "728d5995fa7b80cf0fe4349a2d9abb229ac7605f625cc79ade807a4480fb33cb",
+      "bytes": 1803262
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate.pxd",
+      "sha256": "36f5de43a084783241ffe6cedc2dc931f3f57ea08ec2839e9ebc88c32ece8662",
+      "bytes": 7006
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate.pyx",
+      "sha256": "ef5b607c65eb4611eef16203cec6bd06d3054994f54f434f3f5ededc6f2bface",
+      "bytes": 93764
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate.pyx.in",
+      "sha256": "140816f5451c9f0d3774c8401102d8c07bc3a11985567446209973ebdee9813e",
+      "bytes": 27243
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.c",
+      "sha256": "4bbbd23a93053370dd512cfc4ea78f61e83d963a26b6b226b0003b924cae7912",
+      "bytes": 1438967
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.pxd",
+      "sha256": "77608c333d7b00cf9c03c77a200076462f9f6faee544079a70b156c95e2378a9",
+      "bytes": 3241
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.pyx",
+      "sha256": "736fed1d1e2fee251c78d04c97f702bfbcd4f16da7d0a8c8c4d86b6317addc83",
+      "bytes": 46917
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.pyx.in",
+      "sha256": "8d3525d62ef0f2148b19eef49ac8d004fb97b551393d67958b2e90228c4d7f55",
+      "bytes": 14152
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_initialization.c",
+      "sha256": "d7684f75e74ea13c0bb9d520255e4ad18e983fefbbf7c98e565bc5cb0a9e2528",
+      "bytes": 2015387
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_initialization.pxd",
+      "sha256": "4825d18ab4b13d7049a8f27fe6cc599ad7c6908e40ba132958fd483a2281770c",
+      "bytes": 6914
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_initialization.pyx",
+      "sha256": "4a220f0389d16a0e48404bde525f08cea0e70c1d82bd73b8212c2689385ab40c",
+      "bytes": 37347
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_initialization.pyx.in",
+      "sha256": "a65374cae7e69137c649ac1130aedf33a539ba8dfd224f3f21b884955002e52e",
+      "bytes": 10777
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_filter.c",
+      "sha256": "8b7321685924250609dec6cb299f2c94830019b8fe1cc465d85457ce33b8db68",
+      "bytes": 4989760
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_filter.pxd",
+      "sha256": "293f91c66034992e4caea8b2994c2b07cea1c6262c2f98ebe83190f34810c09e",
+      "bytes": 24698
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_filter.pyx",
+      "sha256": "3ae22953b95bcd81a84f04b761ec4dce683434657e50e90764b5f17f8c987b8e",
+      "bytes": 242071
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_filter.pyx.in",
+      "sha256": "aa6874b9289ea05f0104bcae53dae56eeee525b60bb5c857521bc2419a78e2ae",
+      "bytes": 64777
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_smoother.c",
+      "sha256": "5b500c025629f0ea0cca0a25ebebaabf124b27a7d221e43c1601099a19fc3aeb",
+      "bytes": 3344645
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_smoother.pxd",
+      "sha256": "6c73d378c9777d17b9f92124be06d289fd5b96fd23fa2344b2844660eedb529a",
+      "bytes": 19013
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_smoother.pyx",
+      "sha256": "7f5814a1c54515bf788f88a053d601531062038bc519848ad7f38f0404f69bca",
+      "bytes": 149205
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_smoother.pyx.in",
+      "sha256": "384bcbcd0f195f0ecfd5e786f0d2a31e28f4ee59a666647b20b8e71327cc397a",
+      "bytes": 39460
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_representation.c",
+      "sha256": "88a0fe96449a3550d419d9f7efd0174109ec2a5a231e12461a7e86d80c323cfe",
+      "bytes": 4310113
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_representation.pxd",
+      "sha256": "5bde8a72f619b6cfc25471645b9810253a578bdde7d5eb329ce19788df65117c",
+      "bytes": 15158
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_representation.pyx",
+      "sha256": "be14470cf6ac8fe457e67463858271ed0b5207a62b08c836adc3047cae591982",
+      "bytes": 190817
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_representation.pyx.in",
+      "sha256": "2c0549b4622cdae231c37e31fdb1bef8c022c29f8b668ee2c7ceaac0aa929454",
+      "bytes": 49429
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_simulation_smoother.c",
+      "sha256": "4143117b92c2b920928abb96a18452ff9ad960b45712497f36f4e7b52271d17f",
+      "bytes": 3647425
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_simulation_smoother.pxd",
+      "sha256": "4664b9dd091e6dd7ae46d53c75897ae4c98093a85fb09aa3961e4a16ee55271f",
+      "bytes": 13852
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_simulation_smoother.pyx",
+      "sha256": "897dc17886b721dc11da5cbbced7bc55a7cc79d2195820ae2224547a28ba2632",
+      "bytes": 128816
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_simulation_smoother.pyx.in",
+      "sha256": "2b186ef2071076e1fbb430b0929527a207650b10895206c0708eb5789680f129",
+      "bytes": 34099
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_alternative.c",
+      "sha256": "0fb6082af8c48d5cc3adca659e76f71f07e04640bea834d689f590687bcb726e",
+      "bytes": 1464731
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_alternative.pxd",
+      "sha256": "6aed201124b0ec3f0adbb38ce4e99d7e06a6853cfa9ce48701eb97876cedfe69",
+      "bytes": 2532
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_alternative.pyx",
+      "sha256": "daf939b9c5d9ee62cd64bd9ea7f35e6104b1d1973e14710b5877d83ace0bb592",
+      "bytes": 52960
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_alternative.pyx.in",
+      "sha256": "66f3c361bf97b3b8302ebd4c45ffe6020088002298c7d32e3088ab18fe9ebf81",
+      "bytes": 14616
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_classical.c",
+      "sha256": "b3eb834a27b80ae6c291a494cc96921af6d8728f1c9adc11f8f826bbe628f787",
+      "bytes": 1447668
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_classical.pxd",
+      "sha256": "ec321efb979a56158b60306ee61be773f5bc8dfe5cded5ff2ff37c7fa00e502b",
+      "bytes": 2060
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_classical.pyx",
+      "sha256": "4504cb0c90aa7ae89d97392fb252c5457f1f1e93d7adf79d0f6c4405feee266f",
+      "bytes": 35106
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_classical.pyx.in",
+      "sha256": "87bfdf8b71b6b249fbacb99afc29b62086b2bbad2bc449ac7ce0a2eda0cfb6d3",
+      "bytes": 11310
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_conventional.c",
+      "sha256": "7acf5bb8a286a1731fed6c0ed9955a50729684e46a336b8d11ae11a2b8ad47ab",
+      "bytes": 1506961
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_conventional.pxd",
+      "sha256": "97f6d9d864058a811c43e619f0ec852ab771685d98651fc36e02ad70b084ebb3",
+      "bytes": 4004
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_conventional.pyx",
+      "sha256": "c32207bea8de5e6e0b2cb4b554e58b6a3f104aee84e51535e512469b2f1255c2",
+      "bytes": 74272
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_conventional.pyx.in",
+      "sha256": "2e06303ed3efd4f4a9f635f892526eec58966335f9e3c8d77100a74533e7314f",
+      "bytes": 21420
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate.c",
+      "sha256": "9529c9e2c60ac42bf7a0a054d2ae39cc0215f46eee2e77199ee0bc78ea920d89",
+      "bytes": 1547853
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate.pxd",
+      "sha256": "bfad764d66b45b5dae00130f85857387212b8d6faf9262eed0fd01835e0d27e9",
+      "bytes": 2100
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate.pyx",
+      "sha256": "f97b6f7dc832736c68291b2d778bff69c586fb8851df437e08580e9b08c7324e",
+      "bytes": 92221
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate.pyx.in",
+      "sha256": "de1a52d94298bc3ccd54382c992b8f789ca7bb4429928ffbaaf31033a2ec74de",
+      "bytes": 26769
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.c",
+      "sha256": "4bb11cb8cea3a639d7d7a7ae772c13881dfb63ce32ecb463c5c9a948ec39fd4d",
+      "bytes": 1850669
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pxd",
+      "sha256": "174985247bdeae6b2bbb3a7c4acea32891487de88ed58812f87fb121f60ea4fa",
+      "bytes": 3124
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pyx",
+      "sha256": "1cc27e193479753fb50263e8f78caa12eeb02a56e17ac76627a72adb99c49010",
+      "bytes": 144424
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pyx.in",
+      "sha256": "9448e2662db36754604134cff174e3f6f75df1ed30a1997e546282f2e9e7ddf1",
+      "bytes": 40065
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_tools.c",
+      "sha256": "161c0668b58b658e06b86f71f00794ec47adf43b3967dc6bb910b5e7905cfbaf",
+      "bytes": 3564050
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_tools.pxd",
+      "sha256": "cfac3ae263bdc8b2f370b73123164381d0ceb5e30b07a46a3e1e1436e876fd49",
+      "bytes": 6613
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_tools.pyx",
+      "sha256": "0311e13e5d599fbde7eb72e3eed3fac80e2ce6ef9b15eae86b975c816aa1686a",
+      "bytes": 217339
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_tools.pyx.in",
+      "sha256": "08207618066a7c1f40964c0c46c853eb9c29e0238ec43818823796796d8f987a",
+      "bytes": 60210
+    },
+    {
+      "member": "statsmodels/tsa/stl/_stl.c",
+      "sha256": "5afcdd83f82347a51cc6e5e7d53f194b7b67b5c1f0f54992f042b1a92949c8f7",
+      "bytes": 1324999
+    },
+    {
+      "member": "statsmodels/tsa/stl/_stl.pyx",
+      "sha256": "9b24f6fc0aff80bae0b93712853cc1499b99c5c0722be84c387ad0c3b4088c15",
+      "bytes": 24525
+    }
+  ],
+  "remaining_gaps": [
+    "No contemporaneous compiler dependency file or complete build-image attestation binds every selected header, compiler runtime and conditional source to these exact wheel bytes.",
+    "The assembled release's third-party notice delivery needs separate verification; this source ledger does not certify obligations were fulfilled.",
+    "Exact NumPy/SciPy build-header and Cython declaration versions, plus conditional _complex_shim.h paths and any generated-source patches, remain unbound to the historical wheel compilation."
+  ],
+  "generated_translation_units": [
+    {
+      "member": "statsmodels/nonparametric/_smoothers_lowess.c",
+      "sha256": "03f95c998c349d15e2af106dd5794cf663c017dd95c3f2b1aa05e84afd61fe18",
+      "bytes": 1367913,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.nonparametric._smoothers_lowess",
+        "sources": [
+          "statsmodels/nonparametric/_smoothers_lowess.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/nonparametric/linbin.c",
+      "sha256": "8f653f5b6f7f05b583db930dd5f3fa74eaaf7b8871aabfee05ae05ff24fa2dd6",
+      "bytes": 499228,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.nonparametric.linbin",
+        "sources": [
+          "statsmodels/nonparametric/linbin.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/robust/_qn.c",
+      "sha256": "4efc58c771e9356215de26af8e291b1c97cb599ea6c7bba2fb997685994a5388",
+      "bytes": 1121247,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.robust._qn",
+        "sources": [
+          "statsmodels/robust/_qn.pyx"
+        ],
+        "depends_basenames": []
+      }
+    },
+    {
+      "member": "statsmodels/tsa/_innovations.c",
+      "sha256": "1104ccf2aa1a6d6df75a2f6fe7c584f222bf1de6230f2bf13d9ec721de79a6dd",
+      "bytes": 1108549,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa._innovations",
+        "sources": [
+          "statsmodels/tsa/_innovations.pyx"
+        ],
+        "depends_basenames": []
+      }
+    },
+    {
+      "member": "statsmodels/tsa/exponential_smoothing/_ets_smooth.c",
+      "sha256": "302f337086d122c93fb2d458ad04aeac3a579e9d4d9efb47221a307598101b95",
+      "bytes": 2014268,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.exponential_smoothing._ets_smooth",
+        "sources": [
+          "statsmodels/tsa/exponential_smoothing/_ets_smooth.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/holtwinters/_exponential_smoothers.c",
+      "sha256": "5c6f9e3c49d971ea9b6539baeed8416a0e5615616c4ed531631cc38a54225295",
+      "bytes": 1590871,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.holtwinters._exponential_smoothers",
+        "sources": [
+          "statsmodels/tsa/holtwinters/_exponential_smoothers.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/innovations/_arma_innovations.c",
+      "sha256": "98e01bfe5b47ca569cc802f6f4e26a5b248a337bdeaa63ea8c4148528d10d41e",
+      "bytes": 1784715,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.innovations._arma_innovations",
+        "sources": [
+          "statsmodels/tsa/innovations/_arma_innovations.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_hamilton_filter.c",
+      "sha256": "1cd12216a9114a5635418f7309dfcb1e19bf466b8b6e2e8be37261821d63c264",
+      "bytes": 1462485,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.regime_switching._hamilton_filter",
+        "sources": [
+          "statsmodels/tsa/regime_switching/_hamilton_filter.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/regime_switching/_kim_smoother.c",
+      "sha256": "aeae9699f16acd30d3d8231e0a9789290357ee18e59c5908ed971869e74365c4",
+      "bytes": 1372460,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.regime_switching._kim_smoother",
+        "sources": [
+          "statsmodels/tsa/regime_switching/_kim_smoother.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_cfa_simulation_smoother.c",
+      "sha256": "b298795acba0de86e9d144e282c47ccb1994cfa5681cfdc2fdd3d31246e8ff8d",
+      "bytes": 2637429,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._cfa_simulation_smoother",
+        "sources": [
+          "statsmodels/tsa/statespace/_cfa_simulation_smoother.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_conventional.c",
+      "sha256": "8740e432074937d229bc5556932e944b20783210c30b18173f9e70cd7ad363dc",
+      "bytes": 1526629,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._filters._conventional",
+        "sources": [
+          "statsmodels/tsa/statespace/_filters/_conventional.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_inversions.c",
+      "sha256": "ac895e4f355fa6a29ae00bcc89bd6ac567ac45a2ad64da4889b1930faab80b53",
+      "bytes": 1625277,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._filters._inversions",
+        "sources": [
+          "statsmodels/tsa/statespace/_filters/_inversions.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate.c",
+      "sha256": "728d5995fa7b80cf0fe4349a2d9abb229ac7605f625cc79ade807a4480fb33cb",
+      "bytes": 1803262,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._filters._univariate",
+        "sources": [
+          "statsmodels/tsa/statespace/_filters/_univariate.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_filters/_univariate_diffuse.c",
+      "sha256": "4bbbd23a93053370dd512cfc4ea78f61e83d963a26b6b226b0003b924cae7912",
+      "bytes": 1438967,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._filters._univariate_diffuse",
+        "sources": [
+          "statsmodels/tsa/statespace/_filters/_univariate_diffuse.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_initialization.c",
+      "sha256": "d7684f75e74ea13c0bb9d520255e4ad18e983fefbbf7c98e565bc5cb0a9e2528",
+      "bytes": 2015387,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._initialization",
+        "sources": [
+          "statsmodels/tsa/statespace/_initialization.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_filter.c",
+      "sha256": "8b7321685924250609dec6cb299f2c94830019b8fe1cc465d85457ce33b8db68",
+      "bytes": 4989760,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._kalman_filter",
+        "sources": [
+          "statsmodels/tsa/statespace/_kalman_filter.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_kalman_smoother.c",
+      "sha256": "5b500c025629f0ea0cca0a25ebebaabf124b27a7d221e43c1601099a19fc3aeb",
+      "bytes": 3344645,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._kalman_smoother",
+        "sources": [
+          "statsmodels/tsa/statespace/_kalman_smoother.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_representation.c",
+      "sha256": "88a0fe96449a3550d419d9f7efd0174109ec2a5a231e12461a7e86d80c323cfe",
+      "bytes": 4310113,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._representation",
+        "sources": [
+          "statsmodels/tsa/statespace/_representation.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_simulation_smoother.c",
+      "sha256": "4143117b92c2b920928abb96a18452ff9ad960b45712497f36f4e7b52271d17f",
+      "bytes": 3647425,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._simulation_smoother",
+        "sources": [
+          "statsmodels/tsa/statespace/_simulation_smoother.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_alternative.c",
+      "sha256": "0fb6082af8c48d5cc3adca659e76f71f07e04640bea834d689f590687bcb726e",
+      "bytes": 1464731,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._smoothers._alternative",
+        "sources": [
+          "statsmodels/tsa/statespace/_smoothers/_alternative.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_classical.c",
+      "sha256": "b3eb834a27b80ae6c291a494cc96921af6d8728f1c9adc11f8f826bbe628f787",
+      "bytes": 1447668,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._smoothers._classical",
+        "sources": [
+          "statsmodels/tsa/statespace/_smoothers/_classical.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_conventional.c",
+      "sha256": "7acf5bb8a286a1731fed6c0ed9955a50729684e46a336b8d11ae11a2b8ad47ab",
+      "bytes": 1506961,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._smoothers._conventional",
+        "sources": [
+          "statsmodels/tsa/statespace/_smoothers/_conventional.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate.c",
+      "sha256": "9529c9e2c60ac42bf7a0a054d2ae39cc0215f46eee2e77199ee0bc78ea920d89",
+      "bytes": 1547853,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._smoothers._univariate",
+        "sources": [
+          "statsmodels/tsa/statespace/_smoothers/_univariate.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.c",
+      "sha256": "4bb11cb8cea3a639d7d7a7ae772c13881dfb63ce32ecb463c5c9a948ec39fd4d",
+      "bytes": 1850669,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._smoothers._univariate_diffuse",
+        "sources": [
+          "statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/statespace/_tools.c",
+      "sha256": "161c0668b58b658e06b86f71f00794ec47adf43b3967dc6bb910b5e7905cfbaf",
+      "bytes": 3564050,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.statespace._tools",
+        "sources": [
+          "statsmodels/tsa/statespace/_tools.pyx"
+        ],
+        "depends_basenames": [
+          "arrayobject.h",
+          "arrayscalars.h",
+          "ndarrayobject.h",
+          "ndarraytypes.h",
+          "ufuncobject.h",
+          "_complex_shim.h"
+        ]
+      }
+    },
+    {
+      "member": "statsmodels/tsa/stl/_stl.c",
+      "sha256": "5afcdd83f82347a51cc6e5e7d53f194b7b67b5c1f0f54992f042b1a92949c8f7",
+      "bytes": 1324999,
+      "generator_version": "3.2.2",
+      "declared_metadata": {
+        "module_name": "statsmodels.tsa.stl._stl",
+        "sources": [
+          "statsmodels/tsa/stl/_stl.pyx"
+        ],
+        "depends_basenames": []
+      }
+    }
+  ],
+  "source_selection_scope": "Explicit recipe/notices plus compiled-language sources and templates under the package's native source subtree; archive-wide membership checked independent of gitignore. This is not a complete compiler depfile.",
+  "consumed_evidence": [
+    {
+      "path": "cython322-source/cython-3.2.2.tar.gz",
+      "sha256": "c3add3d483acc73129a61d105389344d792c17e7c1cee24863f16416bd071634"
+    },
+    {
+      "path": "cython322-source/receipt.json",
+      "sha256": "b8ca74d312b17dca4a30073183b397787c5b1c04b8d7e3b9bb87ce7056a90f79"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/COPYING.txt",
+      "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/AsyncGen.c",
+      "sha256": "306e0b375e28cf2ab726bb80d4077c23d6678e5012c4eda4c1fbc74dc0075ee5"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Buffer.c",
+      "sha256": "4dc278792c62d4dc43e75347d8610af9d5e05dd99514841c1d2ab6d9acdf0765"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Builtins.c",
+      "sha256": "efa9fd9431b30dedfb72c903a23058497a3368f4efcbd012fd315d9bf163e7a5"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/CMath.c",
+      "sha256": "acfe8ee6edb71326c31a29910877f2f164e9cb184fbb91b517a92c126ae02a74"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/CommonStructures.c",
+      "sha256": "7173ab150bf40cff105f6085e2eff63b69455b8d560b79d337048a455b7707b3"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Complex.c",
+      "sha256": "9f1c6dc5993be329063e8561907b580272132d62ca60d1c14acf0d1049917f7f"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Coroutine.c",
+      "sha256": "9a7375cdd203e38267fb4a85e41c35ed0039825a16a4ef094e3885ee0833b85f"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/CppSupport.cpp",
+      "sha256": "bd1d46f2aa9dc8b593938aae2b3e6fe99d6cc8832b7cf95d07d2336f0918c43a"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/CythonFunction.c",
+      "sha256": "0420221e36225415a296ce24efbe9ae14bc16839ae13b39238593280f5cfb591"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Dataclasses.c",
+      "sha256": "7826bd2471e0e9b8fe5922b0d714c38dace08665c090c77d2794e710b35354e2"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Embed.c",
+      "sha256": "3f8247692c2d8fad614551604012b2b7715a3498818c97be6ac2edb05b5ec46b"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Exceptions.c",
+      "sha256": "115f13219682750368ec23c6a3a2cf4180d81356b4ea5d883b0129e8f2072e7b"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/ExtensionTypes.c",
+      "sha256": "977ff7c0d5819dc47e25c696994a9edcc139ebe3f0c4d10ca39ad3a3b221dae8"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/FunctionArguments.c",
+      "sha256": "1ef11f00076bbc10f16c09a22bf1d9e05d88157b3ec560bebbedbc830434e9f0"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/ImportExport.c",
+      "sha256": "fe14b353ac8cbfc1516c3a308a4f1301122154763d99d87f9f2dabe45a3fc9db"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/MemoryView_C.c",
+      "sha256": "c85ad3311c8d204f8f08a8be3f3a9caf3c5f89e498e80684e84b2842f1ca71fe"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/ModuleSetupCode.c",
+      "sha256": "391f8d9ec76d215963ebf866215aae48b9ce17202a9b6700e51205d6865c423d"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/NumpyImportArray.c",
+      "sha256": "1b0a38f770c5f09c54c614d38c96087721c727d4c4c052aa0e62ac764fee3f2c"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/ObjectHandling.c",
+      "sha256": "14ebb6ecd38128d0fe90d82ade68023b0d7298496f4e65df51acde6a3ce7db5f"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Optimize.c",
+      "sha256": "00769996bf170a9e84d9038136550010885152894aa74532449c61ea38a5aa39"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Overflow.c",
+      "sha256": "f42f96233778938b920fb22b2d5209cfc7c430ad6316df544785918c395aad89"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Printing.c",
+      "sha256": "87717d7b20974acdbce18f036518af2ada0039cc798c860f78d14e483e7d7e87"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Profile.c",
+      "sha256": "24f82504709d9d3b721a3d092b33ed7cdd1d8c021ee8fe45540a8142de37459a"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/StringTools.c",
+      "sha256": "590a504c1592558a4d3d4b158f67173ff460c1c7f243f347f93ef47bae4de7d5"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/Synchronization.c",
+      "sha256": "077b09a66d94c0d1a48d621e30317c02a0a0b6db4048d20f4571ef03b9172ca1"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/TString.c",
+      "sha256": "50cde4834e28734aaae7872215977d5fa064d9a70ed53aaa668f3d52d16f6a84"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/TestUtilityLoader.c",
+      "sha256": "746cba6562f6901aad99463b905ef9504a31e6469d419fff06664ab1cc20d9a6"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/TypeConversion.c",
+      "sha256": "870a0c324d5b6c6101e6843517c6e223b25dcdd2023f98a012c5ae8cc434c10e"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/UFuncs_C.c",
+      "sha256": "c9ff5aa4ff4d4250e506b9639fa61762936bc1be482e3c54b7de96cf3d9ae8b3"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/Cython/Utility/arrayarray.h",
+      "sha256": "8635f26b7b3e1a837898a653294972a8f7d3dedcdfd0689a9ec9d2914716864d"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/LICENSE.txt",
+      "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+    },
+    {
+      "path": "cython322-source/source/cython-3.2.2/docs/examples/tutorial/clibraries/c-algorithms/src/queue.h",
+      "sha256": "9c0bcde417b8f2e02d515da897176df7bf4787c04d48a244ec466efc53691423"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels-0.14.6.dist-info/METADATA",
+      "sha256": "cbf436009e40693a0e2811aa5c55808a37baa2dbb6871e6dbf47e55c2bca1336"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels-0.14.6.dist-info/RECORD",
+      "sha256": "a5dcd717de9861aa5a736ddf44805066d909c1249b5b79add442014e21f6eb9a"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels-0.14.6.dist-info/WHEEL",
+      "sha256": "5d2b66caf3caad798b3e613b6cba859dffad99bfa37360e97c48712659009c6b"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels-0.14.6.dist-info/licenses/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/nonparametric/_smoothers_lowess.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "77fa2992627d0d1d050233fec8dd091c3f0056cacce1c0ca97aa6d88eaccd79f"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/nonparametric/linbin.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "2591c2fbc5f508c386c12677bddab9b5828eac1d9df42ac4b88837460f734f54"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/robust/_qn.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "713fdafd2e429b4845eca60bd8284c150bd727d148098b846a232599d1e37b54"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/stats/libqsturng/LICENSE.txt",
+      "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/_innovations.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "34cefff2bb52f9d40cb6235c97652778a8713b8854a7c91fd34b1aeffa63c8c6"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/exponential_smoothing/_ets_smooth.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "72e8aeb1151cb8798a3e02db7bab6a368a239957eb4d3a15986b9afaf901ec5f"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/holtwinters/_exponential_smoothers.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "05c2a72cdbffec5ebad98386653dcfeb8b9be1b79de76c107ffb3c2955bfc32a"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/innovations/_arma_innovations.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "e9981769883cc424d717d96b4533f0b8bdd713ee2d4a1f4153864702f6d9f801"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/regime_switching/_hamilton_filter.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "7c4b9ebc3735e1b6f98c5d4c9b32f3364aa30697dcc37fcae48a54f758ddce1b"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/regime_switching/_kim_smoother.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "dbfdda7df3d6786a8567cf229cdb432ec9b3f4125e76cd8bb2357c0e30eca3e6"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_cfa_simulation_smoother.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "f89c0b5fddd001a6c700047e05a725dcb7150a258d060c3a5ce8b4ab360e2d95"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_filters/_conventional.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "6f44cc42b6e23e410f226947ffbaa70ebdfe11b4304c3333bfb5351880d59adb"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_filters/_inversions.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "a0d54142e8c4db2e47e481a812881866091c104e90cccb331331845b3b55f01a"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_filters/_univariate.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "131feec24b5b22f49d20ca0e21260038cd42d92ef8feca49465a0466875c3aff"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_filters/_univariate_diffuse.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "848242ebcfafc5b1cf2c8611ccafe12b29d87f814b7b68b5057156105eca1aab"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_initialization.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "ee68ee35def86502745c280db70dc786a673106ee5c3200316f6a7f267fb7218"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_kalman_filter.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "835f8566e0f11cb3002a9fd44f3373a0955358f08d75ebb33ad7044072b74320"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_kalman_smoother.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "317fd37aa526568b77502c03cbdcf80439eb8c4ce992e0c1dd2050aba97768eb"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_representation.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "0ceb1e926607a532ac4848b4257b9309b08eae13ad5359bac44b107dfa730f6b"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_simulation_smoother.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "573e3d01e2a03f78c215adf78dfbd2c7bf969f906235449b83b23b74692df7fe"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_smoothers/_alternative.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "ab4c159dc6ed52d73bb97c8ad4d07f7bbe46ea295fbfe4a1fb883b9f343d75d0"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_smoothers/_classical.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "25d2a47b88c97b9b092c44d482adebbab564a9d5352a38b57f1e75118b2d6177"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_smoothers/_conventional.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "9b6a13d271e06985552de25bd11d74580c60060c55672c115fb19901b8f910d9"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_smoothers/_univariate.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "1a4f51f232a111ef42d82ca119e90c48738f12a7e2bf16ac497327dcb2872732"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "a11200205451b5c54bc65ef8fe4fcb177a7705974d80b68943c18541c39285a0"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/statespace/_tools.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "c59cb18f94cc9e5f134e49cc66911ded3e28cb6f934cb3ced7d6868e1d615f7c"
+    },
+    {
+      "path": "statsmodels-retained/linux-aarch64-cp313/statsmodels/tsa/stl/_stl.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "477e1e35a0c708f049ab29cfa4866c08d316fee3cbcdd47111b25c74dda7401a"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels-0.14.6.dist-info/METADATA",
+      "sha256": "cbf436009e40693a0e2811aa5c55808a37baa2dbb6871e6dbf47e55c2bca1336"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels-0.14.6.dist-info/RECORD",
+      "sha256": "1a0747fa95b0a96de5ec605c0eba766170af66f4cc4f56dc2c881d1d1446b8bf"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels-0.14.6.dist-info/WHEEL",
+      "sha256": "a2a1890a91bad456499afc99dc2ff4682bfeda675f718f5eddf5efc9436659f3"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels-0.14.6.dist-info/licenses/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/nonparametric/_smoothers_lowess.cpython-313-darwin.so",
+      "sha256": "2d5db63751e5f2a94ae10fa632bf1c3d70a0c3c6e6dd07900597ac564fa6a547"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/nonparametric/linbin.cpython-313-darwin.so",
+      "sha256": "8041b068a03ea1e897e6ba8759313968ffb5a2c1cdb486a6062d070c990f671f"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/robust/_qn.cpython-313-darwin.so",
+      "sha256": "f5949b9ae41a4f32d2c79e9735f3a7f59fb31bf116cf2d51d18727f15d0e93f4"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/stats/libqsturng/LICENSE.txt",
+      "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/_innovations.cpython-313-darwin.so",
+      "sha256": "1d3e296bb249114b842cb08e522dd898a80f55de26c96bbb5631262dbbf9f4a1"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/exponential_smoothing/_ets_smooth.cpython-313-darwin.so",
+      "sha256": "ecc2ac1db1e95a75b0f41c8b73c0ddd3267ef0a761e415d138847895eb69bd0e"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/holtwinters/_exponential_smoothers.cpython-313-darwin.so",
+      "sha256": "d96a0b3b0a254acf2f2dbf0aa22f4472f8b4b609713f96403af0fc8af8c244d7"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/innovations/_arma_innovations.cpython-313-darwin.so",
+      "sha256": "110e59851cca52ec1ec55fd5f8e88e95ad728c3fd8e8d0728db51a59ac619c05"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/regime_switching/_hamilton_filter.cpython-313-darwin.so",
+      "sha256": "b25622f9c9ee40b1baeabf8fe9a4ef7c357e5ea7f8106149c8a45dc245f0986e"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/regime_switching/_kim_smoother.cpython-313-darwin.so",
+      "sha256": "fce49926c4b8de3411a9635524090fac35c2ebe1ba67c1cdb99b9d2819299dbb"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_cfa_simulation_smoother.cpython-313-darwin.so",
+      "sha256": "c24f56684e3f59b4fa8b111ca023a758d01b3963c6f76093e36e76a1628735ce"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_filters/_conventional.cpython-313-darwin.so",
+      "sha256": "da618aaab83a428fccbf8d7c8c7a9d6845d3aa2c0dc3f4e897eec0f17df59eb5"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_filters/_inversions.cpython-313-darwin.so",
+      "sha256": "cef915dd67240d1e66ddb7d830aabc420318c9ed1c527fcdbfdddfd6e474e37e"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_filters/_univariate.cpython-313-darwin.so",
+      "sha256": "c7dc8233d223e3e7623c7ac3196495406e7d2888c3322922c672f4cad4c710d1"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_filters/_univariate_diffuse.cpython-313-darwin.so",
+      "sha256": "0edc1d9dd3f22b05feb68119f65d8e73e8ef9d65b69e249cbb4a00dd4f56b027"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_initialization.cpython-313-darwin.so",
+      "sha256": "fe625c72ee0eec80b3da51aad52c0800c2f476892303298a91e4a2340a8ca5bf"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_kalman_filter.cpython-313-darwin.so",
+      "sha256": "abb7b6d13eeb8dae8d600d0b1a83af0baf5e644e0e813db7eb17aa2748f6c063"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_kalman_smoother.cpython-313-darwin.so",
+      "sha256": "95ee8bd6906b40ed01d72e2bfe0a6380f0d8b0df37046ad732a6f17bd787a763"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_representation.cpython-313-darwin.so",
+      "sha256": "a60b4e157320a852a34f2adb9e7243b3af1a30c78729d432e3cca7114824029d"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_simulation_smoother.cpython-313-darwin.so",
+      "sha256": "da70c8d1f975134064dfb639b963fe4bf948eef395dfa13d4bbd98557b69a9f3"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_smoothers/_alternative.cpython-313-darwin.so",
+      "sha256": "2197ceb18f567c8a71071fcbaef2913885ae27341f5424b2c35813ee576a0750"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_smoothers/_classical.cpython-313-darwin.so",
+      "sha256": "028d61eb665567ab70d2d4a9616a9508ba73e347fb5f4108a90666a9658d276f"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_smoothers/_conventional.cpython-313-darwin.so",
+      "sha256": "5cb9a788ea51a1bf63eb36b88941a89e2dcb65f870ca088af24757a04091f358"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_smoothers/_univariate.cpython-313-darwin.so",
+      "sha256": "c49cd9235eed3bfa2c4ebea61339768c9a61786d6955271026f94f6822f6a50d"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.cpython-313-darwin.so",
+      "sha256": "35aa7e4e342508f53075a9396cb7f1b51451fe1b61ba68d59364934edea9a57a"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/statespace/_tools.cpython-313-darwin.so",
+      "sha256": "df7eed73a48ab017be828d96e54faae8a523d01dd9ce2f2f94117d4526c9c26f"
+    },
+    {
+      "path": "statsmodels-retained/macos-arm64-cp313/statsmodels/tsa/stl/_stl.cpython-313-darwin.so",
+      "sha256": "9cb1fb9f80d25033cc03a2ac3e338d16d241be6e9d9be1ef0490a693cd9a0db4"
+    },
+    {
+      "path": "statsmodels-retained/receipt.json",
+      "sha256": "12bdc38c9e374b52e67ee2ab41ec390c63bfc471e833385643827a1c5c31ed5a"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/.github/workflows/backport.yml",
+      "sha256": "8d9dcdf1ba0793d1d0d10d31f226738152d95e2cbcaca045a5341508c07ffee9"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/.github/workflows/codeql.yml",
+      "sha256": "51b5bdd3c0a3ae0aba6013d6c1b018e23cc19a8da8c5491915671473ea318f86"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/.github/workflows/emscripten.yml",
+      "sha256": "f8ffe0c027560568d57c3f6638f8242f41335db8d8c9a693d2d2310e19a89651"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/.github/workflows/generate-documentation.yml",
+      "sha256": "6e958fe90ec9d5ba65c8cbb17c1a242281ed09c06c7e19926ef5d497e5c9b4c0"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/COPYRIGHTS.txt",
+      "sha256": "efa0f3b831b98126fdb3fb525f1c02b116d9389182fe809b9c17775972ba100d"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/lint.sh",
+      "sha256": "820f4c2d9358a913f224dce60c1719e137fbd8c414cfd2f07d327ccdaf382d42"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/pyproject.toml",
+      "sha256": "780ccea9bd204c24d99cd9dc6790a7f2321406b25a65618b314d6b5a354fee57"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/setup.cfg",
+      "sha256": "54e1317c193a682a6577dde8cd2630e2cdfa5b3254ee8edec080c74bd0c8e8a8"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/setup.py",
+      "sha256": "095ed8d6e33ac1e0a84987699902e95b07a34005296a0e5f3c93a6cd7bf14a78"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/LICENSE.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/multivariate/factor_rotation/COPYRIGHTS.txt",
+      "sha256": "3a6140b7a396424bc2986c1c8fec1392c1ce4a1ec5b03d4ef9a52d7b0cf2b5fa"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/multivariate/factor_rotation/LICENSE.txt",
+      "sha256": "bc23682d762c5fba500092f63efede0ccf6c5935633d6ec1e73d8031436c404b"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/nonparametric/_smoothers_lowess.c",
+      "sha256": "03f95c998c349d15e2af106dd5794cf663c017dd95c3f2b1aa05e84afd61fe18"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/nonparametric/_smoothers_lowess.pyx",
+      "sha256": "997727c9ea174a3e2bbf9186ee79bdbcad39b564cfdc7e7e45649e60fcd4a674"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/nonparametric/linbin.c",
+      "sha256": "8f653f5b6f7f05b583db930dd5f3fa74eaaf7b8871aabfee05ae05ff24fa2dd6"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/nonparametric/linbin.pyx",
+      "sha256": "2d35e995ce8f0e9c9595accc491fdc54e41f97346bd18d5a0934ef3189403945"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/robust/_qn.c",
+      "sha256": "4efc58c771e9356215de26af8e291b1c97cb599ea6c7bba2fb997685994a5388"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/robust/_qn.pyx",
+      "sha256": "c0276bf58e6619e8ac21c85110afdeb4633eb7cc1e26a4bd5a680c13cd4d3e45"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/setup.cfg",
+      "sha256": "41177d1ceee6ff8aeab6fccdf1f3bc796550c8c01b51f3975578b5e395ce2207"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/src/_complex_shim.h",
+      "sha256": "6ad697db2af01a5034892aa6deccb1259418a0fef988538d18ecaf5cd9d96559"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/src/blas_lapack.pxd",
+      "sha256": "f7474d9b693a0e96de49cae78a0211861f2e1a8b27ee07a64cf02985cfab920c"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/src/capsule.h",
+      "sha256": "027f64e96db1d090a68b6d5bd95f94251484df9428c6c7dd4f7dd8d56f14716e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/src/math.pxd",
+      "sha256": "b95d4c2e724a6ab4a25655bae404ecd2ed00785066ed6d35194e0841a9c68011"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/stats/libqsturng/LICENSE.txt",
+      "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/_innovations.c",
+      "sha256": "1104ccf2aa1a6d6df75a2f6fe7c584f222bf1de6230f2bf13d9ec721de79a6dd"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/_innovations.pyx",
+      "sha256": "6813f76570127854902f6aad33e6c289dfc4a55f116a0dccd12c0104a75b100c"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/exponential_smoothing/_ets_smooth.c",
+      "sha256": "302f337086d122c93fb2d458ad04aeac3a579e9d4d9efb47221a307598101b95"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/exponential_smoothing/_ets_smooth.pyx",
+      "sha256": "ca0de5ae1475e1cac2e07dbc6d81be97655acb6fe076bb81a7ddf009dbd23f56"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/holtwinters/_exponential_smoothers.c",
+      "sha256": "5c6f9e3c49d971ea9b6539baeed8416a0e5615616c4ed531631cc38a54225295"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/holtwinters/_exponential_smoothers.pyx",
+      "sha256": "4c6be507f39712506981f5c25ad9be20d776bfe19b8405c1f17e2f7eaa4f6737"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/innovations/_arma_innovations.c",
+      "sha256": "98e01bfe5b47ca569cc802f6f4e26a5b248a337bdeaa63ea8c4148528d10d41e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/innovations/_arma_innovations.pyx",
+      "sha256": "50ba6e72abd2cdb654b1bb101c60521b00510f2bb20d4c175fa40a0121d9e240"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_hamilton_filter.c",
+      "sha256": "1cd12216a9114a5635418f7309dfcb1e19bf466b8b6e2e8be37261821d63c264"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_hamilton_filter.pxd",
+      "sha256": "b680c79da506f1f355920af6519a5fdf6bcbbb261888989b0557d505bba51c47"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_hamilton_filter.pyx",
+      "sha256": "b8967ceb7032eb404e026e11911220ede66daf7ab4b006075e7cf9c69b82e889"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_kim_smoother.c",
+      "sha256": "aeae9699f16acd30d3d8231e0a9789290357ee18e59c5908ed971869e74365c4"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_kim_smoother.pxd",
+      "sha256": "3c9ae006900555ad94263f0fff3cce05304041ee5e6dd5d538ce0c9d04a1ea3b"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/regime_switching/_kim_smoother.pyx",
+      "sha256": "fd82b68c5e699ecb2f8165dea0b0114a7c00a23a72eff5513e0bcf9bde2c09b8"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_cfa_simulation_smoother.c",
+      "sha256": "b298795acba0de86e9d144e282c47ccb1994cfa5681cfdc2fdd3d31246e8ff8d"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_cfa_simulation_smoother.pxd",
+      "sha256": "751cb6027682fe792738feed1171e1a28f59658b5d549eb6776a059f2df19681"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_cfa_simulation_smoother.pyx",
+      "sha256": "e03fc97f0848a4e02e7dbe935981b891c8bf98965164f2beb5dc6accb6d022d7"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_conventional.c",
+      "sha256": "8740e432074937d229bc5556932e944b20783210c30b18173f9e70cd7ad363dc"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_conventional.pxd",
+      "sha256": "f28c3de906196f6497e25bdc0085635e039a845ffbb5ae7289df0c62196cbed1"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_conventional.pyx",
+      "sha256": "a9d7cf640e27b38a0e9796a4d80a2999516da253d8d390f79ac78fdd81a61559"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_inversions.c",
+      "sha256": "ac895e4f355fa6a29ae00bcc89bd6ac567ac45a2ad64da4889b1930faab80b53"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_inversions.pxd",
+      "sha256": "2ebd5213bf616dff0e2d584d098c148e6977e14234d457c5037eec07197fed7e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_inversions.pyx",
+      "sha256": "a078b6c37f49258cc88b5a861ab9562bad1356432af7a19e54b26acf4415f9cf"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate.c",
+      "sha256": "728d5995fa7b80cf0fe4349a2d9abb229ac7605f625cc79ade807a4480fb33cb"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate.pxd",
+      "sha256": "36f5de43a084783241ffe6cedc2dc931f3f57ea08ec2839e9ebc88c32ece8662"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate.pyx",
+      "sha256": "ef5b607c65eb4611eef16203cec6bd06d3054994f54f434f3f5ededc6f2bface"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate_diffuse.c",
+      "sha256": "4bbbd23a93053370dd512cfc4ea78f61e83d963a26b6b226b0003b924cae7912"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate_diffuse.pxd",
+      "sha256": "77608c333d7b00cf9c03c77a200076462f9f6faee544079a70b156c95e2378a9"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_filters/_univariate_diffuse.pyx",
+      "sha256": "736fed1d1e2fee251c78d04c97f702bfbcd4f16da7d0a8c8c4d86b6317addc83"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_initialization.c",
+      "sha256": "d7684f75e74ea13c0bb9d520255e4ad18e983fefbbf7c98e565bc5cb0a9e2528"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_initialization.pxd",
+      "sha256": "4825d18ab4b13d7049a8f27fe6cc599ad7c6908e40ba132958fd483a2281770c"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_initialization.pyx",
+      "sha256": "4a220f0389d16a0e48404bde525f08cea0e70c1d82bd73b8212c2689385ab40c"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_filter.c",
+      "sha256": "8b7321685924250609dec6cb299f2c94830019b8fe1cc465d85457ce33b8db68"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_filter.pxd",
+      "sha256": "293f91c66034992e4caea8b2994c2b07cea1c6262c2f98ebe83190f34810c09e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_filter.pyx",
+      "sha256": "3ae22953b95bcd81a84f04b761ec4dce683434657e50e90764b5f17f8c987b8e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_smoother.c",
+      "sha256": "5b500c025629f0ea0cca0a25ebebaabf124b27a7d221e43c1601099a19fc3aeb"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_smoother.pxd",
+      "sha256": "6c73d378c9777d17b9f92124be06d289fd5b96fd23fa2344b2844660eedb529a"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_kalman_smoother.pyx",
+      "sha256": "7f5814a1c54515bf788f88a053d601531062038bc519848ad7f38f0404f69bca"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_representation.c",
+      "sha256": "88a0fe96449a3550d419d9f7efd0174109ec2a5a231e12461a7e86d80c323cfe"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_representation.pxd",
+      "sha256": "5bde8a72f619b6cfc25471645b9810253a578bdde7d5eb329ce19788df65117c"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_representation.pyx",
+      "sha256": "be14470cf6ac8fe457e67463858271ed0b5207a62b08c836adc3047cae591982"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_simulation_smoother.c",
+      "sha256": "4143117b92c2b920928abb96a18452ff9ad960b45712497f36f4e7b52271d17f"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_simulation_smoother.pxd",
+      "sha256": "4664b9dd091e6dd7ae46d53c75897ae4c98093a85fb09aa3961e4a16ee55271f"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_simulation_smoother.pyx",
+      "sha256": "897dc17886b721dc11da5cbbced7bc55a7cc79d2195820ae2224547a28ba2632"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_alternative.c",
+      "sha256": "0fb6082af8c48d5cc3adca659e76f71f07e04640bea834d689f590687bcb726e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_alternative.pxd",
+      "sha256": "6aed201124b0ec3f0adbb38ce4e99d7e06a6853cfa9ce48701eb97876cedfe69"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_alternative.pyx",
+      "sha256": "daf939b9c5d9ee62cd64bd9ea7f35e6104b1d1973e14710b5877d83ace0bb592"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_classical.c",
+      "sha256": "b3eb834a27b80ae6c291a494cc96921af6d8728f1c9adc11f8f826bbe628f787"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_classical.pxd",
+      "sha256": "ec321efb979a56158b60306ee61be773f5bc8dfe5cded5ff2ff37c7fa00e502b"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_classical.pyx",
+      "sha256": "4504cb0c90aa7ae89d97392fb252c5457f1f1e93d7adf79d0f6c4405feee266f"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_conventional.c",
+      "sha256": "7acf5bb8a286a1731fed6c0ed9955a50729684e46a336b8d11ae11a2b8ad47ab"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_conventional.pxd",
+      "sha256": "97f6d9d864058a811c43e619f0ec852ab771685d98651fc36e02ad70b084ebb3"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_conventional.pyx",
+      "sha256": "c32207bea8de5e6e0b2cb4b554e58b6a3f104aee84e51535e512469b2f1255c2"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate.c",
+      "sha256": "9529c9e2c60ac42bf7a0a054d2ae39cc0215f46eee2e77199ee0bc78ea920d89"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate.pxd",
+      "sha256": "bfad764d66b45b5dae00130f85857387212b8d6faf9262eed0fd01835e0d27e9"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate.pyx",
+      "sha256": "f97b6f7dc832736c68291b2d778bff69c586fb8851df437e08580e9b08c7324e"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.c",
+      "sha256": "4bb11cb8cea3a639d7d7a7ae772c13881dfb63ce32ecb463c5c9a948ec39fd4d"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pxd",
+      "sha256": "174985247bdeae6b2bbb3a7c4acea32891487de88ed58812f87fb121f60ea4fa"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_smoothers/_univariate_diffuse.pyx",
+      "sha256": "1cc27e193479753fb50263e8f78caa12eeb02a56e17ac76627a72adb99c49010"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_tools.c",
+      "sha256": "161c0668b58b658e06b86f71f00794ec47adf43b3967dc6bb910b5e7905cfbaf"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_tools.pxd",
+      "sha256": "cfac3ae263bdc8b2f370b73123164381d0ceb5e30b07a46a3e1e1436e876fd49"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/_tools.pyx",
+      "sha256": "0311e13e5d599fbde7eb72e3eed3fac80e2ce6ef9b15eae86b975c816aa1686a"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/statespace/tests/results/frbny_nowcast/Nowcasting/LICENSE",
+      "sha256": "610025080241def4185316a180c93a3d2abdd7dd4dd47844b696638edd4070f0"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/stl/_stl.c",
+      "sha256": "5afcdd83f82347a51cc6e5e7d53f194b7b67b5c1f0f54992f042b1a92949c8f7"
+    },
+    {
+      "path": "statsmodels-retained/source/statsmodels-0.14.6/statsmodels/tsa/stl/_stl.pyx",
+      "sha256": "9b24f6fc0aff80bae0b93712853cc1499b99c5c0722be84c387ad0c3b4088c15"
+    },
+    {
+      "path": "statsmodels-tools-dwarf-linux/debug-line.txt",
+      "sha256": "0f3f61965597352ceda91a249b1b8ef56d92113b37280ab06260c8b56eab8978"
+    },
+    {
+      "path": "statsmodels-tools-dwarf-linux/receipt.json",
+      "sha256": "6955ca1f8322fe6ac20c8bf90a379bbfe7f46252fca26e3452e4ebfd0dd7220f"
+    }
+  ],
+  "generator_sha256": "7d7dd3b04d9d1c48135c26aa0a93bfda1fc90ce2432c80518dc7505208f6ba51",
+  "shared_evidence_helper_sha256": "3c23e34e819bff43e28b14326538c07cc21662ec5e1b96f6c4f79068d50121c1"
+}

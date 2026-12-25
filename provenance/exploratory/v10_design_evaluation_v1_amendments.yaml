@@ -1,0 +1,116 @@
+# Amendments to provenance/exploratory/v10_design_evaluation_v1.yaml, decided BEFORE the canary
+# (amendments.before_canary). The plan file itself is never edited. This file is pinned as
+# AMENDMENTS_SHA256 in src/microgrowagents/analysis/design_evaluation.py, and check c01 refuses a
+# run when the file and the pin disagree.
+#
+# Source: two independent read-only reviews of the implementation (plan conformance, and
+# correctness and safety; synthetic data only), together with the implementer's list of plan
+# ambiguities. Every item below resolves a contradiction or gap inside the frozen plan. None
+# changes an input, a metric definition, a baseline, a seed or a run-size setting.
+schema_version: 1
+plan: provenance/exploratory/v10_design_evaluation_v1.yaml
+plan_sha256: c0e5141bb491ebf403ba0a0cc3451d8a8dab32df6379884c4b7eeecd4e8c6c83
+decided: '2026-10-08'
+decided_before_canary: true
+
+amendments:
+  - id: A1
+    keys: [regeneration.gate, settings.membership_rtol]
+    amendment: >-
+      Pool membership is gated at the 1.0e-12 relative tolerance that regeneration.gate states.
+      settings.membership_rtol (1.0e-9) is not used for that gate. regeneration.json records both
+      values.
+    reason: >-
+      The plan gives two tolerances for one gate. The stricter one satisfies both, and exact
+      (round_trip) parsing makes every matrix row an exact pool member.
+  - id: A2
+    keys: [tests.input_guards]
+    amendment: >-
+      The rule that two runs with the same seeds write byte-identical TSVs excludes the
+      wall_seconds column of seed_sweep/runs.tsv.
+    reason: >-
+      outputs.canary_files lists wall_seconds, a measured timing, as a column of runs.tsv. A
+      timing can never be byte-identical between runs.
+  - id: A3
+    keys: [percentiles.quantiles, percentiles.nonfinite]
+    amendment: >-
+      When a reference holds +inf, its median and 2.5% and 97.5% quantiles use limit values: an
+      infinite neighbour gives an infinite quantile, where numpy.quantile (method 'linear') gives
+      NaN. The run appends a deviation record for every table where this happens.
+    reason: >-
+      percentiles.nonfinite allows +inf references, but the prescribed numpy.quantile is undefined
+      for them.
+  - id: A4
+    keys: [checks.c08_layouts.round2, inputs.r2_per_well_590_layout.use]
+    amendment: >-
+      The equality of the round-2 culture wells with r2_per_well_590_layout is part of c08 but
+      never gates it. c08 passes or fails on the authoritative layout key (r2_well_assignment)
+      alone. An unequal or missing 590 nm table is logged in deviations.jsonl and recorded in
+      checks.json.
+    reason: >-
+      checks.c08_layouts.round2 lists the equality inside a stopping check, while the input's own
+      use key says it never stops the run.
+  - id: A5
+    keys: [outputs.write_rule, outputs.full_files, canary.failure]
+    amendment: >-
+      Before full or summarize creates its directory, the runner applies the cheap refusals: the
+      amendments half of c01, c02 and c03. A refusal there leaves no stage directory, so the
+      cause can be fixed and the stage rerun. If a full run stops after creating full/ (a later
+      gate, a crash, or the MGA_STRICT_FAILURES=1 stop of a degraded continuation), the operator
+      renames full/ to full_stopped_<n>/, appends an incident to deviations.jsonl naming the cause
+      and the rename, and reruns full. summarize reads only full/. The same applies to summary/.
+      An existing stage directory is never written into, even when empty.
+    reason: >-
+      The plan defines a new-attempt retry for the canary only. Under the never-overwrite rule, a
+      full run that stopped for a fixable reason would otherwise end the evaluation in that root.
+
+interpretations:   # literal readings of the plan, recorded before the canary; no plan text changes
+  - >-
+    baselines - n_drawn is the length of the draw-order prefix up to the 69th kept point;
+    n_generated, added, counts every point drawn.
+  - >-
+    percentiles - per-pair pearson_r has no stated direction and is descriptive (share_beaten NA);
+    "every scalar metric of b-e" includes the per-factor and per-pair values as well as the
+    summaries.
+  - >-
+    estimability - the SPV of a singular F'F is +inf (ordered worst), consistent with D-efficiency
+    0; in a singular set, each VIF is +inf for columns in the span of the others.
+  - >-
+    outputs - added columns: detail in metrics_scalar.tsv (the attaining factor, pair or term, the
+    nearest condition, the degenerate flag); n_generated in baseline tables; rank_r and Wilson
+    bounds in seed_sweep/percentiles.tsv, as percentiles.precision requires; vif_box_centred in
+    vif.tsv; NA for missing values.
+  - >-
+    seed sweep - designs.tsv and metrics.tsv include the s = 42 gate run; sweep percentiles use
+    settings.sweep_seeds only; runs.tsv also carries the gate row and, in full, the
+    matrix_20260129 informational row, distinguished by status.
+  - >-
+    c11 - the canary records a c11 failure (checks.json and a gate_failure record) and finishes, so
+    that canary.pass and the owner decision can be evaluated. report_degraded_operation() is
+    called only in the full run, as optimiser_typicality.reproduction_gate says. The owner's
+    decision to run without the sweep is an amendment record in deviations.jsonl with evidence
+    {decision: run_full_without_seed_sweep, canary_attempt: n} and decided_before_full_run true.
+  - >-
+    determinism.json - a failure to reproduce the canary's draws is recorded and logged as an
+    incident; it does not stop the run.
+  - >-
+    summarize - runs c01, c02 and (with --data-root) c03 before creating summary/; their results
+    go into summary.json.
+  - >-
+    inputs_manifest.json - written once at the root; a later stage whose observed hashes differ
+    logs a deviation instead of overwriting it.
+  - >-
+    tests - the real-matrix reader test runs wherever the pinned inputs exist (or under
+    MGA_DESIGN_EVAL_DATA_ROOT) and is skipped otherwise; it computes no design metric.
+
+exposures_after_freeze:   # seen by the operator after the plan was committed and before the canary
+  - when: 2026-10-08, after the plan commit 482cd02 (15:40 PDT) and before any canary attempt
+    what: >-
+      A reviewer of PR 1290, checking the v10 note's MaxPro correction, computed the MaxPro
+      criterion of both real matrices on the unit and log scales, and the operator read the
+      values: unit scale 69.67 (matrix_20260129) and 64.69 (v10); log scale 298.15
+      (matrix_20260129) and 326.77 (v10). The reviewer's exact settings (epsilon, scaling) are not
+      recorded, so these may differ from metrics.b as this plan computes them.
+    not_seen: >-
+      no baseline, percentile, projection, estimability, layout or seed-sweep value
+    recorded_in: GitHub issue 1291 (After the freeze), and as an incident in deviations.jsonl after R0

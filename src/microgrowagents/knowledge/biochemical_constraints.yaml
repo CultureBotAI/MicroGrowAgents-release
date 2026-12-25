@@ -1,0 +1,201 @@
+# Biochemical Constraints Database
+#
+# This file defines competitive interactions, pathway exclusions, and chelation
+# rules used to validate media formulations and prevent biochemical hallucinations.
+#
+# Reference: docs/MP_media_optimization_plan.md
+
+competitive_interactions:
+  calcium_lanthanide:
+    description: "Calcium competes with lanthanides for binding sites"
+    mechanism: "Ca²⁺ and Ln³⁺ compete for same coordination sites in proteins"
+    rule: |
+      IF (lanthanide_present OR xoxF_pathway_targeted)
+      THEN calcium_concentration < 10 µM
+      REASON: High Ca²⁺ suppresses XoxF expression and competes for Ln³⁺ binding
+    threshold:
+      max_calcium_with_lanthanides: 10.0  # µM
+      severity: "CRITICAL"
+    references:
+      - "docs/MP_media_optimization_plan.md:353-365"
+      - "doi:10.1038/nature16174"
+    alternative: "Minimize calcium to <10 µM or remove entirely from base medium"
+
+  iron_zinc:
+    description: "Iron and zinc compete for transporter proteins"
+    mechanism: "Fe²⁺ and Zn²⁺ share ZIP family transporters"
+    rule: |
+      IF (Fe_concentration > 50 µM AND Zn_concentration < 1 µM)
+      THEN warn_zinc_deficiency
+    threshold:
+      max_fe_zn_ratio: 50.0
+      severity: "WARNING"
+    references:
+      - "PMID:12730299"
+    alternative: "Increase zinc concentration to maintain Fe:Zn ratio < 50:1"
+
+  magnesium_calcium:
+    description: "Mg²⁺ and Ca²⁺ compete for ribosome binding sites"
+    mechanism: "Both stabilize rRNA but with different efficacy"
+    rule: |
+      IF (Mg_concentration < 1 mM OR Ca_concentration > 5 mM)
+      THEN check_protein_synthesis_impact
+    threshold:
+      min_mg_concentration: 1.0  # mM
+      max_ca_without_mg: 5.0  # mM
+      severity: "WARNING"
+    references:
+      - "PMID:16352602"
+    alternative: "Maintain Mg ≥ 1 mM and Ca ≤ 5 mM for optimal ribosome function"
+
+pathway_exclusions:
+  xoxF_lanthanide_dependent:
+    description: "XoxF pathway requires lanthanides; calcium suppresses this pathway"
+    exclude:
+      - "CaCl2"
+      - "Ca(NO3)2"
+      - "CaSO4"
+      - "Calcium chloride"
+      - "Calcium nitrate"
+      - "Calcium sulfate"
+    reason: "XoxF pathway requires lanthanides; calcium suppresses XoxF expression and competes for binding sites"
+    severity: "CRITICAL"
+    enforce_when:
+      organism_has_xoxF_genes: true
+      experimental_goals:
+        - "lanthanide depletion"
+        - "XoxF activation"
+        - "XoxF pathway optimization"
+        - "lanthanide-dependent growth"
+    references:
+      - "docs/MP_media_optimization_plan.md:353-365"
+    alternative: "Use lanthanides (Nd, La, Ce, Pr) without calcium supplementation"
+
+  mxaF_calcium_dependent:
+    description: "MxaF pathway uses calcium; lanthanides switch to XoxF"
+    exclude:
+      - "NdCl3"
+      - "PrCl3"
+      - "LaCl3"
+      - "CeCl3"
+      - "Neodymium chloride"
+      - "Praseodymium chloride"
+      - "Lanthanum chloride"
+      - "Cerium chloride"
+    reason: "MxaF pathway uses calcium as cofactor; lanthanides induce switch to XoxF pathway"
+    severity: "WARNING"
+    enforce_when:
+      organism_lacks_xoxF_genes: true
+      experimental_goals:
+        - "calcium-dependent methanol oxidation"
+        - "MxaF pathway optimization"
+    references:
+      - "doi:10.1038/nature16174"
+    alternative: "Use calcium supplementation for MxaF-dependent growth"
+
+chelation_thresholds:
+  citrate_lanthanide:
+    description: "Citrate chelates lanthanides reducing bioavailability"
+    max_citrate_with_lanthanides: 5.0  # mM
+    mechanism: "Citrate forms strong complexes with Ln³⁺ ions"
+    kd_range: [1e-15, 1e-18]  # mol/L (very strong binding)
+    severity: "WARNING"
+    rule: |
+      IF (citrate_concentration > 5 mM AND lanthanide_present)
+      THEN warn_lanthanide_sequestration
+    references:
+      - "PMID:20923771"
+    alternative: "Reduce citrate to <5 mM or use non-chelating carbon source"
+
+  edta_iron:
+    description: "EDTA chelates iron extremely strongly"
+    max_edta_with_iron: 0.1  # µM
+    mechanism: "EDTA forms hexadentate complex with Fe³⁺"
+    kd: 1e-25  # mol/L (extremely strong binding)
+    severity: "CRITICAL"
+    rule: |
+      IF (EDTA_concentration > 0.1 µM AND iron_present)
+      THEN reject_iron_will_be_unavailable
+    references:
+      - "PMID:16352602"
+    alternative: "Remove EDTA or use weaker iron chelator (e.g., ferric citrate)"
+
+  phosphate_metal_precipitation:
+    description: "Phosphate precipitates with divalent cations"
+    metals_at_risk:
+      - "Ca²⁺"
+      - "Mg²⁺"
+      - "Fe²⁺"
+      - "Zn²⁺"
+    severity: "WARNING"
+    rule: |
+      IF (phosphate_concentration > 10 mM AND (Ca > 1 mM OR Fe > 50 µM))
+      THEN warn_precipitation_risk
+    references:
+      - "Standard inorganic chemistry"
+    alternative: "Use lower phosphate concentration or add chelating agent"
+
+metal_properties:
+  calcium:
+    symbol: "Ca"
+    charge: 2
+    ionic_radius: 1.00  # Angstroms
+    common_salts:
+      - "CaCl2"
+      - "Ca(NO3)2"
+      - "CaSO4"
+    chebi_ids:
+      - "CHEBI:3312"  # calcium chloride
+      - "CHEBI:31346"  # calcium ion
+
+  lanthanides:
+    symbol: "Ln"
+    charge: 3
+    ionic_radius: [0.95, 1.16]  # Angstroms (Nd to La)
+    common_salts:
+      - "NdCl3"
+      - "LaCl3"
+      - "CeCl3"
+      - "PrCl3"
+    chebi_ids:
+      - "CHEBI:53429"  # neodymium chloride
+      - "CHEBI:33336"  # lanthanoid
+
+  iron:
+    symbol: "Fe"
+    charge: [2, 3]
+    ionic_radius: [0.78, 0.65]  # Angstroms (Fe²⁺, Fe³⁺)
+    common_salts:
+      - "FeSO4"
+      - "FeCl3"
+      - "Fe2(SO4)3"
+    chebi_ids:
+      - "CHEBI:75832"  # ferrous sulfate
+
+  zinc:
+    symbol: "Zn"
+    charge: 2
+    ionic_radius: 0.74  # Angstroms
+    common_salts:
+      - "ZnSO4"
+      - "ZnCl2"
+    chebi_ids:
+      - "CHEBI:35176"  # zinc sulfate
+
+organism_pathway_mapping:
+  SAMN31331780:
+    name: "Methylorubrum extorquens AM1"
+    has_xoxF_genes: true
+    xoxF_genes:
+      - "xoxF1"
+      - "xoxF2"
+    has_mxaF_genes: true
+    preferred_pathway: "xoxF_lanthanide_dependent"
+    notes: "Model organism for lanthanide-dependent methanol oxidation"
+
+  E_coli_K12:
+    name: "Escherichia coli K-12"
+    has_xoxF_genes: false
+    has_mxaF_genes: false
+    preferred_pathway: null
+    notes: "No methanol dehydrogenase pathways"

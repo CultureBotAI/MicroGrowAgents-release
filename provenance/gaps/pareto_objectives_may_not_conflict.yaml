@@ -1,0 +1,52 @@
+gap_id: gap:pareto_objectives_may_not_conflict
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-29'
+affected_activities:
+- act:r2_mc_pareto_samewell
+- act:r2_pareto
+description: 'The joint growth-vs-Nd frontier maximises OD600 while minimising Nd remaining, i.e. treats
+  them as COMPETING objectives. The data say they are positively coupled in the favourable direction:
+  on the arsenazo plate, same culture split into two preparations, Nd remaining at t2 against OD600_net
+  at t3 gives Spearman rho = -0.350 (p = 2.2e-09, n = 276 wells) and -0.398 per condition (p = 0.001,
+  n = 69). Less Nd left, more biomass later. Only 4 of 70 conditions sit on the deterministic frontier,
+  which is what an aligned rather than conflicting objective pair looks like.
+
+  One mechanistic reading would make this expected rather than surprising: the strain is dmxaF, so methanol
+  oxidation must run through the lanthanide-dependent XoxF-MDH, which WOULD place Nd uptake upstream of
+  growth rather than in competition with it - a mediator, not a rival. That reading is CONSISTENT with
+  the data and is not established by it; see the remediation, which sets out why a single-dose experiment
+  cannot identify the direction. Stated as fact here until 2026-07-29, which contradicted this record''s
+  own remediation sixteen lines below. WIDENED 2026-08-06 by C8: the live question is no longer only ''do
+  two FAVOURABLE objectives conflict'' but whether the Nd objective is favourable AT ALL. With ~90% abiotic
+  precipitation and the microbe raising Nd solubility, a low ''Nd remaining'' can reflect precipitation
+  or the absence of microbial solubilisation rather than acquisition, so the sign of the coupling is not
+  safe to read as ''less Nd left = more/better biology''.'
+consequence: If the objectives do not conflict then a Pareto frontier is the wrong instrument, and Figure
+  8 presents as a trade-off something that may be a single axis of methylotrophic performance. The frontier
+  is not WRONG - membership is computed correctly - but the framing invites a reader to infer a tension
+  the data do not show, and 'optimal trade-off' language would be unsupported.
+remediation: 'This CANNOT be settled with round-2 data and the remediation must not pretend otherwise.
+  Round 2 used a SINGLE Nd dose (15 uM), so rho < 0 is equally consistent with ''Nd gates growth'' and
+  with ''more growth consumes more Nd'' - opposite causal directions with the same correlation sign. ⚠️
+  UPDATED 2026-08-06: an Nd dose-response was the proposed instrument (the v13 0-5 uM gradient). B3c''s
+  2026-08-05 ''keep Nd constant'' was REVERSED by the owner 2026-08-06 - round 3 now VARIES Nd (Option
+  B), so a dose-response IS planned. Round-3 Nd assay RESOLVED 2026-08-06 (#272): ARSENAZO, not LanM,
+  so the dose-response range is bounded by the arsenazo-measurable window (#275 for the PQQ-Nd complexation/precipitation
+  confound, which affects soluble-only Nd measurements - arsenazo AND LanM alike - not an arsenazo-specific
+  interference). But per C8 a dose-response ALONE still cannot separate uptake from dose-dependent precipitation
+  or growth-mediated solubilisation; the cleaner instrument is a paired FRACTIONATED mass balance (soluble
+  + cell/plate-associated Nd, e.g. ICP-MS), not a dose sweep on its own.
+
+  WHAT TO DO NOW, without new data: (1) state in the Figure 8 caption that the two objectives are positively
+  correlated and give rho, so a reader is not left to infer a trade-off; (2) drop any ''optimal trade-off''
+  phrasing; (3) report the frontier as identifying overall-best conditions rather than compromises. WHAT
+  SETTLES IT: an Nd dose-response. If growth rises with dose and saturates, uptake gates growth and the
+  honest presentation is one axis with uptake as mechanism. If growth is dose-independent above some threshold
+  while uptake keeps scaling with biomass, the objectives are genuinely separable and the frontier stands.
+  DONE WHEN: either a dose-response run distinguishes the two directions, or the caption discloses the
+  correlation and the trade-off language is gone. See repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md 2.5b.
+
+  IDENTIFIED 2026-07-29, arising from a project-lead hypothesis that early Nd measurement is mechanistically
+  appropriate rather than a compromise. Testing that hypothesis is what surfaced the coupling.'

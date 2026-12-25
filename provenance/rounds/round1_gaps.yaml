@@ -1,0 +1,47 @@
+# Round-1 (DBTL1) gap membership, in manifest order.
+#
+# Each id resolves to provenance/gaps/<id-without-prefix>.yaml — ONE canonical
+# record per gap, shared verbatim by every round that lists it. To add a gap:
+# create its file and append its id here (and/or to round2_gaps.yaml). The
+# builder (scripts/build_provenance_manifest.py, load_gap_records) fails on
+# dangling ids, orphan files and duplicates.
+- gap:missing_environment_capture
+- gap:missing_llm_invocation_detail
+- gap:missing_operator_attribution
+- gap:missing_instrument_detail
+# ---- Bench questions that were asked but carried no gap record -------------
+# Added 2026-07-30. docs/Qs_FOR_EXPERIMENTALISTS.md and the published "Open requests"
+# gdoc both carried these, but nothing in the register did, so they were invisible
+# in docs/BENCH_GAPS.md and docs/TECHNICAL_GAPS.md. Most bench questions DO have gaps
+# (gap:missing_instrument_detail, gap:r1_wet_lab_conditions, gap:r2_status_doc_stale,
+# gap:missing_operator_attribution, gap:r2_external_rollup_pipeline), so these were
+# omissions rather than a deliberate boundary. Q7d (LanM feasibility) is
+# deliberately NOT here: it is forward planning, not a gap about what happened.
+- gap:r1_nd_dose_records_disagree
+- gap:r1_growth_nd_pairing_unknown
+- gap:r1_wet_lab_conditions
+- gap:r1_unverified_replay
+- gap:r1_kg_embedding_version_unpinned
+- gap:figure3_generated_from_wrong_design
+- gap:r1_factor_identity_unresolved
+- gap:frozen_checksums_not_durable
+- gap:replay_binding_blind_to_imported_modules
+- gap:replay_binding_blind_to_just_recipes
+- gap:r1_kg_not_modelled_as_entities
+- gap:naive_timestamps
+- gap:r1_interpretation_narrative_not_retained
+- gap:r1_interpretation_input_versions
+- gap:r1_processed_outputs_not_retained
+# Added 2026-08-10 (#412): the r1 Pareto frontier is frozen-not-rederivable.
+- gap:r1_pareto_inputs_superseded
+# Added 2026-08-10 (#435): the pinned KG snapshots were labelled by download date,
+# never by upstream release id. The 01-31 pair is release 20260120 byte-for-byte;
+# the 01-24 pair is a local re-serialisation of 20260117 whose nodes half matches
+# no archived release.
+- gap:kg_snapshot_release_id_unrecorded
+# Moved 2026-08-12 (#518) to round0_gaps.yaml: gap:dbtl0_design_step_unrepresented
+# is a DBTL0 gap, now CLOSED because DBTL0 exists as a round (round0_manifest.yaml).
+# Added 2026-09-02 (#435): production's kg_edges is a ~19% load-loss subset of its
+# own pinned snapshot (ent:kg_microbe_0131) -- shared with round2_gaps.yaml since the
+# affected database and the IngredientCooccurrenceAgent it feeds are not round-scoped.
+- gap:kg_edges_production_load_loss

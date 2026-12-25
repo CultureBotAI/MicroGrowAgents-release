@@ -1,0 +1,42 @@
+gap_id: gap:missing_llm_invocation_detail
+gap_type: MISSING_PROMPT
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-24'
+affected_activities:
+- act:r1_interpretation
+- act:r1_v13_agentic
+- act:r2_interpretation
+- act:r2_v16_recommendation
+description: >-
+  PARTIALLY RECOVERED 2026-09-13 (#727, #847). Native January/February sessions
+  identify claude-sonnet-4-5-20250929 and recover the round-0 prompt, round-1
+  interpretation requests and original outputs, and the executed v13 prompt.
+  The v13 executed prompt differs from the version frozen for the first #727
+  cohort. The round-1 retained template is distinct from the original model
+  report; both are now represented separately. Complete historical analytical
+  input versions and accumulated context are not yet established. May user
+  history preserves requests and the v16 option-B selection, but corresponding
+  native assistant/tool records and a referenced paste have not been located
+  in accessible searched sources, including hidden and ignored files. This is
+  a scoped search result, not evidence that they were never recorded or are
+  permanently lost. May model identity remains a participant attestation in
+  the separate inferred_model slot. The deterministic v14 script is not an
+  LLM invocation and is excluded from this gap.
+consequence: >-
+  Auditability differs by activity. Recovered task requests and outputs do not
+  by themselves establish identical full context, historical input bytes, or
+  historical responses to new ablations. The original frozen cohort retains
+  its original prompts, targets, labels and trial statuses.
+remediation: >-
+  Use docs/HISTORICAL_ACTIVITY_RECOVERY.md and its checksum-pinned metadata
+  receipt for the per-activity recovery scope. Continue May archive/paste
+  recovery and version the remaining input substitutions explicitly. The
+  prospective trace hook and the registered Codex execution account are
+  complete. provenance/agentic_program_runs.json links the measured
+  historical concordance accounts; provenance/agentic_program_execution_account.json
+  links the separate target-fidelity supplement and verification receipts.
+  These prospective accounts retain their disclosed provider/model, prompt,
+  target and input differences; they do not recover missing historical
+  context. Do not relabel earlier reconstructed trials as recovered-prompt
+  trials or close this remaining historical-evidence gap.

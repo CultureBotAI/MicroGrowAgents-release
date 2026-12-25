@@ -1,0 +1,30 @@
+gap_id: gap:reproducibility_statement_unchecked
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-28'
+description: 'RESOLVED 2026-07-28, same day it was raised. The quantitative half of each statement is
+  now GENERATED from the manifest being assembled - replay counts and BLOCKING-gap status are computed
+  in _finish_statement() rather than typed - and scripts/verify_provenance_manifest.py now checks the
+  statement instead of skipping it, failing when it denies a replay that ran or quotes a count that disagrees
+  with the computed one. That check was tested against both historical falsehoods before being trusted.
+  Genuinely narrative sentences (which steps are boundary steps, and why) stay hand-written, because those
+  do not go stale on their own. AS RAISED: Each manifest carries a prose `reproducibility_statement` that
+  is hand-supplied to the assembler and compared against nothing, while the same manifest computes replay
+  counts, closure coverage and gap statuses right beside it. The prose had drifted into contradicting
+  those computed fields: round 2 reported verified replays and then stated that no replay had ever been
+  run, described the ART bundle as external and unpinned after that gap closed, and called the v16 outputs
+  absent after they were recovered; round 1 likewise reported six verified replays and then said none
+  were run. scripts/verify_provenance_manifest.py deliberately EXCLUDES reproducibility_statement from
+  its drift check, so nothing could catch it.'
+consequence: 'None remaining. While it was open this was worse than the stale secondary documentation
+  tracked by gap:provenance_doc_stale, because the contradiction sat INSIDE the authoritative record rather
+  than in a narrative file pointing at it: a reader who checked the manifest - the thing we tell people
+  to check - found a summary paragraph asserting the opposite of the machine-computed fields a few lines
+  away.'
+remediation: Done, both halves. The numbers are generated (_finish_statement in scripts/build_provenance_manifest.py)
+  and the prose is checked (check_statement_consistency in scripts/verify_provenance_manifest.py, wired
+  into check_summary_drift so `just verify-provenance-manifest` fails on a contradiction). If you add
+  a new quantitative claim to a statement, add its check alongside - the checker deliberately covers only
+  what this field has actually got wrong (a replay denial and a replay count) rather than pretending to
+  diff prose in general.

@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-10-19T17:30:51.892083+00:00",
+  "input_metadata": [
+    {
+      "path": "${EVIDENCE_ROOT}/provenance/license_alternatives/20261015-upstream-review/scope.json",
+      "sha256": "56b7d8b1f02192bcb9f9a4892aa922cf944e58e3d5e9c8254c6492e770509717"
+    },
+    {
+      "path": "${EVIDENCE_ROOT}/provenance/license_alternatives/20261015-upstream-review/wheel-summary.json",
+      "sha256": "6b341161dbc8cb7fdfd64f524585545e01e9f0b0f1d50bf93ff45f3ef9f2972f"
+    }
+  ],
+  "invocation": [
+    "scripts/adhoc/verify_publisher_attestations_20261019.py",
+    "--evidence-root",
+    "${EVIDENCE_ROOT}",
+    "--wheel-directory",
+    "${EVIDENCE_ROOT}/tmp/publication-upstream-review-20261015/wheels",
+    "--cache",
+    "${AUDIT_WORKTREE}/tmp/publisher-uv-cache",
+    "--output",
+    "${AUDIT_WORKTREE}/tmp/publisher-signature-matplotlib-scope-mismatch.json",
+    "--package",
+    "matplotlib"
+  ],
+  "issue": 1457,
+  "limits": [
+    "Successful publisher validation does not establish exhaustive incorporated-source identity.",
+    "No build reproduction or legal licence-eligibility conclusion is made.",
+    "Unavailable provenance is the prior retrieval state; this script does not claim it is absent today."
+  ],
+  "publisher_identity_evidence": null,
+  "results": [
+    {
+      "expected_repository": "https://github.com/matplotlib/matplotlib",
+      "package": "matplotlib",
+      "reason": "publisher repository does not match independent scope: matplotlib; expected https://github.com/matplotlib/matplotlib, claimed matplotlib/matplotlib-release",
+      "retained_trial": {
+        "filename": "matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "matched_native_files": [
+          "matplotlib/_c_internal_utils.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/_image.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/_path.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/_qhull.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/_tri.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/backends/_backend_agg.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/backends/_tkagg.cpython-313-aarch64-linux-gnu.so",
+          "matplotlib/ft2font.cpython-313-aarch64-linux-gnu.so"
+        ],
+        "preserved_notices": [
+          {
+            "path": "matplotlib-3.10.8.dist-info/LICENSE",
+            "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18"
+          },
+          {
+            "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+            "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+          },
+          {
+            "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+            "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+          }
+        ],
+        "publisher_provenance": {
+          "path": "provenance/license_alternatives/20261015-upstream-review/attestations/matplotlib.json",
+          "sha256": "1344ef30cf5ab412cb6eb6e17403d1acec0ed187d78e6bb9f9728e6241a13f38",
+          "status": "retrieved; signature not independently verified",
+          "url": "https://pypi.org/integrity/matplotlib/3.10.8/matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl/provenance"
+        },
+        "sha256": "646d95230efb9ca614a7a594d4fcacde0ac61d25e37dd51710b36477594963ce",
+        "unmatched_native_files": [],
+        "url": "https://files.pythonhosted.org/packages/01/be/cd478f4b66f48256f42927d0acbcd63a26a893136456cd079c0cc24fbabf/matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      "signature_independently_verified": false,
+      "status": "preflight_or_integrity_failed"
+    }
+  ],
+  "script_sha256": "4757aad80c6fce1159976b2893fc3508d050a830815b2567cddf5e7b47004456",
+  "tool_environment": {
+    "command": [
+      "uv",
+      "tool",
+      "run",
+      "--from",
+      "pypi-attestations==0.0.30",
+      "python",
+      "${AUDIT_WORKTREE}/scripts/adhoc/verify_publisher_attestations_20261019.py",
+      "--describe-environment"
+    ],
+    "environment_overrides": {
+      "UV_CACHE_DIR": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache",
+      "XDG_CACHE_HOME": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache/xdg-cache",
+      "XDG_DATA_HOME": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache/xdg-data"
+    },
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"distributions\": [\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/annotated_types-0.8.0.dist-info/METADATA\",\n          \"sha256\": \"614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298\"\n        }\n      ],\n      \"name\": \"annotated-types\",\n      \"version\": \"0.8.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/certifi-2026.10.18.dist-info/METADATA\",\n          \"sha256\": \"5f23b0cfb71be0a44970eb5d3ad49ba3db52616d7a583d594697bd9ee1bf2065\"\n        }\n      ],\n      \"name\": \"certifi\",\n      \"version\": \"2026.10.18\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/cffi-2.1.1.dist-info/METADATA\",\n          \"sha256\": \"558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918\"\n        }\n      ],\n      \"name\": \"cffi\",\n      \"version\": \"2.1.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/charset_normalizer-3.5.2.dist-info/METADATA\",\n          \"sha256\": \"89ce6362bb7be88558f4be99a98f5d1b4da93d19cd0323e5ee0bac05cf883dfb\"\n        }\n      ],\n      \"name\": \"charset-normalizer\",\n      \"version\": \"3.5.2\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/cryptography-50.0.2.dist-info/METADATA\",\n          \"sha256\": \"047cfc71226409de4318b360aef15c63a2adf609731e3dcf7fe932f14ea042ee\"\n        }\n      ],\n      \"name\": \"cryptography\",\n      \"version\": \"50.0.2\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/dnspython-2.9.0.dist-info/METADATA\",\n          \"sha256\": \"d25dbd09b39758cd5cebe518701012a6278731986cd384fc4a7f25e78f7de929\"\n        }\n      ],\n      \"name\": \"dnspython\",\n      \"version\": \"2.9.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/email_validator-2.3.0.dist-info/METADATA\",\n          \"sha256\": \"2a97b81eefcd856bc80b0346f47fa2d800b9a438bf8f9231ae00fe931d5c9fbc\"\n        }\n      ],\n      \"name\": \"email-validator\",\n      \"version\": \"2.3.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/id-1.6.1.dist-info/METADATA\",\n          \"sha256\": \"5df85d87132487ef5ec3f6e7484595df23c6b088b97eb7eff35447d56c7cba24\"\n        }\n      ],\n      \"name\": \"id\",\n      \"version\": \"1.6.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/idna-3.20.dist-info/METADATA\",\n          \"sha256\": \"dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85\"\n        }\n      ],\n      \"name\": \"idna\",\n      \"version\": \"3.20\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/markdown_it_py-4.2.0.dist-info/METADATA\",\n          \"sha256\": \"72c36ff516755443b1ecb61e17b2567a990230b49a504b0eb0c42d5f82448a9c\"\n        }\n      ],\n      \"name\": \"markdown-it-py\",\n      \"version\": \"4.2.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/mdurl-0.1.2.dist-info/METADATA\",\n          \"sha256\": \"b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d\"\n        }\n      ],\n      \"name\": \"mdurl\",\n      \"version\": \"0.1.2\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/packaging-26.3.dist-info/METADATA\",\n          \"sha256\": \"70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763\"\n        }\n      ],\n      \"name\": \"packaging\",\n      \"version\": \"26.3\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/platformdirs-4.13.5.dist-info/METADATA\",\n          \"sha256\": \"b42a0ee84bde8921b95c6c1e84e7675d34e67c5a61170ebcf7b44e394b64a768\"\n        }\n      ],\n      \"name\": \"platformdirs\",\n      \"version\": \"4.13.5\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pyasn1-0.6.4.dist-info/METADATA\",\n          \"sha256\": \"a092d99fad1e3744d6aa26eef2598e8ee2343ea403137ca73d06dccef19d70e2\"\n        }\n      ],\n      \"name\": \"pyasn1\",\n      \"version\": \"0.6.4\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pycparser-3.11.dist-info/METADATA\",\n          \"sha256\": \"e3a74c846648bb55f4f907284b745e2003b87b96d9c9d17a8a50cf37804541c9\"\n        }\n      ],\n      \"name\": \"pycparser\",\n      \"version\": \"3.11\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pydantic-2.14.1.dist-info/METADATA\",\n          \"sha256\": \"4d4c8e8d5e6a27d5208f0d7949f25628e6747133034969d4d1399b1ad5394036\"\n        }\n      ],\n      \"name\": \"pydantic\",\n      \"version\": \"2.14.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pydantic_core-2.50.1.dist-info/METADATA\",\n          \"sha256\": \"ae6817764b603fa2300cd31b9566ecc33476df46163c4150fffc353121a166f2\"\n        }\n      ],\n      \"name\": \"pydantic_core\",\n      \"version\": \"2.50.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pygments-2.21.0.dist-info/METADATA\",\n          \"sha256\": \"1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43\"\n        }\n      ],\n      \"name\": \"Pygments\",\n      \"version\": \"2.21.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pyjwt-2.15.1.dist-info/METADATA\",\n          \"sha256\": \"1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3\"\n        }\n      ],\n      \"name\": \"PyJWT\",\n      \"version\": \"2.15.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pyopenssl-26.4.0.dist-info/METADATA\",\n          \"sha256\": \"caa9a9adf6c7307dc4ba4ec8379e9c2c9c194873ec562ef609d6b49fb64e3113\"\n        }\n      ],\n      \"name\": \"pyOpenSSL\",\n      \"version\": \"26.4.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/pypi_attestations-0.0.30.dist-info/METADATA\",\n          \"sha256\": \"c8005f7482bc7922892bb482d944288de2fc43a43b044c9e30f72d090c4af841\"\n        }\n      ],\n      \"name\": \"pypi-attestations\",\n      \"version\": \"0.0.30\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/requests-2.34.2.dist-info/METADATA\",\n          \"sha256\": \"8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27\"\n        }\n      ],\n      \"name\": \"requests\",\n      \"version\": \"2.34.2\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/rfc3161_client-1.0.9.dist-info/METADATA\",\n          \"sha256\": \"422194bfd587158c826d990282605a62c58cc7008d0f031ba4614d951d85c75d\"\n        }\n      ],\n      \"name\": \"rfc3161-client\",\n      \"version\": \"1.0.9\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/rfc3986-2.0.0.dist-info/METADATA\",\n          \"sha256\": \"f22029d298cf2eaea524e697d06a55f38d099cc40fb0f175ed79037effe3a8ce\"\n        }\n      ],\n      \"name\": \"rfc3986\",\n      \"version\": \"2.0.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/rfc8785-0.1.4.dist-info/METADATA\",\n          \"sha256\": \"9dfbf420c8c18077dd7697ec12fe2838b5901683573ae128df2d3403330f7aa9\"\n        }\n      ],\n      \"name\": \"rfc8785\",\n      \"version\": \"0.1.4\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/rich-15.0.0.dist-info/METADATA\",\n          \"sha256\": \"fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b\"\n        }\n      ],\n      \"name\": \"rich\",\n      \"version\": \"15.0.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/securesystemslib-1.5.1.dist-info/METADATA\",\n          \"sha256\": \"8201bcae1e4ff2f66b5e588ddb00542d1294dd5173d3e5178b8f4ce510feb50c\"\n        }\n      ],\n      \"name\": \"securesystemslib\",\n      \"version\": \"1.5.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/sigstore-4.5.0.dist-info/METADATA\",\n          \"sha256\": \"8d451aee6b8ae1cc22659f576d5df4a35ae3a3f2f6c12f6bf9eb37a1e405c47a\"\n        }\n      ],\n      \"name\": \"sigstore\",\n      \"version\": \"4.5.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/sigstore_models-0.0.6.dist-info/METADATA\",\n          \"sha256\": \"0292e8e8b9ccf597a52220a8d3ba5997b527f850fe3d52392deb022c42173f3b\"\n        }\n      ],\n      \"name\": \"sigstore-models\",\n      \"version\": \"0.0.6\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/sigstore_rekor_types-0.0.18.dist-info/METADATA\",\n          \"sha256\": \"acd103ce32eecfb9ee209d10e68d509e60ec7b8e9b8a0332858f7eeb6f2b17a5\"\n        }\n      ],\n      \"name\": \"sigstore-rekor-types\",\n      \"version\": \"0.0.18\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/tuf-7.0.1.dist-info/METADATA\",\n          \"sha256\": \"528e5e373529ce419a34dc3fdf988442b1a7aa2c65706ba2dbadd7a017a5b6d3\"\n        }\n      ],\n      \"name\": \"tuf\",\n      \"version\": \"7.0.1\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/typing_inspection-0.4.4.dist-info/METADATA\",\n          \"sha256\": \"bad3d9e6342ef6750cf5128ec942327b8bebdce0b6e4d6f67cb15b27ae5118da\"\n        }\n      ],\n      \"name\": \"typing-inspection\",\n      \"version\": \"0.4.4\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/typing_extensions-4.16.0.dist-info/METADATA\",\n          \"sha256\": \"b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46\"\n        }\n      ],\n      \"name\": \"typing_extensions\",\n      \"version\": \"4.16.0\"\n    },\n    {\n      \"metadata\": [\n        {\n          \"path\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/lib/python3.13/site-packages/urllib3-2.8.0.dist-info/METADATA\",\n          \"sha256\": \"10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4\"\n        }\n      ],\n      \"name\": \"urllib3\",\n      \"version\": \"2.8.0\"\n    }\n  ],\n  \"python_executable\": \"${AUDIT_WORKTREE}/tmp/publisher-uv-cache/archive-v0/i1CtCuu5SYzTNoJrx4qOS/bin/python\",\n  \"python_version\": \"3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 06:11:05) [Clang 19.1.7 ]\"\n}\n"
+  },
+  "tool_help": {
+    "command": [
+      "uv",
+      "tool",
+      "run",
+      "--from",
+      "pypi-attestations==0.0.30",
+      "pypi-attestations",
+      "verify",
+      "pypi",
+      "--help"
+    ],
+    "environment_overrides": {
+      "UV_CACHE_DIR": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache",
+      "XDG_CACHE_HOME": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache/xdg-cache",
+      "XDG_DATA_HOME": "${AUDIT_WORKTREE}/tmp/publisher-uv-cache/xdg-data"
+    },
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "usage: pypi-attestations verify pypi [-h] [--repository REPOSITORY]\n                                     [--gcp-service-account GCP_SERVICE_ACCOUNT]\n                                     [--circleci-project-id CIRCLECI_PROJECT_ID]\n                                     [--circleci-pipeline-definition-id CIRCLECI_PIPELINE_DEFINITION_ID]\n                                     [--staging] [--offline]\n                                     [--provenance-file PROVENANCE_FILE]\n                                     PYPI_FILE\n\npositional arguments:\n  PYPI_FILE             PyPI file to verify, can be: (1) a path to a local\n                        file, (2) pypi:$FILE_NAME (e.g.\n                        pypi:sampleproject-1.0.0.tar.gz) or (3) A direct URL\n                        to files.pythonhosted.org\n\noptions:\n  -h, --help            show this help message and exit\n  --repository REPOSITORY\n                        URL of the publishing GitHub or GitLab repository\n  --gcp-service-account GCP_SERVICE_ACCOUNT\n                        Email of the Google Cloud service account\n  --circleci-project-id CIRCLECI_PROJECT_ID\n                        CircleCI project ID (UUID)\n  --circleci-pipeline-definition-id CIRCLECI_PIPELINE_DEFINITION_ID\n                        CircleCI pipeline definition ID (UUID)\n  --staging             Use the staging environment\n  --offline             Force use of local files and disable TUF refresh\n  --provenance-file PROVENANCE_FILE\n                        Provide the provenance file instead of downloading it\n                        from PyPI\n"
+  },
+  "tool_spec": "pypi-attestations==0.0.30",
+  "trust_cache_files": [
+    {
+      "path": "xdg-cache/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/signing_config.v0.2.json",
+      "sha256": "9711a6d5375706957a4859af31c5866a4474f81f0544f9f4b76c9c4f4c8a539c"
+    },
+    {
+      "path": "xdg-cache/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/trusted_root.json",
+      "sha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json",
+      "sha256": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/15.root.json",
+      "sha256": "73747011d0857ada15479a16c4cae0f3ed03aac698b523b97e1de314ac9d9ca8"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/16.root.json",
+      "sha256": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/snapshot.json",
+      "sha256": "6d61405faa993ba3d07556b79d1e319627cdc06ff879a7b5700967dc25d1d224"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/targets.json",
+      "sha256": "6a697f7f8908c8ab26c11786ecb490b54acec97fa8c802e399f065f8a0cc1acd"
+    },
+    {
+      "path": "xdg-data/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/timestamp.json",
+      "sha256": "fddd70fad0ac7bca3e7040fddb02c3390c5fd8ebf547d7b15b9d566677e72de5"
+    },
+    {
+      "path": "xdg-data/uv/tools/.gitignore",
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "path": "xdg-data/uv/tools/.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

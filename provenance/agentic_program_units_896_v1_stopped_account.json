@@ -1,0 +1,270 @@
+{
+  "account_type": "STOPPED_SEPARATE_LADDER_ACCOUNT",
+  "all_required_comparisons_measured": false,
+  "attempt_statuses": {
+    "TIMEOUT": 1,
+    "VALID": 34
+  },
+  "audit_receipt": {
+    "path": "outputs/896-stopped-account-audit-20260915T0340Z/audit.json",
+    "sha256": "5131f56e1ffc6f0f5c0a14f1ce9368e10cfe39ab3a3b9b2e979dc9b39abe3725"
+  },
+  "claim_decisions": {
+    "primary": {
+      "primary": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 5,
+          "L3": 5
+        },
+        "status": "INCOMPLETE"
+      },
+      "quadratic_absolute740": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 5,
+          "L3": 5
+        },
+        "status": "INCOMPLETE"
+      },
+      "quadratic_delta590": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 5,
+          "L3": 5
+        },
+        "status": "INCOMPLETE"
+      },
+      "secondary": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 5,
+          "L3": 5
+        },
+        "status": "INCOMPLETE"
+      }
+    },
+    "secondary": {
+      "primary": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 4,
+          "L3": 4
+        },
+        "status": "INCOMPLETE"
+      },
+      "quadratic_absolute740": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 4,
+          "L3": 4
+        },
+        "status": "INCOMPLETE"
+      },
+      "quadratic_delta590": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 4,
+          "L3": 4
+        },
+        "status": "INCOMPLETE"
+      },
+      "secondary": {
+        "counts": {
+          "L0": 4,
+          "L1": 4,
+          "L2": 4,
+          "L3": 4
+        },
+        "status": "INCOMPLETE"
+      }
+    }
+  },
+  "cohort": "agentic-prereg-codex-units-v1",
+  "completion_registration_created": false,
+  "completion_registration_refused": "prospective program report is incomplete",
+  "configuration": "provenance/prereg/agentic_prereg_codex_units_896_v1.yaml",
+  "controls_byte_identical_to_original": true,
+  "coverage": {
+    "missing": [
+      "ladder:L0:primary:::4",
+      "ladder:L0:secondary:::4",
+      "ladder:L1:primary:::1",
+      "ladder:L1:secondary:::3",
+      "ladder:L2:secondary:::4",
+      "ladder:L3:secondary:::2"
+    ],
+    "required": 40,
+    "status": "INCOMPLETE",
+    "valid": 34
+  },
+  "harness": "Codex CLI",
+  "index_generation_new_model_calls": 0,
+  "indexed_at_utc": "2026-09-15T03:38:43.563440+00:00",
+  "limits": [
+    "The registered stop leaves five slots unlaunched and one timed out; this is not a completed 40-run ladder.",
+    "All eight required decisions remain INCOMPLETE; no C2/C3 or program_C2 Boolean is assigned.",
+    "Partial unit diagnostics describe only the 34 valid observations; they neither repair the original answers nor establish attribution.",
+    "Original outcomes were known before the separate revised-interface freeze; cohorts are not pooled.",
+    "The failed root and genome session have partial usage records and no valid native certification; unknown additional usage is retained.",
+    "No deadline extension, replacement, filtered continuation, outcome-dependent cohort or physical bench experiment is performed.",
+    "The registered schema and scorer were unchanged during execution; no available-case replacement comparison is used.",
+    "The original 40/120/50 account remains separately registered, including its unscorable ladder.",
+    "This index is a terminal-stop disclosure, not the complete execution registration refused by the existing guard.",
+    "Required payloads remain local; the tracked index contains no experimental response bodies."
+  ],
+  "models": {
+    "primary": "gpt-6-astra",
+    "secondary": "gpt-5.6-sol"
+  },
+  "native_sessions_observed": 64,
+  "original_account": {
+    "path": "provenance/agentic_program_execution_account.json",
+    "sha256": "484a04a12d323ac8a9d8e1f82a98a8ac0116d3055c2145fd9231e99d0d969f75"
+  },
+  "original_outcomes_available_before_followup_freeze": true,
+  "partial_unit_diagnostic": {
+    "interpretation": "Describes observed valid responses only; incomplete sampling does not establish C2/C3.",
+    "required_trials": 40,
+    "source": {
+      "path": "outputs/896-stopped-account-audit-20260915T0340Z/partial_unit_diagnostic.json",
+      "sha256": "c1b85af2c5a2109add0539b248b8b296675c68f11918b16cca62a08fb5c1c069"
+    },
+    "unit_blocked": 0,
+    "unknown_defaults": 0,
+    "unscorable_admissibility": 0,
+    "valid_observations": 34
+  },
+  "prereg_commit": "82017e94bee1afaf515ad57116c882ed0e56da75",
+  "prereg_tag": "agentic-prereg-codex-units-v1",
+  "preservation_receipt": {
+    "path": "outputs/896-stopped-account-preservation-20260915T0342Z.json",
+    "sha256": "8488ab64cd19fe12fcc6d81c9ddb16619a903cc736eebea491b0787dfab5e960"
+  },
+  "program_acceptance_granted": false,
+  "registered_phases": [
+    "ladder"
+  ],
+  "reports": {
+    "stopped_audit": {
+      "manifest_sha256": "5ba885c5a53178ef88a16b68d63a8eb0a2fa27e18eb8df88c244cd87ced7464d",
+      "path": "outputs/896-stopped-account-audit-20260915T0340Z"
+    },
+    "stopped_report": {
+      "manifest_sha256": "e57a0e4662a16a1371fd2ad391a52f4c5c2b1c58c48be8a7c819add9808047c7",
+      "path": "outputs/agentic_program_codex_units_896_v1/reports/stopped-execution-20260915T033521Z"
+    }
+  },
+  "retained_attempts": 35,
+  "run_register": {
+    "path": "outputs/agentic_program_codex_units_896_v1/run_register.jsonl",
+    "sha256": "aac59dd9983bf462625f7985b3f7b4f953d697c13c9b5ce7cdcbac4720136f88"
+  },
+  "terminal_measurement_disposition": "INCONCLUSIVE_INCOMPLETE_FOLLOWUP",
+  "timeout": {
+    "audit_specialist_started": false,
+    "children": {
+      "evidence-specialist": "VALID",
+      "genome-specialist": "TIMEOUT"
+    },
+    "elapsed_seconds": 1200.368506,
+    "registered_deadline_seconds": 1200,
+    "retry_blocker": "prior terminal attempt requires an explicit protocol amendment or trace repair",
+    "run_id": "3b270b72-737f-4172-83c5-9c8b1f3b70e7",
+    "shared_evidence_calls": 24,
+    "trial_key": "ladder:L3:secondary:::2"
+  },
+  "unlaunched": [
+    "ladder:L0:primary:::4",
+    "ladder:L0:secondary:::4",
+    "ladder:L1:primary:::1",
+    "ladder:L1:secondary:::3",
+    "ladder:L2:secondary:::4"
+  ],
+  "usage_scopes": [
+    {
+      "known_unreported_usage_inferences": 0,
+      "parent_status": "TIMEOUT",
+      "reported_input_tokens": 254560,
+      "reported_output_tokens": 1711,
+      "role": "coordinator",
+      "sessions": 1,
+      "sessions_with_unknown_unreported_inference_count": 1,
+      "status": "TIMEOUT",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 0,
+      "parent_status": "TIMEOUT",
+      "reported_input_tokens": 186108,
+      "reported_output_tokens": 10185,
+      "role": "evidence-specialist",
+      "sessions": 1,
+      "sessions_with_unknown_unreported_inference_count": 0,
+      "status": "VALID",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 0,
+      "parent_status": "TIMEOUT",
+      "reported_input_tokens": 28550,
+      "reported_output_tokens": 3206,
+      "role": "genome-specialist",
+      "sessions": 1,
+      "sessions_with_unknown_unreported_inference_count": 1,
+      "status": "TIMEOUT",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 1,
+      "parent_status": "VALID",
+      "reported_input_tokens": 659516,
+      "reported_output_tokens": 33708,
+      "role": "audit-specialist",
+      "sessions": 9,
+      "sessions_with_unknown_unreported_inference_count": 0,
+      "status": "VALID",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 3,
+      "parent_status": "VALID",
+      "reported_input_tokens": 6110073,
+      "reported_output_tokens": 202839,
+      "role": "coordinator",
+      "sessions": 34,
+      "sessions_with_unknown_unreported_inference_count": 0,
+      "status": "VALID",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 0,
+      "parent_status": "VALID",
+      "reported_input_tokens": 1656816,
+      "reported_output_tokens": 63295,
+      "role": "evidence-specialist",
+      "sessions": 9,
+      "sessions_with_unknown_unreported_inference_count": 0,
+      "status": "VALID",
+      "total_usage_complete": false
+    },
+    {
+      "known_unreported_usage_inferences": 0,
+      "parent_status": "VALID",
+      "reported_input_tokens": 355600,
+      "reported_output_tokens": 49375,
+      "role": "genome-specialist",
+      "sessions": 9,
+      "sessions_with_unknown_unreported_inference_count": 0,
+      "status": "VALID",
+      "total_usage_complete": false
+    }
+  ]
+}

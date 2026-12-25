@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "Owner decisions of 2026-12-01: the next dated candidate ships copies of the Round-1 workbooks without a person's name (the arsenazo workbook's last editor emptied; the user name of both workbooks' saved-folder path masked as <user>), recording the identity of each original and each copy.",
+  "generator": "scripts/adhoc/redact_round1_workbooks_20261201.py",
+  "source": {
+    "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.xlsx",
+    "sha256": "ca6111094cafc62d1deaa1e26216732a5457f4e6bee22b6a5780cac5cbc5a96c",
+    "size_bytes": 90116
+  },
+  "copy": {
+    "path": "data/redacted/round1/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.redacted.xlsx",
+    "sha256": "30e62998adde0f0b8b5b875c09cd8e89e9b41ea7674a3973c51e02ac1c9bd01e",
+    "size_bytes": 74283
+  },
+  "members": 12,
+  "changed_members": [
+    "xl/workbook.xml",
+    "docProps/core.xml"
+  ],
+  "emptied": "cp:lastModifiedBy",
+  "masked": "the user name in xl/workbook.xml's x15ac:absPath, as <user> (written &lt;user&gt;, as XML requires)",
+  "kept": "dc:creator and any non-emptied cp:lastModifiedBy hold the spreadsheet program's default user name; every other member's content is unchanged."
+}

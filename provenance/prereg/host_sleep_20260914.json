@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "at_utc": "2026-09-14T06:49:40+00:00",
+      "event": "Sleep"
+    },
+    {
+      "at_utc": "2026-09-14T07:19:19+00:00",
+      "event": "DarkWake"
+    },
+    {
+      "at_utc": "2026-09-14T07:19:19+00:00",
+      "event": "Wake"
+    },
+    {
+      "at_utc": "2026-09-14T07:19:20+00:00",
+      "event": "Sleep"
+    },
+    {
+      "at_utc": "2026-09-14T07:20:04+00:00",
+      "event": "Sleep"
+    },
+    {
+      "at_utc": "2026-09-14T07:35:45+00:00",
+      "event": "DarkWake"
+    }
+  ],
+  "raw_excerpt": {
+    "path": "outputs/agentic_program_codex_v2_2_1/audit_amendments/872/host_power_excerpt.txt",
+    "sha256": "096085f14e5b16d1ab6583b27a1572df04493ca5cb26131d772a688c7b180c9a"
+  },
+  "run_id": "65919c2d-bb52-4466-9d00-af39ba5a9e9b",
+  "schema_version": 1,
+  "scope": "Only Sleep, Wake and DarkWake timestamps within the interrupted session. This does not certify a model result.",
+  "source_command": "pmset -g log"
+}

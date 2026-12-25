@@ -1,0 +1,667 @@
+id: https://w3id.org/microgrow/experimental-analysis
+name: experimental-analysis-schema
+title: Experimental Analysis Schema
+description: >-
+  LinkML schema for experimental analysis outputs including statistical processing,
+  optimization modeling, hierarchical clustering, and performance analysis.
+
+  Covers outputs from:
+  - analyze_plate_replicates.py (statistical processing)
+  - visualize_plate_data.py (exploratory visualization)
+  - cluster_heatmap_replicates.py (hierarchical clustering)
+  - model_growth_response.py (response surface modeling)
+  - analyze_ingredient_effects.py (ANOVA and sensitivity analysis)
+  - suggest_next_experiments.py (Bayesian optimization and adaptive design)
+
+  Version 1.0 (2026-02-10): Initial schema for experimental analysis outputs
+
+license: LicenseRef-LBNL-NonCommercial-2.0
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  microgrow: https://w3id.org/microgrow/
+  schema: http://schema.org/
+
+default_prefix: microgrow
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+
+  ExperimentalAnalysisDataset:
+    tree_root: true
+    description: >-
+      Complete experimental analysis results including statistical processing,
+      clustering, optimization models, and next-round suggestions.
+    attributes:
+      analysis_metadata:
+        description: Analysis generation metadata and parameters
+        range: AnalysisMetadata
+        required: true
+      statistical_results:
+        description: Statistical processing results (replicate analysis)
+        range: StatisticalResults
+        required: false
+      clustering_results:
+        description: Hierarchical clustering results
+        range: ClusteringResults
+        required: false
+      optimization_results:
+        description: Response surface modeling and optimization
+        range: OptimizationResults
+        required: false
+      rbf_optimization_results:
+        description: RBF interpolation parameter optimization via cross-validation
+        range: RBFOptimizationResults
+        required: false
+
+  AnalysisMetadata:
+    description: Metadata about experimental analysis run
+    attributes:
+      analysis_id:
+        description: Unique analysis identifier
+        range: string
+        required: true
+        identifier: true
+      source_data_id:
+        description: >-
+          Identifier extracted from source experimental data directory name.
+          Used as prefix for all output files to maintain traceability.
+          Example: 'plate_designs_v10_maxprooptblock_long__results'
+        range: string
+        required: true
+      analysis_date:
+        description: Date analysis was performed (ISO 8601)
+        range: date
+        required: true
+      input_data_path:
+        description: Path to input experimental data directory
+        range: string
+        required: true
+      output_directory:
+        description: Root output directory for all results
+        range: string
+        required: true
+      output_prefix:
+        description: >-
+          Prefix applied to all output files, typically derived from source_data_id.
+          Example: 'v10_maxprooptblock_long__results_'
+        range: string
+        required: false
+      n_conditions:
+        description: Number of unique experimental conditions analyzed
+        range: integer
+        required: true
+        minimum_value: 1
+      n_replicates_per_condition:
+        description: Number of replicates per condition
+        range: integer
+        required: true
+        minimum_value: 1
+      n_total_observations:
+        description: Total number of observations (conditions × replicates)
+        range: integer
+        required: true
+        minimum_value: 1
+      n_timepoints:
+        description: Number of measurement timepoints
+        range: integer
+        required: false
+        minimum_value: 1
+      normalization_method:
+        description: Normalization method applied to data
+        range: NormalizationMethod
+        required: false
+
+  # ===================================================================
+  # Statistical Processing Results
+  # ===================================================================
+
+  StatisticalResults:
+    description: Results from statistical processing of replicate data
+    attributes:
+      raw_data_file:
+        description: Processed raw data file (TSV)
+        range: OutputFile
+        required: true
+      normalized_data_file:
+        description: Normalized data file (TSV)
+        range: OutputFile
+        required: false
+      replicate_statistics_file:
+        description: Per-condition replicate statistics (TSV)
+        range: OutputFile
+        required: true
+      control_statistics_file:
+        description: Control well statistics (TSV)
+        range: OutputFile
+        required: false
+      visualization_outputs:
+        description: Statistical visualization files
+        range: VisualizationOutput
+        multivalued: true
+        inlined_as_list: true
+
+  # ===================================================================
+  # Clustering Results
+  # ===================================================================
+
+  ClusteringResults:
+    description: Hierarchical clustering analysis results
+    attributes:
+      clustering_method:
+        description: Clustering method used
+        range: ClusteringMethod
+        required: true
+      linkage_method:
+        description: Linkage method for hierarchical clustering
+        range: LinkageMethod
+        required: true
+      distance_metric:
+        description: Distance metric used
+        range: DistanceMetric
+        required: true
+      n_clusters:
+        description: Number of clusters identified
+        range: integer
+        required: true
+        minimum_value: 2
+      feature_type:
+        description: Type of features used for clustering
+        range: ClusteringFeatureType
+        required: true
+      standardization_applied:
+        description: Whether features were standardized (z-score)
+        range: boolean
+        required: true
+      clustered_heatmap_pdf:
+        description: Clustered heatmap visualization (PDF)
+        range: OutputFile
+        required: true
+      clustered_heatmap_png:
+        description: Clustered heatmap visualization (PNG)
+        range: OutputFile
+        required: true
+      cluster_assignments_file:
+        description: Cluster assignments for each replicate (CSV)
+        range: OutputFile
+        required: true
+      cluster_summary_pdf:
+        description: Cluster summary visualizations (PDF)
+        range: OutputFile
+        required: false
+      cluster_descriptions_file:
+        description: Text summary of cluster characteristics (TXT)
+        range: OutputFile
+        required: false
+      analysis_summary_markdown:
+        description: Comprehensive clustering analysis summary (MD)
+        range: OutputFile
+        required: false
+      cluster_statistics:
+        description: Per-cluster statistics
+        range: ClusterStatistics
+        multivalued: true
+        inlined_as_list: true
+
+  ClusterStatistics:
+    description: Statistics for a single cluster
+    attributes:
+      cluster_id:
+        description: Cluster identifier (1 to n_clusters)
+        range: integer
+        required: true
+        minimum_value: 1
+      n_replicates:
+        description: Number of replicates in cluster
+        range: integer
+        required: true
+        minimum_value: 1
+      n_unique_conditions:
+        description: Number of unique conditions represented
+        range: integer
+        required: true
+        minimum_value: 1
+      mean_od600:
+        description: Mean OD600 across cluster members
+        range: float
+        required: false
+      std_od600:
+        description: Standard deviation of OD600
+        range: float
+        required: false
+      top_conditions:
+        description: Top-performing conditions in cluster
+        range: string
+        multivalued: true
+        inlined_as_list: true
+
+  # ===================================================================
+  # Optimization Results
+  # ===================================================================
+
+  OptimizationResults:
+    description: Response surface modeling and optimization results
+    attributes:
+      optimization_strategy:
+        description: Optimization strategy employed
+        range: OptimizationStrategy
+        required: true
+      n_training_points:
+        description: Number of data points used for training
+        range: integer
+        required: true
+        minimum_value: 1
+      models_fitted:
+        description: Machine learning models fitted
+        range: ModelResults
+        multivalued: true
+        inlined_as_list: true
+      best_model:
+        description: Best-performing model by cross-validation
+        range: string
+        required: false
+      ensemble_r2:
+        description: Ensemble model R² on training data
+        range: float
+        required: false
+        minimum_value: -10.0
+        maximum_value: 1.0
+      effect_analysis_file:
+        description: ANOVA and main effects results (TSV)
+        range: OutputFile
+        required: false
+      sensitivity_analysis_file:
+        description: Sobol sensitivity indices (TSV)
+        range: OutputFile
+        required: false
+      next_experiments_file:
+        description: Suggested next experiments (CSV)
+        range: OutputFile
+        required: false
+      design_rationale_file:
+        description: Explanation of design strategy (MD)
+        range: OutputFile
+        required: false
+      acquisition_scores_file:
+        description: Bayesian optimization acquisition scores (TSV)
+        range: OutputFile
+        required: false
+      pareto_solutions_file:
+        description: Multi-objective Pareto-optimal solutions (TSV)
+        range: OutputFile
+        required: false
+      optimization_visualizations:
+        description: Optimization visualization outputs
+        range: VisualizationOutput
+        multivalued: true
+        inlined_as_list: true
+
+  # ===================================================================
+  # RBF Optimization Results
+  # ===================================================================
+
+  RBFOptimizationResults:
+    description: >-
+      Results from RBF interpolation parameter optimization using cross-validation.
+      Systematically tests smoothing values and kernel functions to find optimal
+      configuration for 2D response surface interpolation.
+    attributes:
+      cv_method:
+        description: Cross-validation method used
+        range: CrossValidationMethod
+        required: true
+      n_smoothing_values_tested:
+        description: Number of smoothing parameter values tested
+        range: integer
+        required: true
+        minimum_value: 1
+      n_kernels_tested:
+        description: Number of kernel functions tested
+        range: integer
+        required: true
+        minimum_value: 1
+      total_configurations_tested:
+        description: Total number of configurations (smoothing × kernel)
+        range: integer
+        required: true
+        minimum_value: 1
+      response_optimizations:
+        description: Optimization results for each response variable
+        range: ResponseOptimization
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  ResponseOptimization:
+    description: RBF optimization results for a single response variable
+    attributes:
+      response_name:
+        description: Name of response variable (e.g., OD600, Nd_uM)
+        range: string
+        required: true
+      optimal_smoothing:
+        description: Optimal smoothing parameter value
+        range: float
+        required: true
+        minimum_value: 0.0
+      optimal_kernel:
+        description: Optimal kernel function name
+        range: string
+        required: true
+      best_rmse:
+        description: Best RMSE achieved via cross-validation
+        range: float
+        required: true
+        minimum_value: 0.0
+      best_mae:
+        description: Best MAE achieved via cross-validation
+        range: float
+        required: true
+        minimum_value: 0.0
+      best_r2:
+        description: Best R² achieved via cross-validation
+        range: float
+        required: true
+        minimum_value: -10.0
+        maximum_value: 1.0
+      best_max_error:
+        description: Maximum absolute error for best configuration
+        range: float
+        required: false
+        minimum_value: 0.0
+      results_file:
+        description: TSV file with all tested configurations
+        range: OutputFile
+        required: true
+      optimization_plots:
+        description: Optimization performance visualization files
+        range: VisualizationOutput
+        multivalued: true
+        inlined_as_list: true
+
+  ModelResults:
+    description: Results for a single machine learning model
+    attributes:
+      model_type:
+        description: Type of model
+        range: ModelType
+        required: true
+      model_file:
+        description: Serialized model file path (PKL)
+        range: OutputFile
+        required: true
+      cross_validation_r2:
+        description: Cross-validation R² score
+        range: float
+        required: false
+        minimum_value: -10.0
+        maximum_value: 1.0
+      cross_validation_rmse:
+        description: Cross-validation RMSE
+        range: float
+        required: false
+        minimum_value: 0.0
+      cross_validation_mae:
+        description: Cross-validation MAE
+        range: float
+        required: false
+        minimum_value: 0.0
+      training_r2:
+        description: Training set R² score
+        range: float
+        required: false
+        minimum_value: -10.0
+        maximum_value: 1.0
+      training_rmse:
+        description: Training set RMSE
+        range: float
+        required: false
+        minimum_value: 0.0
+      hyperparameters:
+        description: Model hyperparameters (JSON string)
+        range: string
+        required: false
+      feature_importance_available:
+        description: Whether feature importance is available
+        range: boolean
+        required: false
+
+  # ===================================================================
+  # Output File Tracking
+  # ===================================================================
+
+  OutputFile:
+    description: Reference to an output file with validation metadata
+    attributes:
+      file_path:
+        description: Path to output file (absolute or relative to output_directory)
+        range: string
+        required: true
+      file_type:
+        description: Type of output file
+        range: OutputFileType
+        required: true
+      file_exists:
+        description: Whether file exists at specified path
+        range: boolean
+        required: true
+      file_size_bytes:
+        description: File size in bytes (if exists)
+        range: integer
+        required: false
+        minimum_value: 0
+      n_rows:
+        description: Number of data rows (for tabular files)
+        range: integer
+        required: false
+        minimum_value: 0
+      n_columns:
+        description: Number of columns (for tabular files)
+        range: integer
+        required: false
+        minimum_value: 0
+      checksum_md5:
+        description: MD5 checksum of file contents
+        range: string
+        required: false
+
+  VisualizationOutput:
+    description: Visualization output file with associated metadata
+    attributes:
+      file_path:
+        description: Path to visualization file
+        range: string
+        required: true
+      visualization_type:
+        description: Type of visualization
+        range: VisualizationType
+        required: true
+      format:
+        description: File format (PDF, PNG, SVG)
+        range: VisualizationFormat
+        required: true
+      file_exists:
+        description: Whether file exists
+        range: boolean
+        required: true
+      description:
+        description: Brief description of what is visualized
+        range: string
+        required: false
+
+# ===================================================================
+# Enumerations
+# ===================================================================
+
+enums:
+
+  CrossValidationMethod:
+    description: Cross-validation methods for parameter optimization
+    permissible_values:
+      LOOCV:
+        description: Leave-One-Out Cross-Validation
+      K_FOLD:
+        description: K-Fold Cross-Validation
+      STRATIFIED_K_FOLD:
+        description: Stratified K-Fold Cross-Validation
+
+  NormalizationMethod:
+    description: Methods for data normalization
+    permissible_values:
+      NONE:
+        description: No normalization applied
+      SUBTRACT_MEAN:
+        description: Subtract mean of control wells
+      Z_SCORE:
+        description: Z-score standardization
+      MIN_MAX:
+        description: Min-max scaling to [0, 1]
+      LOG_TRANSFORM:
+        description: Log transformation
+
+  ClusteringMethod:
+    description: Clustering methods
+    permissible_values:
+      HIERARCHICAL:
+        description: Hierarchical agglomerative clustering
+      K_MEANS:
+        description: K-means clustering
+      DBSCAN:
+        description: Density-based spatial clustering
+
+  LinkageMethod:
+    description: Linkage methods for hierarchical clustering
+    permissible_values:
+      WARD:
+        description: Ward's minimum variance method
+      SINGLE:
+        description: Single linkage
+      COMPLETE:
+        description: Complete linkage
+      AVERAGE:
+        description: Average linkage
+
+  DistanceMetric:
+    description: Distance metrics for clustering
+    permissible_values:
+      EUCLIDEAN:
+        description: Euclidean distance
+      MANHATTAN:
+        description: Manhattan (city-block) distance
+      COSINE:
+        description: Cosine distance
+      CORRELATION:
+        description: Correlation distance
+
+  ClusteringFeatureType:
+    description: Types of features used for clustering
+    permissible_values:
+      GROWTH:
+        description: Growth trajectory features (OD600 over time)
+      INGREDIENTS:
+        description: Ingredient concentration features
+      COMBINED:
+        description: Both growth and ingredient features
+
+  OptimizationStrategy:
+    description: Optimization strategies for experimental design
+    permissible_values:
+      BAYESIAN_OPTIMIZATION:
+        description: Bayesian optimization with Expected Improvement
+      LOCAL_SEARCH:
+        description: Local search around best conditions
+      UNCERTAINTY_SAMPLING:
+        description: Sample regions with high prediction uncertainty
+      SPACE_FILLING:
+        description: Space-filling designs (MaxPro, LHS)
+      HYBRID:
+        description: Hybrid strategy combining multiple approaches
+      ENSEMBLE:
+        description: Ensemble approach with weighted model predictions
+
+  ModelType:
+    description: Machine learning model types
+    permissible_values:
+      GAUSSIAN_PROCESS:
+        description: Gaussian Process Regression
+      POLYNOMIAL:
+        description: Polynomial Response Surface (degree 2)
+      RANDOM_FOREST:
+        description: Random Forest Regression
+      GRADIENT_BOOSTING:
+        description: Gradient Boosting Regression
+      NEURAL_NETWORK:
+        description: Neural Network (MLP)
+
+  OutputFileType:
+    description: Types of output files
+    permissible_values:
+      TSV:
+        description: Tab-separated values file
+      CSV:
+        description: Comma-separated values file
+      JSON:
+        description: JSON data file
+      YAML:
+        description: YAML configuration file
+      MARKDOWN:
+        description: Markdown documentation
+      TXT:
+        description: Plain text file
+      PKL:
+        description: Python pickle file (serialized object)
+      PDF:
+        description: PDF document
+      PNG:
+        description: PNG image
+      SVG:
+        description: SVG vector graphics
+
+  VisualizationType:
+    description: Types of visualizations
+    permissible_values:
+      GROWTH_CURVES:
+        description: Growth curves over time
+      DOSE_RESPONSE:
+        description: Dose-response curves
+      HEATMAP:
+        description: Heatmap visualization
+      CLUSTERED_HEATMAP:
+        description: Hierarchical clustered heatmap
+      PCA_PLOT:
+        description: Principal component analysis plot
+      SCATTER_PLOT:
+        description: Scatter plot
+      RESPONSE_SURFACE:
+        description: 2D response surface contour plot
+      MAIN_EFFECTS:
+        description: Main effects plot
+      INTERACTION_PLOT:
+        description: Two-way interaction plot
+      PARETO_FRONT:
+        description: Multi-objective Pareto front
+      ACQUISITION_LANDSCAPE:
+        description: Bayesian optimization acquisition function
+      BAR_CHART:
+        description: Bar chart
+      BOX_PLOT:
+        description: Box plot or violin plot
+      REPLICATE_VARIABILITY:
+        description: Replicate variability analysis
+      RBF_OPTIMIZATION_PERFORMANCE:
+        description: RBF parameter optimization performance plots (RMSE, R², MAE vs smoothing)
+
+  VisualizationFormat:
+    description: Visualization file formats
+    permissible_values:
+      PDF:
+        description: Portable Document Format (vector)
+      PNG:
+        description: Portable Network Graphics (raster)
+      SVG:
+        description: Scalable Vector Graphics (vector)
+      JPEG:
+        description: JPEG image (raster)

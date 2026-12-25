@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_reported_results_20261203.py",
+  "input": {
+    "path": "data/experimental/round2_validation/48well/omics_growth_long.csv",
+    "sha256": "52994ac404b04327bb5664696a5bc3fda52eb190005b2538cbc697806d94bfdc",
+    "availability": "in the data deposit"
+  },
+  "metrics_and_tests_from": "scripts/analyze_growth_auc_primary.py",
+  "method": {
+    "wells": "21 wells, 7 media, 3 wells each, 145 reads per well; no well or read left out",
+    "tests": "two-sided Welch tests: five designed media against ctrl_media (MP_plus), and ctrl_media against MP",
+    "multiplicity": "Holm correction across the six tests, separately for each metric",
+    "choice_of_primary_metric": "made after the results were known; see docs/GROWTH_AUC_ANALYSIS.md",
+    "replication": "three wells a medium on one plate: no evidence of reproducibility between plates"
+  },
+  "metrics": {
+    "auc_above_first": {
+      "definition": "primary: trapezoidal area of blank-corrected OD600 above the well's first reading, OD*h",
+      "conditions": {
+        "MP": {
+          "n": 3,
+          "mean": 7.1630466,
+          "sd": 0.87348434
+        },
+        "MPOB_008": {
+          "n": 3,
+          "mean": 23.365802,
+          "sd": 0.56358907
+        },
+        "MPOB_041": {
+          "n": 3,
+          "mean": 12.959137,
+          "sd": 0.28481498
+        },
+        "MPOB_045": {
+          "n": 3,
+          "mean": 21.937248,
+          "sd": 0.82325303
+        },
+        "MPOB_058": {
+          "n": 3,
+          "mean": 15.505247,
+          "sd": 0.3639946
+        },
+        "MPOB_068": {
+          "n": 3,
+          "mean": 23.690967,
+          "sd": 0.70278655
+        },
+        "ctrl_media": {
+          "n": 3,
+          "mean": 18.707348,
+          "sd": 0.62243918
+        }
+      },
+      "contrasts": [
+        {
+          "condition": "MPOB_008",
+          "reference": "ctrl_media",
+          "percent_change": 24.901733,
+          "p": 0.00068743859,
+          "p_holm": 0.003437193
+        },
+        {
+          "condition": "MPOB_068",
+          "reference": "ctrl_media",
+          "percent_change": 26.639898,
+          "p": 0.00083178455,
+          "p_holm": 0.003437193
+        },
+        {
+          "condition": "MPOB_045",
+          "reference": "ctrl_media",
+          "percent_change": 17.265409,
+          "p": 0.006880183,
+          "p_holm": 0.0070494761
+        },
+        {
+          "condition": "MPOB_058",
+          "reference": "ctrl_media",
+          "percent_change": -17.116807,
+          "p": 0.0035247381,
+          "p_holm": 0.0070494761
+        },
+        {
+          "condition": "MPOB_041",
+          "reference": "ctrl_media",
+          "percent_change": -30.727023,
+          "p": 0.0010058881,
+          "p_holm": 0.003437193
+        },
+        {
+          "condition": "ctrl_media",
+          "reference": "MP",
+          "percent_change": 161.16469,
+          "p": 0.00010060488,
+          "p_holm": 0.0006036293
+        }
+      ]
+    },
+    "auc_blank_corrected": {
+      "definition": "trapezoidal area of blank-corrected OD600, first reading kept, OD*h",
+      "conditions": {
+        "MP": {
+          "n": 3,
+          "mean": 10.575847,
+          "sd": 0.52062532
+        },
+        "MPOB_008": {
+          "n": 3,
+          "mean": 27.226602,
+          "sd": 0.25708788
+        },
+        "MPOB_041": {
+          "n": 3,
+          "mean": 16.275937,
+          "sd": 0.37036857
+        },
+        "MPOB_045": {
+          "n": 3,
+          "mean": 26.006048,
+          "sd": 0.83028569
+        },
+        "MPOB_058": {
+          "n": 3,
+          "mean": 18.886047,
+          "sd": 0.17989287
+        },
+        "MPOB_068": {
+          "n": 3,
+          "mean": 27.295767,
+          "sd": 0.48318754
+        },
+        "ctrl_media": {
+          "n": 3,
+          "mean": 22.296148,
+          "sd": 0.72244003
+        }
+      },
+      "contrasts": [
+        {
+          "condition": "MPOB_008",
+          "reference": "ctrl_media",
+          "percent_change": 22.113478,
+          "p": 0.0034172261,
+          "p_holm": 0.010251678
+        },
+        {
+          "condition": "MPOB_068",
+          "reference": "ctrl_media",
+          "percent_change": 22.423687,
+          "p": 0.0010979648,
+          "p_holm": 0.0052353182
+        },
+        {
+          "condition": "MPOB_045",
+          "reference": "ctrl_media",
+          "percent_change": 16.639198,
+          "p": 0.0045492729,
+          "p_holm": 0.010251678
+        },
+        {
+          "condition": "MPOB_058",
+          "reference": "ctrl_media",
+          "percent_change": -15.294573,
+          "p": 0.010963416,
+          "p_holm": 0.010963416
+        },
+        {
+          "condition": "MPOB_041",
+          "reference": "ctrl_media",
+          "percent_change": -27.001127,
+          "p": 0.0010470636,
+          "p_holm": 0.0052353182
+        },
+        {
+          "condition": "ctrl_media",
+          "reference": "MP",
+          "percent_change": 110.8214,
+          "p": 4.6721183e-05,
+          "p_holm": 0.0002803271
+        }
+      ]
+    },
+    "peak_robust": {
+      "definition": "highest five-read running median of blank-corrected OD600",
+      "conditions": {
+        "MP": {
+          "n": 3,
+          "mean": 0.31823333,
+          "sd": 0.0020033306
+        },
+        "MPOB_008": {
+          "n": 3,
+          "mean": 0.69296667,
+          "sd": 0.0065850842
+        },
+        "MPOB_041": {
+          "n": 3,
+          "mean": 0.44776667,
+          "sd": 0.0051316014
+        },
+        "MPOB_045": {
+          "n": 3,
+          "mean": 0.65873333,
+          "sd": 0.017387735
+        },
+        "MPOB_058": {
+          "n": 3,
+          "mean": 0.60443333,
+          "sd": 0.017785762
+        },
+        "MPOB_068": {
+          "n": 3,
+          "mean": 0.691,
+          "sd": 0.0057166424
+        },
+        "ctrl_media": {
+          "n": 3,
+          "mean": 0.5624,
+          "sd": 0.011532563
+        }
+      },
+      "contrasts": [
+        {
+          "condition": "MPOB_008",
+          "reference": "ctrl_media",
+          "percent_change": 23.215979,
+          "p": 0.00031307238,
+          "p_holm": 0.0018784343
+        },
+        {
+          "condition": "MPOB_068",
+          "reference": "ctrl_media",
+          "percent_change": 22.866287,
+          "p": 0.00048521597,
+          "p_holm": 0.0024260798
+        },
+        {
+          "condition": "MPOB_045",
+          "reference": "ctrl_media",
+          "percent_change": 17.128971,
+          "p": 0.0023469557,
+          "p_holm": 0.0046939115
+        },
+        {
+          "condition": "MPOB_058",
+          "reference": "ctrl_media",
+          "percent_change": 7.4739213,
+          "p": 0.033661211,
+          "p_holm": 0.033661211
+        },
+        {
+          "condition": "MPOB_041",
+          "reference": "ctrl_media",
+          "percent_change": -20.382883,
+          "p": 0.00087381991,
+          "p_holm": 0.0026214597
+        },
+        {
+          "condition": "ctrl_media",
+          "reference": "MP",
+          "percent_change": 76.725673,
+          "p": 0.00053833743,
+          "p_holm": 0.0024260798
+        }
+      ]
+    }
+  },
+  "single_read_rises": {
+    "definition": "a read more than 0.1 OD above the mean of the same well's two neighbouring reads",
+    "treatment": "the read is replaced by that mean; each variant below uses auc_above_first only",
+    "outcome": "every auc_above_first comparison stays below Holm p = 0.05 in all three variants",
+    "raw_peak": {
+      "note": "the highest single read, a secondary metric, does depend on these reads",
+      "comparisons_below_holm_0.05": {
+        "as_measured": 0,
+        "every_such_read_replaced": 6
+      }
+    },
+    "variants": [
+      {
+        "name": "the ctrl_media read",
+        "replaced_reads": [
+          {
+            "condition": "ctrl_media",
+            "well": "D6",
+            "time_h": 30.9925,
+            "od": 0.8692,
+            "neighbour_mean": 0.5413
+          }
+        ],
+        "conditions": {
+          "MP": {
+            "n": 3,
+            "mean": 7.1630466,
+            "sd": 0.87348434
+          },
+          "MPOB_008": {
+            "n": 3,
+            "mean": 23.365802,
+            "sd": 0.56358907
+          },
+          "MPOB_041": {
+            "n": 3,
+            "mean": 12.959137,
+            "sd": 0.28481498
+          },
+          "MPOB_045": {
+            "n": 3,
+            "mean": 21.937248,
+            "sd": 0.82325303
+          },
+          "MPOB_058": {
+            "n": 3,
+            "mean": 15.505247,
+            "sd": 0.3639946
+          },
+          "MPOB_068": {
+            "n": 3,
+            "mean": 23.690967,
+            "sd": 0.70278655
+          },
+          "ctrl_media": {
+            "n": 3,
+            "mean": 18.670918,
+            "sd": 0.67165001
+          }
+        },
+        "contrasts": [
+          {
+            "condition": "MPOB_008",
+            "reference": "ctrl_media",
+            "percent_change": 25.145435,
+            "p": 0.00086427959,
+            "p_holm": 0.0043213979
+          },
+          {
+            "condition": "MPOB_068",
+            "reference": "ctrl_media",
+            "percent_change": 26.886991,
+            "p": 0.00087237488,
+            "p_holm": 0.0043213979
+          },
+          {
+            "condition": "MPOB_045",
+            "reference": "ctrl_media",
+            "percent_change": 17.494211,
+            "p": 0.006685305,
+            "p_holm": 0.010186658
+          },
+          {
+            "condition": "MPOB_058",
+            "reference": "ctrl_media",
+            "percent_change": -16.95509,
+            "p": 0.0050933291,
+            "p_holm": 0.010186658
+          },
+          {
+            "condition": "MPOB_041",
+            "reference": "ctrl_media",
+            "percent_change": -30.591862,
+            "p": 0.0014716626,
+            "p_holm": 0.0044149879
+          },
+          {
+            "condition": "ctrl_media",
+            "reference": "MP",
+            "percent_change": 160.65611,
+            "p": 8.6620353e-05,
+            "p_holm": 0.00051972212
+          }
+        ]
+      },
+      {
+        "name": "the MPOB_068 read",
+        "replaced_reads": [
+          {
+            "condition": "MPOB_068",
+            "well": "D4",
+            "time_h": 3.9925,
+            "od": 0.3109,
+            "neighbour_mean": 0.2003
+          }
+        ],
+        "conditions": {
+          "MP": {
+            "n": 3,
+            "mean": 7.1630466,
+            "sd": 0.87348434
+          },
+          "MPOB_008": {
+            "n": 3,
+            "mean": 23.365802,
+            "sd": 0.56358907
+          },
+          "MPOB_041": {
+            "n": 3,
+            "mean": 12.959137,
+            "sd": 0.28481498
+          },
+          "MPOB_045": {
+            "n": 3,
+            "mean": 21.937248,
+            "sd": 0.82325303
+          },
+          "MPOB_058": {
+            "n": 3,
+            "mean": 15.505247,
+            "sd": 0.3639946
+          },
+          "MPOB_068": {
+            "n": 3,
+            "mean": 23.678679,
+            "sd": 0.68256032
+          },
+          "ctrl_media": {
+            "n": 3,
+            "mean": 18.707348,
+            "sd": 0.62243918
+          }
+        },
+        "contrasts": [
+          {
+            "condition": "MPOB_008",
+            "reference": "ctrl_media",
+            "percent_change": 24.901733,
+            "p": 0.00068743859,
+            "p_holm": 0.003437193
+          },
+          {
+            "condition": "MPOB_068",
+            "reference": "ctrl_media",
+            "percent_change": 26.574215,
+            "p": 0.00076731759,
+            "p_holm": 0.003437193
+          },
+          {
+            "condition": "MPOB_045",
+            "reference": "ctrl_media",
+            "percent_change": 17.265409,
+            "p": 0.006880183,
+            "p_holm": 0.0070494761
+          },
+          {
+            "condition": "MPOB_058",
+            "reference": "ctrl_media",
+            "percent_change": -17.116807,
+            "p": 0.0035247381,
+            "p_holm": 0.0070494761
+          },
+          {
+            "condition": "MPOB_041",
+            "reference": "ctrl_media",
+            "percent_change": -30.727023,
+            "p": 0.0010058881,
+            "p_holm": 0.003437193
+          },
+          {
+            "condition": "ctrl_media",
+            "reference": "MP",
+            "percent_change": 161.16469,
+            "p": 0.00010060488,
+            "p_holm": 0.0006036293
+          }
+        ]
+      },
+      {
+        "name": "every such read on the plate",
+        "replaced_reads": [
+          {
+            "condition": "MPOB_068",
+            "well": "D4",
+            "time_h": 3.9925,
+            "od": 0.3109,
+            "neighbour_mean": 0.2003
+          },
+          {
+            "condition": "ctrl_media",
+            "well": "D6",
+            "time_h": 30.9925,
+            "od": 0.8692,
+            "neighbour_mean": 0.5413
+          },
+          {
+            "condition": "MP",
+            "well": "E2",
+            "time_h": 22.3258,
+            "od": 0.4181,
+            "neighbour_mean": 0.3166
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 25.6592,
+            "od": 0.4121,
+            "neighbour_mean": 0.29755
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 27.9925,
+            "od": 0.4621,
+            "neighbour_mean": 0.2872
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 30.6592,
+            "od": 0.4912,
+            "neighbour_mean": 0.2777
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 32.3258,
+            "od": 0.4313,
+            "neighbour_mean": 0.2726
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 36.6592,
+            "od": 0.3652,
+            "neighbour_mean": 0.261
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 44.3258,
+            "od": 0.4173,
+            "neighbour_mean": 0.2468
+          },
+          {
+            "condition": "MP",
+            "well": "E4",
+            "time_h": 45.9925,
+            "od": 0.366,
+            "neighbour_mean": 0.2449
+          }
+        ],
+        "conditions": {
+          "MP": {
+            "n": 3,
+            "mean": 7.0342728,
+            "sd": 0.68305019
+          },
+          "MPOB_008": {
+            "n": 3,
+            "mean": 23.365802,
+            "sd": 0.56358907
+          },
+          "MPOB_041": {
+            "n": 3,
+            "mean": 12.959137,
+            "sd": 0.28481498
+          },
+          "MPOB_045": {
+            "n": 3,
+            "mean": 21.937248,
+            "sd": 0.82325303
+          },
+          "MPOB_058": {
+            "n": 3,
+            "mean": 15.505247,
+            "sd": 0.3639946
+          },
+          "MPOB_068": {
+            "n": 3,
+            "mean": 23.678679,
+            "sd": 0.68256032
+          },
+          "ctrl_media": {
+            "n": 3,
+            "mean": 18.670918,
+            "sd": 0.67165001
+          }
+        },
+        "contrasts": [
+          {
+            "condition": "MPOB_008",
+            "reference": "ctrl_media",
+            "percent_change": 25.145435,
+            "p": 0.00086427959,
+            "p_holm": 0.0041217172
+          },
+          {
+            "condition": "MPOB_068",
+            "reference": "ctrl_media",
+            "percent_change": 26.821179,
+            "p": 0.00082434345,
+            "p_holm": 0.0041217172
+          },
+          {
+            "condition": "MPOB_045",
+            "reference": "ctrl_media",
+            "percent_change": 17.494211,
+            "p": 0.006685305,
+            "p_holm": 0.010186658
+          },
+          {
+            "condition": "MPOB_058",
+            "reference": "ctrl_media",
+            "percent_change": -16.95509,
+            "p": 0.0050933291,
+            "p_holm": 0.010186658
+          },
+          {
+            "condition": "MPOB_041",
+            "reference": "ctrl_media",
+            "percent_change": -30.591862,
+            "p": 0.0014716626,
+            "p_holm": 0.0044149879
+          },
+          {
+            "condition": "ctrl_media",
+            "reference": "MP",
+            "percent_change": 165.42784,
+            "p": 3.0229372e-05,
+            "p_holm": 0.00018137623
+          }
+        ]
+      }
+    ]
+  }
+}

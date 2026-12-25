@@ -1,0 +1,40 @@
+gap_id: gap:r2_published_frontier_superseded
+gap_type: CONFLICTING_RECORD
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-27'
+affected_activities:
+- act:r2_mc_pareto
+- act:r2_pareto
+affected_entities:
+- ent:r2_growth_statistics
+description: 'RESOLVED 2026-07-27. The corrected analyses are now IN this manifest - act:r2_adapt_growth_samewell,
+  act:r2_mc_pareto_samewell (declaring supersedes: act:r2_mc_pareto) and act:r2_growth_axis_comparison
+  - all three replay-VERIFIED, and the superseded MC run carries status: SUPERSEDED. claim:r2_mc_stability
+  is retired as SUPERSEDED and replaced by claim:r2_mc_stability_samewell. NOTE that the replacement claim
+  is recorded as CONTESTED, not SUPPORTED: on absolute OD600 at t2 exactly one condition is MC-stable
+  (MPOB_020 at 0.871, MPOB_058 fallen to 0.278, MPOB_008 the robust carry-over at 0.667), but on the increment
+  definition of growth that the round-2 data README recommends, NO condition reaches 0.8. What is robust
+  is the ordering, not a sole winner. As raised: the published joint growth-vs-Nd frontier paired 24 h
+  Biolog biomass with 6 h arsenazo Nd. Recomputation on the contemporaneous same-well axis moves the sole
+  MC-stable winner from MPOB_058 (0.922 -> 0.278) to MPOB_020 (0.076 -> 0.871). STATUS.md marks the frontier
+  superseded and the v16 allocation ON HOLD - but THIS MANIFEST still records the superseded Pareto and
+  MC activities as VERIFIED against ent:r2_growth_statistics, and the corrected outputs (round2_mc_pareto_samewell,
+  round2_growth_axis_comparison) appear in it nowhere. A relevant OBSERVATION also emerged on 2026-07-27:
+  the Biolog Odin DOES NOT SHAKE, while the arsenazo samples were drawn from a SHAKING plate (operator,
+  Google Doc comment). CORRECTED 2026-07-27: this was previously written up as the MECHANISM explaining
+  a missing Biolog signal at 6-9 h. It is not doing that work, because the premise was wrong - proper
+  ANOVA shows the Biolog signal is weak-but-real on absolute absorbance and strong on the within-well
+  increment. Differential aeration remains a real reason the two plates are not interchangeable, but it
+  is an uncontrolled difference between them, not an explanation of an absence. The argument for the same-well
+  axis does not rest on it.'
+consequence: The provenance record certifies a result the project has already retracted, and does not
+  contain the analysis that replaced it. Anyone reading the manifest alone would reproduce the superseded
+  frontier and find it verified. Previously understated as gap:metric_heterogeneity_across_layers, which
+  describes generic cross-layer metric sensitivity rather than a specific published result being wrong.
+remediation: 'The experimentalist CONFIRMED the correct pairing on 2026-07-27: ''when analyzing arsenazo
+  assay, please use OD600 values that come from the same sample'' and ''yes correct, these are two different
+  sets of data but has the same media design''. Done. Two pieces of DOWNSTREAM work remain and are deliberately
+  not folded into this gap: the v16 anchor allocation still needs recomputing on the corrected frontier
+  (STATUS.md marks it ON HOLD), and the manuscript text still cites the superseded winner (repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md
+  2.5).'

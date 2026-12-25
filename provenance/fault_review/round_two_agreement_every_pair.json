@@ -1,0 +1,464 @@
+{
+ "summary_sha256": "a4e4328ce9561885ca07e139d0a717bb8b63b49efef6f89af53de99d2b2566ef",
+ "what": "For every pair of copies of one survey, the judgements item against item: rows are the first copy of the pair, columns the second. Kappa is Cohen's, unweighted, over the three judgements; it is null when chance agreement is 1, and 0 whenever one copy of the pair gives the same judgement to every item. Made from the pair counts of the review summary named by `summary_sha256`; no item's judgement is read. A copy made by a model is named by the model. The tables describe how far two copies agree, not whether either is right.",
+ "items": 44,
+ "copies": [
+  "declared_reviewer",
+  "second_copy",
+  "claude-fable-5-2",
+  "gpt-6.3-astra",
+  "gemini-4-neon-xhigh"
+ ],
+ "pairs": [
+  {
+   "copies": "declared_reviewer / second_copy",
+   "rows": "declared_reviewer",
+   "columns": "second_copy",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 23,
+     "no": 8,
+     "cannot tell": 1
+    },
+    "no": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 10,
+     "no": 1,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 32,
+    "no": 1,
+    "cannot tell": 11
+   },
+   "column_totals": {
+    "yes": 34,
+    "no": 9,
+    "cannot tell": 1
+   },
+   "items": 44,
+   "same_judgement": 23,
+   "observed_agreement": 0.5227,
+   "observed_agreement_exact": "23/44",
+   "expected_agreement": 0.5723,
+   "expected_agreement_exact": "277/484",
+   "kappa": -0.1159,
+   "kappa_exact": "-8/69"
+  },
+  {
+   "copies": "declared_reviewer / claude-fable-5-2",
+   "rows": "declared_reviewer",
+   "columns": "claude-fable-5-2",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 28,
+     "no": 4,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 10,
+     "no": 1,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 32,
+    "no": 1,
+    "cannot tell": 11
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 28,
+   "observed_agreement": 0.6364,
+   "observed_agreement_exact": "7/11",
+   "expected_agreement": 0.6472,
+   "expected_agreement_exact": "1253/1936",
+   "kappa": -0.0307,
+   "kappa_exact": "-21/683"
+  },
+  {
+   "copies": "declared_reviewer / gpt-6.3-astra",
+   "rows": "declared_reviewer",
+   "columns": "gpt-6.3-astra",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 26,
+     "no": 6,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 10,
+     "no": 1,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 32,
+    "no": 1,
+    "cannot tell": 11
+   },
+   "column_totals": {
+    "yes": 37,
+    "no": 7,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 26,
+   "observed_agreement": 0.5909,
+   "observed_agreement_exact": "13/22",
+   "expected_agreement": 0.6152,
+   "expected_agreement_exact": "1191/1936",
+   "kappa": -0.0631,
+   "kappa_exact": "-47/745"
+  },
+  {
+   "copies": "declared_reviewer / gemini-4-neon-xhigh",
+   "rows": "declared_reviewer",
+   "columns": "gemini-4-neon-xhigh",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 28,
+     "no": 4,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 10,
+     "no": 1,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 32,
+    "no": 1,
+    "cannot tell": 11
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 28,
+   "observed_agreement": 0.6364,
+   "observed_agreement_exact": "7/11",
+   "expected_agreement": 0.6472,
+   "expected_agreement_exact": "1253/1936",
+   "kappa": -0.0307,
+   "kappa_exact": "-21/683"
+  },
+  {
+   "copies": "second_copy / claude-fable-5-2",
+   "rows": "second_copy",
+   "columns": "claude-fable-5-2",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 34,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 4,
+     "no": 5,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 34,
+    "no": 9,
+    "cannot tell": 1
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 39,
+   "observed_agreement": 0.8864,
+   "observed_agreement_exact": "39/44",
+   "expected_agreement": 0.7082,
+   "expected_agreement_exact": "1371/1936",
+   "kappa": 0.6106,
+   "kappa_exact": "69/113"
+  },
+  {
+   "copies": "second_copy / gpt-6.3-astra",
+   "rows": "second_copy",
+   "columns": "gpt-6.3-astra",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 34,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 2,
+     "no": 7,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 34,
+    "no": 9,
+    "cannot tell": 1
+   },
+   "column_totals": {
+    "yes": 37,
+    "no": 7,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 41,
+   "observed_agreement": 0.9318,
+   "observed_agreement_exact": "41/44",
+   "expected_agreement": 0.6823,
+   "expected_agreement_exact": "1321/1936",
+   "kappa": 0.7854,
+   "kappa_exact": "161/205"
+  },
+  {
+   "copies": "second_copy / gemini-4-neon-xhigh",
+   "rows": "second_copy",
+   "columns": "gemini-4-neon-xhigh",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 34,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 4,
+     "no": 5,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 1,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 34,
+    "no": 9,
+    "cannot tell": 1
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 39,
+   "observed_agreement": 0.8864,
+   "observed_agreement_exact": "39/44",
+   "expected_agreement": 0.7082,
+   "expected_agreement_exact": "1371/1936",
+   "kappa": 0.6106,
+   "kappa_exact": "69/113"
+  },
+  {
+   "copies": "claude-fable-5-2 / gpt-6.3-astra",
+   "rows": "claude-fable-5-2",
+   "columns": "gpt-6.3-astra",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 37,
+     "no": 2,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 0,
+     "no": 5,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 0,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "column_totals": {
+    "yes": 37,
+    "no": 7,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 42,
+   "observed_agreement": 0.9545,
+   "observed_agreement_exact": "21/22",
+   "expected_agreement": 0.7634,
+   "expected_agreement_exact": "739/968",
+   "kappa": 0.8079,
+   "kappa_exact": "185/229"
+  },
+  {
+   "copies": "claude-fable-5-2 / gemini-4-neon-xhigh",
+   "rows": "claude-fable-5-2",
+   "columns": "gemini-4-neon-xhigh",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 39,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 0,
+     "no": 5,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 0,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 44,
+   "observed_agreement": 1.0,
+   "observed_agreement_exact": "1",
+   "expected_agreement": 0.7986,
+   "expected_agreement_exact": "773/968",
+   "kappa": 1.0,
+   "kappa_exact": "1"
+  },
+  {
+   "copies": "gpt-6.3-astra / gemini-4-neon-xhigh",
+   "rows": "gpt-6.3-astra",
+   "columns": "gemini-4-neon-xhigh",
+   "judgements": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "table": {
+    "yes": {
+     "yes": 37,
+     "no": 0,
+     "cannot tell": 0
+    },
+    "no": {
+     "yes": 2,
+     "no": 5,
+     "cannot tell": 0
+    },
+    "cannot tell": {
+     "yes": 0,
+     "no": 0,
+     "cannot tell": 0
+    }
+   },
+   "row_totals": {
+    "yes": 37,
+    "no": 7,
+    "cannot tell": 0
+   },
+   "column_totals": {
+    "yes": 39,
+    "no": 5,
+    "cannot tell": 0
+   },
+   "items": 44,
+   "same_judgement": 42,
+   "observed_agreement": 0.9545,
+   "observed_agreement_exact": "21/22",
+   "expected_agreement": 0.7634,
+   "expected_agreement_exact": "739/968",
+   "kappa": 0.8079,
+   "kappa_exact": "185/229"
+  }
+ ]
+}

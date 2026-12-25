@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "activity": "retained-prediction-error-supplement",
+  "classification": "new retrospective diagnostics from retained predictions",
+  "created_utc": "2026-11-25T20:09:46.485556+00:00",
+  "command": [
+    "scripts/summarize_retained_prediction_errors.py",
+    "--output-dir",
+    "outputs/reproduction/retained-prediction-errors-20261125a",
+    "--iterations",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "git_revision": "d06267be33e22c51e9e1936a7750951ccc49c250",
+  "git_status": [],
+  "model_fitting_performed": false,
+  "exclusion_rule_changed": false,
+  "datasets": [
+    "benchmark_590",
+    "surface_raw_auc_above_baseline_590",
+    "surface_raw_max_slope_590",
+    "surface_plate_auc_above_baseline_590",
+    "surface_plate_max_slope_590"
+  ],
+  "source_verification": {
+    "sources_sha256": "8e03fbc48eba3a801af9b674405bf45555852aca2912d4e932244a88a0e2a842",
+    "inputs": {
+      "benchmark_predictions_590.tsv": {
+        "original_path": "outputs/table_s2_benchmark_590_uncertainty/predictions.tsv",
+        "sha256": "4032b67b7910d90e5b9c2ee6594e6b6a5723bab3f2525f82235b5555b6e07711",
+        "size_bytes": 5240,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      },
+      "benchmark_metadata_590.json": {
+        "original_path": "outputs/table_s2_benchmark_590_uncertainty/RUN_METADATA.json",
+        "sha256": "ea78d8ed302e55f113bd8cf08ad7e22ff178f15fda5b74b69ca6041c81541088",
+        "size_bytes": 762,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      },
+      "benchmark_results_590.tsv": {
+        "original_path": "outputs/table_s2_benchmark_590/benchmark_results.tsv",
+        "sha256": "5b747f7b81dbd55b392a89a0fd9254838afe9c6dc46353090413c58b4fe18ad0",
+        "size_bytes": 217,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      },
+      "surface_raw_conditions_590.tsv": {
+        "original_path": "outputs/round2_response_surface_grid_nested_cv/response_surface_grid_590nm_conditions.tsv",
+        "sha256": "7b2ef5beb95735eb31357eea262438c65bb75b8f4bd5d93b4ca21b40da9fb4cb",
+        "size_bytes": 14536,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      },
+      "surface_plate_conditions_590.tsv": {
+        "original_path": "outputs/round2_response_surface_grid_nested_cv/response_surface_grid_590nm_plate_referenced_conditions.tsv",
+        "sha256": "115c7762df0fea81b73dc7a37807c75fdffa1a2ae8366ef5bdf47d9cabc6b064",
+        "size_bytes": 14996,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      },
+      "surface_skill_590.tsv": {
+        "original_path": "outputs/round2_response_surface_grid_nested_cv/response_surface_grid_590nm_skill.tsv",
+        "sha256": "7bb1cc761761e1998e9f752c6cc2d48b9781337cff5bc565bd80f29e311a8934",
+        "size_bytes": 1457,
+        "historical_frozen_pins": [],
+        "identity_status": "retrospective fingerprint of retained source; not an original-time checksum"
+      }
+    },
+    "benchmark_original_metadata": {
+      "script": "scripts/benchmark/benchmark_uncertainty.py",
+      "git_commit": "01bde4315513da3ee3f2410faf6f9b6e3d9bbfff",
+      "target": "AUC_590_mean",
+      "n_conditions": 70,
+      "merged_csv": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+      "merged_csv_sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+      "archived_tsv": "outputs/table_s2_benchmark_590/benchmark_results.tsv",
+      "archived_tsv_sha256": "5b747f7b81dbd55b392a89a0fd9254838afe9c6dc46353090413c58b4fe18ad0",
+      "seeds": {
+        "models": "random_state=0 as in run_dry_benchmark.py",
+        "bootstrap": 0
+      },
+      "n_boot": 2000,
+      "sklearn": "1.8.0",
+      "numpy": "2.2.6",
+      "reproduced_archived_R2_within_tolerance": true
+    },
+    "surface_score_checks": [
+      {
+        "dataset": "surface_raw_auc_above_baseline_590",
+        "retained_r2_nested": 0.6452984589,
+        "verified_fold_mean_skill": 0.6452984588965693
+      },
+      {
+        "dataset": "surface_raw_max_slope_590",
+        "retained_r2_nested": 0.6978236959,
+        "verified_fold_mean_skill": 0.6978236959181183
+      },
+      {
+        "dataset": "surface_plate_auc_above_baseline_590",
+        "retained_r2_nested": 0.5884738637,
+        "verified_fold_mean_skill": 0.5884738636919098
+      },
+      {
+        "dataset": "surface_plate_max_slope_590",
+        "retained_r2_nested": 0.7036996963,
+        "verified_fold_mean_skill": 0.7036996962851132
+      }
+    ]
+  },
+  "settings": {
+    "iterations": 2000,
+    "seed": 0,
+    "rng": "numpy.default_rng/PCG64",
+    "interval": "pointwise percentile 95%",
+    "resampling": "paired conditions"
+  },
+  "environment": {
+    "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 06:11:05) [Clang 19.1.7 ]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.16.3"
+    }
+  },
+  "code_sha256": {
+    "scripts/summarize_retained_prediction_errors.py": "c535103b320428bae8bc75448f3367bef7021bc76d6d1c9332c19a881cb42662",
+    "src/microgrowagents/analysis/prediction_error_summary.py": "78101915120f667c83f5474dc57e98935e2068e23cdc51fca380a058fd036372",
+    "src/microgrowagents/analysis/archived_reasoning_replay.py": "ff41300178611b63670fb74db98a191d27dcb830ceb017cd325a42a068536e59",
+    "uv.lock": "89a62592302c758e1991bc083a459ac654b81c7395e29b602dd68c3a893e745a",
+    "pyproject.toml": "03a04e6c76283502ad6ed77a590d26cde87f3a37d76f932c58b50063366a4fa6"
+  },
+  "outputs": {
+    "summary.json": "2a96d045d4b66ff0240e2d44a58ce2a5b56c692c1ebb80ab24fa4b74983ba95a",
+    "metrics.tsv": "15082c3eab283e86c40f2eee2454f5656106f01693c3a6777fcbaafde44cc40e",
+    "REPORT.md": "5d7bf7d934d28ea0bd29090c82cd4fbab3b4be11edc4a8845879c8407157945c",
+    "paired_differences.tsv": "81bd00c899770b8e98a78cfff5f9dc25163c6f0a8d5ed7083afe279c94a4d1ab"
+  }
+}

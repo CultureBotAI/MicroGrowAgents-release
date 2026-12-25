@@ -1,0 +1,35 @@
+{
+  "command": [
+    "scripts/adhoc/audit_macos_wheel_identity_20261019.py",
+    "--evidence-root",
+    "${EVIDENCE_ROOT}",
+    "--output-dir",
+    "tmp/mac-native-audit-canary-final",
+    "--package",
+    "contourpy",
+    "--offline",
+    "--wheel-cache",
+    "tmp/mac-native-audit/wheels"
+  ],
+  "created_utc": "2026-10-19T17:32:03.935615+00:00",
+  "inputs": {
+    "${AUDIT_WORKTREE}/tmp/mac-native-audit/wheels/contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl": "d002b6f00d73d69333dac9d0b8d5e84d9724ff9ef044fd63c5986e62b7c9e1b1",
+    "${EVIDENCE_ROOT}/provenance/license_alternatives/20261014-migration/candidate-environment-audit.json": "f33c3c6acd1b9153f5e6cb69ef19162e019d8fdb002b73c2b5589a06cf577ff3",
+    "${EVIDENCE_ROOT}/provenance/license_alternatives/20261015-upstream-review/pypi/contourpy-1.3.3.json": "d9f84d19398beebd015473d40ea0b10a1eb96705ee18df05bd947a12584ac28d"
+  },
+  "offline": true,
+  "outputs": {
+    "metadata/contourpy/0-0-8be4c6186ced6918.txt": "8be4c6186ced6918559f36577f90b906c31edc324082ae531274bfb75da40d5f",
+    "metadata/contourpy/0-1-aecca08cac3fb4a0.txt": "aecca08cac3fb4a01947f41c1e448f1b957e72081164a44c60113084ca418e95",
+    "metadata/contourpy/0-2-c43cef86baef09cf.txt": "c43cef86baef09cff9c77975e578fa8cca0c9454df40dc176938b499a63de54a",
+    "notices/contourpy/0-0-34170979fc64f4f5.txt": "34170979fc64f4f5e6dfa66ef27dec314ffffc5852000c60f4836ec1dfbf156e",
+    "pypi/contourpy-1.3.3.json": "d9f84d19398beebd015473d40ea0b10a1eb96705ee18df05bd947a12584ac28d",
+    "summary.json": "92227066b4c513e88e73ccde93e7996d2913e9a23a3fa8d4af7af347cfc33167",
+    "wheels/contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl": "d002b6f00d73d69333dac9d0b8d5e84d9724ff9ef044fd63c5986e62b7c9e1b1"
+  },
+  "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 06:11:05) [Clang 19.1.7 ]",
+  "script": "${AUDIT_WORKTREE}/scripts/adhoc/audit_macos_wheel_identity_20261019.py",
+  "script_sha256": "1fe59ae9a8c2c5f3c64ba904b801d8d3245d4e6ba16b2eb592691d9677db29a9",
+  "selected_package": "contourpy",
+  "wheel_cache": "${AUDIT_WORKTREE}/tmp/mac-native-audit/wheels"
+}

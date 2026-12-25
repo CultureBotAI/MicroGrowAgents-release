@@ -1,0 +1,48 @@
+gap_id: gap:hand_compressed_collaborator_docs_unchecked
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-27'
+affected_activities:
+- act:r2_nd_within_plate
+affected_entities:
+- ent:r2_nd_within_plate_report
+description: 'RESOLVED 2026-07-28 - see the remediation; the runner is parameterised, the snapshot is
+  pulled from the live document, and the verdict binds to a body digest. The account below is the problem
+  as it stood. Documents sent to external collaborators are hand-compressed from the generated record,
+  and nothing checks that the compression preserves the claim. DEMONSTRATED 2026-07-27, not hypothetical:
+  the published collaborator document ''Open Requests v3.2'' asserted ''ZERO of 69 conditions remove more
+  Nd than the baseline''. The generated source it was written from (docs/Qs_FOR_EXPERIMENTALISTS.md, section
+  6a) says the true thing - 13 of 69 remove more on the observed means, NONE of them significantly, 47
+  significantly worse. Dropping the single word ''significantly'' inverted a factual claim, and it was
+  published to the one person able to check it. Caught by an independent Codex review before the document
+  was shared, and corrected in v3.3. A contributing cause is fixed separately: scripts/analyze_round2_nd_within_plate.py
+  named two different tests ''primary'' - plate-local in its docstring, beats_control_primary and console
+  summary, but global-pooled in its markdown renderer - so a summariser reading the report could pair
+  a plate-local count with pooled p-values without noticing. The renderer now matches the test the module
+  argues for.'
+consequence: 'Every provenance control in this project operates on the repository. The artifacts that
+  actually reach people outside it - Google Docs, emails - are hand-written prose with no generation step,
+  no checksum and no test, so a claim can be true in the manifest, true in the generated markdown, and
+  false in the document a collaborator reads. The existing controls cannot detect this class of error
+  by construction. It is also the second instance of the same shape in two days: gap:r2_retracted_frontier_still_live_in_artifacts
+  records that correcting the provenance record did not correct the figures, and this records that it
+  did not correct the outgoing prose either.'
+remediation: 'RESOLVED 2026-07-28. The review is now a repeatable control rather than a one-off. WHAT
+  WAS WRONG: scripts/review_experimentalist_requests_codex.sh hardcoded the v3.2 snapshot path and version
+  label in five places, so it could not review the document that was actually live - the control existed
+  but pointed at history. And the snapshot itself had to be produced by hand, which is why the gap recorded
+  that v3.3 ''has no snapshot and cannot be reviewed''. WHAT WAS DONE: (1) scripts/gdoc/snapshot_gdoc.py
+  pulls the live document''s body straight from Drive (`just snapshot-gdoc`), so a current snapshot is
+  one command rather than a manual copy; (2) the runner takes --snapshot and --doc-id, and with neither
+  it snapshots the LIVE document itself, so the default path reviews what a collaborator would actually
+  open; (3) the verdict header records the full body SHA256 and links the source document. ONE SUBTLETY
+  THAT MATTERS: the verdict binds to the digest of the BODY, not of the snapshot FILE. The snapshot carries
+  a provenance header containing the time it was taken, so hashing the file would mean re-snapshotting
+  an UNCHANGED document yields a different digest and the binding breaks for no reason - which trains
+  everyone to ignore it. Verified: two snapshots of the same unchanged document produce the same recorded
+  digest. A snapshot with no recorded body digest falls back to the file digest and SAYS SO, rather than
+  emitting a number whose meaning silently differs. WHAT REMAINS, and it is a policy choice rather than
+  code: nothing yet REFUSES to share a document that failed review or was never reviewed. The digest makes
+  that gate possible - compare the recorded digest against the live body before sharing - but sharing
+  happens by hand in a browser, so the check cannot be enforced from here.'

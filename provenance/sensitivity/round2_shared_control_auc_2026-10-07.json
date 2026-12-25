@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "analysis": "round2-shared-control-auc-v1",
+  "classification": "supplementary retrospective sensitivity; new activity",
+  "created_utc": "2026-10-08T05:18:00.809894+00:00",
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "scripts/analyze_round2_shared_control_auc.py",
+    "--input-root",
+    "<source-checkout>",
+    "--output-dir",
+    "<new-output-directory>",
+    "--seed",
+    "20261007",
+    "--iterations",
+    "50000"
+  ],
+  "git_revision": "e1c95065d08a3af0b431a784390aa955e77c0bdc",
+  "git_status": [],
+  "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 06:11:05) [Clang 19.1.7 ]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8",
+    "openpyxl": "3.1.5"
+  },
+  "settings": {
+    "seed": 20261007,
+    "iterations": 50000,
+    "rng": "numpy.default_rng/PCG64",
+    "interval": "pointwise percentile 95%",
+    "resampling": "independent candidate wells; one control draw per plate reused",
+    "exclusions": "48 calibration assignments only; no fit-quality exclusion"
+  },
+  "inputs": [
+    {
+      "identity": "r2_per_well_590",
+      "path": "outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv",
+      "sha256": "8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0"
+    },
+    {
+      "identity": "ent:r2_well_assignment",
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx",
+      "sha256": "c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04"
+    },
+    {
+      "identity": "ent:r2_biolog_raw_1",
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv",
+      "sha256": "eebcd006a53336050373fa4ed1198b274a5877563145f154dd42a318aba7d2d2"
+    },
+    {
+      "identity": "ent:r2_biolog_raw_2",
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv",
+      "sha256": "da970e3eae004bbad6fd585bc785ad300c21fae73fe294a710d3bf7608647a60"
+    },
+    {
+      "identity": "ent:r2_biolog_raw_3",
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv",
+      "sha256": "9ea77975e0b9cf6de5a6e4a043b1c4f42cfa5d1ecf8f144c64f8e48cdf8cf830"
+    },
+    {
+      "identity": "ent:r2_biolog_raw_4",
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv",
+      "sha256": "c5ea356e224479a7b5c6525aff615c57dc50ff703eedc836b4d8e87d72aaaba1"
+    }
+  ],
+  "input_verification": {
+    "sample_wells": 292,
+    "candidates": 69,
+    "calibration_wells_excluded": 48,
+    "fit_quality_exclusions": 0,
+    "poor_fit_wells_retained": 8,
+    "plates": [
+      {
+        "plate": 1,
+        "timepoints": 144,
+        "start_h": 0.0,
+        "end_h": 47.66583333333333,
+        "max_auc_error": 4.440892098500626e-16
+      },
+      {
+        "plate": 2,
+        "timepoints": 144,
+        "start_h": 0.0,
+        "end_h": 47.66583333333333,
+        "max_auc_error": 4.440892098500626e-16
+      },
+      {
+        "plate": 3,
+        "timepoints": 144,
+        "start_h": 0.0,
+        "end_h": 47.66583333333333,
+        "max_auc_error": 4.440892098500626e-16
+      },
+      {
+        "plate": 4,
+        "timepoints": 144,
+        "start_h": 0.0,
+        "end_h": 47.66583333333333,
+        "max_auc_error": 4.440892098500626e-16
+      }
+    ]
+  },
+  "code_and_contract_sha256": {
+    "scripts/analyze_round2_shared_control_auc.py": "ce3e956088853997454e5796216964da529536408adc07ad058bcc5715980197",
+    "src/microgrowagents/analysis/plate_control_sensitivity.py": "d7fb78f1c8c5d002849c197aa1848e8030f324053d99e46fd0e8579615d5be82",
+    "scripts/analyze_growth_auc_primary.py": "dc1134d1575c5e3e568e5b39e696f210acdf15119b1e142e981c9ef5ae3401ba",
+    "scripts/fit_kinetic_curves.py": "6b14a7501df842c1544d6954380c5e84b290c9f0ea474e5bdc1ce6d434b0e19c",
+    "frozen_baseline.json": "9a9b781e82491216bf7cbe14d5786f785eb886836e957a4f5d63443367d02a42",
+    "provenance/exploratory/anova_factor_decomposition_v1.yaml": "30b4bf061811580a62502afaf28585c74f74be2480f85c0640723309e748062f",
+    "pyproject.toml": "2b87fe48f94a3870511b1620cc5d4f355f8633dc4712c7e7c1d876f20b96381a",
+    "uv.lock": "3950bc168e748ef0b9f3bfa0fb92f92f0c52545f6ca77d608c55b8c50971b2cb"
+  },
+  "outputs": {
+    "REPORT.md": "9527aed9338fce8221eae784c84d210cac6cb309afd28fee56b61e6ad659c598",
+    "candidate_estimates.tsv": "740cdc049ba44a143b4fe176157b10b781bfffaa66a21414de554e7861a6351a",
+    "control_differences.tsv": "777119f3b3425cd6cbc13c50f31c99937ef32d831b957fd60f0d8bb7b7d446ca",
+    "control_summary.tsv": "665fc187ed1e4dc01745e11ffe71c5efd6e8740c549c36bcdb6a62cddc366ae1",
+    "rank_agreement.tsv": "eec35e67ec629147867e90d39ce0bd272db4bc40e45b338aa63ebd2cc3af594f",
+    "shared_control_sensitivity.pdf": "b8606cc8df546d8be97a1072a0086be3990f8cd4b5b7a5c4ab7426426ef55bc2",
+    "shared_control_sensitivity.png": "38812528a1fb76aba7924cc7641ade2e9159941236c96afb19570979445e79f8",
+    "well_auc.tsv": "88ae7939a408f607d03ec930b553a5c6e9d5c7763f7f41e3fb1b60c8c036f6b0"
+  },
+  "local_full_receipt": {
+    "path": "tmp/handoffs/round2-shared-control-auc-2026-10-07/analysis-reviewed/RUN_METADATA.json",
+    "sha256": "5f186e4d3f667851d02df0e21e68cf9f445a315c97eede6a67710222c2c1b3bc"
+  },
+  "local_output_directory": "tmp/handoffs/round2-shared-control-auc-2026-10-07/analysis-reviewed",
+  "review_fix_comparison": {
+    "prior_run_revision": "b9d2ce248b3d0b4bf5d60a1c4f80f1dc6686e3a9",
+    "all_tables_report_png_byte_identical": true,
+    "pdf_difference": "creation timestamp metadata; unchanged plotted values"
+  }
+}

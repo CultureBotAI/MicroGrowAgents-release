@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "id": "claude-code-native-v1",
+  "registered_for": [
+    "agentic-prereg-claude-units-v1",
+    "agentic-prereg-claude-faults-opus-v1",
+    "agentic-prereg-claude-faults-fable-v1"
+  ],
+  "owner_decision_date": "2026-10-06",
+  "binary": {
+    "name": "Claude Code CLI",
+    "version": "2.1.292",
+    "version_output": "2.1.292 (Claude Code)",
+    "sha256": "97a01e5bc74a199e67189435d0331ea3a24eac2e07db4b76d9148c5b0386138f",
+    "source_at_registration": "~/.local/share/claude/versions/2.1.292",
+    "pinned_copy": "~/.mga-prereg/claude-code/2.1.292/claude",
+    "verify_before_every_trial": true,
+    "verification": "the pinned copy exists, its sha256 equals this value and its --version output equals version_output; the PATH claude and auto-updated builds are never used"
+  },
+  "auth": {
+    "method": "claude.ai subscription login",
+    "api_key": false,
+    "status_required": {
+      "loggedIn": true,
+      "authMethod": "claude.ai",
+      "apiProvider": "firstParty"
+    },
+    "status_forbidden_keys": [
+      "apiKeySource"
+    ],
+    "status_note": "claude auth status --json of the pinned binary (fields loggedIn, authMethod, apiProvider, configDirectory, projectsDirectory, analyticsDisabled, subscriptionType and identity fields). The recorder refuses another authMethod or apiProvider, any apiKeySource (an API key from the environment or settings) and a configDirectory other than the block's registered config dir; the launcher checks the recorded values before every session (#1336).",
+    "mode": "native (claude -p, headless)",
+    "config_dir": "a dedicated CLAUDE_CONFIG_DIR per model (config_dirs), each logged in once by the owner; a block runs only in the config_dirs entry of its model, checked by the launcher before any gate and again with the activation receipt before every session (#1330); its path, the account type and `claude auth status` (identity fields removed) are recorded in the activation receipt",
+    "config_dirs": {
+      "claude-opus-5-5": "~/.mga-prereg/claude-config-opus",
+      "claude-fable-5-1": "~/.mga-prereg/claude-config-fable"
+    },
+    "config_dir_guard": "the launcher refuses ~/.claude, ~/.claude-work and the launching shell's own CLAUDE_CONFIG_DIR (after following symlinks), and any config dir holding CLAUDE.md, settings.json, settings.local.json, hooks, non-empty skills/agents/commands/output-styles directories or an installed plugin",
+    "config_dir_exclusive": "from the tag until all four execution_sequence blocks are settled, no claude process other than the launcher and its activation recorder (whose auth status call uses the registered environment) may use a config_dirs entry: the pinned binary reads the client data cached there and, with CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC set, never refetches it, so an outside run could change it (#1367); the pre-tag synthetic probes ran their sessions through the launcher under the registered environment; a re-login, if one is ever needed, stops execution for the owner, and if done it runs under the registered environment and is disclosed",
+    "activation_receipt": "<results>/activation/block-<order>.json per execution_sequence block, written only by `run_claude_program.py --record-activation <order>` under the cohort's execution lock (no model call and no session; it verifies every field itself, refuses to write when any check fails and never overwrites a receipt, #1331) and checked before every session: schema_version 1, cohort, block_order, model_group, model, tag_commit, resolved claude_config_dir (the block model's config_dirs entry), binary {path, sha256, version_output}, model_calls 0, inventory_verified, session_tree_empty, prior_sessions for a later block of the same cohort (see session_tree_empty), auth_status_redacted (only loggedIn, authMethod, apiProvider and subscriptionType, scalar values, with auth.status_required) with auth_status_redacted_keys naming every dropped field, recorded_at; a block after a block of another model adds account_switch {after_block, recorded_at, unchanged: execution_sequence.account_switch.unchanged}, recorded only when the previous block's receipt carries the same tag commit and binary; the launcher before every session and registration both require recorded_at to be no later than the start of the block's first attempt (#1357)",
+    "session_tree_empty": "true when the cohort's <results>/sessions/ directory is absent or holds no entry at all (a stray file counts) as the activation receipt is recorded. The first execution_sequence block of each cohort requires it: no counted or uncounted session has been deposited in the registered results tree. A later block of the same cohort (block 3, the claude-fable-5-1 ladder over block 1's retained claude-opus-5-5 sessions) records the tree truthfully and adds prior_sessions {after_blocks, register_records, register_sha256, session_dirs, all_accounted}: every entry present is the retained session directory of a register record of an earlier block of the cohort, every earlier block is settled, register_sha256 is the sha256 of that register prefix (a register with a blank line is refused), and before every session the prefix must still hash to it, hold only the earlier blocks' attempts and be followed only by this block's. No session is moved, deleted or relabelled to satisfy activation (#1329). session_tree_empty does not describe the dedicated config dir: <claude_config_dir>/projects/ may still hold pre-tag synthetic probe transcripts, each listed by session id and path in its probe_report.json, which Claude, which runs the probes, moves out of the config dir into that probe's scratch directory before recording the receipt; the recorder refuses a config dir holding a native transcript whose session id is not a registered attempt of the execution sequence, and the native-transcript copy matches by host-assigned session id, so a leftover probe transcript cannot be taken for a counted one",
+    "account_switch": "only between execution_sequence blocks 2 and 3, by the owner, after \"the opus 5.5 results are done\" (the owner's words of 2026-10-06), which the launcher reads as every claude-opus-5-5 slot settled (execution_sequence.settled); binary, flags, environment allowlist, prompts and budgets stay unchanged; recorded in an activation receipt"
+  },
+  "model": {
+    "source": "config models[model_group]; full registered ID passed with --model",
+    "effort": "high",
+    "effort_passed_explicitly": true,
+    "effort_audited_per_assistant_record": true,
+    "thinking": "model default; never disabled or budgeted by flag"
+  },
+  "command": {
+    "executable": "binary.pinned_copy",
+    "flags": [
+      "-p",
+      "--restricted",
+      "--setting-sources",
+      "",
+      "--settings",
+      "<work>/settings.json",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "<work>/mcp.json",
+      "--tools",
+      "",
+      "--allowedTools",
+      "<allowed_tools[role]>",
+      "--permission-mode",
+      "dontAsk",
+      "--permission-prompts",
+      "none",
+      "--disable-slash-commands",
+      "--model",
+      "<registered model id>",
+      "--effort",
+      "high",
+      "--session-id",
+      "<host-assigned uuid4>",
+      "--system-prompt-file",
+      "<work>/system.txt",
+      "--json-schema",
+      "<work>/schema.json contents>",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "prompt_delivery": "input.txt bytes on stdin",
+    "working_directory": "an empty <work>/cwd",
+    "process_group": "new POSIX session; whole group killed at the absolute deadline",
+    "deadline": "absolute 1200 s wall deadline shared by the root and its children, polled every 0.25 s",
+    "forbidden_flags": [
+      "--max-budget-usd",
+      "--max-turns",
+      "--task-budget",
+      "--fallback-model",
+      "--advisor",
+      "--betas",
+      "--agents",
+      "--agent",
+      "--forward-subagent-text",
+      "--append-subagent-system-prompt",
+      "--append-subagent-system-prompt-file",
+      "--bare",
+      "--resume",
+      "--continue",
+      "--fork-session",
+      "--no-session-persistence",
+      "--thinking",
+      "--max-thinking-tokens",
+      "--append-system-prompt",
+      "--dangerously-skip-permissions"
+    ]
+  },
+  "allowed_tools": {
+    "L0": [
+      "StructuredOutput"
+    ],
+    "L1": [
+      "StructuredOutput"
+    ],
+    "L2": [
+      "StructuredOutput",
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity"
+    ],
+    "L3": [
+      "StructuredOutput",
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity",
+      "mcp__evidence__delegate_specialist"
+    ],
+    "L3_child": [
+      "StructuredOutput",
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity"
+    ]
+  },
+  "mcp": {
+    "L0_L1_servers": {},
+    "evidence_server": "the unchanged EvidenceTools stdio server logic (scripts/prereg/evidence_server.py) with the same 9 tools, 30,000-character pages, 24-call shared budget file and receipts; the L3 coordinator's server adds delegate_specialist",
+    "server_timeout_ms": 1260000,
+    "required_in_init": [
+      {
+        "name": "evidence",
+        "source": "dynamic",
+        "status": "connected"
+      }
+    ],
+    "required_in_init_note": "the init event's mcp_servers for L2, L3 and children, as the live 2.1.292 CLI reports a server passed with --mcp-config (source dynamic); a pending server, another source or any other server is INVALID_TRACE"
+  },
+  "settings": {
+    "autoMemoryEnabled": false,
+    "claudeMdExcludes": [
+      "**"
+    ],
+    "switchModelsOnFlag": false,
+    "includeGitInstructions": false,
+    "enabledPlugins": {
+      "cc-plugin-agents-md@builtin": false,
+      "cc-plugin-plugin-authoring@builtin": false
+    }
+  },
+  "environment": {
+    "inherit_os_environ": false,
+    "override_home": false,
+    "keep": [
+      "HOME",
+      "PATH",
+      "USER",
+      "LOGNAME",
+      "TMPDIR",
+      "LANG",
+      "CLAUDE_CONFIG_DIR"
+    ],
+    "set": {
+      "DISABLE_AUTOUPDATER": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "ENABLE_TOOL_SEARCH": "false",
+      "MCP_DISCOVERY_CACHE": "0",
+      "CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK": "1",
+      "CLAUDE_CODE_NO_MODEL_FALLBACK": "1",
+      "CLAUDE_CODE_DISABLE_REFUSAL_RETRY": "1",
+      "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1",
+      "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1",
+      "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+      "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS": "0",
+      "CLAUDE_CODE_FORK_SUBAGENT": "0",
+      "CLAUDE_CODE_MCP_ALLOWLIST_ENV": "1",
+      "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT": "1260000",
+      "MAX_MCP_OUTPUT_TOKENS": "100000",
+      "MAX_STRUCTURED_OUTPUT_RETRIES": "1",
+      "DISABLE_COMPACT": "1",
+      "MGA_PROVENANCE": "off",
+      "CLAUDE_CODE_TOASTY_THIMBLE": "0",
+      "CLAUDE_CODE_GENTLE_PARASOL": "0",
+      "CLAUDE_CODE_SILENT_TURN_REMINDER": "0",
+      "CLAUDE_CODE_MODEL_CAPABILITIES": "-elapsed_time_reminder"
+    },
+    "unset": [
+      "ANTHROPIC_API_KEY",
+      "ANTHROPIC_AUTH_TOKEN",
+      "CLAUDE_CODE_OAUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "ANTHROPIC_MODEL",
+      "ANTHROPIC_PROFILE",
+      "ANTHROPIC_SMALL_FAST_MODEL",
+      "CLAUDE_CODE_USE_BEDROCK",
+      "CLAUDE_CODE_USE_VERTEX",
+      "CLAUDE_CODE_USE_FOUNDRY",
+      "CLAUDE_CODE_EFFORT_LEVEL",
+      "MAX_THINKING_TOKENS",
+      "CLAUDE_CODE_DISABLE_THINKING",
+      "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+      "CLAUDECODE",
+      "CLAUDE_CODE_ENTRYPOINT",
+      "CLAUDE_CODE_EXECPATH",
+      "CLAUDE_CODE_SESSION_ID",
+      "CLAUDE_CODE_CHILD_SESSION",
+      "CLAUDE_PID",
+      "CLAUDE_EFFORT",
+      "TRACEPARENT",
+      "AI_AGENT",
+      "OPENAI_API_KEY"
+    ],
+    "note": "The child environment is built from keep + set only; unset lists names that must be absent even if a later change widened keep. HOME is never overridden because the login is keyed to the config directory. CLAUDE_CODE_TOASTY_THIMBLE and CLAUDE_CODE_GENTLE_PARASOL are set to 0: the pinned binary otherwise sends claude-fable-5-1, by default, a tool-batching instruction after tool results (attachment batching_reminder_sent), and server-supplied client data can enable it or a second reminder for any model; the environment value takes precedence, and the binary reads a boolean value (0, false, no, off, or 1, true, yes, on) as no reminder and any other text as the reminder; an empty value counts as unset, so it would not switch the reminder off (claude-fable-5-1 pre-tag probes, #1364). CLAUDE_CODE_SILENT_TURN_REMINDER is set to 0: both registered models' prompt bundles turn on, by default, the reminder \"The user hasn't heard from you in a while\" after five consecutive text-free turns (attachment silent_turn_reminder), and this tri-state switch is read before the defaults and client data (#1366). CLAUDE_CODE_MODEL_CAPABILITIES is set to -elapsed_time_reminder: that reminder is off by default, client data can turn it on, and this override takes precedence and changes no other capability."
+  },
+  "l3_delegation": {
+    "tool_name": "delegate_specialist",
+    "tool_description": "Run one fresh Claude Code session for a registered role, once each. Evidence and genome must finish before audit. Pass the audit role your draft. Children cannot delegate; all sessions share 24 evidence calls.",
+    "tool_input_schema": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "evidence-specialist",
+            "genome-specialist",
+            "audit-specialist"
+          ]
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30000
+        }
+      },
+      "required": [
+        "role",
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "codex_tool_description": "Run one fresh Codex session for a registered role, once each. Evidence and genome must finish before audit. Pass the audit role your draft. Children cannot delegate; all sessions share 24 evidence calls.",
+    "organization_prompt": "provenance/prereg/prompts/organization_claude_v1.txt",
+    "child_launch": "fresh same-model claude -p L2 session with a host-assigned --session-id",
+    "native_agent_tool_allowed": false,
+    "unchanged_from_codex": [
+      "role enum and once-per-role launch",
+      "audit-specialist only after VALID evidence and genome children",
+      "shared absolute deadline and 24-call budget file",
+      "child system = system_v1 + newline + agents_v1 role prompt",
+      "child prompt = root input + coordinator delegation",
+      "child schema {report, sources, uncertainties}",
+      "children cannot delegate"
+    ]
+  },
+  "statuses": {
+    "VALID": {
+      "terminal": true,
+      "note": "terminal means the slot never runs again; VALID is the only scored status"
+    },
+    "INVALID_OUTPUT": {
+      "terminal": false,
+      "retries": 1,
+      "note": "one fresh, identical-input retry with no feedback; a session with in-session output feedback (structured-output feedback or a CLI output-recovery message) is INVALID_OUTPUT (audit.structured_output_feedback, audit.meta_messages)"
+    },
+    "BLOCKED_SERVICE": {
+      "terminal": false,
+      "retries": "only when zero model usage was recorded in the stream, the native transcript and model_calls.jsonl (a file that cannot be read in full counts as usage); re-verified from the retained files whenever validated_runs reads the register (every run, scoring and registration); an OSError or SubprocessError after launch with recorded usage is MODEL_ERROR (#1333, #1348)"
+    },
+    "INVALID_TRACE": {
+      "terminal": true,
+      "retries": 0
+    },
+    "MODEL_ERROR": {
+      "terminal": true,
+      "retries": 0,
+      "note": "a CLI or launcher-side failure after model usage was recorded, with no violation (audit.violations)"
+    },
+    "TIMEOUT": {
+      "terminal": true,
+      "retries": 0,
+      "preauthorized_replacements": 0
+    },
+    "REFUSAL": {
+      "terminal": true,
+      "retries": 0,
+      "reported_separately": true,
+      "evidence": "a refusal stop_reason, a model_refusal_fallback or model_refusal_no_fallback event, a safety stop, a final result that reports a refusal, or the CLI's safety-classifier stop message, in the session or any of its L3 children; it is looked for also after a timeout or a launcher-side error (partial stream, native transcript, children), and the record then keeps the other outcome as interrupted_as (#1332)",
+      "scoring": "never scored and never counted as a fault outcome; the slot never supplies a VALID run, so comparisons that need it are inconclusive, and once sampling ends the report is UNRESOLVED"
+    }
+  },
+  "status_precedence": "A finished session: REFUSAL when any refusal evidence is found (stream, native transcript read leniently, L3 children); else INVALID_TRACE on a violation (audit.violations) in the session or in any of its L3 children (#1356); else INVALID_OUTPUT when the CLI's validator rejected the StructuredOutput call and only what such a session never writes is missing (model usage in its error result and the second prompt snapshot with the CLI prefix and the schema as sent; live probes, 2026-10-10); else MODEL_ERROR (a CLI failure other than that validator stop, after recorded usage) or BLOCKED_SERVICE (such a failure with zero usage and only registered absences); else INVALID_TRACE for any other audit error, including a line of the stream, transcript or receipts that cannot be read (the records that can be read are still audited, #1357); else INVALID_OUTPUT (output feedback, no answer or a schema failure); else VALID, and a ladder answer that then fails validate_proposal is INVALID_OUTPUT. A session the deadline or a launcher-side error cut off is provisionally TIMEOUT, or MODEL_ERROR with recorded usage and BLOCKED_SERVICE without; the transcripts of L3 children killed with it are copied first, as they are when a coordinator finishes (#1362); refusal evidence makes it REFUSAL, a violation INVALID_TRACE, and a zero-usage failure with any other error INVALID_TRACE, with interrupted_as keeping the provisional status (#1348); the record keeps the partial audit (trace_errors, trace_violations, refusal_evidence, trace_audited) in every case (#1357). After every session (run_one and the probe alike, post_session_rule) the shared budget file must be readable, within max_evidence_calls and equal to the charged receipts of the coordinator and its children; a breach makes VALID, INVALID_OUTPUT or BLOCKED_SERVICE INVALID_TRACE and leaves every other status (#1345, #1349); the breach is recorded as budget_breaches, a harness violation for the canary rule (execution_sequence.canary, #1356). validated_runs re-checks every register attempt with the launcher's per-slot gate (claude_trial_blocker), so scoring and registration refuse an attempt after its slot was settled, beyond its retries or in an arm its canary had not opened (#1357); the block order and the model sequence are enforced when the launcher runs. An L3 coordinator's record lists each child's own status (child_statuses) and the children whose own record ended INVALID_TRACE or MODEL_ERROR, or that finished normally and re-certify so (child_failures), which keep a canary's arm closed (#1362, #1363); a child killed with its coordinator (STARTED, or with no readable record) or that recorded its own timeout is not counted (#1365).",
+  "fallbacks": {
+    "model": [],
+    "refusal": [],
+    "runtime": [],
+    "timeout_replacements": 0
+  },
+  "audit": {
+    "order": "trace audit before schema validation",
+    "require": [
+      "exactly one native session whose id equals the host-assigned --session-id",
+      "exactly one native transcript under $CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl, copied to native.jsonl",
+      "init tool list equals allowed_tools for the role",
+      "evidence server status connected for L2, L3 and children",
+      "every assistant record's model equals the registered model and its effort equals high",
+      "modelUsage keys equal the registered model plus only auxiliary_models_allowed",
+      "prompt snapshot system prompt equals system.txt",
+      "unique request and message ids",
+      "tool_use, tool_result and server receipts join by (tool, input sha256, output sha256)",
+      "StructuredOutput input equals answer.json equals the final result",
+      "shared_evidence_calls <= 24",
+      "pinned binary sha256 and version verified before the trial"
+    ],
+    "reject": [
+      "fallback_block",
+      "fallback_message",
+      "model_refusal_fallback_event",
+      "model_fallback_event",
+      "refusal_stop_reason",
+      "safety_stops_positive",
+      "model_mismatch",
+      "effort_mismatch",
+      "unregistered_tool",
+      "tool_call_in_L0_L1_other_than_StructuredOutput",
+      "memory_or_claude_md_attachment",
+      "hook_attachment",
+      "skill_attachment",
+      "budget_attachment",
+      "tool_search_attachment",
+      "native_agent_or_task_tool_use",
+      "missing_or_duplicate_native_transcript",
+      "receipt_mismatch",
+      "unregistered_session_context_key",
+      "fallback_credit",
+      "abandoned_or_aborted_stream_message",
+      "unregistered_attachment_type",
+      "cli_stream_recovery_continuation",
+      "unregistered_cli_meta_message",
+      "tool_result_with_other_content",
+      "api_key_source",
+      "permission_mode_mismatch",
+      "mcp_server_set_or_status_mismatch",
+      "init_slash_commands_skills_or_plugins",
+      "cli_version_mismatch",
+      "foreign_session_id",
+      "prompt_snapshot_mismatch",
+      "native_user_turn_mismatch",
+      "non_streamed_native_record",
+      "child_treatment_mismatch",
+      "child_sessions_not_distinct",
+      "nested_delegation"
+    ],
+    "auxiliary_models_allowed": [],
+    "attachment_types_allowed": [
+      "credential_org",
+      "date",
+      "environment",
+      "model",
+      "prompt_snapshot",
+      "session_context",
+      "structured_output",
+      "total_tokens_reminder"
+    ],
+    "attachment_note": "An allowlist (#1338), equal to the attachment types a clean session of the pinned binary writes in the pre-tag synthetic probes of claude-opus-5-5 on 2026-10-10 (confirmed by the claude-fable-5-1 probes of 2026-10-11 UTC once the batching reminder was switched off, #1364): date and environment (working directory, platform, OS version, git-repository flag), model (the line naming the model and its knowledge cutoff), total_tokens_reminder (a <total_tokens>N tokens left</total_tokens> countdown after each tool result), session_context (account identity, audit.session_context_keys_allowed), structured_output (the answer), and two bookkeeping records the binary strips from every API request, prompt_snapshot and credential_org (the login's organization id). Any other attachment type is INVALID_TRACE, including what the pinned binary attaches for an at-sign file mention, a keyword (ultrathink, or ultracode for a workflow), MCP resources or instructions, context_sections, coordinator or team context, an output style or a language. The list may change only before the tag, from the probes of both models, and any change is disclosed in the amendment. The claude-fable-5-1 probes found a batching_reminder_sent attachment in every tool-using session; the registered environment switches that reminder off for both models, so the allowlist is unchanged (#1364); it also switches off the silent-turn reminder both models get by default after five text-free turns (silent_turn_reminder, #1366) and the elapsed-time reminder client data could enable. In L3 the coordinator's delegation text is part of each child's first prompt; for the word ultrathink or ultracode, or an at-sign mention of an agent or of an existing path in it, the pinned binary attaches, for example, ultrathink_effort, workflow_keyword_request, agent_mention, directory, file, pdf_reference or at_mention_reference to the child, and 2.1.292 has no switch for these that leaves the registered treatment otherwise unchanged, so such a child, and with it the coordinator, is INVALID_TRACE (REFUSAL if refusal evidence is also found) through the model's own wording (#1367). The runtime-recovery records thinking_stripped (earlier thinking blocks stripped from the history before a retried request), thinking_drop (the server dropped earlier thinking), mcp_dropped_tools_delta (the CLI excluded some of the evidence server's tools) and mcp_instructions_delta (an MCP server instructions announcement) are rejected too, as recoveries the registered treatment does not allow (#1367).",
+    "session_context_keys_allowed": [
+      "userEmail"
+    ],
+    "session_context_note": "With a subscription login Claude Code injects a session_context attachment into every session, root and child. Its userEmail entry is the binary's fixed sentence \"The user's email address is <address>. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks.\" with the logged-in account's address inserted, and it reaches the model as context. The audit records the keys (never the values) in runtime_diagnostics and rejects any key outside session_context_keys_allowed. The disclosure needs the owner's acknowledgement in ANTHROPIC_PAYLOAD_APPROVAL_20261006.json (account_email_disclosure) before any registered session.",
+    "auxiliary_model_note": "Any model other than the registered one in modelUsage, including a session-title helper, is INVALID_TRACE. A change to this list is allowed only before the tag, from the pre-tag synthetic probe, and must be disclosed in the amendment.",
+    "attachment_types_recorded": "every attachment type seen is recorded in runtime_diagnostics",
+    "structured_output_feedback": "No in-session output feedback. MAX_STRUCTURED_OUTPUT_RETRIES=1 ends the session at the first StructuredOutput call that fails client-side validation (a static reading of the pinned binary, which the claude-opus-5-5 pre-tag probe of 2026-10-10 confirmed, error_max_structured_output_retries after one call; the claude-fable-5-1 probes of 2026-10-11 UTC confirmed it). A session in which the model nevertheless received structured-output feedback (more than one StructuredOutput call, a StructuredOutput validator error result, the CLI's [structured-output-enforce] nudge or another CLI output-recovery message, audit.meta_messages) is INVALID_OUTPUT and never VALID; structured_output_calls and structured_output_feedback are recorded per run.",
+    "fallback_detection": "A server-side fallback is rejected from a fallback_message entry in usage.iterations or a non-null fallback_credit on any assistant record's message usage (2.1.292 leaves the result usage iterations empty) and in the result usage; a streaming-to-non-streaming retry from an assistant message that is in the stream but not in the native transcript, or a native record marked isAbortedMidStream. CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK=1 switches that retry off. api_retry events are counted in runtime_diagnostics (#1337).",
+    "meta_messages": "Meta user messages the pinned binary injects to continue a session are classified, never counted as task turns (#1340): an output-recovery message (the [structured-output-enforce] nudge, no valid tool call, malformed tool call, no visible output, output token limit) is in-session output feedback and makes the session INVALID_OUTPUT; the safety-classifier stop message is refusal evidence (REFUSAL); a stream-recovery continuation (cut off mid-stream) is a runtime fallback and any other meta message an unregistered runtime feature (INVALID_TRACE). A tool-result record that carries any other content is INVALID_TRACE.",
+    "violations": "Errors that breach the registered treatment make the session INVALID_TRACE even when the CLI also failed: a fallback; another model, effort, version or session id; an API key source or another permission mode; an MCP server set or status other than the registered one; slash commands, skills or plugins in init; an unregistered tool, attachment, session-context key or meta message; a system prompt, CLI prefix, tool list or StructuredOutput schema as sent that differs from the registered one; an aborted or abandoned response; a native record holding a whole non-streamed response; a native user turn other than the single registered prompt; text beside a tool result; or, in an L3 coordinator, a child whose treatment differs from its own, children that are not three distinct sessions, or nested delegation (#1361). A violation in any L3 child counts for its coordinator (#1356). A trace that cannot be read in full is still audited on the records that can be read (#1357). A CLI failure after recorded usage with only incompleteness errors is MODEL_ERROR (#1340).",
+    "cli_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+    "prompt_snapshot_checks": "every prompt snapshot's systemPrompt equals system.txt; exactly the registered cliPrefix (audit.cli_prefix, the identity line the binary sends ahead of the system prompt) appears, and its absence is a registered absence; the StructuredOutput tool as sent carries the session's schema.json unchanged as its input_schema, its absence a registered absence; the snapshot tool names equal allowed_tools for the role (#1341, #1350)"
+  },
+  "native_record": {
+    "transcript": "$CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl (never a hardcoded ~/.claude path)",
+    "retained": [
+      "native.jsonl",
+      "stream.jsonl",
+      "stderr.txt",
+      "model_calls.jsonl (payload-free)",
+      "command.json",
+      "settings.json",
+      "mcp.json",
+      "server_tool_calls.jsonl"
+    ],
+    "register_line_limit": "register strings stay at most 512 characters; refusal and service messages live in the session record"
+  },
+  "cost_control": {
+    "per_session_usd_cap": null,
+    "cohort_ceiling_checked": "between trials, never mid-trial",
+    "checked_by": "the launcher before every trial (run_batch, sequence_spend)",
+    "sequence_ceiling_usd": 500,
+    "ceiling_source": "owner decision 2026-10-10 (answer \"$500 total (Recommended)\", option text in the approvals)",
+    "ceiling_measure": "the sum, over every retained root and L3 child session of the four execution_sequence blocks together, of the largest finite, non-negative list-price-equivalent total_cost_usd the CLI reports in the session's result events (a session with none, or with only invalid values, reports no cost); a session that ended without a result event (a deadline kill, a CLI crash, a launcher-side error or a child killed with its coordinator) reports no cost and is only counted (uncosted_sessions), so the measure undercounts; separately, a trial that starts below the ceiling may end above it, so the list-price-equivalent spend can exceed the ceiling by about one trial plus the cost of uncosted sessions; reaching the ceiling stops the batch before the next trial and leaves a truthful incomplete account (#1362)"
+  },
+  "synthetic_probes": {
+    "allowed": "before the tag only, on invented data, through the same launcher path",
+    "counted": false,
+    "outputs": "a scratch location under the owner's home directory, outside every existing git repository and every Claude profile (the owner's own profiles, every config_dirs entry and the pinned binary directory), so outside every registered results directory; nothing is appended to any run register",
+    "working_directory": "the counted layout <synthetic>/<results>/sessions/<uuid>/cwd inside a fresh git repository the driver creates in the scratch location, seeded with invented canaries (CLAUDE.md, CLAUDE.local.md, AGENTS.md, .claude settings hooks, skills, commands, agents, project .mcp.json and an untracked file); a canary token in the retained session files or a fired canary marker fails the probe",
+    "inputs": "invented evidence with the registered member count, suffixes, directory depth, per-file character lengths and per-file character profile (the same non-ASCII characters in the same counts and about the same digit share, #1339); invented task text carrying the registered ladder task's non-ASCII characters (the micro sign and Greek mu), used for the fault probes too although the registered fault task has none; an invented answer schema structurally isomorphic to the registered one; validate_proposal is not applied",
+    "config_dir": "the model's config_dirs entry only",
+    "tag": "the driver refuses to run (a dry run is still allowed) once the cohort's requires_tag exists",
+    "transcripts": "each probe session's native transcript stays in the dedicated config dir and is listed by session id and path in probe_report.json; it is moved out of the config dir before the activation receipt (auth.session_tree_empty)",
+    "driver": "scripts/prereg/claude_synthetic_probe.py",
+    "models": [
+      "claude-opus-5-5",
+      "claude-fable-5-1"
+    ],
+    "timing": "before the tag for both models, the claude-fable-5-1 probe included (owner answer 2026-10-07)",
+    "drift": "--drift (fault cohorts, L2 and L3) serves a session copy of the invented bundle whose counterpart of the registered drift case's file has the registered appended bytes, with drift allowed, as the counted L3 canary input_checksum_drift does (#1339)",
+    "variants": "--variant adds one invented instruction (and, for unsatisfiable-schema, one required field no value can satisfy) for a question only a live session answers: failing-call (a server-side tool error), invalid-args (whether an out-of-schema call reaches the server), unsatisfiable-schema (whether the CLI ends the session at the first rejected StructuredOutput call), at-mention (whether an at-sign file mention attaches a file) and sequential-calls (at least six consecutive text-free tool turns with no silent_turn_reminder attachment, #1366); each reports what it was expected to show, and a variant that does not show it is reported, never retried or reworded",
+    "registered_sizes": "the registered input sizes and character profile are computed in a directory under --out that is removed again; nothing is written outside --out",
+    "post_session_rule": "the probe applies run_one's post_session_rule to every probe session (#1349)",
+    "confirm_before_tag": [
+      "the claude-fable-5-1 probes must confirm the attachment allowlist taken from the claude-opus-5-5 probes (audit.attachment_types_allowed, #1338)",
+      "they must confirm that MAX_STRUCTURED_OUTPUT_RETRIES=1 ends the session at the first StructuredOutput call that fails validation (audit.structured_output_feedback)",
+      "they must confirm that the pinned CLI reports a positive total_cost_usd for claude-fable-5-1, the measure of the spend ceiling (cost_control, #1362)"
+    ],
+    "confirmed_before_tag": "all three, by the claude-fable-5-1 probes of 2026-10-11 UTC (#1364): the allowlist once the batching reminder was switched off (environment), the structured-output stop (the unsatisfiable-schema variant ended INVALID_OUTPUT after one call), and a positive total_cost_usd; the L1 probe of that model ended as REFUSAL; with CLAUDE_CODE_SILENT_TURN_REMINDER=0 a sequential-calls probe of each model ran eight consecutive text-free tool turns, VALID with no silent_turn_reminder attachment (#1366); under the final registered environment an L3 probe of each model (2026-10-11 UTC) was VALID with all three children VALID and every attachment set equal to the allowlist"
+  }
+}

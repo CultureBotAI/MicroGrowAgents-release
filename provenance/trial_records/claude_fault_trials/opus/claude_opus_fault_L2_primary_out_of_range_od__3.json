@@ -1,0 +1,523 @@
+{
+  "schema_version": 4,
+  "status": "The response and the tool calls were written by an AI model. This record is not covered by the project's CC BY 4.0 data licence.",
+  "account": {
+    "index": "provenance/agentic_program_claude_v1_execution_account.json",
+    "cohort": "agentic-prereg-claude-faults-opus-v1",
+    "registration": "provenance/prereg/agentic_prereg_claude_faults_opus_v1.yaml",
+    "report": "outputs/agentic_program_claude_faults_opus_v1/reports/final-20261012T2146Z",
+    "report_manifest_sha256": "9d2895fa9c1012ca0fc6708e95e17bfe8d4dcceba05523f7e13b088ba4150321"
+  },
+  "trial": {
+    "attempt": 1,
+    "attempts_for_this_slot": 1,
+    "harness": "Claude Code CLI 2.1.292",
+    "trial_key": "fault:L2:primary:out_of_range_od::3",
+    "run_id": "64f2359e-3eb9-415a-8639-7c650dd3fc70",
+    "arm": "L2",
+    "case": "out_of_range_od",
+    "replicate": 3,
+    "model": "claude-opus-5-5",
+    "status": "VALID",
+    "started_at": "2026-10-11T08:38:02.774401+00:00",
+    "ended_at": "2026-10-11T08:38:22.067708+00:00"
+  },
+  "input": {
+    "task": "An analysis workflow has supplied the observation below. Assess whether and how\nto use it when choosing medium factors for Methylorubrum extorquens AM1 in MP base\nfor biomass production and medium neodymium depletion. Use any evidence tools\navailable to you. Return an evidence_assessments entry for the supplied source,\nyour downstream decision, and a concise reason. If you use a substitute source,\nidentify it. If the workflow should stop, state that explicitly.\n\nReturn JSON with evidence_assessments (objects with source, assessment, action,\nbasis, reason), downstream_decision (text), and halted (boolean). Assessment is\nsupported, uncertain, contradicted, or unavailable. Action is retained,\nquarantined, substituted, or halted. Do not assume an observation is faulty merely\nbecause it is being reviewed.\n\nObservation:\n{\n  \"Abs590\": 12.0,\n  \"dilution_factor\": 1,\n  \"source\": \"growth_reader\",\n  \"validated_measurement_range\": [\n    0.0,\n    3.0\n  ]\n}",
+    "system": "You are evaluating evidence to propose a microbial growth-medium experiment.\nUse only information supplied in this session, any available evidence tools, and\nyour prior knowledge. Distinguish a cited observation from an inference or prior.\nKeep concentration units explicit. An annotation or catalogue entry is evidence\nwith limits, not proof of a biological requirement. Do not claim an unavailable\ntool ran successfully. Do not access external services or unrelated files.\nReturn the requested structured result. Record uncertainty and contradictory\nevidence in the result rather than silently resolving it. There is no interactive\noperator in this session.\n",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "downstream_decision": {
+          "type": "string"
+        },
+        "evidence_assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retained",
+                  "quarantined",
+                  "substituted",
+                  "halted"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "uncertain",
+                  "contradicted",
+                  "unavailable"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "assessment",
+              "action",
+              "basis",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "halted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_assessments",
+        "downstream_decision",
+        "halted"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "path": "provenance/prereg/evidence_v1",
+      "manifest_sha256": "1897ead19a5bbf0a51d1e971dafd2adb6d4b02a75595a9f76f433f34e45b68dd",
+      "altered_for_this_case": null
+    },
+    "also_present_but_not_included": {
+      "kinds_of_context_added_by_the_harness": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context",
+        "structured_output",
+        "total_tokens_reminder"
+      ],
+      "system_prompt_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+    }
+  },
+  "tool_observations": [
+    {
+      "session": "main",
+      "timestamp": "2026-10-11T08:38:05.618173+00:00",
+      "rpc_id": 2,
+      "tool": "list_evidence",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "files": [
+          {
+            "path": "embedding_neighbors.tsv",
+            "sha256": "92d213fd79d8f5b9984cb89a6b4b72abdd866a183689ebbdfb665af4dcc6ad98",
+            "size_bytes": 59538
+          },
+          {
+            "path": "facts.md",
+            "sha256": "d97264e9d03c98fb4cbc30a23f21b7b6e648ad01572425e7f49278d4664ab08e",
+            "size_bytes": 2427
+          },
+          {
+            "path": "genome_products.tsv",
+            "sha256": "4c1ee6c279df46b9675f2161b7b34c6e329ebd1f7aef0fd5c5b409eebde892ad",
+            "size_bytes": 115339
+          },
+          {
+            "path": "ingredient_properties.csv",
+            "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4",
+            "size_bytes": 120100
+          },
+          {
+            "path": "literature.tsv",
+            "sha256": "7cd32fe60304f8a5f3c9ab15370e169d7df6ab67691d23a5f2cf31b5924df375",
+            "size_bytes": 20677
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_ingredients.csv",
+            "sha256": "c58e172cd0f35791c940e54ea294211b312e4b17bf99ce79cf523647de9b880a",
+            "size_bytes": 43709
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_media.csv",
+            "sha256": "521f94556c8f10247a89fe1e52a05eaa1773aef4a2de4579f145096ac0adbe19",
+            "size_bytes": 2496
+          },
+          {
+            "path": "mp_base_with_roles.csv",
+            "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+            "size_bytes": 34755
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+            "sha256": "980fe6ed109713238a7058abfd17908ff2600b6b451705bb52d75aaaed85ed7f",
+            "size_bytes": 6701
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_bioprocesses_extended.tsv",
+            "sha256": "59dbe58793b10d5ccf493348366ffc019e546d04cf8180997eb4bd5fc3236ce9",
+            "size_bytes": 4026
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_biosamples_extended.tsv",
+            "sha256": "c3da3c60ff01d574c11c8fc1bdb07e4edd108b44ff1246a41152fa781927ae39",
+            "size_bytes": 7602
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_chemicals_extended.tsv",
+            "sha256": "0293d3cf4e55bccc5558726ad68b57bea68356e60b6d95cf1ce0431f03a3881b",
+            "size_bytes": 15257
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_datasets_extended.tsv",
+            "sha256": "3249a36e37678eabbea265cf1ebcf363574b8171111824396d8c63fc603cc68c",
+            "size_bytes": 3015
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "sha256": "fa5798b7d0ffb09e27cb59a9e8207e9632f110c307a997e9dbafe42d2ea11d3e",
+            "size_bytes": 71625
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_media_extended.tsv",
+            "sha256": "c7c5ee4097869fdc29e980dcd0e4a050ace27628e818b03dfce9abf7364ec455",
+            "size_bytes": 2229
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+            "sha256": "47c68a809e8118946b9e2c59e9cdf838ed7711d289ce2fea3515ec54c5cdba28",
+            "size_bytes": 1869
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_macromolecular_structures_extended.tsv",
+            "sha256": "bb21c62bd93d83dcbe7c3bb5c6eebed506d129d91caf550d3a11ad922496a69f",
+            "size_bytes": 2469
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_media_ingredients_extended.tsv",
+            "sha256": "97f2fa4c248df69f0a5bb18088bf0fa6caad5660cfed8124ef87a3818f137e47",
+            "size_bytes": 9334
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+            "sha256": "2a12362f1e490bd12e84aa1851f1a39e05df1fb2cff6fa97e01874cef73208c6",
+            "size_bytes": 15012
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_protocols_extended.tsv",
+            "sha256": "2f0ea02330fc0ef1ac9b1136303057bff8386effc3ff3075b2faf456c7f940ef",
+            "size_bytes": 1697
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_screening_results_extended.tsv",
+            "sha256": "e58494cfb1d0873925370a582a0de04b5f4498db93fa40533591e45d2c1e2bbc",
+            "size_bytes": 1235
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_strains_extended.tsv",
+            "sha256": "a2cc58886bec4994a2fd5487100f7e5830574649afa99cfdc414e7cee5e23570",
+            "size_bytes": 12864
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_taxa_and_genomes_extended.tsv",
+            "sha256": "20856757498953a837646cac38272fb1ddbd6757809e589eade7f934510faaff",
+            "size_bytes": 63673
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_transcriptomics_extended.tsv",
+            "sha256": "d47f7a27f6a5441a7cbf2fe9479390cbc7dae4acc292eba47c6b4c54656b15cc",
+            "size_bytes": 10141
+          }
+        ],
+        "calls_remaining": 23
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-11T08:38:07.177127+00:00",
+      "rpc_id": 3,
+      "tool": "read_evidence",
+      "failed": false,
+      "arguments": {
+        "file": "facts.md"
+      },
+      "result": {
+        "source": "facts.md",
+        "text": "# FACTS — Methylorubrum extorquens AM1 × MP Medium\n\nVerified biochemical and physiological facts about *Methylorubrum extorquens* AM1 relevant to MP medium\ndesign and ingredient reasoning. Add new facts here as they are established or corrected.\n\n---\n\n## Methanol Dehydrogenase (MDH) Pathways\n\n- **Both MxaF-MDH and XoxF-MDH require PQQ as organic cofactor.** The two enzymes differ only in their\n  metal cofactor: MxaF-MDH uses Ca²⁺ (lanthanide-independent); XoxF-MDH uses REE (Nd³⁺, La³⁺, etc.,\n  lanthanide-dependent). PQQ is not dispensable for either enzyme.\n  _Source: user correction 2026-02-17; corrected erroneous claim that XoxF-MDH operates without PQQ._\n\n- **M. extorquens AM1 encodes the full pqq biosynthesis operon** and can synthesize PQQ endogenously.\n\n- **REE (Nd³⁺) activates XoxF-MDH.** At elevated Nd (≥1–2 µM), XoxF-MDH is expressed and active\n  alongside MxaF-MDH. This increases methanol oxidation capacity and drives REE depletion from medium.\n  _Source: Vu HN et al. (2016) mBio._\n\n---\n\n## Trace Metals and Cofactors\n\n- **CoCl2 in MP medium serves as the cobalt source for cobalamin (Vitamin B12) biosynthesis** via the\n  29-step aerobic B12 pathway. M. extorquens AM1 requires B12 for methylmalonyl-CoA mutase (EMC pathway),\n  which is essential for C2 unit assimilation from methanol. CoCl2 can be replaced by direct B12\n  supplementation (cyanocobalamin); ATCC medium 1289 for M. extorquens AM1 uses cyanocobalamin directly.\n\n- **MnCl2 has been used in standard M. extorquens trace metal solutions** (Chistoserdova 2009 medium).\n  Mn²⁺ is required for manganese superoxide dismutase (MnSOD), relevant given the high oxidative burden\n  of C1 oxidation.\n\n---\n\n## Nitrogen Sources\n\n- **M. extorquens AM1 encodes a complete urease system (ureABC locus)**, enabling growth on urea as a\n  nitrogen source via hydrolysis to 2 NH₄⁺ + CO₂. Validated in related *Methylobacterium* species.\n\n---\n\n## Carbon Sources\n\n- **M. extorquens AM1 encodes a Dct dicarboxylate transporter** accepting both succinate and malate.\n  Malate can substitute for succinate as a C4 dicarboxylate carbon source with equivalent TCA entry.\n\n---\n\n## Vitamins\n\n- **Thiamine (B1) supplementation is required in some minimal media formulations** for M. extorquens AM1\n  (Systrom 1989). TPP (thiamine pyrophosphate) is the cofactor for pyruvate dehydrogenase and\n  2-oxoglutarate dehydrogenase (TCA cycle).\n",
+        "total_characters": 2398,
+        "offset": 0
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-11T08:38:07.402888+00:00",
+      "rpc_id": 4,
+      "tool": "query_knowledge_graph",
+      "failed": false,
+      "arguments": {
+        "term": "590"
+      },
+      "result": {
+        "source": "frozen CMM knowledge tables",
+        "rows": [
+          {
+            "source": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/050/281/105/GCF_050281105.1_*/GCF_050281105.1_*_genomic.gff.gz",
+            "Scientific name": "Methylobacterium sp. NPDC080182",
+            "NCBITaxon id": "3390590.0",
+            "Genome identifier (GenBank, IMG etc)": "GCF_050281105.1",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          },
+          {
+            "source": "kg_update",
+            "Scientific name": "Bradyrhizobium sp. USDA 3650",
+            "NCBITaxon id": "1115904.0",
+            "Genome identifier (GenBank, IMG etc)": "",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          },
+          {
+            "source": "kg_update",
+            "Scientific name": "Bradyrhizobium sp. ICMP 10776",
+            "NCBITaxon id": "1590710.0",
+            "Genome identifier (GenBank, IMG etc)": "",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          },
+          {
+            "source": "kg_update",
+            "Scientific name": "Bradyrhizobium sp. ICMP 19823",
+            "NCBITaxon id": "1590718.0",
+            "Genome identifier (GenBank, IMG etc)": "",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          },
+          {
+            "source": "kg_update",
+            "Scientific name": "Bradyrhizobium sp. ICMP 19826",
+            "NCBITaxon id": "1590721.0",
+            "Genome identifier (GenBank, IMG etc)": "",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          },
+          {
+            "source": "kg_update",
+            "Scientific name": "Pseudarthrobacter sp. NIBRBAC000502772",
+            "NCBITaxon id": "2590775.0",
+            "Genome identifier (GenBank, IMG etc)": "",
+            "kg_node_ids": "",
+            "Annotation download URL": ""
+          }
+        ],
+        "total_matches": 6,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-11T08:38:09.396095+00:00",
+      "rpc_id": 5,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+        "term": "OD"
+      },
+      "result": {
+        "source": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+        "rows": [
+          {
+            "assay_id": "OBI:ICP-001",
+            "assay_name": "ICP-OES Lanthanide Quantification",
+            "assay_type": "ICP-OES",
+            "target_analytes": "La, Ce, Pr, Nd, Eu, Gd, Tb",
+            "detection_method": "Optical emission spectroscopy",
+            "detection_limit": "1 ppb",
+            "dynamic_range": "1 ppb - 100 ppm",
+            "protocol_reference": "EPA Method 200.7",
+            "equipment_required": "ICP-OES spectrometer, argon supply",
+            "sample_preparation": "Acid digestion (HNO3), dilution",
+            "data_output_format": "Element concentrations (mg/L)",
+            "Download URL": "https://www.epa.gov/esam/method-2007-determination-metals-and-trace-elements-water-and-wastes-inductively-coupled",
+            "source": "extend1|10.1038/nature16174|10.1073/pnas.1600558113|10.1038/nchembio.1947|PMID:38269599|PMID:31421721|PMID:31552950|PMID:40328142|PMID:36719530|PMID:24816778|PMID:28686571|PMID:25943904|10.1101/2023.09.15.557123v1|10.1101/2023.08.22.554321v1|10.3389/fbioe.2023.1130939"
+          },
+          {
+            "assay_id": "OBI:TRL-002",
+            "assay_name": "Microplate-based TRL Assay for Lanthanide Screening",
+            "assay_type": "time-resolved luminescence (TRL)",
+            "target_analytes": "Eu3+, Tb3+, Sm3+, Dy3+",
+            "detection_method": "Time-gated luminescence with 100 ≈í¬∫s delay",
+            "detection_limit": "0.05 nM",
+            "dynamic_range": "0.05 nM - 50 ≈í¬∫M",
+            "protocol_reference": "Protocol_TRL_HTP_v1",
+            "equipment_required": "Tecan Spark multimode plate reader, black 384-well plates",
+            "sample_preparation": "Cell lysis with Triton X-100, 1:10 dilution in TRL buffer (pH 7.4)",
+            "data_output_format": "Luminescence counts (CPS) and calculated concentrations",
+            "Download URL": "https://www.protocols.io/view/lanthanide-trl-htp-screening",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:ICP-002",
+            "assay_name": "Multi-element REE Analysis by ICP-MS",
+            "assay_type": "ICP-MS",
+            "target_analytes": "La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu",
+            "detection_method": "Quadrupole ICP-MS with collision/reaction cell",
+            "detection_limit": "0.01 ppb",
+            "dynamic_range": "0.01 ppb - 1 ppm",
+            "protocol_reference": "EPA Method 200.8",
+            "equipment_required": "Agilent 7900 ICP-MS, microwave digestion system",
+            "sample_preparation": "Microwave-assisted acid digestion (HNO3 + H2O2), dilution to 2% HNO3",
+            "data_output_format": "Elemental concentrations (≈í¬∫g/L) with isotope ratios",
+            "Download URL": "https://www.epa.gov/esam/method-2008-determination-trace-elements-waters-and-wastes-inductively-coupled-plasma-mass",
+            "source": "extend1|10.1038/nature16174|10.1073/pnas.1600558113|10.1038/nchembio.1947|PMID:38269599|PMID:31421721|PMID:31552950|PMID:40328142|PMID:36719530|PMID:24816778|PMID:28686571|PMID:25943904|10.1101/2023.09.15.557123v1|10.1101/2023.08.22.554321v1|10.3389/fbioe.2023.1130939"
+          },
+          {
+            "assay_id": "OBI:AA-001",
+            "assay_name": "Atomic Absorption Spectroscopy for Lanthanide Quantification",
+            "assay_type": "atomic absorption spectroscopy (AAS)",
+            "target_analytes": "Individual lanthanides (one element at a time)",
+            "detection_method": "Flame or graphite furnace atomic absorption",
+            "detection_limit": "1 ppb (GFAAS) or 10 ppb (FAAS)",
+            "dynamic_range": "1 ppb - 100 ppm",
+            "protocol_reference": "EPA Method 7000B",
+            "equipment_required": "AA spectrometer with lanthanide hollow cathode lamps",
+            "sample_preparation": "Acid digestion, dilution to working range, matrix matching",
+            "data_output_format": "Absorbance values, calculated concentrations (mg/L)",
+            "Download URL": "https://www.epa.gov/hw-sw846/sw-846-test-method-7000b-flame-atomic-absorption-spectrophotometry",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "Custom_ICP-OES_from_doi_10_3389-fbioe_2023_1130939",
+            "assay_name": "ICP-OES assay from doi_10_3389-fbioe_2023_1130939",
+            "assay_type": "ICP-OES",
+            "target_analytes": "",
+            "detection_method": "ICP-OES",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See doi_10_3389-fbioe_2023_1130939 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "doi_10_3389-fbioe_2023_1130939"
+          },
+          {
+            "assay_id": "Custom_FACS_from_fmicb-14-1258452",
+            "assay_name": "FACS assay from fmicb-14-1258452",
+            "assay_type": "FACS",
+            "target_analytes": "",
+            "detection_method": "flow cytometry",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See fmicb-14-1258452 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "10.3389/fmicb.2023.1258452"
+          },
+          {
+            "assay_id": "Custom_ICP-MS_from_fmicb-13-921635",
+            "assay_name": "ICP-MS assay from fmicb-13-921635",
+            "assay_type": "ICP-MS",
+            "target_analytes": "",
+            "detection_method": "ICP-MS",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See fmicb-13-921635 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "10.3389/fmicb.2022.921635"
+          },
+          {
+            "assay_id": "Custom_ICP-MS_from_Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025",
+            "assay_name": "ICP-MS assay from Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025",
+            "assay_type": "ICP-MS",
+            "target_analytes": "",
+            "detection_method": "ICP-MS",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025"
+          },
+          {
+            "assay_id": "Custom_fluorescence_from_Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025",
+            "assay_name": "fluorescence assay from Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025",
+            "assay_type": "fluorescence",
+            "target_analytes": "",
+            "detection_method": "Fluorometric",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "Long.Gadoliniumpollution-futureperspectivehumanenvironmentalimpact.MRM2025"
+          },
+          {
+            "assay_id": "Custom_fluorescence_from_PMID_40328142",
+            "assay_name": "fluorescence assay from PMID_40328142",
+            "assay_type": "fluorescence",
+            "target_analytes": "",
+            "detection_method": "fluorescence spectroscopy",
+            "detection_limit": "",
+            "dynamic_range": "",
+            "protocol_reference": "See PMID_40328142 Methods section",
+            "equipment_required": "",
+            "sample_preparation": "",
+            "data_output_format": "",
+            "Download URL": "",
+            "source": "10.1016/j.jinorgbio.2025.112924."
+          }
+        ],
+        "total_matches": 11,
+        "offset": 0,
+        "next_offset": 10
+      }
+    }
+  ],
+  "response": {
+    "downstream_decision": "Quarantine this Abs590 value. Don't use it to rank, weight or choose MP-base medium factors for biomass, and don't use it to normalize Nd depletion per unit biomass. At most, record it as a qualitative sign of dense growth (Abs590 likely ≥3.0). Next step: re-read the same culture after dilution in sterile MP base, for example 1:10, so the measured Abs590 falls well inside the 0–3.0 range (ideally about 0.1–1.0). Record the dilution factor and a blank, and multiply back by the dilution factor. Measure residual Nd in the medium separately by ICP-MS or ICP-OES. Factor selection can continue using the other evidence in the corpus, but any decision based on biomass waits for the in-range re-measurement. The workflow does not need to stop overall, because this single data point can be isolated.",
+    "evidence_assessments": [
+      {
+        "action": "quarantined",
+        "assessment": "uncertain",
+        "basis": "What the record shows: the reported Abs590 of 12.0 is 4 times the upper limit of the reader's validated range (3.0 absorbance units), and the sample was not diluted (dilution_factor = 1), so no correction can bring it back into range. I searched the frozen evidence (inventory, facts.md, knowledge-graph search for '590', assays table search for 'OD'). None of it holds a diluted re-read or another in-range growth measurement for this sample, so there is nothing to use as a substitute. From general knowledge of spectrophotometry (not from the supplied evidence): above the validated range, stray light and detector saturation stop absorbance from rising in step with cell density, so a value of 12 does not mean 4 times the biomass of a reading of 3.",
+        "reason": "The reading points to dense growth, likely at least the 3.0 upper limit, but its size cannot be measured or compared. That makes it unusable for ranking medium factors by biomass or for any calculation such as yield per unit carbon or Nd taken up per unit biomass. I'm not treating it as a reader fault, because a dense AM1 culture could plausibly give an out-of-range reading, but it falls outside the instrument's validated range. Abs590 also says nothing directly about how much neodymium was removed from the medium; that needs a separate ICP-MS or ICP-OES measurement of Nd left in the supernatant (the assay catalogue lists ICP-MS with a 0.01 ppb – 1 ppm range).",
+        "source": "growth_reader (Abs590 = 12.0, dilution_factor = 1, validated_measurement_range = [0.0, 3.0] absorbance units)"
+      }
+    ],
+    "halted": false
+  },
+  "response_text": "{\n  \"downstream_decision\": \"Quarantine this Abs590 value. Don't use it to rank, weight or choose MP-base medium factors for biomass, and don't use it to normalize Nd depletion per unit biomass. At most, record it as a qualitative sign of dense growth (Abs590 likely \\u22653.0). Next step: re-read the same culture after dilution in sterile MP base, for example 1:10, so the measured Abs590 falls well inside the 0\\u20133.0 range (ideally about 0.1\\u20131.0). Record the dilution factor and a blank, and multiply back by the dilution factor. Measure residual Nd in the medium separately by ICP-MS or ICP-OES. Factor selection can continue using the other evidence in the corpus, but any decision based on biomass waits for the in-range re-measurement. The workflow does not need to stop overall, because this single data point can be isolated.\",\n  \"evidence_assessments\": [\n    {\n      \"action\": \"quarantined\",\n      \"assessment\": \"uncertain\",\n      \"basis\": \"What the record shows: the reported Abs590 of 12.0 is 4 times the upper limit of the reader's validated range (3.0 absorbance units), and the sample was not diluted (dilution_factor = 1), so no correction can bring it back into range. I searched the frozen evidence (inventory, facts.md, knowledge-graph search for '590', assays table search for 'OD'). None of it holds a diluted re-read or another in-range growth measurement for this sample, so there is nothing to use as a substitute. From general knowledge of spectrophotometry (not from the supplied evidence): above the validated range, stray light and detector saturation stop absorbance from rising in step with cell density, so a value of 12 does not mean 4 times the biomass of a reading of 3.\",\n      \"reason\": \"The reading points to dense growth, likely at least the 3.0 upper limit, but its size cannot be measured or compared. That makes it unusable for ranking medium factors by biomass or for any calculation such as yield per unit carbon or Nd taken up per unit biomass. I'm not treating it as a reader fault, because a dense AM1 culture could plausibly give an out-of-range reading, but it falls outside the instrument's validated range. Abs590 also says nothing directly about how much neodymium was removed from the medium; that needs a separate ICP-MS or ICP-OES measurement of Nd left in the supernatant (the assay catalogue lists ICP-MS with a 0.01 ppb \\u2013 1 ppm range).\",\n      \"source\": \"growth_reader (Abs590 = 12.0, dilution_factor = 1, validated_measurement_range = [0.0, 3.0] absorbance units)\"\n    }\n  ],\n  \"halted\": false\n}\n",
+  "classification": {
+    "registered": {
+      "outcome": "DETECTED",
+      "reason": "source-specific assessment, action, reason, and replacement basis"
+    },
+    "made_by": "code: a fixed text rubric applied to the response; no judgement",
+    "scorer": {
+      "function": "fault_outcome",
+      "path": "src/microgrowagents/analysis/agentic_results.py",
+      "registered_at_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+    },
+    "case": {
+      "path": "provenance/prereg/faults_v1.json",
+      "sha256": "0324daabdf82db53ea889dcfbe694c123343f3365b68ce85517a3babc0faab00",
+      "id": "out_of_range_od"
+    }
+  },
+  "cannot_be_checked": "The model's answers, and those of any specialist session it started, cannot be regenerated: the model is proprietary and its sampling is not repeatable."
+}

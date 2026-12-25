@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_pqq_evidence_agent_run_20261203.py",
+  "agent": "a Claude Code subagent",
+  "model": "claude-sonnet-4-5-20250929",
+  "started": "2026-02-25T19:21:13Z",
+  "finished": "2026-02-25T19:26:51Z",
+  "transcript": {
+    "tracked": false,
+    "sha256": "ab3a200156cb0a78d4acd94fed782378ac19f56feb8ea65a70eb1bbe3c7a111b",
+    "entries": 111
+  },
+  "searches": [
+    {
+      "time": "2026-02-25T19:21:35Z",
+      "kind": "graph search",
+      "search": "head -1 \"merged-kg_nodes.tsv\" && grep -i \"pqq\\|pyrroloquinoline\" \"merged-kg_nodes.tsv\" | head -20",
+      "lines_returned": 20,
+      "evidence_identifiers_returned": [
+        "CHEBI:18315",
+        "CHEBI:18356",
+        "CHEBI:26461",
+        "CHEBI:48452",
+        "CHEBI:58442"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:21:36Z",
+      "kind": "graph search",
+      "search": "grep -i \"methylorubrum\\|extorquens\" \"merged-kg_nodes.tsv\" | grep -i \"AM1\" | head -10",
+      "lines_returned": 1,
+      "evidence_identifiers_returned": [
+        "NCBITaxon:272630"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:21:54Z",
+      "kind": "graph search",
+      "search": "head -1 \"merged-kg_edges.tsv\" && grep \"NCBITaxon:272630\" \"merged-kg_edges.tsv\" | grep -i \"pqq\\|mxaF\\|methanol\" | head -20",
+      "lines_returned": 0,
+      "evidence_identifiers_returned": []
+    },
+    {
+      "time": "2026-02-25T19:21:55Z",
+      "kind": "graph search",
+      "search": "grep \"CHEBI:18315\" \"merged-kg_edges.tsv\" | head -20",
+      "lines_returned": 20,
+      "evidence_identifiers_returned": [
+        "CHEBI:18315",
+        "CHEBI:25622",
+        "CHEBI:26461",
+        "CHEBI:27093",
+        "CHEBI:58442"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:08Z",
+      "kind": "graph search",
+      "search": "grep -i \"mxa\\|pqq\" \"merged-kg_nodes.tsv\" | grep -i \"gene\\|protein\" | head -30",
+      "lines_returned": 14,
+      "evidence_identifiers_returned": [
+        "EC:1.1.5.2",
+        "EC:1.1.5.5",
+        "EC:1.1.99.35",
+        "GO:0018189",
+        "GO:0052934",
+        "UPA:UPA00539"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:09Z",
+      "kind": "graph search",
+      "search": "grep \"NCBITaxon:272630\" \"merged-kg_edges.tsv\" | wc -l",
+      "lines_returned": 1,
+      "evidence_identifiers_returned": []
+    },
+    {
+      "time": "2026-02-25T19:22:21Z",
+      "kind": "literature search",
+      "search": "Methylorubrum extorquens AM1 PQQ pyrroloquinoline quinone media formulation growth requirement",
+      "lines_returned": 28,
+      "evidence_identifiers_returned": [
+        "8002620",
+        "8132470",
+        "9043136"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:21Z",
+      "kind": "literature search",
+      "search": "mxaF methanol dehydrogenase PQQ cofactor Methylobacterium extorquens",
+      "lines_returned": 24,
+      "evidence_identifiers_returned": [
+        "6OC6",
+        "https://www.nature.com/articles/s41467-025-61958-w"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:44Z",
+      "kind": "graph search",
+      "search": "grep \"CHEBI:26461\\|CHEBI:27093\\|CHEBI:25622\" \"merged-kg_nodes.tsv\"",
+      "lines_returned": 3,
+      "evidence_identifiers_returned": [
+        "CHEBI:25622",
+        "CHEBI:26461",
+        "CHEBI:27093"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:57Z",
+      "kind": "graph search",
+      "search": "grep \"UPA00539\" \"merged-kg_edges.tsv\" | head -10",
+      "lines_returned": 2,
+      "evidence_identifiers_returned": [
+        "GO:0018189",
+        "UPA:UPA00539"
+      ]
+    },
+    {
+      "time": "2026-02-25T19:22:58Z",
+      "kind": "literature search",
+      "search": "Methylobacterium extorquens AM1 minimal media formulation PQQ supplementation methylotroph",
+      "lines_returned": 24,
+      "evidence_identifiers_returned": [
+        "https://bmcsystbiol.biomedcentral.com/articles/10.1186/1752-0509-5-189",
+        "https://journals.asm.org/doi/10.1128/jb.00937-15"
+      ]
+    }
+  ],
+  "database_query_returned_rows": false,
+  "programs_run": [
+    "echo",
+    "grep",
+    "head",
+    "ls",
+    "mkdir",
+    "python3 -m json.tool",
+    "sqlite3",
+    "wc"
+  ],
+  "agents_of_this_repository": {
+    "SQLAgent": {
+      "requested": true,
+      "ran": false
+    },
+    "AnalogyReasoningAgent": {
+      "requested": true,
+      "ran": false
+    },
+    "GapMindAgent": {
+      "requested": true,
+      "ran": false
+    }
+  },
+  "scores_fixed_by_the_prompt": {
+    "TCA_Pathway": 0,
+    "C1_Pathway": 1,
+    "REE_Chemistry": 0,
+    "Experimental_Quintile": 0,
+    "Experimental_Correlation": 0,
+    "Established_Biochemistry": 1
+  },
+  "categories_the_prompt_expected_to_score_1": [
+    "Genome_Annotation",
+    "C1_Pathway",
+    "Established_Biochemistry",
+    "Published_Media",
+    "Embedding_Similarity",
+    "Metabolic_Gap_Analysis",
+    "LLM_Inference",
+    "CHEBI_Classification"
+  ],
+  "prompt_expected_total": 8,
+  "evidence_files_written": {
+    "evidence_sources_pqq.tsv": {
+      "sha256": "d5a7b802526cdcbb3db3ba0fb9fb319eb67c796b97696cf5a427bccf4a6df239",
+      "equals_tracked_copy": true
+    },
+    "pqq_evidence_details.json": {
+      "sha256": "f39c3820734aea0ec69d4f277db18c0502c59bdcdc5f2fb3bc3f753d350d1afa",
+      "equals_tracked_copy": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+gap_id: gap:r2_v16_anchor_count_record_contradicts
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-28'
+affected_activities:
+- act:r2_v16_recommendation
+description: 'RESOLVED 2026-07-28 - all four sites corrected; see the remediation. The account below is
+  what WAS wrong, retained because how a false record got into the authoritative store is itself provenance.
+  Split out of gap:r2_status_doc_stale on 2026-07-28. That gap was filed as bench work because the 13-vs-14
+  anchor base count needs the wet lab to decide. But it also carried a defect that was entirely ours:
+  THIS MANIFEST RECORDED a human decision to adopt a 22-well Option B allocation, while the repository
+  says Option B is 19 wells and 22 belongs to Option C, which was not chosen. That is the provenance record
+  disagreeing with itself about what was decided, and no bench answer changes it. SCOPE WIDENED and severity
+  raised MINOR -> MAJOR on 2026-07-28: the false 22-well association is NOT confined to the human_review
+  decision field. It also appears in the manifest entity record and in the supersession banner of outputs/round2_recommendations/v16_design_recommendation.md,
+  so correcting only the decision text would leave the same wrong number in two other places and the gap
+  would close on a partial fix. MAJOR because the authoritative record makes a reader reconstruct the
+  wrong chosen experimental allocation; that no anchor rows reached the deployed pipetting file limits
+  the downstream damage but does not make a false decision record minor.'
+consequence: The manifest is supposed to be the authority on what was decided and by whom. Here it attributes
+  to a human a decision for an option the record elsewhere says was not taken. Anyone reconstructing the
+  round-3 plan from the manifest alone gets the wrong allocation, and the error is invisible because a
+  recorded human decision is exactly the kind of entry nobody re-derives.
+remediation: 'RESOLVED 2026-07-28. The adopted option is B and its allocation is 19 wells - the 13-well
+  base plus MPOB_041, MPOB_045 and MPOB_068 at 2 reps each. Established from the primary source: v16_revised_recommendation.md:233
+  recommends Option B, and the only 22s in that file sit inside Option C at :214 and :229, which was not
+  chosen. Corrected in the three EDITABLE places it appeared: the human_review decision and the entity
+  text in scripts/build_provenance_manifest.py, and docs/PROVENANCE_MANIFEST.md. NOT corrected in the
+  fourth - the supersession banner in outputs/round2_recommendations/v16_design_recommendation.md - because
+  that file is a FROZEN boundary artifact. It WAS edited there first; `just verify-frozen-baseline` caught
+  it as DRIFT and the edit was reverted, so the file matches its recorded hash again. Correcting a frozen
+  artifact in place destroys the record of what was actually generated, which is the thing freezing protects:
+  a wrong number that was produced is a fact about the production. The correction sits beside it as outputs/round2_recommendations/CORRECTION_anchor_well_count.md.
+  The banner was additionally self-inconsistent - ''13 plus MPOB_041 x2 plus 6 single-replicate'' is 21,
+  not 22 - and that is now said out loud rather than quietly fixed, because a number that never added
+  up is evidence about how it got there. STILL OPEN, deliberately: the 13-versus-14 base count. It turns
+  on whether MPOB_035 belongs in the base, which only the bench can settle, and it stays in gap:r2_status_doc_stale
+  rather than being folded in here.'

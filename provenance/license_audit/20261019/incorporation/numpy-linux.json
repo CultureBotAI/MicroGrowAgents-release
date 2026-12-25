@@ -1,0 +1,1419 @@
+{
+  "issue": 1457,
+  "package": "numpy",
+  "profile": "linux-aarch64-cp313",
+  "evidence_status": "in-progress source-incorporation investigation; not licensing clearance",
+  "build_receipt": {
+    "issue": 1457,
+    "package": "numpy",
+    "assessment_date": "2026-10-19",
+    "method": "Passive retained Meson/Ninja record and byte inspection; no build or candidate execution",
+    "source": {
+      "name": "numpy",
+      "version": "2.2.6",
+      "url": "https://files.pythonhosted.org/packages/76/21/7d2a95e4bba9dc13d043ee156a356c0a8f0c6309dff6b21b4d71a073b8a8/numpy-2.2.6.tar.gz",
+      "sha256": "e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd"
+    },
+    "historical_record_hashes": [
+      {
+        "path": "numpy-source.json",
+        "sha256": "6264fe6bec607498ec07eb7bc82651c6cddd8a726f53de783266656008c36c6f"
+      },
+      {
+        "path": "sources/numpy-2.2.6.tar.gz",
+        "sha256": "e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd"
+      },
+      {
+        "path": "numpy-build/compile_commands.json",
+        "sha256": "7d694ce74909ce94d94e0b12d0f4f7723ee3a640586d5faeb193bf47027abbfc"
+      },
+      {
+        "path": "numpy-build/build.ninja",
+        "sha256": "099948371a04cb35fd11734ad60f8e982f52b1001da27ce89e8a859cf70da115"
+      },
+      {
+        "path": "numpy-build/.ninja_deps",
+        "sha256": "3efe19c32d2022be8976fe257d64e80e1d8a246302d56cb0ccb1140f1300011f"
+      },
+      {
+        "path": "numpy-build/.ninja_log",
+        "sha256": "4e53b32513c284caf10d82c40fe1a1b7b6d50f14e6c819f1d05a5cfc5dd5444e"
+      },
+      {
+        "path": "numpy-build/meson-info/intro-installed.json",
+        "sha256": "f39868394b22de1570a14d0ed12a35b6fce343466654f5351653b6cf974e50aa"
+      },
+      {
+        "path": "numpy-build/meson-info/intro-targets.json",
+        "sha256": "1032a8aaa2c8986f80caae14d00efb5b661e69c9920e3e783cf7e2145bbf159f"
+      },
+      {
+        "path": "numpy-build/meson-info/intro-compilers.json",
+        "sha256": "d7d78d317c73b2124402e264551a85e1447c3496e93d91249143737ed2b33320"
+      },
+      {
+        "path": "numpy-build.log",
+        "sha256": "0083b25be1e41487ecf1819c06f89910c07d14d1eed5e8d150cd4de0b6d37f69"
+      },
+      {
+        "path": "numpy-build.log.command.json",
+        "sha256": "be67cb9811e0640e71899e21bfb6212e553cdfa10d2c2e3027fd5c5544fa7aa1"
+      },
+      {
+        "path": "numpy-repair.log",
+        "sha256": "9db47ac55d9ad1866297584af0aebf6c7dc109cc398a8bba162cbb90a4a69eb2"
+      },
+      {
+        "path": "numpy-repair.log.command.json",
+        "sha256": "a2f05cbcaa4f90cf6685e14c878e4ee431375ab9b5afe482e1d731b51d4450df"
+      }
+    ],
+    "ninja_inspector": {
+      "sha256": "462b9efd9ae36da4bf3df15c1bb8414f559e45c4935251928d38bc726aef9aa7",
+      "version": "1.13.2"
+    },
+    "wheels": {
+      "raw": {
+        "path": "raw-wheels/numpy-2.2.6-cp313-cp313-linux_aarch64.whl",
+        "sha256": "7eefeab0bb1d4dc0e19deeb7961678675493939e439705b2137d39b686486e1c"
+      },
+      "repaired": {
+        "path": "repaired-wheels/numpy/numpy-2.2.6-cp313-cp313-manylinux_2_38_aarch64.manylinux_2_41_aarch64.whl",
+        "sha256": "f93c6d52495b223cf62926cc783b027bb408c385723510f08541605815472bfb"
+      },
+      "candidate": {
+        "path": "wheels/numpy-2.2.6+mgallvm1-cp313-cp313-manylinux_2_38_aarch64.manylinux_2_41_aarch64.whl",
+        "sha256": "3610786c1a37149a4ad8cb4d53d16a5e25b76be9482f969c135a420832f1bca8"
+      }
+    },
+    "compilation_database_entries": 182,
+    "entries_with_dependency_records": 173,
+    "present_output_kinds": {
+      "native-object": 173,
+      "generated-source": 9
+    },
+    "missing_outputs": 0,
+    "input_statuses": {
+      "retained-bytes": 448,
+      "external-to-retained-root; bytes-unresolved": 489
+    },
+    "source_comparisons": {
+      "equal": 333
+    },
+    "build_to_raw": {
+      "matched": 21,
+      "compared": 21,
+      "raw_members": 21
+    },
+    "repaired_to_candidate_native_identical": true,
+    "raw_to_repaired_native_identical": false,
+    "compilers": {
+      "host": {
+        "c": {
+          "id": "clang",
+          "exelist": [
+            "clang-19"
+          ],
+          "linker_exelist": [
+            "clang-19"
+          ],
+          "file_suffixes": [
+            "c"
+          ],
+          "default_suffix": "c",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cpp": {
+          "id": "clang",
+          "exelist": [
+            "clang++-19"
+          ],
+          "linker_exelist": [
+            "clang++-19"
+          ],
+          "file_suffixes": [
+            "cpp",
+            "cppm",
+            "cc",
+            "cxx",
+            "c++",
+            "hh",
+            "hpp",
+            "ipp",
+            "hxx",
+            "ino",
+            "ixx",
+            "C",
+            "H"
+          ],
+          "default_suffix": "cpp",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cython": {
+          "id": "cython",
+          "exelist": [
+            "cython"
+          ],
+          "linker_exelist": [
+            "cython"
+          ],
+          "file_suffixes": [
+            "pyx"
+          ],
+          "default_suffix": "pyx",
+          "version": "3.1.8",
+          "full_version": null,
+          "linker_id": "cython"
+        }
+      },
+      "build": {
+        "c": {
+          "id": "clang",
+          "exelist": [
+            "clang-19"
+          ],
+          "linker_exelist": [
+            "clang-19"
+          ],
+          "file_suffixes": [
+            "c"
+          ],
+          "default_suffix": "c",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cpp": {
+          "id": "clang",
+          "exelist": [
+            "clang++-19"
+          ],
+          "linker_exelist": [
+            "clang++-19"
+          ],
+          "file_suffixes": [
+            "cpp",
+            "cppm",
+            "cc",
+            "cxx",
+            "c++",
+            "hh",
+            "hpp",
+            "ipp",
+            "hxx",
+            "ino",
+            "ixx",
+            "C",
+            "H"
+          ],
+          "default_suffix": "cpp",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cython": {
+          "id": "cython",
+          "exelist": [
+            "cython"
+          ],
+          "linker_exelist": [
+            "cython"
+          ],
+          "file_suffixes": [
+            "pyx"
+          ],
+          "default_suffix": "pyx",
+          "version": "3.1.8",
+          "full_version": null,
+          "linker_id": "cython"
+        }
+      }
+    },
+    "detail_hashes": {
+      "build_to_raw.json": "f903e0c6dc45846726d275b716558a8c542a452da434141f4581e93c2e5cf132",
+      "compilation_database_entries.json": "894e79dbf43451aeba25fe3a87c06a2ccb725d91512499d9b696faf173a56532",
+      "inputs.json": "ab52396fe8010336d07e63909b4476dabef161d0ca2df48c023f39c6fd5da251",
+      "native_members.json": "18c77bd86f555f9e46ad84fa79bb0e63d5d87564a10e1e72d529238ed98ab956"
+    },
+    "limitations": [
+      "Retained records are historical local evidence, not signed build attestations.",
+      "Compiled objects/headers include targets not necessarily linked or installed; inclusion requires final link analysis.",
+      "Header inclusion is not itself proof that copyrightable material survived compilation.",
+      "System/toolchain files outside retained /work remain unresolved, not substituted from this Mac.",
+      "Auditwheel relocation changes raw binary bytes; its recorded invocation does not alone prove every transformation.",
+      "Current retained bytes and timestamps alone do not prove those bytes were read historically."
+    ]
+  },
+  "details": {
+    "file": "numpy-linux-build-details.json.gz",
+    "sha256": "438e915f833b3bcc70f24fbe665c3ca2c78703943d97bb9c2e35f393b935beae",
+    "uncompressed_sha256": "a76fefe460e229992b8d2ae82de9ab28d24d19133ea486f836407f19fc751f00"
+  },
+  "components": [
+    {
+      "name": "NumPy",
+      "source_prefix": "",
+      "declared_terms_for_review": "BSD-3-Clause with per-file exceptions",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/abort.cc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/abort.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/highway_export.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/base.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/detect_compiler_arch.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npymath/npy_math_common.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_config.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cpu_dispatch.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cpu_features.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/numpyconfig.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/utils.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_os.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_math.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_common.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npymath/npy_math_private.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_fpmath.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_cpu.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_endian.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npymath/halffloat.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/halffloat.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/common.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npdef.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/utils.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npstd.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/half.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/half_private.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/float_status.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/meta.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npymath/npy_math.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/arrayobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/ndarrayobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/ndarraytypes.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/_neighborhood_iterator_imp.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/dtype_api.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/_public_dtype_api_table.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_2_compat.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/arrayscalars.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/common.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/npy_static_data.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_import.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_atomic.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/ucsnarrow.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_argparse.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/mem_overlap.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_extint128.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_method.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_hashtable.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtypemeta.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtype_traversal.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/mem_overlap.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_argparse.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arrayfunction_override.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_hashtable.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/_umath_tests.dispatch.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/ufuncobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cpu_features.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cpuinfo_parser.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/_rational_tests.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_3kcompat.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/_struct_ufunc_tests.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/_operand_flag_tests.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/simd.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/simd_utils.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/neon.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/memory.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/misc.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/reorder.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/operators.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/conversion.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/arithmetic.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/neon/math.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/emulate_maskop.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/simd/intdiv.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/highway_qsort.dispatch.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/highway.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/detect_targets.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/targets.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/arm_neon-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/shared-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/set_macros-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/inside-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/generic_ops-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/vqsort-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/order.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/cache_control.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/print.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/algo/copy-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/shared-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/sorting_networks-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/traits-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/traits128-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/highway_qsort.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/quicksort.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/heapsort.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/highway_qsort_16bit.dispatch.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/lowlevel_strided_loops.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtype_transfer.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/mapping.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/fast_loop_macros.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_svml.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/npy_simd_data.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/loops_trigonometric.dispatch.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_pycompat.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/pythoncapi-compat/pythoncapi_compat.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/abstractdtypes.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arrayobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/ctors.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/convert_datatype.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/usertypes.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/_datetime.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/alloc.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/gil_utils.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/dtype.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_longdouble.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/numpyos.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/cblasfuncs.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cblas.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cblas_base.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/npy_buffer.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/umathmodule.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/ufunc_object.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/ufunc_type_resolution.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/extobj.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/array_assign.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/convert.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/einsum_sumprod.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/einsum_debug.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/nditer_impl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/number.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/can_cast_table.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/conversion_utils.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/flagsobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/scalartypes.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_strings.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dragon4.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/multiarraymodule.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_api_standard.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/binop_override.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/get_attr_string.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/libdivide/libdivide.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_coercion.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/abstractdtypes.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/alloc.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arrayobject.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arraywrap.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/methods.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/descriptor.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/iterators.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/getset.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/sequence.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/refcount.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/strfuncs.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_coercion.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_converter.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_converter.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_method.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_api_standard.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_assign_scalar.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/shape.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/array_assign_array.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arrayfunction_override.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/arraywrap.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/buffer.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/calculation.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/calculation.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/compiled_base.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/common.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/common_dtype.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/convert.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/convert_datatype.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/legacy_dtype_implementation.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/conversion_utils.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/ctors.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_ctypes.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_strings.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_busday.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_busday.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_busdaycal.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/datetime_busdaycal.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/descriptor.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dlpack.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/dlpack/dlpack.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_dlpack.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtypemeta.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dragon4.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtype_transfer.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dtype_traversal.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/public_dtype_api.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/public_dtype_api.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/dispatching.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/flagsobject.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/getset.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/hashdescr.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/hashdescr.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/item_selection.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_partition.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_binsearch.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/iterators.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/item_selection.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/legacy_dtype_implementation.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/mapping.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/methods.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/ufunc_override.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/multiarraymodule.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/nditer_pywrap.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/vdot.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/compiled_base.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/readtext.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/nditer_api.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/nditer_constr.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/nditer_pywrap.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/npy_static_data.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/number.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/temp_elide.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/refcount.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/sequence.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/scalarapi.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/shape.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/strfuncs.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/casts.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/static_string.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/utf8_utils.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/dtype.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/casts.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/utf8_utils.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/stringdtype/static_string.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/temp_elide.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/feature_detection_misc.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/usertypes.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/vdot.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/quicksort.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/npysort_common.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/npysort_heapsort.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/numpy_tag.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/x86_simd_qsort.hpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/mergesort.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/timsort.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/heapsort.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/radixsort.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/selection.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npysort/binsearch.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/conversions.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/conversions.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/parser_config.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/str_to_int.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/field_types.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/field_types.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/growth.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/growth.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/readtext.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/stream_pyobject.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/stream.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/rows.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/rows.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/tokenize.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/stream_pyobject.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/str_to_int.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/textreading/tokenize.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/npymath/arm64_exports.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/array_assign.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/gil_utils.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_import.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_longdouble.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/ucsnarrow.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/ufunc_override.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/numpyos.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/npy_cpu_dispatch.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/cblasfuncs.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/python_xerbla.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/ufunc_type_resolution.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/clip.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/dispatching.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/legacy_array_method.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/extobj.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/legacy_array_method.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/override.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/override.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/reduction.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/reduction.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/ufunc_object.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/umathmodule.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/string_ufuncs.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/stringdtype_ufuncs.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/special_integer_comparisons.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/clip.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/special_integer_comparisons.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/string_ufuncs.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/string_fastsearch.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/string_buffer.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/stringdtype_ufuncs.cpp",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/wrapping_array_method.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/umath/_scaled_float_dtype.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd_convert.inc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd_vector.inc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd_arg.inc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd_easyintrin.inc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/_simd/_simd.c",
+        "/work/sources/numpy-2.2.6/numpy/fft/_pocketfft_umath.cpp",
+        "/work/sources/numpy-2.2.6/numpy/fft/pocketfft/pocketfft_hdronly.h",
+        "/work/sources/numpy-2.2.6/numpy/linalg/lapack_litemodule.c",
+        "/work/sources/numpy-2.2.6/numpy/linalg/lapack_lite/python_xerbla.c",
+        "/work/sources/numpy-2.2.6/numpy/linalg/umath_linalg.cpp",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/logfactorial.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/distributions.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/random/distributions.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/random/bitgen.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/ziggurat_constants.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/logfactorial.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_mvhg_count.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_mvhg_marginals.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_hypergeometric.c",
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/npy_1_7_deprecated_api.h",
+        "/work/sources/numpy-2.2.6/numpy/random/_common.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/include/aligned_malloc.h",
+        "/work/sources/numpy-2.2.6/numpy/random/_mt19937.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937-jump.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937-jump.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_philox.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/philox/philox.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/philox/philox.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_pcg64.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/pcg64/pcg64.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/pcg64/pcg64.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_sfc64.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/sfc64/sfc64.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/sfc64/sfc64.c",
+        "/work/sources/numpy-2.2.6/numpy/random/bit_generator.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/include/legacy-distributions.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/legacy/legacy-distributions.c"
+      ],
+      "retained_input_count": 333,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "01fb016849aa427edb1bbbbd55f91c26ca6cadb32a5b20e7f000655dd05b0760",
+          "status": "retained"
+        },
+        {
+          "path": "LICENSES_bundled.txt",
+          "sha256": "7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "Highway",
+      "source_prefix": "numpy/_core/src/highway/",
+      "declared_terms_for_review": "Apache-2.0; additional BSD licence file retained",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/abort.cc",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/abort.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/highway_export.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/base.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/detect_compiler_arch.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/highway.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/detect_targets.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/targets.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/arm_neon-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/shared-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/set_macros-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/inside-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/ops/generic_ops-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/vqsort-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/order.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/cache_control.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/print.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/algo/copy-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/shared-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/sorting_networks-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/traits-inl.h",
+        "/work/sources/numpy-2.2.6/numpy/_core/src/highway/hwy/contrib/sort/traits128-inl.h"
+      ],
+      "retained_input_count": 22,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/_core/src/highway/LICENSE",
+          "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/_core/src/highway/LICENSE-BSD3",
+          "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "dragon4",
+      "source_prefix": "numpy/_core/src/multiarray/dragon4.c",
+      "declared_terms_for_review": "MIT",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/_core/src/multiarray/dragon4.c"
+      ],
+      "retained_input_count": 1,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/_core/src/multiarray/dragon4.c",
+          "sha256": "e7715d267ccc42622272f371991747664a229eda24eecf42f86894df6a593c67",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "libdivide",
+      "source_prefix": "numpy/_core/include/numpy/libdivide/",
+      "declared_terms_for_review": "Zlib",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/_core/include/numpy/libdivide/libdivide.h"
+      ],
+      "retained_input_count": 1,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "pythoncapi-compat",
+      "source_prefix": "numpy/_core/src/common/pythoncapi-compat/",
+      "declared_terms_for_review": "0BSD",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/_core/src/common/pythoncapi-compat/pythoncapi_compat.h"
+      ],
+      "retained_input_count": 1,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "sha256": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "pocketfft",
+      "source_prefix": "numpy/fft/pocketfft/",
+      "declared_terms_for_review": "BSD-3-Clause",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/fft/pocketfft/pocketfft_hdronly.h"
+      ],
+      "retained_input_count": 1,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/fft/pocketfft/LICENSE.md",
+          "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "random distributions",
+      "source_prefix": "numpy/random/",
+      "declared_terms_for_review": "Multiple permissive per-component notices; selected terms require review",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/logfactorial.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/distributions.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/ziggurat_constants.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/logfactorial.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_mvhg_count.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_mvhg_marginals.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/distributions/random_hypergeometric.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_common.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/include/aligned_malloc.h",
+        "/work/sources/numpy-2.2.6/numpy/random/_mt19937.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937.c",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937-jump.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/mt19937/mt19937-jump.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_philox.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/philox/philox.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/philox/philox.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_pcg64.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/pcg64/pcg64.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/pcg64/pcg64.c",
+        "/work/sources/numpy-2.2.6/numpy/random/_sfc64.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/src/sfc64/sfc64.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/sfc64/sfc64.c",
+        "/work/sources/numpy-2.2.6/numpy/random/bit_generator.pyx",
+        "/work/sources/numpy-2.2.6/numpy/random/include/legacy-distributions.h",
+        "/work/sources/numpy-2.2.6/numpy/random/src/legacy/legacy-distributions.c"
+      ],
+      "retained_input_count": 26,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/random/LICENSE.md",
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/random/src/distributions/LICENSE.md",
+          "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/random/src/mt19937/LICENSE.md",
+          "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/random/src/pcg64/LICENSE.md",
+          "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/random/src/philox/LICENSE.md",
+          "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+          "status": "retained"
+        },
+        {
+          "path": "numpy/random/src/sfc64/LICENSE.md",
+          "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "lapack-lite",
+      "source_prefix": "numpy/linalg/lapack_lite/",
+      "declared_terms_for_review": "BSD-3-Clause",
+      "input_records": [
+        "/work/sources/numpy-2.2.6/numpy/linalg/lapack_lite/python_xerbla.c"
+      ],
+      "retained_input_count": 1,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "numpy/linalg/lapack_lite/LICENSE.txt",
+          "sha256": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "build-environment headers and generated runtime inputs",
+      "input_records": [],
+      "retained_input_count": 0,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    },
+    {
+      "name": "generated build inputs",
+      "input_records": [
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libnpymath.a.p/ieee754.c",
+          "sha256": "76a20fb73756ce501a035eb345ce231931afc2cdce629b378ad4b058036b206f",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/config.h",
+          "sha256": "5691ac8336e5fe452b3f8adcac58c456ad6e16b9db3efa5320825bad94848224",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_numpyconfig.h",
+          "sha256": "6ebaaa0c8e20c1f1841473085a2d28340d27fea9c1054585549b607dc769480d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/meson_cpu/npy_cpu_dispatch_config.h",
+          "sha256": "c7ff0ffea4efe4b67c974fc6e21934cc371bb7a4ba2c79af8ca1dfe3cdcc1324",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libnpymath.a.p/npy_math_complex.c",
+          "sha256": "416e048067425b769955f1ba5c08dc7e19a7e3452ef143455796efc871589a6c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/npy_math_internal.h",
+          "sha256": "519041568579f8907961235e66395d5b5d494d41199a67cc6f2797bd2c6975b4",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_tests.cpython-313-aarch64-linux-gnu.so.p/_multiarray_tests.c",
+          "sha256": "042871e49ec1d490cd9df7ae57cb3edb2a352d84d97acd5bf578b9c96fedb172",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/__multiarray_api.h",
+          "sha256": "6a47405dd350bc7c4f14f6dd7a86e1a06cf22d492855dc332838f375bb64e734",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_tests.cpython-313-aarch64-linux-gnu.so.p/templ_common.h",
+          "sha256": "3931989da93a75911f8f3be9a2b392a7609c4facd3966de8de7d836630d1afec",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_umath_tests.dispatch.h",
+          "sha256": "aeba46aa42f6d317d447246b529507e86e01ff7c29bf2f8c4d75d48bc5e91947",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_umath_tests.cpython-313-aarch64-linux-gnu.so.p/_umath_tests.c",
+          "sha256": "4a4ab9e345e84de7c5c805ff0ecd66f0f6b7bae74984a24e50da758935f045db",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/__ufunc_api.h",
+          "sha256": "b5ac99b8309ebaa9b782016f5b126ea00473e686f3e9269ab3d2fb25c28efde4",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libargfunc.dispatch.h_baseline.a.p/argfunc.dispatch.c",
+          "sha256": "2d9ed4db73536d176ac09ab9fbafcf5a53a7d990edd57a90b3d251613cd84fec",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libargfunc.dispatch.h_baseline.a.p/arraytypes.h",
+          "sha256": "52f3d4341a61bf71c1943eae1763ea9a2e1475bd39f90590e9fff960dcc5d1a8",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/argfunc.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/highway_qsort.dispatch.h",
+          "sha256": "7f8aa072ba7b41755896566beb8ed954dcab5beac3fab1698b9b708fdc0b360a",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/highway_qsort_16bit.dispatch.h",
+          "sha256": "eb8e1169c1eb2f33d73a4288d3d77f111e7f97684f9258661ac0488545c893e8",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithm_fp.dispatch.h_baseline.a.p/loops_arithm_fp.dispatch.c",
+          "sha256": "ccb2216c82d8cd0a4ad76fbeea1e42488b07754b8801c284ad3e78f24a07476c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithm_fp.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithm_fp.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_comparison.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_logical.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_autovec.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_arithmetic.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_modulo.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_unary.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_unary_fp.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_unary_fp_le.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_arithm_fp.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_hyperbolic.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_umath_fp.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_trigonometric.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_exponent_log.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_unary_complex.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/loops_minmax.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithmetic.dispatch.h_baseline.a.p/loops_arithmetic.dispatch.c",
+          "sha256": "844f2b64aa7650f21e476ffaa27a7bfc1f629f25339244a1ca4f0fd2d82436d2",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithmetic.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_arithmetic.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_comparison.dispatch.h_baseline.a.p/loops_comparison.dispatch.c",
+          "sha256": "9f445835491372b07daea4d301e86efe06b8a595a967f5afa4eabd0b4d930121",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_comparison.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_comparison.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_exponent_log.dispatch.h_baseline.a.p/loops_exponent_log.dispatch.c",
+          "sha256": "3130d0f073042c98f2f2bc0171a2363903115e931f2e0f42d5058ac120002dda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_exponent_log.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_exponent_log.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_hyperbolic.dispatch.h_baseline.a.p/loops_hyperbolic.dispatch.c",
+          "sha256": "caa953395ccf5c81f8c70c21f6597ae89b03f07ce3f5b66b3ed08efcd94affcc",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_hyperbolic.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_hyperbolic.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_logical.dispatch.h_baseline.a.p/loops_logical.dispatch.c",
+          "sha256": "b217be3799dffd8b5343033d25a42c05c4b5c12ac9e7baa85053dbe52c0e658c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_logical.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_logical.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_minmax.dispatch.h_baseline.a.p/loops_minmax.dispatch.c",
+          "sha256": "439edb7dfe5d94207fb1a55ac14e92e85e2e3e985b49cb6e1e064c97bd9f6ed3",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_minmax.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_minmax.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_modulo.dispatch.h_baseline.a.p/loops_modulo.dispatch.c",
+          "sha256": "2a74f8b082c089e741034bfc5879cf7a7d89a0a9aa6b967cc7d3c697e681757e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_modulo.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_modulo.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_trigonometric.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_trigonometric.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_umath_fp.dispatch.h_baseline.a.p/loops_umath_fp.dispatch.c",
+          "sha256": "a5db7fdf02967c7a3081aaae4e56bcf46a0bf1e057af2aa097c09a86625a32f1",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_umath_fp.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_umath_fp.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary.dispatch.h_baseline.a.p/loops_unary.dispatch.c",
+          "sha256": "384b5f4f7c321e9872fbb64508f7cb6ca67c2a6cfb115a9ebb7d2296179f2aae",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp.dispatch.h_baseline.a.p/loops_unary_fp.dispatch.c",
+          "sha256": "27522d0c71fddf9338305aa4c5051997de060c160068cf26314958ecbaebf201",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp_le.dispatch.h_baseline.a.p/loops_unary_fp_le.dispatch.c",
+          "sha256": "c76a0ed0bae885858564e37cbf9bb603617fa0f7353ecbf0bfe252549df145e9",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp_le.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_fp_le.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_complex.dispatch.h_baseline.a.p/loops_unary_complex.dispatch.c",
+          "sha256": "9ede9dd3da1113e8ecf3650061ae3840dbc34b16c4bef6d2e57ddac0b2f40d25",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_complex.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_unary_complex.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_autovec.dispatch.h_baseline.a.p/loops_autovec.dispatch.c",
+          "sha256": "5db80f81473f386b36106b1a19f5066b2af9041d911425af98b0a3af746ac662",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_autovec.dispatch.h_baseline.a.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/libloops_autovec.dispatch.h_baseline.a.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/arraytypes.c",
+          "sha256": "afd364ecd6d0b0f91f7a40d6e6e1fb6a1c6e39301d98b54ce93ec0fccc48cac1",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/npy_sort.h",
+          "sha256": "d2aafbcfc676127209b18750f01f6f0f048170fd5b0c75577e701f9a2b05bb39",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/arraytypes.h",
+          "sha256": "52f3d4341a61bf71c1943eae1763ea9a2e1475bd39f90590e9fff960dcc5d1a8",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/einsum.c",
+          "sha256": "785d4984a9ea07a50b73702dbc1ae014cedd7e933d77fe7c85c2a3991f367b2b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/einsum_sumprod.c",
+          "sha256": "202df30a1a24ec237a52202610d0a7b097cf8354bc6d69d1da164f760e6c8264",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/lowlevel_strided_loops.c",
+          "sha256": "1614ac0b0a76b1debc07cf66443306cddb87c94407949d2413298a845afc9eed",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/nditer_templ.c",
+          "sha256": "6f65ba0e6acdcd2727d26278e8038963d5f171e5b055deaf8c4a01322e26bada",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/scalartypes.c",
+          "sha256": "0d7486e17a592ea4ef07b4c2f15c1768587471b4c2d2d1b911ba86adc2609d4b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/loops.c",
+          "sha256": "7660c1fc33f74cc19862879e935a803bdc4affe85dbb78af763da67a27bbd607",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/loops_utils.h",
+          "sha256": "31cccf53cf5d5bb6e1260e7be3d4d71627d0ddfb44432d57f782eeac7f53aeda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/matmul.c",
+          "sha256": "e113d0bebac4e2942b0282dd6fee5630d86a1a9181829ba17fd1c07e6cbbf139",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/scalarmath.c",
+          "sha256": "afb78b8b5008bb6fc29fb72f5b95833f2c61047931490f81adfc1c5b93a471f0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/templ_common.h",
+          "sha256": "3931989da93a75911f8f3be9a2b392a7609c4facd3966de8de7d836630d1afec",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/loops.h",
+          "sha256": "f43962008c422a688e8fd871648c0438d5cf26b38518c951df61028ed1f1cad0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/__ufunc_api.c",
+          "sha256": "160ed6947e0ec3a8c44ca440ad52ff405d75001298cf55693af7b9ebf537134c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/__multiarray_api.c",
+          "sha256": "bbb1f13c8c7bc5dc403d313482b8acb5438ed3ed4bfbf7e5d0878aa91e2fa312",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/x86_simd_qsort.dispatch.h",
+          "sha256": "c5eadf8b8a392ff1a940ff42c51d693efca931c80c438bbdaa64ba85caa45d67",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/x86_simd_argsort.dispatch.h",
+          "sha256": "c5eadf8b8a392ff1a940ff42c51d693efca931c80c438bbdaa64ba85caa45d67",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/x86_simd_qsort_16bit.dispatch.h",
+          "sha256": "c5eadf8b8a392ff1a940ff42c51d693efca931c80c438bbdaa64ba85caa45d67",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/funcs.inc",
+          "sha256": "b3974b2fd4c164b705d151c81422ae28572da5177eeb37909789684821baa0ee",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/__umath_generated.c",
+          "sha256": "180527aab2025d167f4bf179dd5be2b1522f82d1ab14ce671916d270dbf3c698",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_multiarray_umath.cpython-313-aarch64-linux-gnu.so.p/matmul.h",
+          "sha256": "5bdb5ff8639b4a700279c134811af9e75dca72a98fcb3b5607e328003c20d04d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_umath_doc_generated.h",
+          "sha256": "1080dc31a011c710f39e5700f3dd8c8fce256bf87a9e3a0952d8ba94951870e3",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/lib_simd.dispatch.h_baseline.a.p/_simd.dispatch.c",
+          "sha256": "994abae120548a8513049ebea3e0e8b745ce4b1ef4be558ff00241eed9fa1ed2",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/_simd.dispatch.h",
+          "sha256": "f0cb57a6b6e541b671be05fafee71a9bfa7eb48bd9cc7395dcb06fa094cedd4e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/lib_simd.dispatch.h_baseline.a.p/_simd_inc.h",
+          "sha256": "3995b98b51ff97e3d8fb43bf166837843e85a2e922bf413fad230e4706d65af5",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/_core/lib_simd.dispatch.h_baseline.a.p/_simd_data.inc",
+          "sha256": "a8a1dc10865aa3a5fed322795128b3050a7d0c6f2f3a1e5cb435d7e9bdb9d8db",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_bounded_integers.pyx",
+          "sha256": "30b1e39289c543f36b92740fa396f28aa3702dd920fee11096bfa5aa88e320e5",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_bounded_integers.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_bounded_integers.pyx.c",
+          "sha256": "283b48d34ba508b0023069511776c4efa775f801370083ba7fa2c1c7fb9f7107",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_common.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_common.pyx.c",
+          "sha256": "5bc59ed4669f97a3a391bc370ad283e1cc00665d33345568cf12807ecd629adb",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_mt19937.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_mt19937.pyx.c",
+          "sha256": "a718b93e10a7a9cb1c9d44830913d2799df221ab8f721a244558cc1474b921d6",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_philox.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_philox.pyx.c",
+          "sha256": "148aabcd9bca24938605e33866117b8f3da613cf96250b1fa179be28735d0c49",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_pcg64.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_pcg64.pyx.c",
+          "sha256": "baabd2fd8f2ab9c7479a9b95134f3bd7a1a0942922c0e74471d4060079e007b4",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_sfc64.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_sfc64.pyx.c",
+          "sha256": "227953ecd9ef5d34a482fccb977c7f5f1dee178c62a74e6ecb29f30c3ba953f4",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/bit_generator.cpython-313-aarch64-linux-gnu.so.p/numpy/random/bit_generator.pyx.c",
+          "sha256": "2ddb647d206dd8cde4ae30bf01f16b79d3cc400a3e1750ef83a9158df445ca44",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_generator.pyx",
+          "sha256": "c722ce6618190334a8513bcd773ece4dda54a0537da79d67ecc1c7d5b5e22464",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/_generator.cpython-313-aarch64-linux-gnu.so.p/numpy/random/_generator.pyx.c",
+          "sha256": "e8862509cb7716044ee54261994b3018fb5946464db3516e15667958dbad27f3",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/mtrand.pyx",
+          "sha256": "59d842a8621a1868a500f4fcfa9c30dd8eb44769a9a8641fddd567464610f02f",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/numpy-build/numpy/random/mtrand.cpython-313-aarch64-linux-gnu.so.p/numpy/random/mtrand.pyx.c",
+          "sha256": "fcab20fdc9e70ff14482c5e5d207453d8be6827ba0e09b35cb332d3fc1cf8369",
+          "status": "retained-bytes"
+        }
+      ],
+      "retained_input_count": 115,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    },
+    {
+      "name": "OpenBLAS headers",
+      "input_records": [],
+      "retained_input_count": 0,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    }
+  ],
+  "unresolved": [
+    "Compiler-database entries include separately classified generated sources and native-object outputs; these are not counts of linked object files.",
+    "Final link membership and static archive member selection need separate review.",
+    "System/compiler/CPython headers outside the retained root lack byte recovery; local Docker endpoint is unavailable.",
+    "OpenBLAS nested LAPACK and statically incorporated compiler-runtime contributions need source/link closure.",
+    "Per-file embedded notices may add to the named review groups; this is not a complete licence classification.",
+    "macOS source/build input reconciliation remains separate; Linux build receipts cannot establish it."
+  ],
+  "candidate_executed": false,
+  "reviewer_disposition": "pending"
+}

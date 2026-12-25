@@ -1,0 +1,23 @@
+## Public data sources (no Google Drive authentication required)
+---
+
+#
+# MicroMediaParam Chemical Mappings
+# Comprehensive table of media ingredient chemical properties with ChEBI mappings
+#
+# Pinned to MicroMediaParam commit b926640f (2025-12-21), the version input_data_manifest.json
+# records; the main branch would hand fresh clones whatever changes next (#1017).
+-
+  url: https://raw.githubusercontent.com/CultureBotAI/MicroMediaParam/b926640f3aaa485b0e8b09448cc48ceb2a870960/pipeline_output/merge_mappings/compound_mappings_strict_final.tsv
+  local_name: compound_mappings_strict_final.tsv
+
+#
+# MP Medium Ingredient Properties and Concentration Effects
+# Detailed table of ingredient properties for the MP medium
+#
+# The pinned, manuscript-era copy on the shared drive (the same file download_ber_cmm_am1.yaml
+# uses; sha256 matches input_data_manifest.json). The live Google Sheet exports the 44-column
+# original; this path requires the enriched 89-column CSV (#965).
+-
+  url: gdrive:1YKetbULW6_Z52_zXvZw_Jd0s8DfBnfmd
+  local_name: mp_medium_ingredient_properties.csv

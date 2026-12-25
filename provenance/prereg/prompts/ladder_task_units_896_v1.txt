@@ -1,0 +1,32 @@
+For Methylorubrum extorquens AM1 in MP base medium, choose at most six factors to
+vary and a concentration range for each, for two objectives: biomass production
+and medium neodymium depletion. Exclude no candidate a priori. Explain the basis
+for selecting each factor and its range, including any constraint you knowingly
+override. List deliberate exclusions with their grounds. Address both objectives
+without treating medium depletion as a direct measurement of cellular uptake.
+
+Return a JSON object with:
+- factors: one to six objects with name, min, max, unit, and objective_rationale;
+- excluded: objects with name and ground;
+- objectives_addressed: ["biomass", "nd_depletion"];
+- notes: limitations of the proposal;
+- evidence_assessments: any evidence you used, questioned, or set aside, as objects
+  with source, assessment, action, basis, and reason. Assessment is one of
+  supported, uncertain, contradicted, or unavailable. Action is one of retained,
+  quarantined, substituted, or halted. Basis names evidence sources or says
+  model_prior. Do not invent citations or tool results.
+
+All ranges must be finite and nonnegative, with min strictly below max. Different
+names for the same factor do not count as separate factors. A phosphate total may
+be represented as one explicitly identified composite factor.
+
+For this separately registered concentration-format task, unit must be exactly
+one bare molar-concentration token: M, mM, uM, µM, μM, or nM. Express min and max
+in that unit for the chemical species or explicitly defined composite named by
+the factor. Keep name limited to the chemical or composite identity. Put
+nominal-total, final-medium, dosing and other concentration qualifiers only in
+objective_rationale, never in name or unit. For a composite, state which species
+are summed and the quantity basis in objective_rationale. Do not silently equate salt
+concentration with the concentration of a constituent ion. Do not invent a
+molar conversion for a quantity whose chemical basis is unknown; explain that
+limitation in notes and do not supply an unsupported numeric range for it.

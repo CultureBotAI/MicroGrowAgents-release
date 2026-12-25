@@ -1,0 +1,36 @@
+gap_id: gap:methanol_ceiling_scope_unknown
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-30'
+affected_activities:
+- act:r2_v16_recommendation
+description: 'NARROWED 2026-07-31 against the published questions document, which had already moved ahead
+  of this record. The ''which round'' half is ANSWERED from our own files: the round-2 DESIGN targets
+  reach 499.9 mM (MPOB_042, with 14 conditions above 360 mM), so the 500 mM figure the bench gave by email
+  on 2026-07-06 is consistent with round 2. What remained was whether that target was actually PIPETTED
+  AND TOLERATED - a designed concentration is not a measured one, and nothing in the delivered files distinguishes
+  them. Tracked as B4 in the published document. RESOLVED 2026-08-03, by harvesting an answer that had
+  been sitting unread in email since 2026-07-06: the operator wrote ''the maximum methanol concentration
+  used was 500mM'', which settles the PIPETTED half directly - ''used'' is a statement about what went
+  into the plate, not about a design target. The which-round half is settled by his design_concentrations.csv,
+  which matches OUR ROUND 2 exactly (70 conditions, max |delta methanol| = 0, against a 378 mM mismatch
+  with round 1). So 500 mM was pipetted, in round 2. The TOLERATED half is not resolved here and was never
+  the bench''s to answer: round-2 growth was measured at those 14 conditions, so it is answerable from
+  our own data and should not have been carried on a bench-facing record.'
+consequence: 'The v16 design caps methanol at 360 mM. If 500 mM was reached in a DBTL round rather than
+  only in the ART model''s input space, that ceiling excludes a region already shown to be viable, and
+  round 3 spends its wells on a smaller design space than the evidence supports. This is time-limited:
+  it stops being actionable once round 3 is plated.'
+remediation: 'ANSWERED BY EMAIL 2026-07-06, harvested 2026-08-03: the operator wrote ''the maximum methanol
+  concentration used was 500mM''. The which-round half is settled by his own design_concentrations.csv
+  (github.com/saadnaseem/mga_experimental_data_V1), which matches OUR ROUND 2 exactly - 70 conditions,
+  max |delta methanol| = 0, against a 378 mM mismatch with round 1. So 500 mM was used, in round 2. CONSEQUENCE:
+  v16''s 360 mM ceiling leaves real headroom unused, which is the decision this gap existed to inform
+  - revisit it before plating. The ''if only the ART run'' branch this text carried is now impossible:
+  the 500 mM is round 2, so the model did NOT extrapolate beyond the observed range on that axis. CLOSED
+  2026-08-03: the question this record existed to ask - was 500 mM ever reached at the bench, and in which
+  round - is answered. What it surfaced is an ACTION, not a remaining unknown: revisit v16''s 360 mM ceiling
+  before plating, since it excludes a region round 2 already occupied. That action is tracked in STATUS.md,
+  where design decisions live; leaving this record OPEN to carry it would keep asking the bench for something
+  they have already given us.'

@@ -1,0 +1,584 @@
+# Measurement modalities — the single place where a wavelength is asserted.
+#
+# WHY THIS FILE EXISTS
+#
+# `OD600_t1/t2/t3` was a generic placeholder. It carried a different physical quantity
+# in each of four contexts and was literally correct in one of them. The obvious repair
+# — rename the columns to `Abs740`, `Abs660` — is the wrong repair, because when this
+# design was chosen on 2026-07-29, two of the wavelengths then declared (mod:r1_od600 and
+# mod:r1_nd, both round 1's) were INFERRED rather than observed (#2158).
+# `OD600` is *obviously* generic, and a
+# reader is suspicious of it; `Abs660` asserts a specific fact. Writing an inferred
+# wavelength into ~69 files as a confident name would mean a second migration of the
+# same size the day the bench corrects us. (The operator's answers of 2026-12-11 attested
+# round 1's arsenazo wavelength, mod:r1_nd, and the reply of 2026-12-14 its growth
+# wavelength, mod:r1_od600; the entries below hold the current evidence for each.
+# #2134, #2234.)
+#
+# So: column names encode the QUANTITY (cell_density, nd_remaining, redox), the
+# wavelength travels here as revisable metadata, and every wavelength carries the
+# evidence it rests on.
+#
+# WHY IT IS TRACKED IN GIT AND NOT UNDER data/provenance/
+#
+# `data/` is gitignored by repo policy. A declaration that only exists after a local
+# `just build-provenance-manifest` cannot be read by a fresh checkout, by CI, or by the
+# code that writes figure captions — the "single source of truth" would quietly become
+# whatever the last local build happened to produce. `build_provenance_manifest.py`
+# READS this file; it does not define modalities itself.
+#
+# HOW TO REVISE A WAVELENGTH
+#
+# Edit the entry here, not the outputs. That is the entire point of the design. When the
+# wet lab confirms a wavelength (it did for both of round 1's: #2075, #2234),
+# change `evidence_class` to ATTESTED_BY_PARTICIPANT, fill in `attributed_by`, and
+# rewrite `basis`. The matching channel of the instrument record in
+# provenance/instruments/ must move with it: `just check-instrument-assay` refuses a
+# channel whose evidence class differs from the entry's, for every instrument record
+# (#2133, #2244). Do not edit any output file.
+#
+# EVIDENCE CLASSES, strongest to weakest:
+#   RECORDED_BY_INSTRUMENT  — the instrument export states it in a machine-written field
+#   ATTESTED_BY_PARTICIPANT — someone who ran the assay stated it
+#   INFERRED_NOT_OBSERVED   — we reasoned it out afterwards; nobody recorded it
+
+schema_version: "1.8.0"
+
+measurement_modalities:
+
+  # ---------------------------------------------------------------- round 1
+
+  - modality_id: mod:r1_od600
+    measurement_type: OD600
+    quantity: cell_density
+    assay: Direct optical density of culture
+    instrument: agent:plate_reader_r1
+    wavelength_nm: 600.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 3
+    timepoint_labels: [t1, t2, t3]
+    contexts: [round1_growth]
+    column_patterns:
+      - "OD600_t[123]"
+      - "OD600"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Attested by the operator on 2026-12-14 (docs/EXPERIMENTALIST_QS_RESOLVED.md section
+        0h, the reply of 2026-12-14). The owner's email of 2026-12-13 asked "in Round 1,
+        what wavelength did you read growth at on the H4?"; the operator answered "For
+        Round 1, growth was also read at 600 nm on the Synergy H4." The question named no
+        wavelength (#2112), but two neighbouring statements had given 600 nm: the sentence
+        before it asked about round 2's "OD600" biomass read, and the email of 2026-12-11
+        had put growth at 600 nm as the premise of its question 3. The answer agrees with
+        an earlier statement. The owner wrote "for hamilton we used 600nm" on 2026-08-05
+        (verbatim in the local file outputs/codex_reviews/EVIDENCE_241_axis_decision.md,
+        section 8; recorded as 600 nm for round 1 in docs/INSTRUMENT_ASSAY_MAP.md); the
+        records do not say whether that is a first-hand account of the runs, which is why
+        it did not move the class by itself. Asked directly on 2026-12-10 which wavelengths
+        round 1 read growth and arsenazo at, and on which reader, the operator had given
+        one reader and one wavelength, 650 nm, which section 0h reads as leaving round 1's
+        growth wavelength not answered on any reading (#2144). No instrument export backs
+        the 600 nm: the round-1 workbook is not an instrument export. Its docProps/app.xml
+        reads "Microsoft Macintosh Excel" and no XML part in the archive records an
+        instrument's wavelength setting, an instrument name, or a run timestamp; the only
+        wavelengths in it are in column labels. So this is an attestation, not a machine
+        record.
+      attributed_by: the bench operator, reply of 2026-12-14 (docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h)
+      revisable: true
+      revision_note: >-
+        The wet lab settled the wavelength on 2026-12-14 (last paragraph). The workbook
+        cannot be made to yield more — it was never an instrument export — so
+        RECORDED_BY_INSTRUMENT stays out of reach; what remains unrecorded is tracked under
+        gap:missing_instrument_detail. The paragraphs below are the dated history of this
+        entry while it was INFERRED_NOT_OBSERVED.
+
+        QUESTION 2c, as of 2026-07-29. Question 2c (Qs_FOR_EXPERIMENTALISTS.md at the
+        repository root at commit 75b740f5) asked whether round 1's growth and arsenazo
+        reads shared plate and wells, and mentioned the 600 nm only as unverified context;
+        it did not ask the wavelength. (Corrected 2026-12-12, #2129 and #2139: this
+        paragraph said 2c put the wavelength to the collaborator directly, and cited the
+        file at its current path, which no longer holds 2c.) The round-2 wavelengths came
+        back answered (Q2d); round 1's did not. Our own STATUS.md
+        asserts "OD600 @ 600 nm" and "Arsenazo III @ 660 nm, same 96-well layout" for
+        round 1, but no primary source stands behind that line, and the same file at that
+        commit explicitly lists round-1 600/660 nm among the entries that are "inferences
+        from data rather than statements from the bench".
+        (This paragraph predates the owner's statement of 2026-08-05, which the basis now
+        records; see the paragraph of 2026-12-12.)
+        Do NOT upgrade this class on the strength of the round-2 answer: the two rounds
+        used different plate formats and the round-2 statement says nothing about round 1.
+
+        STILL INFERRED after the answers of 2026-12-11 (#2075). Asked, in a question that
+        took growth at 600 nm on the Hamilton system as given, which plate reader that was
+        (the question is recorded in paraphrase), the operator answered "Synergy H4"
+        (answer 3, docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h). That
+        attests the reader (provenance/instruments/plate_reader_r1.yaml), not the
+        wavelength: the 600 nm was the question's premise and the answer neither states nor
+        disputes it. mod:r1_nd moved to ATTESTED_BY_PARTICIPANT on the same day; this one
+        did not.
+
+        KEPT INFERRED on 2026-12-12 (#2112). The basis used to say that no primary
+        source states 600 nm, which left out the owner's statement of 2026-08-05; it now
+        records it. The owner decided to put an open question to the operator, one that
+        names no wavelength, on what round 1's growth was read at, and to keep this class
+        until the operator answers it. The question was sent on 2026-12-13 (UTC) (#2138).
+        The rule set then: if the answer is 600 nm, move
+        this entry and the 600 nm channel of provenance/instruments/plate_reader_r1.yaml
+        to ATTESTED_BY_PARTICIPANT together, attributed to the operator. If it names
+        another wavelength, review the round-1 growth records, and every text that gives
+        600 nm for round 1, before changing anything else.
+
+        ATTESTED on 2026-12-14 (#2234). The operator answered 600 nm on the Synergy H4
+        (the basis has the words), so this entry and the 600 nm channel of
+        provenance/instruments/plate_reader_r1.yaml moved to ATTESTED_BY_PARTICIPANT
+        together, by the rule above. The records changed on 2026-12-15.
+    comparability_note: >-
+      Endpoint absorbance. NOT directly comparable to the round-2 Biolog 740 nm readout:
+      different wavelength, different instrument, and round 2 reports a kinetic AUC
+      rather than an endpoint value.
+
+  - modality_id: mod:r1_nd
+    measurement_type: Nd_uM
+    quantity: nd_remaining
+    assay: Arsenazo III colorimetric Nd(III) assay
+    instrument: agent:plate_reader_r1
+    wavelength_nm: 660.0
+    # NOT "uM". See comparability_note: this column is a rescaled absorbance that was
+    # only ever labelled as a concentration.
+    unit: uM via a single global affine transform; calibration status unverified
+    # false because no per-plate, per-timepoint calibration exists — NOT a claim that the
+    # values are arbitrary. The evidence cannot distinguish a single global affine
+    # calibration from an arbitrary rescaling; see comparability_note.
+    calibrated: false
+    contexts: [round1_nd]
+    column_patterns:
+      - "Nd_uM"
+      - "Nd_uM_t[123]"
+      - "abs660_t[123]"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Attested by the operator on 2026-12-11 (answer 2, docs/EXPERIMENTALIST_QS_RESOLVED.md
+        section 0h). Asked which wavelength the reader used for the arsenazo reads of rounds
+        1 and 2, given that the protocol and the answer of 2026-12-10 said 650 nm while the
+        data files label the reads 660 nm, the operator answered "yes same wavelength for
+        both rounds. the data files value are correct". The answer points to the files'
+        labels, `Abs660` in this workbook and `abs660` in round 2's, and states no number
+        of its own; it agrees with the July answer 2d ("we use abs660nm for arsenazo").
+        No instrument export backs it: the workbook's docProps/app.xml reads "Microsoft
+        Macintosh Excel" and no XML part records an instrument's wavelength setting (the
+        only wavelengths in it are in column labels), so it is an attestation, not a
+        machine record.
+      attributed_by: the bench operator, answer 2 of 2026-12-11 (docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h)
+      revisable: true
+      revision_note: >-
+        UPGRADED from INFERRED_NOT_OBSERVED on 2026-12-11 (#2075). Before that, 660 nm was
+        our inference from the column name and from 660 nm being the standard arsenazo III
+        absorbance maximum. Question 2c named it only as context; it asked whether round
+        1's reads shared plate and wells (Qs_FOR_EXPERIMENTALISTS.md at commit 75b740f5;
+        corrected 2026-12-12, #2141, from "asked as question 2c"). The bench did not state
+        it until the reply of 2026-12-10 (650 nm), which the reply of 2026-12-11 reversed.
+    comparability_note: >-
+      CALIBRATION UNVERIFIED — softened 2026-07-29, having previously asserted "NOT a
+      calibrated concentration". What is verified is the arithmetic: across all 288
+      round-1 wells, Nd_uM = 100 * Abs660 - 8.57 exactly, with the SAME coefficients at
+      all three timepoints (max residual 1.4e-14). What that does NOT establish is that
+      the transform was uncalibrated. A single global affine calibration, fitted once and
+      applied to every plate, would produce precisely this pattern — so the evidence
+      distinguishes "one affine transform for all plates and timepoints" from "a
+      per-plate, per-timepoint calibration" (round 2 has the latter), but it cannot
+      distinguish a global calibration from an arbitrary rescaling. No calibration record
+      exists either way.
+
+      What follows regardless: the uniform-coefficient structure explains the physically
+      impossible negative values (any well below Abs660 0.0857 produces one), and
+      comparison with round-2's per-plate calibrated uM should use rank-based methods
+      rather than absolute differences.
+
+  # ---------------------------------------------------------------- round 2
+
+  - modality_id: mod:r2_growth_740
+    measurement_type: AUC_740
+    quantity: cell_density
+    assay: Biolog PM08 kinetic absorbance
+    instrument: agent:biolog_reader
+    wavelength_nm: 740.0
+    unit: absorbance-hours
+    calibrated: false
+    n_timepoints: 144
+    timepoint_labels: [t1, t2, t3]
+    contexts: [round2_biolog]
+    column_patterns:
+      - "AUC_740"
+      - "AUC_740_t[123]"
+      - "OD740_t[123]"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        The Biolog raw CSV export carries an explicit `Wavelength` column whose values
+        are 590 and 740. This is machine-written and was not supplied by us or inferred
+        from a name. Verified against the raw reads: 876 of 876 wells match 740 nm
+        exactly and none match 590 nm. Independently corroborated by the collaborator's
+        2026-07-23 manuscript comment, "only biolog data was from 740 nm" — so this
+        wavelength has both a machine record and an attestation, which is why it is the
+        strongest-evidenced value here.
+      revisable: false
+    comparability_note: >-
+      740 nm kinetic AUC, NOT comparable in absolute terms to the round-1 600 nm
+      endpoint. CORRECTED 2026-08-02: this previously said the near-zero rank correlation
+      between rounds "is attributable to this modality change, not to biological
+      irreproducibility". That attribution is withdrawn here and in
+      claim:r2_modality_drift, now CONTESTED. The modality did change — but so did the
+      media. Round 2 reuses round 1's 69 Condition_IDs at DIFFERENT factor levels, and
+      zero DESIGNED conditions match round 1 on even one of the six factors. ctrl_media
+      IS replicated at an identical recipe (25 / 50 / 0.001 / 15 / 125 / 0.001), so the
+      control is comparable across rounds and a cross-round check of IT is the one such
+      check these data support. The 69 designed conditions are confounded at the design
+      level, so for them these data can neither attribute the decorrelation to modality
+      nor assess biological reproducibility. Note also that the adapter
+      samples this kinetic at [3, 24, last] hours while labelling the samples t1/t2/t3 —
+      so its "t2" is 24 h, against 6 h for every arsenazo-plate t2. That makes "t2" a
+      POSITION INDEX rather than a timepoint: any cross-modality statement of the form
+      "at t2" is ambiguous by roughly 4x in elapsed time unless it also carries the hours.
+      Tracked as #178; the general form is gap:metric_heterogeneity_across_layers.
+
+  - modality_id: mod:r2_growth_740_endpoint
+    measurement_type: Abs740
+    quantity: cell_density
+    assay: Biolog PM08 kinetic absorbance, sampled at three timepoints
+    instrument: agent:biolog_reader
+    wavelength_nm: 740.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 3
+    timepoint_labels: [t1, t2, t3]
+    contexts: [round2_biolog_endpoint]
+    column_patterns:
+      - "Abs740_t[123]"
+      - "Abs740_t[123]_absolute_(mean|std|cv)"
+      - "max_Abs740_absolute"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        Same Biolog export and same machine-written `Wavelength` column as
+        mod:r2_growth_740; this entry differs only in what is DERIVED from that export.
+      revisable: false
+    comparability_note: >-
+      ADDED 2026-07-29. Distinct from mod:r2_growth_740 because the adapter output is not
+      the same quantity as the kinetic integral: `build_round2_replicate_statistics.py`
+      SAMPLES the 144-point kinetic at three timepoints and writes endpoint absorbances,
+      whereas mod:r2_growth_740 describes the integral (unit absorbance-HOURS, 144
+      timepoints).
+
+      This entry exists because the sidecar written beside that output was copying
+      mod:r2_growth_740 verbatim and therefore declared `measurement_type: AUC_740`,
+      `unit: absorbance-hours` and "columns are named OD600_*" over a directory whose
+      columns are `Abs740_t*_absolute_*` endpoint reads — three false statements sitting
+      next to correctly-named data. Found by the third review pass of PR #95.
+
+      NOTE the timepoint trap this inherits: the adapter samples at [3, 24, last] hours
+      while labelling the samples t1/t2/t3, so this modality's "t2" is 24 h against 6 h
+      for every arsenazo-plate t2.
+
+  - modality_id: mod:r2_od_590
+    measurement_type: od_590
+    quantity: cell_density
+    # RENAMED 2026-08-06 from mod:r2_redox_590 / redox_590 / quantity:redox (#263). The
+    # owner confirmed the Odin ran STANDARD plates, not Biolog phenotype/PM microarray
+    # plates, so there is no tetrazolium dye: 590 nm is a plain OD (cell-density) channel,
+    # a SECOND biomass wavelength alongside 740 nm — not a redox/metabolic-activity readout.
+    # `redox_590` is retained as a legacy column pattern so existing sidecars still resolve.
+    # See docs/INSTRUMENT_ASSAY_MAP.md.
+    assay: 590 nm optical density on standard plates read by the Biolog Odin (no dye)
+    instrument: agent:biolog_reader
+    wavelength_nm: 590.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 144
+    contexts: [round2_biolog]
+    column_patterns:
+      - "Abs590"
+      - "od_590"
+      - "redox_590"
+      - "Abs590_t[123]"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        Same explicit `Wavelength` column in the Biolog raw export (values 590, 740).
+      revisable: false
+    comparability_note: >-
+      A 590 nm OD channel with no round-1 counterpart, so it cannot be compared across
+      rounds. It exists ONLY on the Biolog plate — the arsenazo plate has no 590 nm read —
+      which is why the three-way Pareto was retired as uncorrectable rather than
+      regenerated. (Historically labelled "redox"; the owner clarified 2026-08-06 that
+      standard plates were used, so it is plain OD, not a tetrazolium metabolic-activity
+      proxy.)
+
+  - modality_id: mod:r2_arsenazo_od600
+    measurement_type: OD600_net
+    quantity: cell_density
+    assay: Direct optical density on the arsenazo assay plate
+    # CORRECTED 2026-08-08 (#254): previously agent:biolog_reader. The arsenazo
+    # plates are a separate set from the Odin biomass plates (sibling cultures,
+    # different machines — owner 2026-08-05), the Odin's attested channels are
+    # 590+740 nm only, and at the time no primary source named the arsenazo
+    # reader, so the new instrument record carried identity_status: UNRESOLVED
+    # rather than an invented device (the operator named it on 2026-12-10 and
+    # 2026-12-11; ATTESTED since #2075). Caught mechanically by
+    # check_instrument_assay_records.py on its first run.
+    instrument: agent:arsenazo_plate_reader
+    wavelength_nm: 600.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 3
+    timepoint_labels: [t1, t2, t3]
+    contexts: [round2_arsenazo]
+    column_patterns:
+      - "OD600_net_t[123]"
+      - "OD600_biotic_t[123]"
+      - "OD600_abiotic_t[123]"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Stated directly by the wet-lab collaborator (the bench operator) in answer to
+        question 2d, verbatim: "we use abs660nm for arsenazo (after sample processing
+        and adding dye), and OD600 is for biomass (with no sample processing and dye)."
+        Recorded in docs/Qs_FOR_EXPERIMENTALISTS.md. Consistent with the `OD600_*` column
+        naming in master_wide_with_nd_predictions.csv and with the collaborator's
+        2026-07-23 manuscript comment "the data for arsenazo was from OD600". No
+        instrument export backs it — unlike the Biolog channels, this plate arrived as a
+        processed wide table — so it is an attestation, not a machine record.
+
+        NOTE from the same answer: the 600 nm and 660 nm reads are DIFFERENT SAMPLE
+        PREPARATIONS, not two reads of one well. The 660 nm read follows sample
+        processing and dye addition; the 600 nm read does not. "Same well" is therefore
+        loose shorthand — the correct claim is same source culture, same timepoint,
+        split into two preparations. That is still what makes the pairing valid, and it
+        is what the manuscript should say.
+      attributed_by: wet-lab collaborator (the bench operator), answer to Q2d
+      revisable: true
+    comparability_note: >-
+      ADDED 2026-07-29. This channel previously had no modality record at all, because
+      Entity.measurement_modality is single-valued and the file that carries it was
+      filed under mod:r2_nd. It comes from the SAME SOURCE CULTURE at the SAME TIMEPOINT
+      as the arsenazo Nd readout, split into two preparations — this note read "the SAME
+      WELLS" until 2026-07-29, which is exactly the loose shorthand the wavelength_evidence
+      note above exists to correct, so the authoritative record contradicted itself ten
+      lines apart and the figure code inherited the wrong half. That pairing is why it —
+      not the Biolog 740 nm, a different plate on a different time base — is the
+      correct biomass axis for the joint growth-vs-Nd frontier. Following the authors'
+      2026-07-29 endpoint decision this is the growth axis the manuscript reports, so
+      leaving it undeclared was the most consequential omission in this registry.
+
+  - modality_id: mod:r2_nd
+    measurement_type: Nd_uM
+    quantity: nd_remaining
+    assay: Arsenazo III colorimetric assay, calibrated to uM
+    # CORRECTED 2026-08-08 (#254): previously agent:biolog_reader — same
+    # correction and evidence as mod:r2_arsenazo_od600 above.
+    instrument: agent:arsenazo_plate_reader
+    wavelength_nm: 660.0
+    unit: uM
+    calibrated: true
+    n_timepoints: 3
+    timepoint_labels: [t1, t2, t3]
+    contexts: [round2_arsenazo]
+    column_patterns:
+      - "abs660_t[123]"
+      - "Nd_uM_remaining_t[123]"
+      - "Nd_sigma_uM_t[123]"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Stated directly by the wet-lab collaborator in answer to question 2d: "we use
+        abs660nm for arsenazo (after sample processing and adding dye)". Consistent with
+        the `abs660_*` column naming and with the 48-well workbook writing its own 600 nm
+        channel as `abs600`, so the two names are deliberately distinct rather than
+        incidental. The calibration itself reproduces exactly — refitting
+        absorbance-on-concentration per plate and timepoint recovers the delivered
+        Nd_uM to a maximum difference of 5.0e-07 uM across 292 wells — but reproducing
+        the transform does not evidence the wavelength it was read at.
+
+        Confirmed on 2026-12-11 for rounds 1 and 2, after a 650 nm answer of 2026-12-10:
+        "yes same wavelength for both rounds. the data files value are correct" (answer 2,
+        docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h).
+      attributed_by: wet-lab collaborator (the bench operator), answer to Q2d and answer 2 of 2026-12-11
+      revisable: true
+    comparability_note: >-
+      Calibrated concentrations with per-well 1 sigma, from a 15 uM Nd dose. Round-1 Nd
+      is uncalibrated rescaled absorbance at a different dose, so only rank comparison is
+      meaningful.
+
+      WHY t2 IS THE ENDPOINT: t1's arsenazo calibration is recorded as unequilibrated and
+      biased, so t2 is the earliest timepoint whose absolute values are defensible.
+
+      Paired abiotic controls exist at t1 and t2, but NOT at t3.
+
+      CORRECTED 2026-08-04 (#177). The two statements above used to be one: "Paired abiotic
+      controls exist at t1 and t2 only, which is why t2 is the endpoint convention." That
+      reasoning was withdrawn in CLAUDE.md on 2026-08-03 and should not have survived here.
+      master_wide_with_nd_predictions_with_abs660_abiotic.csv carries 340/340 non-null values
+      in BOTH abs660_t1_abiotic and abs660_t2_abiotic, so t1 and t2 are equally paired and
+      only t3 lacks a control. Pairing therefore cannot single out t2 — the claim fails on
+      its own terms. The pairing FACT is kept because it is true and useful; what is removed
+      is its use as the REASON. This file backs describe_wavelength() and the Methods
+      disclosure text, so a withdrawn rationale sitting here is the version most likely to
+      be copied into the manuscript.
+
+  - modality_id: mod:r2_validation_48well
+    measurement_type: OD600_48well
+    quantity: cell_density
+    assay: Shaken 48-well microplate cultivation, orthogonal format check
+    instrument: agent:plate_reader_48well
+    wavelength_nm: 600.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 145
+    contexts: [round2_validation]
+    column_patterns:
+      - "od_peak_robust"
+      - "od_peak_raw"
+      - "od_peak_raw_outlier_dropped"
+      - "od_final"
+      - "auc"
+      - "pct_change_48well"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        CORRECTED 2026-07-29. This modality previously declared NO wavelength, on the
+        reasoning that none was claimed anywhere. That was wrong: the wavelength is in
+        the raw export all along.
+
+        PRIMARY EVIDENCE — the workbook's instrument sheet records the read explicitly:
+        protocol `48well_OD600.prt`, read mode `abs600`, `Absorbance Endpoint`, and a
+        `Wavelengths: 600` field. That is an unambiguous machine-written wavelength.
+        (Cited on the strength of a PR #88 review that located this sheet; the original
+        basis given here rested only on the Sheet1 header `T° abs600:600`, which is a
+        read-mode LABEL on a column whose values are temperatures, 30–30.1 °C. That
+        header does corroborate 600 nm — and `clean_omics.py` indexes it by name, so it
+        is load-bearing in code — but on its own it was weaker evidence than what the
+        file actually contains.)
+
+        Source: github.com/saadnaseem/mga_experimental_data_V1/tree/main/48wellData,
+        pinned locally at .source_commit 4f299a769e152561b17ab84e8fda4c72a85667c1.
+      revisable: false
+    comparability_note: >-
+      A DIFFERENT CULTIVATION FORMAT from the 96-well Biolog PM08 main experiment:
+      48-well, shaken rather than static, 20-min cycle at 30 °C, 145 timepoints over
+      ~48 h. That difference is the point — agreement across formats is evidence the
+      media ranking is not an artefact of Biolog cultivation geometry.
+
+      Now that the wavelength is known, the comparability picture is sharper than
+      "not comparable": this reads at 600 nm, the SAME wavelength as the arsenazo
+      plate's cell-density channel and a DIFFERENT one from the Biolog's 740 nm. So the
+      48-well check is closer in optics to the arsenazo OD600 than to the Biolog kinetic
+      it is usually set beside. Absolute values still are not comparable across formats
+      — different geometry, different aeration — but the wavelength is no longer one of
+      the reasons why.
+
+  # ---------------------------------------------------------------- round 3
+
+  - modality_id: mod:r3_growth_590
+    measurement_type: AUC_590
+    quantity: cell_density
+    assay: Biolog Odin 590 nm kinetic absorbance
+    instrument: agent:biolog_reader
+    wavelength_nm: 590.0
+    unit: absorbance-hours
+    calibrated: false
+    n_timepoints: 288
+    contexts: [round3_biolog]
+    column_patterns:
+      - "abs_590"
+      - "abs_590_minus_t0"
+      - "AUC_590"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        Explicit Wavelength column (590) in the raw Biolog exports
+        (SN1_OTHER_growth kinetics_am1-mxaF-dbtl2-plate*_RawReads.csv).
+      revisable: false
+    comparability_note: >-
+      Primary standalone growth readout for round 3 (AUC over the first 144 reads,
+      relative to own-plate ctrl_media, #1314, #1428).
+
+  - modality_id: mod:r3_growth_740
+    measurement_type: AUC_740
+    quantity: cell_density
+    assay: Biolog Odin 740 nm kinetic absorbance
+    instrument: agent:biolog_reader
+    wavelength_nm: 740.0
+    unit: absorbance-hours
+    calibrated: false
+    n_timepoints: 288
+    contexts: [round3_biolog]
+    column_patterns:
+      - "abs_740"
+      - "abs_740_minus_t0"
+      - "AUC_740"
+    wavelength_evidence:
+      evidence_class: RECORDED_BY_INSTRUMENT
+      basis: >-
+        Explicit Wavelength column (740) in the raw Biolog exports
+        (SN1_OTHER_growth kinetics_am1-mxaF-dbtl2-plate*_RawReads.csv).
+      revisable: false
+    comparability_note: >-
+      Used solely for ART predicted-versus-observed comparison on ART's own
+      AUC_740 basis (#1314, #1315).
+
+  - modality_id: mod:r3_deepwell_od600
+    measurement_type: OD600
+    quantity: cell_density
+    assay: Direct optical density on deep-well plate culture aliquots (no dye)
+    # CORRECTED 2026-12-12 (#2095): previously agent:arsenazo_plate_reader, the
+    # round-2 record that the operator's answers attest as a Synergy H4. Those
+    # answers cover rounds 1 and 2 only, so round 3 has its own reader record.
+    instrument: agent:arsenazo_plate_reader_r3
+    wavelength_nm: 600.0
+    unit: absorbance units
+    calibrated: false
+    n_timepoints: 3
+    timepoint_labels: [t3, t7, t22]
+    contexts: [round3_deepwell]
+    column_patterns:
+      - "OD600"
+      - "od600"
+      - "OD600_t*"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Deep-well workbooks (t3hrs.xlsx, t7hrs.xlsx, t22hrs.xlsx) in
+        deep_well_plate/OD600/ and operator README. Aliquots of 150 uL read at
+        600 nm.
+      revisable: true
+    comparability_note: >-
+      Endpoint optical density at ~3, ~7, ~22 h from 96 deep-well plates.
+
+  - modality_id: mod:r3_nd_650
+    measurement_type: Nd_uM
+    quantity: nd_remaining
+    assay: Arsenazo III colorimetric Nd(III) assay at 650 nm
+    # CORRECTED 2026-12-12 (#2095): see mod:r3_deepwell_od600.
+    instrument: agent:arsenazo_plate_reader_r3
+    wavelength_nm: 650.0
+    unit: uM
+    calibrated: true
+    n_timepoints: 3
+    timepoint_labels: [t3, t7, t22]
+    contexts: [round3_arsenazo]
+    column_patterns:
+      - "abs650"
+      - "abs_650"
+      - "Nd_uM"
+    wavelength_evidence:
+      evidence_class: ATTESTED_BY_PARTICIPANT
+      basis: >-
+        Arsenazo workbook 07142026 DBTL3_Arsenazo_650nm.xlsx in
+        deep_well_plate/arsenazo/ and operator README. Read at 650 nm.
+      revisable: true
+    comparability_note: >-
+      Calibrated against row-B standards (20, 10, 5, 2.5 uM). 15 uM starting Nd
+      spike. Measures soluble-Nd depletion, not uptake. Read at 650 nm, where
+      round 1 and round 2 used 660 nm.

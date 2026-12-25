@@ -1,0 +1,56 @@
+# Instrument record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+# Facts: docs/INSTRUMENT_ASSAY_MAP.md (owner-attested 2026-08-05).
+instrument_id: agent:biolog_reader
+name: Biolog "Odin"
+identity_status: ATTESTED
+plate_format: 96-well STANDARD plates (not Biolog phenotype-microarray plates)
+culture_regime: STATIC
+channels:
+  - wavelength_nm: 590
+    quantity: cell_density
+    evidence_class: RECORDED_BY_INSTRUMENT
+    note: >-
+      Class corrected 2026-12-15 (#2244) from ATTESTED_BY_PARTICIPANT: the raw
+      exports state the wavelength in a machine-written `Wavelength` column
+      (checked that day in round 2's four RawReads files: 590 and 740, 144 rows
+      each), which is what the modality registry already recorded. The owner's
+      statement of 2026-08-05 stands beside it.
+      Plain OD/turbidity — no tetrazolium dye on standard plates, so this is NOT
+      the Biolog redox phenotype ('redox'/'_redox' names are legacy, #263). The
+      wavelength the manuscript reports for round-2a growth (#258).
+  - wavelength_nm: 740
+    quantity: cell_density
+    evidence_class: RECORDED_BY_INSTRUMENT
+    note: >-
+      Class corrected 2026-12-15 (#2244) from ATTESTED_BY_PARTICIPANT, as for
+      590 nm: the same `Wavelength` column states 740.
+      Plain OD, second biomass wavelength. Basis of the AUC_740/mu_max_740 ART
+      factor-selection track. The owner scoped ART out of the manuscript on
+      2026-08-06 (#258/#259: "ART will not be a part of the publication") and
+      put it back in on 2026-10-09. Decided 2026-10-11 (#1315): report ART's
+      numbers on their own AUC_740 basis with disclosure; do not ask for a
+      590 nm ART reanalysis; ART's 740 nm metrics are never ranked against 590 nm
+      metrics in either direction; 590 nm remains the standalone round-2 growth axis (#258).
+      Reversed in part (owner; confirmed 2026-11-24, #1785): the instruction not to
+      ask for a 590 nm ART reanalysis no longer holds. Current state:
+      docs/INSTRUMENT_ASSAY_MAP.md, open item 1.
+constraints:
+  - >-
+    Cannot measure Nd. Nd is invisible without the arsenazo assay and dye
+    (owner, 2026-08-05: "Nd is invisible if we don't do the arsenazo assay and
+    add the dye!").
+  - >-
+    The exports record the two wavelengths, not the device: that the reader is
+    the Odin rests on the owner's statement (identity_status ATTESTED).
+  - >-
+    No 600 nm channel is attested for this instrument. The round-2 600 nm
+    same-well biomass read belongs to agent:arsenazo_plate_reader — attributing
+    it to the Odin is the mis-attribution class the #241 thread fought.
+  - >-
+    Used as a plate reader only; its cultures are the STATIC sibling set. The
+    arsenazo set was separately incubated (shaken incubator), sharing only a
+    preculture — so Odin biomass is never same-well with arsenazo Nd.
+provenance_note: >-
+  Owner answers of 2026-08-05, recorded in docs/INSTRUMENT_ASSAY_MAP.md (the
+  human-maintained precursor to this record) and
+  outputs/codex_reviews/EVIDENCE_241_axis_decision.md §8.

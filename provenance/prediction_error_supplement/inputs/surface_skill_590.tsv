@@ -1,0 +1,9 @@
+metric	reference_mode	control	n	minimum_wells_per_condition	requires_good_fit	kernel	smoothing	smoothing_selected_by	nested_loocv_rmse	r2_nested	selection_loocv_rmse	r2_selection	null_loocv_rmse	r2_optimism
+auc_above_baseline	raw	included	70	1	False	thin_plate_spline	0.1	nested_loocv	0.5477705127	0.6452984589	0.5453194724	0.6484656345	0.9197443151	0.003167175615
+auc_above_baseline	raw	excluded	69	1	False	thin_plate_spline	0.1	nested_loocv	0.5706582904	0.6205661338	0.5700410733	0.6213864722	0.9264203482	0.0008203383229
+max_slope	raw	included	69	1	True	thin_plate_spline	1	nested_loocv	0.0006535479489	0.6978236959	0.00061667173	0.7309620332	0.001188905274	0.03313833732
+max_slope	raw	excluded	68	1	True	thin_plate_spline	0.3	nested_loocv	0.0006502903542	0.7043444281	0.0006155754151	0.735068269	0.001195953456	0.03072384093
+auc_above_baseline	plate	included	70	1	False	thin_plate_spline	0.3	nested_loocv	0.5664322043	0.5884738637	0.5640749118	0.5918919917	0.8829766636	0.003418128022
+auc_above_baseline	plate	excluded	69	1	False	thin_plate_spline	0.3	nested_loocv	0.5874902847	0.5636601447	0.5817925275	0.572082761	0.8893818195	0.008422616254
+max_slope	plate	included	69	1	True	thin_plate_spline	1	nested_loocv	0.0006441877222	0.7036996963	0.0006272999841	0.7190314156	0.00118344041	0.01533171931
+max_slope	plate	excluded	68	1	True	thin_plate_spline	1	nested_loocv	0.0006541204079	0.6980650981	0.0006258621153	0.7235890477	0.001190422262	0.02552394958

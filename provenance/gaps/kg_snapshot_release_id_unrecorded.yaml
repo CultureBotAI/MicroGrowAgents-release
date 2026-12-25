@@ -1,0 +1,43 @@
+gap_id: gap:kg_snapshot_release_id_unrecorded
+gap_type: MISSING_PARAMETER
+severity: MINOR
+status: OPEN
+identified_at: '2026-08-10'
+description: 'The two pinned KG-Microbe snapshots were labelled by DOWNLOAD DATE, never by upstream release
+  id, so until 2026-08-10 nothing recorded which kg-microbe build they are. Both are now identified against
+  the local release archive (kg-microbe/data/merged). The "2026-01-31" pair IS release 20260120, byte-identical
+  (edges d13812a4…, nodes 8b4cda73…). The "2026-01-24" pair IS release 20260117 but is NOT byte-identical,
+  and the reasons are now characterised rather than guessed. EDGES: the triple sets are IDENTICAL — sorting
+  (subject, predicate, object) over both files gives the same SHA256 4ad4456b…, with zero triples unique
+  to either side. Byte-identity is impossible by construction because the edge `id` column is a fresh `urn:uuid:`
+  minted per merge run, so ALL 6,369,983 rows differ on that column and, while that id scheme holds
+  upstream, no two merge outputs of the same graph agree byte-for-byte (#457: this is scoped to the observed
+  scheme, not asserted as a law — deterministic ids upstream would change it). NODES: our copy is a strict SUBSET of the release''s node ids — 1,509,390
+  rows against 1,509,418, missing exactly 28 ids, all GO/OBO annotation-property housekeeping terms (goslim_*,
+  gocheck_*, OIO:status, IAO:0000233, RO:0002161, RO:0002175). None of the 28 appears as a subject or an
+  object in the edges file, so no query can reach them. The origin of the 28-row deficit is unexplained.
+  Related but separate: the edges file carries 425,974 data rows with embedded carriage returns, the defect
+  class behind the production DB''s silent edge loss (#435, #443).'
+consequence: 'Small and now bounded. The graph round-1 design generation saw is release 20260117, and that
+  can be stated. What cannot be stated is byte-identity, so `just verify-kg-artifacts` — which compares
+  file SHA256 — would report drift for anyone who re-obtains 20260117 from KG-Hub even though they hold
+  the same graph. File-level hashing is the wrong instrument for a merge output whose ids are per-run random;
+  it verifies OUR copy has not changed (its real job) but cannot establish "same graph" between two builds.
+  The 28-node deficit is immaterial to every reported number — the terms are ontology bookkeeping and are
+  unreferenced by any edge — but it is unexplained, and an unexplained deficit in a curated input is the
+  same shape as the defect that produced #435. That shape-match and remediation (d)''s
+  NOT WORTH CHASING are reconciled thus (#458): THIS INSTANCE is provably immaterial
+  — all 28 terms are query-unreachable bookkeeping — while THE CLASS is caught
+  systemically by the semantic digest of remediation (c), not by origin archaeology
+  on an instance that cannot move any number.'
+remediation: 'MOSTLY DONE; ONE ITEM WORTH DOING. (a) DONE 2026-08-10: release ids recorded alongside the
+  download-date labels in scripts/hash_kg_artifacts.py and download.yaml, with the non-byte-identity and
+  its cause stated at the artifact. (b) DONE: the 01-24 edges equivalence is stated as a triple-set identity
+  with the digest quoted, not as byte-identity and not as an inference from aggregate counts — an earlier
+  draft of this record claimed "the same rows in a different order", which the sorted-line comparison DISPROVED
+  before the triple-level test explained it. (c) DONE 2026-08-11 (PR 492, #447): pin the sorted-triple digest alongside the
+  file SHA256 for each KG snapshot, so equivalence between two merge outputs is checkable at all. That is the only artifact-level check that survives per-run UUIDs. Implemented as semantic_digest per snapshot TSV in kg_artifacts_manifest.json, checkable via verify --semantic; the recorded 4ad4456b… digest was reproduced by the implementation as its acceptance canary. (d) NOT WORTH CHASING: the 28 missing node
+  rows. Record them as a known, characterised, query-unreachable deficit; do not spend more on origin archaeology.
+  (e) FUTURE POLICY: record the upstream release id at download time — the download date is the one fact
+  that carries no information about which graph it is. DONE WHEN: (c) is implemented and a new KG snapshot
+  is pinned with its release id and triple digest.'

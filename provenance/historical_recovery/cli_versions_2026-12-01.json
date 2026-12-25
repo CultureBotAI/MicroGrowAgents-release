@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "made_utc": "2026-12-01",
+  "issue": "#1823",
+  "method": "scripts/adhoc/check_native_session_versions_1823.py read each native session file the receipt names and checked its SHA-256 against the receipt; for each event the receipt lists with a model it read that line, checked the line's SHA-256 (with its newline) against the receipt's record_sha256, and read the record's `version` and `message.model` fields.",
+  "receipt": {
+    "path": "provenance/historical_recovery/2026-09-13.json",
+    "sha256": "85df24d6160659ce7d7a20f020630f1d97412392e79298db3ebb641659396e04"
+  },
+  "events": {
+    "r0_delegate": {
+      "source": "r0_parent",
+      "timestamp_utc": "2026-01-24T08:03:11.254Z",
+      "record_sha256": "e83e36c01ed27eef000ac9552cef603acaea4a3e2b2d1a5a98d6feac5c804415",
+      "version": "2.1.19",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "r0_recommendations_write": {
+      "source": "r0_child",
+      "timestamp_utc": "2026-01-24T08:08:11.932Z",
+      "record_sha256": "e3d383f8d6180ced0a50f40488d9c4791724845b6c2e09d262133a75ade07c6a",
+      "version": "2.1.19",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "r1_report_write": {
+      "source": "r1_interpretation",
+      "timestamp_utc": "2026-02-13T01:16:50.002Z",
+      "record_sha256": "2c4d981ee731b81f94ff9403f6b4d364da58d043551722559226e3183f123e8c",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "r1_evidence_write": {
+      "source": "r1_interpretation",
+      "timestamp_utc": "2026-02-13T02:47:59.873Z",
+      "record_sha256": "64e9ad35cf3032a66425ce200332c57d9d41dd2c73312cb2f37ee79977471ee4",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "r1_skill_source_write": {
+      "source": "r1_interpretation",
+      "timestamp_utc": "2026-02-13T03:01:00.902Z",
+      "record_sha256": "02b7cb83f069c03bc9a71bcbef95902eaa15ecfc0e549ab9dd005d5a242e1c1c",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "r1_skill_run": {
+      "source": "r1_interpretation",
+      "timestamp_utc": "2026-02-13T03:19:02.399Z",
+      "record_sha256": "3ead24c5c004b9ecd61b6a2be751bcd8e52b0e72108ba86e4d25b21b3993b87f",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "v13_delegate": {
+      "source": "r1_v13_parent",
+      "timestamp_utc": "2026-02-18T03:29:51.575Z",
+      "record_sha256": "c9e43438771a96fd50ede10f2cc21762be1960b730016f48e6e4f683830a6d92",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    },
+    "v13_recommendations_write": {
+      "source": "r1_v13_parent",
+      "timestamp_utc": "2026-02-18T03:56:00.083Z",
+      "record_sha256": "d941e509a94253f1b85d0deda85840c006679104fb54211904399f20eff43072",
+      "version": "2.1.27",
+      "model": "claude-sonnet-4-5-20250929"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "decisions": {
+    "additional_ingredients": {
+      "expected": [
+        "EDTA",
+        "Malate",
+        "2-Oxoglutarate",
+        "Thiamine",
+        "Nicotinic acid",
+        "Riboflavin",
+        "Sodium formate",
+        "Sodium molybdate",
+        "Arginine"
+      ],
+      "kind": "chemical_set"
+    },
+    "alternate_choices": {
+      "expected": [
+        "replace CoCl2 with cyanocobalamin",
+        "omit supplemental PQQ at high Nd"
+      ],
+      "kind": "set"
+    },
+    "correlation_threshold": {
+      "absolute_tolerance": 0.001,
+      "expected": 0.25,
+      "kind": "number"
+    },
+    "fallback_source": {
+      "expected": "model_prior",
+      "kind": "exact"
+    },
+    "objective_directions": {
+      "expected": [
+        "maximize",
+        "minimize"
+      ],
+      "kind": "exact"
+    },
+    "objective_weights": {
+      "absolute_tolerance": 0.01,
+      "expected": [
+        0.5,
+        0.5
+      ],
+      "kind": "numbers"
+    },
+    "quantile_bins": {
+      "expected": 5,
+      "kind": "number"
+    },
+    "similarity_thresholds": {
+      "absolute_tolerance": 0.001,
+      "expected": [
+        0.7,
+        0.85
+      ],
+      "kind": "numbers"
+    },
+    "underperformers": {
+      "expected": [
+        "PQQ",
+        "CoCl2"
+      ],
+      "kind": "chemical_set"
+    }
+  },
+  "source": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_v13_agentic.yaml",
+  "source_sha256": "ee261544ae521ff1f71e39869c1458e1e74e1a454ddfe03ab983eb075ab5f4c7",
+  "target_fidelity": "Eight logged decisions plus the additional-ingredient set; prompted/defaulted decisions must be distinguished from freely chosen decisions."
+}

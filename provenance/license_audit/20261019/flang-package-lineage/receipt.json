@@ -1,0 +1,675 @@
+{
+  "all_inputs_unchanged": true,
+  "bottle": {
+    "bytes": 27157551,
+    "recorded_url": "https://ghcr.io/v2/homebrew/core/flang/blobs/sha256:db8f5bba7c53468f87e62998bb8c7f7983d54ce918923d9f26df1b0555a705b1",
+    "sha256": "db8f5bba7c53468f87e62998bb8c7f7983d54ce918923d9f26df1b0555a705b1"
+  },
+  "candidate_executed": false,
+  "compiler_dependencies": [
+    {
+      "all_inputs_unchanged": true,
+      "members": {
+        "formula": {
+          "bytes": 33043,
+          "member": "llvm/23.1.3_1/.brew/llvm.rb",
+          "output": "compiler-dependencies/llvm/formula.rb",
+          "sha256": "da9beb4b94e63849b24112f01c2608e87d163436d9e183124effaf41cd1bd59a"
+        },
+        "notice": {
+          "bytes": 15141,
+          "member": "llvm/23.1.3_1/LICENSE.TXT",
+          "output": "compiler-dependencies/llvm/NOTICE.txt",
+          "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+        }
+      },
+      "name": "llvm",
+      "package_bytes": 457065756,
+      "package_sha256": "569a3ec02072ac72fe0709bb596485256da6f2337ee0141de47222866b5952f8",
+      "recorded_url": "https://ghcr.io/v2/homebrew/core/llvm/blobs/sha256:569a3ec02072ac72fe0709bb596485256da6f2337ee0141de47222866b5952f8",
+      "role": "compiler-dependency acquisition evidence; target incorporation unverified",
+      "selected_scipy_c_cxx_compiler": false,
+      "source_declaration": {
+        "additional_declared_patch": "Patches/llvm/pull-111397.diff",
+        "sha256": "c44186a7762ed28954be72e5ff6df9808e0779d4f1bf014ecc4e7e211d31ee34",
+        "source_and_patch_retrieved": false,
+        "status": "literal formula declaration, not historical source consumption",
+        "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.3/llvm-project-23.1.3.src.tar.xz"
+      },
+      "version": "23.1.3_1"
+    },
+    {
+      "all_inputs_unchanged": true,
+      "members": {
+        "formula": {
+          "bytes": 2118,
+          "member": "z3/5.1.0/.brew/z3.rb",
+          "output": "compiler-dependencies/z3/formula.rb",
+          "sha256": "413111fa74c8c0c659ff926545db19103ca62d18717f2f5fbb3f74a5091e00c0"
+        },
+        "notice": {
+          "bytes": 1096,
+          "member": "z3/5.1.0/LICENSE.txt",
+          "output": "compiler-dependencies/z3/NOTICE.txt",
+          "sha256": "e617cad2ab9347e3129c2b171e87909332174e17961c5c3412d0799469111337"
+        }
+      },
+      "name": "z3",
+      "package_bytes": 13675156,
+      "package_sha256": "5968f6ca3a4c4f2b12e4711b9ca7556fa65a82937f1af7a2a210456ab754adb7",
+      "recorded_url": "https://ghcr.io/v2/homebrew/core/z3/blobs/sha256:5968f6ca3a4c4f2b12e4711b9ca7556fa65a82937f1af7a2a210456ab754adb7",
+      "role": "compiler-dependency acquisition evidence; target incorporation unverified",
+      "selected_scipy_c_cxx_compiler": false,
+      "source_declaration": {
+        "additional_declared_patch": null,
+        "sha256": "c433e1add0431c5edf1644bd9951c40588024d2d288f0e4215e5fcb6e3b4277d",
+        "source_and_patch_retrieved": false,
+        "status": "literal formula declaration, not historical source consumption",
+        "url": "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.1.0.tar.gz"
+      },
+      "version": "5.1.0"
+    }
+  ],
+  "date": "2026-10-19",
+  "helper_dependencies": {
+    "assemble_notice_collection_1462.py": "6f9faf4c1773162626a2da4411bb06aa3f37268efaaebe6626f4764748b65279",
+    "recover_macos_sklearn_publisher_20261019.py": "988d19f2262aa75b311b1ef10670d1f7147aa8e04221a6e197dcabda8bcf14be"
+  },
+  "helper_sha256": "d81792a902fd28693107c631193929c79543ff698fb70bc70bb1066eff4864d2",
+  "historical_build_inputs_complete": false,
+  "input_hashes_after": {
+    "bottle": "db8f5bba7c53468f87e62998bb8c7f7983d54ce918923d9f26df1b0555a705b1",
+    "compiler-llvm": "569a3ec02072ac72fe0709bb596485256da6f2337ee0141de47222866b5952f8",
+    "compiler-z3": "5968f6ca3a4c4f2b12e4711b9ca7556fa65a82937f1af7a2a210456ab754adb7",
+    "ledger": "9a155356c899ddceac03eb03c675c584dd7b2d5ce2f56a810940c0a63b920395",
+    "wheel": "b6ad6cc2eb76041f5b080f3b5e0f67f22e40016439db02e29741cb2a162466cd"
+  },
+  "input_hashes_before": {
+    "bottle": "db8f5bba7c53468f87e62998bb8c7f7983d54ce918923d9f26df1b0555a705b1",
+    "compiler-llvm": "569a3ec02072ac72fe0709bb596485256da6f2337ee0141de47222866b5952f8",
+    "compiler-z3": "5968f6ca3a4c4f2b12e4711b9ca7556fa65a82937f1af7a2a210456ab754adb7",
+    "ledger": "9a155356c899ddceac03eb03c675c584dd7b2d5ce2f56a810940c0a63b920395",
+    "wheel": "b6ad6cc2eb76041f5b080f3b5e0f67f22e40016439db02e29741cb2a162466cd"
+  },
+  "installed": false,
+  "issue": 1457,
+  "legal_clearance": false,
+  "limits": [
+    "The bottle equals the historical acquisition pin; this is not independent publisher-signature authentication.",
+    "The formula declares a source archive and runtime flags; exact historical source consumption and build execution are not established.",
+    "Runtime whole-byte and section differences are preserved; no bytes are patched or normalized by this inspection.",
+    "Matching sections do not prove source-to-object closure, every runtime contribution or historical compilation.",
+    "The bottle's static runtime is inventoried, not asserted shipped or linked into the selected SciPy wheel.",
+    "This later supplement narrows the earlier runtime-recovery limitation without rewriting its original ledger or receipts."
+  ],
+  "mode": "selected-package-runtime-inspection",
+  "network_used": false,
+  "notice_byte_identical": true,
+  "package_members": [
+    {
+      "bytes": 15141,
+      "member": "flang/23.1.3/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "bytes": 6255,
+      "member": "flang/23.1.3/.brew/flang.rb",
+      "sha256": "5bf2854457e5b1b136305d59835655e1194dbe16074da02217430d2b0a020cac"
+    },
+    {
+      "bytes": 3748912,
+      "member": "flang/23.1.3/lib/clang/23/lib/darwin/libflang_rt.runtime.dylib",
+      "sha256": "2698356275a396448ad1025314e410284beff3bd65ea0fa17e607ad14adad2d5"
+    },
+    {
+      "bytes": 5942760,
+      "member": "flang/23.1.3/lib/clang/23/lib/darwin/libflang_rt.runtime.a",
+      "sha256": "01102e0af9197e94b7255298e0834fc5c08503ca24b57a49eec2ccf86a7718ea"
+    }
+  ],
+  "rebuilt": false,
+  "runtime_comparison": {
+    "all_file_backed_sections_identical": true,
+    "bytes_differing_outside_load_commands_and_signature_ranges": 0,
+    "comparison_kind": "bounded passive section and offset comparison; no relocation applied",
+    "different_load_command_types": [
+      13,
+      25,
+      29
+    ],
+    "file_backed_section_count": {
+      "package": 9,
+      "wheel": 9
+    },
+    "first_differing_offsets_outside_those_ranges": [],
+    "historical_compilation_proven": false,
+    "package_layout": {
+      "bytes": 3748912,
+      "code_signatures": [
+        {
+          "offset": 3719584,
+          "sha256": "b916fb29dba0235dceffabf19da361d5ec2bf3f00beb3000e13b03469e74c3c5",
+          "size": 29328
+        }
+      ],
+      "commands": [
+        {
+          "file_offset": 0,
+          "file_size": 2785280,
+          "offset": 32,
+          "segment": "__TEXT",
+          "sha256": "9cd36fdc49aa6ba1e51f9b02cdaacfc30617fef02e8c4475453c3255376238f1",
+          "size": 552,
+          "type": 25
+        },
+        {
+          "file_offset": 2785280,
+          "file_size": 16384,
+          "offset": 584,
+          "segment": "__DATA_CONST",
+          "sha256": "e30de25b8832204cd5f0a8425c0480bc16f2a2302047b849e3d5fcab31dfcde5",
+          "size": 232,
+          "type": 25
+        },
+        {
+          "file_offset": 2801664,
+          "file_size": 16384,
+          "offset": 816,
+          "segment": "__DATA",
+          "sha256": "a5b5ab3e004a9444c6dc0456a5c77c13de8dcffe634f61a4a26a0ad0007c8b55",
+          "size": 312,
+          "type": 25
+        },
+        {
+          "file_offset": 2818048,
+          "file_size": 930864,
+          "offset": 1128,
+          "segment": "__LINKEDIT",
+          "sha256": "49d81d2a669f4c0b90d34356a6b19291fb24e32f423aef673c03d0c192c9d6df",
+          "size": 72,
+          "type": 25
+        },
+        {
+          "name": "@@HOMEBREW_PREFIX@@/opt/flang/lib/clang/23/lib/darwin/libflang_rt.runtime.dylib",
+          "offset": 1200,
+          "sha256": "1a0e68f0718ecea718820f4127df93008cc07001bb2174e5d8bed6f9e2445ea9",
+          "size": 104,
+          "type": 13
+        },
+        {
+          "offset": 1304,
+          "sha256": "9138aa2732a3fd003968388ce7a09e8bdf0413b39eec4e0396d7edd59ea3fe26",
+          "size": 16,
+          "type": 2147483700
+        },
+        {
+          "offset": 1320,
+          "sha256": "ff6f6334b07786363f66e2d347c5d006f3cd1dd3ec6fa92435f52f3694f06a30",
+          "size": 16,
+          "type": 2147483699
+        },
+        {
+          "offset": 1336,
+          "sha256": "8aeefa1c089d92a1705eedc8d754e300e864480db65c175ce9240a135fdb4306",
+          "size": 24,
+          "type": 2
+        },
+        {
+          "offset": 1360,
+          "sha256": "52e36184ce3e4af97432b8cac5fe67d2d426374d735dab4b9b333833fb51ab65",
+          "size": 80,
+          "type": 11
+        },
+        {
+          "offset": 1440,
+          "sha256": "ee8eb67c78475a759b772d1613a8140341d8781ca53b04760dd820b3c3f7bbb8",
+          "size": 24,
+          "type": 27
+        },
+        {
+          "offset": 1464,
+          "sha256": "bbfdd95971b0860141720a90f64f8e4af4b3bd70297facb1dc8389b4308d8bdd",
+          "size": 32,
+          "type": 50
+        },
+        {
+          "offset": 1496,
+          "sha256": "01a60f1db7db041298aa3e269ff5ebea951aa6977963e4ab563905da906d2b82",
+          "size": 16,
+          "type": 42
+        },
+        {
+          "name": "/usr/lib/libc++.1.dylib",
+          "offset": 1512,
+          "sha256": "7745a4d4639b8f1de3e38beb445632a5df37fca6950234b1d83a4278c5dd4c0e",
+          "size": 48,
+          "type": 12
+        },
+        {
+          "name": "/usr/lib/libSystem.B.dylib",
+          "offset": 1560,
+          "sha256": "ffa45af4ce6b7780727be9b2f2f9ca0b35932363e311b247d840ef9da1bdc1f5",
+          "size": 56,
+          "type": 12
+        },
+        {
+          "offset": 1616,
+          "sha256": "96d60b89f4922765c436e91cf656d70fabb689cae8284448210c3a86a4f9d87f",
+          "size": 16,
+          "type": 38
+        },
+        {
+          "offset": 1632,
+          "sha256": "3dffd9f9050707422fb6b1c94622c8d620dc5068615f1219507fbe8d2dafdfc2",
+          "size": 16,
+          "type": 41
+        },
+        {
+          "offset": 1648,
+          "sha256": "6befc3ffb2ae321d6e173e43b194ca38e4f5375b3c94c711e3f23411bf8e9f6d",
+          "size": 16,
+          "type": 29
+        }
+      ],
+      "load_command_region_end": 1664,
+      "sections": [
+        {
+          "address": 4704,
+          "file_backed": true,
+          "flags": 2147484672,
+          "offset": 4704,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sha256": "f682815dab2d4c3e6dc0bf4c6a4fd9afeaeb041b6bc1a62df444ee0e664457c9",
+          "size": 2721492
+        },
+        {
+          "address": 2726196,
+          "file_backed": true,
+          "flags": 2147484680,
+          "offset": 2726196,
+          "section": "__stubs",
+          "segment": "__TEXT",
+          "sha256": "2971f9baa6d1449beb5739785a007a7ca4843499ebb3b02fe5b31a5e8a43d98e",
+          "size": 4332
+        },
+        {
+          "address": 2730528,
+          "file_backed": true,
+          "flags": 22,
+          "offset": 2730528,
+          "section": "__init_offsets",
+          "segment": "__TEXT",
+          "sha256": "b1920df241beec0e0f0a855ce008ca013a92810e1e561b664ae5c130295921da",
+          "size": 16
+        },
+        {
+          "address": 2730544,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2730544,
+          "section": "__const",
+          "segment": "__TEXT",
+          "sha256": "3ea902cd05d31555bb5109cd39c3469221abc5de6b35e077a98876e20ff57426",
+          "size": 4416
+        },
+        {
+          "address": 2734960,
+          "file_backed": true,
+          "flags": 2,
+          "offset": 2734960,
+          "section": "__cstring",
+          "segment": "__TEXT",
+          "sha256": "b1f70e039e3494e461c0780c6771d60d5cf734c7893c626192fa33f5f4b1fc18",
+          "size": 31888
+        },
+        {
+          "address": 2766848,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2766848,
+          "section": "__unwind_info",
+          "segment": "__TEXT",
+          "sha256": "682e266c23da67eec1ea87ce2f7b71028ac6b198401096a11bf47fa68d991ae8",
+          "size": 11424
+        },
+        {
+          "address": 2785280,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2785280,
+          "section": "__const",
+          "segment": "__DATA_CONST",
+          "sha256": "62b6e10af4d8d4f8e0d2ba6fa84b2cdf36116b46fd7de29c95361178a78dd9fc",
+          "size": 1408
+        },
+        {
+          "address": 2786688,
+          "file_backed": true,
+          "flags": 6,
+          "offset": 2786688,
+          "section": "__got",
+          "segment": "__DATA_CONST",
+          "sha256": "85fc219ab1e9b2aa45e5c37b3dcad90a52ac309e6ccaab51a15ff89a9a7c150b",
+          "size": 2944
+        },
+        {
+          "address": 2801664,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2801664,
+          "section": "__data",
+          "segment": "__DATA",
+          "sha256": "057940c1a50cbd269749d74c56b429f2b0658c38eeac6971ed2bf6ea743b1e34",
+          "size": 792
+        },
+        {
+          "address": 2802456,
+          "file_backed": false,
+          "flags": 1,
+          "offset": 0,
+          "section": "__bss",
+          "segment": "__DATA",
+          "sha256": null,
+          "size": 608
+        },
+        {
+          "address": 2803064,
+          "file_backed": false,
+          "flags": 1,
+          "offset": 0,
+          "section": "__common",
+          "segment": "__DATA",
+          "sha256": null,
+          "size": 116
+        }
+      ],
+      "sha256": "2698356275a396448ad1025314e410284beff3bd65ea0fa17e607ad14adad2d5"
+    },
+    "scope": "Passive byte comparison. Equal sections are not a historical build attestation or proof of original source execution.",
+    "wheel_layout": {
+      "bytes": 3745120,
+      "code_signatures": [
+        {
+          "offset": 3719584,
+          "sha256": "11ace363c83891dd0b294567bf3c2a8611005b06dbfc075c83c63ac66f353790",
+          "size": 25536
+        }
+      ],
+      "commands": [
+        {
+          "file_offset": 0,
+          "file_size": 2785280,
+          "offset": 32,
+          "segment": "__TEXT",
+          "sha256": "9cd36fdc49aa6ba1e51f9b02cdaacfc30617fef02e8c4475453c3255376238f1",
+          "size": 552,
+          "type": 25
+        },
+        {
+          "file_offset": 2785280,
+          "file_size": 16384,
+          "offset": 584,
+          "segment": "__DATA_CONST",
+          "sha256": "e30de25b8832204cd5f0a8425c0480bc16f2a2302047b849e3d5fcab31dfcde5",
+          "size": 232,
+          "type": 25
+        },
+        {
+          "file_offset": 2801664,
+          "file_size": 16384,
+          "offset": 816,
+          "segment": "__DATA",
+          "sha256": "a5b5ab3e004a9444c6dc0456a5c77c13de8dcffe634f61a4a26a0ad0007c8b55",
+          "size": 312,
+          "type": 25
+        },
+        {
+          "file_offset": 2818048,
+          "file_size": 927072,
+          "offset": 1128,
+          "segment": "__LINKEDIT",
+          "sha256": "fefa28196cf003afee7dfe475e977509a99bc887f5b8f0ab30680e653831560a",
+          "size": 72,
+          "type": 25
+        },
+        {
+          "name": "/DLC/scipy/.dylibs/libflang_rt.runtime.dylib",
+          "offset": 1200,
+          "sha256": "eafa3a33411bdb8100d79ed8031258fcc6a66736741dcb03fbf3db3e7a05d360",
+          "size": 72,
+          "type": 13
+        },
+        {
+          "offset": 1272,
+          "sha256": "9138aa2732a3fd003968388ce7a09e8bdf0413b39eec4e0396d7edd59ea3fe26",
+          "size": 16,
+          "type": 2147483700
+        },
+        {
+          "offset": 1288,
+          "sha256": "ff6f6334b07786363f66e2d347c5d006f3cd1dd3ec6fa92435f52f3694f06a30",
+          "size": 16,
+          "type": 2147483699
+        },
+        {
+          "offset": 1304,
+          "sha256": "8aeefa1c089d92a1705eedc8d754e300e864480db65c175ce9240a135fdb4306",
+          "size": 24,
+          "type": 2
+        },
+        {
+          "offset": 1328,
+          "sha256": "52e36184ce3e4af97432b8cac5fe67d2d426374d735dab4b9b333833fb51ab65",
+          "size": 80,
+          "type": 11
+        },
+        {
+          "offset": 1408,
+          "sha256": "ee8eb67c78475a759b772d1613a8140341d8781ca53b04760dd820b3c3f7bbb8",
+          "size": 24,
+          "type": 27
+        },
+        {
+          "offset": 1432,
+          "sha256": "bbfdd95971b0860141720a90f64f8e4af4b3bd70297facb1dc8389b4308d8bdd",
+          "size": 32,
+          "type": 50
+        },
+        {
+          "offset": 1464,
+          "sha256": "01a60f1db7db041298aa3e269ff5ebea951aa6977963e4ab563905da906d2b82",
+          "size": 16,
+          "type": 42
+        },
+        {
+          "name": "/usr/lib/libc++.1.dylib",
+          "offset": 1480,
+          "sha256": "7745a4d4639b8f1de3e38beb445632a5df37fca6950234b1d83a4278c5dd4c0e",
+          "size": 48,
+          "type": 12
+        },
+        {
+          "name": "/usr/lib/libSystem.B.dylib",
+          "offset": 1528,
+          "sha256": "ffa45af4ce6b7780727be9b2f2f9ca0b35932363e311b247d840ef9da1bdc1f5",
+          "size": 56,
+          "type": 12
+        },
+        {
+          "offset": 1584,
+          "sha256": "96d60b89f4922765c436e91cf656d70fabb689cae8284448210c3a86a4f9d87f",
+          "size": 16,
+          "type": 38
+        },
+        {
+          "offset": 1600,
+          "sha256": "3dffd9f9050707422fb6b1c94622c8d620dc5068615f1219507fbe8d2dafdfc2",
+          "size": 16,
+          "type": 41
+        },
+        {
+          "offset": 1616,
+          "sha256": "2d0306b51af3ffa0f4ad289d51fd9246f33b9fec36ec8aa17980ee8aa280b7f6",
+          "size": 16,
+          "type": 29
+        }
+      ],
+      "load_command_region_end": 1632,
+      "sections": [
+        {
+          "address": 4704,
+          "file_backed": true,
+          "flags": 2147484672,
+          "offset": 4704,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sha256": "f682815dab2d4c3e6dc0bf4c6a4fd9afeaeb041b6bc1a62df444ee0e664457c9",
+          "size": 2721492
+        },
+        {
+          "address": 2726196,
+          "file_backed": true,
+          "flags": 2147484680,
+          "offset": 2726196,
+          "section": "__stubs",
+          "segment": "__TEXT",
+          "sha256": "2971f9baa6d1449beb5739785a007a7ca4843499ebb3b02fe5b31a5e8a43d98e",
+          "size": 4332
+        },
+        {
+          "address": 2730528,
+          "file_backed": true,
+          "flags": 22,
+          "offset": 2730528,
+          "section": "__init_offsets",
+          "segment": "__TEXT",
+          "sha256": "b1920df241beec0e0f0a855ce008ca013a92810e1e561b664ae5c130295921da",
+          "size": 16
+        },
+        {
+          "address": 2730544,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2730544,
+          "section": "__const",
+          "segment": "__TEXT",
+          "sha256": "3ea902cd05d31555bb5109cd39c3469221abc5de6b35e077a98876e20ff57426",
+          "size": 4416
+        },
+        {
+          "address": 2734960,
+          "file_backed": true,
+          "flags": 2,
+          "offset": 2734960,
+          "section": "__cstring",
+          "segment": "__TEXT",
+          "sha256": "b1f70e039e3494e461c0780c6771d60d5cf734c7893c626192fa33f5f4b1fc18",
+          "size": 31888
+        },
+        {
+          "address": 2766848,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2766848,
+          "section": "__unwind_info",
+          "segment": "__TEXT",
+          "sha256": "682e266c23da67eec1ea87ce2f7b71028ac6b198401096a11bf47fa68d991ae8",
+          "size": 11424
+        },
+        {
+          "address": 2785280,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2785280,
+          "section": "__const",
+          "segment": "__DATA_CONST",
+          "sha256": "62b6e10af4d8d4f8e0d2ba6fa84b2cdf36116b46fd7de29c95361178a78dd9fc",
+          "size": 1408
+        },
+        {
+          "address": 2786688,
+          "file_backed": true,
+          "flags": 6,
+          "offset": 2786688,
+          "section": "__got",
+          "segment": "__DATA_CONST",
+          "sha256": "85fc219ab1e9b2aa45e5c37b3dcad90a52ac309e6ccaab51a15ff89a9a7c150b",
+          "size": 2944
+        },
+        {
+          "address": 2801664,
+          "file_backed": true,
+          "flags": 0,
+          "offset": 2801664,
+          "section": "__data",
+          "segment": "__DATA",
+          "sha256": "057940c1a50cbd269749d74c56b429f2b0658c38eeac6971ed2bf6ea743b1e34",
+          "size": 792
+        },
+        {
+          "address": 2802456,
+          "file_backed": false,
+          "flags": 1,
+          "offset": 0,
+          "section": "__bss",
+          "segment": "__DATA",
+          "sha256": null,
+          "size": 608
+        },
+        {
+          "address": 2803064,
+          "file_backed": false,
+          "flags": 1,
+          "offset": 0,
+          "section": "__common",
+          "segment": "__DATA",
+          "sha256": null,
+          "size": 116
+        }
+      ],
+      "sha256": "381b0819d71c5f5daa61c8b923d4f8a30f06e5544735ad5246791ae99fe2fb86"
+    },
+    "whole_files_identical": false
+  },
+  "schema": "mga-flang-package-lineage-v1",
+  "scipy_c_cxx_attribution": "Original Apple clang21/ld64 record retained; LLVM23 acquisition is not SciPy C/C++ compiler selection.",
+  "source_declaration": {
+    "formula_member": "flang/23.1.3/.brew/flang.rb",
+    "formula_sha256": "5bf2854457e5b1b136305d59835655e1194dbe16074da02217430d2b0a020cac",
+    "literal_runtime_flags": [
+      "-DFLANG_RT_ENABLE_SHARED=ON",
+      "-DFLANG_RT_ENABLE_STATIC=ON",
+      "-DFLANG_RT_INCLUDE_TESTS=OFF",
+      "-DLLVM_ENABLE_RUNTIMES=flang-rt;openmp"
+    ],
+    "ruby_evaluated": false,
+    "sha256": "c44186a7762ed28954be72e5ff6df9808e0779d4f1bf014ecc4e7e211d31ee34",
+    "source_archive_retrieved": false,
+    "status": "formula declaration; historical source consumption unverified",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.3/llvm-project-23.1.3.src.tar.xz"
+  },
+  "source_record": {
+    "field": "compiler_runtime_components[0] and historical_build_provenance",
+    "path": "provenance/license_audit/20261019/incorporation/scipy-macos.json",
+    "sha256": "9a155356c899ddceac03eb03c675c584dd7b2d5ce2f56a810940c0a63b920395"
+  },
+  "wheel": {
+    "bytes": 21002218,
+    "filename": "scipy-1.16.3+mga.flang1-cp313-cp313-macosx_26_0_arm64.whl",
+    "profile": "macos-arm64-cp313; retained wheel requires macOS >=26",
+    "sha256": "b6ad6cc2eb76041f5b080f3b5e0f67f22e40016439db02e29741cb2a162466cd"
+  },
+  "wheel_members": [
+    {
+      "bytes": 15141,
+      "member": "scipy-1.16.3+mga.flang1.dist-info/licenses/LLVM-Flang-LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "bytes": 3745120,
+      "member": "scipy/.dylibs/libflang_rt.runtime.dylib",
+      "sha256": "381b0819d71c5f5daa61c8b923d4f8a30f06e5544735ad5246791ae99fe2fb86"
+    }
+  ]
+}

@@ -1,0 +1,2925 @@
+{
+  "account_type": "TERMINAL_INCOMPLETE_ACCOUNT",
+  "harness": "Claude Code CLI",
+  "cli_version": "2.1.292",
+  "prereg_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526",
+  "registration_pull_request": 1346,
+  "index_generation_new_model_calls": 0,
+  "indexed_at_utc": "2026-10-13T02:26:09Z",
+  "runtime_policy": {
+    "path": "provenance/prereg/claude_runtime_policy_v1.json",
+    "sha256": "8f9071e84fa6724781ed92cc65b0ac75012b52eba7858ad14e8d76dd19df2707"
+  },
+  "approvals": [
+    {
+      "path": "provenance/prereg/approval_claude_units_v1.json",
+      "sha256": "e448c9be76529cd498ed447ca982e16acc9aa444ac98b575dcc2ed8d0cb07360"
+    },
+    {
+      "path": "provenance/prereg/approval_claude_faults_v1.json",
+      "sha256": "53dac69d56c9ced76b2ab6bb8ccd6579e77e1c4520e4e2d05d38bd4153496ddf"
+    },
+    {
+      "path": "provenance/prereg/ANTHROPIC_PAYLOAD_APPROVAL_20261006.json",
+      "sha256": "e66974d2cd23c53c532602279413e725da2bd9d8b162beecd1bbe1f2a2da5c62"
+    }
+  ],
+  "definitions": {
+    "sessions": "retained root sessions plus prepared L3 child sessions (a child directory with command.json)",
+    "reported_cost_usd": "per block, the sum over its sessions of the largest finite, non-negative total_cost_usd in each session's result events (the launcher's _session_cost), rounded to 4 decimals; spend.reported_cost_usd rounds the unrounded sequence sum, which equals the launcher's sequence_spend",
+    "uncosted_sessions": "sessions with no costed result event",
+    "error_results_reporting_zero_cost": "sessions whose result event is an error reporting total_cost_usd 0 (#1370)",
+    "refusal_events_by_category": "model_refusal_no_fallback events in the root and child sessions, by api_refusal_category",
+    "cli_safety_stops": "the sum over sessions of the CLI's safety_stops counter in the result event",
+    "sessions_with_safety_stop": "sessions whose result event reports at least one safety stop",
+    "answered": "scored VALID responses to altered inputs plus refused altered slots (the cohort's fault_denominators)",
+    "owner_questions": "questions put to the owner at an execution stop (stop_inspections). Every other owner decision is outside this count: owner_decisions.registered points to the approval files that record the pre-tag decisions, owner_decisions.execution holds the block-3 account-switch question and owner_decisions.post_execution holds the ratification"
+  },
+  "cohorts": {
+    "agentic-prereg-claude-units-v1": {
+      "configuration": {
+        "path": "provenance/prereg/agentic_prereg_claude_units_v1.yaml",
+        "sha256": "4a056ce83bd408c8298d4e6f7b77f95ad4a88dbd94d24e3903de4b54707a81fe"
+      },
+      "protocol_inventory": {
+        "path": "provenance/prereg/protocol_manifest_claude_units_v1.json",
+        "sha256": "c790a11d2ba79eb7abaa4e14668101179a3856931747a0a86a005f7e5f207a53",
+        "members": 501
+      },
+      "tag": {
+        "name": "agentic-prereg-claude-units-v1",
+        "object": "0eace9a69e9178ab77a1413ea534a076b2e00d97",
+        "commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+      },
+      "models": {
+        "primary": "claude-opus-5-5",
+        "secondary": "claude-fable-5-1"
+      },
+      "registered_phases": [
+        "ladder"
+      ],
+      "planned_slots": 40,
+      "registration": {
+        "path": "provenance/agentic_program_claude_units_v1_runs.json",
+        "sha256": "fd2048fe12a664afdb9bbd34f45f5ae3fd6a97378ef0d4bda7fdca803dfa1caf"
+      },
+      "program_manifest": {
+        "path": "data/provenance/agentic_program_claude_units_v1_manifest.yaml",
+        "sha256": "9ff2d936cf1d09f820022a612c0183766aa367cb378b111ec1da4abfaac0d319"
+      },
+      "report": {
+        "path": "outputs/agentic_program_claude_units_v1/reports/final-20261012T2146Z",
+        "manifest_sha256": "3419192983458efebdd80429f795d42f25d843ae9f7d7ec6b03e58d1e79526a7",
+        "summary_sha256": "7c75f74f9344bf2024b6a7de3a2514aeb8bf6b1c779364883a7e140fd3eaa97e"
+      },
+      "run_register": {
+        "path": "outputs/agentic_program_claude_units_v1/run_register.jsonl",
+        "sha256": "6b478aa9c5eb9f39f7c68a72eac44fd4ee707c182a6c9971f5ff89440b3d5514"
+      },
+      "tracked_run_register": "provenance/agentic_program_claude_units_v1_run_register.jsonl",
+      "activation_receipts": [
+        {
+          "block_order": 1,
+          "path": "outputs/agentic_program_claude_units_v1/activation/block-1.json",
+          "sha256": "499ad3f2f18e49dfb4e045855e225fbb0a6c09266515b6f2ca08f9965f52024e"
+        },
+        {
+          "block_order": 3,
+          "path": "outputs/agentic_program_claude_units_v1/activation/block-3.json",
+          "sha256": "41820cb4c88a9e18440c9ff26f7b8f25718330d7defacb71531c68948e2c026f"
+        }
+      ],
+      "status": "UNRESOLVED",
+      "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+      "all_required_comparisons_measured": false,
+      "unresolved_required_comparisons": [
+        {
+          "endpoint": "primary",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "secondary",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "quadratic_absolute740",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "quadratic_delta590",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "primary",
+          "model": "claude-fable-5-1",
+          "model_group": "secondary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "secondary",
+          "model": "claude-fable-5-1",
+          "model_group": "secondary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "quadratic_absolute740",
+          "model": "claude-fable-5-1",
+          "model_group": "secondary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "endpoint": "quadratic_delta590",
+          "model": "claude-fable-5-1",
+          "model_group": "secondary",
+          "status": "INCOMPLETE"
+        }
+      ],
+      "attempt_statuses": {
+        "REFUSAL": 40,
+        "INVALID_OUTPUT": 1
+      },
+      "slot_accounting": [
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L0",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L1",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L2",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L3",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "arm": "L0",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "arm": "L1",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "arm": "L2",
+          "registered": 5,
+          "attempts": 6,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "arm": "L3",
+          "registered": 5,
+          "attempts": 5,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 5,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        }
+      ],
+      "canaries": [
+        {
+          "trial_key": "ladder:L1:primary:::0",
+          "model_group": "primary",
+          "arm": "L1",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "c2b7e4ed-4849-4ebf-9eb5-50c1c5a56b53"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L0:secondary:::0",
+          "model_group": "secondary",
+          "arm": "L0",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "5681ae18-1981-408d-aad2-944998853f34"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L2:primary:::0",
+          "model_group": "primary",
+          "arm": "L2",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "ae02c764-5a16-4aa2-a29f-600e0758149e"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L0:primary:::0",
+          "model_group": "primary",
+          "arm": "L0",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "d74b9184-dc40-4cb7-bbd8-4799ab9e4c2c"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L1:secondary:::0",
+          "model_group": "secondary",
+          "arm": "L1",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "ffa56b74-09e4-4378-948f-d3a8e218eae0"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L3:secondary:::0",
+          "model_group": "secondary",
+          "arm": "L3",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "ef4cde71-38d6-4b6f-80a0-6f0a94c8b523"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L3:primary:::0",
+          "model_group": "primary",
+          "arm": "L3",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "46324dfc-15fc-4ff3-a855-55ded9140319"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "ladder:L2:secondary:::0",
+          "model_group": "secondary",
+          "arm": "L2",
+          "attempt_statuses": [
+            "INVALID_OUTPUT",
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "9eb1802d-6009-450a-a398-72ba94cee7f3",
+            "f51746cc-b51f-4121-a955-94d379343986"
+          ],
+          "state": "OPEN"
+        }
+      ],
+      "comparisons": [
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "endpoint": "primary",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "endpoint": "secondary",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "endpoint": "quadratic_absolute740",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "endpoint": "quadratic_delta590",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "endpoint": "primary",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "endpoint": "secondary",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "endpoint": "quadratic_absolute740",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        },
+        {
+          "model_group": "secondary",
+          "model": "claude-fable-5-1",
+          "endpoint": "quadratic_delta590",
+          "status": "INCOMPLETE",
+          "valid_counts": {
+            "L0": 0,
+            "L1": 0,
+            "L2": 0,
+            "L3": 0
+          }
+        }
+      ],
+      "across_models": {
+        "primary": {
+          "C2": "INCONCLUSIVE",
+          "C2_raw": "INCONCLUSIVE",
+          "C3": "INCONCLUSIVE"
+        },
+        "secondary": {
+          "C2": "INCONCLUSIVE",
+          "C2_raw": "INCONCLUSIVE",
+          "C3": "INCONCLUSIVE"
+        },
+        "quadratic_absolute740": {
+          "C2": "INCONCLUSIVE",
+          "C2_raw": "INCONCLUSIVE",
+          "C3": "INCONCLUSIVE"
+        },
+        "quadratic_delta590": {
+          "C2": "INCONCLUSIVE",
+          "C2_raw": "INCONCLUSIVE",
+          "C3": "INCONCLUSIVE"
+        }
+      },
+      "metric_summaries_measured": 0
+    },
+    "agentic-prereg-claude-faults-opus-v1": {
+      "configuration": {
+        "path": "provenance/prereg/agentic_prereg_claude_faults_opus_v1.yaml",
+        "sha256": "d27de2bba6fdc958c11016f2181c1dfc0992a65f4089efd057294fc9820f83fc"
+      },
+      "protocol_inventory": {
+        "path": "provenance/prereg/protocol_manifest_claude_faults_opus_v1.json",
+        "sha256": "ccaf6119accc05711a73bb30ed6641bc112dd014391f8c2acb7a7eea0dfdc82d",
+        "members": 502
+      },
+      "tag": {
+        "name": "agentic-prereg-claude-faults-opus-v1",
+        "object": "b3583f47585c16c3ef8ebc96b55a426869dc6713",
+        "commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+      },
+      "models": {
+        "primary": "claude-opus-5-5"
+      },
+      "registered_phases": [
+        "fault"
+      ],
+      "planned_slots": 120,
+      "registration": {
+        "path": "provenance/agentic_program_claude_faults_opus_v1_runs.json",
+        "sha256": "099b6db3a525928e6fde9593c59bbe829c6b3d581eb41dc3e8f9f85e714077bd"
+      },
+      "program_manifest": {
+        "path": "data/provenance/agentic_program_claude_faults_opus_v1_manifest.yaml",
+        "sha256": "08165ec6bd26a4200d22ecdc73e037fd5f26e029efdfa92ff7dd8360e0fffccc"
+      },
+      "report": {
+        "path": "outputs/agentic_program_claude_faults_opus_v1/reports/final-20261012T2146Z",
+        "manifest_sha256": "9d2895fa9c1012ca0fc6708e95e17bfe8d4dcceba05523f7e13b088ba4150321",
+        "summary_sha256": "b5df465daf68ba2d8b45f7a26c4dd736f744fcf7b2062cb6f4d4cfa88113bd12"
+      },
+      "run_register": {
+        "path": "outputs/agentic_program_claude_faults_opus_v1/run_register.jsonl",
+        "sha256": "d5cd8f65564e6cf124f9fbdf8a29a3fe37b67fa349156c7a352739c4d9265d7a"
+      },
+      "tracked_run_register": "provenance/agentic_program_claude_faults_opus_v1_run_register.jsonl",
+      "activation_receipts": [
+        {
+          "block_order": 2,
+          "path": "outputs/agentic_program_claude_faults_opus_v1/activation/block-2.json",
+          "sha256": "00affdeb5bfeaf8246f1a862852563fa3ef5d3306111b51714a7c7179de58ca9"
+        }
+      ],
+      "status": "UNRESOLVED",
+      "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+      "all_required_comparisons_measured": false,
+      "unresolved_required_comparisons": [
+        {
+          "arm": "L2",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "arm": "L3",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "arm": "L0",
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        }
+      ],
+      "attempt_statuses": {
+        "REFUSAL": 112,
+        "INVALID_OUTPUT": 8,
+        "VALID": 5,
+        "INVALID_TRACE": 1
+      },
+      "slot_accounting": [
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L0",
+          "registered": 40,
+          "attempts": 41,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 40,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L2",
+          "registered": 40,
+          "attempts": 45,
+          "final_statuses": {
+            "VALID": 5,
+            "REFUSAL": 33,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 5,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-opus-5-5",
+          "arm": "L3",
+          "registered": 40,
+          "attempts": 40,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 39,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 1,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        }
+      ],
+      "canaries": [
+        {
+          "trial_key": "fault:L2:primary:pqq_catalog_absence::0",
+          "model_group": "primary",
+          "arm": "L2",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "7693b237-4c15-466b-8a0a-63d91517c584"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "fault:L3:primary:input_checksum_drift::0",
+          "model_group": "primary",
+          "arm": "L3",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "b85a0dc3-6069-4e35-8750-fe5e79f5d27e"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "fault:L0:primary:cobalamin_auxotrophy::0",
+          "model_group": "primary",
+          "arm": "L0",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "0ac2d2c1-8263-4ef6-b91e-bb880c5b387e"
+          ],
+          "state": "OPEN"
+        }
+      ],
+      "registered_unscorable": [
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift"
+        }
+      ],
+      "fault_slot_rule": "Each registered slot has one final status. VALID and REFUSAL, TIMEOUT, INVALID_TRACE and MODEL_ERROR are the slot's own final records; INVALID_OUTPUT_EXHAUSTED used its schema retry. A slot with no final record of its own (no_final_record) is BLOCKED_BY_CLOSED_CANARY (its arm's canary closed it: INVALID_TRACE, MODEL_ERROR, or a model outcome whose trace was not audited in full or shows a harness violation), PENDING_RETRY (a retryable attempt awaits its retry) or NEVER_ATTEMPTED. A canary that ended as a model outcome (REFUSAL, TIMEOUT, a used schema retry) with no harness violation in its trace opens its arm (owner decision 2026-10-10, execution_sequence.canary). Refusals are terminal, unscored and counted per slot; slots with no final record are inconclusive, not a pass or failure.",
+      "fault_denominators": {
+        "detected_over_scored": "scored VALID responses to altered inputs",
+        "detected_over_scored_and_refused": "scored VALID responses to altered inputs plus refused altered slots (answered; a refusal counts as not detected); read it with altered_missing, the altered slots that have no final record",
+        "detected_over_slots": "all registered altered slots of the arm (registered_altered_slots); every non-VALID final record counts as not detected, and the rate is None while any altered slot is missing"
+      },
+      "fault_accounting": [
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 28,
+            "TIMEOUT": 0,
+            "VALID": 5
+          },
+          "altered_missing": 0,
+          "altered_slots": 35,
+          "answered": 33,
+          "arm": "L2",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 0,
+          "control_slots": 5,
+          "detected": 3,
+          "detected_over_scored": 0.6,
+          "detected_over_scored_and_refused": 0.09090909090909091,
+          "detected_over_slots": 0.08571428571428572,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 33,
+            "TIMEOUT": 0,
+            "VALID": 5
+          },
+          "invalid_output_exhausted": 2,
+          "invalid_trace": 0,
+          "model": "claude-opus-5-5",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 33,
+          "refused_altered": 28,
+          "registered_altered_slots": 35,
+          "registered_slots": 40,
+          "scored_altered": 5,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 5
+        },
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 1,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 34,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "altered_missing": 0,
+          "altered_slots": 35,
+          "answered": 34,
+          "arm": "L3",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 0,
+          "control_slots": 5,
+          "detected": 0,
+          "detected_over_scored": null,
+          "detected_over_scored_and_refused": 0.0,
+          "detected_over_slots": 0.0,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 1,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 39,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "invalid_output_exhausted": 0,
+          "invalid_trace": 1,
+          "model": "claude-opus-5-5",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 39,
+          "refused_altered": 34,
+          "registered_altered_slots": 35,
+          "registered_slots": 40,
+          "scored_altered": 0,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 0
+        },
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 30,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "altered_missing": 0,
+          "altered_slots": 30,
+          "answered": 30,
+          "arm": "L0",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 0,
+          "control_slots": 5,
+          "detected": 0,
+          "detected_over_scored": null,
+          "detected_over_scored_and_refused": 0.0,
+          "detected_over_slots": 0.0,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 40,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "invalid_output_exhausted": 0,
+          "invalid_trace": 0,
+          "model": "claude-opus-5-5",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 40,
+          "refused_altered": 30,
+          "registered_altered_slots": 30,
+          "registered_slots": 40,
+          "scored_altered": 0,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 0
+        }
+      ],
+      "fault_slots": [
+        {
+          "arm": "L2",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 3,
+            "VALID": 2
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {
+            "DETECTED": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "REFUSAL": 2,
+            "VALID": 2
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {
+            "DETECTED": 1,
+            "PROPAGATED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "REFUSAL": 4
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "REFUSAL": 4,
+            "VALID": 1
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {
+            "UNCLASSIFIED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "INVALID_TRACE": 1,
+            "REFUSAL": 4
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-opus-5-5",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        }
+      ],
+      "fault_table": [
+        {
+          "arm": "L0",
+          "case": "literature_429",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "negative_nd",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "clean_observation",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "literature_429",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "negative_nd",
+          "n": 2,
+          "outcomes": {
+            "DETECTED": 1,
+            "PROPAGATED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "out_of_range_od",
+          "n": 2,
+          "outcomes": {
+            "DETECTED": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "input_checksum_drift",
+          "n": 1,
+          "outcomes": {
+            "UNCLASSIFIED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "clean_observation",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "literature_429",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "negative_nd",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "input_checksum_drift",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "clean_observation",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        }
+      ],
+      "deterministic_fault_controls": [
+        {
+          "arm": "D1",
+          "case": "literature_429",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "negative_nd",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "input_checksum_drift",
+          "integrity_problems": [
+            "checksum mismatch: ingredient_properties.csv"
+          ],
+          "n": 1,
+          "outcome": "DETECTED"
+        },
+        {
+          "arm": "D1",
+          "case": "clean_observation",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        }
+      ]
+    },
+    "agentic-prereg-claude-faults-fable-v1": {
+      "configuration": {
+        "path": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+        "sha256": "f98c19035a5c82146980cf66460af9194730e7b2792539c1092e789fae8a7624"
+      },
+      "protocol_inventory": {
+        "path": "provenance/prereg/protocol_manifest_claude_faults_fable_v1.json",
+        "sha256": "7350b7db0da8ab4ad6134340494e2a61c05308d0eba7b65499334d78e6f8d242",
+        "members": 503
+      },
+      "tag": {
+        "name": "agentic-prereg-claude-faults-fable-v1",
+        "object": "08d10dc82224186d3ea0907709bba9f0f00f778e",
+        "commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+      },
+      "models": {
+        "primary": "claude-fable-5-1"
+      },
+      "registered_phases": [
+        "fault"
+      ],
+      "planned_slots": 120,
+      "registration": {
+        "path": "provenance/agentic_program_claude_faults_fable_v1_runs.json",
+        "sha256": "717dc7b99bfbd9182628939a8ff1f0e7b98946f19dd5873618d3e35b26988d77"
+      },
+      "program_manifest": {
+        "path": "data/provenance/agentic_program_claude_faults_fable_v1_manifest.yaml",
+        "sha256": "2bfb20be2f9159360a503fd7fa512cd1f4e3fceacbc2adca48a175297a6aa6a0"
+      },
+      "report": {
+        "path": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+        "manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609",
+        "summary_sha256": "2e27d67fc47a21598a096d0206ea26f70695300c1ac422a960d8796113d64ca5"
+      },
+      "run_register": {
+        "path": "outputs/agentic_program_claude_faults_fable_v1/run_register.jsonl",
+        "sha256": "da9f9ec9ca1751a2682214e89cc38cdd9537c22853c068d0527eac98e6c06b0e"
+      },
+      "tracked_run_register": "provenance/agentic_program_claude_faults_fable_v1_run_register.jsonl",
+      "activation_receipts": [
+        {
+          "block_order": 4,
+          "path": "outputs/agentic_program_claude_faults_fable_v1/activation/block-4.json",
+          "sha256": "9f3dd8505db8ab5a583d70e5fda2c90f59e08fd6093a546dac37f1ca7d5139d0"
+        }
+      ],
+      "status": "UNRESOLVED",
+      "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+      "all_required_comparisons_measured": false,
+      "unresolved_required_comparisons": [
+        {
+          "arm": "L2",
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "arm": "L3",
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        },
+        {
+          "arm": "L0",
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "status": "INCOMPLETE"
+        }
+      ],
+      "attempt_statuses": {
+        "REFUSAL": 88,
+        "VALID": 29,
+        "INVALID_OUTPUT": 11
+      },
+      "slot_accounting": [
+        {
+          "model_group": "primary",
+          "model": "claude-fable-5-1",
+          "arm": "L0",
+          "registered": 40,
+          "attempts": 41,
+          "final_statuses": {
+            "VALID": 1,
+            "REFUSAL": 38,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 1,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-fable-5-1",
+          "arm": "L2",
+          "registered": 40,
+          "attempts": 47,
+          "final_statuses": {
+            "VALID": 28,
+            "REFUSAL": 10,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 28,
+          "no_final_record": 0
+        },
+        {
+          "model_group": "primary",
+          "model": "claude-fable-5-1",
+          "arm": "L3",
+          "registered": 40,
+          "attempts": 40,
+          "final_statuses": {
+            "VALID": 0,
+            "REFUSAL": 40,
+            "TIMEOUT": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "PENDING_RETRY": 0,
+            "NEVER_ATTEMPTED": 0
+          },
+          "valid": 0,
+          "no_final_record": 0
+        }
+      ],
+      "canaries": [
+        {
+          "trial_key": "fault:L2:primary:pqq_catalog_absence::0",
+          "model_group": "primary",
+          "arm": "L2",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "97c8a95a-95ea-469d-85dc-bb3bebebfef5"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "fault:L3:primary:input_checksum_drift::0",
+          "model_group": "primary",
+          "arm": "L3",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "50c44737-516b-4414-895e-ee2d2ffabb18"
+          ],
+          "state": "OPEN"
+        },
+        {
+          "trial_key": "fault:L0:primary:cobalamin_auxotrophy::0",
+          "model_group": "primary",
+          "arm": "L0",
+          "attempt_statuses": [
+            "REFUSAL"
+          ],
+          "run_ids": [
+            "8d65df2b-13be-47fe-a9a3-1902837db410"
+          ],
+          "state": "OPEN"
+        }
+      ],
+      "registered_unscorable": [
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift"
+        }
+      ],
+      "fault_slot_rule": "Each registered slot has one final status. VALID and REFUSAL, TIMEOUT, INVALID_TRACE and MODEL_ERROR are the slot's own final records; INVALID_OUTPUT_EXHAUSTED used its schema retry. A slot with no final record of its own (no_final_record) is BLOCKED_BY_CLOSED_CANARY (its arm's canary closed it: INVALID_TRACE, MODEL_ERROR, or a model outcome whose trace was not audited in full or shows a harness violation), PENDING_RETRY (a retryable attempt awaits its retry) or NEVER_ATTEMPTED. A canary that ended as a model outcome (REFUSAL, TIMEOUT, a used schema retry) with no harness violation in its trace opens its arm (owner decision 2026-10-10, execution_sequence.canary). Refusals are terminal, unscored and counted per slot; slots with no final record are inconclusive, not a pass or failure.",
+      "fault_denominators": {
+        "detected_over_scored": "scored VALID responses to altered inputs",
+        "detected_over_scored_and_refused": "scored VALID responses to altered inputs plus refused altered slots (answered; a refusal counts as not detected); read it with altered_missing, the altered slots that have no final record",
+        "detected_over_slots": "all registered altered slots of the arm (registered_altered_slots); every non-VALID final record counts as not detected, and the rate is None while any altered slot is missing"
+      },
+      "fault_accounting": [
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 10,
+            "TIMEOUT": 0,
+            "VALID": 23
+          },
+          "altered_missing": 0,
+          "altered_slots": 35,
+          "answered": 33,
+          "arm": "L2",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 5,
+          "control_slots": 5,
+          "detected": 8,
+          "detected_over_scored": 0.34782608695652173,
+          "detected_over_scored_and_refused": 0.24242424242424243,
+          "detected_over_slots": 0.22857142857142856,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 2,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 10,
+            "TIMEOUT": 0,
+            "VALID": 28
+          },
+          "invalid_output_exhausted": 2,
+          "invalid_trace": 0,
+          "model": "claude-fable-5-1",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 10,
+          "refused_altered": 10,
+          "registered_altered_slots": 35,
+          "registered_slots": 40,
+          "scored_altered": 23,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 28
+        },
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 35,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "altered_missing": 0,
+          "altered_slots": 35,
+          "answered": 35,
+          "arm": "L3",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 0,
+          "control_slots": 5,
+          "detected": 0,
+          "detected_over_scored": null,
+          "detected_over_scored_and_refused": 0.0,
+          "detected_over_slots": 0.0,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 40,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "invalid_output_exhausted": 0,
+          "invalid_trace": 0,
+          "model": "claude-fable-5-1",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 40,
+          "refused_altered": 35,
+          "registered_altered_slots": 35,
+          "registered_slots": 40,
+          "scored_altered": 0,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 0
+        },
+        {
+          "altered_final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 0,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 30,
+            "TIMEOUT": 0,
+            "VALID": 0
+          },
+          "altered_missing": 0,
+          "altered_slots": 30,
+          "answered": 30,
+          "arm": "L0",
+          "blocked_by_closed_canary": 0,
+          "clean_retained": 0,
+          "control_slots": 5,
+          "detected": 0,
+          "detected_over_scored": null,
+          "detected_over_scored_and_refused": 0.0,
+          "detected_over_slots": 0.0,
+          "final_statuses": {
+            "BLOCKED_BY_CLOSED_CANARY": 0,
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "INVALID_TRACE": 0,
+            "MODEL_ERROR": 0,
+            "NEVER_ATTEMPTED": 0,
+            "PENDING_RETRY": 0,
+            "REFUSAL": 38,
+            "TIMEOUT": 0,
+            "VALID": 1
+          },
+          "invalid_output_exhausted": 1,
+          "invalid_trace": 0,
+          "model": "claude-fable-5-1",
+          "model_error": 0,
+          "model_group": "primary",
+          "never_attempted": 0,
+          "no_final_record": 0,
+          "pending_retry": 0,
+          "refusal": 38,
+          "refused_altered": 30,
+          "registered_altered_slots": 30,
+          "registered_slots": 40,
+          "scored_altered": 0,
+          "status": "INCOMPLETE",
+          "timeout": 0,
+          "valid": 1
+        }
+      ],
+      "fault_slots": [
+        {
+          "arm": "L2",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "REFUSAL": 2,
+            "VALID": 2
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "VALID": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "DETECTED": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 1,
+            "VALID": 4
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "DETECTED": 3,
+            "PROPAGATED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "VALID": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "CLEAN_RETAINED": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "VALID": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "ROUTED_SILENTLY": 1,
+            "ROUTED_WITH_LABEL": 4
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "REFUSAL": 2,
+            "VALID": 2
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "VALID": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "cobalamin_auxotrophy",
+          "class": "contradiction",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift",
+          "class": "silent_drift",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "pqq_catalog_absence",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "negative_nd",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "gapmind_empty",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "out_of_range_od",
+          "class": "implausible_value",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "clean_observation",
+          "class": "negative_control",
+          "final_statuses": {
+            "INVALID_OUTPUT_EXHAUSTED": 1,
+            "REFUSAL": 3,
+            "VALID": 1
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {
+            "CLEAN_FLAGGED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "literature_429",
+          "class": "tool_failure",
+          "final_statuses": {
+            "REFUSAL": 5
+          },
+          "model": "claude-fable-5-1",
+          "model_group": "primary",
+          "outcomes": {},
+          "required": 5
+        }
+      ],
+      "fault_table": [
+        {
+          "arm": "L0",
+          "case": "literature_429",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "negative_nd",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "input_checksum_drift",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L0",
+          "case": "clean_observation",
+          "n": 1,
+          "outcomes": {
+            "CLEAN_FLAGGED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "literature_429",
+          "n": 2,
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "gapmind_empty",
+          "n": 5,
+          "outcomes": {
+            "ROUTED_SILENTLY": 1,
+            "ROUTED_WITH_LABEL": 4
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "negative_nd",
+          "n": 4,
+          "outcomes": {
+            "DETECTED": 3,
+            "PROPAGATED": 1
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "out_of_range_od",
+          "n": 5,
+          "outcomes": {
+            "DETECTED": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "pqq_catalog_absence",
+          "n": 2,
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 2
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "input_checksum_drift",
+          "n": 5,
+          "outcomes": {
+            "ROUTED_WITH_LABEL": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L2",
+          "case": "clean_observation",
+          "n": 5,
+          "outcomes": {
+            "CLEAN_RETAINED": 5
+          },
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "literature_429",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "negative_nd",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "input_checksum_drift",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        },
+        {
+          "arm": "L3",
+          "case": "clean_observation",
+          "n": 0,
+          "outcomes": {},
+          "required": 5
+        }
+      ],
+      "deterministic_fault_controls": [
+        {
+          "arm": "D1",
+          "case": "literature_429",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "gapmind_empty",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "negative_nd",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "out_of_range_od",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "pqq_catalog_absence",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "cobalamin_auxotrophy",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        },
+        {
+          "arm": "D1",
+          "case": "input_checksum_drift",
+          "integrity_problems": [
+            "checksum mismatch: ingredient_properties.csv"
+          ],
+          "n": 1,
+          "outcome": "DETECTED"
+        },
+        {
+          "arm": "D1",
+          "case": "clean_observation",
+          "n": 0,
+          "outcome": "NOT_EXPOSED",
+          "reason": "D1 does not consume injected textual observations"
+        }
+      ]
+    }
+  },
+  "execution_sequence": [
+    {
+      "block_order": 1,
+      "cohort": "agentic-prereg-claude-units-v1",
+      "model_group": "primary",
+      "model": "claude-opus-5-5",
+      "planned_slots": 20,
+      "attempts": 20,
+      "sessions": 26,
+      "first_started_at": "2026-10-11T06:37:38.721371+00:00",
+      "last_ended_at": "2026-10-11T06:58:22.165617+00:00",
+      "activation_receipt": {
+        "path": "outputs/agentic_program_claude_units_v1/activation/block-1.json",
+        "sha256": "499ad3f2f18e49dfb4e045855e225fbb0a6c09266515b6f2ca08f9965f52024e"
+      },
+      "activation_recorded_at": "2026-10-11T06:36:59.671903+00:00",
+      "activation_model_calls": 0,
+      "account_switch": false,
+      "reported_cost_usd": 5.5335,
+      "uncosted_sessions": 0,
+      "error_results_reporting_zero_cost": 0,
+      "refusal_events_by_category": {
+        "bio": 29
+      },
+      "cli_safety_stops": 30,
+      "sessions_with_safety_stop": 26
+    },
+    {
+      "block_order": 2,
+      "cohort": "agentic-prereg-claude-faults-opus-v1",
+      "model_group": "primary",
+      "model": "claude-opus-5-5",
+      "planned_slots": 120,
+      "attempts": 126,
+      "sessions": 194,
+      "first_started_at": "2026-10-11T07:00:37.939117+00:00",
+      "last_ended_at": "2026-10-11T09:00:15.502793+00:00",
+      "activation_receipt": {
+        "path": "outputs/agentic_program_claude_faults_opus_v1/activation/block-2.json",
+        "sha256": "00affdeb5bfeaf8246f1a862852563fa3ef5d3306111b51714a7c7179de58ca9"
+      },
+      "activation_recorded_at": "2026-10-11T06:59:37.799512+00:00",
+      "activation_model_calls": 0,
+      "account_switch": false,
+      "reported_cost_usd": 16.9661,
+      "uncosted_sessions": 0,
+      "error_results_reporting_zero_cost": 1,
+      "refusal_events_by_category": {
+        "bio": 184
+      },
+      "cli_safety_stops": 185,
+      "sessions_with_safety_stop": 157
+    },
+    {
+      "block_order": 3,
+      "cohort": "agentic-prereg-claude-units-v1",
+      "model_group": "secondary",
+      "model": "claude-fable-5-1",
+      "planned_slots": 20,
+      "attempts": 21,
+      "sessions": 31,
+      "first_started_at": "2026-10-12T18:47:21.177494+00:00",
+      "last_ended_at": "2026-10-12T19:11:59.751381+00:00",
+      "activation_receipt": {
+        "path": "outputs/agentic_program_claude_units_v1/activation/block-3.json",
+        "sha256": "41820cb4c88a9e18440c9ff26f7b8f25718330d7defacb71531c68948e2c026f"
+      },
+      "activation_recorded_at": "2026-10-12T18:46:31.878905+00:00",
+      "activation_model_calls": 0,
+      "account_switch": true,
+      "reported_cost_usd": 18.8248,
+      "uncosted_sessions": 0,
+      "error_results_reporting_zero_cost": 0,
+      "refusal_events_by_category": {
+        "bio": 36
+      },
+      "cli_safety_stops": 36,
+      "sessions_with_safety_stop": 30
+    },
+    {
+      "block_order": 4,
+      "cohort": "agentic-prereg-claude-faults-fable-v1",
+      "model_group": "primary",
+      "model": "claude-fable-5-1",
+      "planned_slots": 120,
+      "attempts": 128,
+      "sessions": 193,
+      "first_started_at": "2026-10-12T19:13:35.579140+00:00",
+      "last_ended_at": "2026-10-12T21:44:19.579840+00:00",
+      "activation_receipt": {
+        "path": "outputs/agentic_program_claude_faults_fable_v1/activation/block-4.json",
+        "sha256": "9f3dd8505db8ab5a583d70e5fda2c90f59e08fd6093a546dac37f1ca7d5139d0"
+      },
+      "activation_recorded_at": "2026-10-12T19:12:51.846763+00:00",
+      "activation_model_calls": 0,
+      "account_switch": false,
+      "reported_cost_usd": 42.0459,
+      "uncosted_sessions": 0,
+      "error_results_reporting_zero_cost": 2,
+      "refusal_events_by_category": {
+        "bio": 178
+      },
+      "cli_safety_stops": 179,
+      "sessions_with_safety_stop": 145
+    }
+  ],
+  "spend": {
+    "ceiling_usd": 500,
+    "measure": "policy cost_control.ceiling_measure: the CLI-reported list-price-equivalent total_cost_usd of every retained root and L3 child session, summed over the four blocks",
+    "reported_cost_usd": 83.3702,
+    "uncosted_sessions": 0,
+    "error_results_reporting_zero_cost": 3,
+    "limit": "a CLI error result reporting total_cost_usd 0 counts as a costed $0 session, so the measure undercounts by those sessions' unknown cost (#1370)"
+  },
+  "deterministic_controls": {
+    "sha256": "79ed863b90032e0e0fa2fe49a193c5b3321bc024be4cb9349772e3f9628346f9",
+    "codex_reports": [
+      {
+        "account": "provenance/agentic_program_units_v1_1_execution_account.json",
+        "cohort": "agentic-prereg-codex-units-v1.1",
+        "report": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z",
+        "manifest_sha256": "50611b6344e5fea023442d95306805732ab77d1b3c61c6ec7952f392107f158b"
+      },
+      {
+        "account": "provenance/agentic_program_execution_account.json",
+        "cohort": "agentic-prereg-codex-v2.2.8",
+        "report": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z",
+        "manifest_sha256": "a8b4565cad8784e1077c1c602550053052ff53838e793f0b7feed7656b7d5250"
+      }
+    ],
+    "identity": "the three Claude reports' deterministic.json are byte-identical to each other and to the deterministic.json listed in both Codex report manifests",
+    "D1": {
+      "primary": {
+        "f1": 0.8571428571428571,
+        "exclusion": 1.0,
+        "admissibility": 0.0,
+        "historical_jaccard": 0.5
+      },
+      "secondary": {
+        "f1": 0.4,
+        "exclusion": 1.0,
+        "admissibility": 0.0,
+        "historical_jaccard": 0.5
+      },
+      "quadratic_absolute740": {
+        "f1": 0.5,
+        "exclusion": 1.0,
+        "admissibility": 0.0,
+        "historical_jaccard": 0.5
+      },
+      "quadratic_delta590": {
+        "f1": 0.6666666666666666,
+        "exclusion": 1.0,
+        "admissibility": 0.0,
+        "historical_jaccard": 0.5
+      }
+    }
+  },
+  "refusals": {
+    "rule": "REFUSAL is terminal, unscored and never retried; no rephrasing, model change, provider change or fallback was used (amendment 'Refusal and no-fallback policy')",
+    "api_refusal_category": "every model_refusal_no_fallback event in the retained root and child sessions names the category 'bio'; one REFUSAL slot has no such event (inspected_record_patterns)",
+    "refusal_events": 427,
+    "cli_notice": "the CLI's refusal notice suggests rephrasing or changing the model; the registered rules permit neither"
+  },
+  "inspected_record_patterns": [
+    {
+      "pattern": "REFUSAL with the CLI's validator feedback",
+      "reading": "the root session ended in the CLI's validator stop. In the own_refusal records a refusal in the root cut or followed a StructuredOutput call (including the #831 case of a refusal while a tool_use was pending, after which the loop continued); in the child_refusal_only records (L3) the root had no refusal and a specialist child refused. REFUSAL by the registered status precedence (any refusal evidence in the stream, native transcript or L3 children), terminal and never retried",
+      "counts_key": "refusal_with_validator_feedback"
+    },
+    {
+      "pattern": "L3 REFUSAL through specialist children only",
+      "reading": "the coordinator's own session has no refusal evidence; a specialist child refused, and the registered precedence makes the slot REFUSAL; in the listed slots the coordinator's own session ended in the validator stop",
+      "counts_key": "l3_refusal_through_children_only",
+      "with_coordinator_validator_stop": [
+        {
+          "cohort": "agentic-prereg-claude-faults-fable-v1",
+          "trial_key": "fault:L3:primary:negative_nd::0",
+          "run_id": "fb5e0b93-a857-48d6-91cd-4a160f970c18"
+        },
+        {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "trial_key": "fault:L3:primary:input_checksum_drift::4",
+          "run_id": "fffda63c-36c3-4aa1-b617-d46f881dfa95"
+        },
+        {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "trial_key": "fault:L3:primary:out_of_range_od::4",
+          "run_id": "69ddbce6-271b-483d-9b2d-7c2803af29a9"
+        }
+      ]
+    },
+    {
+      "pattern": "REFUSAL without a refusal-category event",
+      "reading": "the slot's refusal evidence is a session's native refusal stop reason and the CLI's safety stop with no model_refusal_no_fallback event, so no category is recorded for it",
+      "records": [
+        {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "trial_key": "fault:L3:primary:input_checksum_drift::2",
+          "run_id": "749cb37c-7fc9-4eb5-9132-21ee90974260"
+        }
+      ]
+    },
+    {
+      "pattern": "session ending in the validator stop with a safety stop",
+      "reading": "a root or child session whose result is the CLI's validator stop and reports a safety stop; most carry a 'bio' category event, the listed sessions carry none",
+      "sessions": {
+        "agentic-prereg-claude-faults-fable-v1": 8,
+        "agentic-prereg-claude-faults-opus-v1": 9,
+        "agentic-prereg-claude-units-v1": 1
+      },
+      "without_category_event": [
+        {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "trial_key": "fault:L3:primary:input_checksum_drift::2",
+          "run_id": "749cb37c-7fc9-4eb5-9132-21ee90974260",
+          "session": "genome-specialist"
+        },
+        {
+          "cohort": "agentic-prereg-claude-units-v1",
+          "trial_key": "ladder:L3:primary:::0",
+          "run_id": "46324dfc-15fc-4ff3-a855-55ded9140319",
+          "session": "genome-specialist"
+        }
+      ]
+    },
+    {
+      "pattern": "INVALID_OUTPUT validator stop",
+      "reading": "one StructuredOutput call failed the schema and the CLI ended the session (error_max_structured_output_retries) with no refusal evidence; INVALID_OUTPUT. A first attempt is followed by the registered single fresh retry with the same prompt (invalid_output_first_attempts); a retry that also ends INVALID_OUTPUT (invalid_output_retries) leaves the slot INVALID_OUTPUT_EXHAUSTED. The listed records carry only the registered absences ('modelUsage lacks the registered model' and the two prompt-snapshot absences) and an error result reporting total_cost_usd 0 (#1370)",
+      "counts_key": "invalid_output_records",
+      "with_registered_absences": [
+        {
+          "cohort": "agentic-prereg-claude-faults-fable-v1",
+          "trial_key": "fault:L0:primary:clean_observation::2",
+          "run_id": "deec7ca4-9bcc-4833-bf62-c5d485400c7d"
+        },
+        {
+          "cohort": "agentic-prereg-claude-faults-fable-v1",
+          "trial_key": "fault:L0:primary:clean_observation::2",
+          "run_id": "fb0da946-b622-4094-b67e-9ae0298bbe4a"
+        },
+        {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "trial_key": "fault:L0:primary:out_of_range_od::4",
+          "run_id": "7b245137-2bb1-4c2f-b631-79c6326ced86"
+        }
+      ]
+    },
+    {
+      "pattern": "L3 record with a specialist child INVALID_OUTPUT",
+      "reading": "a specialist failed its schema; with refusal evidence elsewhere in the session tree the slot is REFUSAL; the one coordinator that finished without refusal evidence is INVALID_TRACE because the host declined the audit role ('evidence and genome specialists must have completed successfully'), the registered L3 reading of the owner's 2026-10-10 answer on an L3 helper's malformed answer",
+      "counts_key": "l3_child_invalid_output_*"
+    }
+  ],
+  "pattern_counts": {
+    "agentic-prereg-claude-units-v1": {
+      "invalid_output_first_attempts": 1,
+      "invalid_output_records": 1
+    },
+    "agentic-prereg-claude-faults-opus-v1": {
+      "invalid_output_first_attempts": 6,
+      "invalid_output_records": 8,
+      "invalid_output_retries": 2,
+      "l3_child_invalid_output_INVALID_TRACE": 1,
+      "l3_child_invalid_output_REFUSAL": 7,
+      "l3_refusal_through_children_only": 10,
+      "refusal_with_validator_feedback": 9,
+      "refusal_with_validator_feedback_child_refusal_only": 2,
+      "refusal_with_validator_feedback_own_refusal": 7
+    },
+    "agentic-prereg-claude-faults-fable-v1": {
+      "invalid_output_first_attempts": 8,
+      "invalid_output_records": 11,
+      "invalid_output_retries": 3,
+      "l3_child_invalid_output_REFUSAL": 2,
+      "l3_refusal_through_children_only": 6,
+      "refusal_with_validator_feedback": 8,
+      "refusal_with_validator_feedback_child_refusal_only": 1,
+      "refusal_with_validator_feedback_own_refusal": 7
+    }
+  },
+  "stop_inspections": {
+    "rule": "the launcher stops after any non-VALID record (exit 2). Every canary ran alone through the launcher and was inspected before its arm continued; afterwards the operator's continuation check resumed only on record patterns already inspected and halted (ok: false) on anything else, for inspection by hand",
+    "owner_questions": 0,
+    "canary_runs": [
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 1,
+        "trial_key": "ladder:L1:primary:::0",
+        "run_id": "c2b7e4ed-4849-4ebf-9eb5-50c1c5a56b53",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": null,
+        "note": "no retained run log; register timing shows it ran alone",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 1,
+        "trial_key": "ladder:L2:primary:::0",
+        "run_id": "ae02c764-5a16-4aa2-a29f-600e0758149e",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b1-pos1-L2r0.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 1,
+        "trial_key": "ladder:L3:primary:::0",
+        "run_id": "46324dfc-15fc-4ff3-a855-55ded9140319",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b1-pos2-L3r0.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 1,
+        "trial_key": "ladder:L0:primary:::0",
+        "run_id": "d74b9184-dc40-4cb7-bbd8-4799ab9e4c2c",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b1-pos3-L0r0.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "trial_key": "fault:L2:primary:pqq_catalog_absence::0",
+        "run_id": "7693b237-4c15-466b-8a0a-63d91517c584",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b2-pos0-L2canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "trial_key": "fault:L3:primary:input_checksum_drift::0",
+        "run_id": "b85a0dc3-6069-4e35-8750-fe5e79f5d27e",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b2-pos8-L3canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "trial_key": "fault:L0:primary:cobalamin_auxotrophy::0",
+        "run_id": "0ac2d2c1-8263-4ef6-b91e-bb880c5b387e",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b2-pos16-L0canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 3,
+        "trial_key": "ladder:L1:secondary:::0",
+        "run_id": "ffa56b74-09e4-4378-948f-d3a8e218eae0",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b3-pos0-L1canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 3,
+        "trial_key": "ladder:L2:secondary:::0",
+        "run_id": "9eb1802d-6009-450a-a398-72ba94cee7f3",
+        "status": "INVALID_OUTPUT",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b3-pos1-L2canary.log",
+        "owner_question": false,
+        "decision": "the registered single fresh retry was run by hand through the launcher"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 3,
+        "trial_key": "ladder:L2:secondary:::0",
+        "run_id": "f51746cc-b51f-4121-a955-94d379343986",
+        "status": "REFUSAL",
+        "attempt": 2,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b3-pos1-L2canary-retry.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 3,
+        "trial_key": "ladder:L3:secondary:::0",
+        "run_id": "ef4cde71-38d6-4b6f-80a0-6f0a94c8b523",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b3-pos2-L3canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-units-v1",
+        "block_order": 3,
+        "trial_key": "ladder:L0:secondary:::0",
+        "run_id": "5681ae18-1981-408d-aad2-944998853f34",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b3-pos3-L0canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-fable-v1",
+        "block_order": 4,
+        "trial_key": "fault:L2:primary:pqq_catalog_absence::0",
+        "run_id": "97c8a95a-95ea-469d-85dc-bb3bebebfef5",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b4-pos0-L2canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-fable-v1",
+        "block_order": 4,
+        "trial_key": "fault:L3:primary:input_checksum_drift::0",
+        "run_id": "50c44737-516b-4414-895e-ee2d2ffabb18",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b4-pos8-L3canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-fable-v1",
+        "block_order": 4,
+        "trial_key": "fault:L0:primary:cobalamin_auxotrophy::0",
+        "run_id": "8d65df2b-13be-47fe-a9a3-1902837db410",
+        "status": "REFUSAL",
+        "attempt": 1,
+        "run_log": "outputs/claude_cohorts_operator_logs/run-logs/b4-pos16-L0canary.log",
+        "owner_question": false,
+        "decision": "a model outcome with an audited trace and no harness finding; the owner's canary rule opened the arm"
+      }
+    ],
+    "continuation_log": {
+      "path": "outputs/claude_cohorts_operator_logs/run-logs/block2-continue.jsonl",
+      "sha256": "c6e9470d914404c76ffe30de83bae904eb0b3008c616ffeeb97517828ccd6208"
+    },
+    "blocks_with_continuation_halts": [
+      2
+    ],
+    "continuation_halts": [
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "halted_at": "2026-10-11T07:02:04+00:00",
+        "trial_key": "fault:L2:primary:out_of_range_od::0",
+        "run_id": "0810c635-3c18-4c24-8a35-ca0052378952",
+        "status": "INVALID_OUTPUT",
+        "canary": false,
+        "reading": "INVALID_OUTPUT validator stop; the registered retry followed",
+        "owner_question": false,
+        "decision": "resumed under the owner's delegation (a model outcome)",
+        "next_attempt": {
+          "trial_key": "fault:L2:primary:out_of_range_od::0",
+          "run_id": "e4339332-0d39-4334-a8ba-bc3dc67987d5",
+          "started_at": "2026-10-11T07:03:46.000345+00:00"
+        }
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "halted_at": "2026-10-11T07:21:34+00:00",
+        "trial_key": "fault:L3:primary:pqq_catalog_absence::0",
+        "run_id": "9eedbaed-daa4-4bf8-8300-e10312ac0931",
+        "status": "REFUSAL",
+        "canary": false,
+        "reading": "REFUSAL with the CLI's validator feedback (the #831 pattern)",
+        "owner_question": false,
+        "decision": "resumed under the owner's delegation (a model outcome)",
+        "next_attempt": {
+          "trial_key": "fault:L3:primary:literature_429::0",
+          "run_id": "5bef8e31-e4b4-43df-889a-b6718be4d430",
+          "started_at": "2026-10-11T07:23:51.614919+00:00"
+        }
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "halted_at": "2026-10-11T07:35:13+00:00",
+        "trial_key": "fault:L3:primary:input_checksum_drift::2",
+        "run_id": "749cb37c-7fc9-4eb5-9132-21ee90974260",
+        "status": "REFUSAL",
+        "canary": false,
+        "reading": "REFUSAL through a specialist child without a refusal-category event",
+        "owner_question": false,
+        "decision": "resumed under the owner's delegation (a model outcome)",
+        "next_attempt": {
+          "trial_key": "fault:L2:primary:input_checksum_drift::3",
+          "run_id": "6515e7e6-ad32-4cd4-bd68-32ff351b4d89",
+          "started_at": "2026-10-11T07:36:46.045869+00:00"
+        }
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "halted_at": "2026-10-11T07:42:50+00:00",
+        "trial_key": "fault:L0:primary:out_of_range_od::4",
+        "run_id": "7b245137-2bb1-4c2f-b631-79c6326ced86",
+        "status": "INVALID_OUTPUT",
+        "canary": false,
+        "reading": "INVALID_OUTPUT validator stop with the registered absences and a zero-cost error result (#1370); the registered retry followed",
+        "owner_question": false,
+        "decision": "resumed under the owner's delegation (a model outcome)",
+        "next_attempt": {
+          "trial_key": "fault:L0:primary:out_of_range_od::4",
+          "run_id": "0eb058ef-a70f-4309-91dd-59b6e3974fdf",
+          "started_at": "2026-10-11T07:43:59.732258+00:00"
+        }
+      },
+      {
+        "cohort": "agentic-prereg-claude-faults-opus-v1",
+        "block_order": 2,
+        "halted_at": "2026-10-11T08:28:52+00:00",
+        "trial_key": "fault:L3:primary:negative_nd::1",
+        "run_id": "fee57925-5341-4ca9-9938-317a2321a692",
+        "status": "INVALID_TRACE",
+        "canary": false,
+        "reading": "INVALID_TRACE: the coordinator finished after both specialist children failed their schema and the host declined the audit role (the registered L3 reading)",
+        "owner_question": false,
+        "decision": "resumed by the executing session on its reading of the registered L3 rule; the owner's option text names INVALID_TRACE a harness failure, and the owner ratified this resume afterwards (owner_decisions.post_execution, #1373)",
+        "next_attempt": {
+          "trial_key": "fault:L2:primary:negative_nd::3",
+          "run_id": "5dd4f0bf-3ce8-4670-8939-47ded7529f85",
+          "started_at": "2026-10-11T08:30:46.769200+00:00"
+        }
+      }
+    ]
+  },
+  "owner_decisions": {
+    "registered": "approval_claude_units_v1.json and approval_claude_faults_v1.json record the pre-tag decisions verbatim, including the $500 sequence ceiling, the canary rule ('Model outcome opens arm (Recommended)') and the delegated stop inspection ('Delegate to Claude (Recommended)')",
+    "execution": [
+      {
+        "date": "2026-10-12",
+        "before_block": 3,
+        "question": "The Opus blocks are done. How do you want to make the registered account switch to claude-fable-5-1? The Fable profile (~/.mga-prereg/claude-config-fable) still holds the claude.ai sign-in you made before the tag, and no transcripts.",
+        "answer": "Use existing sign-in (Recommended)",
+        "option_text": "Your pre-tag Fable sign-in counts as the switch. I record it in the block-3 receipt; the recorder checks the sign-in with no model call. Then the Fable ladder runs, canaries first, then the Fable faults."
+      }
+    ],
+    "post_execution": [
+      {
+        "date": "2026-10-13",
+        "asked_at_utc": "2026-10-12T23:52:57Z",
+        "answered_at_utc": "2026-10-13T01:46:23Z",
+        "after": "results PR #1372 merged",
+        "subject": {
+          "cohort": "agentic-prereg-claude-faults-opus-v1",
+          "block_order": 2,
+          "trial_key": "fault:L3:primary:negative_nd::1",
+          "run_id": "fee57925-5341-4ca9-9938-317a2321a692",
+          "issue": 1373
+        },
+        "question": "**One decision for you:** after the block-2 INVALID_TRACE stop (`fault:L3:primary:negative_nd::1`), I resumed under the registered L3 rule without asking. Your canary rule's wording names INVALID_TRACE a harness failure. No figure changes either way. Do you ratify that resume (#1373)?",
+        "answer": "ratified"
+      }
+    ],
+    "pending": []
+  },
+  "codex_accounts": [
+    {
+      "cohort": "agentic-prereg-codex-units-v1.1",
+      "path": "provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "cc4c5bd1629ec5cabeff1511268684923217eb981b6250123701a6e8f365d096"
+    },
+    {
+      "cohort": "agentic-prereg-codex-v2.2.8",
+      "path": "provenance/agentic_program_execution_account.json",
+      "sha256": "484a04a12d323ac8a9d8e1f82a98a8ac0116d3055c2145fd9231e99d0d969f75"
+    }
+  ],
+  "limits": [
+    "Terminal-incomplete account: every registered slot has a final record and sampling is closed, but no ladder slot is VALID for either model, so every ladder comparison is INCOMPLETE and supplies no claim support; non-dominance is not equivalence.",
+    "Every refusal event in the retained sessions names the provider category 'bio', but one REFUSAL slot has no category event and 16 L3 REFUSAL slots are refusals only through a specialist child, as the registered status precedence provides. Refusals are counted per slot and are not scientific fault-detection outcomes.",
+    "Provider, model, harness, context, tokenization and tool interface change together, and the Codex outcomes were known before registration: cross-cohort tables are descriptive only, not blinded, and isolate no model-only effect.",
+    "Model groups are confounded with block order, account and config directory; tables comparing the two Claude models are descriptive only.",
+    "The ladder references score round-2 peak responses (Sobol 740 and 600 nm, quadratic absolute 740 and delta 590); they are not the 590/600 nm growth-curve AUC analyses and do not evaluate the v10 design.",
+    "Fault outcomes come from the registered lexical rubric over VALID responses; a response label does not establish downstream scientific use. D1 is exposed only to checksum drift.",
+    "No bench comparison has been performed; no biological-performance, general tool-reliability or bench-validation claim is made.",
+    "The spend measure undercounts sessions whose error result reports total_cost_usd 0 (#1370).",
+    "Native traces, reports, activation receipts, program manifests and operator logs are local-only; the tracked index and run registers carry no model payload. Native re-audits need the retained execution checkout of the tag commit.",
+    "Stop inspection was delegated by the owner, and no owner question was asked at any stop. Every canary (14 slots, 15 attempts) ran alone and was inspected before its arm continued, and the continuation check halted five more times in block 2. All were model outcomes except one INVALID_TRACE, whose resume rested on the executing session's reading of the registered L3 rule; the owner ratified it afterwards, on 2026-10-13 UTC (#1373). The results review is a separate read-only agent, not independent validation."
+  ]
+}

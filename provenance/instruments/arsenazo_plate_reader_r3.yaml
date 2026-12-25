@@ -1,0 +1,45 @@
+# Instrument record (#254, #2095). Schema: src/microgrowagents/schema/instrument_assay.yaml
+instrument_id: agent:arsenazo_plate_reader_r3
+name: Reader of the round-3 deep-well and arsenazo assay plates (device not named by any answer)
+identity_status: UNRESOLVED
+plate_format: aliquots of the round-3 96 deep-well culture plates, sampled at ~3, ~7 and ~22 h
+culture_regime: UNKNOWN
+channels:
+  - wavelength_nm: 600
+    quantity: cell_density
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      Deep-well OD600 (mod:r3_deepwell_od600): 150 uL aliquots read at 600 nm,
+      per the deep-well workbooks and the operator's README.
+  - wavelength_nm: 650
+    quantity: nd_remaining
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      Round-3 (dbtl2) arsenazo read after sample processing and adding dye
+      (07142026 DBTL3_Arsenazo_650nm.xlsx; mod:r3_nd_650). Calibrated against
+      row-B standards.
+constraints:
+  - >-
+    Split from agent:arsenazo_plate_reader on 2026-12-12 (#2095). The
+    operator's answers of 2026-12-10 and 2026-12-11 name a BioTek Synergy H4
+    for the arsenazo reads of rounds 1 and 2; they do not cover round 3. An
+    identity status belongs to a whole record, so round 3's reads could not
+    stay on the record those answers attest.
+  - >-
+    One record carries both preparations because they are sampled from one
+    source culture, the deep-well plate; it does not assert that one device
+    read both. If an answer names the device of one preparation, it
+    does not name the other's (#2105).
+  - >-
+    The round-3 analysis script labels the round-3 arsenazo instrument
+    "Spectramax_M2_arsenazo_plate_reader" (scripts/analyze_round3_art_guided.py,
+    added with #1381). No answer or delivered file traced so far gives that
+    label a source, so it is a lead, not an identity.
+  - >-
+    The culture regime of the deep-well plates is not stated in the records
+    (UNKNOWN), unlike round 2's shaken sibling set.
+provenance_note: >-
+  Wavelengths from the round-3 workbooks and the operator's README (see the
+  two modalities). Device identity open and tracked in #2100: the round-3 gap
+  list carries gap:missing_instrument_detail, but that gap's text covers
+  rounds 1 and 2 only.

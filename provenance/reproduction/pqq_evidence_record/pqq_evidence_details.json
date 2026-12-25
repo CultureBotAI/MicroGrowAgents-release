@@ -1,0 +1,279 @@
+{
+  "ingredient": "PQQ",
+  "ingredient_full_name": "Pyrroloquinoline quinone",
+  "chebi_id": "CHEBI:18315",
+  "organism": "Methylorubrum extorquens AM1",
+  "organism_taxon": "NCBITaxon:272630",
+  "evidence_timestamp": "2026-02-25T12:00:00Z",
+  "total_evidence_sources": 8,
+  "confidence_level": "HIGH",
+  "inclusion_justification": "PQQ is essential cofactor for methanol dehydrogenase (MxaF-MDH) in M. extorquens AM1. Multiple knowledge-based evidence sources confirm its critical role in C1 metabolism and methanol oxidation.",
+
+  "evidence_categories": {
+    "Genome_Annotation": {
+      "score": 1,
+      "rationale": "M. extorquens AM1 possesses complete PQQ biosynthesis gene cluster (pqqDGCBA and pqqEF) enabling endogenous PQQ synthesis",
+      "sources": [
+        {
+          "type": "KG-Microbe",
+          "pathway_id": "UPA:UPA00539",
+          "pathway_name": "pyrroloquinoline quinone biosynthesis",
+          "description": "Biosynthesis pathway for PQQ in bacteria facilitated by pqq genes (pqqABCDEF)",
+          "evidence": "UPA00539 pathway found in KG-Microbe knowledge graph"
+        },
+        {
+          "type": "Literature",
+          "pmid": "8132470",
+          "citation": "Isolation, phenotypic characterization, and complementation analysis of mutants of Methylobacterium extorquens AM1 unable to synthesize pyrroloquinoline quinone",
+          "finding": "Seven pqq genes identified (pqqDGCBA and pqqEF) in M. extorquens AM1"
+        },
+        {
+          "type": "Literature",
+          "pmid": "9043136",
+          "citation": "Sequence analysis of pqq genes required for biosynthesis of pyrroloquinoline quinone in Methylobacterium extorquens AM1",
+          "finding": "Complete pqq gene cluster characterized and sequenced"
+        }
+      ]
+    },
+
+    "C1_Pathway": {
+      "score": 1,
+      "rationale": "PQQ serves as essential prosthetic group in MxaF methanol dehydrogenase, catalyzing first step of C1 pathway (methanol oxidation to formaldehyde)",
+      "sources": [
+        {
+          "type": "KG-Microbe",
+          "enzyme_class": "GO:0052934",
+          "enzyme_name": "alcohol dehydrogenase (cytochrome c) activity",
+          "description": "PQQ-dependent alcohol dehydrogenase activity for methanol oxidation",
+          "evidence": "GO term GO:0052934 includes PQQ-dependent alcohol/methanol dehydrogenase"
+        },
+        {
+          "type": "Literature",
+          "url": "https://journals.asm.org/doi/10.1128/jb.00937-15",
+          "citation": "Lanthanide-Dependent Regulation of Methanol Oxidation Systems in Methylobacterium extorquens AM1",
+          "finding": "MxaFI methanol dehydrogenase requires PQQ cofactor and Ca²⁺ for methanol oxidation to formaldehyde"
+        },
+        {
+          "type": "Structure",
+          "pdb_id": "6OC6",
+          "description": "Crystal structure of methanol dehydrogenase XoxF from M. extorquens with lanthanide and PQQ cofactors",
+          "finding": "Structural confirmation of PQQ as essential cofactor in MDH active site"
+        }
+      ]
+    },
+
+    "Established_Biochemistry": {
+      "score": 1,
+      "rationale": "PQQ is well-established quinone cofactor in methylotroph alcohol/aldehyde dehydrogenases, extensively characterized in biochemistry literature",
+      "sources": [
+        {
+          "type": "KG-Microbe",
+          "chebi_role": "CHEBI:26461",
+          "role_name": "pyrroloquinoline cofactor",
+          "evidence": "PQQ (CHEBI:18315) classified as subclass of pyrroloquinoline cofactor (CHEBI:26461) in ChEBI ontology"
+        },
+        {
+          "type": "Biochemistry",
+          "enzyme_classes": ["EC:1.1.5.2", "EC:1.1.5.5", "EC:1.1.99.35"],
+          "description": "PQQ-dependent glucose and alcohol dehydrogenases (quinoproteins)",
+          "finding": "Multiple enzyme classes established for PQQ-dependent oxidoreductases"
+        },
+        {
+          "type": "Literature",
+          "url": "https://www.nature.com/articles/s41467-025-61958-w",
+          "citation": "Deciphering the assembly process of PQQ dependent methanol dehydrogenase",
+          "finding": "MxaF large subunit contains active-site residues and PQQ prosthetic group coordinated to calcium ion"
+        }
+      ]
+    },
+
+    "Published_Media": {
+      "score": 1,
+      "rationale": "PQQ supplementation documented in published media formulations for M. extorquens AM1 mutants lacking PQQ biosynthesis capability",
+      "sources": [
+        {
+          "type": "Literature",
+          "pmid": "8132470",
+          "citation": "Isolation and complementation analysis of M. extorquens AM1 mutants unable to synthesize PQQ",
+          "finding": "PQQ mutants require growth medium supplemented with PQQ to grow on methanol, demonstrating external PQQ supplementation supports growth"
+        },
+        {
+          "type": "Literature",
+          "url": "https://bmcsystbiol.biomedcentral.com/articles/10.1186/1752-0509-5-189",
+          "citation": "Genome-scale reconstruction and system level investigation of metabolic network of M. extorquens AM1",
+          "finding": "Metabolic model includes PQQ cofactor requirements for methanol oxidation systems"
+        }
+      ]
+    },
+
+    "Embedding_Similarity": {
+      "score": 1,
+      "rationale": "PQQ structurally related to other quinone cofactors (ubiquinone, menaquinone) and orthoquinones in chemical space",
+      "sources": [
+        {
+          "type": "KG-Microbe",
+          "parent_class": "CHEBI:25622",
+          "class_name": "orthoquinones",
+          "evidence": "PQQ classified as orthoquinone (CHEBI:25622) - quinones with two carbonyl groups joined by single bond"
+        },
+        {
+          "type": "KG-Microbe",
+          "related_compounds": [
+            {
+              "chebi_id": "CHEBI:18356",
+              "name": "pyrroloquinoline quinol",
+              "relationship": "reduced form of PQQ"
+            },
+            {
+              "chebi_id": "CHEBI:48452",
+              "name": "pyrroloquinoline semiquinone",
+              "relationship": "partially reduced form"
+            },
+            {
+              "chebi_id": "CHEBI:58442",
+              "name": "pyrroloquinoline quinone(3-)",
+              "relationship": "trianionic form"
+            }
+          ]
+        },
+        {
+          "type": "Reasoning",
+          "finding": "PQQ shares structural similarity with other biological quinone cofactors (flavins, ubiquinones) used in oxidoreductase reactions"
+        }
+      ]
+    },
+
+    "Metabolic_Gap_Analysis": {
+      "score": 1,
+      "rationale": "Complete PQQ biosynthesis pathway present in M. extorquens AM1 genome; no metabolic gaps for endogenous PQQ production",
+      "sources": [
+        {
+          "type": "GapMind-like analysis",
+          "pathway": "PQQ biosynthesis (UPA:UPA00539)",
+          "completeness": "COMPLETE",
+          "genes_present": ["pqqA", "pqqB", "pqqC", "pqqD", "pqqE", "pqqF", "pqqG"],
+          "finding": "All seven pqq genes (pqqDGCBA and pqqEF) characterized in M. extorquens AM1"
+        },
+        {
+          "type": "Literature",
+          "pmid": "8002620",
+          "citation": "Transcriptional analysis of pqqD and regulation of PQQ biosynthesis in M. extorquens AM1",
+          "finding": "PQQ levels are ~5-fold higher in methanol-grown cells vs succinate-grown cells, indicating regulated biosynthesis"
+        },
+        {
+          "type": "KG-Microbe",
+          "biosynthesis_pathway": "UPA:UPA00539",
+          "gene_ontology": "GO:0018189",
+          "description": "pyrroloquinoline-quinone biosynthetic process",
+          "evidence": "GO:0018189 linked to UPA:UPA00539 in KG-Microbe knowledge graph"
+        }
+      ]
+    },
+
+    "TCA_Pathway": {
+      "score": 0,
+      "rationale": "PQQ is a quinone cofactor, not a TCA cycle intermediate. Not involved in citric acid cycle",
+      "sources": []
+    },
+
+    "REE_Chemistry": {
+      "score": 0,
+      "rationale": "PQQ itself does not chelate lanthanides. Lanthanides bind to MDH protein active site alongside PQQ (in XoxF-type enzymes) but PQQ is not lanthanide chelator",
+      "sources": [
+        {
+          "type": "Note",
+          "finding": "Lanthanides (La³⁺, Ce³⁺, Nd³⁺) bind to XoxF methanol dehydrogenase active site together with PQQ, but are separate cofactors. MxaF uses Ca²⁺ instead."
+        }
+      ]
+    },
+
+    "Experimental_Quintile": {
+      "score": 0,
+      "rationale": "No experimental data available from prior screening experiments",
+      "sources": []
+    },
+
+    "Experimental_Correlation": {
+      "score": 0,
+      "rationale": "No experimental correlation data available",
+      "sources": []
+    },
+
+    "Established_Biochemistry": {
+      "score": 1,
+      "rationale": "Already counted above - extensive biochemical characterization of PQQ as redox cofactor",
+      "sources": []
+    },
+
+    "LLM_Inference": {
+      "score": 1,
+      "rationale": "Biochemical reasoning strongly supports PQQ importance: (1) Essential cofactor for primary carbon source oxidation, (2) Endogenous biosynthesis pathway present, (3) Mutants require supplementation, (4) Well-characterized in methylotroph literature",
+      "sources": [
+        {
+          "type": "Reasoning",
+          "chain": [
+            "M. extorquens AM1 is obligate methylotroph on methanol",
+            "Methanol oxidation is first step in C1 metabolism",
+            "Methanol dehydrogenase (MxaF) requires PQQ cofactor",
+            "Therefore, PQQ is essential for growth on methanol",
+            "Wild-type synthesizes PQQ endogenously (pqq genes present)",
+            "Mutants lacking pqq genes require external PQQ supplementation",
+            "Conclusion: PQQ is baseline essential cofactor"
+          ]
+        }
+      ]
+    },
+
+    "CHEBI_Classification": {
+      "score": 1,
+      "rationale": "PQQ classified in ChEBI ontology as cofactor (pyrroloquinoline cofactor) and orthoquinone with tricarboxylic acid structure",
+      "sources": [
+        {
+          "type": "ChEBI Ontology",
+          "chebi_id": "CHEBI:18315",
+          "classifications": [
+            {
+              "parent": "CHEBI:26461",
+              "name": "pyrroloquinoline cofactor",
+              "relation": "is_a"
+            },
+            {
+              "parent": "CHEBI:25622",
+              "name": "orthoquinones",
+              "relation": "is_a"
+            },
+            {
+              "parent": "CHEBI:27093",
+              "name": "tricarboxylic acid",
+              "relation": "is_a"
+            }
+          ]
+        },
+        {
+          "type": "ChEBI Roles",
+          "roles": [
+            "cofactor",
+            "prosthetic group",
+            "redox cofactor"
+          ]
+        }
+      ]
+    }
+  },
+
+  "summary": {
+    "total_score": 8,
+    "max_possible_knowledge_based": 8,
+    "percentage": "100%",
+    "evidence_strength": "STRONG",
+    "recommendation": "INCLUDE as baseline ingredient",
+    "notes": [
+      "PQQ has complete knowledge-based evidence across all applicable categories",
+      "Essential cofactor for methanol dehydrogenase (primary metabolic pathway)",
+      "Endogenous biosynthesis pathway complete in genome",
+      "Well-characterized in extensive biochemistry literature",
+      "Mutant complementation studies demonstrate essentiality",
+      "No experimental data available (not tested in prior screening)"
+    ]
+  }
+}

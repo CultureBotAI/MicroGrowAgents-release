@@ -1,0 +1,50 @@
+gap_id: gap:figure3_generated_from_wrong_design
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-08-04'
+affected_activities:
+- act:r1_design_generation
+description: 'RESOLVED 2026-08-10 (#20/#424, PR #423). The design version behind Figure 3
+  is now evidenced the strong way: scripts/regenerate_v10_scatterplot_matrix.py regenerates the
+  local frozen PNG (sha256 5dcb904f...) BYTE-IDENTICALLY from design_matrix_v10.csv -
+  the input #181 settled as authoritative and tests/test_v10_design_matrix_authority.py pins.
+  Evidence was preserved exactly as this record demanded: the artifact was backed up BEFORE the
+  regeneration canary, and byte-identity is what proved provenance rather than destroying it.
+  REPRODUCIBILITY.md''s row now names that script, its input and its outputs, and the stale v6
+  script is no longer cited anywhere runnable. RESIDUAL, stated not hidden: the link from the
+  local PNG to the PUBLISHED figure file rests on issue #20''s attestation that the manuscript
+  uses this script''s plate-colored output; byte-identity is same-environment (matplotlib 3.10.8,
+  whose version string is embedded in the PNG metadata).
+  ANCHOR CORRECTED 2026-09-10 (#751): this sentence carried a different sha256 and a pixel size
+  until today. Both numbers were invalidated by the same event - the legitimate 2026-09-08 regeneration
+  that #692/#693 prompted - which also staled the anchor in REPRODUCIBILITY.md that #748 was filed
+  about. One regeneration drifted three numbers across two documents; only the REPRODUCIBILITY.md
+  one was noticed, because nothing scanned this store for hashes. It is scanned now. The claim
+  itself never stopped holding: the regeneration is byte-identical, re-verified 2026-09-10 against
+  the current artifact. The pixel dimensions are dropped rather than corrected - the sha256 already
+  establishes that this is the same file, so a second copy of the same fact could only drift again,
+  and it had.
+  ORIGINAL RECORD: Figure 3 is captioned as the v10 MaxPro design, but the script that generates it can only
+  produce a v6 figure. scripts/generate_lhs_scatterplot_matrix.py defines NO argument parser and never
+  reads sys.argv - verified 2026-08-04, zero matches for ''ArgumentParser'' or ''sys.argv'' - while both
+  its input and its output directory are hardcoded to v6 at lines 19-20: INPUT_FILE = data/designs/MP_latinhypercube/plate_designs_v6/complete_formulations_v6.json
+  and OUTPUT_DIR = the same v6 directory. REPRODUCIBILITY.md records the command as carrying ''--design-version
+  v10''. That flag is not rejected; it is SILENTLY IGNORED, so the recorded command exits 0 and emits
+  a v6 figure under a v10 caption. WHY THIS RECORD EXISTS: the failure was already known - it is item
+  S1 in repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md, blocker B3, and a warning in REPRODUCIBILITY.md - but
+  it appeared in NEITHER manifest, so no provenance query, gap count or replay check could see it. A defect
+  recorded only in prose is invisible to every automated check the manifests exist to support.'
+consequence: 'A live main-text display item may show a DIFFERENT DESIGN from the one its caption claims,
+  and the discrepancy is undetectable from the figure: v6 and v10 are both MaxPro scatterplot grids over
+  the same factor names, so a reader cannot tell them apart by eye. The recorded command reproduces the
+  wrong artifact WITHOUT ERROR, which is the failure mode a reproducibility record exists to prevent -
+  worse than a command that breaks, because a broken command is self-announcing. Until Figure 3''s actual
+  provenance is established, the figure cannot be asserted to depict the v10 design.'
+remediation: 'Establish which design the PUBLISHED Figure 3 was generated from before changing anything
+  - regenerating first would destroy the evidence needed to answer that question. Then either give the
+  script a real parser that resolves the design version (and fails on an unknown one), or correct the
+  caption and REPRODUCIBILITY.md to state v6. The silent-ignore class is already gated by src/microgrowagents/analysis/figure_commands.py
+  (FLAGS_IGNORED), which catches this exact command; this record tracks the unresolved provenance of the
+  figure itself, which that gate cannot settle. DONE WHEN: the design version behind the published Figure
+  3 is evidenced, and caption, script and REPRODUCIBILITY.md agree with it.'

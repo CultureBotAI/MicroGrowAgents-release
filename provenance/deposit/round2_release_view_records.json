@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "what": "The records the Round-2 release view leaves out. The public copy of the Round-2 manifest builder is stripped of them (clean_tree.record_stripping in release_scope_2026-11-16.json), and the deposit copy of the Round-2 manifest is made without them (scripts/adhoc/round2_release_view_1805.py). The development repository keeps every record.",
+  "dropped_records": {
+    "ent:r2_art_index": {
+      "decision": "#1670",
+      "decided": "2026-11-19",
+      "reason": "ART's artifact index is not in the release."
+    },
+    "ent:r2_art_model": {
+      "decision": "#1670",
+      "decided": "2026-11-19",
+      "reason": "ART's trained model of the earlier run is not in the release."
+    },
+    "ent:r2_art_recommendations": {
+      "decision": "#1670",
+      "decided": "2026-11-19",
+      "reason": "ART's recommendations are not in the release."
+    },
+    "ent:r2_art_train_metrics": {
+      "decision": "#1670",
+      "decided": "2026-11-19",
+      "reason": "The training-fit metrics of the earlier run are not in the release."
+    },
+    "claim:r2_art_narrowing": {
+      "decision": "#1745",
+      "decided": "2026-11-22",
+      "reason": "A claim about ART's recommendations."
+    },
+    "claim:r2_auc_proxy_caveat": {
+      "decision": "#1745",
+      "decided": "2026-11-22",
+      "reason": "A claim about ART's recommendations."
+    },
+    "claim:r2_no_gain_over_record": {
+      "decision": "#1745",
+      "decided": "2026-11-22",
+      "reason": "A claim about ART's recommendations."
+    },
+    "act:r2_art_run": {
+      "decision": "#1805",
+      "decided": "2026-11-25",
+      "reason": "The earlier ART run. The 590 nm run (act:r2_art_590_run) replaces it as ART's reported result (owner decision of 2026-11-24, #1787); the release drops it and the development record keeps it."
+    },
+    "ent:r2_art_cv_metrics": {
+      "decision": "#1805",
+      "decided": "2026-11-25",
+      "reason": "The cross-validated metrics of the earlier ART run. The file is not in the release."
+    },
+    "gap:r2_art_artifacts_external": {
+      "decision": "#1805",
+      "decided": "2026-11-25",
+      "reason": "A consequence of dropping the earlier run, not a ruling of its own: this closed gap is about the earlier run's files and its only affected activity is that run, so without the run it describes nothing the release holds. A kept record may not be left with an empty reference list (#1754)."
+    }
+  },
+  "kept_art_records": [
+    "agent:art",
+    "act:r2_art_590_run",
+    "ent:r2_art_590_training_table",
+    "ent:r2_art_590_cv_metrics",
+    "gap:r2_art_590_run_not_held",
+    "env:art_external_2026_06"
+  ]
+}

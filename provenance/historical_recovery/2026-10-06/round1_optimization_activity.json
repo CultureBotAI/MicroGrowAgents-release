@@ -1,0 +1,384 @@
+{
+  "created": "2026-10-06T05:39:45.598722+00:00",
+  "scope": "Native backup transcript metadata, exact technical commands, selected structured output facts; no transcript/prose copied",
+  "sessions": [
+    {
+      "path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-MicroGrowAgents-MicroGrowAgents/7a0729b6-6697-4e67-8381-fb251e33c56a.jsonl",
+      "size": 6321095,
+      "sha256": "511b8167a1388be99e9ad9ad8eb0a3dec051685b6edb23cf08d146ca203db92a",
+      "records": [
+        {
+          "line": 105,
+          "line_sha256": "b89386fb9e27550acf98da6c1f3ba3e4fe367606d510ef51c9bb003784cf59ee",
+          "timestamp": "2026-02-15T05:42:33.587Z",
+          "uuid": "b92590b3-bb7a-43b1-bbd3-70edc4c139e2",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_011NjkEFYZnswNBpViqca7u7",
+              "command": "head -10 outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv"
+            }
+          ]
+        },
+        {
+          "line": 106,
+          "line_sha256": "e6535c0c80c0ac05a6af10daab2419be9c4aecf2a7690a10ca501a29c004bb39",
+          "timestamp": "2026-02-15T05:42:35.271Z",
+          "uuid": "51601701-0194-48c1-992d-24531f979b01",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_011NjkEFYZnswNBpViqca7u7",
+              "is_error": false,
+              "text_bytes": 404,
+              "text_sha256": "9b1b4f6ef130eae3670b6b6315ca88116cd32471844bc7ae005e41f4de981dca",
+              "csv": {
+                "rows": 6,
+                "columns": [
+                  "measurement",
+                  "ingredient",
+                  "S1",
+                  "ST"
+                ],
+                "all_zero_S1_ST": false,
+                "exact_current_ent_r1_sobol_sha_match": false,
+                "newline": "LF",
+                "ends_with_lf": false
+              }
+            }
+          ]
+        },
+        {
+          "line": 277,
+          "line_sha256": "66a27e23a4a3e061846d1a82d232b53674bcd83f264d672d83bdcf0f6b97bbd4",
+          "timestamp": "2026-02-15T08:02:01.937Z",
+          "uuid": "569c83ab-1bf1-4d69-bb79-b4c32d714f22",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01X4kHmByU6KSKENDR84ALkY",
+              "command": "uv run python scripts/recommend_v14_design.py outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/ --mode absolute 2>&1"
+            }
+          ]
+        },
+        {
+          "line": 280,
+          "line_sha256": "05d408214409ca5837f79fc23559997c2915fd66440c408a7d5937f9deaf9a9a",
+          "timestamp": "2026-02-15T08:02:04.986Z",
+          "uuid": "f127b18e-8925-424d-99a5-22633b9252d7",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01X4kHmByU6KSKENDR84ALkY",
+              "is_error": false,
+              "text_bytes": 2919,
+              "text_sha256": "ba41fe497645cba0bd32f7580ee69676503f67eea0bbba091bb070412d42ab86",
+              "technical_events": [
+                {
+                  "result_line": 14,
+                  "text": "  \u2713 Loaded bayesian_suggestions: 20 rows"
+                },
+                {
+                  "result_line": 15,
+                  "text": "  \u2713 Loaded sensitivity: 6 rows"
+                },
+                {
+                  "result_line": 48,
+                  "text": "  \u2713 Saved CSV: outputs/recommendations/v14_factor_recommendations.csv"
+                },
+                {
+                  "result_line": 49,
+                  "text": "  \u2713 Saved provenance: outputs/recommendations/v14_generation_provenance.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": 291,
+          "line_sha256": "4b022da4bba1bfffff29f71f7c3d1c83619efd9fc024432c38adeb4cfbe76dc8",
+          "timestamp": "2026-02-15T08:02:30.152Z",
+          "uuid": "de463e7c-ccb5-425b-b84c-f5954997c14c",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01496wELd2qz6s4HpkJKyyXn",
+              "command": "uv run python scripts/recommend_v14_design.py outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/ --mode absolute 2>&1 | tail -30"
+            }
+          ]
+        },
+        {
+          "line": 293,
+          "line_sha256": "c3d590a0ca67991489473dede6ed7750cbdaf0d3e781f107850e14361c188f3a",
+          "timestamp": "2026-02-15T08:02:33.093Z",
+          "uuid": "217545d8-346e-4bf0-97db-9f9327540c18",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01496wELd2qz6s4HpkJKyyXn",
+              "is_error": false,
+              "text_bytes": 1067,
+              "text_sha256": "34e36a168b0c9c0707a21db6ac732e27fb5ed81965456907bd9f82df48bdaf30",
+              "technical_events": [
+                {
+                  "result_line": 15,
+                  "text": "  \u2713 Saved CSV: outputs/recommendations/v14_factor_recommendations.csv"
+                },
+                {
+                  "result_line": 16,
+                  "text": "  \u2713 Saved provenance: outputs/recommendations/v14_generation_provenance.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": 302,
+          "line_sha256": "41ea23ff43cddc80c67968e10d0a009f3259f8a06c80fa39ac68fccc34c3ea3e",
+          "timestamp": "2026-02-15T08:02:56.069Z",
+          "uuid": "386e609f-f9c5-4f5c-b353-9b10074e2151",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01C56p1SFtrDDwtVAVmjzmcT",
+              "command": "uv run python scripts/recommend_v14_design.py outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/ --mode absolute 2>&1 | grep -A 5 \"Validating\""
+            }
+          ]
+        },
+        {
+          "line": 305,
+          "line_sha256": "87118c6d51ae828630fdbef129848708e906d255360426aa605ba9d737111df7",
+          "timestamp": "2026-02-15T08:02:59.165Z",
+          "uuid": "d719eaae-f025-403f-8b21-238be02c16c9",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01C56p1SFtrDDwtVAVmjzmcT",
+              "is_error": false,
+              "text_bytes": 285,
+              "text_sha256": "e269729c56f9ba427df561273b995d393253685d024bc6da409e6508ce55acd7",
+              "technical_events": [
+                {
+                  "result_line": 6,
+                  "text": "  \u2713 Saved CSV: outputs/recommendations/v14_factor_recommendations.csv"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": 314,
+          "line_sha256": "51450c2a915b3e0b2453feed72958ecfb38216e8df5dbb9bcdaea889c144993b",
+          "timestamp": "2026-02-15T08:03:19.790Z",
+          "uuid": "1f0b45d8-47c2-4cfd-ace9-5157fd9ed674",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01F3mri4BGMhiS8GjFr8ooBv",
+              "command": "uv run python scripts/recommend_v14_design.py outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/ --mode absolute 2>&1 | grep -A 5 \"Validating\""
+            }
+          ]
+        },
+        {
+          "line": 317,
+          "line_sha256": "ee7d36e5eec396da8c4282b980ebde7b221d60204e0906cfae7173a2bd9395b5",
+          "timestamp": "2026-02-15T08:03:22.800Z",
+          "uuid": "5cbabdbc-3134-435b-95ec-780672b9fd90",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01F3mri4BGMhiS8GjFr8ooBv",
+              "is_error": false,
+              "text_bytes": 289,
+              "text_sha256": "dfcc4a0c727ebb49bfb865b7a57db49e51f8e3447abc4d595eadb9eeb31c63c6",
+              "technical_events": [
+                {
+                  "result_line": 3,
+                  "text": "  \u2713 Saved CSV: outputs/recommendations/v14_factor_recommendations.csv"
+                },
+                {
+                  "result_line": 4,
+                  "text": "  \u2713 Saved provenance: outputs/recommendations/v14_generation_provenance.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-MicroGrowAgents-MicroGrowAgents/41ecc3ed-9524-428d-b20c-49111c736bd0.jsonl",
+      "size": 8822831,
+      "sha256": "a99673e3fb3de730ba063b1b803ba00e8a886a1fd8c77e7ddf963c3c0cc2b5f8",
+      "records": [
+        {
+          "line": 2430,
+          "line_sha256": "fccda431d1066df83cc97fcbcc734d6126e84000e5678d796780eb68dc81f47e",
+          "timestamp": "2026-02-23T22:40:15.254Z",
+          "uuid": "83294595-d093-4285-8eed-833680135ded",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01QcW1bdvJyCr1fns1qvBbar",
+              "command": "just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results"
+            }
+          ]
+        },
+        {
+          "line": 2466,
+          "line_sha256": "5f065423df3adaf0fe42de17a3d3104c655afcf77e11c07b36b78d6f449ba3f3",
+          "timestamp": "2026-02-23T22:40:51.792Z",
+          "uuid": "471ff530-eba6-432e-8a9e-8eeb10bff673",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01QcW1bdvJyCr1fns1qvBbar",
+              "is_error": false,
+              "text_bytes": 16507,
+              "text_sha256": "2a87550c03b618cff9128c5e2a49de3ecba6fdf482e0789fbe972b9d2d264f71",
+              "technical_events": [
+                {
+                  "result_line": 267,
+                  "text": "\u2713 Absolute optimization report complete"
+                },
+                {
+                  "result_line": 269,
+                  "text": "[6/6] Generating v14 design recommendations..."
+                },
+                {
+                  "result_line": 270,
+                  "text": "\u2713 v14 recommendations generated"
+                },
+                {
+                  "result_line": 293,
+                  "text": "\u26a0\ufe0f  Optimization report failed (skipping): Traceback (most recent call last):"
+                },
+                {
+                  "result_line": 296,
+                  "text": "\u23ed\ufe0f  Skipping v14 recommendations (only generated for absolute mode)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": 2483,
+          "line_sha256": "ba2572b834baa7a479d9e75f7e2879b12adbacbc220fb10f36322ee0492d628c",
+          "timestamp": "2026-02-23T22:41:20.778Z",
+          "uuid": "16e37d2a-1c28-4d65-9345-ab85f086d81f",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_01LHEaoDVNtTLVvVbv1RREMq",
+              "command": "just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran"
+            }
+          ]
+        },
+        {
+          "line": 2516,
+          "line_sha256": "2739108af434f8598c7b54c84f9b00e8ae2e523d2c841a278decd910231b3569",
+          "timestamp": "2026-02-23T22:41:54.118Z",
+          "uuid": "5301319d-0687-4874-8765-58330f812fb1",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01LHEaoDVNtTLVvVbv1RREMq",
+              "is_error": false,
+              "text_bytes": 18658,
+              "text_sha256": "5a68236072175698609ef8540512ece92121c0278b36b567c31e9a1b60773cb8",
+              "technical_events": [
+                {
+                  "result_line": 269,
+                  "text": "\u2713 Absolute optimization report complete"
+                },
+                {
+                  "result_line": 271,
+                  "text": "[6/6] Generating v14 design recommendations..."
+                },
+                {
+                  "result_line": 272,
+                  "text": "\u2713 v14 recommendations generated"
+                },
+                {
+                  "result_line": 295,
+                  "text": "\u26a0\ufe0f  Optimization report failed (skipping): Traceback (most recent call last):"
+                },
+                {
+                  "result_line": 298,
+                  "text": "\u23ed\ufe0f  Skipping v14 recommendations (only generated for absolute mode)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": 2583,
+          "line_sha256": "52bfc1136a2ef6ef72ff6811f3d60490772addd6f1ab025de5814a0376fe8548",
+          "timestamp": "2026-02-24T00:14:53.803Z",
+          "uuid": "62c2e3af-d72d-42f5-9f55-88d8a0672df7",
+          "events": [
+            {
+              "type": "tool_use",
+              "name": "Bash",
+              "id": "toolu_014v92V5iFPZ9bMzh5c9iavg",
+              "command": "ls -la outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/ 2>/dev/null"
+            }
+          ]
+        },
+        {
+          "line": 2584,
+          "line_sha256": "53c53cbbcd6cc437df6ff5eaed0febd8cc29108f1ad785502301d5b82515efc3",
+          "timestamp": "2026-02-24T00:14:55.355Z",
+          "uuid": "c5e15d5b-7f69-4e64-825a-13292f6ed207",
+          "events": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_014v92V5iFPZ9bMzh5c9iavg",
+              "is_error": false,
+              "text_bytes": 946,
+              "text_sha256": "874ff859f48c43dcb06d6ee454100b6dc6dc3315c57eadabf5a1be1fe7d943c6",
+              "technical_events": [],
+              "directory_listing_sobol": {
+                "bytes": 404,
+                "displayed_mtime": "Feb 23 14:40",
+                "name": "sensitivity_sobol_absolute.csv"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    {
+      "status": "direct",
+      "fact": "Feb15 native head -10 returned an earlier six-row growth Sobol CSV text (404 UTF-8 bytes, SHA9b1b4f6ef130eae3670b6b6315ca88116cd32471844bc7ae005e41f4de981dca), not the Nd CSV.",
+      "comparison_to_current_frozen_growth": {
+        "sha256": "864b473180c0654c96aa27e9059b7840269c03b0a54d08837080755483b57d10",
+        "same_six_ingredient_labels": true,
+        "different_S1_ST_cells": 12,
+        "byte_equal": false
+      },
+      "limit": "Captured tool-result text has no final LF; its hash is the displayed content identity, not an original on-disk checksum. Do not adopt it as the current frozen growth artifact."
+    },
+    {
+      "status": "direct",
+      "fact": "Feb15 native v14 generator invocations use the growth optimization directory and write recommendation CSV/provenance.",
+      "limit": "Cannot attribute later retained v14 outputs to these earlier overwritten runs or prove v15 consumption."
+    },
+    {
+      "status": "direct",
+      "fact": "Feb23 native just analyze-experimental calls on growth then Nd input folders report absolute optimization success and v14 recommendation success.",
+      "limit": "Output does not contain the Nd Sobol CSV bytes/checksum; source recipe binding is assessed separately."
+    }
+  ],
+  "kind": "HISTORICAL_OPTIMIZATION_ACTIVITY_AUDIT",
+  "preservation": "No commands in this record were rerun. Frozen artifacts and current-run adoption are unchanged."
+}

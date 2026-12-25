@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "recorded_date_utc": "2026-10-05",
+  "issue": 20,
+  "scope": "Retained-input producer replays; not complete fresh-clone or historical study reproduction.",
+  "policy": "Frozen originals and existing pins are unchanged. Outcomes distinguish numerical, rendered-file and acquisition checks. Local evidence hashes are identifiers, not publication or accessibility claims.",
+  "records": [
+    {
+      "artifact": "architecture-concept",
+      "source_commit": "b34db16d14bfdf90f23fd5d6be7d159ea7a613bc",
+      "observed_outcome": "PNG and SVG bytes match retained references.",
+      "limits": [
+        "Retained reference identity does not establish external placement."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/architecture-canary-result.json",
+          "sha256": "a5ae942ca7b72c00eac4606c9ca5daa56e2f33cb564e4a7629a75a6fe995dac9"
+        }
+      ]
+    },
+    {
+      "artifact": "architecture-detailed",
+      "source_commit": "b34db16d14bfdf90f23fd5d6be7d159ea7a613bc",
+      "observed_outcome": "PNG bytes match; SVG bytes differ in timestamps and element identifiers.",
+      "limits": [
+        "No SVG byte-identity claim."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/architecture-canary-result.json",
+          "sha256": "a5ae942ca7b72c00eac4606c9ca5daa56e2f33cb564e4a7629a75a6fe995dac9"
+        }
+      ]
+    },
+    {
+      "artifact": "delivered-v10-coverage",
+      "source_commit": "b34db16d14bfdf90f23fd5d6be7d159ea7a613bc",
+      "observed_outcome": "PNG and seven scientific-member/coordinate diagnostics match; documented public extraction succeeds and repeat refuses without changes.",
+      "limits": [
+        "Public derivative supplies unchanged scientific members; original private archive identity is separate."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/delivered-canary-result.json",
+          "sha256": "99f21a2545ada28bc02e81e375c4500814f21e42448eb4c0e7019d7930cfad88"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1126-exact-doc-result.json",
+          "sha256": "9f13a8ac5844db97515fb0acd8f0603e0867d070bb693bdefcecda46d5748e4c"
+        }
+      ]
+    },
+    {
+      "artifact": "growth-auc-primary",
+      "source_commit": "b34db16d14bfdf90f23fd5d6be7d159ea7a613bc",
+      "observed_outcome": "Four numerical CSVs and RUN_METADATA.json match retained delivery bytes. PNG/PDF bytes differ after recorded plotting changes.",
+      "limits": [
+        "PNG inspection found no unexplained data-rendering mismatch; neither pixel identity nor PDF visual equivalence is claimed."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/growth-auc-canary-result.json",
+          "sha256": "4ae19313b12c01c525f23e90f3a6d10b7f20b9c5048e8fca7dce9609549a0242"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/growth-auc-independent-audit.json",
+          "sha256": "f7adf7ae09574a93d5abe692caaee77d9cea9a2f06934814ec76ad6bfdee12fa"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/growth-auc-visual-review.json",
+          "sha256": "d1eac89059ac9e394909cc7e6ec5bef3f86ed80a2e2c94ebd58bc70d55e2ad9a"
+        }
+      ]
+    },
+    {
+      "artifact": "screen-kinetics-590",
+      "source_commit": "cb396de526b0fe253e873fe7462cdcbfe630b070",
+      "observed_outcome": "Per-well TSV and data dictionary bytes match retained references.",
+      "limits": [
+        "Downloaded input copies were used; no new public acquisition in this replay."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/screen-kinetics590-canary-result.json",
+          "sha256": "58eff99652c7a46def48b38f5568939d4816545109ca9ec65aaa86a2adf614d0"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/screen-kinetics590-independent-review.json",
+          "sha256": "055518e1063fbf44126e26677af77abde6dcf8e6a9e9979f93a274158bcfb16a"
+        }
+      ]
+    },
+    {
+      "artifact": "response-surfaces-590",
+      "source_commit": "cb396de526b0fe253e873fe7462cdcbfe630b070",
+      "observed_outcome": "Seven tables and both PNGs match retained bytes. Both PDFs differ only in one CreationDate field.",
+      "limits": [
+        "Producer bytes also match f209a378b8cbbe90b9eba364b96e52f35993f905. No upstream input regeneration or new public acquisition."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/response-surfaces590-canary-result.json",
+          "sha256": "455fadde6d18859fcdcb27372779d5f2fcc413e3444f3d7b2e344e11b8be5f32"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/response-surfaces590-independent-review.json",
+          "sha256": "e756397345214417acd011f32af83f316d0659cef02f3eec4684bec26eabf2ec"
+        }
+      ]
+    },
+    {
+      "artifact": "held-out-benchmark-590",
+      "source_commit": "95cccceef3e056f6c91566170924e403102e66d0",
+      "observed_outcome": "Four-model TSV and complete Markdown match retained bytes. Metadata differs only in the copied condition-table path.",
+      "limits": [
+        "Current default metabolic model reached the undifferentiated status; historical model/solver identity is unverified. ART input is absent, so ART coverage is not claimed.",
+        "The successful invocation records the helper path, argv and exit status; its hashed log binds the accepted result receipt. These records do not bind the executed helper’s contemporaneous contents. A later guarded invocation did not rerun the producer.",
+        "The receipt contains a stale plan-only limit about future equality; the completed comparisons and independent audit establish the stated observed equality."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/dry-benchmark-cli-canary-result.json",
+          "sha256": "87f762013b6a1b47955a21f5b15ee8afc0986889e41e77efaab61936b0632226"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/dry-benchmark-cli-independent-audit-current.json",
+          "sha256": "3a7be7b49de9a5530f003baac6218a11623e7ec5eed856a5e6a8377bde8adcfb"
+        },
+        {
+          "path": "tmp/handoffs/codex-remaining-2026-10-02/20/real-dry-benchmark-cli-canary-20261004-command.json",
+          "sha256": "c8d2064a6ea3e408591626db95ad26324638c3aba90177c2034c7af505b9c41b"
+        },
+        {
+          "path": "tmp/handoffs/codex-remaining-2026-10-02/20/real-dry-benchmark-cli-canary-20261004.log",
+          "sha256": "9d480dce9458156909b8b0c9d66cf694cb827ff69a50441c23aeeb7d26026b77"
+        }
+      ]
+    },
+    {
+      "artifact": "held-out-benchmark-590-uncertainty",
+      "source_commit": "95cccceef3e056f6c91566170924e403102e66d0",
+      "observed_outcome": "Prediction TSV and uncertainty JSON/Markdown reproduce retained bytes; metadata changes are recorded separately.",
+      "limits": [
+        "Same scientific implementation as the retained reference; replay is not independent model validation."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/uncertainty-cli-canary-result-95cccce.json",
+          "sha256": "f21bb809629b6d2555f541c133529cdedb1a0f9bc9e4225b5d75b73490856bf9"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/uncertainty-cli-independent-review-95cccce.json",
+          "sha256": "31e388e409dae6a6732f4351969ef6e421b76619ece28a61452857285a0a0f3e"
+        }
+      ]
+    },
+    {
+      "artifact": "det-md-chemical-identity",
+      "source_commit": "f209a378b8cbbe90b9eba364b96e52f35993f905",
+      "observed_outcome": "METRICS.json and both factor JSON files match retained bytes. RESULTS differs only in Git commit and copied design-table path. PNG/PDF bytes differ.",
+      "limits": [
+        "Read-only APFS copy of the installed snapshot; production database was not opened.",
+        "The source-export Git lookup reached the enclosing maintainer checkout. The generated Git field is not this replay source identity; the externally recorded source archive binds execution.",
+        "Retained RESULTS records a dirty checkout and does not identify its exact historical source bytes.",
+        "PNG sizes differ by two vertical pixels; independent inspection found equal cell interpretation and PDF operator/text sequences with layout-coordinate differences. Neither byte nor pixel identity is claimed."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/det-md-canary-result.json",
+          "sha256": "bbc2d5bea345048282d951020f02938a3baa4b6f8cde33992f24a63d2bc96b26"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/det-md-image-comparison.json",
+          "sha256": "367768a620c4c3a132cbd872f98bef541e27839c005fae40c9a1cbade405186f"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/det-md-independent-audit-20261005.json",
+          "sha256": "6648c4cf4e86b6bbb5375e2789b352a49aa38fed580c871e5bd293e59e5bbafd"
+        }
+      ]
+    },
+    {
+      "artifact": "reasoning-record-library",
+      "source_commit": "c53c9890c80a53fb7ae9083d4e88a9a73c588ca5",
+      "observed_outcome": "Current-record library rendering succeeded and matched the independently planned current output.",
+      "limits": [
+        "Current record differs from the retained historical record; no historical equality or model-performance claim."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/reasoning-record-library-canary-result.json",
+          "sha256": "91b75ea3f1c484005d1899348e7458abc89b9f19831a8fbf8499a1c502b80deb"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/reasoning-record-independent-review.json",
+          "sha256": "264355e91f8fc2989f5a43e9cff41c6973ba3bfdb4026a43fcf638ba602c1c1e"
+        }
+      ]
+    },
+    {
+      "artifact": "matched-culture-pareto-render",
+      "source_commit": "f209a378b8cbbe90b9eba364b96e52f35993f905",
+      "observed_outcome": "Historical-label rendering matches all three PNGs; PDFs differ only in one CreationDate field. Corrected-label rendering succeeds with expected scatter/composite differences.",
+      "limits": [
+        "Retained membership table rendered without resampling. Historical inaccurate preparation label is evidence only; use the corrected label for current rendering.",
+        "Membership table was a retained local input; this run does not establish public acquisition."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/pareto-render-canary-result.json",
+          "sha256": "167fa86cf77664ea7d1ec0297c853226fb9a179cb002538fa8ef8f4007c0ce8d"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/pareto-render-independent-audit.json",
+          "sha256": "80a38fcf63abb957fbce9a7a07c0f91f5696553d07ea5fc4d2b438e4fc6baff4"
+        }
+      ]
+    },
+    {
+      "artifact": "validation-robust-peak",
+      "source_commit": "f209a378b8cbbe90b9eba364b96e52f35993f905",
+      "observed_outcome": "Both numerical CSVs and the PNG are byte-identical to retained references; the PDF differs only in one CreationDate field. Input, source and reference inventories are unchanged.",
+      "limits": [
+        "Historical robust-peak analysis remains distinct from the maintained AUC analysis.",
+        "This run copied an accepted downloaded input and compared retained local outputs; it does not establish a historical environment or another public acquisition."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/validation-robust-peak-canary/owner-closeout.json",
+          "sha256": "729beacf496d1730a0e4740a44424145362b797657dd4386a4d6d8104a249034"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/validation-robust-peak-canary/independent-audit.json",
+          "sha256": "ab32602bf1f363ceff7baed6ef65e09b31dbbf7a8761188380b444c5c9593d6a"
+        }
+      ]
+    },
+    {
+      "artifact": "matched-culture-pareto-recalculation",
+      "source_commit": "1432ec1d934eef45b4813e3d806e45cde6864c2b",
+      "observed_outcome": "The unchanged numerical producer used publicly acquired input copies with seed 0, 1,000 samples and timepoint t2. Its 70-row membership table is byte-identical to the retained reference; exact frame values, types and ordering also agree. All eight expected outputs were produced and source/public-installation inventories were preserved.",
+      "limits": [
+        "This is a separate numerical replay from the earlier render-only record; no algorithm, seed, input or baseline was adjusted.",
+        "Corrected-label scatter and composite images have no historical byte-equality claim. The replay does not recover a historical execution record."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/matched-culture-recalculation-canary-v2/result.json",
+          "sha256": "ab246c80386f46a07f8f01cb5353a6c33c47a73e39cef11a86c7a0cbf8d4b991"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/matched-culture-recalculation-independent-audit.json",
+          "sha256": "06c3ceceeaf797e59efd8a6cddb358b07e4238ed07a4a42f58ee1d93fe640f11"
+        }
+      ]
+    },
+    {
+      "artifact": "planned-v10-coverage",
+      "source_commit": "f209a378b8cbbe90b9eba364b96e52f35993f905",
+      "observed_outcome": "The PNG is byte-identical to the indexed historical planned-design reference. The PDF differs only in one CreationDate field. Source, input and protected-reference inventories are unchanged.",
+      "limits": [
+        "Four frozen downloaded input copies were used; upstream design generation was not repeated.",
+        "This later planned design is distinct from the January delivered coordinates. Differently hashed downloaded renders remain separate preserved artifacts."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/planned-v10-canary-result.json",
+          "sha256": "b7153b0f0a94ab0a3d03027d03ab53bcfa8585f1cdadec64c4e26e19fdb47e20"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/planned-v10-independent-audit.json",
+          "sha256": "2f603bc5d75811b2d608f352c42ddd8d21eec403100d2de2c4d727375458e39e"
+        }
+      ]
+    },
+    {
+      "artifact": "held-out-benchmark-740",
+      "source_commit": "0dc48a33169546fa00e04bc9aaf70ee2bca67166",
+      "observed_outcome": "The documented historical-mode replay agrees with the retained TSV under the unchanged relative tolerance 1e-6 and absolute tolerance 0.003. Independent comparison checks all sixteen numeric-or-NaN cells; two finite cells differ, so the TSV is not byte-identical. Bound source, inputs and observed preservation inventories are unchanged.",
+      "limits": [
+        "Local current-code replay, not fresh public acquisition. The retained comparison TSV remains private; this receipt does not publish it.",
+        "The global-mean naive mode is an archived comparison, not an independent held-out baseline. The upstream condition rollup was not regenerated.",
+        "Existing ART leaderboard values were rendered without ART fitting. Historical FBA model and solver identity remain unknown.",
+        "Environment checks cover interpreter/configuration/distribution metadata and RECORD, not every installed payload byte. Filesystem checks cover the named sources and owned evidence, not the whole machine."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-remaining-2026-10-02/20/heldout740-current/result.json",
+          "sha256": "c1449cb0aa4ddf0ac30c4a6aec5742c46d9a3c3c869fd0d8d9ec3428cd018334"
+        },
+        {
+          "path": "tmp/handoffs/codex-remaining-2026-10-02/20/heldout740-current/root-independent-review.json",
+          "sha256": "f3235b4ae0214870c054d84c2295c8eb6bd55b4f16776deb92a54c7c030b6696"
+        }
+      ]
+    },
+    {
+      "artifact": "pqq-provenance-heatmap",
+      "source_commit": "f209a378b8cbbe90b9eba364b96e52f35993f905",
+      "observed_outcome": "The corrected-baseline PNG is byte-identical. The PDF differs only in one CreationDate field; original inputs and protected artifacts remain unchanged.",
+      "limits": [
+        "The corrected baseline is distinct from earlier edited and pre-correction images. Their historical identities are not established by this replay.",
+        "Producer identity is bound by the exported source and file hash; no embedded historical invocation identity is claimed."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/pqq-render-canary-result.json",
+          "sha256": "a726eba6dffa74106934b8aff68a937f98105e907748932a61a1800d60baa848"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/pqq-render-independent-audit-20261005.json",
+          "sha256": "95869376e3d0e6bfd40922efd17bbef5b5d2f5048d1c81894106ae6947fd39a9"
+        }
+      ]
+    },
+    {
+      "artifact": "dbtl-summary",
+      "source_commit": "0dc48a33169546fa00e04bc9aaf70ee2bca67166",
+      "observed_outcome": "The unchanged current default renders from the pinned Sobol CSV and publicly acquired membership table. A separate explicit-input replay produces the same PNG bytes; its PDF differs only in CreationDate. The original default-input path is absent in that explicit-input export. Both runs preserve their recorded inputs, sources and protected artifacts.",
+      "explicit_route_source": {
+        "base_commit": "0dc48a33169546fa00e04bc9aaf70ee2bca67166",
+        "working_overlay_path": "scripts/figures/dbtl_summary_figure.py",
+        "working_overlay_sha256": "d8d51886251fe5b2e5ff2a95e0bfddcd00d96ef2686f70494c2335e452637ac5",
+        "reviewed_committed_head": "d8e7de6b042a4d7ec7ee1a3b8e422acd0b6bde7f"
+      },
+      "limits": [
+        "The historical retained image differs in the inset title. Pixels outside that title region agree; historical whole-image identity is not claimed.",
+        "The explicit-input run used the recorded working overlay. Later committed integration changes directory-creation placement; independent review binds unchanged input, loader and rendering behavior, not whole-module byte equality with the executed overlay.",
+        "These are input-routing and rendering checks, not sensitivity recomputation or historical training/result attribution."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/dbtl-summary-canary/run/result.json",
+          "sha256": "b4ac2f4c4d196f27ba26e795119aad4aabc8079a7be85fd173743ce57a79e2e3"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/dbtl-summary-canary/independent-outcome-review.json",
+          "sha256": "3d3db31cff06539f5880a2925e90d3d000f3a081dd158f0e1f25c5c02dcfe071"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1161/explicit-route-run/result.json",
+          "sha256": "7bac9db3620c94a843ce6a69516f7ca5395528915e866043a43e48de798f0372"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1161/independent-explicit-route-review.json",
+          "sha256": "19eb982b66a636d335f7c90813ff68bf816f6106f7100c979f699d1612d1276b"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1161/independent-committed-source-review.json",
+          "sha256": "3624138e7907c9d7cbe219bf8b626ddd3194fc1fe98cef91a3abea2f068fb7f4"
+        }
+      ]
+    },
+    {
+      "artifact": "archived-reasoning-record",
+      "source_commit": "0dc48a33169546fa00e04bc9aaf70ee2bca67166",
+      "working_tree_sources": {
+        "src/microgrowagents/analysis/archived_reasoning_replay.py": "1688213a6cefd8fe0e984bb13659fa08d34bf8435061195752fd70aa9c9006a5",
+        "provenance/reproduction/archived_reasoning_record.json": "a0f7fbc8e77e84f0d7e57c110f44d4c56fd966e55360261fc5d3b2e0fa46c87a"
+      },
+      "selected_input_builder_commit": "9a08ca1c370388b4d784689c3db2d0b8bd07940f",
+      "observed_outcome": "The installed CLI reconstructs selected inputs from the pinned historical builder and renders both retained JSON and Markdown byte-identically: 13 claims, 11 generative steps and three rounds. All seven recorded preservation checks pass.",
+      "limits": [
+        "The source commit is the base of the two explicitly hashed working-tree files used for acceptance; it does not alone contain the new CLI. Committed/publication joins are separate from this execution record.",
+        "Selected fields are reconstructed; original complete YAML bytes and the historical invocation revision remain unknown.",
+        "No model call or underlying scientific analysis is repeated. Exact output rendering does not establish historical execution identity."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1160/source-review-binding-r4.json",
+          "sha256": "c6711871af439f5465f37319f564df1f5440a6bbe845e3254285d5ee183756bc"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1160/actual-cli-acceptance/result.json",
+          "sha256": "da84981607941b1f72c583c5b806d2e8064371a0140aea8ec7b9565a6c630aee"
+        },
+        {
+          "path": "tmp/handoffs/codex-reproduction-2026-10-04/1160/independent-actual-cli-review.json",
+          "sha256": "5a6058431ac0f08555d057a63b0e57e152488db21273263f5ed4ae9df12079e1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+# Preserve hashed acquisition and component/material evidence (#1457/#1462).
+provenance/license_audit/20261019/upstream-acquisition-inventory/candidate.lock -text
+provenance/license_audit/20261019/upstream-acquisition-inventory/candidate-profile.toml -text
+provenance/license_audit/20261019/upstream-acquisition-inventory/*.json -text
+provenance/license_audit/20261019/component-material-matrix/**/*.json -text
+provenance/license_audit/20261019/component-material-matrix/packet/MATRIX.md -text
+
+# Preserve exact OpenBLAS source-notice bytes (#1457/#1480).
+provenance/license_audit/20261019/openblas-link-lineage/notices/* -text
+provenance/license_audit/20261019/openblas-link-lineage/notices/LICENSE whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/openblas-link-lineage/notices/relapack__LICENSE whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+
+# Preserve the historical CSV byte pin, including its CRLF line endings.
+provenance/ingredient_cofactor_mapping/ingredient_cofactor_mapping.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Source-bound Ryu evidence retains exact upstream source and notice bytes (#1462).
+provenance/license_audit/20261019/ryu-source-notice/materials/* -text whitespace=-blank-at-eol,-blank-at-eof,space-before-tab
+
+# Preserve the retained benchmark reference bytes and original CRLF endings.
+provenance/reproduction/references/benchmark_results_590.tsv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Byte-identical retained prediction inputs: preserve CRLF and empty terminal TSV fields.
+provenance/prediction_error_supplement/inputs/* -text
+provenance/prediction_error_supplement/inputs/benchmark*.tsv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+provenance/prediction_error_supplement/inputs/surface_*_conditions_590.tsv whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+
+# Byte-pinned original RUN_METADATA files (no final newline; #1427).
+provenance/round3_frozen_outputs/*.original.json -text whitespace=-blank-at-eof
+
+# Preserve exact upstream notice bytes, including trailing spaces (#1457/#1463).
+provenance/license_audit/20261019/debian-headers/libstdc++-14-dev/source-notices/debian/copyright -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/debian-headers/libstdc++-14-dev/source-notices/debian/copyright.in -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+
+# Preserve the upstream OpenMP patch context bytes (#1457/#1465).
+provenance/license_audit/20261019/macos-publisher-lineage/source-records/darwin_arm64.patch -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+
+# Preserve exact draft upstream notice/source-reference bytes (#1462/#1467).
+provenance/license_audit/20261019/notice-collection/payload/notices/* -text
+provenance/license_audit/20261019/header-package-notices/payload/notices/* -text
+provenance/license_audit/20261019/header-package-notices/payload/notices/fonttools-source--Lib--fontTools--qu2cu--qu2cu.py--lines-1-18.txt whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/header-package-notices/payload/notices/rapidfuzz-source--extern--taskflow--LICENSE.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-linux--matplotlib-3.10.8.dist-info--LICENSE.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-macos--matplotlib-3.10.8.dist-info--LICENSE.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-source--extern--agg24-svn--include--agg_basics.h.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/matplotlib-source--extern--agg24-svn--src--copying.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/notice-collection/payload/notices/qhull-source--COPYING.txt.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+
+# Literal source comments and correlated package headers retain exact bytes (#1457).
+provenance/license_audit/20261019/header-crosswalk/notices/* -text
+provenance/license_audit/20261019/header-crosswalk/notices/2e083614e84e402bfb4ee0962a58c560db9e14d9332d5f66a0c38d56b6cbe777.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/header-crosswalk/notices/56a954b82e750f99a5bd5d06a60f56eee53030292bb60e69b516654416d4bf7f.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/header-crosswalk/notices/d5377d6c835d0c68c87944fb9b4be64a2c65d6e9697c9959a1acf2abf241608d.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/header-symlink-targets/targets/* -text
+
+# Preserve literal source-comment groups and their terminal blank lines (#1457/#1462).
+provenance/license_audit/20261019/numerical-source-notices/packet/notices/** -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/numerical-source-notices/packet/notices/scipy/trlib/af961c4d875f28175aab37834fe610b5b752a5575de1158ede3075eddf82cb5e.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/numerical-notice-associations/packet/** -text
+
+# Preserve exact Ubuntu base-image records and historical build evidence (#1457).
+provenance/license_audit/20261019/ubuntu-runtime-base-lineage/packet/** -text
+provenance/license_audit/20261019/ubuntu-runtime-base-lineage/packet/notices/libgcc-s1-copyright.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/ubuntu-runtime-base-lineage/packet/notices/libstdc++6-copyright.txt whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/ubuntu-runtime-base-lineage/packet/historical-records/setup/mga-permissive-linux-runtime-image-20261014.log whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/ubuntu-runtime-base-lineage/packet/package-records/dpkg-status.txt whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+
+# Preserve exact source notice bytes in the remaining native package draft (#1462).
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/* -text
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/highspy-source-2--highspy-1.15.1--extern--amd--SuiteSparse_config.h.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/highspy-source-2--highspy-1.15.1--extern--amd--amd.h.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/highspy-source-3--highspy-1.15.1--extern--metis--LICENSE.txt.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-aom--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-aom--PATENTS.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-aom--third_party--libwebm--LICENSE.TXT.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-bzip2--bzip2-1.0.8--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-dav1d--dav1d-1.5.3--doc--PATENTS.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-lcms2--lcms2-2.19.1--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-lcms2--lcms2-2.19.1--utils--jpgicc--LICENSE_iccjpeg.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-openjpeg--openjpeg-2.5.4--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-tiff--tiff-4.7.1--LICENSE.md.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-tiff--tiff-4.7.1--doc--html-prebuilt--_sources--project--license.rst.txt.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-tiff--tiff-4.7.1--doc--html-prebuilt--project--license.html.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-tiff--tiff-4.7.1--doc--project--license.rst.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-webp--libwebp-1.6.0--COPYING.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pillow-source-xz--xz-5.8.3--COPYING.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-cargo-hex-0-4-3--hex-0.4.3--LICENSE-APACHE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-cargo-target-lexicon-0-13-2--target-lexicon-0.13.2--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-cargo-zerocopy-0-8-25--zerocopy-0.8.25--LICENSE-APACHE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-cargo-zerocopy-0-8-25--zerocopy-0.8.25--LICENSE-MIT.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+provenance/license_audit/20261019/remaining-native-notices/payload/notices/rpds-cargo-target-lexicon-0-13-3--target-lexicon-0.13.3--LICENSE.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve exact cached compiler-package formulas and notices (#1457).
+provenance/license_audit/20261019/flang-package-lineage/*.rb -text
+provenance/license_audit/20261019/flang-package-lineage/*LICENSE.TXT -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-package-lineage/compiler-dependencies/*/formula.rb -text
+provenance/license_audit/20261019/flang-package-lineage/compiler-dependencies/llvm/NOTICE.txt -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-package-lineage/compiler-dependencies/z3/NOTICE.txt -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+
+# Preserve literal runtime-source notices and native inspection streams (#1457).
+provenance/license_audit/20261019/flang-runtime-sources/source-comment-blocks/** -text
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/** -text
+provenance/license_audit/20261019/flang-runtime-sources/formula.rb -text
+provenance/license_audit/20261019/flang-runtime-sources/package-LICENSE.TXT -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/llvm/LICENSE.TXT whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/flang-rt/cmake/modules/AddFlangRT.cmake whitespace=-blank-at-eol,blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/flang-rt/cmake/modules/AddFlangRTOffload.cmake whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/flang-rt/cmake/modules/FlangRTIntrospection.cmake whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/flang/CMakeLists.txt whitespace=blank-at-eol,-blank-at-eof,space-before-tab
+provenance/license_audit/20261019/flang-runtime-symbols/*.gz -text
+
+# Git archives (GitHub and Zenodo downloads) fill in the commit and tag, so an install
+# from an archive reports the tagged version instead of 0.0.0 (#1617).
+.git_archival.json export-subst
+
+# Hash-pinned inputs of the PQQ evidence provenance generator: keep exact bytes on every
+# platform, so a CRLF checkout cannot change the pinned hashes (#1656).
+provenance/reproduction/pqq_evidence_record/** -text
+provenance/reproduction/pqq_evidence_agent_run_2026-02-25.json -text
+# The FACTS sheet is a hash-pinned input of that generator, and the generator's own bytes are
+# pinned by its reproduction record; keep both exact as well (#1704).
+notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md -text
+scripts/figures/pqq_evidence_provenance.py -text
+
+# The archived replay pins this copy of the reasoning-trace module by hash (#1781).
+src/microgrowagents/analysis/archived_reasoning_core.py -text

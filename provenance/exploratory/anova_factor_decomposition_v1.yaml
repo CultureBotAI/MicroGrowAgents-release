@@ -1,0 +1,269 @@
+# Pre-specified plan: exploratory ANOVA-style decomposition of growth responses into
+# ingredient main effects, curvature and two-factor interactions (post hoc).
+#
+# This plan was frozen and committed BEFORE any response-based model, test, effect
+# estimate or variance fraction was computed. It is a new, post hoc, EXPLORATORY
+# analysis. It is not part of the original campaign, adds nothing to frozen_baseline.json,
+# and changes no frozen input, output, pin or reported result. Prose companion:
+# docs/EXPLORATORY_ANOVA_PLAN.md.
+schema_version: 1
+plan_id: exploratory-anova-factor-decomposition-v1
+status: EXPLORATORY_POST_HOC
+authored: '2026-10-07'
+requested_by: repository owner (task prompt of 2026-10-07)
+blinding:
+  blind_to: every ingredient main-effect, curvature, interaction or variance-fraction result
+    (none existed before this plan; see the existing-analysis inventory in the prose plan)
+  not_blind_to:
+    - prior control-contrast q-value counts (scripts/fit_kinetic_curves.py:131-137)
+    - two control-well standard deviations (docs/EXPERIMENTALIST_QS_RESOLVED.md:500)
+    - prior Sobol and contrast summaries seen by discovery agents
+  plan_authors_fitted_nothing_on_responses: true
+
+scope:
+  rounds_analysed_separately: true
+  pooling_rounds: rejected   # no shared factor points except ctrl_media; recipe, reader,
+                             # wavelength, window, methanol bound and Nd dose differ
+  not_analysed:
+    - 48-well 600 nm validation (6 six-factor points + MP < 7 parameters of M1; conditions
+      chosen after the screen; AUC endpoint designated retrospectively). Descriptive only.
+    - residual Nd (not a growth response; the pre-designated Nd analyses A2/A3 stand)
+    - condition x plate, position effects in round 1 (aliased), three-factor interactions
+  excluded_inputs_never_used:
+    - ent:r1_nd_sobol
+    - ent:r1_nd_bo_suggestions
+    - v14 recommendations and the February all-zero OD600-labelled Sobol table
+    - the #770 refit tables
+    - round-1 Nd (uncalibrated 100*Abs660 proxy)
+    - provenance/retracted_outputs.yaml cross-culture outputs
+    - 'ent:r2_design_matrix / ent:r2_design_factor_ranges / ent:r2_design_block_assignments (mis-linked to round-1 files, issue 1216)'
+    - 'design_matrix_v10_CORRECTED.csv, pipetting_protocol_v10.*, Sheet1/Sheet2.tsv (transposed Methanol/Succinate, issue 1216)'
+    - data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate{1,2,3}.tsv
+      (not the authoritative round-1 layout)
+
+inputs:   # paths relative to the maintainer checkout's gitignored data/ and outputs/; read-only
+  r2_per_well_590:
+    path: outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv
+    sha256: 8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0
+  r2_condition_table:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv
+    sha256: 0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6
+    entity: ent:r2_condition_rollup
+  r2_arsenazo_wide:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv
+    sha256: 9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4
+  r1_plate1:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv
+    sha256: 50135e9ededf851e166a496940a685c2c3dbf79bbbd203759606810221a1dd04
+    entity: ent:r1_plate1
+  r1_plate2:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv
+    sha256: cba55733328db41257b867ed43ae657427f0873d30cc5dfe0e11466b2643daf9
+    entity: ent:r1_plate2
+  r1_plate3:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv
+    sha256: 30605c2cdc5aa840be1d4feb442aa23c0cddfb4be1511edfe9a30e1d818c222d
+    entity: ent:r1_plate3
+  r1_factor_units:
+    path: data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/factors_v10.json
+    sha256: 09a895fc76eb5556fb4758beff339cbd59efe61b399b911139c200129ec85bee
+  r1_per_well_reference:   # recomputation must equal this within 1e-12
+    path: tmp/handoffs/codex-reproduction-2026-10-04/architecture-canary/outputs/reproduction/growth-auc-primary/round1_per_well.csv
+    sha256: 665813eb336c67278d194cb5b867fba52a0777d13fef5ff5d6636450b862a565
+
+endpoints:   # each endpoint is its own family; never combined
+  E1:
+    role: primary
+    round: '2a (Odin reader, 590 nm)'
+    response: AUC_above_baseline   # own first read subtracted, 0-47.67 h; never the raw AUC
+    source: r2_per_well_590
+  E2:
+    role: secondary family (round 1)
+    round: '1 (600 nm inferred, sparse 17/30/46 h)'
+    response: sparse_auc_above_17h
+    response_reason: >-
+      Baseline-adjusted like E1. The unblanked sparse_auc_observed_17_46 lets medium
+      absorbance that varies with factor levels masquerade as a main effect.
+    sensitivity_responses: [sparse_auc_observed_17_46, OD600_t3]
+    source: [r1_plate1, r1_plate2, r1_plate3]
+    recompute_with: scripts/analyze_growth_auc_primary.py round1_metrics / integrals
+    must_equal: r1_per_well_reference
+    caveats:
+      - dev:r1_cell_clumping (MAJOR) and dev:r1_volume_math_unreconciled
+      - non-randomized layout; position aliased with condition; plates imbalanced on NH4
+  E4:
+    role: secondary family (6-hour OD, separate culture)
+    round: 2 (arsenazo culture)
+    response: OD600_net_t2
+    source: r2_arsenazo_wide
+
+unit_of_analysis:
+  rows: cell means (one condition on one plate; every cell has exactly 4 wells)
+  replicate_type: technical (shared preculture, plate and run); not biological
+  reason: >-
+    The 4 wells are subsamples of one condition, so factor terms must be tested against
+    between-condition residual error. With n = 4 in every cell and covariates constant
+    within cells, OLS on cell means equals the well-level REML fixed effects of
+    y ~ terms + C(plate) + (1|cell).
+  control_cells: ctrl_media enters as one cell per plate; equal weights
+  inference_scope: this run and preculture only
+  fit_gate_wells: kept (the 590 nm fit-quality gate applies to Gompertz slopes, not AUC);
+    sensitivity excludes them (MPOB_009 x4, MPOB_024 x2, MPOB_001 x2); a partly excluded
+    cell uses the unweighted mean of its remaining wells and a cell with none is dropped
+
+coding:
+  primary_factor_scale: linear mM
+  primary_scale_reason: generation scale of the design; well conditioned (max VIF 3.86 / 2.90 in M3+P)
+  standardization: z = (x - mean)/SD (ddof=1) over the 69 designed conditions only,
+    then applied to control cells; interactions z_a*z_b and quadratics z_a^2, not re-centred
+  sensitivity_factor_scale: log10, centred and scaled the same way (never by declared bounds)
+  response_scale_primary: untransformed (OD*h for AUC; OD)
+  response_scale_sensitivity: [log of cell mean if all cell means > 0 (else skipped and recorded), normal scores]
+  plate: fixed effect, treatment coding
+
+models:   # every model includes an intercept and C(plate); marginality always kept
+  P0: plate only
+  M1: P0 + 6 linear
+  MQ: M1 + 6 quadratic
+  M2: M1 + 15 two-factor interactions (shown only for order dependence; never interpreted)
+  M3: M1 + 6 quadratic + 15 interactions (primary full model; 31/30 params, 42 residual df)
+  three_factor_interactions: none
+
+tests:   # exact F-tests on cell means, denominator df from the full cell-mean fit (42 for M3+P)
+  H_int: M3 vs MQ (15 df), global non-additivity
+  H_ab: drop a:b from M3 (1 df each; 15 tests)
+  H_curv: M3 vs M2 (6 df)
+  H_aa: drop a^2 from M3 (1 df each; 6 tests)
+  H_tot: drop a, a^2 and the 5 interactions containing a (7 df each; 6 tests)
+  H_add: drop a and a^2 from MQ (2 df each; reported with mis-specification caveat)
+  sums_of_squares: Type II (marginality-respecting) for all of the above; Type I only for
+    order-dependent block fractions shown in both orders; no Type III SS for linear terms
+  global_test_robustness: restricted-residual wild bootstrap, Rademacher, B = 9999,
+    the control cells (one per plate; 4 in round 2, 3 in round 1) share one draw
+
+uncertainty:
+  coefficient_ci: t (df = 42) and HC3, plus wild-bootstrap 95% percentile (unrestricted
+    residuals, Rademacher, control cells clustered, B = 9999)
+  fraction_ci: the same wild bootstrap, with bootstrap bias reported
+  seeds: {bootstrap: 20261007, cv_base: 20261007}
+
+sensitivity_fits:   # run for E1, E2 and E4 where the inputs exist, and reported in full
+  - no plate term
+  - control-referenced response (cell mean minus own-plate control mean; controls dropped; no plate)
+  - control cells excluded
+  - log10 factor scale
+  - log or normal-score response
+  - cell medians
+  - well-level REML mixed model (1|cell) equivalence check
+  - leave-one-condition-out (69 refits)
+  - 'round 2 only (E1, E4), descriptive: edge-well fraction, mean row and column as cell covariates (randomization of round-2 positions is not recorded)'
+  - fit-gate wells excluded (E1)
+
+variance_fractions:   # all on cell means; nothing clipped or renormalized
+  denominator: D = RSS(P0), plate-adjusted between-condition variation
+  sequential_blocks: plate -> linear -> quadratic -> interactions (f_lin, f_curv, f_int, f_res;
+    sum to 1 by construction, stated as such) and the alternative order via M2
+  unique: u_X = [RSS(M3 without X) - RSS(M3)] / D for each block, each term and each factor's 7-df set
+  overlap: R2_M3_plate_adjusted - sum(unique block fractions); may be negative
+  adjusted: (dRSS - ddf*MS_res)/D
+  partial_eta_squared: dRSS/(dRSS + RSS_M3), never summed
+  well_level_context: SS_wells = 4*SS_between_cells + SS_pure_error (pure error = technical noise)
+  not_comparable_with: provenance/prereg/response_surface_reference_v1.json drop-factor shares
+    (clipped, renormalized, peak responses); that artifact is not modified
+
+multiplicity:
+  per_endpoint_families: true
+  gate: H_int at alpha 0.05; the label interaction_evidence_exploratory needs the gate to pass,
+    and when it fails a pair meeting every other criterion is labelled suggestive
+  pairwise_interactions: Holm over the 15 H_ab at FWER 0.05; all 15 estimates, CIs, Holm p and
+    BH q reported regardless of the gate
+  curvature: Holm over the 6 H_aa
+  factors: Holm over the 6 H_tot
+  across_endpoints: E1 only primary; BH across all endpoints and terms is supplementary
+
+predictive_comparison:
+  rows: cell means; control cells always in training, never scored
+  folds: 10 folds of the 69 designed conditions, stratified by plate; a condition's wells stay together
+  repeats: 50; seed for repeat r = 20261007 + r
+  models:
+    - P0
+    - M1
+    - MQ
+    - M2
+    - M3
+    - 'M3-ridge: penalty on the 15 interaction coefficients only; lambda on the grid 10^-3 .. 10^3 chosen by inner plate-stratified grouped 5-fold CV, seed 20261007'
+  metrics: [out-of-fold RMSE, Q2 = 1 - SSE_model/SSE_P0, Spearman of out-of-fold predictions,
+    noise ceiling = pooled within-cell variance / 4]
+  paired_comparison: d_i = SE_MQ - SE_M3 per condition averaged over repeats; mean d with
+    condition-level bootstrap 95% CI (B = 9999, seed 20261007); range across repeats
+
+diagnostics:
+  checks:
+    - studentized residuals vs fitted; component-plus-residual vs each factor (linear and log10 axes)
+    - QQ plot; leverage and Cook's distance; residuals by plate; round 2 residuals by edge fraction
+    - within-cell SD vs cell mean
+    - lack-of-fit vs pure-error F, diagnostic only
+  flags: {cooks_d: '> 4/(N - p)', studentized_residual: '> 3.5 in absolute value', leverage: '> 0.75'}
+  model_change_rule: diagnostics never change the primary model; any change is a logged deviation
+    with both versions reported
+
+decision_rules:
+  interaction_evidence_exploratory:   # all required, for pair a:b
+    - Holm-adjusted p < 0.05 in the primary M3+P fit
+    - wild-bootstrap 95% CI excludes 0
+    - 'same sign in sensitivity fits (no plate; controls excluded; cell medians; REML) with abs(beta) >= 0.5*abs(beta_primary) in each'
+    - sign preserved in all 69 leave-one-condition-out refits
+  qualifiers:
+    scale_dependent: on the log response scale (normal scores if the log fit was skipped) the
+      pair's unadjusted p >= 0.05 or its sign differs
+    scale_ambiguous: under log10 factor coding the pair's unadjusted p >= 0.05 or its sign differs
+      (curvature and interaction are then not separable)
+    extrapolation_limited: any outer-quartile corner holds <= 1 design point
+      (round 2 Succinate:Methanol; round 1 NH4:Succinate and Methanol:PQQ)
+  suggestive: BH q < 0.10 or unadjusted p < 0.05, not all evidence criteria met
+  uncertain: everything else; estimate, CI and minimum detectable effect reported
+  forbidden_language: ["no interaction", "small, if any"]   # no equivalence margin was set
+  global_non_additivity:
+    evidence: H_int p < 0.05 and the grouped-CV interval for mean d lies above 0
+    in_sample_only: only H_int significant
+    predictive_only: only the CV shows improvement
+    uncertain: otherwise
+  curvature: same rules applied to H_aa
+
+fallbacks:   # triggers are pre-specified and none depends on significance
+  triggers:
+    - Cook's D > 1 for 3 or more cells
+    - more than 3 of the 15 interaction terms where HC3 SE differs from the classical SE by > 50%
+    - removing any single condition changes a unique block fraction (linear, curvature or
+      interaction) by more than 0.10 in absolute value
+  which: any trigger in the primary M3+P fit moves that endpoint to F1 (the M3+P results are still
+    reported, labelled not supported); if MQ+P itself has Cook's D > 1 for 3 or more cells, F2
+  F1: MQ+P with H_tot/H_add and coefficient CIs; only global H_int and grouped CV of MQ vs M3;
+    no pair attribution, no interaction fractions
+  F2: control-referenced responses; M1 with CIs plus a 21-df omnibus (curvature + interactions);
+    descriptive partial-dependence plots; no variance decomposition
+
+analyst_decisions:   # resolving the plan's open questions; owner delegated these choices
+  primary_endpoint: E1
+  round1_primary_response: sparse_auc_above_17h (see E2.response_reason)
+  media_preparation: unknown; cell-mean analysis is valid either way; within-cell variance is
+    reported as technical subsampling noise only
+  primary_factor_scale: linear mM (log10 sensitivity)
+  e4_e5: E4 analysed as a separate secondary family; residual Nd (E5) excluded as not a growth response
+  round1: analysed as its own family with its deviations flagged
+  equivalence_margin: none, so absence statements are dropped
+  round2_positions: descriptive covariates only (no randomization record)
+  timing: post hoc exploratory release in a new namespace; no manuscript claim is updated
+  exposure: disclosed above and accepted
+  review: independent skeptical reviewer that did not write the code
+  fit_gate_wells: kept, with a pre-specified exclusion sensitivity
+
+outputs:
+  directory: outputs/exploratory/anova_factor_decomposition_20261007/   # in the analysis worktree
+  contents: [plan/, design_only/, results/<endpoint>/, inputs_manifest.json, run_metadata.json,
+    deviations.jsonl, review/]
+  tracked_report: docs/exploratory/ANOVA_FACTOR_DECOMPOSITION_20261007.md
+  frozen_baseline: unchanged
+canary: >-
+  The full launcher runs once end to end on the real design with a synthetic response
+  (files, hashes and metadata verified; no unblinding) before stage B runs on E1, then E2, then E4.

@@ -1,0 +1,125 @@
+{
+ "record": "ingredient_citation_updates",
+ "date": "2026-12-04",
+ "policy": "The frozen tables are not changed. As in provenance/curated_inputs/ERRATA.json, corrections are published beside them, for the post-submission release.",
+ "candidates": "A row whose citation_update starts with 'candidate' names a paper the review used instead of the cited one. It stays a candidate until a person has checked it (checked_by_person = no).",
+ "kept_citations": "'keep the cited paper' concerns the citation only. statement_in_review says what the review did to the statement: a narrowed or background-only statement is supported in the review's version, not as the table words it.",
+ "review": {
+  "ledger": "provenance/corpus/ingredient_properties/2026-09-19.1/ledger.json",
+  "ledger_sha256": "8892acea992a348f8f95660fe4690aac55a91bf54693cefc49bf86abc50b01a0",
+  "method": "Codex/OpenAI-assisted source curation and adversarial self-review, not independent human validation. Individually scoped descriptions from the 2026-09-18 primary-source follow-up preserve historical records and remaining original-component gaps. No model experiments, numerical constraints, or study rescoring.",
+  "evidence_items": 240,
+  "evidence_by_extent": {
+   "primary_abstract": 127,
+   "primary_full_text": 95,
+   "secondary": 18
+  }
+ },
+ "doi_lookups": {
+  "file": "doi_lookups.json",
+  "dois": 250,
+  "absent": [
+   "10.1002/cbdv.201700122",
+   "10.1007/0-306-46828-x/3",
+   "10.1007/s00424-010-0920-y",
+   "10.1016/s0006-2979(97)90180-5",
+   "10.1016/s0016-7037(14)00566-3",
+   "10.1016/s0304386x23001494",
+   "10.1016/s0927776506001482",
+   "10.1016/s0969-2126(96)00126-2",
+   "10.1021/ja0089a053",
+   "10.1073/pnas.0804699108",
+   "10.1074/jbc.r116.748632",
+   "10.1074/jbc.ra119.009893",
+   "10.1093/femsre/27.2-3.263",
+   "10.1128/cmr.00010-10",
+   "10.1128/jb.01349-08",
+   "10.1128/jb.149.1.163-170.1982",
+   "10.1128/jb.182.5.1346-1349.2000",
+   "10.1128/jb.183.16.4806",
+   "10.1128/jb.184.12.3151",
+   "10.1128/jb.190.16.5616-5623.2008",
+   "10.1128/mmbr.00048-07",
+   "10.1261/rna.2102503"
+  ],
+  "rule": "absent = Crossref 404 and doi.org 404",
+  "controls": "two retracted papers, both reported with their retraction"
+ },
+ "roles_table": {
+  "table": "data/processed/mp_medium_ingredient_properties_with_roles.csv",
+  "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+  "tracked_copy": "provenance/corpus/ingredient_properties/2026-09-19.1/historical.csv",
+  "file": "roles_table_citation_updates.tsv",
+  "cited_statements": 403,
+  "by_status": {
+   "cited paper supports the (narrowed) claim": 136,
+   "cited paper supports the (narrowed) claim; extra paper also used": 1,
+   "dead DOI, reviewed source exists": 33,
+   "no reviewed support": 174,
+   "reviewed source is a different paper": 59
+  },
+  "by_statement_in_review": {
+   "background only: the source is secondary": 18,
+   "kept, within its recorded scope": 20,
+   "narrowed: the review adopted a revised statement": 191,
+   "set aside: awaiting a primary source": 28,
+   "set aside: the evidence conflicts": 13,
+   "set aside: unresolved": 16,
+   "set aside: unsupported": 117
+  },
+  "by_citation_update": {
+   "candidate: cite other_supporting_doi instead (not checked by a person)": 59,
+   "candidate: cite other_supporting_doi instead; the cited DOI does not exist (not checked by a person)": 33,
+   "keep the cited paper": 137,
+   "none proposed: the review set the statement aside": 174
+  },
+  "citing_an_absent_doi": 41,
+  "with_a_notice": [
+   "259: 10.1371/journal.pcbi.1008024: correction 10.1371/journal.pcbi.1009696"
+  ]
+ },
+ "original_sheet": {
+  "table": "data/raw/mp_medium_ingredient_properties_original.csv",
+  "sha256": "2f04e9e8014c1e7891e1344b147f35612aa3b3183a4194c66a6a335b2b223b3c",
+  "file": "original_sheet_citation_updates.tsv",
+  "statements_with_a_citation_column": 400,
+  "columns_without_a_citation_column": [
+   "Concentration",
+   "Solubility"
+  ],
+  "cited_statements": 309,
+  "statements_citing_no_doi": 91,
+  "same_cell_in_roles_table": {
+   "no": 1,
+   "yes": 308
+  },
+  "by_status": {
+   "cited paper supports the (narrowed) claim": 121,
+   "cited paper supports the (narrowed) claim; extra paper also used": 1,
+   "dead DOI, reviewed source exists": 33,
+   "no reviewed support": 112,
+   "reviewed source is a different paper": 41
+  },
+  "by_statement_in_review": {
+   "background only: the source is secondary": 14,
+   "kept, within its recorded scope": 10,
+   "narrowed: the review adopted a revised statement": 172,
+   "not reviewed": 1,
+   "set aside: awaiting a primary source": 25,
+   "set aside: the evidence conflicts": 5,
+   "set aside: unresolved": 10,
+   "set aside: unsupported": 72
+  },
+  "by_citation_update": {
+   "candidate: cite other_supporting_doi instead (not checked by a person)": 41,
+   "candidate: cite other_supporting_doi instead; the cited DOI does not exist (not checked by a person)": 33,
+   "keep the cited paper": 122,
+   "none proposed: the review set the statement aside": 112,
+   "not reviewed: the roles table cites another paper for this statement; the DOI was checked only": 1
+  },
+  "citing_an_absent_doi": 41,
+  "with_a_notice": [
+   "CoCl₂·6H₂O / Uptake Transporter: 10.1371/journal.pcbi.1008024: correction 10.1371/journal.pcbi.1009696"
+  ]
+ }
+}

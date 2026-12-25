@@ -1,0 +1,853 @@
+{
+  "approval": "pending",
+  "artifacts": [
+    {
+      "filename": "matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "id": "matplotlib-linux",
+      "package": "matplotlib",
+      "platform": "linux-aarch64-cp313",
+      "sha256": "646d95230efb9ca614a7a594d4fcacde0ac61d25e37dd51710b36477594963ce",
+      "version": "3.10.8"
+    },
+    {
+      "filename": "matplotlib-3.10.8-cp313-cp313-macosx_11_0_arm64.whl",
+      "id": "matplotlib-macos",
+      "package": "matplotlib",
+      "platform": "macos-arm64-cp313",
+      "sha256": "56271f3dac49a88d7fca5060f004d9d22b865f743a12a23b1e937a0be4818ee1",
+      "version": "3.10.8"
+    },
+    {
+      "filename": "duckdb-1.4.3-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "id": "duckdb-linux",
+      "package": "duckdb",
+      "platform": "linux-aarch64-cp313",
+      "sha256": "006aca6a6d6736c441b02ff5c7600b099bb8b7f4de094b8b062137efddce42df",
+      "version": "1.4.3"
+    },
+    {
+      "filename": "duckdb-1.4.3-cp313-cp313-macosx_11_0_arm64.whl",
+      "id": "duckdb-macos",
+      "package": "duckdb",
+      "platform": "macos-arm64-cp313",
+      "sha256": "1e5457dda91b67258aae30fb1a0df84183a9f6cd27abac1d5536c0d876c6dfa1",
+      "version": "1.4.3"
+    }
+  ],
+  "components": [
+    {
+      "applicability": "Unchanged notice files actually present in this exact Linux wheel, including the aggregate project/font/data material. Supplemental notices do not replace them.",
+      "artifact_ids": [
+        "matplotlib-linux"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:profiles[linux-aarch64-cp313].all_named_wheel_notices"
+      ],
+      "id": "matplotlib-linux-original-wheel-notices",
+      "material_ids": [
+        "matplotlib-linux--matplotlib-3.10.8.dist-info--LICENSE",
+        "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU",
+        "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX"
+      ],
+      "open_actions": [
+        "Confirm accompanying-material placement under the final delivery contract; existing notice presence is not an exhaustive obligation determination."
+      ]
+    },
+    {
+      "applicability": "Unchanged notice files actually present in this exact macOS wheel; equal bytes in a Linux wheel do not erase the separate artifact binding.",
+      "artifact_ids": [
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:profiles[macos-arm64-cp313].all_named_wheel_notices"
+      ],
+      "id": "matplotlib-macos-original-wheel-notices",
+      "material_ids": [
+        "matplotlib-macos--matplotlib-3.10.8.dist-info--LICENSE",
+        "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU",
+        "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX"
+      ],
+      "open_actions": [
+        "Confirm accompanying-material placement under the final delivery contract; preserve all existing font and data notices."
+      ]
+    },
+    {
+      "applicability": "Unchanged DuckDB and Spark-compatibility notice files present in the exact Linux wheel. Presence of the Python compatibility layer does not imply shipping a separate Spark runtime.",
+      "artifact_ids": [
+        "duckdb-linux"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/incorporation/duckdb.json:profiles[linux-aarch64-cp313].all_named_wheel_notices"
+      ],
+      "id": "duckdb-linux-original-wheel-notices",
+      "material_ids": [
+        "duckdb-linux--duckdb-1.4.3.dist-info--licenses--LICENSE",
+        "duckdb-linux--duckdb--experimental--spark--LICENSE"
+      ],
+      "open_actions": [
+        "Keep these original materials in addition to the proposed nested-source supplement; determine delivery applicability."
+      ]
+    },
+    {
+      "applicability": "Unchanged notice files present in the exact macOS wheel. Linux-only jemalloc applicability is handled separately and is not inferred here.",
+      "artifact_ids": [
+        "duckdb-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/incorporation/duckdb.json:profiles[macos-arm64-cp313].all_named_wheel_notices"
+      ],
+      "id": "duckdb-macos-original-wheel-notices",
+      "material_ids": [
+        "duckdb-macos--duckdb-1.4.3.dist-info--licenses--LICENSE",
+        "duckdb-macos--duckdb--experimental--spark--LICENSE"
+      ],
+      "open_actions": [
+        "Keep these original materials in addition to the proposed nested-source supplement; determine delivery applicability."
+      ]
+    },
+    {
+      "applicability": "Source project's full grant supplements the original wheel aggregation. No MGA changes to either retained wheel are made by this collection.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E1]",
+        "provenance/license_audit/20261019/notice-review/technical-obligation-inventory.md:Matplotlib core"
+      ],
+      "id": "matplotlib-source-grant",
+      "material_ids": [
+        "matplotlib-source--LICENSE--LICENSE"
+      ],
+      "open_actions": [
+        "If altered artifacts are distributed, identify applicable modifications and provide the required change summary; approve actual delivery placement."
+      ]
+    },
+    {
+      "applicability": "The retained AGG 2.4 permission/copyright text and complete header source reference are preserved. Later GPL AGG versions do not determine this source's grant; exact final linker selection remains incomplete.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E2,E3]",
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:components[vendored AGG 2.4]"
+      ],
+      "id": "agg-2.4-permissive-source",
+      "material_ids": [
+        "matplotlib-source--extern--agg24-svn--src--copying",
+        "matplotlib-source--extern--agg24-svn--include--agg_basics.h"
+      ],
+      "open_actions": [
+        "Retain the complete source grant and disclaimer in the approved accompanying materials; keep version-specific attribution."
+      ]
+    },
+    {
+      "applicability": "FreeType 2.6.1 offers FTL OR GPL-2.0-or-later, subject to separately licensed files. Both texts and the version-specific choice notice are retained without electing a route. The older ledger's selected_route records an audit proposal only.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E4,E5]",
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.freetype"
+      ],
+      "id": "freetype-2.6.1-unelected-alternatives",
+      "material_ids": [
+        "freetype-source--docs--LICENSE.TXT",
+        "freetype-source--docs--FTL.TXT",
+        "freetype-source--docs--GPLv2.TXT"
+      ],
+      "open_actions": [
+        "Reviewer must elect the applicable route and evaluate file exceptions; retaining both texts does not settle the choice.",
+        "If the FTL route is selected, approve the actual version-specific acknowledgment and its placement in distribution documentation."
+      ]
+    },
+    {
+      "applicability": "The FreeType version's overview identifies distinct BDF/PCF and gzip grants. Complete referenced files are preserved, including attribution and disclaimer text. Top-level FTL/GPL alternatives do not replace these source-specific conditions.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "freetype-2.6.1/docs/LICENSE.TXT",
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:components[FreeType 2.6.1]"
+      ],
+      "id": "freetype-bdf-pcf-gzip-exceptions",
+      "material_ids": [
+        "freetype-source--src--bdf--README",
+        "freetype-source--src--pcf--README",
+        "freetype-source--src--gzip--zlib.h"
+      ],
+      "open_actions": [
+        "Confirm the complete applicable file-exception scope against the chosen build and delivery contract; source recipe inclusion is not proof that every section survived linking."
+      ]
+    },
+    {
+      "applicability": "Conservative source-reference retention for the overview's MD5 exception. The overview describes debugging/development use; this is not a claim that the release wheels incorporate the MD5 implementation.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "freetype-2.6.1/docs/LICENSE.TXT:MD5 debugging-only description"
+      ],
+      "id": "freetype-md5-source-reference",
+      "material_ids": [
+        "freetype-source--src--base--md5.c",
+        "freetype-source--src--base--md5.h"
+      ],
+      "open_actions": [
+        "Record any confirmed release-build exclusion or inclusion before treating this source-reference material as an applicable binary obligation."
+      ]
+    },
+    {
+      "applicability": "Exact Matplotlib release overlay and source-selection references, including their existing notices. These are upstream packaging/configuration materials, not an invented MGA patch record or recovered generated configuration.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.freetype.patches"
+      ],
+      "id": "freetype-upstream-overlay-reference",
+      "material_ids": [
+        "matplotlib-source--subprojects--freetype-2.6.1.wrap",
+        "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--LICENSE.build",
+        "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--builds--unix--ftconfig.h.in",
+        "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--include--freetype--config--ftoption.h.in",
+        "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--meson.build",
+        "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--src--gzip--zconf.h"
+      ],
+      "open_actions": [
+        "Determine which overlay differences require modification documentation under the selected grant; approve responsible-party/date/reason statements from actual records rather than inferring them."
+      ]
+    },
+    {
+      "applicability": "Complete Qhull notice and exact Matplotlib overlay/source reference. The existing wheel's Qhull marker is preserved separately and is not a replacement for the full conditions.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E6]",
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.qhull"
+      ],
+      "id": "qhull-8.0.2-source-and-overlay",
+      "material_ids": [
+        "qhull-source--COPYING.txt",
+        "matplotlib-source--subprojects--qhull.wrap",
+        "matplotlib-source--subprojects--packagefiles--qhull-8.0.2--meson.build"
+      ],
+      "open_actions": [
+        "Review original-source availability wording and whether the overlay changes Qhull itself; approve any required modification identification by responsible party, date and reason."
+      ]
+    },
+    {
+      "applicability": "Complete copied header notice, including disclaimers, retained as an exact line excerpt. Runtime Tcl/Tk acquisition is a separate boundary; dynamic lookup does not imply runtime redistribution.",
+      "artifact_ids": [
+        "matplotlib-linux",
+        "matplotlib-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E7]",
+        "provenance/license_audit/20261019/incorporation/matplotlib.json:components[Tcl/Tk header excerpts]"
+      ],
+      "id": "tcl-tk-copied-header",
+      "material_ids": [
+        "matplotlib-source--src--_tkmini.h--lines-1-58"
+      ],
+      "open_actions": [
+        "Include the copied notice verbatim where required by the selected distribution contract; identify any modifications separately."
+      ]
+    },
+    {
+      "applicability": "Full BSD-3-Clause wrapper notice. It does not replace PostgreSQL-origin terms or the generated Bison skeleton's grant and exception.",
+      "artifact_ids": [
+        "duckdb-linux",
+        "duckdb-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E8]"
+      ],
+      "id": "libpg-query-wrapper",
+      "material_ids": [
+        "duckdb-source--external--duckdb--third_party--libpg_query--LICENSE"
+      ],
+      "open_actions": [
+        "Approve the accompanying documentation/materials placement; preserve copyright, conditions and disclaimer without implying endorsement."
+      ]
+    },
+    {
+      "applicability": "The separately recovered PostgreSQL 10.5 COPYRIGHT matches the documented import-source family. This notice retains that bounded attribution; later imports and exact final compiled selection remain unresolved.",
+      "artifact_ids": [
+        "duckdb-linux",
+        "duckdb-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/postgresql-origin-resolution.json",
+        "provenance/license_audit/20261019/notice-review/postgresql-origin-recovery.md"
+      ],
+      "id": "postgresql-origin-parser-grant",
+      "material_ids": [
+        "postgresql-10.5-copyright"
+      ],
+      "open_actions": [
+        "Review later PostgreSQL-origin changes and applicable accompanying materials; do not treat the wrapper's BSD notice as the complete upstream grant."
+      ]
+    },
+    {
+      "applicability": "Exact Bison 2.3 skeleton header retains GPL-2.0-or-later WITH Bison-exception-2.2. The full GNU GPLv2 text is retained from the bound FreeType archive as a common licence-text source, not as evidence that the Bison code came from FreeType. No alternative is elected and no exception is extended to unrelated components.",
+      "artifact_ids": [
+        "duckdb-linux",
+        "duckdb-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E9]",
+        "provenance/license_audit/20261019/incorporation/duckdb.json:bison_exception"
+      ],
+      "id": "bison-generated-parser-exception",
+      "material_ids": [
+        "duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34",
+        "freetype-source--docs--GPLv2.TXT"
+      ],
+      "open_actions": [
+        "Reviewer must confirm the special exception's applicability to the actual larger work and delivery form; distinguish larger-work use from a parser-generator distribution and preserve the exception with the original grant."
+      ]
+    },
+    {
+      "applicability": "Linux recipe and symbol evidence support this component. The macOS release recipe excludes jemalloc; this mapping intentionally does not assign the Linux inclusion finding to the macOS artifact. File-specific exceptions remain authoritative.",
+      "artifact_ids": [
+        "duckdb-linux"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E10]",
+        "provenance/license_audit/20261019/incorporation/duckdb.json:selection"
+      ],
+      "id": "jemalloc-linux-only",
+      "material_ids": [
+        "duckdb-source--external--duckdb--extension--jemalloc--jemalloc--LICENSE"
+      ],
+      "open_actions": [
+        "Review applicable source-specific exceptions and reproduce required conditions/disclaimer in accompanying materials for the actual Linux delivery route."
+      ]
+    },
+    {
+      "applicability": "Entire combined ICU notice retained conservatively, including earlier ICU, dictionary, IPADIC/ICOT, timezone and double-conversion material. Notice retention does not establish that every named nested component was incorporated or elect any grant.",
+      "artifact_ids": [
+        "duckdb-linux",
+        "duckdb-macos"
+      ],
+      "evidence_locators": [
+        "provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E11]",
+        "provenance/license_audit/20261019/notice-review/technical-obligation-inventory.md:ICU and nested data/software"
+      ],
+      "id": "icu-complete-combined-notice",
+      "material_ids": [
+        "duckdb-source--external--duckdb--extension--icu--third_party--icu--LICENSE"
+      ],
+      "open_actions": [
+        "Determine the actual included subset, any nested terms requiring separate disposition, and sufficiency/placement of the full combined notice for the final delivery contract."
+      ]
+    }
+  ],
+  "delivery_route": "undecided",
+  "incorporation_complete": false,
+  "issue": 1462,
+  "materials": [
+    {
+      "bytes": 4830,
+      "id": "matplotlib-source--LICENSE--LICENSE",
+      "member": "matplotlib-3.10.8/LICENSE/LICENSE",
+      "member_sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc",
+      "output": "notices/matplotlib-source--LICENSE--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 17444,
+      "id": "matplotlib-source--extern--agg24-svn--include--agg_basics.h",
+      "member": "matplotlib-3.10.8/extern/agg24-svn/include/agg_basics.h",
+      "member_sha256": "f711647c2b8caa78cac5d0993b59eed97f661c2369cb3e4fe1bcad2a5e575266",
+      "output": "notices/matplotlib-source--extern--agg24-svn--include--agg_basics.h.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f711647c2b8caa78cac5d0993b59eed97f661c2369cb3e4fe1bcad2a5e575266",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 443,
+      "id": "matplotlib-source--extern--agg24-svn--src--copying",
+      "member": "matplotlib-3.10.8/extern/agg24-svn/src/copying",
+      "member_sha256": "8142eedcb45844b6d082766cb02caef344ae444b806607d50d0f2bb8b5e8719c",
+      "output": "notices/matplotlib-source--extern--agg24-svn--src--copying.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "8142eedcb45844b6d082766cb02caef344ae444b806607d50d0f2bb8b5e8719c",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 2805,
+      "id": "matplotlib-source--src--_tkmini.h--lines-1-58",
+      "member": "matplotlib-3.10.8/src/_tkmini.h",
+      "member_sha256": "b43291fdf1806a7bc1de8cf2e338031c32578d9024ce666e6ebf247e0b5d8d8b",
+      "output": "notices/matplotlib-source--src--_tkmini.h--lines-1-58.txt",
+      "selection": {
+        "end": 58,
+        "kind": "lines",
+        "start": 1
+      },
+      "sha256": "70560d614ce4ae50eff0e5d6ae1316900ab3448bf412d54fbd08c3dc4a0ceec9",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 423,
+      "id": "matplotlib-source--subprojects--freetype-2.6.1.wrap",
+      "member": "matplotlib-3.10.8/subprojects/freetype-2.6.1.wrap",
+      "member_sha256": "5524fafeba28336e31fd34a21a0c01463b88fffa7d68fd4c14ab2a75a4f758ac",
+      "output": "notices/matplotlib-source--subprojects--freetype-2.6.1.wrap.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "5524fafeba28336e31fd34a21a0c01463b88fffa7d68fd4c14ab2a75a4f758ac",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 1070,
+      "id": "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--LICENSE.build",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/freetype-2.6.1-meson/LICENSE.build",
+      "member_sha256": "cb3101cb814ef48ae95cdbdb74ef44a335484f4e190837fc8df38e3c3c1f9361",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--LICENSE.build.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "cb3101cb814ef48ae95cdbdb74ef44a335484f4e190837fc8df38e3c3c1f9361",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 19537,
+      "id": "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--builds--unix--ftconfig.h.in",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/freetype-2.6.1-meson/builds/unix/ftconfig.h.in",
+      "member_sha256": "7d41e983f240e683a4863f0209c2cb01dca4a045fb42d3b26c6900f0a51ecfc4",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--builds--unix--ftconfig.h.in.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "7d41e983f240e683a4863f0209c2cb01dca4a045fb42d3b26c6900f0a51ecfc4",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 55591,
+      "id": "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--include--freetype--config--ftoption.h.in",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/freetype-2.6.1-meson/include/freetype/config/ftoption.h.in",
+      "member_sha256": "333ecde836cf7f1b1ec9957b19de8c4ab57f1ebff6da37ab168795f30de536ca",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--include--freetype--config--ftoption.h.in.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "333ecde836cf7f1b1ec9957b19de8c4ab57f1ebff6da37ab168795f30de536ca",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 4994,
+      "id": "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--meson.build",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/freetype-2.6.1-meson/meson.build",
+      "member_sha256": "3d07aeb40642e9e3945d646a7dc4db9a435c5bc34401068d20a8a69a611857ed",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--meson.build.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "3d07aeb40642e9e3945d646a7dc4db9a435c5bc34401068d20a8a69a611857ed",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 8077,
+      "id": "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--src--gzip--zconf.h",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/freetype-2.6.1-meson/src/gzip/zconf.h",
+      "member_sha256": "f6df44fcba16712efb5c9bc5bc9dcf2b10430e5e0f76025d9376deb40366dfcb",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--src--gzip--zconf.h.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f6df44fcba16712efb5c9bc5bc9dcf2b10430e5e0f76025d9376deb40366dfcb",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 919,
+      "id": "matplotlib-source--subprojects--packagefiles--qhull-8.0.2--meson.build",
+      "member": "matplotlib-3.10.8/subprojects/packagefiles/qhull-8.0.2/meson.build",
+      "member_sha256": "f775a97bfa6cba8a7c7666da14d22c842d936f076f084485ff7fdc4aac627406",
+      "output": "notices/matplotlib-source--subprojects--packagefiles--qhull-8.0.2--meson.build.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f775a97bfa6cba8a7c7666da14d22c842d936f076f084485ff7fdc4aac627406",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 368,
+      "id": "matplotlib-source--subprojects--qhull.wrap",
+      "member": "matplotlib-3.10.8/subprojects/qhull.wrap",
+      "member_sha256": "07db19912ca52af938ac3026e7fbbfa32de1053a5a246aa1056b0e1d607bf2cf",
+      "output": "notices/matplotlib-source--subprojects--qhull.wrap.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "07db19912ca52af938ac3026e7fbbfa32de1053a5a246aa1056b0e1d607bf2cf",
+      "source_id": "matplotlib-source"
+    },
+    {
+      "bytes": 6741,
+      "id": "freetype-source--docs--FTL.TXT",
+      "member": "freetype-2.6.1/docs/FTL.TXT",
+      "member_sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "output": "notices/freetype-source--docs--FTL.TXT.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 17994,
+      "id": "freetype-source--docs--GPLv2.TXT",
+      "member": "freetype-2.6.1/docs/GPLv2.TXT",
+      "member_sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "output": "notices/freetype-source--docs--GPLv2.TXT.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 1611,
+      "id": "freetype-source--docs--LICENSE.TXT",
+      "member": "freetype-2.6.1/docs/LICENSE.TXT",
+      "member_sha256": "f6333b3a9106f10190e96d9f994f934deb7a5632851a1aaf846b94651a80f4da",
+      "output": "notices/freetype-source--docs--LICENSE.TXT.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f6333b3a9106f10190e96d9f994f934deb7a5632851a1aaf846b94651a80f4da",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 8587,
+      "id": "freetype-source--src--base--md5.c",
+      "member": "freetype-2.6.1/src/base/md5.c",
+      "member_sha256": "eaa3be955cfb42702fd804f5ecc3ebea4dd23878b57ab63b343822dc273a5655",
+      "output": "notices/freetype-source--src--base--md5.c.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "eaa3be955cfb42702fd804f5ecc3ebea4dd23878b57ab63b343822dc273a5655",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 1410,
+      "id": "freetype-source--src--base--md5.h",
+      "member": "freetype-2.6.1/src/base/md5.h",
+      "member_sha256": "2f7fd79f1a8ec20e8f7febccbc445eddc25a654f4d6503f289561178e5aea781",
+      "output": "notices/freetype-source--src--base--md5.h.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "2f7fd79f1a8ec20e8f7febccbc445eddc25a654f4d6503f289561178e5aea781",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 5785,
+      "id": "freetype-source--src--bdf--README",
+      "member": "freetype-2.6.1/src/bdf/README",
+      "member_sha256": "6b24814122a7c8e0efe554f116a1cd28ee27582068474e81fa119f9d990cb226",
+      "output": "notices/freetype-source--src--bdf--README.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "6b24814122a7c8e0efe554f116a1cd28ee27582068474e81fa119f9d990cb226",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 37304,
+      "id": "freetype-source--src--gzip--zlib.h",
+      "member": "freetype-2.6.1/src/gzip/zlib.h",
+      "member_sha256": "3bca7aa1c5dd5a67781d10f8d09c8e0d0955655e703307e23b183e9abae6b94c",
+      "output": "notices/freetype-source--src--gzip--zlib.h.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "3bca7aa1c5dd5a67781d10f8d09c8e0d0955655e703307e23b183e9abae6b94c",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 3310,
+      "id": "freetype-source--src--pcf--README",
+      "member": "freetype-2.6.1/src/pcf/README",
+      "member_sha256": "3ca5dd86afa5094018dd278a234a59dbb91243bdfa7a7962dbf7512e86ca26b7",
+      "output": "notices/freetype-source--src--pcf--README.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "3ca5dd86afa5094018dd278a234a59dbb91243bdfa7a7962dbf7512e86ca26b7",
+      "source_id": "freetype-source"
+    },
+    {
+      "bytes": 1720,
+      "id": "qhull-source--COPYING.txt",
+      "member": "qhull-8.0.2/COPYING.txt",
+      "member_sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d",
+      "output": "notices/qhull-source--COPYING.txt.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d",
+      "source_id": "qhull-source"
+    },
+    {
+      "bytes": 21000,
+      "id": "duckdb-source--external--duckdb--extension--icu--third_party--icu--LICENSE",
+      "member": "duckdb-1.4.3/external/duckdb/extension/icu/third_party/icu/LICENSE",
+      "member_sha256": "f0e4446e54a2cee165d69e007f4787183d497c709664e79d6955691bfeb3f837",
+      "output": "notices/duckdb-source--external--duckdb--extension--icu--third_party--icu--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "f0e4446e54a2cee165d69e007f4787183d497c709664e79d6955691bfeb3f837",
+      "source_id": "duckdb-source"
+    },
+    {
+      "bytes": 1709,
+      "id": "duckdb-source--external--duckdb--extension--jemalloc--jemalloc--LICENSE",
+      "member": "duckdb-1.4.3/external/duckdb/extension/jemalloc/jemalloc/LICENSE",
+      "member_sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53",
+      "output": "notices/duckdb-source--external--duckdb--extension--jemalloc--jemalloc--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53",
+      "source_id": "duckdb-source"
+    },
+    {
+      "bytes": 1484,
+      "id": "duckdb-source--external--duckdb--third_party--libpg_query--LICENSE",
+      "member": "duckdb-1.4.3/external/duckdb/third_party/libpg_query/LICENSE",
+      "member_sha256": "2780b6375a5ab1901472b7694958dd0c8c1381a21f0765cbb64e1923d94c6717",
+      "output": "notices/duckdb-source--external--duckdb--third_party--libpg_query--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "2780b6375a5ab1901472b7694958dd0c8c1381a21f0765cbb64e1923d94c6717",
+      "source_id": "duckdb-source"
+    },
+    {
+      "bytes": 1622,
+      "id": "duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34",
+      "member": "duckdb-1.4.3/external/duckdb/third_party/libpg_query/src_backend_parser_gram.cpp",
+      "member_sha256": "5301d139ed9751aa119bd875919c6fb5bd42ebe8a90bc9ab2a91c9da3e98c86a",
+      "output": "notices/duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34.txt",
+      "selection": {
+        "end": 34,
+        "kind": "lines",
+        "start": 1
+      },
+      "sha256": "59877e216d0b522bf69a9d8c6ca000c99794297e306a1daa08cdeca5e61d2d65",
+      "source_id": "duckdb-source"
+    },
+    {
+      "bytes": 40129,
+      "id": "matplotlib-linux--matplotlib-3.10.8.dist-info--LICENSE",
+      "member": "matplotlib-3.10.8.dist-info/LICENSE",
+      "member_sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18",
+      "output": "notices/matplotlib-linux--matplotlib-3.10.8.dist-info--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18",
+      "source_id": "matplotlib-linux"
+    },
+    {
+      "bytes": 4816,
+      "id": "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU",
+      "member": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "member_sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+      "output": "notices/matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+      "source_id": "matplotlib-linux"
+    },
+    {
+      "bytes": 5476,
+      "id": "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX",
+      "member": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "member_sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+      "output": "notices/matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+      "source_id": "matplotlib-linux"
+    },
+    {
+      "bytes": 40129,
+      "id": "matplotlib-macos--matplotlib-3.10.8.dist-info--LICENSE",
+      "member": "matplotlib-3.10.8.dist-info/LICENSE",
+      "member_sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18",
+      "output": "notices/matplotlib-macos--matplotlib-3.10.8.dist-info--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18",
+      "source_id": "matplotlib-macos"
+    },
+    {
+      "bytes": 4816,
+      "id": "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU",
+      "member": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "member_sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+      "output": "notices/matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+      "source_id": "matplotlib-macos"
+    },
+    {
+      "bytes": 5476,
+      "id": "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX",
+      "member": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "member_sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+      "output": "notices/matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+      "source_id": "matplotlib-macos"
+    },
+    {
+      "bytes": 1072,
+      "id": "duckdb-linux--duckdb-1.4.3.dist-info--licenses--LICENSE",
+      "member": "duckdb-1.4.3.dist-info/licenses/LICENSE",
+      "member_sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
+      "output": "notices/duckdb-linux--duckdb-1.4.3.dist-info--licenses--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
+      "source_id": "duckdb-linux"
+    },
+    {
+      "bytes": 13387,
+      "id": "duckdb-linux--duckdb--experimental--spark--LICENSE",
+      "member": "duckdb/experimental/spark/LICENSE",
+      "member_sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067",
+      "output": "notices/duckdb-linux--duckdb--experimental--spark--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067",
+      "source_id": "duckdb-linux"
+    },
+    {
+      "bytes": 1072,
+      "id": "duckdb-macos--duckdb-1.4.3.dist-info--licenses--LICENSE",
+      "member": "duckdb-1.4.3.dist-info/licenses/LICENSE",
+      "member_sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
+      "output": "notices/duckdb-macos--duckdb-1.4.3.dist-info--licenses--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
+      "source_id": "duckdb-macos"
+    },
+    {
+      "bytes": 13387,
+      "id": "duckdb-macos--duckdb--experimental--spark--LICENSE",
+      "member": "duckdb/experimental/spark/LICENSE",
+      "member_sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067",
+      "output": "notices/duckdb-macos--duckdb--experimental--spark--LICENSE.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067",
+      "source_id": "duckdb-macos"
+    },
+    {
+      "bytes": 1192,
+      "id": "postgresql-10.5-copyright",
+      "member": null,
+      "member_sha256": "24cfc70cf16b3a23242c49ffce39510683bdd48cbedb8a46fe03976ee5f5c21e",
+      "output": "notices/postgresql-10.5-copyright.txt",
+      "selection": {
+        "kind": "whole"
+      },
+      "sha256": "24cfc70cf16b3a23242c49ffce39510683bdd48cbedb8a46fe03976ee5f5c21e",
+      "source_id": "postgresql-copyright"
+    }
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "matplotlib-3.10.8.tar.gz",
+      "id": "matplotlib-source",
+      "kind": "tar",
+      "sha256": "2299372c19d56bcd35cf05a2738308758d32b9eaed2371898d8f5bd33f084aa3"
+    },
+    {
+      "filename": "freetype-2.6.1.tar.gz",
+      "id": "freetype-source",
+      "kind": "tar",
+      "sha256": "0a3c7dfbda6da1e8fce29232e8e96d987ababbbf71ebc8c75659e4132c367014"
+    },
+    {
+      "filename": "qhull-8.0.2.tgz",
+      "id": "qhull-source",
+      "kind": "tar",
+      "sha256": "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b"
+    },
+    {
+      "filename": "duckdb-1.4.3.tar.gz",
+      "id": "duckdb-source",
+      "kind": "tar",
+      "sha256": "fea43e03604c713e25a25211ada87d30cd2a044d8f27afab5deba26ac49e5268"
+    },
+    {
+      "filename": "matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "id": "matplotlib-linux",
+      "kind": "zip",
+      "sha256": "646d95230efb9ca614a7a594d4fcacde0ac61d25e37dd51710b36477594963ce"
+    },
+    {
+      "filename": "matplotlib-3.10.8-cp313-cp313-macosx_11_0_arm64.whl",
+      "id": "matplotlib-macos",
+      "kind": "zip",
+      "sha256": "56271f3dac49a88d7fca5060f004d9d22b865f743a12a23b1e937a0be4818ee1"
+    },
+    {
+      "filename": "duckdb-1.4.3-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "id": "duckdb-linux",
+      "kind": "zip",
+      "sha256": "006aca6a6d6736c441b02ff5c7600b099bb8b7f4de094b8b062137efddce42df"
+    },
+    {
+      "filename": "duckdb-1.4.3-cp313-cp313-macosx_11_0_arm64.whl",
+      "id": "duckdb-macos",
+      "kind": "zip",
+      "sha256": "1e5457dda91b67258aae30fb1a0df84183a9f6cd27abac1d5536c0d876c6dfa1"
+    },
+    {
+      "filename": "PostgreSQL-10.5-COPYRIGHT.txt",
+      "id": "postgresql-copyright",
+      "kind": "file",
+      "sha256": "24cfc70cf16b3a23242c49ffce39510683bdd48cbedb8a46fe03976ee5f5c21e"
+    }
+  ],
+  "status": "draft"
+}

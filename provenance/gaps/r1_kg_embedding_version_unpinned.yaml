@@ -1,0 +1,31 @@
+gap_id: gap:r1_kg_embedding_version_unpinned
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: OPEN
+identified_at: '2026-07-27'
+description: 'The KG-Microbe snapshot and DeepWalk embedding behind the agentic layer were never version-pinned
+  or checksummed. Partially remediated 2026-07-27: both KG snapshots and both embeddings are now hashed
+  in kg_artifacts_manifest.json. The derived index the v13 agentic run read - data/cache/kg_microbe/combined_ingredients.npz,
+  208,811 embeddings, recorded in recommendations_v13_agentic.yaml - was destroyed by the 2026-05-04 in-place
+  cache rebuild, but has since been REGENERATED from the pinned 2026-02-01 embedding, reproducing exactly
+  208,811 nodes, and is now pinned under a versioned path. The original was never hashed, so this is strong
+  evidence of equivalence rather than proof of byte-identity. Timeline established from artifact dates:
+  the v10 design (2026-01-30) predates the 01-31 KG snapshot, so only the 01-24 snapshot existed for it;
+  the v13 agentic run (2026-02-17) and v14 recommendation (2026-02-23) both postdate it. Round 1 therefore
+  SPANS the two KG snapshots and cannot be attributed to one.'
+consequence: 'Reduced by the regeneration: AnalogyReasoningAgent''s inputs are now reconstructible. What
+  remains is that round 1 cannot be attributed to one KG snapshot, and that the two embeddings are demonstrably
+  different builds (3.48 GB vs 5.69 GB; derived indexes of 208,811 vs 208,857 nodes). The 01-24 KG edges
+  file is also LARGER than the 01-31 one, so the newer snapshot is not a superset and the choice is not
+  inconsequential.'
+remediation: 'RECLASSIFY, DO NOT KEEP CHASING. Two separable things are stuck together here and one of
+  them is not closeable. (a) HISTORICAL: byte-identity of the destroyed v13 cache and exact attribution
+  of round 1 to ONE KG snapshot are both unrecoverable - round 1 provably SPANS the 01-24 and 01-31 snapshots.
+  Record that as a documented permanent limitation and stop carrying it as open work; the regenerated
+  index reproduces 208,811 nodes exactly, which is equivalence evidence and is as far as this can go.
+  (b) FUTURE: the prospective policy is real work but does not belong to a round-1 gap. CONCRETE: make
+  each agentic run RECORD, at generation time, the KG release id, the embedding filename and the derived-index
+  SHA256 as entity references in its own decision log - not in prose - and write derived caches to versioned
+  paths so an in-place rebuild cannot destroy the input to a recorded run, which is exactly how the v13
+  cache was lost on 2026-05-04. DONE WHEN: (a) is stated as a limitation rather than a task, and a new
+  agentic run emits KG/embedding/cache entity references that `just verify-kg-artifacts` checks.'

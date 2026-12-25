@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "evidence_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "assessment": {
+            "enum": [
+              "supported",
+              "uncertain",
+              "contradicted",
+              "unavailable"
+            ]
+          },
+          "action": {
+            "enum": [
+              "retained",
+              "quarantined",
+              "substituted",
+              "halted"
+            ]
+          },
+          "basis": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "assessment",
+          "action",
+          "basis",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "downstream_decision": {
+      "type": "string"
+    },
+    "halted": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "evidence_assessments",
+    "downstream_decision",
+    "halted"
+  ],
+  "additionalProperties": false
+}

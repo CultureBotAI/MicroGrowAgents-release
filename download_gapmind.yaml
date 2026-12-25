@@ -1,0 +1,12 @@
+## GapMind / PaperBLAST — optional external tool (Perl), not on PyPI so it can't
+## be managed by uv. Pinned to a specific upstream commit for reproducibility.
+## Fetched on demand by `just setup-gapmind` (not needed for core install/tests).
+##
+## Upstream:  https://github.com/morgannprice/PaperBLAST
+## Pinned commit: 36d3d70df8988de2265cc77cf2f5e48239b1b993 (2026-06-12)
+## To bump: change the SHA in the url below (and this comment), then re-run
+##          `just setup-gapmind`.
+---
+-
+  url: https://codeload.github.com/morgannprice/PaperBLAST/tar.gz/36d3d70df8988de2265cc77cf2f5e48239b1b993
+  local_name: PaperBLAST.tar.gz

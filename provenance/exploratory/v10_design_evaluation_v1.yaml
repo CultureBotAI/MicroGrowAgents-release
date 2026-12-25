@@ -1,0 +1,1052 @@
+# Pre-specified plan: post hoc, exploratory, design-only evaluation of the two executed
+# six-factor designs (v10, executed in round 1; matrix_20260129, executed in round 2) and of
+# their executed plate layouts, against reference designs of the same size drawn under the
+# same bounds and constraints.
+#
+# This plan was frozen and committed BEFORE any design-quality metric (MaxPro, maximin,
+# discrepancy, projection coverage, correlation, efficiency, percentile or baseline
+# comparison) was computed on either real matrix in this branch. Before freezing, the plan
+# author only computed input sha256 values, read column headers, row counts, layout columns
+# and the short heads listed under blinding.also_seen_while_drafting, checked that the inputs
+# parse and that the executed levels equal the matrices, and regenerated both candidate pools
+# in memory with the repository's own code (regeneration). An independent read-only review of
+# the draft, using synthetic data only, preceded the freeze; its findings and their handling
+# are recorded in GitHub issue 1291.
+# It is a new, post hoc, EXPLORATORY analysis. It is design-only: no growth, Nd, fit or other
+# response is read. It evaluates the designs actually executed, adds nothing to
+# frozen_baseline.json, and changes no frozen input, output, pin, golden or reported result.
+# Manuscript use, if any, only via the author.
+schema_version: 1
+plan_id: v10-design-evaluation-v1
+status: EXPLORATORY_POST_HOC
+authored: '2026-10-08'
+requested_by: repository owner (2026-10-08)
+branch: feat/v10-design-evaluation (created from origin/main 99b57a9)
+
+scope:
+  questions:
+    - >-
+      Q1 space filling. How evenly does each executed design fill its own declared,
+      constrained box in full dimension, on the linear (unit) and log10 scales?
+    - Q2 projections. How well are single factors and factor pairs covered?
+    - Q3 estimability. How well does each design support a full quadratic model?
+    - >-
+      Q4 reference medium. How close does each design come to ctrl_media, and how many
+      points does it place in each factor's lowest decade?
+    - Q5 typicality. Is the v10 selection typical of its own optimiser on its own pool?
+    - Q6 layout. How were the designed conditions split across the executed plates?
+  design_only: true   # inputs list every column read; no response column is read anywhere
+  evaluates: >-
+    the designs actually executed. Each matrix is verified equal to its round's executed
+    levels row for row before any metric (checks.c07_executed_levels).
+  rounds: evaluated separately and never pooled
+  changes: >-
+    none to any frozen input, output, pin, golden, frozen_baseline.json entry or reported
+    result
+  manuscript: >-
+    nothing here drafts, quotes or changes manuscript text. Any use goes through the author
+    via the author-facing task register, never from this repository.
+
+naming:   # fixed; the runner, tables, plots and report use exactly these identifiers
+  v10: >-
+    round 1's executed matrix, generated 2026-01-30 (methanol 15-150 mM). The primary design.
+  matrix_20260129: >-
+    the matrix round 2 executed: member plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv
+    of MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz, byte-identical to
+    design_matrix_v9.csv (methanol 15-500 mM). Comparator only. Always under this name and
+    never called v10, although its member file name says v10.
+  round1: the executed plate layout of v10
+  round2: the executed plate layout of matrix_20260129
+  condition_ids: >-
+    MPOB_k is matrix row k within one design only. The same MPOB ID names different media in
+    the two rounds, so like condition IDs are never compared across rounds.
+
+blinding:
+  blind_to: >-
+    the values of every design-quality metric defined below as this plan computes them, for
+    either real matrix (none was computed in this branch before this plan was committed); the
+    qualitative probe results under not_blind_to were seen
+  not_blind_to:   # disclosed verbatim; seen by the plan author before freezing
+    - 'a scratch probe by a planning agent indicated: v10 beats random-pool, LHS and uniform baselines on full-dimensional criteria; ties filtered Sobol on unit-cube MaxPro and CD2; is worse on 1-D and 2-D projections, with PQQ the most thinly covered (not a result; not reproduced in this branch)'
+    - 'the exploratory ANOVA design-only stage (full rank, 42 residual df, max VIF 2.83 round 1 / 4.02 round 2; smallest detectable interaction 0.61-0.89 sigma in round 1): docs/exploratory/ANOVA_FACTOR_DECOMPOSITION_20261007.md'
+    - 'recorded generator values: MaxPro criterion 0.9615377417536678 in raw mM (lower is better per src/microgrowagents/utils/maxpro_optblock.py docstring); notes/V10_UPDATES_COMPLETE_2026-01-30.md calls 0.665 -> 0.962 an improvement across different ranges'
+    - 'a session record that the realised plates score like random partitions (round 1 at the 42nd percentile, round 2 at the 64th) - objective unspecified there'
+  also_seen_while_drafting:   # read for provenance before freezing; listed so no exposure goes undisclosed
+    - >-
+      the first three lines (header and two data rows) of design_matrix_v10.csv,
+      design_matrix_v10_INCORRECT_LABELS_20260223_121824.csv and design_matrix_v10_CORRECTED.csv;
+      control_mapping_v10.csv in full and the first three lines of block_assignments_v10.csv;
+      notes/CONTROL_MEDIA_COMPOSITION.md lines 1-140; docs/DESIGN_DIRECTORY_PROVENANCE.md;
+      docs/V10_DELIVERED_COVERAGE.md
+    - >-
+      the exploratory ANOVA plan and amendments, and the report's header, inputs, design-only
+      stage, limits, decisions and Reproduce sections, including mean leverage 0.42
+      and largest single-condition leverage 0.81 (round 1) and 0.76 (round 2) in M3+plate;
+      the sparse outer-quartile corners (round 2 Succinate:Methanol high/high empty; round 1
+      NH4:Succinate 1 point, Methanol:PQQ 2 points); the caveat that round 1's layout was not
+      randomised, position is aliased with condition and plates are imbalanced on NH4; and a
+      minimum detectable interaction of 0.58-1.07 sigma in round 2
+    - >-
+      docs/DESIGN_LINEAGE_ERRATA.md - round 1's executed methanol spans 15.83-149.28 mM; 45 of
+      round 2's 69 conditions exceed 150 mM methanol; the two archived pools share 865
+      candidates on the five non-methanol factors, and four cross-ID condition pairs share
+      all five non-methanol levels (E8)
+    - >-
+      provenance/v10_delivered_coverage_validation.json - per-factor minimum and maximum of the
+      round-2 delivered levels, and 72/68/68/68 designed wells on plates 1-4
+    - >-
+      the raw-mM MaxPro values recorded in the three design_quality_metrics files (round 1
+      0.9615377417536678; the 2026-01-29 and v9 archives 0.6650877629782945). Their other keys
+      were listed without values; none is a design-quality metric.
+    - >-
+      a session memory record - the reported generators took the unblocked selection path;
+      the generated replicate spread of block_assignments_v10.csv (2/1/1 over three plates)
+      was not executed, because both rounds put each condition's four wells on one plate;
+      round 1's ctrl_media wells were A1-D1, not the generated G02, G06, G09 and H11; the
+      generated-protocol well collisions are issue 1272
+    - >-
+      the pre-freeze checks recorded under checks.observed_at_freeze and regeneration.observed
+      (plate sizes, control-well positions, pool sizes and identity checks). They fix inputs;
+      none is a design-quality metric.
+  plan_author_computed_no_design_metric: true
+  optimiser_runs_before_freeze: >-
+    none on real data. One timing run used a synthetic pool (1,402 uniform points in
+    [0,1]^6, unrelated to either design).
+
+inputs:   # paths relative to --data-root (the maintainer checkout); read-only. Archive members
+          # are read in memory and never extracted. The runner refuses on any sha256 mismatch.
+  v10_matrix:
+    path: data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv
+    sha256: c49ec395036e2be8832c74741bc479a4229817d594412b44153ebfea97e19b1e
+    entity: ent:r1_design_matrix
+    columns_read: [Total_Phosphate, (NH4)2SO4, CoCl2, Succinate, Methanol, PQQ]
+    rows: 69   # no ID column; row k is MPOB_k of round 1
+    notes:
+      - >-
+        byte-identical to design_matrix_v10_INCORRECT_LABELS_20260223_121824.csv in the same
+        directory; the unsuffixed file is the one consistent with the round-1 plate files
+        (tests/test_v10_design_matrix_authority.py)
+      - >-
+        the same values as member design_matrix_v10.csv of
+        MP_latinhypercube_v10_maxprooptblock_long_20260130.tar.gz (archive sha256
+        894cad96f238c862ff1b6a39ef2a1df23384f30936a4a738f1ab7f6bebe003a1, member sha256
+        3f52a265c2e0fb51eb6a5c1cecf15e7cdb0fb1c73a36e3ea70bdcba3ee0d145e) with different float
+        formatting: identical under pandas' default parser, but 165 of 414 cells differ in the
+        last digits under exact parsing (errata: the same values to 1e-14). That archive is not
+        read.
+      - >-
+        ent:r2_design_matrix points at this same file (mis-linked, errata E2) and is never
+        used for round 2
+  v10_factors:
+    path: data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/factors_v10.json
+    sha256: 09a895fc76eb5556fb4758beff339cbd59efe61b399b911139c200129ec85bee
+    entity: ent:r1_factor_ranges
+    fields_read: [name, min, max, unit]
+    declared_bounds_mM:
+      Total_Phosphate: [0.5, 50.0]
+      (NH4)2SO4: [1.0, 100.0]
+      CoCl2: [0.0002, 0.1]
+      Succinate: [0.4, 150.0]
+      Methanol: [15.0, 150.0]
+      PQQ: [5.0e-05, 0.005]
+  v10_pool:
+    path: data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv
+    sha256: 1205b5bcc58c502f81e547a53a365303222d4542438db5671dd58fb08f6e037e
+    entity: ent:r1_candidate_points
+    columns_read: [Total_Phosphate_mM, (NH4)2SO4_mM, CoCl2, Succinate_mM, Methanol_mM, PQQ]
+    rows: 1402
+    use: identity check of the regenerated pool only (regeneration.gate)
+  r1_plate1:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv
+    sha256: 50135e9ededf851e166a496940a685c2c3dbf79bbbd203759606810221a1dd04
+    entity: ent:r1_plate1
+    columns_read: &r1_cols [Condition_ID, MPOB_Condition_Number, Well, Replicate, Total_Phosphate_mM, (NH4)2SO4_mM, CoCl2, Succinate_mM, Methanol_mM, PQQ]
+    never_read: &r1_never every other column (the OD600_* responses, Volume_ml, Transfer_ml and the unnamed spacer column)
+  r1_plate2:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv
+    sha256: cba55733328db41257b867ed43ae657427f0873d30cc5dfe0e11466b2643daf9
+    entity: ent:r1_plate2
+    columns_read: *r1_cols
+    never_read: *r1_never
+  r1_plate3:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv
+    sha256: 30605c2cdc5aa840be1d4feb442aa23c0cddfb4be1511edfe9a30e1d818c222d
+    entity: ent:r1_plate3
+    columns_read: *r1_cols
+    never_read: *r1_never
+  m0129_archive:
+    path: MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz   # at the root of --data-root
+    sha256: d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e
+    entity: ent:r2_delivered_design_archive
+    binding: >-
+      provenance/v10_delivered_source.json (ent:r2_delivered_design_source_binding; tracked;
+      sha256 ff3963af07a23ae4d85794a11364c6c8b479aa0f8179342c2f9ade5b9b0ca906) records the
+      same archive and member hashes
+    read: tarfile in memory; only the three members below, each a regular file; never extracted
+  m0129_matrix:
+    archive: m0129_archive
+    member: plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv
+    sha256: 19702c939e135e508159ee87eb7f81cef4f52564d70b108c91fdb33df99e43be
+    columns_read: [Total_Phosphate, (NH4)2SO4, CoCl2, Succinate, Methanol, PQQ]
+    rows: 69   # no ID column; row k is MPOB_k of round 2
+    notes:
+      - >-
+        byte-identical to member plate_designs_v9_maxprooptblock_long/design_matrix_v9.csv of
+        MP_latinhypercube_v9_maxprooptblock_long_20260127.tar.gz (archive sha256
+        70d9fc44ea5f6753e49e358b22a001acb8f33c4b2dceef67b4493fd8bd2e76ca) and to the
+        design_matrix_v10.csv member of the 2026-01-28 archive (archive sha256
+        6a2737d2563d19ecce179bb00497b328f53365e8bca64c2de90d6138227387b5). Neither is read.
+  m0129_factors:
+    archive: m0129_archive
+    member: plate_designs_v10_maxprooptblock_long/factors_v10.json
+    sha256: a8535a9ee8673f0163001afd17e84b21ae303b4838d60715fc1bbd26ff358792
+    fields_read: [name, min, max, unit]
+    declared_bounds_mM: same as v10_factors except Methanol [15.0, 500.0]
+  m0129_pool:
+    archive: m0129_archive
+    member: plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv
+    sha256: 664a5c003d16fe3c32c0b68b7890cc7094313af00b263d17901b4e65d1e126c6
+    columns_read: [Total_Phosphate_mM, (NH4)2SO4_mM, CoCl2, Succinate_mM, Methanol_mM, PQQ]
+    rows: 1147
+    use: identity check of the regenerated pool only (regeneration.gate)
+  r2_condition_rollup:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv
+    sha256: 0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6
+    entity: ent:r2_condition_rollup
+    columns_read: [condition, Phosphates, NH4SO4, CoCl2, Succinate, Methanol, PQQ, n_reps]
+    never_read: every other column (all growth summaries)
+    rows: 70 (MPOB_001-MPOB_069 in a non-sorted order, plus ctrl_media with n_reps 16)
+    use: >-
+      executed round-2 levels, read only to confirm they equal m0129_matrix row for row
+      (checks.c07_executed_levels); metrics use the full-precision matrix
+  r2_well_assignment:
+    path: data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx
+    sha256: c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04
+    entity: ent:r2_well_assignment
+    columns_read: [Plate, Well, Condition_ID, Replicate]   # its only sheet (Sheet1); it holds no response
+    rows: >-
+      340 - 276 MPOB_* wells, 16 ctrl_media wells and 48 Nd calibration-standard wells (row B,
+      12 per plate; excluded)
+    role: >-
+      the authoritative executed round-2 layout for this evaluation. It is the frozen,
+      collaborator-supplied layout key from which both round-2 fit tables were built
+      (act:r2_kinetic_fits, act:r2_kinetic_fits_590), and it carries no response.
+  r2_per_well_590_layout:
+    path: outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv
+    sha256: 8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0
+    entity: ent:r2_kinetic_fits_590
+    columns_read: [Plate, Well, Condition_ID, Replicate]   # pandas usecols; nothing else enters the analysis
+    never_read: every fit and response column
+    use: >-
+      informational cross-check only. Its 292 rows should equal the 292 culture wells of
+      r2_well_assignment after well-label normalisation; this is the layout the exploratory
+      ANOVA used. A missing file, a sha256 mismatch or an unequal layout is logged in
+      deviations.jsonl and the cross-check is skipped or recorded as failed; it never stops
+      the run (ent:r2_kinetic_fits_590 is a replayable statistic that has been re-recorded
+      before and is not in frozen_baseline.json).
+  ctrl_media:
+    recipe_mM:   # factor order; 25 / 50 / 0.001 / 15 / 125 / 0.001
+      Total_Phosphate: 25.0
+      (NH4)2SO4: 50.0
+      CoCl2: 0.001
+      Succinate: 15.0
+      Methanol: 125.0
+      PQQ: 0.001
+    recorded_in:
+      - >-
+        ent:ctrl_media_recipe (data/designs/MP_plus/VERSION_HISTORY.md, sha256
+        7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f); the six values are
+        stated in that entity's freeze_rationale in frozen_baseline.json and in
+        src/microgrowagents/provenance/builder/round0.py
+      - scripts/generate_v10_maxpro_design_long.py, generate_control_samples(), the ctrl_media dict
+      - >-
+        the control_strategy note (issue 518) in act:r1_design_generation's design_spec,
+        src/microgrowagents/provenance/builder/round1.py
+      - the executed tables - the ctrl_media rows of r1_plate1-3 and of r2_condition_rollup
+    check: >-
+      the runner requires the ctrl_media rows of the executed tables to equal recipe_mM
+      (plates exactly; the rollup within its half-unit allowance)
+
+excluded_inputs_never_used:
+  - >-
+    ent:r2_design_matrix, ent:r2_design_factor_ranges, ent:r2_design_candidate_points and
+    ent:r2_design_block_assignments (they point at round-1 files; errata E2)
+  - design_matrix_v10_CORRECTED.csv (Methanol and Succinate transposed; matches no measured data)
+  - >-
+    Sheet1.tsv, Sheet2.tsv and pipetting_protocol_v10.tsv in the round-1 results directory
+    (Methanol and Succinate transposed, errata E6), and the generator's
+    pipetting_protocol_v10.csv (not transposed; its layout was never executed, errata E5)
+  - block_assignments_v10.csv and control_mapping_v10.csv (generated layouts; not executed)
+  - >-
+    data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate{1,2,3}.tsv
+    (not the authoritative round-1 layout)
+  - every growth, Nd and fit response, in any file
+  - the 2026-01-28 and 2026-01-30 archives and the v9 archive (hashed for the record only)
+
+checks:   # run in this order before any metric; a failure stops the run with the check's name and
+          # writes no metric file (c11 only disables the seed sweep)
+  c01_plan: >-
+    this file's sha256 equals PLAN_SHA256 pinned in
+    src/microgrowagents/analysis/design_evaluation.py, and
+    provenance/exploratory/v10_design_evaluation_v1_amendments.yaml, if present, equals
+    AMENDMENTS_SHA256 pinned there; an amendments file without a pin, or a pin without the
+    file, is refused
+  c02_tree: >-
+    the analysis worktree is clean; HEAD is recorded; microgrowagents.__file__ and the library
+    resolve under this worktree's src/, or the run is refused
+  c03_hashes: >-
+    every input, archive and member listed under inputs that carries a sha256 matches it
+    (r2_per_well_590_layout as its use says; ctrl_media carries none)
+  c04_archive_members: >-
+    only the named members are read, each must be a regular file (links, directories and
+    missing members are refused), and nothing is extracted to disk
+  c05_factor_order: >-
+    each matrix header equals its factors JSON names in this order - Total_Phosphate,
+    (NH4)2SO4, CoCl2, Succinate, Methanol, PQQ. create_mp_medium_filter indexes columns by
+    position, so any reordering (such as the transposed Methanol/Succinate of
+    design_matrix_v10_CORRECTED.csv) is refused.
+  c06_matrix_shape: 69 rows x 6 finite, strictly positive values in each matrix
+  c07_executed_levels:
+    round1: >-
+      in r1_plate1-3 every designed condition has constant levels in its four wells, and
+      condition MPOB_k (MPOB_Condition_Number k) equals v10_matrix row k in all six factors
+      within relative tolerance settings.round1_level_rtol
+    round2: >-
+      r2_condition_rollup, sorted by ID, has condition MPOB_k equal to m0129_matrix row k in
+      all six factors within half a unit of the last decimal of each CSV token (the rule of
+      docs/V10_DELIVERED_COVERAGE.md, step 2)
+  c08_layouts:
+    round1: >-
+      three files of 96 distinct wells; 23 designed conditions and 4 ctrl_media wells per plate;
+      every designed condition has exactly four wells, all on one plate
+    round2: >-
+      r2_well_assignment has 340 rows, no duplicate (Plate, Well), 48 Nd standards excluded;
+      292 culture wells (76/72/72/72); 18/17/17/17 designed conditions on plates 1-4; every
+      designed condition has exactly four wells, all on one plate; the culture wells equal
+      r2_per_well_590_layout's [Plate, Well, Condition_ID, Replicate] after well labels are
+      normalised to letter plus two-digit column (G2 -> G02)
+  c09_ctrl_media: inputs.ctrl_media.check
+  c10_regeneration: regeneration.gate
+  c11_reproduction: optimiser_typicality.reproduction_gate (in the full run a failure disables the sweep only)
+  observed_at_freeze:   # the pre-freeze checks gave these; the runner re-checks and records its own
+    round1_levels_vs_v10: max relative difference 9.9e-15 (69 conditions x 6 factors; pandas default parser)
+    round2_rollup_vs_matrix_20260129: max absolute difference 5.0e-08 mM (the rollup's rounding)
+    round2_layout_key_vs_590_table: equal (292 culture wells)
+    ctrl_media: plates and rollup both 25 / 50 / 0.001 / 15 / 125 / 0.001
+    round1_ctrl_media_wells: A1, B1, C1, D1 on every plate
+    round2_ctrl_media_wells: four per plate at plate-specific positions
+
+regeneration:   # finding of the pre-freeze check of 2026-10-08; the run repeats it as a gate
+  regenerable: true   # both pools; nothing was written
+  import_root: >-
+    the analysis worktree's src/, never the maintainer checkout's (whose editable install
+    points at its own src/)
+  pool_function: microgrowagents.utils.maxpro_optblock.CandidateSetGenerator.generate_sobol
+  filter_function: microgrowagents.utils.design_constraints.create_mp_medium_filter
+  call: >-
+    raw = CandidateSetGenerator().generate_sobol(n_candidates=69 * 20, n_dimensions=6,
+    bounds=[(f['min'], f['max']) for f in factors_json], seed=42);
+    pool, stats = create_mp_medium_filter().filter_candidates(raw)
+  parameters_source: >-
+    scripts/generate_v10_maxpro_design_long.py main() - N_UNIQUE_CONDITIONS 69,
+    N_CANDIDATES_MULTIPLIER 20, SEED 42, candidate_method sobol, MAX_ITERATIONS 50,
+    CANDIDATE_SAMPLE_SIZE 400 - and the identical constants of
+    scripts/generate_v9_maxpro_design_long.py. generate_sobol rounds 1,380 up to
+    2,048 = 2^11 and scales scipy.stats.qmc.Sobol(d=6, scramble=True, seed=42) linearly to
+    the bounds.
+  observed:
+    environment: >-
+      python 3.13.8 (maintainer .venv; uv.lock does not pin Python, and the worktree .venv
+      runs 3.13.12 with the same pool hashes), numpy 2.2.6, scipy 1.16.3, pandas 2.3.3 (as
+      uv.lock pins them at 99b57a9); code at 99b57a9
+    v10: >-
+      2,048 raw -> 1,402 feasible (osmolarity removed 112, then C:N 534); equal to v10_pool in
+      the same row order: bit-identical under exact (round_trip) parsing, whose float64 sha256
+      equals regenerated_pool_sha256_float64_le (pandas' default parser reads the CSV with up
+      to 8.7e-13 relative error); all 69 rows of v10_matrix are pool members (one hit each)
+    matrix_20260129: >-
+      2,048 raw -> 1,147 feasible (osmolarity 708, then C:N 193); equal to m0129_pool in the same
+      row order, bit-identical under exact parsing (default parser: up to 8.7e-13 relative
+      error); all 69 rows of m0129_matrix are members
+    shared_draw: >-
+      both pools are filtered scalings of the same 2,048 unit-cube Sobol points; only the
+      methanol bound differs
+    regenerated_pool_sha256_float64_le:   # environment-dependent; for reference, not a gate
+      v10: 5348f3def661c4e67de73527b4f54acb90d2cae1f62bf6640b7e3b1af2cb162d
+      matrix_20260129: 96cca121494069fe6e4fe49198368b0e24bdab19dc8e59d37eb6ebac762d3904
+  gate: >-
+    the run regenerates both pools and requires the archived pool's row order and values
+    within relative tolerance 1.0e-9, and every matrix row to be a pool member within
+    1.0e-12; a failure stops the run before any metric
+  never:
+    - >-
+      instantiate MaxProOptBlockAgent or any BaseAgent. Its constructor starts provenance
+      tracking against data/processed/microgrow.duckdb relative to the working directory
+      unless MGA_PROVENANCE=off.
+    - >-
+      call main() of any generate_v*_maxpro_design_long.py script; it writes into
+      data/designs/ and the repository root
+  generation_records: >-
+    v10 has one (act:r1_design_generation, started 2026-01-30T11:58:07). The 2026-01-29
+    matrix has no provenance activity; its archive's design_quality_metrics_v10.yaml
+    (generation_date 2026-01-29T19:25:12) is its only generation trace.
+    scripts/generate_v10_maxpro_design_long.py first entered git on 2026-02-06 (33850e0). The
+    v9 archive (2026-01-27, written by scripts/generate_v9_maxpro_design_long.py, committed
+    b02dc4d) and the 2026-01-28 archive hold earlier byte-identical copies; they show how the
+    matrix could have been produced but are not a record of the 2026-01-29 run.
+
+scalings:   # per design, with that design's OWN factors JSON bounds (lo, hi)
+  factor_order: [Total_Phosphate, (NH4)2SO4, CoCl2, Succinate, Methanol, PQQ]
+  raw: >-
+    mM as in the matrix; used for bounds, constraints and feasibility (metrics.a, baseline
+    rejection, reference-set filtering), for low_decade_count, in metrics.f, and as the seed
+    sweep's objective; never as the scale of a space-filling, projection or estimability metric
+  unit: u = (x - lo) / (hi - lo), in [0, 1]
+  log: v = (log10 x - log10 lo) / (log10 hi - log10 lo), in [0, 1]; every lo is > 0
+  points: the 69 designed conditions; ctrl_media enters metrics.e only
+  note: >-
+    The designs and every baseline are sampled uniformly on the linear scale, as the
+    generator sampled; the log scale re-expresses the same points. Methanol spans exactly one
+    decade for v10 (15-150 mM) and 1.52 decades for matrix_20260129 (15-500 mM). Each design
+    is scaled by its own box, so a unit-scale value says how well a design fills its own box.
+
+metrics:   # every metric is computed for both designs on the unit and log scales unless stated
+  a_bounds_constraints:
+    bounds: >-
+      lo <= x <= hi for every value, against the design's own factors JSON (closed interval,
+      no tolerance; the matrices are full precision)
+    constraints: >-
+      microgrowagents.utils.design_constraints.create_mp_medium_filter(), evaluated in raw mM.
+      Per-row masks come from each registered constraint's function - osmolarity:
+      3 Total_Phosphate + 3 (NH4)2SO4 + 3 Succinate + Methanol <= 800; cn_ratio:
+      2 < (Methanol + Succinate) / ((NH4)2SO4 + 1e-10) < 100, strict. The feasible row count
+      must agree with ConstraintFilter.filter_candidates.
+    reported: per row the in-bounds flag of each factor, osmolarity, C:N and feasibility; per design the violation counts
+    direction: violation counts; 0 expected (both designs were selected from filtered pools)
+  b_space_filling:
+    maxpro:
+      definition: >-
+        microgrowagents.utils.maxpro_optblock.MaxProCriterion(p=None, epsilon=1.0e-6).calculate(U),
+        i.e. psi = {mean over the 2,346 pairs i<j of 1 / prod_k [(u_ik - u_jk)^2 + epsilon]}^(1/6)
+      direction: lower is better
+    maxpro_eps0:
+      definition: the same with epsilon = 0 (Joseph, Gul and Ba 2015); +inf if any pair ties in a coordinate
+      direction: lower is better
+    maximin:
+      definition: min over pairs of the Euclidean distance, scipy.spatial.distance.pdist(U, 'euclidean').min()
+      direction: higher is better
+    cd:
+      definition: >-
+        squared centred L2 discrepancy (CD2^2, Hickernell 1998), the value
+        scipy.stats.qmc.discrepancy(U, method='CD', iterative=False, workers=1) returns; tables
+        name it cd2_sq
+      direction: lower is better
+    implementation_note: >-
+      a vectorised MaxPro may replace MaxProCriterion.calculate only if a test shows equality
+      within relative tolerance 1e-12 on synthetic designs
+  c_projections:
+    one_d:   # per factor
+      occupied_bins_10: number of the 10 equal bins of [0, 1] holding >= 1 point (last bin closed); higher is better
+      occupied_bins_69: >-
+        the same with 69 equal bins (a Latin hypercube of 69 points fills all 69); higher is
+        better. Ten bins rarely discriminate at n = 69 on the unit scale, so both are reported.
+      ks_uniform: scipy.stats.kstest(u, 'uniform').statistic, distance to U(0, 1); lower is better
+      min_gap: smallest difference between sorted projected values; higher is better
+      summaries: >-
+        min occupied_bins_69, max ks_uniform and min min_gap over the six factors; the factor
+        attaining each summary is reported. The reference is the baselines' distribution, not
+        U(0, 1): no feasible design is uniform on a factor the constraints shape.
+    two_d:   # all 15 pairs
+      min_distance: min Euclidean distance between the 69 points projected on the pair; higher is better
+      occupied_cells_8x8: number of the 64 equal cells of [0, 1]^2 holding >= 1 point; higher is better
+      summaries: min over pairs of each
+    correlation:
+      pearson: scipy.stats.pearsonr per pair (on the unit scale this equals the raw-mM correlation)
+      max_abs_r: max over the 15 pairs of |r|; lower is better
+  d_estimability:
+    model: >-
+      full quadratic, 28 columns in this order - intercept; 6 main effects z_j; 6 squares
+      z_j^2; 15 products z_j z_k (j < k, factor order) - with z = 2u - 1 (unit) or z = 2v - 1
+      (log): box-centred, never sample-centred, and squares not re-centred, for d_efficiency
+      and spv, which do not depend on centring. No plate term.
+    d_efficiency: >-
+      100 * exp(slogdet(F'F) / p) / n with p model columns and n runs (p = 28, n = 69 for the
+      designs; numpy.linalg.slogdet; 0 if F'F is singular); higher is better. This is
+      efficiency relative to a hypothetical orthogonal design with F'F = n I in the z coding
+      (the JMP/SAS convention), which no design attains for this model; values are read only
+      against the reference distributions, never as percentages of an attainable optimum.
+    spv: >-
+      scaled prediction variance SPV(x) = n f(x)' (F'F)^-1 f(x) (n = 69 for the designs) on a
+      fixed reference set;
+      spv_mean (lower is better) and spv_max (lower is better)
+    reference_sets: >-
+      2^14 scrambled Sobol points w in [0,1)^6 (scipy.stats.qmc.Sobol(d=6, scramble=True,
+      rng=seeds.reference_set)). Unit version - x = lo + w (hi - lo); log version -
+      x = lo (hi / lo)^w; z = 2w - 1 in both. "feasible" keeps the points whose x passes the
+      design's own bounds and filter (primary); "box" keeps all 16,384 (secondary). The
+      number kept is reported.
+    vif: >-
+      diag of the inverse correlation matrix of the 27 non-intercept columns of the model
+      rebuilt from main effects centred at the design's own mean (z_j minus its mean over the
+      69 points) before squares and products are formed; max_vif and its term reported (lower
+      is better); +inf if singular. The VIF of the box-centred columns goes to vif.tsv as
+      vif_box_centred, for reference only and never as a headline: it mainly measures the
+      collinearity of z_j with z_j^2 that box-centring creates when points crowd one end of a
+      range. Neither is comparable with the ANOVA's VIFs, which used sample z-scores and a
+      plate term.
+  e_ctrl_media:
+    nearest_distance: >-
+      min over the 69 points of the Euclidean distance to ctrl_media, both scaled by the
+      design's own box (unit and log); the nearest condition ID is reported; lower = closer
+    low_decade_count: >-
+      per factor, the number of points with x < 10 lo (the lowest decade of the declared
+      range). Methanol's count is flagged degenerate for v10, whose whole range is one decade.
+      Higher = more points at low concentration (descriptive).
+    low_log_tenth_count: per factor, the number of points with v < 0.1 (a scale-free companion)
+  f_criterion_scale:
+    purpose: document how the generator's criterion depends on units; never used to rank
+    values:
+      maxpro_raw_mM: MaxProCriterion(p=None, epsilon=1.0e-6).calculate(raw matrix), the generator's own scale
+      maxpro_raw_mM_eps0: the same with epsilon = 0
+      side_by_side: the unit and log maxpro and maxpro_eps0 of metrics.b
+      recorded: >-
+        v10 0.9615377417536678 (ent:r1_design_quality); matrix_20260129 0.6650877629782945
+        (the 2026-01-29 archive's design_quality_metrics_v10.yaml, member sha256
+        3660e6c004c3a6f15412e42774357751bf812e0159308c221dbb7a7e874a7866)
+      recorded_check: >-
+        |maxpro_raw_mM - recorded| <= 1e-9 recorded; a mismatch is logged as a deviation,
+        not a stop
+      identity_check: >-
+        with epsilon = 0, maxpro_raw_mM_eps0 * prod_k (hi_k - lo_k)^(2/6) must equal the unit
+        maxpro_eps0 within 1e-9 (relative); a failure stops the run before any metrics.f file
+        is written and is logged as a gate failure (it would signal an implementation error)
+      eps_dominated_pair_share: >-
+        per factor, the share of the 2,346 pairs whose squared raw difference is below
+        epsilon (1e-6 mM^2), i.e. pairs whose term for that factor is set by epsilon
+    rationale: >-
+      Without epsilon the raw criterion is the unit criterion divided by
+      prod_k (hi_k - lo_k)^(1/3). Within one box it therefore ranks designs exactly as the
+      unit criterion does, but its value depends on units and on the box - the methanol
+      bounds alone shift it by (485 / 135)^(1/3), about 1.53, between designs that are
+      identical on the unit cube, so values from different boxes are not comparable. With
+      epsilon, a factor's term in a pair is set by epsilon whenever its raw difference is
+      below 0.001 mM (the square root of epsilon). That is about a fifth of PQQ's 0.00495 mM
+      span, 1% of CoCl2's and a far smaller share of every other factor's, so the raw
+      criterion barely registers PQQ spacing. (Bounds-only arithmetic; no design value was
+      used.)
+  g_executed_layout:   # each round separately; designed conditions only unless stated
+    plates_observed:   # counted from the pinned files before freezing (layout columns only)
+      round1: >-
+        3 plates (file names plate1-3); 23 designed conditions per plate; 4 ctrl_media wells
+        per plate (A1-D1); each designed condition has 4 wells on one plate; 96 wells per plate
+      round2: >-
+        4 plates; 18 / 17 / 17 / 17 designed conditions on plates 1-4; 4 ctrl_media wells per
+        plate; 76 / 72 / 72 / 72 culture wells; 12 Nd-standard wells per plate in row B
+        (excluded); each designed condition has 4 wells on one plate
+    plate_factor_association:
+      statistic: >-
+        scipy.stats.kruskal across plates of the designed conditions' levels, one value per
+        condition, per factor (H; df = plates - 1). Rank-based, so raw, unit and log give
+        the same H.
+      also_reported: >-
+        the asymptotic p as a descriptive statistic only, and the percentile of H among the
+        layout null partitions
+      direction: lower H = less plate-factor association
+    edge_wells:
+      definition: >-
+        row A or H, or column 1 or 12 of the 8 x 12 plate (36 of 96 positions); well labels
+        normalised to letter plus two-digit column
+      reported: >-
+        per plate and overall - designed wells in edge positions / designed wells; designed
+        conditions with >= 1 edge well / designed conditions; the distribution of edge wells
+        per condition (0-4); ctrl_media wells in edge positions; Spearman rho between a
+        condition's edge-well count and each factor's level (descriptive, no null)
+    partition_percentile:
+      objectives:
+        J_maxpro_unit: >-
+          primary. Sum over plates of MaxProCriterion(p=None, epsilon=1.0e-6) on the unit
+          levels of that plate's designed conditions; lower = more space-filling within plates
+        J_maxpro_log: the same on the log scale
+        H_sum: >-
+          sum over the six factors of the Kruskal-Wallis H; lower = plates more alike, summed
+          over the six factors (one factor can still differ)
+      null: >-
+        N random partitions of the 69 designed conditions into groups of the observed plate
+        sizes (round 1 23/23/23; round 2 18/17/17/17, plate 1 holding 18), each from
+        Generator.permutation(69) cut at the cumulative sizes; one numpy Generator per round,
+        seeded by seeds.layout_null
+      percentile: pct_asc of the observed value among the N null values (definition under percentiles)
+      control_cells: excluded (one fixed recipe per plate)
+      scale_used: each round's own matrix scaled by its own box (round 2 uses methanol 15-500)
+
+baselines:   # n = 69 under each design's own bounds and constraints
+  n: 69
+  replicates: settings.baseline_replicates per baseline per design (canary settings.canary_baseline_replicates)
+  sampling_scale: >-
+    linear, uniform within each design's own box, filtered by create_mp_medium_filter(), as
+    the generator sampled
+  types:
+    pool_subset:
+      designs: [v10, matrix_20260129]
+      draw: >-
+        numpy.random.default_rng(seed).choice(len(pool), size=69, replace=False) rows of the
+        design's own regenerated pool (v10 1,402 rows; matrix_20260129 1,147 rows)
+    sobol_filtered:
+      designs: [v10, matrix_20260129]
+      draw: >-
+        sampler = scipy.stats.qmc.Sobol(d=6, scramble=True, rng=seed); draw 128 points, then,
+        while fewer than 69 are feasible, draw as many again as already drawn (cumulative
+        totals 128, 256, 512, ...; drawing power-of-2 totals only avoids SciPy's balance
+        warning - the kept points are the feasible members of a prefix of about 90-135 points
+        and do not form a balanced (t, m, s)-net), scale linearly to the box and keep the first
+        69 feasible points in sequence order
+    lhs_filtered:
+      designs: [v10, matrix_20260129]
+      draw: >-
+        sampler = scipy.stats.qmc.LatinHypercube(d=6, scramble=True, strength=1,
+        optimization=None, rng=seed); draw independent size-69 Latin hypercubes
+        (sampler.random(69)), scale linearly and keep feasible points in draw order until 69
+        are kept. Rejection breaks the Latin property, so the result is stratified, then
+        filtered; it is not a Latin hypercube.
+    uniform_feasible:
+      designs: [v10, matrix_20260129]
+      draw: >-
+        rng = numpy.random.default_rng(seed); draw batches rng.random((69, 6)), scale
+        linearly and keep feasible points in draw order until 69 are kept (uniform on the
+        feasible region, by rejection)
+  per_replicate_record: seed, points drawn before 69 were kept (n_drawn), and every scalar metric of b-e
+  not_in_baselines: >-
+    metrics.f (raw-mM criterion; documents units, never ranked) and the layout metrics
+  not_included: >-
+    log-uniform reference designs and designs optimised for maximin, MaxPro or discrepancy.
+    The question is how the executed designs compare with designs drawn as the generator drew
+    its candidates.
+
+optimiser_typicality:   # seed sweep, v10 only
+  feasible: >-
+    yes. The optimiser is pure in-memory code; the sweep calls it directly and writes only
+    under the output root.
+  call_per_seed: >-
+    pool = the regenerated v10 pool (regeneration.call); numpy.random.seed(s);
+    init = pool[numpy.random.choice(len(pool), size=69, replace=False)];
+    res = ExchangeOptimizer(MaxProCriterion(p=None, epsilon=1.0e-6)).optimize(candidates=pool,
+    initial_design=init, max_iterations=50, tolerance=1e-8, candidate_sample_size=400)
+  fidelity: >-
+    this is the order of random draws in MaxProOptBlockAgent._generate_design
+    (src/microgrowagents/agents/maxpro_optblock_agent.py) - Sobol pool on its own Generator,
+    then numpy.random.seed(seed), the initial choice and the stochastic exchange on the legacy
+    global RNG - without constructing the agent (regeneration.never). The pool stays the
+    seed-42 pool for every s; only the optimiser's seed varies.
+  reproduction_gate: >-
+    s = 42 must reproduce v10_matrix (the same 69 rows in the same order, relative tolerance
+    1e-9) and the recorded criterion 0.9615377417536678 (relative tolerance 1e-9). In the
+    canary a failure fails c11; running the full evaluation without the sweep then needs an
+    owner decision recorded in deviations.jsonl before the full run (canary.pass). In the full
+    run a failure is logged, the sweep is not run, and the rest of the evaluation proceeds.
+    Both that continuation and a sweep shortfall (K_run < 49) are also reported through
+    microgrowagents.failures.report_degraded_operation(); under MGA_STRICT_FAILURES=1 that
+    raises and the run stops there, which is the repository's diagnostic mode.
+  reproduction_informational: >-
+    the same call with the 2026-01-29 bounds and pool and s = 42 is run once and compared
+    with m0129_matrix and 0.6650877629782945. It documents whether the repository's code
+    reproduces the round-2 matrix, which has no generation record; it gates nothing.
+  seeds: settings.sweep_seeds (0-49 without 42; K = 49), started in ascending order
+  per_seed_cap: max_iterations = 50, as in the generator; a started run is never truncated
+  runtime_basis: >-
+    synthetic timing on 2026-10-08 - about 9.5 s per exchange iteration (1,402-point
+    synthetic pool, 69 points, 400 sampled candidates), so at most about 8 min per seed at 50
+    iterations; the recorded v10 run needed 13 iterations
+  parallelism: one process per seed, at most settings.sweep_max_workers at a time
+  wall_clock_cap: >-
+    settings.sweep_wall_clock_cap_hours for the whole sweep. A seed not started when the cap
+    is reached is not run; K_run is reported and the shortfall logged as a deviation.
+  per_seed_record: the 69 selected rows, final raw-mM criterion, iterations, converged flag, wall time
+  metrics: >-
+    every scalar metric of b-e for each sweep design, plus the raw-mM criterion (the
+    optimiser's own objective)
+  report: >-
+    v10's percentile among the K_run sweep designs per metric (definition under
+    percentiles). This asks whether the seed-42 outcome is typical of this optimiser on this
+    pool; it is not a baseline for other designs.
+
+percentiles:
+  pct_asc: '100 (#{reference < real} + 0.5 #{reference == real}) / B_eff'   # mid-rank; reference = baseline, sweep or null values
+  share_beaten: >-
+    the share of reference values the real design is better than, ties counted half -
+    pct_asc / 100 when higher is better, 1 - pct_asc / 100 when lower is better. Defined only
+    for metrics whose direction is higher or lower is better; written as NA, with pct_asc
+    still reported, for low_decade_count, low_log_tenth_count and nearest_distance, whose
+    direction is descriptive (nearest_distance: lower = closer to ctrl_media, not better)
+  nonfinite: >-
+    +inf (for example a singular model's VIF) is ordered as the worst value for that metric;
+    NaN values are excluded and counted (B_eff = B - n_nan)
+  quantiles: reference median, 2.5% and 97.5% (numpy.quantile, method 'linear')
+  precision: >-
+    the Monte Carlo standard error of a share from R reference values is at most 0.5 /
+    sqrt(R): 0.016 for baselines (R = B = 1000), 0.005 for the layout null (R = N = 10000)
+    and 0.071 for the seed sweep at K_run = 49 (larger if the wall-clock cap shortens it; one
+    seed moves the percentile by 100 / K_run >= 2.04 points). A percentile is not interpreted
+    as differing from 50, or from another percentile, by less than two standard errors of
+    that difference: 3.2 points from 50 and 4.5 points between baseline percentiles with
+    independent references; 1.0 point for the layout null; 14.3 points from 50 for the sweep
+    at K_run = 49. Sweep results are reported as rank r of K_run with a 95% Wilson interval
+    for the share.
+
+seeds:
+  base_seed: 20261008
+  baseline_replicate: base_seed + 10000 (100 design_index + baseline_index) + b, with b = 0 .. B - 1
+  design_index: {v10: 1, matrix_20260129: 2}
+  baseline_index: {pool_subset: 1, sobol_filtered: 2, lhs_filtered: 3, uniform_feasible: 4}
+  layout_null: base_seed + 10000 (300 + round_index), round_index 1 or 2; one Generator per round drawing permutations in order
+  reference_set: base_seed + 4000000
+  sweep: numpy.random.seed(s) for s in settings.sweep_seeds (the legacy global RNG, as the generator)
+  pool: 42, the generator's own seed (fixed by the executed designs)
+  canary: >-
+    the same formulas. The canary's replicates are b = 0 .. 19 and its permutations the first
+    200 of the full run's round-1 stream, so the full run must reproduce them (determinism).
+  integer_passing: >-
+    an integer seed goes to numpy.random.default_rng(seed) or, for a qmc engine, to its rng
+    keyword exactly as written (in scipy 1.16.3 the engine then draws from a child spawned
+    from default_rng(seed)); never the legacy seed keyword, which the generator's own Sobol
+    pool uses and which gives a different stream; run_metadata records numpy and scipy
+    versions
+
+settings:   # read by scripts/run_design_evaluation.py
+  n_points: 69
+  baseline_replicates: 1000
+  canary_baseline_replicates: 20
+  layout_null_partitions: 10000
+  canary_layout_null_partitions: 200
+  sweep_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 49]
+  canary_sweep_seeds: [42, 0]   # the reproduction gate and one timing seed
+  sweep_max_workers: 8
+  sweep_wall_clock_cap_hours: 3
+  maxpro_epsilon: 1.0e-6
+  bins_1d: [10, 69]
+  grid_2d: 8
+  reference_set_log2_size: 14
+  sobol_first_block: 128   # then doubled while fewer than 69 are feasible
+  pool_rtol: 1.0e-9
+  membership_rtol: 1.0e-9
+  reproduction_rtol: 1.0e-9
+  recorded_check_rtol: 1.0e-9
+  round1_level_rtol: 1.0e-9
+  determinism_rtol: 1.0e-12
+  tsv_float_format: '%.17g'
+  csv_float_precision: round_trip   # every numeric CSV/TSV input, and every output the run re-reads, is parsed with pandas.read_csv(..., float_precision='round_trip'), which is exact
+
+canary:   # mandatory; same launcher, environment and output root as the full run
+  command: uv run python scripts/run_design_evaluation.py canary --data-root <maintainer checkout>
+  scope: >-
+    v10 and round 1 only; settings.canary_baseline_replicates per baseline (b = 0 .. 19);
+    layout null N = settings.canary_layout_null_partitions; the seed-sweep reproduction gate
+    (s = 42) and one timing seed (s = 0)
+  pass: >-
+    every file in outputs.canary_files except outputs_manifest.sha256 and canary_check.json
+    exists, is non-empty and is listed in that attempt's outputs_manifest.sha256 with a
+    matching sha256; outputs_manifest.sha256 exists and is non-empty; canary_check.json is
+    then written with the result and the manifest's own sha256; every file in
+    outputs.root_files exists and is non-empty, and the plan copy's sha256 equals PLAN_SHA256
+    (root files stay out of the attempt's manifest because deviations.jsonl is append-only);
+    checks c01-c10 passed; and c11 passed, or failed and the owner decided to run the full
+    evaluation without the seed sweep, recorded in deviations.jsonl (kind amendment,
+    decided_before_full_run true) before the full run
+  failure: >-
+    the attempt directory is kept; the cause is logged in deviations.jsonl; after any fix
+    the canary runs again as a new attempt. A fix and the full run never share a step.
+  full_run_condition: >-
+    full refuses unless the latest canary attempt passed under canary.pass (including its c11
+    alternative) at the same HEAD and plan sha256; under the c11 alternative full runs no
+    seed sweep
+  proves: >-
+    inputs, hashes, both pool regenerations, the optimiser reproduction, every v10 and
+    round-1 output path, the sweep's one-process-per-seed worker path (s = 0 runs in a worker
+    process exactly as in full) and the launcher's environment. It cannot show the
+    matrix_20260129 and round-2 outputs, determinism.json, the sweep summaries, behaviour at
+    full B and N, contention among sweep_max_workers processes or the sweep's total wall
+    time; those stay unverified until the full run.
+
+outputs:
+  runner: scripts/run_design_evaluation.py   # subcommands canary, full, summarize; --data-root <checkout>, --out <root>
+  library: src/microgrowagents/analysis/design_evaluation.py   # PLAN_RELPATH, PLAN_SHA256, metric functions
+  root: outputs/exploratory/v10_design_evaluation_<YYYYMMDD>/   # in the ANALYSIS worktree; gitignored
+  date_rule: >-
+    <YYYYMMDD> is the UTC date the first canary attempt starts; canary, full and summarize
+    all write into that one root. full and summarize take --out explicitly or resolve the
+    single existing outputs/exploratory/v10_design_evaluation_*/ that holds canary/, and
+    refuse if there is none or more than one.
+  policy: >-
+    scripts/run_design_evaluation.py is added to config/mypy_maintained_scripts.txt in sorted
+    order; the library and both test files add no mypy error (just mypy-scopes)
+  write_rule: >-
+    a stage never writes into an existing stage directory, never writes under --data-root,
+    and writes outside the root only the tracked manifest (summarize)
+  root_files:
+    - plan/v10_design_evaluation_v1.yaml   # byte copy of the committed plan
+    - plan/plan_sha256.json
+    - inputs_manifest.json   # every input, archive and member - path, member, entity, expected and observed sha256
+    - deviations.jsonl   # first line is the run-start record R0, so it is never empty
+  canary_files:   # under canary/attempt_<n>/; v10 and round 1 only
+    - run_metadata.json   # plan sha256, HEAD, clean flag, uv.lock sha256, versions, seeds, B, N, timings
+    - checks.json   # c01-c11 with observed values
+    - regeneration.json   # counts, removals per constraint, differences vs the archived pool, membership indices
+    - designs/v10/points.tsv   # condition_id, role, raw, unit and log levels (69 designed rows + ctrl_media)
+    - designs/v10/bounds_constraints.tsv   # metrics.a per row
+    - designs/v10/metrics_scalar.tsv   # long - design, scaling, metric, value, direction
+    - designs/v10/projections_1d.tsv   # scaling, factor, occupied_bins_10, occupied_bins_69, ks_uniform, min_gap
+    - designs/v10/projections_2d.tsv   # scaling, pair, min_distance, occupied_cells_8x8, pearson_r
+    - designs/v10/estimability.tsv   # scaling, reference set, n_reference, rank, d_efficiency, spv_mean, spv_max, max_vif, term
+    - designs/v10/vif.tsv   # scaling, term, vif
+    - designs/v10/ctrl_media_coverage.tsv   # metrics.e, long
+    - designs/v10/criterion_scale.tsv   # metrics.f
+    - baselines/v10/pool_subset.tsv   # one row per replicate - b, seed, n_drawn, every scalar metric
+    - baselines/v10/sobol_filtered.tsv
+    - baselines/v10/lhs_filtered.tsv
+    - baselines/v10/uniform_feasible.tsv
+    - baselines/percentiles.tsv   # design, baseline, metric, scaling, direction, real, B_eff, n_nan, n_inf, median, q025, q975, pct_asc, share_beaten
+    - layout/round1/plate_membership.tsv   # condition_id, plate, wells, n_edge_wells
+    - layout/round1/plate_factor_kw.tsv   # factor, H, df, p_descriptive, null pct_asc
+    - layout/round1/edge_wells.tsv   # plate, quantity, factor, value (long)
+    - layout/round1/partition_null.tsv   # permutation, J_maxpro_unit, J_maxpro_log, H_sum, H per factor
+    - layout/round1/partition_summary.tsv   # objective, observed, N, median, q025, q975, pct_asc, direction
+    - seed_sweep/reproduction.json   # the s = 42 gate (v10)
+    - seed_sweep/runs.tsv   # design, seed, status, iterations, converged, criterion_raw_mM, wall_seconds
+    - seed_sweep/designs.tsv   # seed, row, raw levels
+    - seed_sweep/metrics.tsv   # seed, every scalar metric
+    - plots/projections_v10_unit.png
+    - plots/projections_v10_log.png
+    - plots/baseline_percentiles_v10.png
+    - plots/partition_null_round1.png
+    - outputs_manifest.sha256   # sha256 of every file above; excludes itself and canary_check.json
+    - canary_check.json   # written last - pass flag, per-file results, the manifest's own sha256
+  full_files:   # under full/
+    - run_metadata.json   # also names the passing canary attempt
+    - checks.json
+    - regeneration.json
+    - determinism.json   # the canary's 20 replicates and 200 permutations recomputed, within settings.determinism_rtol
+    - designs/<design>/points.tsv   # <design> = v10 and matrix_20260129, for each of the nine design files
+    - designs/<design>/bounds_constraints.tsv
+    - designs/<design>/metrics_scalar.tsv
+    - designs/<design>/projections_1d.tsv
+    - designs/<design>/projections_2d.tsv
+    - designs/<design>/estimability.tsv
+    - designs/<design>/vif.tsv
+    - designs/<design>/ctrl_media_coverage.tsv
+    - designs/<design>/criterion_scale.tsv
+    - baselines/<design>/pool_subset.tsv
+    - baselines/<design>/sobol_filtered.tsv
+    - baselines/<design>/lhs_filtered.tsv
+    - baselines/<design>/uniform_feasible.tsv
+    - baselines/percentiles.tsv
+    - layout/<round>/plate_membership.tsv   # <round> = round1 and round2, for each of the five layout files
+    - layout/<round>/plate_factor_kw.tsv
+    - layout/<round>/edge_wells.tsv
+    - layout/<round>/partition_null.tsv
+    - layout/<round>/partition_summary.tsv
+    - seed_sweep/reproduction.json   # the v10 gate and the matrix_20260129 informational check
+    - seed_sweep/runs.tsv
+    - seed_sweep/designs.tsv
+    - seed_sweep/metrics.tsv
+    - seed_sweep/percentiles.tsv   # metric, scaling, direction, v10 value, K_run, median, q025, q975, pct_asc, share_beaten
+    - seed_sweep/runtime.json   # per-seed wall time, workers, cap, projected and actual totals
+    - plots/projections_<design>_unit.png
+    - plots/projections_<design>_log.png
+    - plots/baseline_percentiles_<design>.png
+    - plots/partition_null_<round>.png
+    - plots/seed_sweep.png
+    - outputs_manifest.sha256   # every file under full/ except itself
+  summary_files:   # under summary/, written by summarize
+    - summary.json   # gates, K_run, deviations count, headline values per design and baseline
+    - percentile_overview.tsv   # one row per design x baseline x scaling x headline metric
+  headline_metrics: >-
+    maxpro, maximin, cd, min occupied_bins_69, max ks_uniform, min 2-D min_distance, min 2-D
+    occupied_cells_8x8, max_abs_r, d_efficiency, spv_mean (feasible), max_vif and the
+    ctrl_media nearest_distance, each on the unit and log scales. Every other metric stays
+    in the full tables.
+  tracked_manifest: >-
+    provenance/exploratory/v10_design_evaluation_<YYYYMMDD>_outputs.sha256 - every file
+    under the root (relative paths, sha256sum format), written by summarize and committed with
+    the report
+  deviations_log: >-
+    deviations.jsonl at the root. One JSON object per line - id, utc, stage, kind (run_start,
+    amendment, incident, deviation, gate_failure), description, reason, evidence,
+    decided_before_full_run. Append only.
+  report: docs/exploratory/V10_DESIGN_EVALUATION_<YYYYMMDD>.md
+
+amendments:
+  before_canary: >-
+    only in a separate file provenance/exploratory/v10_design_evaluation_v1_amendments.yaml,
+    with its own pinned sha256 and a reason for each item; this plan file is never edited after
+    it is committed
+  after_canary: >-
+    only to fix a defect the canary exposed (a code error, an unreadable input, a missing
+    output), logged with the attempt that showed it, followed by a new canary attempt. No
+    metric definition, baseline, seed or setting changes after the canary has run. The only
+    other permitted post-canary change is the owner decision of
+    optimiser_typicality.reproduction_gate to run without the seed sweep.
+  after_full: >-
+    nothing pre-specified changes. Extra analyses go to review/post_hoc/, are labelled post
+    hoc, and never alter a pre-specified table.
+
+interpretation:   # fixed in advance
+  - >-
+    Percentiles are descriptive. Each is the position of an executed design within a stated
+    reference distribution (baseline type, the design's own box and constraints, n = 69).
+    No p-value, significance or "better design" claim is made; the Kruskal-Wallis p is a
+    descriptive statistic of the realised partition, not a test.
+  - >-
+    No design metric is primary and no composite design score is formed (J_maxpro_unit,
+    J_maxpro_log and H_sum are layout objectives). A design that leads on full-dimensional
+    criteria and trails on projections shows a trade-off, not a verdict.
+  - >-
+    The unit and log scales are reported side by side and neither is privileged. The raw-mM
+    criterion documents unit dependence only and is never used to rank; the 0.665 -> 0.962
+    change compares criteria computed in different boxes, the criterion is lower-is-better,
+    and the change is never described as an improvement.
+  - >-
+    No ranking across rounds is a judgement of round 2. Its matrix was not chosen as a
+    response to round 1 - it already existed before v10 was generated (byte-identical copies
+    are in the v9 archive of 2026-01-27 and the 2026-01-28 archive, and it was delivered in
+    the 2026-01-29 archive), and whether its use in round 2 was deliberate is not recorded.
+    v10 and matrix_20260129 fill different boxes and feasible regions; their results are
+    reported in parallel, each against its own baselines.
+  - Like condition IDs are never compared across rounds.
+  - >-
+    Partition percentiles describe the realised plates only. The reported generators took
+    the unblocked selection path and optimised no within-plate objective. Under a random
+    partition the percentile is uniform on 0-100: its mean is 50, but 20% of random layouts
+    fall in 40-60 and 10% outside 5-95, so about two of the 18 layout percentiles (2 rounds x
+    [J_maxpro_unit, J_maxpro_log, H_sum and six factor H]) are expected outside 5-95 by
+    chance. No single percentile, near 50 or not, is evidence for or against a within-plate
+    objective.
+  - >-
+    Estimability metrics hold for the stated quadratic model, box-centred coding and no plate
+    term. They do not speak to the exploratory ANOVA's fits (sample z-scores, plate term,
+    cell means).
+  - >-
+    The seed sweep describes this optimiser's spread on this pool; it does not rank v10
+    against other design methods.
+  - >-
+    Any manuscript use goes through the author; decisions are routed to the author-facing
+    task register; the report quotes no manuscript text.
+
+not_covered:
+  - responses of either round (growth, Nd, fits); nothing here bears on effects
+  - >-
+    blocking that never ran - no within-plate objective was optimised (the reported
+    generators call the unblocked path; only the superseded v7 and v8 generators called the
+    blocked optimiser); the layout metrics describe the realised partitions only
+  - >-
+    the unused generated layouts - the well layout of pipetting_protocol_v10.csv
+    (assign_randomized_wells) and its well collisions (issue 1272), the generated ctrl_media
+    positions G02, G06, G09 and H11 (executed A1-D1), and the generated replicate spread of
+    block_assignments_v10.csv (2/1/1 over three plates)
+  - >-
+    the 2026-01-29 matrix's missing generation record (no run log, script revision or
+    decision record); the v9 archive is a byte-identical reconstruction, and
+    optimiser_typicality.reproduction_informational only tests whether today's code
+    reproduces it
+  - >-
+    the physical correctness of round 1's Methanol and Succinate labels (issue 181). The
+    evaluation inherits the executed labelling, whose internal consistency with the plate
+    files it verifies.
+  - >-
+    measured concentrations (both rounds record targets only), the round-2 well
+    randomisation procedure (not recorded) and the fixed background medium
+  - >-
+    the 48-well validation conditions, the v16 proposal, superseded designs v2-v9 and
+    v11-v13, and robustness to dispensing error
+
+tests:   # tests/test_design_evaluation.py (library) and tests/scripts/test_run_design_evaluation.py (runner)
+  tolerance: >-
+    non-integer known answers are asserted within relative tolerance 1e-12 (absolute 1e-12
+    when the answer is 0); integer counts exactly
+  known_answers:
+    - >-
+      on a synthetic design, d_efficiency and spv are equal under box and sample centring
+      within 1e-12 relative, and vif is not
+    - >-
+      the unit-dependence identity check failing (a deliberately wrong exponent) stops the run
+      before any metrics.f file is written
+    - maximin of the 3 x 3 grid {0, 0.5, 1}^2 is 0.5
+    - >-
+      MaxPro with epsilon = 0 of the two points (0, 0) and (1, 1) is 1; a vectorised MaxPro,
+      if used, equals MaxProCriterion.calculate within 1e-12 on 20 synthetic designs
+    - >-
+      unit-dependence identity - for a synthetic design and box, the raw epsilon-0 MaxPro
+      times prod_k range_k^(2/d) equals the unit epsilon-0 MaxPro
+    - >-
+      centred discrepancy equals scipy.stats.qmc.discrepancy(method='CD') and is unchanged
+      by u -> 1 - u and by permuting columns
+    - >-
+      all points in one bin give occupied_bins_10 = 1; the midpoint Latin hypercube
+      u_i = (i + 0.5) / 69 gives occupied_bins_69 = 69, ks_uniform = 0.5 / 69 and
+      min_gap = 1 / 69
+    - >-
+      two coincident projected points give a 2-D min_distance of 0; points on the 64 cell
+      centres of an 8 x 8 grid fill all 64 cells
+    - >-
+      a perfectly correlated design (one column a copy of another) gives max_abs_r = 1, an
+      infinite max_vif and d_efficiency 0, without an exception
+    - >-
+      the 2^6 full factorial at +-1 with a main-effects model gives d_efficiency 100, SPV 1
+      at the centre and VIF 1 for every column; the quadratic model matrix has 28 columns in
+      the stated order
+    - >-
+      a value above hi flags exactly that row and factor; 3 P + 3 N + 3 S + M = 801 violates
+      osmolarity; (M + S) / N = 2 exactly violates C:N (strict); a feasible point passes; the
+      per-row masks agree with ConstraintFilter.filter_candidates
+    - a one-decade range (15-150) is flagged degenerate for low_decade_count; counts on a synthetic design
+    - a design containing the control point has nearest_distance 0 and names that condition
+    - Kruskal-Wallis on the groups [1, 2, 3], [4, 5, 6], [7, 8, 9] gives H = 7.2
+    - A1, H12, A06 and D12 are edge wells; B02 and G11 are not; G2 normalises to G02
+    - >-
+      random partitions have exactly the plate sizes, are deterministic under the seed, and
+      the first 200 equal the canary's
+    - >-
+      percentiles - mid-rank ties, both directions, +inf ordered worst, NaN excluded and
+      counted
+    - >-
+      every baseline generator returns exactly 69 feasible in-bounds points, is deterministic
+      under its seed and records n_drawn; seeds are unique across designs, baselines and
+      replicates
+    - >-
+      the sweep call reproduces MaxProOptBlockAgent._generate_design exactly on a small
+      synthetic problem with the same seed (agent built with MGA_PROVENANCE=off)
+  input_guards:
+    - >-
+      both archived matrices are read row for row under their pinned sha256 - v10 from its
+      file, matrix_20260129 from the archive member in memory - on synthetic fixtures with
+      known hashes, and on the real inputs when data/ is present (skipped otherwise)
+    - >-
+      refusal on any hash mismatch - one changed byte in an input, a member or the archive
+      stops the runner before any metric, and no metric file is written
+    - >-
+      the archive reader reads only the named regular members, refuses links, directories and
+      missing members, and extracts nothing to disk
+    - >-
+      factor order - a matrix whose header swaps Methanol and Succinate is refused before any
+      metric
+    - >-
+      executed-level checks pass on equal synthetic tables and refuse a permuted row, a level
+      beyond the half-unit allowance and a missing condition
+    - >-
+      response columns are never read - synthetic plate, rollup and per-well files whose
+      response columns hold a sentinel string load without any response column or sentinel,
+      and asking a reader for a response column raises
+    - >-
+      layout checks refuse a duplicate (Plate, Well) and a designed condition on two plates,
+      and exclude the Nd standards
+    - the plan pin refuses a changed plan byte; a dirty worktree is refused
+    - the regeneration gate passes an identical pool and stops on a reordered or perturbed one
+    - >-
+      the canary pass check detects a missing file, an empty file, a file absent from the
+      manifest and a sha256 mismatch, and passes a complete synthetic output
+    - >-
+      no writes outside --out - an end-to-end canary on a synthetic data root leaves that
+      root's tree hash unchanged, and an existing stage directory is never overwritten
+    - two runs with the same seeds write byte-identical TSVs
+
+review: >-
+  an independent, read-only reviewer who did not write the code checks the implementation
+  against this plan before the report is final; findings are filed as GitHub issues

@@ -1,0 +1,773 @@
+{
+  "candidate_executed": false,
+  "command": [
+    "scripts/adhoc/recover_almalinux_libxau_20261019.py",
+    "inspect",
+    "--binary-rpm",
+    "tmp/libxau-recovery/binary-rpm/libXau-1.0.9-3.el8.aarch64.rpm",
+    "--source-rpm",
+    "tmp/libxau-recovery/source-rpm/libXau-1.0.9-3.el8.src.rpm",
+    "--git-metadata",
+    "tmp/libxau-recovery/git-metadata-canary/libXau.metadata",
+    "--git-spec",
+    "tmp/libxau-recovery/git-spec/libXau.spec",
+    "--wheel",
+    "/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/tmp/publication-upstream-review-20261015/wheels/pillow-12.3.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "--output",
+    "tmp/libxau-recovery/inspection-final",
+    "--publication",
+    "provenance/license_audit/20261019/libxau-lineage"
+  ],
+  "date": "2026-10-19",
+  "generator_sha256": "891d9fe8aa2e1e893aedee876b15c0ca90ee0bbc550e75a30d628d527d8be2b5",
+  "git_binding": {
+    "metadata_path": "tmp/libxau-recovery/git-metadata-canary/libXau.metadata",
+    "metadata_sha256": "8b451c3e55a9462490a2f9bafb5201e65473a823d030e31d5a642f49423c8637",
+    "revision": "8daf81a9a5d02cd0adc0c28850b84914bae771d2",
+    "source_archive_sha1": "ef9b1ad00f958c8b6e30a1bbc11fdfac311c9733",
+    "spec_path": "tmp/libxau-recovery/git-spec/libXau.spec",
+    "spec_sha256": "a93c25410749f0c9eea78971e8753ac57ed9c48deaad1d9b0528c03125e34e03"
+  },
+  "input_sha256": {
+    "binary_rpm": "dcfacfd8dd2efd427498e2142b07176002ea73675308346fcecdc5a9d3f5bb5a",
+    "git_metadata": "8b451c3e55a9462490a2f9bafb5201e65473a823d030e31d5a642f49423c8637",
+    "git_spec": "a93c25410749f0c9eea78971e8753ac57ed9c48deaad1d9b0528c03125e34e03",
+    "source_rpm": "f9e5775417473caa6b5699171eec64253ef90473f36f0efe81d020b52a5de49a",
+    "wheel": "f7401aebd7f581d7f83a439d87d474999317ee099218e5ad25d125290990ba65"
+  },
+  "issue": 1457,
+  "legal_clearance_asserted": false,
+  "libarchive_version": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8",
+  "limits": [
+    "Recovered RPM/spec/source notices identify a correlated build source. Original Pillow image consumption and full compiler inputs are not proved.",
+    "Auditwheel repairs can change ELF metadata. Section hashes are exact comparisons, not a simulated repair or complete semantic-equivalence proof.",
+    "RPM signing keys/signatures are not verified; HTTPS and local hashes are distinct from publisher authentication."
+  ],
+  "packages": {
+    "binary": {
+      "bytes": 37208,
+      "identity": {
+        "1000": "libXau",
+        "1001": "1.0.9",
+        "1002": "3.el8",
+        "1014": "MIT",
+        "1022": "aarch64",
+        "1044": "libXau-1.0.9-3.el8.src.rpm",
+        "1106": null
+      },
+      "path": "tmp/libxau-recovery/binary-rpm/libXau-1.0.9-3.el8.aarch64.rpm",
+      "regular_members": [
+        {
+          "bytes": 69600,
+          "path": "usr/lib64/libXau.so.6.0.0",
+          "sha256": "7926f62ab43be3e2844309da9bcabbcf47e90fe50e74380fd8455f5abe87f6a4"
+        },
+        {
+          "bytes": 71,
+          "path": "usr/share/doc/libXau/AUTHORS",
+          "sha256": "151282e906d23afcd2e40762782124616083d81de5205be74f668714b9bf168b"
+        },
+        {
+          "bytes": 1148,
+          "path": "usr/share/doc/libXau/COPYING",
+          "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa"
+        },
+        {
+          "bytes": 34723,
+          "path": "usr/share/doc/libXau/ChangeLog",
+          "sha256": "16063e32c534ca7cabc9b2b40ae2a240aac5349e08ea1b576c17d7029ba2ff74"
+        },
+        {
+          "bytes": 8846,
+          "path": "usr/share/doc/libXau/README",
+          "sha256": "31ba285117f531df0dae5a24737d307d41b918ae09df04e903d897816bf5fbb0"
+        }
+      ],
+      "sha256": "dcfacfd8dd2efd427498e2142b07176002ea73675308346fcecdc5a9d3f5bb5a"
+    },
+    "source": {
+      "bytes": 340502,
+      "identity": {
+        "1000": "libXau",
+        "1001": "1.0.9",
+        "1002": "3.el8",
+        "1014": "MIT",
+        "1022": "i686",
+        "1044": null,
+        "1106": [
+          1
+        ]
+      },
+      "path": "tmp/libxau-recovery/source-rpm/libXau-1.0.9-3.el8.src.rpm",
+      "regular_members": [
+        {
+          "bytes": 322650,
+          "path": "libXau-1.0.9.tar.bz2",
+          "sha256": "ccf8cbf0dbf676faa2ea0a6d64bcc3b6746064722b606c8c52917ed00dcb73ec"
+        },
+        {
+          "bytes": 9513,
+          "path": "libXau.spec",
+          "sha256": "a93c25410749f0c9eea78971e8753ac57ed9c48deaad1d9b0528c03125e34e03"
+        }
+      ],
+      "sha256": "f9e5775417473caa6b5699171eec64253ef90473f36f0efe81d020b52a5de49a"
+    }
+  },
+  "payload_comparison": {
+    "equal_byte_sections": [
+      ".note.gnu.build-id",
+      ".gnu.hash",
+      ".gnu.version",
+      ".gnu.version_r",
+      ".rela.dyn",
+      ".rela.plt",
+      ".init",
+      ".plt",
+      ".text",
+      ".fini",
+      ".rodata",
+      ".eh_frame_hdr",
+      ".eh_frame",
+      ".init_array",
+      ".fini_array",
+      ".data.rel.ro",
+      ".got",
+      ".gnu.build.attributes",
+      ".gnu_debuglink",
+      ".gnu_debugdata",
+      ".shstrtab"
+    ],
+    "equal_nobits_sections": [
+      ".bss"
+    ],
+    "rpm_member_sha256": "7926f62ab43be3e2844309da9bcabbcf47e90fe50e74380fd8455f5abe87f6a4",
+    "sections": [
+      {
+        "equal": true,
+        "name": ".bss",
+        "rpm": {
+          "flags": 3,
+          "sha256": null,
+          "size": 32,
+          "type": 8
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": null,
+          "size": 32,
+          "type": 8
+        }
+      },
+      {
+        "equal": true,
+        "name": ".data.rel.ro",
+        "rpm": {
+          "flags": 3,
+          "sha256": "0c6f0e47c0b10a6f2a9f485c386166c16b157645b0bd338df1d6ea9d20226ff7",
+          "size": 8,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": "0c6f0e47c0b10a6f2a9f485c386166c16b157645b0bd338df1d6ea9d20226ff7",
+          "size": 8,
+          "type": 1
+        }
+      },
+      {
+        "equal": false,
+        "name": ".dynamic",
+        "rpm": {
+          "flags": 3,
+          "sha256": "d89ff63c063a6154e56724ef4a1cebe1578035fa97190575bfaa54e082cb530f",
+          "size": 512,
+          "type": 6
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": "c00354aa5721a56ad4352b77c5d21c6ab7f054b0502b6579d6faf4a422200070",
+          "size": 512,
+          "type": 6
+        }
+      },
+      {
+        "equal": false,
+        "name": ".dynstr",
+        "rpm": {
+          "flags": 2,
+          "sha256": "10be90f3bd844d65ba8d3b02ecddcd36d6712f5c80348bcb6ae874b9a534448b",
+          "size": 522,
+          "type": 3
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "833af7f3660af4d71ddb66794601500db2bbc778419eee4e3c0fe032b81243ad",
+          "size": 547,
+          "type": 3
+        }
+      },
+      {
+        "equal": false,
+        "name": ".dynsym",
+        "rpm": {
+          "flags": 2,
+          "sha256": "959edc41ef670bc85e1d405c96b454c1e310d898040b5346b4645592b76f825c",
+          "size": 1152,
+          "type": 11
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "d9e1cd6a081fce2dafb2768147155d91343410a993310f01370448fef8023d8f",
+          "size": 1152,
+          "type": 11
+        }
+      },
+      {
+        "equal": true,
+        "name": ".eh_frame",
+        "rpm": {
+          "flags": 2,
+          "sha256": "51b790726de4693780d800823865816a9e5cbf17ad03387ed04cc3dd9f289164",
+          "size": 952,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "51b790726de4693780d800823865816a9e5cbf17ad03387ed04cc3dd9f289164",
+          "size": 952,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".eh_frame_hdr",
+        "rpm": {
+          "flags": 2,
+          "sha256": "8ba248cf225bbe891118b84f66d05248b5dd47358ba910575f978f2297a05936",
+          "size": 148,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "8ba248cf225bbe891118b84f66d05248b5dd47358ba910575f978f2297a05936",
+          "size": 148,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".fini",
+        "rpm": {
+          "flags": 6,
+          "sha256": "27a4135f0ef448195b3aaba32a661f2d0e290090b19501c7b4274d71cf655f69",
+          "size": 16,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 6,
+          "sha256": "27a4135f0ef448195b3aaba32a661f2d0e290090b19501c7b4274d71cf655f69",
+          "size": 16,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".fini_array",
+        "rpm": {
+          "flags": 3,
+          "sha256": "5aaf94dfd62ad0b5d71633c8d8d2368b120bc4b3246238d92752eee9fcb696ab",
+          "size": 8,
+          "type": 15
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": "5aaf94dfd62ad0b5d71633c8d8d2368b120bc4b3246238d92752eee9fcb696ab",
+          "size": 8,
+          "type": 15
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu.build.attributes",
+        "rpm": {
+          "flags": 0,
+          "sha256": "3bc7a1a8ed3bbe1a6142ecaadf56a00ba7b5dd4dc5c91de39998cbf59b5be82a",
+          "size": 1144,
+          "type": 7
+        },
+        "wheel": {
+          "flags": 0,
+          "sha256": "3bc7a1a8ed3bbe1a6142ecaadf56a00ba7b5dd4dc5c91de39998cbf59b5be82a",
+          "size": 1144,
+          "type": 7
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu.hash",
+        "rpm": {
+          "flags": 2,
+          "sha256": "baa6943b7af8e8437aa52456984f14d65738c83aa2d16beaac510d4f0613747b",
+          "size": 104,
+          "type": 1879048182
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "baa6943b7af8e8437aa52456984f14d65738c83aa2d16beaac510d4f0613747b",
+          "size": 104,
+          "type": 1879048182
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu.version",
+        "rpm": {
+          "flags": 2,
+          "sha256": "aa4348ed6f24c1e7c2202b9a4f615c7b725884c6b25ddee6899abe88aaf48e0a",
+          "size": 96,
+          "type": 1879048191
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "aa4348ed6f24c1e7c2202b9a4f615c7b725884c6b25ddee6899abe88aaf48e0a",
+          "size": 96,
+          "type": 1879048191
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu.version_r",
+        "rpm": {
+          "flags": 2,
+          "sha256": "c42930c828c4728da08169a7719beb1b335bd228aff185fee94bbd459df4722d",
+          "size": 64,
+          "type": 1879048190
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "c42930c828c4728da08169a7719beb1b335bd228aff185fee94bbd459df4722d",
+          "size": 64,
+          "type": 1879048190
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu_debugdata",
+        "rpm": {
+          "flags": 0,
+          "sha256": "638bdba97fc1dbd7db8ddf85607b2eed508cbf4f86bab7982ccc4862a43b8eea",
+          "size": 940,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 0,
+          "sha256": "638bdba97fc1dbd7db8ddf85607b2eed508cbf4f86bab7982ccc4862a43b8eea",
+          "size": 940,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".gnu_debuglink",
+        "rpm": {
+          "flags": 0,
+          "sha256": "d754bb0c20af7c0d7d5d9818036a48d560ad37aa6649ed84921b8850b3d69e4f",
+          "size": 48,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 0,
+          "sha256": "d754bb0c20af7c0d7d5d9818036a48d560ad37aa6649ed84921b8850b3d69e4f",
+          "size": 48,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".got",
+        "rpm": {
+          "flags": 3,
+          "sha256": "6e7462524269c5838ef4730d0fb5c8022b2794199f7f14c3f97b0126f8471530",
+          "size": 312,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": "6e7462524269c5838ef4730d0fb5c8022b2794199f7f14c3f97b0126f8471530",
+          "size": 312,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".init",
+        "rpm": {
+          "flags": 6,
+          "sha256": "f9e7c54611b3e46ea973e2e6f87dfab8e71551b454248aef3f1269cc4ced57fd",
+          "size": 20,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 6,
+          "sha256": "f9e7c54611b3e46ea973e2e6f87dfab8e71551b454248aef3f1269cc4ced57fd",
+          "size": 20,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".init_array",
+        "rpm": {
+          "flags": 3,
+          "sha256": "1246e4a9e3f781c2bef3b2337937b0228325dbc1b52142ac6657f28b30ebf60f",
+          "size": 8,
+          "type": 14
+        },
+        "wheel": {
+          "flags": 3,
+          "sha256": "1246e4a9e3f781c2bef3b2337937b0228325dbc1b52142ac6657f28b30ebf60f",
+          "size": 8,
+          "type": 14
+        }
+      },
+      {
+        "equal": true,
+        "name": ".note.gnu.build-id",
+        "rpm": {
+          "flags": 2,
+          "sha256": "80aa60b7a8abd30ddf95467b28c7f56eca6737f779b67ab07bd72b0e50fa9661",
+          "size": 36,
+          "type": 7
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "80aa60b7a8abd30ddf95467b28c7f56eca6737f779b67ab07bd72b0e50fa9661",
+          "size": 36,
+          "type": 7
+        }
+      },
+      {
+        "equal": true,
+        "name": ".plt",
+        "rpm": {
+          "flags": 6,
+          "sha256": "f80666f54a54ffe21ff05ba7adf244acaaae729da0e2dce5f8fc5d9a9df2b0f3",
+          "size": 512,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 6,
+          "sha256": "f80666f54a54ffe21ff05ba7adf244acaaae729da0e2dce5f8fc5d9a9df2b0f3",
+          "size": 512,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".rela.dyn",
+        "rpm": {
+          "flags": 2,
+          "sha256": "cfcb9f7dcd6f703979c0c5273741312f0741c1e2c8275beede7637973ccc885e",
+          "size": 192,
+          "type": 4
+        },
+        "wheel": {
+          "flags": 2,
+          "sha256": "cfcb9f7dcd6f703979c0c5273741312f0741c1e2c8275beede7637973ccc885e",
+          "size": 192,
+          "type": 4
+        }
+      },
+      {
+        "equal": true,
+        "name": ".rela.plt",
+        "rpm": {
+          "flags": 66,
+          "sha256": "3f26ffa217e3b7fc1a496786fac46d31641664aeffb1eadbf2187d2e493ec67a",
+          "size": 720,
+          "type": 4
+        },
+        "wheel": {
+          "flags": 66,
+          "sha256": "3f26ffa217e3b7fc1a496786fac46d31641664aeffb1eadbf2187d2e493ec67a",
+          "size": 720,
+          "type": 4
+        }
+      },
+      {
+        "equal": true,
+        "name": ".rodata",
+        "rpm": {
+          "flags": 50,
+          "sha256": "0278ede0e0ada67253e668772613192faf2e6643a9291d2d200b7b805e5f7cd9",
+          "size": 72,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 50,
+          "sha256": "0278ede0e0ada67253e668772613192faf2e6643a9291d2d200b7b805e5f7cd9",
+          "size": 72,
+          "type": 1
+        }
+      },
+      {
+        "equal": true,
+        "name": ".shstrtab",
+        "rpm": {
+          "flags": 0,
+          "sha256": "1f5a02989213c2d0884f3d22e5395c156db1a3b2db1d8f6e0455ad1c53fc3c61",
+          "size": 262,
+          "type": 3
+        },
+        "wheel": {
+          "flags": 0,
+          "sha256": "1f5a02989213c2d0884f3d22e5395c156db1a3b2db1d8f6e0455ad1c53fc3c61",
+          "size": 262,
+          "type": 3
+        }
+      },
+      {
+        "equal": true,
+        "name": ".text",
+        "rpm": {
+          "flags": 6,
+          "sha256": "63d624778993400ba25b89e99b25241fb6d4b29f514368f6437917204c9a2f5b",
+          "size": 3376,
+          "type": 1
+        },
+        "wheel": {
+          "flags": 6,
+          "sha256": "63d624778993400ba25b89e99b25241fb6d4b29f514368f6437917204c9a2f5b",
+          "size": 3376,
+          "type": 1
+        }
+      }
+    ],
+    "whole_member_equal": false
+  },
+  "rebuild_performed": false,
+  "rpm_signatures_verified": false,
+  "source_selection": {
+    "patches": [],
+    "scope": "Declared exact source-RPM/spec inputs; build commands are not executed.",
+    "sources": [
+      "libXau-1.0.9.tar.bz2"
+    ],
+    "spec_sha256": "a93c25410749f0c9eea78971e8753ac57ed9c48deaad1d9b0528c03125e34e03"
+  },
+  "status": "exact-package/source-binding; wheel-section-comparison-recorded",
+  "upstream_source_inventory": [
+    {
+      "bytes": 2917,
+      "path": "libXau-1.0.9/AuRead.c",
+      "sha256": "db27de17b40e261b6feb76b167f939c905428b9f9842b06fd2393880e6f88c3f"
+    },
+    {
+      "bytes": 15744,
+      "path": "libXau-1.0.9/INSTALL",
+      "sha256": "d00570f8f04c29f749fd9f9d4d06ec8eb483b810398a23fdb6e97d01836b4bff"
+    },
+    {
+      "bytes": 50361,
+      "path": "libXau-1.0.9/Makefile.in",
+      "sha256": "5cac551b055053f23b892b100ca4d58055f6f7baafc897dbbf3269ad7193e153"
+    },
+    {
+      "bytes": 324082,
+      "path": "libXau-1.0.9/ltmain.sh",
+      "sha256": "055862b74afdb77811907ded365e410eadd7d5d3d41afb5e21a1cfdd40876834"
+    },
+    {
+      "bytes": 4339,
+      "path": "libXau-1.0.9/AuGetBest.c",
+      "sha256": "0ee4b144bca1b982096cfbdcc33c0e3703169643a54d85421b5331a0838220e7"
+    },
+    {
+      "bytes": 1714,
+      "path": "libXau-1.0.9/AuUnlock.c",
+      "sha256": "5376e8435ef680cb02df08c14c66026ccc6d9d16493979b4d8f4e7b277a9e6a1"
+    },
+    {
+      "bytes": 36145,
+      "path": "libXau-1.0.9/config.sub",
+      "sha256": "9c802398ae77953ee2e5efb53e5c36315883db6408e4254beb11d3aaa949f3fb"
+    },
+    {
+      "bytes": 3075,
+      "path": "libXau-1.0.9/AuGetAddr.c",
+      "sha256": "319e8c236a92fdb216eb9ca2dc5eddf78b0a3fae9851f7257ffd8dbef90b3e75"
+    },
+    {
+      "bytes": 1102,
+      "path": "libXau-1.0.9/Makefile.am",
+      "sha256": "baa034514efde2e84eb8d7a5dfae708ca743e6d710363f78998a1931efe6483c"
+    },
+    {
+      "bytes": 2362,
+      "path": "libXau-1.0.9/AuFileName.c",
+      "sha256": "5a2fc215333a9de7f49ccf3dad1973c346d619d306536e73bb919682d21426c2"
+    },
+    {
+      "bytes": 2901,
+      "path": "libXau-1.0.9/configure.ac",
+      "sha256": "4f28726adfbb584574a3c6331906de485b76b23d1fc80d41403590e65ce63063"
+    },
+    {
+      "bytes": 4640,
+      "path": "libXau-1.0.9/test-driver",
+      "sha256": "7c1ae35455771ae32050c2ed109e3d297160b6d1a2f70b0278cf6968e5e7e98c"
+    },
+    {
+      "bytes": 237,
+      "path": "libXau-1.0.9/xau.pc.in",
+      "sha256": "adf22d0e020c696f91148cca79b9f046209e42087a277f48829e1e095707028e"
+    },
+    {
+      "bytes": 44170,
+      "path": "libXau-1.0.9/config.guess",
+      "sha256": "ef00a49e08a32c56caa08cc5183d695ea50189f4fbb29d60be0d10313977b61e"
+    },
+    {
+      "bytes": 625418,
+      "path": "libXau-1.0.9/configure",
+      "sha256": "d7b11198ac531df21650cd3787e11573afe641be26a669af410b1367945c8d57"
+    },
+    {
+      "bytes": 1501,
+      "path": "libXau-1.0.9/AuDispose.c",
+      "sha256": "13b0ab39355fd8236110745a9546d57b0649a5afdecbba32fe08addb807a2eba"
+    },
+    {
+      "bytes": 14675,
+      "path": "libXau-1.0.9/install-sh",
+      "sha256": "d7c113e5484fce8b48f9a34a7a91e385ec279247d415b0b7d749bd56ad8ee8a2"
+    },
+    {
+      "bytes": 71,
+      "path": "libXau-1.0.9/AUTHORS",
+      "sha256": "151282e906d23afcd2e40762782124616083d81de5205be74f668714b9bf168b"
+    },
+    {
+      "bytes": 453705,
+      "path": "libXau-1.0.9/aclocal.m4",
+      "sha256": "e4ad8d87190bc6084fbf101d9a6d9ed527503324ad118760c7c83bb58dcfe426"
+    },
+    {
+      "bytes": 7333,
+      "path": "libXau-1.0.9/compile",
+      "sha256": "41856428226c049fa0ea4ca7a574c28416de2769b55ed7feea4ab5e60283af16"
+    },
+    {
+      "bytes": 8846,
+      "path": "libXau-1.0.9/README",
+      "sha256": "31ba285117f531df0dae5a24737d307d41b918ae09df04e903d897816bf5fbb0"
+    },
+    {
+      "bytes": 1148,
+      "path": "libXau-1.0.9/COPYING",
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa"
+    },
+    {
+      "bytes": 2806,
+      "path": "libXau-1.0.9/config.h.in",
+      "sha256": "517d3e4d39e0c9e551a66df0e4403a78f7ff82fb14bc81b064f7ba3bd6488bbe"
+    },
+    {
+      "bytes": 3075,
+      "path": "libXau-1.0.9/AuLock.c",
+      "sha256": "ede42b728577d4ddf7fd375b7b813140981e50447f046793afdb3e085ccb611b"
+    },
+    {
+      "bytes": 34723,
+      "path": "libXau-1.0.9/ChangeLog",
+      "sha256": "16063e32c534ca7cabc9b2b40ae2a240aac5349e08ea1b576c17d7029ba2ff74"
+    },
+    {
+      "bytes": 3817,
+      "path": "libXau-1.0.9/include/X11/Xauth.h",
+      "sha256": "5c217ce77f5e1eb12dbf0353bcb7204b2f2a3d5ae586fdb17b3255a056190d02"
+    },
+    {
+      "bytes": 1699,
+      "path": "libXau-1.0.9/man/Makefile.am",
+      "sha256": "26792af32d970e26e6ec72cee297f8bc72bc3993f84abd8cc5ec70dd1ec7e694"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauReadAuth.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauGetBestAuthByAddr.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauFileName.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 16549,
+      "path": "libXau-1.0.9/man/Makefile.in",
+      "sha256": "9b8191a4d052306e96d69bed2ccf27e4e13927ebf9b86c988b5db744d7bdf25c"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauDisposeAuth.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 5263,
+      "path": "libXau-1.0.9/man/Xau.man",
+      "sha256": "a594e5e3113aff7d385ff6044dd133979ebc6de142f815c11e95345a7efdc53f"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauGetAuthByAddr.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauLockAuth.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauUnlockAuth.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 45,
+      "path": "libXau-1.0.9/man/XauWriteAuth.man",
+      "sha256": "a5920c728c5b2178e29fbaa5c8afcf01da728a6e357e74b5ba1a6b2ac0f6d43e"
+    },
+    {
+      "bytes": 23566,
+      "path": "libXau-1.0.9/depcomp",
+      "sha256": "786149ab4493e86b837077ebaecab65ef6230ae8a619b17fa5c1695564a427e9"
+    },
+    {
+      "bytes": 2184,
+      "path": "libXau-1.0.9/Autest.c",
+      "sha256": "1b96f92fcfd7c63e69ee85661b5053aeb62ba90ae71f0207aea94b732941372a"
+    },
+    {
+      "bytes": 6872,
+      "path": "libXau-1.0.9/missing",
+      "sha256": "b1a337b731bbb58846d31ca2f5143c293a455fa41b481e236e89a9016d96b034"
+    },
+    {
+      "bytes": 2208,
+      "path": "libXau-1.0.9/AuWrite.c",
+      "sha256": "98065755c01774c78344790bc79f4c53502153e6e491e35205ef6dcf35eaff03"
+    }
+  ],
+  "wheel": {
+    "member": "pillow.libs/libXau-7926f62a.so.6.0.0",
+    "member_sha256": "c7088cf9b8e8043b951c8cdcef1c2a1707d7952546e8d142545d5db5abd5a92b",
+    "path": "/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/tmp/publication-upstream-review-20261015/wheels/pillow-12.3.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "f7401aebd7f581d7f83a439d87d474999317ee099218e5ad25d125290990ba65"
+  }
+}

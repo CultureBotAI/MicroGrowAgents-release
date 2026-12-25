@@ -1,0 +1,40 @@
+# Arbitrary numerical fixture. Not a complete or validated cultivation medium.
+id: synthetic_defined
+name: Software verification composition
+components:
+  - id: CHEBI:17234
+    name: D-glucose
+    concentration: 1.0
+    unit: mM
+    roles: [carbon_source]
+    fixed: false
+    elements: {C: 6, H: 12, O: 6}
+    molecular_weight: 180.156
+    bounds:
+      min: 0.5
+      max: 2.0
+      basis: operator
+      reference: software fixture, no cultivation evidence
+      reviewed_by: MGA software tests
+  - id: CHEBI:31206
+    name: Ammonium chloride
+    concentration: 1.0
+    unit: mM
+    roles: [nitrogen_source]
+    fixed: false
+    elements: {N: 1, H: 4, Cl: 1}
+    molecular_weight: 53.491
+    bounds:
+      min: 0.5
+      max: 2.0
+      basis: operator
+      reference: software fixture, no cultivation evidence
+      reviewed_by: MGA software tests
+  - id: CHEBI:26710
+    name: Sodium chloride
+    concentration: 0.1
+    unit: g/L
+    roles: [salt]
+    fixed: true
+    elements: {Na: 1, Cl: 1}
+    molecular_weight: 58.44

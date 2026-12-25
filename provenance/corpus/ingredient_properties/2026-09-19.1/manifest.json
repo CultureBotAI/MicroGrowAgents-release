@@ -1,0 +1,58 @@
+{
+  "claim_count": 231,
+  "constraint_admissible_rows": 0,
+  "dispositions": {
+    "exclude_conflict": 13,
+    "exclude_pending_primary_review": 28,
+    "exclude_unresolved": 16,
+    "exclude_unsupported": 117,
+    "retain_scoped": 20,
+    "revise_scoped": 191,
+    "secondary_context": 18
+  },
+  "inputs": {
+    "../2026-09-17.1/curation.json": "9e5ef270e2f84925ce50902e54583a524e5735e8397abc46dd00ee6960658b0e",
+    "conversion_checks.json": "1698f60fb1008d052f9341789b28be041b2c80a98d77b40c6aa2c53161705fb6",
+    "curation.json": "8e8568126bb6098b1dbf54ea07acf003c1b69da27792b3605ac55c9cbc210a0a",
+    "followup_review.json": "7acff99b6a7439985509d49f8f52d0cc62fc78fbe5ceb0d457966c71c599fe6f",
+    "historical.csv": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+    "historical_rows.json": "5b2dc6b6ac0ebde282bf5cb4d1d9e4c9f7380a054aa22726858a2303ec292897",
+    "source_records.json": "703d4de853fb6d89898cae8982d65f33db0eeebefa3e9fac1fda438fa8542105"
+  },
+  "ledger_sha256": "8892acea992a348f8f95660fe4690aac55a91bf54693cefc49bf86abc50b01a0",
+  "outputs": {
+    "ledger.json": "8892acea992a348f8f95660fe4690aac55a91bf54693cefc49bf86abc50b01a0",
+    "overlay.json": "49d9c1b78ddc2beea0aabd28caa0ce9e6309ddabe196a62d41f8b7d6411bf91f",
+    "remaining_evidence.json": "7061e18542565ceeac91ee3967da56041fce7468d31041d9b32c5e0af6cfeaf6"
+  },
+  "row_count": 403,
+  "rows_with_evidence_gaps": 387,
+  "schema_version": 1,
+  "transition": {
+    "CONTRADICTED": {
+      "exclude_conflict": 6,
+      "revise_scoped": 11
+    },
+    "QUALIFIED": {
+      "exclude_pending_primary_review": 26,
+      "revise_scoped": 118,
+      "secondary_context": 18
+    },
+    "UNRESOLVED": {
+      "exclude_conflict": 7,
+      "exclude_unresolved": 16,
+      "exclude_unsupported": 3,
+      "revise_scoped": 51
+    },
+    "UNSUPPORTED": {
+      "exclude_unsupported": 114,
+      "revise_scoped": 10
+    },
+    "VERIFIED": {
+      "exclude_pending_primary_review": 2,
+      "retain_scoped": 20,
+      "revise_scoped": 1
+    }
+  },
+  "version": "2026-09-19.1"
+}

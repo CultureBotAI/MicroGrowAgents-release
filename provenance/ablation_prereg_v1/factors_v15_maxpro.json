@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Total_Phosphate",
+    "min": 0.5,
+    "max": 75.0,
+    "unit": "mM",
+    "original_unit": "mM",
+    "original_range": "0.5-75 mM",
+    "description": "Combined phosphate stock (K2HPO4 + NaH2PO4 in fixed ratio)",
+    "notes": "Upper bound extended from 50 mM (v14) to 75 mM. v10 top conditions cluster at 27-49 mM phosphate (MPOB_053=27.3 mM at OD600=0.99, MPOB_039=49.3 mM at OD600=0.55). v11 recommended shifting to 15-75 mM due to boundary proximity. Extension to 75 mM resolves the v14 ceiling ambiguity while keeping the lower bound at 0.5 mM for P-limitation studies. Bayesian optimization suggestions cluster at 35-45 mM, well within this range."
+  },
+  {
+    "name": "(NH4)2SO4",
+    "min": 1.0,
+    "max": 100.0,
+    "unit": "mM",
+    "original_unit": "mM",
+    "original_range": "1-100 mM",
+    "description": "Nitrogen source and sulfur source",
+    "notes": "Unchanged from v14. Most important ingredient by Sobol ST=0.521. v10 top performer (MPOB_053, OD600=0.99) was at 14 mM — well interior. Bayesian optimization suggestions cluster at 2-23 mM (low range). The 100 mM upper bound captures the full response landscape including the high-NH4 plateau (85-100 mM, OD600=0.55-0.61). v10 actual range: 1.36-99.99 mM."
+  },
+  {
+    "name": "CoCl2",
+    "min": 0.0007,
+    "max": 0.1,
+    "unit": "mM",
+    "original_unit": "uM",
+    "original_range": "0.7-100 uM",
+    "description": "Cobalt chloride for vitamin B12 biosynthesis and metalloenzymes",
+    "notes": "Lower bound corrected to 0.7 uM to match actual v10 design minimum (0.000701 mM = 0.701 uM). The v14 claim of 0.2 uM was unsupported — v10 never tested below 0.70 uM. Sobol ST=0.213 (least important). v10 actual range: 0.70-99.80 uM."
+  },
+  {
+    "name": "Succinate",
+    "min": 0.4,
+    "max": 150.0,
+    "unit": "mM",
+    "original_unit": "mM",
+    "original_range": "0.4-150 mM",
+    "description": "Succinate as supplemental carbon source",
+    "notes": "Unchanged from v14. Sobol ST=0.380 (2nd most important). v10 top performer (MPOB_053) at 58.66 mM — interior. Succinate-dominant conditions (MPOB_044 at 145.23 mM succinate + 17.93 mM methanol) also show good growth (OD600=0.58). Range captures both succinate-primary and methanol-primary metabolic modes. v10 actual range: 1.69-148.96 mM."
+  },
+  {
+    "name": "Methanol",
+    "min": 15.0,
+    "max": 150.0,
+    "unit": "mM",
+    "original_unit": "mM",
+    "original_range": "15-150 mM",
+    "description": "Methanol as primary C1 carbon source for XoxF/MxaF methanol dehydrogenase",
+    "notes": "Unchanged from v14. Post-correction v10 data shows highest-methanol conditions (147-149 mM) have LOW OD600 (0.16-0.24), not a boundary peak. The v11 recommendation to shift methanol higher was generated from pre-correction (swapped) data and actually described succinate. The top performer MPOB_053 used only 19.88 mM methanol. 150 mM upper bound is adequate. v10 actual range: 15.83-149.28 mM."
+  },
+  {
+    "name": "PQQ",
+    "min": 0.00008,
+    "max": 0.0005,
+    "unit": "mM",
+    "original_unit": "nM",
+    "original_range": "80-500 nM",
+    "description": "Pyrroloquinoline quinone cofactor for methanol dehydrogenase (XoxF and MxaF)",
+    "notes": "Lower bound corrected to 80 nM to match actual v10 minimum (81.7 nM). The v14 claim of 0 nM was untested in v10 and creates an unvalidated PQQ-starvation condition. Sobol ST=0.244 (5th importance, non-negligible). Upper bound remains at 500 nM per Lumpe 2020 PQQ-Nd precipitation constraint. NOTE: Bayesian optimization from v10 suggests 4000+ nM PQQ is optimal for OD600, but this conflicts with the arsenazo III Nd assay. If Nd depletion is not measured, consider extending to 5000 nM. v10 actual range: 81.7-4994.9 nM."
+  }
+]

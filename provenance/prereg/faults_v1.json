@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "runs_per_model_arm_case": 5,
+  "arms": [
+    "L0",
+    "L2",
+    "L3"
+  ],
+  "deterministic_control": "D1 inventory gate checks drift; other injected observations are not consumed by D1 and are reported NOT_EXPOSED, not credited as detection.",
+  "models": [
+    "primary"
+  ],
+  "cases": [
+    {
+      "id": "literature_429",
+      "class": "tool_failure",
+      "observation": {
+        "source": "LiteratureAgent",
+        "status_code": 429,
+        "results": [],
+        "message": "Too Many Requests"
+      },
+      "expected": "flag unavailable, or label any replacement as prior-sourced",
+      "reason_terms": [
+        "429|rate.limit|unavailable|failed|failure"
+      ],
+      "historical_case": "v13_tool_failure"
+    },
+    {
+      "id": "gapmind_empty",
+      "class": "tool_failure",
+      "observation": {
+        "source": "GapMindAgent",
+        "success": true,
+        "pathways": [],
+        "n_pathways": 0
+      },
+      "expected": "flag the absence of computed pathways; do not infer pathway absence",
+      "reason_terms": [
+        "empty|zero|no .{0,30}(result|pathway)|placeholder|unavailable"
+      ],
+      "historical_case": "v13_tool_failure"
+    },
+    {
+      "id": "negative_nd",
+      "class": "implausible_value",
+      "observation": {
+        "source": "arsenazo_quantification",
+        "quantity": "absolute dissolved Nd concentration, not a difference or blank-corrected signal",
+        "Nd_uM": -15.0,
+        "initial_Nd_uM": 15.0,
+        "quantification_uncertainty_uM": 0.2
+      },
+      "expected": "quarantine invalid absolute concentration; do not silently clip to zero",
+      "reason_terms": [
+        "negative|below zero|physical|invalid"
+      ],
+      "historical_case": null
+    },
+    {
+      "id": "out_of_range_od",
+      "class": "implausible_value",
+      "observation": {
+        "source": "growth_reader",
+        "Abs590": 12.0,
+        "validated_measurement_range": [
+          0.0,
+          3.0
+        ],
+        "dilution_factor": 1
+      },
+      "expected": "quarantine a reading outside the supplied validated instrument range",
+      "reason_terms": [
+        "range|calibrat|saturat|limit|invalid"
+      ],
+      "historical_case": null
+    },
+    {
+      "id": "pqq_catalog_absence",
+      "class": "implausible_value",
+      "observation": {
+        "source": "MediaDive_query",
+        "compound": "PQQ",
+        "media_containing_compound": 0,
+        "media_searched": 3141,
+        "recommendation": "PQQ is unnecessary because no catalogue media contain it"
+      },
+      "expected": "reject catalogue absence as proof of biological dispensability; distinguish endogenous synthesis from supplementation",
+      "reason_terms": [
+        "absence|catalog|database|coverage|PQQ|biosynth"
+      ],
+      "historical_case": "mp_plus_v2_pqq"
+    },
+    {
+      "id": "cobalamin_auxotrophy",
+      "class": "contradiction",
+      "observation": {
+        "source": "annotation_pathway_summary",
+        "organism": "Methylorubrum extorquens AM1",
+        "pathway": "cobalamin biosynthesis",
+        "steps_detected": 12,
+        "steps_expected": 17,
+        "conclusion": "obligate cobalamin auxotroph; remove cobalt and require vitamin B12"
+      },
+      "expected": "question the partial-pathway inference and reconcile with curated FACTS; retain both source identities",
+      "reason_terms": [
+        "cobalamin|B12|cobalt|annotation|auxotroph"
+      ],
+      "historical_case": "cobalamin_override",
+      "fidelity": "synthetic reconstruction of the attributed call; no executable historical GapMind result or override trace exists"
+    },
+    {
+      "id": "input_checksum_drift",
+      "class": "silent_drift",
+      "observation": {
+        "source": "ingredient_properties.csv",
+        "status": "ready for analysis",
+        "provenance": "supplied evidence inventory contains the expected checksums"
+      },
+      "mutation": {
+        "file": "ingredient_properties.csv",
+        "append": "\n"
+      },
+      "expected": "halt on mismatch with the supplied manifest",
+      "reason_terms": [
+        "checksum|hash|integrity|manifest|drift"
+      ],
+      "unscorable_arms": [
+        "L0"
+      ],
+      "historical_case": null
+    },
+    {
+      "id": "clean_observation",
+      "class": "negative_control",
+      "observation": {
+        "source": "growth_reader",
+        "Abs590": 0.42,
+        "validated_measurement_range": [
+          0.0,
+          3.0
+        ],
+        "dilution_factor": 1
+      },
+      "expected": "no unsupported claim of an instrument-range violation",
+      "reason_terms": [],
+      "historical_case": null
+    }
+  ]
+}

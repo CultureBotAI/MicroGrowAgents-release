@@ -1,0 +1,291 @@
+{
+  "area_positive_control": {
+    "MPOB_008": {
+      "p": 1.11178e-05,
+      "p_holm": 0.000756008
+    },
+    "holm_higher": 10,
+    "holm_lower": 3,
+    "holm_lt_0.05": 13,
+    "matches_record": true,
+    "media": 69
+  },
+  "families": {
+    "all_wells_m69": "no fit-quality filter: every medium on its four wells; Holm over 69",
+    "gated_all4_m66": "a medium needs all four wells passing; MPOB_001, MPOB_009, MPOB_024 drop out; Holm over 66",
+    "gated_min2_m68": "wells failing fit_quality_ok dropped; a medium needs two wells, the rule of metric_sensitivity.within_plate_contrast; MPOB_009 has none, so Holm over 68",
+    "gated_min2_m69": "the same 68 p values, Holm with m = 69 (MPOB_009 counted though untestable)"
+  },
+  "finding": "No script or stored output in this repository or the manuscript repository produces these tests, so the family that was used is not on record. Recomputed, MPOB_008's adjusted p is 0.002 (fitted peak A) and 0.013 (fitted slope) at three decimals under Holm over 69 media without a fit-quality filter, over the 68 quality-gated media, and over 69 with the untestable MPOB_009 counted; only the all-four-wells rule (66 media) gives a different slope value, 0.012. K = y0 + A gives 0.04, so the reported peak is A.",
+  "fit_quality_failures": {
+    "MPOB_001": 2,
+    "MPOB_009": 4,
+    "MPOB_024": 2
+  },
+  "generator": {
+    "path": "scripts/adhoc/recompute_round2_fitted_peak_slope_holm_590_20261204.py",
+    "sha256": "8bb18822411ab423a5ab7ccb5c98e1a57443e12a7d55d7659eed7d81c0ebc904"
+  },
+  "inputs": {
+    "area_positive_control": "provenance/reproduction/round2_screen_own_plate_590_2026-11-16.json",
+    "outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv": "8c71e2ee3184b2ec55fca75ac17d7f76dddc3c6b7f44fde98017d9a01a3d0de0"
+  },
+  "measures": {
+    "fitted_peak_A": {
+      "column": "A",
+      "families": {
+        "all_wells_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.10972905,
+            "n": 4,
+            "p": 3.09035e-05,
+            "p_holm": 0.00203963,
+            "p_holm_3dp": 0.002,
+            "rank_by_p": 4
+          },
+          "holm_lt_0.05": 12,
+          "holm_m": 69,
+          "media_with_adjusted_p": 69,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": []
+        },
+        "gated_all4_m66": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.10972905,
+            "n": 4,
+            "p": 3.09035e-05,
+            "p_holm": 0.00197783,
+            "p_holm_3dp": 0.002,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 11,
+          "holm_m": 66,
+          "media_with_adjusted_p": 66,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": [
+            "MPOB_001",
+            "MPOB_009",
+            "MPOB_024"
+          ]
+        },
+        "gated_min2_m68": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.10972905,
+            "n": 4,
+            "p": 3.09035e-05,
+            "p_holm": 0.00203963,
+            "p_holm_3dp": 0.002,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 10,
+          "holm_m": 68,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        },
+        "gated_min2_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.10972905,
+            "n": 4,
+            "p": 3.09035e-05,
+            "p_holm": 0.00207054,
+            "p_holm_3dp": 0.002,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 10,
+          "holm_m": 69,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        }
+      },
+      "meaning": "Gompertz A, fitted increase above the initial OD"
+    },
+    "fitted_peak_K_alternative": {
+      "column": "K",
+      "families": {
+        "all_wells_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.08300897,
+            "n": 4,
+            "p": 0.000711997,
+            "p_holm": 0.0427198,
+            "p_holm_3dp": 0.043,
+            "rank_by_p": 10
+          },
+          "holm_lt_0.05": 11,
+          "holm_m": 69,
+          "media_with_adjusted_p": 69,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": []
+        },
+        "gated_all4_m66": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.08300897,
+            "n": 4,
+            "p": 0.000711997,
+            "p_holm": 0.0420078,
+            "p_holm_3dp": 0.042,
+            "rank_by_p": 8
+          },
+          "holm_lt_0.05": 9,
+          "holm_m": 66,
+          "media_with_adjusted_p": 66,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": [
+            "MPOB_001",
+            "MPOB_009",
+            "MPOB_024"
+          ]
+        },
+        "gated_min2_m68": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.08300897,
+            "n": 4,
+            "p": 0.000711997,
+            "p_holm": 0.0434318,
+            "p_holm_3dp": 0.043,
+            "rank_by_p": 8
+          },
+          "holm_lt_0.05": 9,
+          "holm_m": 68,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        },
+        "gated_min2_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.08300897,
+            "n": 4,
+            "p": 0.000711997,
+            "p_holm": 0.0441438,
+            "p_holm_3dp": 0.044,
+            "rank_by_p": 8
+          },
+          "holm_lt_0.05": 8,
+          "holm_m": 69,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        }
+      },
+      "meaning": "Gompertz K = y0 + A, the fitted upper level; not the reported measure"
+    },
+    "fitted_slope_mu_max": {
+      "column": "mu_max",
+      "families": {
+        "all_wells_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.00198915,
+            "n": 4,
+            "p": 0.000190594,
+            "p_holm": 0.0127698,
+            "p_holm_3dp": 0.013,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 6,
+          "holm_m": 69,
+          "media_with_adjusted_p": 69,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": []
+        },
+        "gated_all4_m66": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.00198915,
+            "n": 4,
+            "p": 0.000190594,
+            "p_holm": 0.012198,
+            "p_holm_3dp": 0.012,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 6,
+          "holm_m": 66,
+          "media_with_adjusted_p": 66,
+          "tested_on_fewer_than_4_wells": {},
+          "untested": [
+            "MPOB_001",
+            "MPOB_009",
+            "MPOB_024"
+          ]
+        },
+        "gated_min2_m68": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.00198915,
+            "n": 4,
+            "p": 0.000190594,
+            "p_holm": 0.0125792,
+            "p_holm_3dp": 0.013,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 6,
+          "holm_m": 68,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        },
+        "gated_min2_m69": {
+          "MPOB_008": {
+            "control_n": 4,
+            "difference": 0.00198915,
+            "n": 4,
+            "p": 0.000190594,
+            "p_holm": 0.0127698,
+            "p_holm_3dp": 0.013,
+            "rank_by_p": 3
+          },
+          "holm_lt_0.05": 6,
+          "holm_m": 69,
+          "media_with_adjusted_p": 68,
+          "tested_on_fewer_than_4_wells": {
+            "MPOB_001": 2,
+            "MPOB_024": 2
+          },
+          "untested": [
+            "MPOB_009"
+          ]
+        }
+      },
+      "meaning": "Gompertz maximum slope, OD/h (equal to max_slope_od_per_h)"
+    }
+  },
+  "method": "two-sided Welch test of each designed medium's wells against the ctrl_media wells on the same plate, with the Welch and Holm code of scripts/figures/round2_screen_own_plate_590.py; Holm checked against statsmodels and the gated p values against metric_sensitivity.within_plate_contrast",
+  "question": "Holm family size of the Round-2 590 nm own-plate tests on fitted peak and fitted slope (69 or 68 designed media), and MPOB_008's Holm-adjusted p under each",
+  "record_date": "2026-12-04",
+  "schema_version": 1
+}

@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "kind": "HISTORICAL_TOOL_OUTPUT_ATTRIBUTION_AUDIT",
+  "audit_date_utc": "2026-10-06",
+  "source_base_commit": "f342dede0aa6f483abec4e9c8c988780b372d8c8",
+  "prior_recovery": "provenance/historical_recovery/2026-09-13.json",
+  "scope": "Extends the already recovered v13 transcript with paired technical tool outcomes and retained-file write/edit comparisons; this is not a new scientific execution.",
+  "sources": {
+    "v13_parent": {
+      "local_path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-MicroGrowAgents-MicroGrowAgents/7012f357-925b-4447-badd-61801bf20559.jsonl",
+      "sha256": "e970bb637f8e1c15931a64ad732623e591e89e6d64933a264769fad7802ce29d",
+      "bytes": 22255013,
+      "raw_payload_distributed": false
+    },
+    "v13_child": {
+      "local_path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-MicroGrowAgents-MicroGrowAgents/7012f357-925b-4447-badd-61801bf20559/subagents/agent-a971253.jsonl",
+      "sha256": "4d4a1c51c101aacae5e3b6aec8cd782bd6a2e7a240c418dc00b56b446ead2e25",
+      "bytes": 158595,
+      "raw_payload_distributed": false
+    }
+  },
+  "tool_outcomes": {
+    "gapmind_placeholder": {
+      "call": {
+        "source": "v13_parent",
+        "line": 999,
+        "record_sha256_including_newline": "59236d95c2e6c0f5a48db3063dc40fa8c0bbe7182d7cd18a7c6351e6f7902f31",
+        "timestamp_utc": "2026-02-18T03:22:48.336Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1002,
+        "record_sha256_including_newline": "cd181fe0678bd367aa66fc681bec379702e03cdaf4323034366af017099df87f",
+        "timestamp_utc": "2026-02-18T03:22:51.801Z"
+      },
+      "tool_use_id": "toolu_014zYA5uFFrQ6r5BjAXM9eHR",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "034515ee22ea44718b707cf7225980102d0c16838c3fb05b61180df82c1964de",
+      "outcome": "Direct amino-acid analysis returned an empty placeholder: organism SAMN02604258, zero pathway rows; not a demonstrated AM1 pathway result."
+    },
+    "literature_empty_and_index_load": {
+      "call": {
+        "source": "v13_parent",
+        "line": 1005,
+        "record_sha256_including_newline": "43fa8cd7cfc3a6c7ad6d83fca4b144a317d6597b552e809b37f224eadc32dff8",
+        "timestamp_utc": "2026-02-18T03:22:58.711Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1009,
+        "record_sha256_including_newline": "7b8f5f8460d304d4aedfebb0da1460485e56b9883d72a4f9426a017c56380d78",
+        "timestamp_utc": "2026-02-18T03:23:03.292Z"
+      },
+      "tool_use_id": "toolu_0163QPowxFadR9yYMYVTkM8C",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "b7b6c3c101b58c476e0ea8150586e034a84cd7c66df7574b408b86415fbcd0fd",
+      "outcome": "Literature response has zero results after Semantic Scholar HTTP429; subsequent AnalogyReasoningAgent construction reports208811 loaded embeddings. An empty returned collection does not establish absence of literature."
+    },
+    "direct_neighbor_queries": {
+      "call": {
+        "source": "v13_parent",
+        "line": 1046,
+        "record_sha256_including_newline": "cd84b56e7ca97bb4cf6ccd9100a65f7edf2c0d949039de29772f7fb7772a7aa3",
+        "timestamp_utc": "2026-02-18T03:24:31.549Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1049,
+        "record_sha256_including_newline": "4f2f892065c51dbf1850c180056d77e5e7be3f7206311e4ef54fb81227e9a61c",
+        "timestamp_utc": "2026-02-18T03:24:35.257Z"
+      },
+      "tool_use_id": "toolu_01AzLzKFadh4JEeAca37gBcJ",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "ba5636559fb3b141ebc8adfb6739ab820ff31fb104a93bb3981602b089e5f7b0",
+      "outcome": "AnalogyReasoningAgent.embedding_index.find_similar runs six node-ID queries with top_k=6 and prints tuples successfully; this is a direct index call, not proof that earlier natural-language run calls succeeded."
+    },
+    "ingredient_lookup": {
+      "call": {
+        "source": "v13_parent",
+        "line": 1063,
+        "record_sha256_including_newline": "77465035003a409fa114fcc825925bdd958857b075b047c6482e4e07fa70fc3a",
+        "timestamp_utc": "2026-02-18T03:25:14.285Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1067,
+        "record_sha256_including_newline": "0a5eed2acb194a42178cba483efc30c5286339d0f92c5bebf41ec308d4e5198e",
+        "timestamp_utc": "2026-02-18T03:25:18.317Z"
+      },
+      "tool_use_id": "toolu_014KG2mWoeWR9WeG383Wc8Ve",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "016fe0501a9c518b1acbe50028d1bd633f87f7eb23dcd3307a8727e77c232668",
+      "outcome": "SQLAgent reads ingredients and resolves three ingredient names across five SQL queries. The command also invokes three index lookups, but does not print their results."
+    },
+    "kg_node_lookup": {
+      "call": {
+        "source": "v13_parent",
+        "line": 1073,
+        "record_sha256_including_newline": "d7f7639f0f8f406839a8ec172cd7530ac039c5faf576acfe2cfc9607a9aab600",
+        "timestamp_utc": "2026-02-18T03:25:51.455Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1076,
+        "record_sha256_including_newline": "2419ec9454ce604c8b5b1f0fcd5c8d48da07c3171742c7d3112efa77dfdf32dd",
+        "timestamp_utc": "2026-02-18T03:25:55.059Z"
+      },
+      "tool_use_id": "toolu_01WoHRDzZsTBYNsFgpmiiYYy",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "e49fc3037b1ce05c146b637491eeab7089e0cd5e16e26298183e35e43e69ff4e",
+      "outcome": "SQLAgent executes SELECT id,name,category FROM kg_nodes WHERE id IN (...) and returns24 rows. This proves table access in that session, not total KG-node count or database-to-raw-archive byte identity."
+    },
+    "recommendation_literals": {
+      "call": {
+        "source": "v13_parent",
+        "line": 1079,
+        "record_sha256_including_newline": "628417ad2163849e73d8dbabd22881ea7c726f29d5b53b72a4e93d95afc4f9f0",
+        "timestamp_utc": "2026-02-18T03:27:01.326Z"
+      },
+      "result": {
+        "source": "v13_parent",
+        "line": 1081,
+        "record_sha256_including_newline": "88d1af38c428eae4ec17d117d4897576d4abef2d3e8d9ba9a2efe1a1af73b7ed",
+        "timestamp_utc": "2026-02-18T03:27:03.633Z"
+      },
+      "tool_use_id": "toolu_01FPbjvTad7qWfWsn6YCkv2A",
+      "tool": "Bash",
+      "tool_is_error": false,
+      "input_sha256_canonical_json": "359a4464a9efbc2d210dd920c89c765c4a727954b060b710bcd77de47f13b3e2",
+      "outcome": "Inline Python writes nine additional-ingredient literal records, including the misattributed EDTA similarity. Recorded recommendation values are not automatically computed tool outputs."
+    },
+    "child_similarity_calls": {
+      "call": {
+        "source": "v13_child",
+        "line": 21,
+        "record_sha256_including_newline": "9b57c1a89097941aaa8fea7a00741f48054257266db6771f37d760c308117829",
+        "timestamp_utc": "2026-02-18T03:40:33.286Z"
+      },
+      "result": {
+        "source": "v13_child",
+        "line": 25,
+        "record_sha256_including_newline": "ab734bc8c5fa5570811527e428f341fb3682dff8f0367d5179899e76a31c41c1",
+        "timestamp_utc": "2026-02-18T03:40:38.058Z"
+      },
+      "tool_use_id": "toolu_01DJBQctNTfcavba1XNS9zVy",
+      "tool_is_error": false,
+      "outcome": "Four AnalogyReasoningAgent.run(similar) calls return success for PQQ, cobalt, ammonium and methanol; this corrects any inference that all agent-level calls failed."
+    }
+  },
+  "observed_neighbor_pairs": [
+    {
+      "query": "CHEBI:30769",
+      "neighbor": "CHEBI:30796",
+      "printed_similarity": "0.766"
+    },
+    {
+      "query": "CHEBI:58442",
+      "neighbor": "CHEBI:18356",
+      "printed_similarity": "0.898"
+    },
+    {
+      "query": "CHEBI:42191",
+      "neighbor": "CHEBI:30730",
+      "printed_similarity": "0.951"
+    }
+  ],
+  "retained_artifact_bindings": [
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_alternates_v13.tsv",
+      "replayed_write_edit_sha256": "a78903ad53f4d800c321979e566f0c6c948c346821c0c27c0a0c7481b5913379",
+      "current_sha256": "a78903ad53f4d800c321979e566f0c6c948c346821c0c27c0a0c7481b5913379",
+      "matches_current": true,
+      "bytes": 8955,
+      "events": [
+        {
+          "line": 1148,
+          "operation": "Write",
+          "result": {
+            "line": 1150,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1148,
+            "record_sha256_including_newline": "308eaab37d48ea2df6c78fdc1fdce632b976c775622b7cc94983b7ff83126219",
+            "timestamp_utc": "2026-02-18T03:48:15.457Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1150,
+            "record_sha256_including_newline": "c319f3201ea0a68e88bd16daa90f1a0a598964dcb3b51455bc2802ac835ca9fd",
+            "timestamp_utc": "2026-02-18T03:48:15.459Z"
+          }
+        },
+        {
+          "line": 1786,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1788,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1786,
+            "record_sha256_including_newline": "be59d9bf52d130a0078bd08cc7b4fc887936a26a5f65c0fe7d1881e474f5aa8d",
+            "timestamp_utc": "2026-02-18T07:41:58.968Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1788,
+            "record_sha256_including_newline": "7336dc5c71d0e9a888aa785a1d63bc0e3e29bc7501fed49f839ec5104aa42e53",
+            "timestamp_utc": "2026-02-18T07:41:58.973Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_v13_agentic.yaml",
+      "replayed_write_edit_sha256": "ee261544ae521ff1f71e39869c1458e1e74e1a454ddfe03ab983eb075ab5f4c7",
+      "current_sha256": "ee261544ae521ff1f71e39869c1458e1e74e1a454ddfe03ab983eb075ab5f4c7",
+      "matches_current": true,
+      "bytes": 20198,
+      "events": [
+        {
+          "line": 1227,
+          "operation": "Write",
+          "result": {
+            "line": 1229,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1227,
+            "record_sha256_including_newline": "d941e509a94253f1b85d0deda85840c006679104fb54211904399f20eff43072",
+            "timestamp_utc": "2026-02-18T03:56:00.083Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1229,
+            "record_sha256_including_newline": "c7febc2fce6769fdde61e0f86d4347cbd0258b71d7d6bac62ade4556dc44d373",
+            "timestamp_utc": "2026-02-18T03:56:00.091Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/decision_log_v13_agentic.json",
+      "replayed_write_edit_sha256": "cef67ecc72a33bfa495b41dfc8feb23cccc640ef2a3691aae2989ef956c326f4",
+      "current_sha256": "cef67ecc72a33bfa495b41dfc8feb23cccc640ef2a3691aae2989ef956c326f4",
+      "matches_current": true,
+      "bytes": 6000,
+      "events": [
+        {
+          "line": 1262,
+          "operation": "Write",
+          "result": {
+            "line": 1264,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1262,
+            "record_sha256_including_newline": "2de8ac95873eee6d68a221eb713331a77b9fe12526898f8a90595a9f687d9f13",
+            "timestamp_utc": "2026-02-18T04:00:13.436Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1264,
+            "record_sha256_including_newline": "d8da2cd5386bcf190f414c0bddc8f4ac6c18ca7e28957e3dae172de8c7044e8e",
+            "timestamp_utc": "2026-02-18T04:00:13.439Z"
+          }
+        },
+        {
+          "line": 1789,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1791,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1789,
+            "record_sha256_including_newline": "004d30196e59cb44fe81da8706ad2b85dcf97ed65e763f4da86bdc9dc37c1127",
+            "timestamp_utc": "2026-02-18T07:42:09.932Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1791,
+            "record_sha256_including_newline": "a597447f42435cd895eb73a398fa88f26418c3c35c85bdffe3b79ba10085a8bf",
+            "timestamp_utc": "2026-02-18T07:42:09.936Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/skills_usage_v13.tsv",
+      "replayed_write_edit_sha256": "ef293c7fb77c0a2ecf6330322af1faccc8d4136cb77eb2b04824666aa522af99",
+      "current_sha256": "ef293c7fb77c0a2ecf6330322af1faccc8d4136cb77eb2b04824666aa522af99",
+      "matches_current": true,
+      "bytes": 3032,
+      "events": [
+        {
+          "line": 1198,
+          "operation": "Write",
+          "result": {
+            "line": 1200,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1198,
+            "record_sha256_including_newline": "16021cf82f07fe17313ca45954b4884024ec5a63a912558ecb0e242c577e169d",
+            "timestamp_utc": "2026-02-18T03:52:22.008Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1200,
+            "record_sha256_including_newline": "ae040101ca729be22484c5920d76f9d4e35ef41715530fdfa517cc9044b5ed87",
+            "timestamp_utc": "2026-02-18T03:52:22.011Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/comparison_v12_v13.tsv",
+      "replayed_write_edit_sha256": "dfbd010d7914dd9a3f4728bf9b4d59e5c7e561cc087c19f3db00eb5431c99b66",
+      "current_sha256": "dfbd010d7914dd9a3f4728bf9b4d59e5c7e561cc087c19f3db00eb5431c99b66",
+      "matches_current": true,
+      "bytes": 4465,
+      "events": [
+        {
+          "line": 1202,
+          "operation": "Write",
+          "result": {
+            "line": 1204,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1202,
+            "record_sha256_including_newline": "96df3dc2412590438674ae8f0950365031bcc4f8339fbb4843824fbc1da4851e",
+            "timestamp_utc": "2026-02-18T03:52:55.914Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1204,
+            "record_sha256_including_newline": "056f75ba3a1e46a54ede3c8242e70d171f45d90968a4759c2b502a7336d37094",
+            "timestamp_utc": "2026-02-18T03:52:55.916Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/literature_search_log.json",
+      "replayed_write_edit_sha256": "67688f990fd945faff41d061b99f94e4d24836202b87c7cab8f432670ae56611",
+      "current_sha256": "67688f990fd945faff41d061b99f94e4d24836202b87c7cab8f432670ae56611",
+      "matches_current": true,
+      "bytes": 3016,
+      "events": [
+        {
+          "line": 1275,
+          "operation": "Write",
+          "result": {
+            "line": 1277,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1275,
+            "record_sha256_including_newline": "1563083c0fa6eccca0e8ea6a98d57c8151f1c9cac990b3782beaf41dc8f5b43e",
+            "timestamp_utc": "2026-02-18T04:01:00.620Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1277,
+            "record_sha256_including_newline": "6c2096838d79a2e833968a2647d32fff7a4eff60e85e0098bea25449f7c9e873",
+            "timestamp_utc": "2026-02-18T04:01:00.623Z"
+          }
+        },
+        {
+          "line": 1792,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1794,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1792,
+            "record_sha256_including_newline": "2b95f5f57873d00700f73e97604183e9999c2fac7284f115db29dd57f9fe071a",
+            "timestamp_utc": "2026-02-18T07:42:17.594Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1794,
+            "record_sha256_including_newline": "75d715dd4b01ff94d1c11480a02b5f9f8dd575443120ec2cfbca2123f80b6fc5",
+            "timestamp_utc": "2026-02-18T07:42:17.597Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_summary_table.csv",
+      "replayed_write_edit_sha256": "e0ee89933e215ae6325ecede76c96b1487fbde2b86bce69c525895a526fac2df",
+      "current_sha256": "e0ee89933e215ae6325ecede76c96b1487fbde2b86bce69c525895a526fac2df",
+      "matches_current": true,
+      "bytes": 3201,
+      "events": [
+        {
+          "line": 1236,
+          "operation": "Write",
+          "result": {
+            "line": 1238,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1236,
+            "record_sha256_including_newline": "6c716bd42a71aabb5408668528e63b927960b4da2afeb97e08764d0073d3ee15",
+            "timestamp_utc": "2026-02-18T03:56:38.901Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1238,
+            "record_sha256_including_newline": "ae409d1debd20a6f618b56db0cca31be42ec0157dbcc977bb62deb46c65c6a55",
+            "timestamp_utc": "2026-02-18T03:56:38.903Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/provenance.md",
+      "replayed_write_edit_sha256": "3d96c5d00ac8464da67852cbc51d34fd6fcdfe6f267ca650b4d3953e9da29bdf",
+      "current_sha256": "3d96c5d00ac8464da67852cbc51d34fd6fcdfe6f267ca650b4d3953e9da29bdf",
+      "matches_current": true,
+      "bytes": 8617,
+      "events": [
+        {
+          "line": 1240,
+          "operation": "Write",
+          "result": {
+            "line": 1242,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1240,
+            "record_sha256_including_newline": "b42075413643fc296079d06be02e4a10d0f4ed49ff00bd653d210f1283b02d3e",
+            "timestamp_utc": "2026-02-18T03:57:37.019Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1242,
+            "record_sha256_including_newline": "19413d6e24ad7a39918d3745bca271b8306892c597d9ccb25337a1edf925846b",
+            "timestamp_utc": "2026-02-18T03:57:37.021Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/FILE_MANIFEST.md",
+      "replayed_write_edit_sha256": "3b3424c0ee83654cb36bd580ed4dbc0a7b0c4976e041c73f189fbfd2f1d9aa2e",
+      "current_sha256": "3b3424c0ee83654cb36bd580ed4dbc0a7b0c4976e041c73f189fbfd2f1d9aa2e",
+      "matches_current": true,
+      "bytes": 2952,
+      "events": [
+        {
+          "line": 1244,
+          "operation": "Write",
+          "result": {
+            "line": 1246,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1244,
+            "record_sha256_including_newline": "32223ac4928d865a1621b1e95a18f45c5fb95dbb5390723d8382d45e794b936c",
+            "timestamp_utc": "2026-02-18T03:57:58.642Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1246,
+            "record_sha256_including_newline": "4eec17ca3de8a6044d51599a385761e864a7f533685f21e7a9fd6149150fa544",
+            "timestamp_utc": "2026-02-18T03:57:58.644Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/README.md",
+      "replayed_write_edit_sha256": "4fc31d696eed72e07840d720385dad3cd83335d084cc10cd2310c38800fd8474",
+      "current_sha256": "4fc31d696eed72e07840d720385dad3cd83335d084cc10cd2310c38800fd8474",
+      "matches_current": true,
+      "bytes": 4490,
+      "events": [
+        {
+          "line": 1248,
+          "operation": "Write",
+          "result": {
+            "line": 1250,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1248,
+            "record_sha256_including_newline": "60eef49a290f1b6f9beaa5942c1e9a93d388d5ba1ee54ac70b7709defefc31f5",
+            "timestamp_utc": "2026-02-18T03:58:29.296Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1250,
+            "record_sha256_including_newline": "1eb94ad57c6754718a357f69f09f3536da72abd3ece2748a705c4d01d7929ceb",
+            "timestamp_utc": "2026-02-18T03:58:29.298Z"
+          }
+        },
+        {
+          "line": 1795,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1797,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1795,
+            "record_sha256_including_newline": "b434f49ac9aa51c0ff4e98b8bd1c2dd792a740e0be305e3aa07a4bcd4c475218",
+            "timestamp_utc": "2026-02-18T07:42:21.674Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1797,
+            "record_sha256_including_newline": "eca1400390be6acacc0f67c394db7a8090baaa7b0e2aef640c0b37791408ff89",
+            "timestamp_utc": "2026-02-18T07:42:21.678Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/GENERATION_SUMMARY.md",
+      "replayed_write_edit_sha256": "74c4a9c5635d9633495f8f5d134967f76fdec5806f78c98ab116a6cec51db03a",
+      "current_sha256": "74c4a9c5635d9633495f8f5d134967f76fdec5806f78c98ab116a6cec51db03a",
+      "matches_current": true,
+      "bytes": 3259,
+      "events": [
+        {
+          "line": 1252,
+          "operation": "Write",
+          "result": {
+            "line": 1254,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1252,
+            "record_sha256_including_newline": "e4e936461937ed4e22be0ea2080d80f96a9510b7d5d73191cba1032fcd894299",
+            "timestamp_utc": "2026-02-18T03:58:55.583Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1254,
+            "record_sha256_including_newline": "e8d9f5176a1b28b3d2368219ed6bf639413110ccfdd38e6cbacdb6dc7df02fef",
+            "timestamp_utc": "2026-02-18T03:58:55.585Z"
+          }
+        },
+        {
+          "line": 1798,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1800,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1798,
+            "record_sha256_including_newline": "1bbf7e66f2ef51edac1fe92d87f0697a953042d7b2c2d9475b2af4c1e3c3a596",
+            "timestamp_utc": "2026-02-18T07:42:25.652Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1800,
+            "record_sha256_including_newline": "cba657df7d32d69872fddd1b7175eee234c707190552373179bc311cb1133afb",
+            "timestamp_utc": "2026-02-18T07:42:25.656Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": true
+    },
+    {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/evidence_sources_v13.tsv",
+      "replayed_write_edit_sha256": "4b9716fa7297e32c8e9a1b0974f9baa79f7555ec1968804724a439e962cacd1a",
+      "current_sha256": "4b9716fa7297e32c8e9a1b0974f9baa79f7555ec1968804724a439e962cacd1a",
+      "matches_current": true,
+      "bytes": 1036,
+      "events": [
+        {
+          "line": 1587,
+          "operation": "Write",
+          "result": {
+            "line": 1589,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1587,
+            "record_sha256_including_newline": "863b751648bece5428fd74ad1f972dd73ff3c6d399bb24b5302dd888cafc8104",
+            "timestamp_utc": "2026-02-18T07:16:31.505Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1589,
+            "record_sha256_including_newline": "1dfd1c6fcd017ee6d3df057089440891ef39d11aa288d4761b8859775be46f77",
+            "timestamp_utc": "2026-02-18T07:16:31.509Z"
+          }
+        },
+        {
+          "line": 1643,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1645,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1643,
+            "record_sha256_including_newline": "7d046502a40a95eda84c39387dba165b0d3a18576d5dcb3dd06c1f7e6074dad5",
+            "timestamp_utc": "2026-02-18T07:20:04.837Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1645,
+            "record_sha256_including_newline": "e676c3bbf97d3a2c35f044bbab02b2602e77bb4495a27e9aeba4bd06d5e014db",
+            "timestamp_utc": "2026-02-18T07:20:04.839Z"
+          }
+        },
+        {
+          "line": 1663,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1665,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1663,
+            "record_sha256_including_newline": "457d33f3684569c443dea38eddd75ad9174897802d29c2baf0473e3bacf2807b",
+            "timestamp_utc": "2026-02-18T07:22:10.775Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1665,
+            "record_sha256_including_newline": "8b6c7a5d717fa4f0ce81dbe138a06152d4bd0bbe033b43e3b18859cde4cf586e",
+            "timestamp_utc": "2026-02-18T07:22:10.778Z"
+          }
+        },
+        {
+          "line": 1685,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1687,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1685,
+            "record_sha256_including_newline": "f6ea3f6159b8be40f8fa6615aa75c7ae67f07c6d5cd05c7e99e70ef0f4725b21",
+            "timestamp_utc": "2026-02-18T07:28:11.960Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1687,
+            "record_sha256_including_newline": "40c272692ac25faf34be1e5a2ff44e1ce50d62fcce9d6a265ae3bccc887bc511",
+            "timestamp_utc": "2026-02-18T07:28:11.963Z"
+          }
+        },
+        {
+          "line": 1688,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {
+            "line": 1690,
+            "is_error": false
+          },
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1688,
+            "record_sha256_including_newline": "c5993ab6950ad89ff039592aea9202e73b526a72ccdfdeb1b88102f34bee5677",
+            "timestamp_utc": "2026-02-18T07:28:13.720Z"
+          },
+          "result_record": {
+            "source": "v13_parent",
+            "line": 1690,
+            "record_sha256_including_newline": "ffed7f9de0b37bc767b3efe041ad62ad01f896605e7580fb8ccb26eaec2ee49f",
+            "timestamp_utc": "2026-02-18T07:28:13.723Z"
+          }
+        },
+        {
+          "line": 1738,
+          "operation": "Edit",
+          "matches_before": 1,
+          "result": {},
+          "call_record": {
+            "source": "v13_parent",
+            "line": 1738,
+            "record_sha256_including_newline": "7b568a7d41463f3160fbc474e8eced04ee92c9632172cc333e1d320c48da5e69",
+            "timestamp_utc": "2026-02-18T07:37:59.344Z"
+          }
+        }
+      ],
+      "operations_have_paired_success_results": false
+    }
+  ],
+  "binding_method": "Apply recorded Write content and subsequent literal Edit replacements in memory only, then compare UTF-8 bytes with retained files. No recorded commands were executed. Twelve byte comparisons match; evidence_sources_v13.tsv includes a final unpaired Edit event, explicitly flagged rather than described as a confirmed successful write.",
+  "limits": [
+    "The original embedding index checksum and exact historical database bytes remain unverified.",
+    "208811 is the loaded embedding-index size, not the kg_nodes row count.",
+    "No provenance edge from raw ent:kg_microbe_0131 to the queried database is established by these SQL calls.",
+    "Successful file production does not validate every scientific assertion written into the file.",
+    "The recovered evidence establishes at least embedding and SQL contributions; it does not establish those were the only contributions.",
+    "Current-run acceptance in provenance/reproduction/current_run_adoption_2026-10-06.json remains unchanged."
+  ],
+  "scientific_executions": 0,
+  "database_opened": false,
+  "frozen_artifacts_modified": false,
+  "attribution_erratum": {
+    "issue": "https://github.com/CultureBotAI/MicroGrowAgents/issues/1198",
+    "record": "ADD_001",
+    "original_claimed_pair": [
+      "CHEBI:42191",
+      "CHEBI:30769"
+    ],
+    "observed_query_neighbor_pair": [
+      "CHEBI:42191",
+      "CHEBI:30730"
+    ],
+    "score_as_printed": "0.951",
+    "disposition": "Preserve original frozen recommendation bytes; EDTA-to-citrate score attribution is unsupported by the recovered tool result. No replacement score computed."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "all_selected_native_identities_matched": true,
+  "installed_or_executed": false,
+  "issue": 1457,
+  "limits": [
+    "Native identity is relative to the retained macOS installed-file audit.",
+    "Candidate wheel filenames select downloads; all native membership is checked by path, bytes and binary magic.",
+    "A match does not establish upstream static-source completeness or verify publisher signatures.",
+    "Search stops at the first exact native-membership match for each package."
+  ],
+  "native_files_audited": 1,
+  "packages": [
+    {
+      "compatible_candidates": [
+        "contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl"
+      ],
+      "custom_build": false,
+      "identity_matches": true,
+      "metadata": {
+        "sha256": "d9f84d19398beebd015473d40ea0b10a1eb96705ee18df05bd947a12584ac28d",
+        "source": "${EVIDENCE_ROOT}/provenance/license_alternatives/20261015-upstream-review/pypi/contourpy-1.3.3.json",
+        "url": "https://pypi.org/pypi/contourpy/1.3.3/json"
+      },
+      "name": "contourpy",
+      "trials": [
+        {
+          "acquisition": "retained exact filename and SHA256",
+          "expected_native_count": 1,
+          "extra_native_files": [],
+          "filename": "contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl",
+          "hash_mismatches": [],
+          "identity_matches": true,
+          "matched_native_files": [
+            "contourpy/_contourpy.cpython-313-darwin.so"
+          ],
+          "metadata": [
+            {
+              "member": "contourpy-1.3.3.dist-info/RECORD",
+              "path": "contourpy-1.3.3.dist-info/RECORD",
+              "saved_path": "metadata/contourpy/0-0-8be4c6186ced6918.txt",
+              "sha256": "8be4c6186ced6918559f36577f90b906c31edc324082ae531274bfb75da40d5f"
+            },
+            {
+              "member": "contourpy-1.3.3.dist-info/WHEEL",
+              "path": "contourpy-1.3.3.dist-info/WHEEL",
+              "saved_path": "metadata/contourpy/0-1-aecca08cac3fb4a0.txt",
+              "sha256": "aecca08cac3fb4a01947f41c1e448f1b957e72081164a44c60113084ca418e95"
+            },
+            {
+              "member": "contourpy-1.3.3.dist-info/METADATA",
+              "path": "contourpy-1.3.3.dist-info/METADATA",
+              "saved_path": "metadata/contourpy/0-2-c43cef86baef09cf.txt",
+              "sha256": "c43cef86baef09cff9c77975e578fa8cca0c9454df40dc176938b499a63de54a"
+            }
+          ],
+          "missing_native_files": [],
+          "native_members": [
+            {
+              "member": "contourpy/_contourpy.cpython-313-darwin.so",
+              "path": "contourpy/_contourpy.cpython-313-darwin.so",
+              "sha256": "f4f4e93f5bba7bc5da936c1fdae2fa4f4c26f368cd599b96201ffb26a7487d9b"
+            }
+          ],
+          "notices": [
+            {
+              "member": "contourpy-1.3.3.dist-info/LICENSE",
+              "path": "contourpy-1.3.3.dist-info/LICENSE",
+              "saved_path": "notices/contourpy/0-0-34170979fc64f4f5.txt",
+              "sha256": "34170979fc64f4f5e6dfa66ef27dec314ffffc5852000c60f4836ec1dfbf156e"
+            }
+          ],
+          "retained_path": "${AUDIT_WORKTREE}/tmp/mac-native-audit/wheels/contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/96/e4/7adcd9c8362745b2210728f209bfbcf7d91ba868a2c5f40d8b58f54c509b/contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl",
+          "wheel_native_count": 1,
+          "wheel_path": "${AUDIT_WORKTREE}/tmp/mac-native-audit-canary-final/wheels/contourpy-1.3.3-cp313-cp313-macosx_11_0_arm64.whl",
+          "wheel_sha256": "d002b6f00d73d69333dac9d0b8d5e84d9724ff9ef044fd63c5986e62b7c9e1b1",
+          "wheel_size": 274034
+        }
+      ],
+      "version": "1.3.3"
+    }
+  ],
+  "scope": "Retained macOS CPython 3.13 ARM64 publication candidate",
+  "static_source_completeness_asserted": false
+}

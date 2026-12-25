@@ -1,0 +1,22 @@
+gap_id: gap:r2_onboarding_paths_broken
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: RESOLVED 2026-07-27. scripts/setup_collaborator.py now relocates BOTH embeddings from data/raw/
+  to data/embeddings/ where the verifier and the agentic code expect them, extracts the 2026-01-24 KG
+  tarball alongside the 01-31 one, and runs `hash_kg_artifacts.py verify` as part of setup - so a misplaced
+  or substituted artifact now fails loudly at onboarding instead of silently. Absent optional downloads
+  are reported rather than failed, since a collaborator who skipped the large files has done nothing wrong.
+  Originally raised 2026-07-27 by independent audit, correcting an overclaim of ours. gap:r2_embedding_not_distributable
+  said collaborator onboarding 'now works'. It does not. download.yaml places artifacts under data/raw/,
+  but the verified embedding paths are data/embeddings/. scripts/setup_collaborator.py relocates only
+  microgrow.duckdb; neither embedding is in its extraction map, nor is the newly uploaded kg_microbe_core_2026-01-24.tar.gz.
+  It also never runs verify-kg-artifacts, so a fresh clone gets no signal that its artifacts are in the
+  wrong place.
+consequence: None remaining for onboarding. A fresh clone now places the artifacts where the code expects
+  them and is told immediately if one is wrong. What is still outstanding is citable distribution, tracked
+  separately in gap:r2_embedding_not_distributable.
+remediation: 'Done 2026-07-27. Re-check after changing any download entry: the failure this guards against
+  is a file arriving under the right name with the wrong bytes, which happened for months with the v2
+  embedding.'

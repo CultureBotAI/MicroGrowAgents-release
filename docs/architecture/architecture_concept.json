@@ -1,0 +1,56 @@
+{
+  "title": "MicroGrowAgents Framework",
+  "subtitle": "Agentic AI for evidence-driven microbial growth media design",
+  "totals": { "agents": 24, "skills": 43, "categories": 7 },
+  "layers": [
+    {
+      "name": "DATA SOURCES (External)",
+      "kind": "data",
+      "boxes": ["Organism Database", "Growth Media Library", "Chemical Databases", "Scientific Literature", "Genome Annotations"]
+    },
+    {
+      "name": "CORE ANALYSIS AGENTS",
+      "kind": "agent",
+      "boxes": ["Knowledge Graph Search", "Database Query", "Literature Retrieval", "Pattern Mining"]
+    },
+    {
+      "name": "SPECIALIZED ANALYSIS AGENTS",
+      "kind": "agent",
+      "boxes": ["Genome Function", "Metabolic Modeling", "Transport Systems", "Nutrient Sourcing", "Similarity Search", "Chemistry & Properties"]
+    },
+    {
+      "name": "INTEGRATION & DECISION-MAKING AGENTS",
+      "kind": "agent",
+      "boxes": ["Media Formulation", "Concentration Prediction", "Ingredient Substitution"]
+    },
+    {
+      "name": "EXPERIMENTAL DESIGN & OPTIMIZATION",
+      "kind": "agent",
+      "boxes": ["DoE Generation (MaxPro)", "Response-Surface Modeling", "Bayesian Optimization"]
+    },
+    {
+      "name": "SUPPORT SERVICES",
+      "kind": "support",
+      "boxes": ["Evidence Validation", "Quality Scoring", "Fast Data Retrieval", "Research Auditor"]
+    },
+    {
+      "name": "TASKS",
+      "kind": "task",
+      "boxes": ["Growth Media Recipes", "Ingredient Concentrations", "Experiment Designs", "Lab Protocols"]
+    },
+    {
+      "name": "EXPERIMENTAL ANALYSIS & INTERPRETATION",
+      "kind": "analysis",
+      "boxes": ["Result Analysis", "Sensitivity Analysis", "Interpretation & Next-Design"]
+    }
+  ],
+  "feedback": {
+    "from": "EXPERIMENTAL ANALYSIS & INTERPRETATION",
+    "to": "EXPERIMENTAL DESIGN & OPTIMIZATION",
+    "label": "DBTL cycle:  Learn → Design"
+  },
+  "cross_cutting": {
+    "box": "Research Auditor",
+    "note": "audits all layers"
+  }
+}

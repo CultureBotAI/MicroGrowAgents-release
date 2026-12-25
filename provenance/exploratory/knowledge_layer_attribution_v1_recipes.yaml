@@ -1,0 +1,59 @@
+# A1 step 1 record (records only, no computation): the MP plated in the 48-well follow-up and
+# its differences from MP_plus (ent:ctrl_media_recipe). Part of the WP8 plan
+# (knowledge_layer_attribution_v1.yaml); committed with it, before any new result.
+schema_version: 1
+plan_id: exploratory-knowledge-layer-attribution-v1
+
+plated_mp:
+  recorded: false
+  finding: >-
+    No record in this repository, ignored files included, gives the recipe of the medium labelled
+    MP in the 48-well follow-up. The delivered workbook's "well designs" sheet labels wells E2-E4
+    "MP" and the control wells "Ctrl MBC", with no composition; the README calls MP "the standard
+    M. extorquens minimal medium"; plate_map.csv and clean_omics.py carry labels only.
+  evidence:
+    - {path: data/experimental/round2_validation/48well/05222026_top5_media_dbtl1.xlsx, sha256: 91795c6a966e624131890990c13768186be71926bf6ac502ee352b94fd94e150, sheet: well designs}
+    - {path: data/experimental/round2_validation/48well/README.md, sha256: 1e9ea7836184fc6639fb4e92e2d234aab8961a0cdcbf3a517529ddfb54b8360b}
+    - {path: data/experimental/round2_validation/48well/plate_map.csv, sha256: c894e05277ef22b0f031759a5afcda58aeae3fc8770d4b8ccc1179346928646f}
+  local_copy_is_wet_lab_copy: >-
+    data/experimental/round2_validation/48well/.source_commit reads
+    4f299a769e152561b17ab84e8fda4c72a85667c1, so the local files are the wet-lab repository's copy.
+  wet_lab_repository_copy: >-
+    saadnaseem/mga_experimental_data_V1 at 4f299a76 holds the same 48wellData files (listed via
+    the GitHub API on 2026-11-19: 05222026_top5_media_dbtl1.xlsx, README.md, clean_omics.py,
+    plate_map.csv and derived CSVs); no recipe file for MP was listed. A search of ~/Documents,
+    ~/agent-work, ~/Downloads and ~/Desktop (find, depth 7, ignored files included) found no local clone.
+  assumption_used: MGA MP table (data/raw/mp_medium_ingredient_properties.csv, sha256 a983d619...),
+    LABELLED ASSUMPTION
+  owner_question: which recipe was plated as MP in the 48-well follow-up, and was Nd (and at what
+    dose) in the 48-well ctrl_media and MP wells?
+
+mp_plus:
+  six_factors: {source: ctrl_media row of r2_condition_table and data/experimental/control_media_metadata.json}
+  base: >-
+    Owner confirmation of 2026-10-10 (docs/DESIGN_LINEAGE_ERRATA.md, open unknowns item 2): every
+    screening medium and ctrl_media used the same base ingredients - PIPES, MgCl2, the trace metals,
+    citrate and NdCl3, no vitamins. Round 1 concentrations from the protocol of record
+    (ent:r1_protocol_docx): PIPES 30 mM, MgCl2 0.5 mM, ZnSO4 1.2 uM, MnCl2 1 uM, FeSO4 18 uM,
+    (NH4)6Mo7O24 2 uM, CuSO4 1 uM, Na2WO4 0.33 uM, citrate 45.6 uM, NdCl3 2 uM; Round 2 Nd 15 uM;
+    Round 2's other base concentrations are not recorded. No calcium source is listed.
+
+differences:   # MGA MP (assumption) vs MP_plus as plated in the Round-2 screen
+  attributable_varied_in_round2:
+    - {factor: Phosphate, MP: '3.33 mM (K2HPO4 1.45 + NaH2PO4 1.88)', MP_plus: '25 mM total phosphate'}
+    - {factor: NH4, MP: '8 mM (NH4)2SO4', MP_plus: '50 mM'}
+    - {factor: Co, MP: '2 uM CoCl2', MP_plus: '1 uM'}
+    - {factor: Succinate, MP: '0', MP_plus: '15 mM', note: 'outside design (min 0.904 mM)'}
+    - {factor: Methanol, MP: '150 mM', MP_plus: '125 mM'}
+    - {factor: PQQ, MP: '0', MP_plus: '1 uM', note: 'outside design (min 0.068 uM)'}
+  not_attributable:   # never varied in Round 2; the screen cannot attribute these
+    - {ingredient: CaCl2, MP: '20 uM', MP_plus: 'absent (no Ca source listed)'}
+    - {ingredient: DyCl3, MP: '1 uM', MP_plus: 'absent'}
+    - {ingredient: PrCl3, MP: '1 uM', MP_plus: 'absent'}
+    - {ingredient: NdCl3, MP: '1 uM', MP_plus: '15 uM in the Round-2 screen; the 48-well dose is not recorded'}
+    - {ingredient: phosphate salt split and counter-ions (K+/Na+), MP: 'K2HPO4 + NaH2PO4', MP_plus: 'not recorded for the plated media'}
+    - {ingredient: Round-2 base concentrations other than Nd, MP: 'as tabled', MP_plus: 'not recorded (owner confirmed ingredients only)'}
+  same_in_both_as_recorded: [PIPES 30 mM, MgCl2 0.5 mM, ZnSO4, MnCl2, FeSO4, ammonium molybdate, CuSO4, Na2WO4, sodium citrate 45.6 uM, no thiamin, no biotin]
+  caveats:
+    - the plated MP is unknown, so every MP entry above is an assumption
+    - format differs: Round 2 static 96-well read at 590 nm (Odin); the follow-up one shaken 48-well plate read at 600 nm

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "issue": 1457,
+  "date": "2026-10-19",
+  "package": "wrapt",
+  "version": "2.0.1",
+  "source_archive": {
+    "url": "https://files.pythonhosted.org/packages/49/2a/6de8a50cb435b7f42c46126cf1a54b2aab81784e74c8595c8e025e8f36d3/wrapt-2.0.1.tar.gz",
+    "sha256": "9c9c635e78497cacb81e84f8b11b23e0aacac7a136e73b8e5b2109a1d9fc468f",
+    "metadata_record": "provenance/license_alternatives/20261015-upstream-review/sources/wrapt.json",
+    "metadata_sha256": "8acac18256b01be74f45a6ed1eba8f6502fcbf91ccdf2362f6e889b4248d394b",
+    "archive_file_count": 125
+  },
+  "binary_profiles": [
+    {
+      "native_members": [
+        {
+          "member": "wrapt/_wrappers.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "822c70741d146da48c2cd81eeda54cb616ceb27f8d3720cbc3557dfe2e79a754"
+        }
+      ],
+      "profile": "linux-aarch64-cp313",
+      "text_members": [
+        {
+          "bytes": 8979,
+          "member": "wrapt-2.0.1.dist-info/METADATA",
+          "sha256": "9dbb3322325cd2fb21fc35628fb6fd72de91f46d950b35534cf4a47b98a696fb"
+        },
+        {
+          "bytes": 193,
+          "member": "wrapt-2.0.1.dist-info/WHEEL",
+          "sha256": "5d2b66caf3caad798b3e613b6cba859dffad99bfa37360e97c48712659009c6b"
+        },
+        {
+          "bytes": 1401,
+          "member": "wrapt-2.0.1.dist-info/RECORD",
+          "sha256": "4101b75cf304cae19a70f6919cef3ac668ae758dc9d656289b0be926a9b8f7c0"
+        },
+        {
+          "bytes": 1304,
+          "member": "wrapt-2.0.1.dist-info/licenses/LICENSE",
+          "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f"
+        }
+      ],
+      "wheel": "wrapt-2.0.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel_sha256": "c654eafb01afac55246053d67a4b9a984a3567c3808bb7df2f8de1c1caba2e1c",
+      "wheel_url": "https://files.pythonhosted.org/packages/0f/6b/806dbf6dd9579556aab22fc92908a876636e250f063f71548a8660382184/wrapt-2.0.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    {
+      "native_members": [
+        {
+          "member": "wrapt/_wrappers.cpython-313-darwin.so",
+          "sha256": "08631445757fc0ef2d2cecf822c09c987bd836b44bb7fa5573412dedbeba0e36"
+        }
+      ],
+      "profile": "macos-arm64-cp313",
+      "text_members": [
+        {
+          "bytes": 1389,
+          "member": "wrapt-2.0.1.dist-info/RECORD",
+          "sha256": "0dc11190ca35a8a7585e2ac01efc7d95b6dd8f07fc9ac0afb1b44107f1e9f243"
+        },
+        {
+          "bytes": 136,
+          "member": "wrapt-2.0.1.dist-info/WHEEL",
+          "sha256": "a2a1890a91bad456499afc99dc2ff4682bfeda675f718f5eddf5efc9436659f3"
+        },
+        {
+          "bytes": 8979,
+          "member": "wrapt-2.0.1.dist-info/METADATA",
+          "sha256": "9dbb3322325cd2fb21fc35628fb6fd72de91f46d950b35534cf4a47b98a696fb"
+        },
+        {
+          "bytes": 1304,
+          "member": "wrapt-2.0.1.dist-info/licenses/LICENSE",
+          "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f"
+        }
+      ],
+      "wheel": "wrapt-2.0.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel_sha256": "eb7cffe572ad0a141a7886a1d2efa5bef0bf7fe021deeea76b3ab334d2c38218",
+      "wheel_url": "https://files.pythonhosted.org/packages/e8/26/ba83dc5ae7cf5aa2b02364a3d9cf74374b86169906a1f3ade9a2d03cf21c/wrapt-2.0.1-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  ],
+  "scope": "Retained Linux AArch64 CPython3.13 and macOS ARM64 CPython3.13 candidate wheel bytes.",
+  "candidate_code_executed": false,
+  "rebuild_performed": false,
+  "exact_static_source_completeness_asserted": false,
+  "legal_clearance_asserted": false,
+  "status_definitions": {
+    "verified": "The identified byte-bound record or observable property was checked, within the stated scope.",
+    "correlated": "Source/build evidence supports attribution without proving exact historical compiled bytes.",
+    "unresolved": "The specified historical execution or content binding is not established by these records."
+  },
+  "components": [
+    {
+      "name": "wrapt C extension",
+      "source_status": "correlated",
+      "selected_license_terms": [
+        "BSD-2-Clause"
+      ],
+      "source_members": [
+        {
+          "member": "setup.py",
+          "sha256": "40c416e6f9560559ada491066c1696bfff6cc40bcb3710b200caedb7db1bce6d",
+          "bytes": 926
+        },
+        {
+          "member": "LICENSE",
+          "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f",
+          "bytes": 1304
+        },
+        {
+          "member": "src/wrapt/_wrappers.c",
+          "sha256": "bb1d5bffe31effc42927f4115af0aaf63b7fd4267ef53140f9c5522ea8b8fd98",
+          "bytes": 115800
+        }
+      ],
+      "notice_actions": [
+        "Retain wrapt copyright, two redistribution conditions and disclaimer in binary redistribution materials."
+      ]
+    }
+  ],
+  "recovered_evidence": [
+    {
+      "status": "verified",
+      "kind": "dwarf_line_tables",
+      "binary_sha256": "822c70741d146da48c2cd81eeda54cb616ceb27f8d3720cbc3557dfe2e79a754",
+      "output_sha256": "0b6639c947a594a7adbdc7008cf2d6e120d5e128e657dd675d610d0eb06e3dd2",
+      "referenced_files": [
+        "/opt/_internal/cpython-3.13.7/include/python3.13/abstract.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/boolobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/complexobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/cpython/classobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/cpython/funcobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/cpython/longintrepr.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/cpython/object.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/descrobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/dictobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/enumobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/import.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/methodobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/modsupport.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/moduleobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/object.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/objimpl.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/pybuffer.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/pyerrors.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/pyport.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/pytypedefs.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/tupleobject.h",
+        "/opt/_internal/cpython-3.13.7/include/python3.13/unicodeobject.h",
+        "/opt/rh/gcc-toolset-14/root/usr/lib/gcc/aarch64-redhat-linux/14/include/stddef.h",
+        "/usr/include/bits/stdint-intn.h",
+        "/usr/include/bits/stdint-uintn.h",
+        "/usr/include/bits/types.h",
+        "/usr/include/stdint.h",
+        "/usr/include/sys/types.h",
+        "src/wrapt/_wrappers.c"
+      ]
+    },
+    {
+      "status": "verified",
+      "kind": "dwarf_line_tables",
+      "binary_sha256": "08631445757fc0ef2d2cecf822c09c987bd836b44bb7fa5573412dedbeba0e36",
+      "output_sha256": "9bdc1061ca8768c28d3bd80e18e793375815f1675734397b57412781e8e5b413",
+      "referenced_files": []
+    },
+    {
+      "status": "verified",
+      "claim": "setup.py declares one C extension from src/wrapt/_wrappers.c; that source includes Python.h and structmember.h.",
+      "locators": [
+        "setup.py:26-29",
+        "src/wrapt/_wrappers.c:1-2"
+      ]
+    }
+  ],
+  "source_selection": [
+    {
+      "member": "LICENSE",
+      "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f",
+      "bytes": 1304
+    },
+    {
+      "member": "setup.py",
+      "sha256": "40c416e6f9560559ada491066c1696bfff6cc40bcb3710b200caedb7db1bce6d",
+      "bytes": 926
+    },
+    {
+      "member": "src/wrapt/_wrappers.c",
+      "sha256": "bb1d5bffe31effc42927f4115af0aaf63b7fd4267ef53140f9c5522ea8b8fd98",
+      "bytes": 115800
+    }
+  ],
+  "remaining_gaps": [
+    "No contemporaneous compiler dependency file or complete build-image attestation binds every selected header, compiler runtime and conditional source to these exact wheel bytes.",
+    "The assembled release's third-party notice delivery needs separate verification; this source ledger does not certify obligations were fulfilled.",
+    "Linux DWARF names CPython3.13.7 and GCC14 headers without content digests. The selected macOS member returned no line tables; that bounded probe does not exclude other build evidence."
+  ],
+  "source_selection_scope": "Explicit recipe/notices plus compiled-language sources and templates under the package's native source subtree; archive-wide membership checked independent of gitignore. This is not a complete compiler depfile.",
+  "consumed_evidence": [
+    {
+      "path": "wrapt-canary/linux-aarch64-cp313/wrapt-2.0.1.dist-info/METADATA",
+      "sha256": "9dbb3322325cd2fb21fc35628fb6fd72de91f46d950b35534cf4a47b98a696fb"
+    },
+    {
+      "path": "wrapt-canary/linux-aarch64-cp313/wrapt-2.0.1.dist-info/RECORD",
+      "sha256": "4101b75cf304cae19a70f6919cef3ac668ae758dc9d656289b0be926a9b8f7c0"
+    },
+    {
+      "path": "wrapt-canary/linux-aarch64-cp313/wrapt-2.0.1.dist-info/WHEEL",
+      "sha256": "5d2b66caf3caad798b3e613b6cba859dffad99bfa37360e97c48712659009c6b"
+    },
+    {
+      "path": "wrapt-canary/linux-aarch64-cp313/wrapt-2.0.1.dist-info/licenses/LICENSE",
+      "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f"
+    },
+    {
+      "path": "wrapt-canary/linux-aarch64-cp313/wrapt/_wrappers.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "822c70741d146da48c2cd81eeda54cb616ceb27f8d3720cbc3557dfe2e79a754"
+    },
+    {
+      "path": "wrapt-canary/macos-arm64-cp313/wrapt-2.0.1.dist-info/METADATA",
+      "sha256": "9dbb3322325cd2fb21fc35628fb6fd72de91f46d950b35534cf4a47b98a696fb"
+    },
+    {
+      "path": "wrapt-canary/macos-arm64-cp313/wrapt-2.0.1.dist-info/RECORD",
+      "sha256": "0dc11190ca35a8a7585e2ac01efc7d95b6dd8f07fc9ac0afb1b44107f1e9f243"
+    },
+    {
+      "path": "wrapt-canary/macos-arm64-cp313/wrapt-2.0.1.dist-info/WHEEL",
+      "sha256": "a2a1890a91bad456499afc99dc2ff4682bfeda675f718f5eddf5efc9436659f3"
+    },
+    {
+      "path": "wrapt-canary/macos-arm64-cp313/wrapt-2.0.1.dist-info/licenses/LICENSE",
+      "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f"
+    },
+    {
+      "path": "wrapt-canary/macos-arm64-cp313/wrapt/_wrappers.cpython-313-darwin.so",
+      "sha256": "08631445757fc0ef2d2cecf822c09c987bd836b44bb7fa5573412dedbeba0e36"
+    },
+    {
+      "path": "wrapt-canary/receipt.json",
+      "sha256": "d59da0e1a6e33c7ffdd1042883e87bab734269fe9b386e76a4fa1472f7c5d051"
+    },
+    {
+      "path": "wrapt-canary/source/wrapt-2.0.1/LICENSE",
+      "sha256": "9abc41aa6b8690c07ede9b44b7c6233d014290ed1e3b5ccc37e292295b5d058f"
+    },
+    {
+      "path": "wrapt-canary/source/wrapt-2.0.1/pyproject.toml",
+      "sha256": "edfb4a5dc8541a1acd869130c3d2f7c2bce10e1ca18708a1ab5c53f8d1095076"
+    },
+    {
+      "path": "wrapt-canary/source/wrapt-2.0.1/setup.cfg",
+      "sha256": "6fca7bfcf8d9a02c368556b15767b17886ffd894270c29e8d0bd400d5e5d23bf"
+    },
+    {
+      "path": "wrapt-canary/source/wrapt-2.0.1/setup.py",
+      "sha256": "40c416e6f9560559ada491066c1696bfff6cc40bcb3710b200caedb7db1bce6d"
+    },
+    {
+      "path": "wrapt-canary/source/wrapt-2.0.1/src/wrapt/_wrappers.c",
+      "sha256": "bb1d5bffe31effc42927f4115af0aaf63b7fd4267ef53140f9c5522ea8b8fd98"
+    },
+    {
+      "path": "wrapt-dwarf-linux/debug-line.txt",
+      "sha256": "0b6639c947a594a7adbdc7008cf2d6e120d5e128e657dd675d610d0eb06e3dd2"
+    },
+    {
+      "path": "wrapt-dwarf-linux/receipt.json",
+      "sha256": "4cc7e454ece719bae2ce830acbc124b80e7ba483aae3b83e8ae68e7fb8bb0e37"
+    },
+    {
+      "path": "wrapt-dwarf-mac/debug-line.txt",
+      "sha256": "9bdc1061ca8768c28d3bd80e18e793375815f1675734397b57412781e8e5b413"
+    },
+    {
+      "path": "wrapt-dwarf-mac/receipt.json",
+      "sha256": "84c9876f59920a3b280d2a601ace32d61455f2f9f8056af85144ac087a71e883"
+    }
+  ],
+  "generator_sha256": "7d7dd3b04d9d1c48135c26aa0a93bfda1fc90ce2432c80518dc7505208f6ba51",
+  "shared_evidence_helper_sha256": "3c23e34e819bff43e28b14326538c07cc21662ec5e1b96f6c4f79068d50121c1"
+}

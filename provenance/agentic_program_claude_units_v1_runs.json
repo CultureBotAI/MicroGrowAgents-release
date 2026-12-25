@@ -1,0 +1,84 @@
+{
+  "activation_receipts": [
+    {
+      "block_order": 1,
+      "path": "outputs/agentic_program_claude_units_v1/activation/block-1.json",
+      "sha256": "499ad3f2f18e49dfb4e045855e225fbb0a6c09266515b6f2ca08f9965f52024e"
+    },
+    {
+      "block_order": 3,
+      "path": "outputs/agentic_program_claude_units_v1/activation/block-3.json",
+      "sha256": "41820cb4c88a9e18440c9ff26f7b8f25718330d7defacb71531c68948e2c026f"
+    }
+  ],
+  "activities": {},
+  "all_required_comparisons_measured": false,
+  "cohort": "agentic-prereg-claude-units-v1",
+  "configuration": "provenance/prereg/agentic_prereg_claude_units_v1.yaml",
+  "harness": "Claude Code CLI",
+  "models": {
+    "primary": "claude-opus-5-5",
+    "secondary": "claude-fable-5-1"
+  },
+  "prereg_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526",
+  "program_manifest": "data/provenance/agentic_program_claude_units_v1_manifest.yaml",
+  "program_manifest_sha256": "9ff2d936cf1d09f820022a612c0183766aa367cb378b111ec1da4abfaac0d319",
+  "provenance_namespace": "agentic_claude_units_v1",
+  "registered_phases": [
+    "ladder"
+  ],
+  "report": "outputs/agentic_program_claude_units_v1/reports/final-20261012T2146Z",
+  "report_sha256": "7c75f74f9344bf2024b6a7de3a2514aeb8bf6b1c779364883a7e140fd3eaa97e",
+  "status": "UNRESOLVED",
+  "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+  "unresolved_required_comparisons": [
+    {
+      "endpoint": "primary",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "secondary",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "quadratic_absolute740",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "quadratic_delta590",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "primary",
+      "model": "claude-fable-5-1",
+      "model_group": "secondary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "secondary",
+      "model": "claude-fable-5-1",
+      "model_group": "secondary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "quadratic_absolute740",
+      "model": "claude-fable-5-1",
+      "model_group": "secondary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "endpoint": "quadratic_delta590",
+      "model": "claude-fable-5-1",
+      "model_group": "secondary",
+      "status": "INCOMPLETE"
+    }
+  ]
+}

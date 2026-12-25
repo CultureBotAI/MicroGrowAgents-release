@@ -1,0 +1,12 @@
+{
+  "name": "MicroGrowAgents (analysis)",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "mounts": [
+    "source=${localWorkspaceFolder}/data,target=/workspace/data,type=bind",
+    "source=${localWorkspaceFolder}/outputs,target=/workspace/outputs,type=bind"
+  ],
+  "postCreateCommand": "uv sync --locked --all-extras --group dev",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "charliermarsh.ruff"] }
+  }
+}

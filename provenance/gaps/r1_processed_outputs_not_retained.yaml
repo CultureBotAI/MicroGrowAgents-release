@@ -1,0 +1,14 @@
+gap_id: gap:r1_processed_outputs_not_retained
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+affected_entities:
+- ent:r1_replicate_statistics
+description: 'RESOLVED 2026-07-25 - the gap''s premise was wrong. It asserted that round-1 processed-data
+  and replicate-statistics TSVs had been removed and carried no checksum. Both are false: the TSVs are
+  present, IN_REPO and checksummed, and act:r1_analysis was replay-VERIFIED on 2026-07-25 - re-running
+  the analysis reproduces them bytewise from the pinned plate files. Regenerability is now demonstrated
+  rather than assumed.'
+consequence: None. The artifacts are pinned and their production is verified.
+remediation: Done. Retained under ARCHIVAL and covered by the replay harness (just verify-provenance-replay).

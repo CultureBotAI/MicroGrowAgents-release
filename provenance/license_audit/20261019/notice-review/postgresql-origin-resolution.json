@@ -1,0 +1,63 @@
+{
+  "issue": 1462,
+  "parent_issue": 1457,
+  "date": "2026-10-19",
+  "status": "documented parser-import source family and corresponding upstream notice recovered; exact final binary inclusion unresolved",
+  "candidate_code_executed": false,
+  "legal_clearance_asserted": false,
+  "retained_source": {
+    "package": "duckdb",
+    "version": "1.4.3",
+    "archive_sha256": "fea43e03604c713e25a25211ada87d30cd2a044d8f27afab5deba26ac49e5268",
+    "readme_member": "external/duckdb/third_party/libpg_query/README.md",
+    "readme_sha256": "8cd149c64ad9143762ea813de8dcd2df5bd8063a06d523c14d3424736415886d",
+    "release_readme_bytes_equal": true,
+    "release_commit": "d1dc88f950d456d72493df452dabdcd13aa413dd"
+  },
+  "duckdb_import": {
+    "commit": "5980014cec927393b677e018c65ba088ddadb877",
+    "declared_family": "PostgreSQL 10.x",
+    "url": "https://api.github.com/repos/duckdb/duckdb/commits/5980014cec927393b677e018c65ba088ddadb877",
+    "response_path": "postgresql-origin-records-v2/duckdb-import.json",
+    "response_sha256": "5f593bdf45a9963d8c0a48f3a56fd86e5d97ded00a8202077cccf88936370c58",
+    "commit_file_diff_limit": "GitHub response contains first 300 changed files; no complete-diff absence claims are made",
+    "exact_upstream_pin_evidence": {
+      "url": "https://api.github.com/repos/duckdb/duckdb/pulls/137",
+      "response_path": "postgresql-origin-records-v2/duckdb-import-pr.json",
+      "response_sha256": "fdaf5fc944e8ff2f3ce4a7bf259138bfc755d52d0233b618062b9c64bd4c413d",
+      "field": "body",
+      "named_libpg_query_commit": "0f8ad86f7be19ed7f34c4d440a2256ab583e64bf",
+      "limit": "PR body is mutable metadata retrieved now; it is not an immutable historical execution record"
+    }
+  },
+  "libpg_query_declared_postgresql_version": {
+    "commit": "0f8ad86f7be19ed7f34c4d440a2256ab583e64bf",
+    "version": "10.5",
+    "numeric_version": 100005,
+    "records": [
+      {"url": "https://raw.githubusercontent.com/pganalyze/libpg_query/0f8ad86f7be19ed7f34c4d440a2256ab583e64bf/Makefile", "path": "libpg-pinned-origin-v1/libpg-makefile", "sha256": "0147f6e281d68cea702451a1e076b9c6116afacadbb2725fd99d1f7a50d5302b", "locator": "lines 8 and 51"},
+      {"url": "https://raw.githubusercontent.com/pganalyze/libpg_query/0f8ad86f7be19ed7f34c4d440a2256ab583e64bf/pg_query.h", "path": "postgresql-version-binding-v1/libpg-query.h", "sha256": "2b4d3c8c5b9da345d3430678f71acf1ad19d56b139629e1f111505a6fa2839f6", "locator": "lines 51-53"},
+      {"url": "https://raw.githubusercontent.com/pganalyze/libpg_query/0f8ad86f7be19ed7f34c4d440a2256ab583e64bf/src/postgres/include/pg_config.h", "path": "postgresql-version-binding-v1/libpg-config.h", "sha256": "d0483a42403bb4fa937374f4a8629cd354430a23341aa3b0ea96c1f5706b3c12", "locator": "lines 764-776"},
+      {"url": "https://raw.githubusercontent.com/pganalyze/libpg_query/0f8ad86f7be19ed7f34c4d440a2256ab583e64bf/README.md", "path": "libpg-pinned-origin-v1/libpg-readme.md", "sha256": "c90991e47a0745d4da7c0d7687473a48d2adf45a45f3dfffd14449812821d044", "locator": "licence section at lines 169-177"}
+    ]
+  },
+  "postgresql_notice": {
+    "repository": "postgres/postgres",
+    "release_tag": "REL_10_5",
+    "resolved_commit": "4191e37a9a1fb598267c445c717914012d9bc423",
+    "version_declaration": {"member": "configure.in", "locator": "line 20", "sha256": "87f4b973ecb67cf359d5eaaee4cd2f83e6618b6788cd15bc9835b72714f488d8"},
+    "member": "COPYRIGHT",
+    "url": "https://raw.githubusercontent.com/postgres/postgres/4191e37a9a1fb598267c445c717914012d9bc423/COPYRIGHT",
+    "path": "postgresql-10-5-license-v1/postgres-copyright",
+    "sha256": "24cfc70cf16b3a23242c49ffce39510683bdd48cbedb8a46fe03976ee5f5c21e",
+    "bytes": 1192,
+    "technical_notice_action": "Preserve copyright, permission paragraph and both disclaimer paragraphs as a separate proposed source-specific notice for reviewer disposition"
+  },
+  "limits": [
+    "The source pin in DuckDB PR137 is retrieved mutable primary metadata; immutable commit history separately identifies the 10.x family.",
+    "The current retained DuckDB parser is modified and is not asserted byte-identical to libpg_query or PostgreSQL 10.5.",
+    "Later source imports and exact final linker inclusion remain unresolved.",
+    "The PostgreSQL grant does not replace libpg_query's BSD notice or the Bison exception.",
+    "Notice collection, delivery applicability and closed-source eligibility require independent reviewer disposition."
+  ]
+}

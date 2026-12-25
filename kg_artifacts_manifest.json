@@ -1,0 +1,84 @@
+{
+  "checksums": {
+    "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz": {
+      "is_symlink": false,
+      "note": "REGENERATED 2026-07-27. The embedding index the v13 agentic run read, rebuilt from the pinned 2026-02-01 embedding with the node-type prefixes recorded in the cache metadata (CHEBI:, mediadive.ingredient:, mediadive.medium:). Yields exactly 208,811 nodes, matching record_count in recommendations_v13_agentic.yaml. Written to a versioned path so it cannot collide with the v2-derived index.",
+      "present": true,
+      "rebuild_command": "uv run python scripts/filter_embeddings.py --input data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz --output data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz --node-types CHEBI: mediadive.ingredient: mediadive.medium:",
+      "rebuild_note": "Verify the pinned source first. Existing cache files are never overwritten by this command.",
+      "regenerable": true,
+      "sha256": "0ef4ab2216975a8bb1f9aa39fbd0d33b7840ec89c47d71119ac956ae37160855",
+      "size_bytes": 448526550
+    },
+    "data/cache/embeddings/metadata.json": {
+      "is_symlink": false,
+      "note": "Build record for the CURRENT embedding cache: names its source embedding and per-domain node counts. Describes the 2026-05-04 rebuild, NOT the index used by v13.",
+      "present": true,
+      "rebuild_command": "uv run python scripts/filter_embeddings.py --input data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz --create-all",
+      "rebuild_note": "This pin identifies a historical build record. Rebuilding writes a new record under the versioned source directory; it does not recreate or replace the historical bytes. Verify the pinned source first.",
+      "regenerable": true,
+      "regenerated_path": "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08/metadata.json",
+      "sha256": "8b5a13f85c66b4eefce8022099cb59f165d8a5442d25749d9c3e208f7664b88f",
+      "size_bytes": 1080
+    },
+    "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz": {
+      "is_symlink": false,
+      "note": "DeepWalk embedding, 2026-02-01. The only embedding that existed at the v13 agentic run, so the 208,811-embedding index v13 recorded was derived from this file. Postdates the 01-31 KG snapshot.",
+      "present": true,
+      "sha256": "f95729c1ce4d2b9c36344dc1c5226139dfbbf282522a77a9cdd10b72fe169493",
+      "size_bytes": 3481466528
+    },
+    "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz": {
+      "is_symlink": false,
+      "note": "DeepWalk embedding v2, 2026-04-25. Round-2 era. Was a symlink into a sibling repository (CommunityMech) until 2026-07-27; now a real 5.69 GB copy held here, verified byte-identical to the original before the swap. The release is self-contained.",
+      "present": true,
+      "sha256": "0de03c4d059be0890cbb820459af36c15dc4c3be6f053aae4ed0948cffff48b2",
+      "size_bytes": 5693643085
+    },
+    "data/raw/kg_microbe_core/historical/merged-kg_edges.tsv": {
+      "distributed_path": "data/raw/kg_microbe_core_2026-01-24/merged-kg_edges.tsv",
+      "is_symlink": false,
+      "note": "KG-Microbe core edges, 2026-01-24 snapshot = upstream RELEASE 20260117. NOT byte-identical to that release's member (22ba418c\u2026 vs d3538fe4\u2026) and CANNOT BE: the edge `id` column is a fresh `urn:uuid:` minted per merge run, so all 6,369,983 rows differ on it and no two merge outputs of the same graph ever agree byte-for-byte. Equivalence established at the triple level instead (#435, 2026-08-10): sorting (subject, predicate, object) over both files yields the same SHA256 4ad4456b\u2026, zero triples unique to either side. Quote that digest, not byte-identity. NOTE: larger than the 01-31 edges file, so the newer snapshot is not a superset of the older one. NOTE: 425,974 of its data rows carry embedded carriage returns \u2014 the defect class behind the production DB's silent edge loss (#435, #443); a CR-tolerant read yields 6,795,958 rows from this 6,369,983-row file.",
+      "present": true,
+      "semantic_digest": "4ad4456be10ab476e49306daf5c90c1f922a687e1e66ac3b597d95fa9085d696",
+      "semantic_digest_spec": "sha256 over byte-sorted columns (2, 3, 4) (1-based, header excluded) \u2014 graph identity across per-run edge ids (#447)",
+      "sha256": "22ba418c21809b67691eac3cf9d394f6c57a6cf336bd52ad3cc1a679b9ce8568",
+      "size_bytes": 1077184974
+    },
+    "data/raw/kg_microbe_core/historical/merged-kg_nodes.tsv": {
+      "distributed_path": "data/raw/kg_microbe_core_2026-01-24/merged-kg_nodes.tsv",
+      "is_symlink": false,
+      "note": "KG-Microbe core nodes, 2026-01-24 snapshot. The only snapshot that existed when the v10 design was generated (2026-01-30T11:58:07), i.e. the graph round-1 design generation saw. Distributed since 2026-07-27 as gdrive:withheld-1602-06-not-public (kg_microbe_core_2026-01-24.tar.gz); before that it was a single local copy. Upstream RELEASE 20260117, but a strict SUBSET of that release's nodes (#435, 2026-08-10): 1,509,390 rows against the release member's 1,509,418. The 28 missing ids are all GO/OBO annotation-property housekeeping terms (goslim_*, gocheck_*, OIO:status, IAO:0000233, RO:0002161, RO:0002175); none appears as a subject or object in the edges file, so no query can reach them. The deficit's origin is unexplained \u2014 gap:kg_snapshot_release_id_unrecorded.",
+      "present": true,
+      "semantic_digest": "78520f37abd14936fde7c980186d3b80b59cee820a5f3e016a53140f032efad5",
+      "semantic_digest_spec": "sha256 over byte-sorted columns (1,) (1-based, header excluded) \u2014 graph identity across per-run edge ids (#447)",
+      "sha256": "e7f82ff13d2aa6019208551716179ef8a81ff30a3e1ab83056f2bdde00eba78f",
+      "size_bytes": 209096591
+    },
+    "data/raw/kg_microbe_core/merged-kg_edges.tsv": {
+      "is_symlink": false,
+      "note": "KG-Microbe core edges, 2026-01-31 snapshot = upstream RELEASE 20260120, SHA256-identical to that release's member (#435, 2026-08-10). Note the upstream release-diff report counts 6,325,020 edges for 20260120 while this file has 6,134,514; the 190,506 difference equals the dangling-subject edge count that report gives, so the report ran on a fuller build than the tarball ships \u2014 VERIFIED ROW-WISE 2026-08-11 (#448): our 6,134,514 rows contain ZERO dangling-subject, zero dangling-object and zero no-prefix edges (full scan against the nodes id set), i.e. none of the class the report counts, and 6,134,514 + 190,506 = 6,325,020 exactly.",
+      "present": true,
+      "semantic_digest": "2289373636a771f2190744713c94c590ff6259207c5b38c6b243845acab73b39",
+      "semantic_digest_spec": "sha256 over byte-sorted columns (2, 3, 4) (1-based, header excluded) \u2014 graph identity across per-run edge ids (#447)",
+      "sha256": "d13812a436bd0b1c51cfe20c97076912a131f72b2b8e8ca3bb2db15095ab9ebb",
+      "size_bytes": 1034256091
+    },
+    "data/raw/kg_microbe_core/merged-kg_nodes.tsv": {
+      "is_symlink": false,
+      "note": "KG-Microbe core nodes, 2026-01-31 snapshot = upstream RELEASE 20260120. In force for the v13 agentic run (2026-02-17) and the v14 recommendation (2026-02-23). CONFIRMED 2026-07-27 to be the snapshot distributed in kg_microbe_core.tar.gz on Google Drive (gdrive:withheld-1602-11-not-public), by hashing the tarball members. Release id established 2026-08-10 (#435): SHA256-identical to the member 20260120/merged-kg_nodes.tsv of the upstream 20260120.tar.gz.",
+      "present": true,
+      "semantic_digest": "d55d86ed2b9f5c4b4aa2bd281b5ef50718ce9d5eb92169e0723849788b7fdaf8",
+      "semantic_digest_spec": "sha256 over byte-sorted columns (1,) (1-based, header excluded) \u2014 graph identity across per-run edge ids (#447)",
+      "sha256": "8b4cda73ca7e9d021a05277863446e13d065b8a1e8e22db58d42600923d595e5",
+      "size_bytes": 209545218
+    }
+  },
+  "combined_sha256": "2e9e1d275a1b9550816b6bdd9a8df9948a81dd71ded74b0b8aaa68efdfa60948",
+  "n_present": 8,
+  "n_tracked": 8,
+  "regenerated": {
+    "data/cache/kg_microbe/combined_ingredients.npz": "The index the v13 agentic run read was destroyed by the 2026-05-04 in-place rebuild. It has since been REGENERATED from the pinned 2026-02-01 embedding and yields exactly 208,811 nodes, matching record_count in recommendations_v13_agentic.yaml. The regenerated file is tracked above under its versioned path. Caveat: the original was never checksummed, so the node-count match is strong evidence of equivalence, not proof of byte-identity \u2014 the filter is deterministic given the same source and prefixes, and both are pinned."
+  },
+  "timestamp": "2026-08-11T20:38:12.255656+00:00"
+}

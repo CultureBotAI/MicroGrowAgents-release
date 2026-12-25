@@ -1,0 +1,395 @@
+{
+  "created_utc": "2026-10-06T05:37:38.028971+00:00",
+  "scope": "Read-only upstream embedding provenance research; no historical graph or index reconstructed; no source repo mutation or data writes.",
+  "source_file_receipts": [
+    {
+      "commit": "636ae9a043e082e24dad9c48a00916a2d82dd659",
+      "path": "src/kg_microbe_DeepWalk_512.py",
+      "bytes": 3431,
+      "sha256": "489d1631a065f182118de961b5dedb150fc3bce444a47734c9618c4005f63fcd",
+      "matching_lines": {
+        "20260120": [
+          36,
+          37
+        ],
+        "DeepWalkSkipGramEnsmallen(": [
+          91
+        ],
+        "embedding_size": [
+          93
+        ],
+        "fit_transform": [
+          96
+        ],
+        "to_csv": [
+          103,
+          107,
+          111
+        ],
+        "RANDOM_SEED": [
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "commit": "636ae9a043e082e24dad9c48a00916a2d82dd659",
+      "path": "src/kg_deepwalk.sl",
+      "bytes": 401,
+      "sha256": "db897cf6969e31a2e6502e3b914698dd1a9d7f5828fe4d1da77d1a98b3206dca",
+      "matching_lines": {
+        "python -u": [
+          19
+        ],
+        "--output": [
+          9
+        ],
+        "--error": [
+          10
+        ],
+        "--time": [
+          5
+        ]
+      }
+    },
+    {
+      "commit": "ab405336884d9ae42d5e1eaf9e3893e3329b779b",
+      "path": "src/kg_microbe_DeepWalk_512_v2.py",
+      "bytes": 4311,
+      "sha256": "2982d25b62e26a90ba12a19d99b9e644d166c5538c018eb4b897f92f843e1fc4",
+      "matching_lines": {
+        "20260423_nometatraits": [
+          40,
+          41,
+          95,
+          97
+        ],
+        "DeepWalkSkipGramEnsmallen(": [
+          104
+        ],
+        "embedding_size": [
+          96,
+          106
+        ],
+        "walk_length": [
+          100,
+          107
+        ],
+        "iterations": [
+          99,
+          108
+        ],
+        "window_size": [
+          98,
+          109
+        ],
+        "epochs": [
+          101,
+          110
+        ],
+        "number_of_negative_samples": [
+          102,
+          111
+        ],
+        "fit_transform": [
+          114
+        ],
+        "OUTPUT_DIR": [
+          26,
+          27,
+          125,
+          129
+        ],
+        "RANDOM_SEED": [
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "commit": "ed85d0261de25234f2919731844d0e1d6baf8f83",
+      "path": "src/kg_deepwalk.sl",
+      "bytes": 498,
+      "sha256": "674ade622a1050de74f29397d6b4bc738266474971c15801db8d5604124d3e91",
+      "matching_lines": {
+        "python -u": [
+          21
+        ],
+        "--output": [
+          9
+        ],
+        "--error": [
+          10
+        ],
+        "--time": [
+          5
+        ]
+      }
+    },
+    {
+      "commit": "882df8fb22f4a099fcdf17292725df2b78962ca3",
+      "path": "src/communitymech/embedding/loader.py",
+      "bytes": 3690,
+      "sha256": "07de9909fcef8e1baa646edcffe8ded6a8f0705ec170a1f97109846df8b52e51",
+      "matching_lines": {
+        "cache_name =": [
+          45
+        ],
+        "cache_path.exists": [
+          49
+        ],
+        "pickle.load": [
+          52
+        ],
+        "force_reload:": [
+          29,
+          36
+        ]
+      }
+    },
+    {
+      "commit": "882df8fb22f4a099fcdf17292725df2b78962ca3",
+      "path": "src/communitymech/visualization/umap_generator.py",
+      "bytes": 7492,
+      "sha256": "bb4dd59058aa910b31fd4c0396e251f10fbbe6b9e40d7c03aeb5d69419e22f1e",
+      "matching_lines": {
+        "2026-04-25": [
+          23
+        ],
+        "force_reload:": [
+          27,
+          41
+        ],
+        "loader.load_embeddings": [
+          53
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "FEB_CONFIG_NATIVE",
+      "claim": "20260120 graph selection is recorded in the Jan31/Feb1 upstream configuration commit and native February1 edit/commit receipt. Later that day user names exact February1 output file for tSNE.",
+      "strength": "Contemporaneous configuration and reported output; no recovered training launch, completion, graph hashes, or output hash.",
+      "github": "https://github.com/CultureBotAI/kg-microbe-projects/commit/636ae9a043e082e24dad9c48a00916a2d82dd659"
+    },
+    {
+      "id": "APR_TRAINING_REPORTED",
+      "claim": "April24 code selects 20260423_nometatraits with explicit v2 parameters; April26 native history preserves user-pasted live training process and output listings for exact April25 filename.",
+      "strength": "Stronger than configuration-only, but user-pasted process/output observations are not agent-native training execution/completion receipts and include no exact graph or output hashes.",
+      "github": "https://github.com/CultureBotAI/kg-microbe-projects/commit/ab405336884d9ae42d5e1eaf9e3893e3329b779b"
+    },
+    {
+      "id": "APR_GRAPH_ARCHIVE_LIMIT",
+      "claim": "Local 20260423_nometatraits.tar.gz exists; headers give graph member mtimes April29, after April25 embedding.",
+      "strength": "Candidate for later graph bytes; cannot identify original training input by folder label. No archive extraction or graph-content read performed.",
+      "receipt": "tmp/handoffs/historical-attribution-deep-search-2026-10-06/embeddings/april-graph-archive-index.json",
+      "receipt_sha256": "83edceacf925e0e2baf73907c0fe27474ced3df1515d24fd46e4af2c07dfcc4f"
+    },
+    {
+      "id": "COMMUNITY_ADOPTION_LIMIT",
+      "claim": "May2 commit changes CommunityMech defaults to April25 source and commits regenerated UMAP, but reports 200-dimensional vectors whereas source is512-dimensional. Historical loader cache key contains only prefixes and force_reload defaults false. June26 commit explicitly fixes stale-source reuse.",
+      "strength": "Documented adoption and changed external artifact; insufficient source-byte-to-UMAP binding. No named MGA result identified.",
+      "github": "https://github.com/CultureBotAI/CommunityMech/commit/882df8fb22f4a099fcdf17292725df2b78962ca3",
+      "cache_fix": "https://github.com/CultureBotAI/CommunityMech/commit/a9e9a2f71e0afaad79d1567175017e6c3e33f0d6",
+      "recommendation": "Do not add a proven April-to-CommunityMech historical consumer edge without native force-reload receipt. Existing code defect fixed; a historical provenance caveat may be recorded if needed, not a new unresolved implementation bug."
+    }
+  ],
+  "february_native_backup": {
+    "path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-kg-microbe-projects/7aa60ee3-a9de-45d1-8dcc-cf26d52fc748.jsonl",
+    "bytes": 532178,
+    "sha256": "51232a0b8b0331bfb58cbec2c3fe6a8621d1bf338e766e71280b87fca8100678",
+    "events": [
+      {
+        "line": 18,
+        "timestamp": "2026-02-01T07:44:41.619Z",
+        "event": "native_graph_path_edit",
+        "record_sha256": "cbd6a9a72b9cba3b891ad7ee649fff1b7538798f9fb502cb55c39c60754bd704"
+      },
+      {
+        "line": 20,
+        "timestamp": "2026-02-01T07:44:41.642Z",
+        "event": "native_graph_path_edit_result",
+        "record_sha256": "1b5321db07bd74ce82cb2f6bd71afe52d8ccdc1fb6c796defbe6f42c56dbc4ae"
+      },
+      {
+        "line": 34,
+        "timestamp": "2026-02-01T07:45:53.872Z",
+        "event": "native_commit_command",
+        "record_sha256": "37ee4dff03a528e7772e47f30d222fe3d45285b76df373499d45300c874febff"
+      },
+      {
+        "line": 35,
+        "timestamp": "2026-02-01T07:45:55.352Z",
+        "event": "native_commit_success",
+        "record_sha256": "a19b50755c5ca7e10f96bdb74342201cd7ca1983b3b2f3b6145ed134cb37ede2"
+      },
+      {
+        "line": 43,
+        "timestamp": "2026-02-01T21:55:22.339Z",
+        "event": "user_reports_exact_february_output_filename",
+        "record_sha256": "a85786bd4592ff1eac8e9277fa834a2b5f4fc6adcd6768765c30530557ed19cf"
+      },
+      {
+        "line": 56,
+        "timestamp": "2026-02-01T21:55:44.590Z",
+        "event": "native_tsne_source_path_edit",
+        "record_sha256": "3abd92c9ff6dc2059ce31208661ac424ed6043a7957906e06be2871bd59b0b9a"
+      },
+      {
+        "line": 58,
+        "timestamp": "2026-02-01T21:55:44.606Z",
+        "event": "native_tsne_source_path_edit_result",
+        "record_sha256": "ea8f3fb0313447e2d56b603856c6bbaa78659fcfdd6776dc618988677b4c7ffd"
+      }
+    ],
+    "bash_commands_total": 18,
+    "training_launch_tokens_in_bash_commands": false
+  },
+  "april_native_history": {
+    "path": "~/.claude/history.jsonl",
+    "bytes_read": 9664017,
+    "sha256_read": "31efa81cc21b1eee49bd2af779f1d231eff1e90356a094b0aed30473ff311480",
+    "stat_before": {
+      "size": 9664017,
+      "mtime_ns": 1791260775860132049
+    },
+    "stat_after": {
+      "size": 9664017,
+      "mtime_ns": 1791260775860132049
+    },
+    "stable_during_read": true,
+    "events": [
+      {
+        "line": 8919,
+        "timestamp_utc": "2026-04-21T23:46:18.640000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "request_cwd_independent_slurm_command",
+        "record_sha256": "667b8b747f2796f9dab3560b84e9ade07e19875509bb563a5f919ae7be9b20ce"
+      },
+      {
+        "line": 8920,
+        "timestamp_utc": "2026-04-21T23:46:51.617000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_pasted_nersc_terminal_prompt_and_proposed_command",
+        "record_sha256": "78b569e5c346a43eae3cceb6648fcd0490041804f2f309d7d89d5f046bb5b628"
+      },
+      {
+        "line": 8921,
+        "timestamp_utc": "2026-04-21T23:47:24.879000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "question_about_direct_script_output_path",
+        "record_sha256": "f1ee8b45210b23b21cf2891f294c9a20e3f679ea1e1d4fc18b821dbc11ded12e"
+      },
+      {
+        "line": 9428,
+        "timestamp_utc": "2026-04-25T01:10:42.722000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "request_training_and_projection_use_graph_20260423_nometatraits",
+        "record_sha256": "84d59af9840593d91fd87a64404cbf319c5141ae70939ca0ff15492240b3ce7c"
+      },
+      {
+        "line": 9586,
+        "timestamp_utc": "2026-04-26T04:26:00.902000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_pasted_running_training_process_receipt",
+        "record_sha256": "845c260c89d43216aca31f7a8e19f21e4b67ae2313577f42dcf5a56a2d345b2a",
+        "reported_pid": 1265719,
+        "reported_process_state": "Rl",
+        "reported_elapsed": "1-02:51:08",
+        "reported_command": "python -u src/kg_microbe_DeepWalk_512_v2.py",
+        "evidence_class": "contemporaneous_user_pasted_process_output; not native executed tool result"
+      },
+      {
+        "line": 9606,
+        "timestamp_utc": "2026-04-26T05:00:47.051000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_pasted_output_file_listing_5_4G_main_and_2_0G_context",
+        "record_sha256": "9af500a4453c02f450b09b17cfa2393eccbdd2398e32b032f4732d8f31f2b3da",
+        "reported_main_output_basename": "DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz",
+        "reported_main_size": "5.4G",
+        "exact_byte_count_or_checksum_present": false
+      },
+      {
+        "line": 9616,
+        "timestamp_utc": "2026-04-26T07:59:44.373000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_reports_saved_embeddings_both_5_4G_and_requests_projection_paths",
+        "record_sha256": "f51eb0083dffb0cefaec64a144a69f96c37f713b5851eea69defc53c42b07e8c",
+        "reported_main_output_basename": "DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz",
+        "reported_main_size": "5.4G",
+        "exact_byte_count_or_checksum_present": false
+      },
+      {
+        "line": 9617,
+        "timestamp_utc": "2026-04-26T08:00:13.835000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_reports_saved_embeddings_and_graph_label_20260423_nometatraits",
+        "record_sha256": "796c275161721f0d97111d6f01b3e50a7d19bfb98a1e065bc69b64aa2b7ca871",
+        "reported_main_output_basename": "DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz",
+        "reported_main_size": "5.4G",
+        "exact_byte_count_or_checksum_present": false
+      },
+      {
+        "line": 9620,
+        "timestamp_utc": "2026-04-26T08:13:08.674000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "user_pasted_downstream_edge_embedding_command_failed_missing_script",
+        "record_sha256": "900b3fa8889f35d94a36e7d6f09cf0cd33c4fee885c5007bf30a72a813ed7dec"
+      },
+      {
+        "line": 9678,
+        "timestamp_utc": "2026-04-27T01:52:52.020000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "later_graph_label_reference",
+        "record_sha256": "fe06fdf915a078731bd6d0e8ce4c284cc4d02b28a20301148710b0aa60c9582c"
+      },
+      {
+        "line": 9685,
+        "timestamp_utc": "2026-04-27T02:13:28.407000+00:00",
+        "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+        "event": "later_graph_label_reference",
+        "record_sha256": "5a9be04859f1c49257c9d729f840b5b99018a1b2825304a3d5cc017469eab016"
+      }
+    ]
+  },
+  "coverage": {
+    "ignored_files_included": true,
+    "filesystem_inventory": "tmp/handoffs/historical-attribution-deep-search-2026-10-06/embeddings/filename-inventory.json",
+    "technical_token_scan": "tmp/handoffs/historical-attribution-deep-search-2026-10-06/embeddings/upstream-technical-token-scan.json",
+    "upstream_refs_and_reflogs": "Compared all1160 reachable commits with1098 reflog-reachable;81 reflog-only commits and zero dated Jan1-May31. Historical training-path git log inspected Jan1-May1.",
+    "native_profile_check": "Current and Feb26 backup exact upstream-project directories listed. rg --files --no-ignore --hidden on ~/.claude and ~/.claude.backup for *74125ee3* returned no paths and exit1, no error; cache/plugins globs excluded. Both history.jsonl files scanned exact technical tokens. No inaccessible locations retried.",
+    "github": "Verified GitHub commit objects636ae9a,882df8f,a9e9a2f. April23-28 upstream actions runs returned zero. Prior dated issue searches found no execution receipt."
+  },
+  "remaining_limits": [
+    "February original208811-node index byte identity is not established by this upstream search.",
+    "Neither source-to-training graph input byte hashes nor native job completion receipt recovered.",
+    "No new April embedding-to-named frozen MGA output consumption established.",
+    "Do not infer sole embedding contribution from absence of other recovered receipts.",
+    "Pretrained upstream script/process context is NERSC; downstream MGA execution location is a distinct question."
+  ],
+  "next_exact_leads": [
+    {
+      "kind": "missing_native_session",
+      "session_id": "74125ee3-4153-430e-b74e-4ab442cfcb2d",
+      "expected_project": "kg-microbe-projects",
+      "date_interval": "2026-04-21 through2026-04-27",
+      "purpose": "Recover successful training/output tool receipts if archived elsewhere."
+    },
+    {
+      "kind": "upstream_job_receipts",
+      "configured_output_pattern": "%A_%a.out and%A_%a.err",
+      "configured_workdir": "/global/cfs/cdirs/m4689/kg-microbe-projects",
+      "reported_pid": 1265719,
+      "purpose": "A retained SLURM receipt could bind executable, job timestamps and input graph version; checksums would still be needed for exact graph bytes."
+    }
+  ],
+  "novelty_check": {
+    "method": "rg --no-ignore --hidden exact session IDs, commits, graph label and process ID across docs/HISTORICAL_ACTIVITY_RECOVERY.md, provenance/historical_recovery and the prior embedding/v13 research ledgers.",
+    "result": "Historical recovery docs/records contain no inspected upstream session IDs, January configuration commit, April PID, or CommunityMech adoption commit. Previous embedding ledger already covers April graph label via bb265a8e. New detail is native training-process/output reporting and February configuration/output sequence, not first discovery of the backup or v13 transcript."
+  },
+  "schema_version": 1,
+  "kind": "HISTORICAL_UPSTREAM_EMBEDDING_AUDIT"
+}

@@ -1,0 +1,28 @@
+# Accepted mypy debt for the maintained-scripts scope (#607).
+# This file may only shrink; check_mypy_scopes.py --update refuses new entries.
+scripts/analyze_response_surfaces.py [arg-type] Argument 1 to "append" of "list" has incompatible type "Line2D"; expected "Patch"
+scripts/capture_execution_environment.py [arg-type] Argument 1 to "_dirty_entries" has incompatible type "str | None"; expected "str"
+scripts/cluster_heatmap_replicates.py [assignment] Incompatible default for argument "source_data_id" (default has type "None", argument has type "str")
+scripts/gdoc/edit_gdoc.py [dict-item] Dict entry 1 has incompatible type "str": "str"; expected "str": "dict[str, int]"
+scripts/generate_lhs_plate_design.py [assignment] Incompatible types in assignment (expression has type "ndarray[Any, Any]", variable has type "list[int]")
+scripts/generate_lhs_plate_design.py [assignment] Incompatible types in assignment (expression has type "ndarray[tuple[int, ...], dtype[floating[Any]]]", variable has type "list[int]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [index] Unsupported target for indexed assignment ("Collection[str]")
+scripts/generate_lhs_plate_design.py [var-annotated] Need type annotation for "component_concentrations" (hint: "component_concentrations: dict[<type>, <type>] = ...")
+scripts/generate_lhs_plate_design.py [var-annotated] Need type annotation for "reason_counts" (hint: "reason_counts: dict[<type>, <type>] = ...")
+scripts/generate_optimization_report.py [index] Value of type "Any | None" is not indexable
+scripts/run_dual_analysis.py [assignment] Incompatible default for argument "source_data_id" (default has type "None", argument has type "str")
+scripts/run_dual_analysis.py [assignment] Incompatible types in assignment (expression has type "CompletedProcess[str]", variable has type "CompletedProcess[bytes]")
+scripts/run_dual_analysis.py [assignment] Incompatible types in assignment (expression has type "CompletedProcess[str]", variable has type "CompletedProcess[bytes]")
+scripts/run_dual_analysis.py [assignment] Incompatible types in assignment (expression has type "CompletedProcess[str]", variable has type "CompletedProcess[bytes]")
+scripts/run_dual_analysis.py [assignment] Incompatible types in assignment (expression has type "CompletedProcess[str]", variable has type "CompletedProcess[bytes]")
+scripts/run_dual_analysis.py [str-bytes-safe] If x = b'abc' then f"{x}" or "{}".format(x) produces "b'abc'", not "abc". If this is desired behavior, use f"{x!r}" or "{!r}".format(x). Otherwise, decode the bytes
+scripts/run_dual_analysis.py [str-bytes-safe] If x = b'abc' then f"{x}" or "{}".format(x) produces "b'abc'", not "abc". If this is desired behavior, use f"{x!r}" or "{!r}".format(x). Otherwise, decode the bytes
+scripts/schema/migrate_add_gem_tables.py [index] Value of type "tuple[Any, ...] | None" is not indexable
+scripts/validate_analysis_outputs.py [operator] Unsupported operand types for / ("Path" and "Sequence[str]")
+scripts/visualization_utils.py [attr-defined] Module has no attribute "RdYlGn_r"

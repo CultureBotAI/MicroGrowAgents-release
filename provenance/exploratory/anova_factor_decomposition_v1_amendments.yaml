@@ -1,0 +1,76 @@
+# Amendments to provenance/exploratory/anova_factor_decomposition_v1.yaml.
+#
+# Decided after the design-only stage A and BEFORE any real response was fitted: when this
+# file was written no canary or stage-B output existed. Every reason below rests only on
+# design-only outputs (stage A at code 2f37de75bde3c0c6d22221d35ddb161c44f632d9), written to
+# outputs/exploratory/anova_factor_decomposition_20261007/design_only/ in the analysis
+# worktree. The frozen plan file itself is unchanged; its sha256 is still pinned.
+schema_version: 1
+amends: exploratory-anova-factor-decomposition-v1
+plan_sha256: 30b4bf061811580a62502afaf28585c74f74be2480f85c0640723309e748062f
+decided_utc: '2026-10-07T22:22:35Z'
+decided_before_any_response_fit: true
+basis_stage_a_code_revision: 2f37de75bde3c0c6d22221d35ddb161c44f632d9
+
+settings:   # read by scripts/run_exploratory_anova.py
+  boot_scheme: hc2
+  trigger_se: HC2
+
+extrapolation_named:   # pairs the plan names for the extrapolation_limited qualifier
+  round2: ['Succinate:Methanol']
+  round1: ['NH4:Succinate', 'Methanol:PQQ']
+
+amendments:
+  - id: A1
+    change: >-
+      The unrestricted wild bootstrap behind the coefficient and variance-fraction intervals
+      multiplies leverage-adjusted residuals e_i/sqrt(1 - h_ii) (HC2) instead of raw residuals.
+    reason: >-
+      Mean leverage in M3+plate is p/n = 0.42. From the design alone, the expected ratio of
+      the raw-residual bootstrap standard error to the classical one is 0.69-0.76 for the 15
+      interaction terms (median 0.72 in round 2, 0.73 in round 1), so raw-residual intervals
+      would be about a quarter too narrow. The HC2 adjustment is unbiased under constant
+      variance. This makes the bootstrap criterion of the decision rules stricter, not looser.
+    evidence: design_only/round{1,2}/expected_se_ratios.tsv
+    still_reported: raw-residual intervals (columns boot_raw_*) in every table
+  - id: A2
+    change: >-
+      Fallback trigger 2 compares the HC2 standard error, not the HC3 one, with the classical
+      standard error of each interaction term (> 50% difference for more than 3 of 15).
+    reason: >-
+      HC3 is biased upward by about 1/(1 - h). In 200 simulated pure-noise responses with
+      constant variance over each real design, the HC3 version fired in 56% (round 2) and
+      53.5% (round 1) of runs and the HC2 version in 0%; with a correctly specified signal,
+      56.5% and 61% against 0%. As written the trigger measured design leverage, not unstable
+      errors.
+    evidence: design_only/round{1,2}/trigger_operating_characteristics.tsv
+    still_reported: HC3 standard errors and intervals (columns se_hc3, ci_hc3_*)
+  - id: A3
+    kind: clarification
+    change: >-
+      The extrapolation_limited qualifier applies to the union of the pairs the plan names
+      (extrapolation_named above) and the pairs meeting the plan's rule under the
+      empirical-quartile reading (at or below Q1, at or above Q3 of the 69 designed
+      conditions).
+    reason: >-
+      Round-1 Methanol:PQQ is named in the plan, but its sparsest outer-quartile corner holds
+      2 designed points under this reading; the count of 1 in the plan came from a different
+      quartile convention during discovery. The qualifier only adds caution, so the union is
+      the conservative resolution. Round 2 agrees exactly (Succinate:Methanol, corners 0 and 1).
+    evidence: design_only/summary.json, design_only/round1/corners.tsv
+
+not_amended:
+  - item: fallback trigger 3 (removing one condition changes a unique block fraction by > 0.10)
+    note: >-
+      Kept as frozen. Design-only simulation: it fired in 5% (round 2) and 4.5% (round 1) of
+      pure-noise runs, but in 28.5% and 67% of runs with a correctly specified quadratic-plus-
+      interaction surface, because single high-leverage conditions (leverage up to 0.76 and
+      0.81) move unique fractions. A firing is reported with this rate beside it; it signals
+      that fractions in this design depend on single conditions, not necessarily a data defect.
+  - item: restricted-residual wild bootstrap of the global tests
+    note: kept with raw restricted residuals, as frozen (the F ratio is scale-free).
+  - item: design VIF quoted in the plan (3.86 / 2.90)
+    note: >-
+      Stage A computes 4.02 (round 2) and 2.83 (round 1) for M3+plate on all cells (3.72 and
+      2.80 on designed cells only); the plan's values came from the discovery computation.
+      No rule depends on these numbers.

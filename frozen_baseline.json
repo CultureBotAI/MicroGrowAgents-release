@@ -1,0 +1,424 @@
+{
+  "_purpose": "TRACKED, IMMUTABLE baseline for frozen boundary artifacts. The manifests live under gitignored data/ and the builder hashes whatever file exists at build time, so a rebuild AFTER an overwrite silently rotates the recorded baseline to the replacement. This file is in git, so an overwrite shows up as a diff instead. Update it only deliberately, and say why in the commit message.",
+  "_verify": "just verify-frozen-baseline",
+  "_generated": "2026-07-28T03:11:22.670931+00:00",
+  "n_frozen": 69,
+  "entities": {
+    "ent:r1_design_criteria": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/DESIGN_CRITERIA_v10.md",
+      "sha256": "d6a88e8d4aa7e0b1e1d0892f767fa3f1b26a1a5082d24508f789b25924570887",
+      "round": "round1",
+      "freeze_rationale": "Narrative record of the judgement; not regenerable."
+    },
+    "ent:r1_factor_ranges": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/factors_v10.json",
+      "sha256": "09a895fc76eb5556fb4758beff339cbd59efe61b399b911139c200129ec85bee",
+      "round": "round1",
+      "freeze_rationale": "Range selection was a human judgement over cited literature bounds; the chosen ranges are pinned here so the design step that consumes them is reproducible."
+    },
+    "ent:r1_interpretation_evidence": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis/INTERPRETATION_EVIDENCE.md",
+      "sha256": "9e230996021b43d6e511b6deb55c71212b5987b139275a4dead7d7b5c15e7cf6",
+      "round": "round1",
+      "freeze_rationale": "Retained template bytes; exact historical source/input versions remain unresolved (#847). Distinct native model outputs have separate entities."
+    },
+    "ent:r1_interpretation_report": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis/INTERPRETATION_REPORT.md",
+      "sha256": "de3ff658afe1a7fff14340f8aee329103b92d684465332f7b5df0b1433e871dd",
+      "round": "round1",
+      "freeze_rationale": "Retained template bytes; exact historical source/input versions remain unresolved (#847). Distinct native model outputs have separate entities."
+    },
+    "ent:r1_label_mismatch_report": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/PLATE_PROTOCOL_COMPARISON_REPORT.md",
+      "sha256": "da29f5d8b3b2125c68860dcc9a231e69f8031d83d73dd521e1766e1995ff16ce",
+      "round": "round1",
+      "freeze_rationale": "Documents how the label error was detected."
+    },
+    "ent:r1_nd_workbook": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.xlsx",
+      "sha256": "ca6111094cafc62d1deaa1e26216732a5457f4e6bee22b6a5780cac5cbc5a96c",
+      "round": "round1",
+      "freeze_rationale": "Hand-assembled workbook of plate-reader readings, not an instrument export (mod:r1_nd; #2142); the physical run cannot be replayed."
+    },
+    "ent:r1_plate1": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv",
+      "sha256": "50135e9ededf851e166a496940a685c2c3dbf79bbbd203759606810221a1dd04",
+      "round": "round1",
+      "freeze_rationale": "Produced by a human-adjudicated correction; pinned so all downstream analysis is reproducible from a fixed input."
+    },
+    "ent:r1_plate2": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv",
+      "sha256": "cba55733328db41257b867ed43ae657427f0873d30cc5dfe0e11466b2643daf9",
+      "round": "round1",
+      "freeze_rationale": "Produced by a human-adjudicated correction; pinned so all downstream analysis is reproducible from a fixed input."
+    },
+    "ent:r1_plate3": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv",
+      "sha256": "30605c2cdc5aa840be1d4feb442aa23c0cddfb4be1511edfe9a30e1d818c222d",
+      "round": "round1",
+      "freeze_rationale": "Produced by a human-adjudicated correction; pinned so all downstream analysis is reproducible from a fixed input."
+    },
+    "ent:r1_protocol_docx": {
+      "path": "data/experimental/Media_Optimization_Protocol_AM1_\u0394mxaF.docx",
+      "sha256": "56ee935766dc705f33df81faa2bf869bd118bb5e2d8c4021191b259c340f3f00",
+      "round": "round1",
+      "freeze_rationale": "The bench protocol of record, dated 2026-02-07. Pinned so the transcribed wet-lab parameters in this manifest can be checked against their source."
+    },
+    "ent:r1_raw_workbook": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.xlsx",
+      "sha256": "fdfa5c1fbc6729e0a2f8986e21d74095a53ff5f8d26aea9c54bd5bf8ba50f846",
+      "round": "round1",
+      "freeze_rationale": "Hand-assembled workbook of plate-reader readings, not an instrument export (mod:r1_od600; #2142); the physical run cannot be replayed."
+    },
+    "ent:r1_v13_alternates": {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_alternates_v13.tsv",
+      "sha256": "a78903ad53f4d800c321979e566f0c6c948c346821c0c27c0a0c7481b5913379",
+      "round": "round1",
+      "freeze_rationale": "Output of an agentic run over a knowledge-graph embedding. Re-running would not reproduce it: the index it read was destroyed and regenerated, and the agent's own selection among near-threshold simila"
+    },
+    "ent:r1_v13_decision_log": {
+      "path": "data/designs/MP_plus/MP_plus_v13_agentic/recommendations_v13_agentic.yaml",
+      "sha256": "ee261544ae521ff1f71e39869c1458e1e74e1a454ddfe03ab983eb075ab5f4c7",
+      "round": "round1",
+      "freeze_rationale": "The only record of which sources, skills and parameters the v13 run used. It is what let the embedding index be identified at all - it names the index path and its 208,811 record count."
+    },
+    "ent:r1_v14_provenance": {
+      "path": "outputs/recommendations/v14_generation_provenance.json",
+      "sha256": "c8047a2b18abc446eb972eb6fd9389348e23e72bb43b879e9731d61e3af4ccc0",
+      "round": "round1",
+      "freeze_rationale": "The only retained record of the round-1 interpretation: the decisions taken, their rationale, the alternatives rejected, and the analyses relied on."
+    },
+    "ent:r1_v14_recommendations": {
+      "path": "outputs/recommendations/recommendations_v14.yaml",
+      "sha256": "dff48683ce364a57cdc52c799fddaddf38e9e9acf79b3e9687ca2c9ae7b6b8c8",
+      "round": "round1",
+      "freeze_rationale": "Encodes accepted human/agentic range judgements; pinned for round-2 traceability."
+    },
+    "ent:r1_v14_table": {
+      "path": "outputs/recommendations/v14_factor_recommendations.csv",
+      "sha256": "d298c3e47805d0a3d06d827ef5d45327966b9962d649c403e579117c766de1ec",
+      "round": "round1",
+      "freeze_rationale": "Tabular form of the frozen v14 recommendations."
+    },
+    "ent:r1_v15_plan": {
+      "path": "outputs/recommendations/v15_concentration_plan.tsv",
+      "sha256": "f6a4806482d604f7103654805accea1633ab7e12fc187771361e96044c3cea11",
+      "round": "round1",
+      "freeze_rationale": "Bench-ready form of the frozen v15 ranges."
+    },
+    "ent:r1_v15_ranges": {
+      "path": "outputs/recommendations/proposed_ranges_v15.yaml",
+      "sha256": "f97d32e9427278c2bef4d85a267361564ca9de8065deae5a5069fdf668a70acd",
+      "round": "round1",
+      "freeze_rationale": "Human-adjudicated ranges taken forward; pinned as the round-2 design input."
+    },
+    "ent:r2_48well_raw": {
+      "path": "data/experimental/round2_validation/48well/05222026_top5_media_dbtl1.xlsx",
+      "sha256": "91795c6a966e624131890990c13768186be71926bf6ac502ee352b94fd94e150",
+      "round": "round2",
+      "freeze_rationale": "Unmodified instrument export; the physical run cannot be replayed. Supplied by the wet-lab team 2026-07-26 and deposited at the path REPRODUCIBILITY.md had always cited."
+    },
+    "ent:r2_art_cv_metrics": {
+      "path": "outputs/round3_recommendations/art_dbtl3/results/dbtl3/cv_metric_AUC_740.csv",
+      "sha256": "88b478af94cac0328a482ee00ccd61a8ecdfcdd5a722075fc3254a8e2bbcaaca",
+      "round": "round2",
+      "freeze_rationale": "Held-out performance of a non-replayable fit; pinned by checksum."
+    },
+    "ent:r2_art_index": {
+      "path": "outputs/round3_recommendations/art_dbtl3/ARTIFACTS_INDEX.md",
+      "sha256": "47d7a0eed33a486d2ea38c463137ad8265f50312de9cbfd2160da26922914178",
+      "round": "round2",
+      "freeze_rationale": "In-repo record of an externally-executed model run whose artifacts live on a collaborator workstation."
+    },
+    "ent:r2_art_model": {
+      "path": "outputs/round3_recommendations/art_dbtl3/results/dbtl3/art.cpkl",
+      "sha256": "1a6b81cf63a7de4e9bef56f7f56d4f11fe66cc9775b35762f765b495c85e8f61",
+      "round": "round2",
+      "freeze_rationale": "The build crashed mid-recommendation and the preserved pickle IS the model of record \u2014 refitting would produce a different ensemble. Pinned by checksum."
+    },
+    "ent:r2_art_recommendations": {
+      "path": "outputs/round3_recommendations/art_dbtl3/results/dbtl3/recommendations_70.csv",
+      "sha256": "42d46ca306992ce4896ee0dba52683136a439165cd0b74114fd71d76bd8ed184",
+      "round": "round2",
+      "freeze_rationale": "Final output of a non-replayable model run; pinned by checksum."
+    },
+    "ent:r2_art_train_metrics": {
+      "path": "outputs/round3_recommendations/art_dbtl3/results/dbtl3/metric_AUC_740.csv",
+      "sha256": "07c4b1c868ce40d1661cb16b94123594e25634e32cd9aeac5d1d08862c8a5ccd",
+      "round": "round2",
+      "freeze_rationale": "Training fit of a non-replayable model; pinned by checksum."
+    },
+    "ent:r2_biolog_raw_1": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv",
+      "sha256": "eebcd006a53336050373fa4ed1198b274a5877563145f154dd42a318aba7d2d2",
+      "round": "round2",
+      "freeze_rationale": "Instrument export; the physical run cannot be replayed."
+    },
+    "ent:r2_biolog_raw_2": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv",
+      "sha256": "da970e3eae004bbad6fd585bc785ad300c21fae73fe294a710d3bf7608647a60",
+      "round": "round2",
+      "freeze_rationale": "Instrument export; the physical run cannot be replayed."
+    },
+    "ent:r2_biolog_raw_3": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv",
+      "sha256": "9ea77975e0b9cf6de5a6e4a043b1c4f42cfa5d1ecf8f144c64f8e48cdf8cf830",
+      "round": "round2",
+      "freeze_rationale": "Instrument export; the physical run cannot be replayed."
+    },
+    "ent:r2_biolog_raw_4": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv",
+      "sha256": "c5ea356e224479a7b5c6525aff615c57dc50ff703eedc836b4d8e87d72aaaba1",
+      "round": "round2",
+      "freeze_rationale": "Instrument export; the physical run cannot be replayed."
+    },
+    "ent:r2_condition_rollup": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+      "sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+      "round": "round2",
+      "freeze_rationale": "Pre-computed by the collaborator with a pipeline outside this repository; trusted as-is and pinned. See gap:r2_external_rollup_pipeline."
+    },
+    "ent:r2_design_matrix": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv",
+      "sha256": "c49ec395036e2be8832c74741bc479a4229817d594412b44153ebfea97e19b1e",
+      "round": "round2",
+      "freeze_rationale": "Carried over from DBTL1 as a pinned input; see the round-1 manifest for how it was generated."
+    },
+    "ent:r2_figure7_source_image": {
+      "path": "outputs/figure5_split/in/image8.png",
+      "sha256": "e1aa720edfda877b6664915178272afa53a4e74098ca143d2264e60364897e8c",
+      "round": "round2",
+      "freeze_rationale": "A supplied raster with no in-repo generating pipeline; pinned by checksum so the figure derived from it is at least reproducible from a fixed input."
+    },
+    "ent:r2_interpretation": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/INTERPRETATION_REPORT.md",
+      "sha256": "fc0557e508a9b6d93f77b6c5637b2c746f521c39d1083399c7b5a6c3426a4ac8",
+      "round": "round2",
+      "freeze_rationale": "Language-model-authored prose; pinned by checksum."
+    },
+    "ent:r2_interpretation_evidence": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/INTERPRETATION_EVIDENCE.md",
+      "sha256": "373c2bf837d0b01b46122e7413a4074ae4ac7be32893ecabc77b0417e5e1f832",
+      "round": "round2",
+      "freeze_rationale": "Cited-evidence appendix backing the interpretation."
+    },
+    "ent:r2_nd_abiotic": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions_with_abs660_abiotic.csv",
+      "sha256": "64c02f9bc1402c1effe2db45c9a5b20bc0b5c9268df6f449cda4651b829237fa",
+      "round": "round2",
+      "freeze_rationale": "Superset delivered 2026-05-15 adding paired abiotic controls at t1 and t2; the basis for all chemistry-versus-biology analysis."
+    },
+    "ent:r2_nd_assay_alternatives": {
+      "path": "outputs/round3_recommendations/nd_assay_alternatives_report.md",
+      "sha256": "18ee2866fac8eac5a3551685e909fef7cefabf6df21fb4268b71ec9a32c64168",
+      "round": "round2",
+      "freeze_rationale": "Assay-selection recommendation for round 3; pinned as delivered."
+    },
+    "ent:r2_nd_pqq_reference": {
+      "path": "data/references/nd_pqq_precipitation_reference.yaml",
+      "sha256": "5736cfce04707a1b7b5dc31be5f4fce86f5ae8a8024cdc881e4348c7696c5779",
+      "round": "round2",
+      "freeze_rationale": "Citation record archived 2026-07-25 so the Nd-PQQ expert prior is checkable from the repository rather than only from correspondence."
+    },
+    "ent:r2_nd_predictions": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+      "sha256": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4",
+      "round": "round2",
+      "freeze_rationale": "Collaborator-calibrated Nd concentrations with per-well 1 sigma; pinned as-is."
+    },
+    "ent:r2_v15_ranges": {
+      "path": "outputs/recommendations/proposed_ranges_v15.yaml",
+      "sha256": "f97d32e9427278c2bef4d85a267361564ca9de8065deae5a5069fdf668a70acd",
+      "round": "round2",
+      "freeze_rationale": "Round-1 recommendation consumed as a round-2 design input."
+    },
+    "ent:r2_v16_bo_seeds": {
+      "path": "outputs/round2_recommendations/v16_bo_seeds.md",
+      "sha256": "fa74aaf8f7059721c67935924e06a35182b617cf3fb47252f46a966adcf04967",
+      "round": "round2",
+      "freeze_rationale": "Agentic synthesis of the round-2 analyses into a next-round design; pinned as the round-2 recommendation of record."
+    },
+    "ent:r2_v16_design_recommendation": {
+      "path": "outputs/round2_recommendations/v16_design_recommendation.md",
+      "sha256": "c0254f536b0da0a61ee085c0676c6080878864583e9c2177676a6dad4d7bd749",
+      "round": "round2",
+      "freeze_rationale": "Agentic synthesis of the round-2 analyses into a next-round design; pinned as the round-2 recommendation of record."
+    },
+    "ent:r2_v16_revised_recommendation": {
+      "path": "outputs/round2_recommendations/v16_revised_recommendation.md",
+      "sha256": "607261d930c4fb4430d966ad63ab03df02bf763289b1576b5ed3a24091ff74da",
+      "round": "round2",
+      "freeze_rationale": "Agentic synthesis of the round-2 analyses into a next-round design; pinned as the round-2 recommendation of record."
+    },
+    "ent:r2_well_assignment": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx",
+      "sha256": "c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04",
+      "round": "round2",
+      "freeze_rationale": "Collaborator-supplied layout key; pinned so the adapter is reproducible."
+    },
+    "ent:ctrl_media_recipe": {
+      "path": "data/designs/MP_plus/VERSION_HISTORY.md",
+      "sha256": "7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f",
+      "round": "round0",
+      "freeze_rationale": "Output of an agent-driven medium design (LLM reasoning + human judgement) with no data-driven loop of its own; it cannot be re-derived by replay, so its bytes are frozen. The six-factor recipe (Total_Phosphate 25 mM, (NH4)2SO4 50 mM, CoCl2 1 uM, Succinate 15 mM, Methanol 125 mM, PQQ 1 uM) is the MP_plus standard carried unchanged as the control on every DBTL1 and DBTL2 plate; it is NOT published MP. VERSION_HISTORY.md is the design record; the recipe is operationalised in scripts/generate_v10_maxpro_design_long.py and is checkable against the round-1/2 plate files."
+    },
+    "ent:mp_plus_design_record": {
+      "path": "data/designs/MP_plus/IMPLEMENTATION_SUMMARY_2026-01-24.md",
+      "sha256": "ab06c925c0a6a8e9e0c3962d8e71a41fbc2bbf829c4f69783c7c47f8f0f69268",
+      "round": "round0",
+      "freeze_rationale": "The dated record of the agent-driven design run \u2014 the enhancement categories (XoxF-MDH / lanthanide targeting), the evidence-cited PQQ increase, and the rationale. It is what lets the DBTL0 step be audited at all."
+    },
+    "ent:r1_nd_sobol": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_asezuran_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv",
+      "sha256": "2ef96e2dbd016e6683d8fffbd9eced8af799505a45c548dd9cdc5dbe33fe185a",
+      "round": "round1",
+      "freeze_rationale": "What act:r1_v14_recommendation actually read, not ent:r1_sobol. CONTENT CHANGED 2026-08-27 (#638), recorded here 2026-09-10 (#754): this rationale used to describe the February file -- measurement column reading OD600 (gap:od600_is_a_placeholder_name) and every S1/ST exactly 0.0, a degenerate table (#176). #638's `optimization-report-asezuran` recipe regenerated the directory: the measurement column now reads Nd_uM, the six factors carry S1/ST ~1e-8, and a SEVENTH row is the response itself, max_Nd_uM_absolute, at ST~1.0 -- the response-as-factor leak #643 fixed in the producer on 2026-09-01, so this file is the pre-#643 output and is degenerate in a new way. It was frozen in the manifest but absent from frozen_baseline.json, which is how the overwrite of a frozen artifact went unnoticed for two weeks and why act:r1_v14_recommendation can no longer replay. No claim cites this file. It is now in the baseline as the record of what exists."
+    },
+    "ent:r1_nd_bo_suggestions": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_asezuran_experimental_analysis_absolute/optimization/next_experiments_bayesian_absolute.csv",
+      "sha256": "4093c2b6581ac2f5ac96db48fa1c15ef63e01e8d296146c8eee8f525c0d9e20e",
+      "round": "round1",
+      "freeze_rationale": "Predicts Nd_uM (columns Nd_uM_predicted/Nd_uM_std), not OD600 - a different acquisition target and a different set of suggested conditions than ent:r1_bo_suggestions' OD600_predicted/OD600_std. This is what act:r1_v14_recommendation actually read. CONTENT CHANGED 2026-08-27 (#638), recorded 2026-09-10 (#754): regenerated with its sibling ent:r1_nd_sobol; like it, this is the pre-#643 output, and the response max_Nd_uM_absolute appears as an INPUT column of every suggested experiment (fixed at 32.98 uM, i.e. the response predicting itself). Frozen in the manifest but not in frozen_baseline.json until now."
+    },
+    "ent:r1_pareto_frontier": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/response_surfaces/pareto_frontier_absolute.csv",
+      "sha256": "150cdf2b361c72cc0690b85db49ae8cd81e7817d5d00bd318bc69647a3e3144c",
+      "round": "round1",
+      "freeze_rationale": ""
+    },
+    "ent:r1_gp_models": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/response_surfaces/gp_models_absolute.pkl",
+      "sha256": "f24ddbc42ff38450fd6411980417291b48a3e7f9d8107cb695b6b7259939ef91",
+      "round": "round1",
+      "freeze_rationale": ""
+    },
+    "ent:r1_sobol": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv",
+      "sha256": "864b473180c0654c96aa27e9059b7840269c03b0a54d08837080755483b57d10",
+      "round": "round1",
+      "freeze_rationale": ""
+    },
+    "ent:r1_bo_suggestions": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/next_experiments_bayesian_absolute.csv",
+      "sha256": "846903ed6ab90e8c89956a4a88bceddc3d3bcd773fec4e07e30995d62fcd3380",
+      "round": "round1",
+      "freeze_rationale": ""
+    },
+    "ent:r1_optimization_report": {
+      "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/OPTIMIZATION_REPORT_absolute.md",
+      "sha256": "9d89cfecea1b16f9ed31e02be73de82497db5495bf67127692bbd49b550fd815",
+      "round": "round1",
+      "freeze_rationale": ""
+    },
+    "ent:r1_v14_proposed_ranges": {
+      "path": "outputs/recommendations/proposed_ranges_v14.yaml",
+      "sha256": "ad25ac2ee86670526aba9877e3b407c77a52d8be0601cdd052462a313d6ab94d",
+      "round": "round1",
+      "freeze_rationale": "Hand-derived design, informed by v10 experimental results and literature (not the automated, never-executed ent:r1_v14_recommendations) - this is what v15 actually revises."
+    },
+    "ent:r2_design_candidate_points": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv",
+      "sha256": "1205b5bcc58c502f81e547a53a365303222d4542438db5671dd58fb08f6e037e",
+      "round": "round2",
+      "freeze_rationale": "Retained round-1 design input consumed by the round-2 delivered coverage renderer; pinned without regenerating the design."
+    },
+    "ent:r2_design_block_assignments": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/block_assignments_v10.csv",
+      "sha256": "c788dac511faadfb67b5bc151d5be3500ee7640a99516da5f7c0648749b5a6cb",
+      "round": "round2",
+      "freeze_rationale": "Retained round-1 design input consumed by the round-2 delivered coverage renderer; pinned without regenerating the design."
+    },
+    "ent:r2_design_factor_ranges": {
+      "path": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/factors_v10.json",
+      "sha256": "09a895fc76eb5556fb4758beff339cbd59efe61b399b911139c200129ec85bee",
+      "round": "round2",
+      "freeze_rationale": "Retained round-1 design input consumed by the round-2 delivered coverage renderer; pinned without regenerating the design."
+    },
+    "ent:r1_interpretation_prompt": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/request.txt",
+      "sha256": "ddb136e344f7a62c250ceb3924abb9ed23100266a7f45855a502007b2be014d2",
+      "round": "round1",
+      "freeze_rationale": "Exact UTF-8 content recovered from the checksum-pinned native record."
+    },
+    "ent:r1_interpretation_evidence_prompt": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/evidence_request.txt",
+      "sha256": "93a25f09b87781c5fdf10f9d91442682ad9afcfb342dd24b6ee97bdd66805264",
+      "round": "round1",
+      "freeze_rationale": "Exact UTF-8 content recovered from the checksum-pinned native record."
+    },
+    "ent:r1_interpretation_original_report": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/original_report.md",
+      "sha256": "a60c9fed13ed4f7089e0b0963f623b61422274408c2ee0fe21a725d32b2e835c",
+      "round": "round1",
+      "freeze_rationale": "Exact UTF-8 content recovered from the checksum-pinned native record."
+    },
+    "ent:r1_interpretation_original_evidence": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/original_evidence.md",
+      "sha256": "3c9ad1611eff36a1f6fcf3a5d5a0d470343fb09fbc11f729a15da228ad89d588",
+      "round": "round1",
+      "freeze_rationale": "Exact UTF-8 content recovered from the checksum-pinned native record."
+    },
+    "ent:r1_interpretation_v11_observation": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/v11_recommendation_observation.txt",
+      "sha256": "47fd561e0dcc9253f63313f311b474ffa5dc74f1ba4663ed357d7e0098b9e523",
+      "round": "round1",
+      "freeze_rationale": "Exact UTF-8 content recovered from the checksum-pinned native record."
+    },
+    "ent:r2_delivered_design_archive": {
+      "path": "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz",
+      "sha256": "d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e",
+      "round": "round2",
+      "freeze_rationale": "Recovered matching design source; exact archive and member hashes are checked before rendering (#929)."
+    },
+    "ent:r2_delivered_design_source_binding": {
+      "path": "provenance/v10_delivered_source.json",
+      "sha256": "ff3963af07a23ae4d85794a11364c6c8b479aa0f8179342c2f9ade5b9b0ca906",
+      "round": "round2",
+      "freeze_rationale": "Recovered matching design source; exact archive and member hashes are checked before rendering (#929)."
+    },
+    "ent:r2_art_590_training_table": {
+      "path": "provenance/art_590_prediction_errors/inputs/art_training_590.csv",
+      "sha256": "79e155273627ba07b207d1f5a709600d032da5cf5bbfa21049c24c7693acc14e",
+      "round": "round2",
+      "freeze_rationale": "Delivered input of a fit made outside this repository; pinned by checksum."
+    },
+    "ent:r2_art_590_cv_metrics": {
+      "path": "provenance/art_590_prediction_errors/inputs/art_cv_590.csv",
+      "sha256": "f875826933295fda1b365fc258dbce7a3ad11bb84bf52986834e0d90481377ba",
+      "round": "round2",
+      "freeze_rationale": "Held-out performance of a fit made outside this repository; pinned by checksum."
+    },
+    "ent:r2_art_590_config": {
+      "path": "provenance/art_590_run/config_used.json",
+      "sha256": "8e41b6e5b6f898da4883b076344b719905c82aef03d1875b1e56440dd0ce5827",
+      "round": "round2",
+      "freeze_rationale": "Delivered by the person who ran the fit, unchanged from its origin (provenance/art_590_run/sources.json); pinned by checksum."
+    },
+    "ent:r2_art_590_state_record": {
+      "path": "provenance/art_590_run/state.json",
+      "sha256": "811cfd563c408703bb4f6c7fc2dbe28272471f6a70753eec43037eeb2d4f99b8",
+      "round": "round2",
+      "freeze_rationale": "Delivered by the person who ran the fit, unchanged from its origin (provenance/art_590_run/sources.json); pinned by checksum."
+    },
+    "ent:r2_art_590_excluded_wells": {
+      "path": "provenance/art_590_run/excluded_wells.csv",
+      "sha256": "1378db75367886c6fed4c174783d0b2830d2cc73348fb604ab925e00d5b3c67b",
+      "round": "round2",
+      "freeze_rationale": "Delivered by the person who ran the fit, unchanged from its origin (provenance/art_590_run/sources.json); pinned by checksum."
+    },
+    "ent:r2_art_590_package_list": {
+      "path": "provenance/art_590_run/environment_freeze.txt",
+      "sha256": "719529722e77b8a49294805996e207d263b410c6f1c86701640e88a90d2b8210",
+      "round": "round2",
+      "freeze_rationale": "Delivered by the person who ran the fit, unchanged from its origin (provenance/art_590_run/sources.json); pinned by checksum."
+    },
+    "ent:r2_art_590_decision_record": {
+      "path": "provenance/art_590_run/DECISION_RECORD.md",
+      "sha256": "b3eb1676e96ab089965dbd554d5eb5729e40fcb50b6efa773cb800000bc1c34d",
+      "round": "round2",
+      "freeze_rationale": "Delivered by the person who ran the fit, unchanged from its origin (provenance/art_590_run/sources.json); pinned by checksum."
+    }
+  },
+  "_extended": "2026-09-10 (#761, in the #754 PR): 10 frozen=True entities that had never been baselined were added, with the sha256 of each file AS IT IS on this date. ent:r1_nd_sobol and ent:r1_nd_bo_suggestions are the 2026-08-27 (#638) regeneration -- pre-#643, response-as-factor -- recorded as what exists, not endorsed; see their freeze_rationale and #762. The 42 original entries are untouched.",
+  "_updated": "2026-12-01T04:56:38.835849+00:00 via `verify_frozen_baseline.py --update` (+5 added, 0 re-baselined, 0 moved, 61 kept as recorded because absent here). COMMIT WITH A REASON: a silent re-baseline is indistinguishable from the corruption this file exists to catch."
+}

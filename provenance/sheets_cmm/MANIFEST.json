@@ -1,0 +1,63 @@
+{
+  "description": "Publications tab of the BER-CMM \"Data for AI\" sheet: bibliographic metadata only (URL, title, journal, year, authors, download link, source note). Loaded by the tracked build-db fallback and copied into the database snapshot together with the sixteen tabs under provenance/prereg/evidence_v1/sheets.",
+  "decision": "2026-10-07 owner decision: include the publications tab in published data but not the publication full texts.",
+  "terms": {
+    "licence": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "applies_to": [
+      "provenance/sheets_cmm/BER_CMM_Data_for_AI_publications_extended.tsv",
+      "provenance/prereg/evidence_v1/sheets/*.tsv"
+    ],
+    "file_count": 17,
+    "decision": "2026-11-27 owner decision (#1779), in two answers. Asked which terms cover the seventeen sheet TSVs, the owner answered CC BY 4; recorded as CC BY 4.0. Asked again the same day, with the third-party content of the files named, the owner chose CC BY 4.0 with source terms kept.",
+    "question_as_asked": "The first question named the seventeen files and said that no file of the public tree states terms for them; it did not mention their content. The second question named the content below and offered three statements (#1822).",
+    "source_terms_kept": "Names and identifiers taken from third-party sources keep the terms of their sources; CC BY 4.0 does not relicense them. As put to the owner: pathway names and orthology identifiers of KEGG in the pathways and genes sheets, and registry numbers used as knowledge-graph node identifiers in the media-ingredients sheet. This is the qualifier the project's data-licence direction carries elsewhere (docs/LICENSING_MODEL.md, provenance/curated_inputs/NOTICE.md).",
+    "identical_copy": "provenance/prereg/evidence_v1/literature.tsv has the same bytes as the publications tab. It is a member of the frozen bundle and is not one of the seventeen files the question named.",
+    "recorded_here_because": "provenance/prereg/evidence_v1 is a frozen bundle whose files and MANIFEST.json must stay byte-identical, so the terms of its sixteen sheet TSVs are stated here and not inside it.",
+    "scope": "The files matched by applies_to only. The repository's LICENSE covers the software; no other data file takes its terms from this entry. Publication full texts are not distributed (see excluded)."
+  },
+  "files": [
+    {
+      "path": "BER_CMM_Data_for_AI_publications_extended.tsv",
+      "sha256": "7cd32fe60304f8a5f3c9ab15370e169d7df6ab67691d23a5f2cf31b5924df375",
+      "size_bytes": 20677,
+      "rows": 93,
+      "columns": [
+        "URL",
+        "Title",
+        "Journal",
+        "Year",
+        "Authors",
+        "Download",
+        "Source"
+      ]
+    }
+  ],
+  "source": {
+    "sheet": "BER-CMM \"Data for AI\" Google Sheet, publications tab; the spreadsheet id is DEFAULT_SPREADSHEET_ID in scripts/export_cmm_sheets.py",
+    "export": "Exported with the other sixteen tabs into the same local directory; this file is byte-identical to that local copy",
+    "local_copy": "data/sheets_cmm/BER_CMM_Data_for_AI_publications_extended.tsv",
+    "local_copy_date": "2026-01-08",
+    "recorded_by": "provenance/prereg/evidence_sources_v1.json lists the local copy with this sha256; the frozen bundle member provenance/prereg/evidence_v1/literature.tsv has the same bytes"
+  },
+  "location_reason": "provenance/prereg/evidence_v1 is a frozen evaluation bundle whose files and MANIFEST.json must stay byte-identical; it deliberately holds only sixteen sheets/ tabs, so this tab is tracked here under its loader filename instead.",
+  "excluded": "Publication full texts (data/sheets_cmm/publications/*.md) and derived publication references are never tracked, loaded by the fallback, or distributed.",
+  "production_sheet_digest": {
+    "source_sha256": "6e174600d34ef15c68f7c8ef68ec6e7eb3f661ff606dddae77967edb9707c763",
+    "computed": "2026-10-07",
+    "how": "sheet_digest() in scripts/verify_database_snapshot.py on the frozen production database opened read-only: the seventeen distributed tabs' sheet_tables and sheet_data rows in id order, one compact JSON array per row",
+    "columns": {
+      "sheet_tables": "table_id, collection_id, table_name, source_file, row_count, column_count, columns_json",
+      "sheet_data": "id, table_id, row_id, entity_id, entity_name, entity_type, data_json, searchable_text"
+    },
+    "sheet_tables": {
+      "rows": 17,
+      "sha256": "3f492adc32b2b373422b3d922cb0a9b8188942eb8f51488d91dd379c6c417872"
+    },
+    "sheet_data": {
+      "rows": 1746,
+      "sha256": "ca45093c3f0dfbfc24ae63b8f9433695a29ad39b47aad03e41e98555e3148f97"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "action": "Approve actual accompanying material placement, licence texts, attributions, modification summaries and any source-delivery requirements for the selected release artifacts.",
+      "evidence": "provenance/license_audit/20261019/notice-review/technical-obligation-inventory.md",
+      "id": "DELIVERY-MATERIALS",
+      "status": "pending"
+    },
+    {
+      "action": "Disposition the retained FTL/GPL alternatives and file-specific exceptions; if the FTL route is chosen, review its acknowledgment and other conditions against actual delivery.",
+      "id": "FREETYPE",
+      "notice_component_ids": [
+        "notice-collection:freetype-2.6.1-unelected-alternatives",
+        "notice-collection:freetype-bdf-pcf-gzip-exceptions",
+        "notice-collection:freetype-md5-source-reference",
+        "notice-collection:freetype-upstream-overlay-reference",
+        "remaining-native-notices:pillow-source-freetype"
+      ],
+      "status": "pending"
+    },
+    {
+      "action": "Review the retained modifications/overlay and applicable attribution, modification marking and source-availability conditions for actual delivery.",
+      "id": "QHULL",
+      "notice_component_ids": [
+        "notice-collection:qhull-8.0.2-source-and-overlay"
+      ],
+      "status": "pending"
+    },
+    {
+      "action": "Resolve or explicitly disposition missing historical invocation, generated code, compiler/SDK/CPython headers, source patches and final static-source selection. Missing linker maps alone do not establish incompatibility or inability to rebuild.",
+      "evidence": "provenance/license_audit/20261019/completeness-ledger.json",
+      "id": "SOURCE-SELECTION",
+      "status": "pending"
+    },
+    {
+      "action": "The acquisition route is selected, but URLs, publisher identity, trust anchor, approved artifacts/materials and release authorization remain unfinished; this draft is not installable.",
+      "evidence": "provenance/license_audit/20261019/custom-acquisition-contract/manifest.json",
+      "id": "RELEASE-AUTHORIZATION",
+      "status": "pending"
+    }
+  ]
+}

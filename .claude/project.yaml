@@ -1,0 +1,65 @@
+# Claude Code Project Configuration
+# https://docs.claude.ai/docs/claude-code
+
+name: MicroGrowAgents
+description: Agent-based system for microbial growth predictions and media optimization
+
+# Project metadata
+metadata:
+  repository: https://github.com/CultureBotAI/MicroGrowAgents.git
+  language: python
+  framework:
+    - linkml
+    - typer
+    - pytest
+  package_manager: uv
+
+# Working directories
+working_directories:
+  primary: ~/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents
+  additional:
+    - ~/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/docs
+
+# Documentation
+documentation:
+  project_instructions: CLAUDE.md
+  main_readme: README.md
+  docs_directory: docs/
+  key_files:
+    - STATUS.md
+    - docs/AUDIT_REPORT_BBOP_SKILLS.md
+    - docs/AGENTS_SKILLS_TOOLS.md
+    - notes/
+
+# Development
+development:
+  command_runner: just
+  test_framework: pytest
+  linter: ruff
+  type_checker: mypy
+
+  common_commands:
+    test: just test
+    pytest: just pytest
+    lint: just format
+    typecheck: just mypy
+    docs: just _serve
+
+# Project structure
+structure:
+  source: src/microgrowagents/
+  tests: tests/
+  scripts: scripts/
+  data: data/
+  outputs: outputs/
+  docs: docs/
+
+# Key features
+features:
+  - Agent-based experimental design
+  - Media formulation optimization
+  - Experimental data analysis (dual-pipeline: absolute/relative)
+  - Response surface modeling
+  - LinkML schema validation
+  - Provenance tracking
+  - bbop-skills compliance (7/9 criteria)

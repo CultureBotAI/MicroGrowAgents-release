@@ -1,0 +1,22 @@
+# Assay-type record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+assay_id: assay:od_biomass
+name: Direct optical density (turbidity) of culture
+quantity_measured: cell_density
+wavelengths_nm: [590, 600, 740]
+runs_on:
+  - agent:plate_reader_r1
+  - agent:biolog_reader
+  - agent:arsenazo_plate_reader
+  - agent:arsenazo_plate_reader_r3
+  - agent:plate_reader_48well
+units: absorbance units
+calibration_status: uncalibrated (raw/net absorbance; Biolog exports are unblanked)
+known_biases:
+  - >-
+    Biolog exports are raw and unblanked, so ABSOLUTE 740 nm is dominated by
+    media background (the corrected growth-axis analysis: weak-but-real
+    absolute signal, strong within-well increment).
+  - >-
+    590 vs 740 on the Odin are two OD wavelengths of the same quantity, not
+    OD vs redox — standard plates, no tetrazolium dye (owner 2026-08-05; #263).
+terminology_ref: docs/INSTRUMENT_ASSAY_MAP.md

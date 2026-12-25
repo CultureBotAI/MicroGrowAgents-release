@@ -1,0 +1,186 @@
+{
+  "accepted_defaults": {
+    "canary_rule": "a canary that ended as a model outcome (REFUSAL, TIMEOUT or a used schema retry) with no harness violation in its trace opens its arm; a harness failure (INVALID_TRACE, MODEL_ERROR) keeps it closed (a paraphrase of the owner's decision of 2026-10-10; the option text is quoted in owner_record). The registration's reading: a harness violation is a violation of the registered treatment in the canary's session or in any of its L3 children, a breach of the post-session budget rule, a failed cleanup, or an L3 child whose own record ended INVALID_TRACE or MODEL_ERROR, or that finished normally and re-certifies so (owner confirmation of 2026-10-10); a canary opens its arm only when its final record is a model outcome, that record's whole trace was read and audited and no attempt of it shows a harness violation; the other slots of a closed arm are settled unrun (execution_sequence.canary); a coordinator that finishes after a child failed its schema is INVALID_TRACE (the registration's reading), and INVALID_TRACE keeps the arm closed (the owner's confirmation of 2026-10-10), while one that then refused or timed out opens its arm like any canary unless a child failed with INVALID_TRACE or MODEL_ERROR",
+    "cohort_ceiling": "$500 list-price equivalent for the four sequence blocks together (owner decision 2026-10-10), enforced by the launcher between trials, never mid-trial",
+    "effort": "high, passed explicitly and audited",
+    "fallbacks": "none of any kind",
+    "fault_canary": "first fault replicate-0 per arm is the canary and counts toward N",
+    "fault_cohorts": "one per model; faults_v1.json unchanged",
+    "l3_children": "fresh same-model claude -p L2 sessions; never the native Agent/Task tool",
+    "ladder_groups": "primary=claude-opus-5-5, secondary=claude-fable-5-1; group names unchanged so slot keys and order match units v1.1",
+    "model_visible_text_change": "the L3 organization prompt and delegate tool text change only the token Codex to Claude Code",
+    "per_session_usd_cap": null,
+    "refusals": "terminal status REFUSAL, never retried, reported separately",
+    "stop_and_continuation": "any non-VALID record stops the batch for inspection; re-running resumes the block in registered order; the failed slot stays terminal, unscored and never retried (read as a slot with a terminal record; a slot with a retry left comes up again in its place); no slot is skipped, reordered or replaced; execution may stay paused as long as the owner wants (execution_sequence.continuation)",
+    "stop_inspection": "delegated to Claude, the operator of the launcher, which resumes when the record shows a model outcome (refusal, timeout, schema failure) and pauses and asks the owner when it points at the harness, the service or anything unexpected",
+    "synthetic_probes": "pre-tag probes on invented data allowed and never counted",
+    "timeout_replacements_preauthorized": 0
+  },
+  "anthropic_calls_allowed": true,
+  "anthropic_calls_scope": "these registered cohorts only",
+  "arms": [
+    "L0",
+    "L2",
+    "L3"
+  ],
+  "authorization_source": "Explicit owner decisions given in the Claude Code conversation on 2026-10-06, 2026-10-07 and 2026-10-10 (owner_record)",
+  "bench_730": "conditional; no new plate run authorized by this computational registration",
+  "claude_config_dirs": {
+    "claude-fable-5-1": "~/.mga-prereg/claude-config-fable",
+    "claude-opus-5-5": "~/.mga-prereg/claude-config-opus"
+  },
+  "cli_version": "2.1.292",
+  "codex_only_rule_sources": [
+    "docs/AGENTIC_EXECUTION_NOTES.md (Codex-only decision)",
+    "provenance/prereg/amendment_codex_units_v1_1.md",
+    "provenance/prereg/approval_codex_units_v1_1.json (anthropic_calls_allowed false)",
+    "provenance/prereg/prior_cohort_codex_v2.json"
+  ],
+  "cohorts": [
+    "agentic-prereg-claude-faults-opus-v1",
+    "agentic-prereg-claude-faults-fable-v1"
+  ],
+  "existing_codex_records_unchanged": true,
+  "fault_fixture": "provenance/prereg/faults_v1.json",
+  "harness": "Claude Code CLI",
+  "lifts_codex_only_rule_for_these_cohorts_only": true,
+  "models": {
+    "agentic-prereg-claude-faults-fable-v1": "claude-fable-5-1",
+    "agentic-prereg-claude-faults-opus-v1": "claude-opus-5-5"
+  },
+  "original_cohort": "agentic-prereg-codex-v2.2.8",
+  "original_report_manifest_sha256": "a8b4565cad8784e1077c1c602550053052ff53838e793f0b7feed7656b7d5250",
+  "original_run_register_sha256": "55159bfdc30f885557d57dba769dce020ff4c3e2dd2d9734f8ecd57a81deb8ba",
+  "owner_decision_date": "2026-10-06",
+  "owner_record": {
+    "answers": [
+      {
+        "answer": "Yes, both models",
+        "date": "2026-10-06",
+        "topic": "authorization"
+      },
+      {
+        "answer": "Registered (Recommended)",
+        "date": "2026-10-06",
+        "topic": "registration"
+      },
+      {
+        "answer": "run both in native mode I will switch manually to fable after the opus 5.5 results are done",
+        "date": "2026-10-06",
+        "topic": "billing"
+      },
+      {
+        "answer": "Claude Code CLI (Recommended)",
+        "date": "2026-10-06",
+        "topic": "runtime"
+      },
+      {
+        "answer": "Accept and disclose",
+        "date": "2026-10-07",
+        "topic": "account email in session context"
+      },
+      {
+        "answer": "Before the tag (Recommended)",
+        "date": "2026-10-07",
+        "topic": "Fable synthetic probe timing"
+      },
+      {
+        "answer": "Resume in order (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "Re-running resumes the block in registered order. The failed slot stays terminal, unscored and never retried. No slot is skipped, reordered or replaced. Execution may stay paused as long as the owner wants.",
+        "question": "When a counted session ends terminally (e.g. a REFUSAL), how should execution continue after inspection? Today one refusal halts the whole four-block sequence, which contradicts the registered per-arm refusal reporting.",
+        "topic": "continuation after a terminal record"
+      },
+      {
+        "answer": "Delegate to Claude (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "I inspect each stop and resume when the record shows a model outcome (refusal, timeout, schema failure). I pause and ask you when it points at the harness, the service or anything unexpected.",
+        "question": "The registration says any non-VALID record stops the batch for owner inspection. Who inspects each stop?",
+        "topic": "inspection of each stop"
+      },
+      {
+        "answer": "Model outcome opens arm (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "If the canary ended as a model outcome (REFUSAL, TIMEOUT or a used schema retry) with no harness violation in its trace, the arm's other slots run in order. A harness failure (INVALID_TRACE, MODEL_ERROR) keeps the arm closed.",
+        "question": "If an arm's canary (its first slot) ends terminally, e.g. with a REFUSAL, what happens to that arm's other slots? Today's canary rule leaves them unrun, so one refused canary empties the arm (4 ladder slots; 39 for a fault arm).",
+        "topic": "canary that ends terminally"
+      },
+      {
+        "answer": "$500 total (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "One ceiling over all four blocks, about 25% above the estimate. I record it with your earlier decisions before the tag.",
+        "question": "What spend ceiling should I enforce for all four blocks? The CLI reports a list-price-equivalent cost; on your subscription, the real cost is usage against your plan's limits. Estimate from the prior Claude program's recorded costs on the same evidence: about $175 per model, so $350–390 for both with retries. The Opus test runs so far cost $7.56. I check the ceiling between trials; reaching it stops the run and leaves an honest, incomplete record.",
+        "topic": "spend ceiling"
+      },
+      {
+        "answer": "Keep arm closed (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "Your rule as written: INVALID_TRACE keeps the arm closed. Rare in practice, and needs no code change.",
+        "question": "An L3 canary has a separate edge case. If one of its three helper sessions gives a malformed answer (a model outcome), the system can't run the remaining helper. The coordinator is then recorded as INVALID_TRACE, and your 2026-10-10 rule keeps that arm closed: up to 4 ladder slots, or 39 fault slots. Keep it closed as registered, or treat this case as a model outcome that opens the arm?",
+        "topic": "L3 canary whose helper gave a malformed answer"
+      },
+      {
+        "answer": "Keep it (Recommended)",
+        "date": "2026-10-10",
+        "option_text": "A harness failure in any session of the canary keeps its arm closed, as your option text names INVALID_TRACE and MODEL_ERROR. Already implemented and tested.",
+        "question": "One registration reading needs your confirmation before the tag. If one of an L3 canary's helper sessions finishes as INVALID_TRACE or MODEL_ERROR (the statuses your 2026-10-10 option text names as harness failures), I now keep that arm closed, even when the coordinator itself refused or timed out. A helper killed together with its coordinator, or one that recorded its own timeout, does not count. Your earlier \"Keep arm closed\" answer covered only a helper's malformed answer, so this extension is my reading. Keep this rule?",
+        "topic": "L3 helper session that finished with a harness failure"
+      }
+    ],
+    "note": "The owner's instruction sentences and answer choices in the Claude Code conversation, quoted verbatim; for the 2026-10-10 answers the question asked and the chosen option's text are quoted verbatim too. Only instruction sentences, questions and option texts are quoted; no manuscript text is recorded.",
+    "requests": [
+      {
+        "date": "2026-10-06",
+        "text": "repeat the analysis below with opus 5.5 and fable"
+      },
+      {
+        "date": "2026-10-06",
+        "text": "also integrate opus and fble results into this paragraph"
+      }
+    ]
+  },
+  "payload_approval_receipt": "provenance/prereg/ANTHROPIC_PAYLOAD_APPROVAL_20261006.json",
+  "payload_approval_receipt_sha256": "e66974d2cd23c53c532602279413e725da2bd9d8b162beecd1bbe1f2a2da5c62",
+  "payload_scope": "the fixed evidence_v1 bundle, registered prompts and tool outputs may be sent to Anthropic for these cohorts only",
+  "pinned_binary_copy": "~/.mga-prereg/claude-code/2.1.292/claude",
+  "prior_claude_outcomes_known_before_registration": true,
+  "prior_claude_program": "provenance/prereg/prior_cohort_claude_v1.json",
+  "prior_outcomes_inspected_before_registration": true,
+  "provider": "Anthropic",
+  "registered_not_exploratory": true,
+  "registered_phases": [
+    "fault"
+  ],
+  "registration_requires": [
+    "amendment",
+    "this approval",
+    "protocol inventory",
+    "reviewed immutable annotated tag",
+    "activation receipt with zero model calls"
+  ],
+  "reporting": "Separate by registration and model; no pooling. Cross-cohort Codex-vs-Claude tables and Opus-vs-Fable tables are descriptive only. REFUSAL, TIMEOUT, INVALID_TRACE, MODEL_ERROR, INVALID_OUTPUT_EXHAUSTED and slots with no final record are counted separately.",
+  "required_valid_slots_per_cohort": 120,
+  "runs_per_arm_case": 5,
+  "runtime": {
+    "api_key": false,
+    "auth": "owner Claude subscription login",
+    "interface": "claude -p (headless)",
+    "mode": "native"
+  },
+  "runtime_policy": "provenance/prereg/claude_runtime_policy_v1.json",
+  "schema_version": 1,
+  "sequencing": {
+    "account_switch": "the owner manually switches from the claude-opus-5-5 config dir to the claude-fable-5-1 config dir (claude_config_dirs), the account/profile able to run claude-fable-5-1, after \"the opus 5.5 results are done\" (the owner's words of 2026-10-06; the launcher reads them as every claude-opus-5-5 slot settled, execution_sequence.settled); binary, flags, environment allowlist, prompts and budgets do not change; recorded in an activation receipt",
+    "block_order": "each block runs its cohort's registered seeded plan filtered by model group",
+    "first_model": "claude-opus-5-5",
+    "order": [
+      "agentic-prereg-claude-units-v1 primary (claude-opus-5-5)",
+      "agentic-prereg-claude-faults-opus-v1",
+      "account switch",
+      "agentic-prereg-claude-units-v1 secondary (claude-fable-5-1)",
+      "agentic-prereg-claude-faults-fable-v1"
+    ],
+    "second_model": "claude-fable-5-1"
+  },
+  "trials_carried_forward": 0
+}

@@ -1,0 +1,36 @@
+{
+ "id": "claude-code-gateway-pilot-v2",
+ "id_note": "v0: the first round's rules alone. v1: v0 plus accept_output_cut. v2: v1 plus request_headers. Every session under v0 and v1 ran without the header. Results of each id are kept in a folder of their own",
+ "status": "pilot route; nothing here is registered or tagged",
+ "base_policy": "provenance/prereg/claude_runtime_policy_v1.json",
+ "base_policy_sha256": "8f9071e84fa6724781ed92cc65b0ac75012b52eba7858ad14e8d76dd19df2707",
+ "difference_from_base_policy": "the session is paid for through a gateway token instead of a subscription login: the gateway's address, its token and the model slots are added to the environment and taken off the base policy's unset list; every flag, setting, tool list and other environment switch is the base policy's",
+ "request_id_prefix": "req_vrtx_",
+ "request_id_prefix_note": "what the three gateway sessions of 2026-12-05 recorded for claude-sonnet-4-5 and claude-opus-5-5, and the twelve probe sessions of 2026-12-07 for claude-sonnet-5-5 and claude-fable-5-2; a session whose request ids start otherwise did not take this route to this upstream provider and is INVALID_TRACE",
+ "recorded_effort": {
+  "claude-sonnet-4-5": null,
+  "claude-opus-5-5": "high",
+  "claude-sonnet-5-5": "high",
+  "claude-fable-5-2": "high"
+ },
+ "recorded_effort_note": "the effort flag is high for every model of the set; this is the value Claude Code 2.1.292 then writes on each assistant record, as observed on 2026-12-05: none for claude-sonnet-4-5, which has no effort setting, and high for claude-opus-5-5. The session audit requires exactly this value; for claude-sonnet-5-5 and claude-fable-5-2, added on 2026-12-07, high is what every assistant record of their six L0 probe sessions each carried that day",
+ "accept_output_cut": {
+  "claude-sonnet-4-5": {
+   "output_tokens": 1024
+  }
+ },
+ "accept_output_cut_note": "replies of claude-sonnet-4-5 on this route are now and then stopped by max_tokens at exactly 1,024 output tokens, far under the limit Claude Code asks for (#1963). A session whose only fault is such a reply, followed by Claude Code's message to resume, is classified as if the cut had not happened and flagged (output_cuts_accepted, registered_status); the rule is gateway_runtime.accept_output_cut. No cut was recorded for claude-opus-5-5, so none is accepted for it",
+ "request_headers": {
+  "x-headroom-bypass": "true"
+ },
+ "request_headers_note": "sent on every request of a session, coordinator and specialists alike. The gateway's operators named this header on 2026-12-07 as the way to switch off a compressor that sits in front of the model, which they connect with the replies stopped at 1,024 output tokens (#1963); they have not yet found the cause. The value is set from this file only, never from the caller's environment. accept_output_cut stays on, so that a cut under this id is still counted",
+ "execution": {
+  "timeout_seconds": 1200,
+  "max_evidence_calls": 24,
+  "evidence": "provenance/prereg/evidence_v1",
+  "agents": "provenance/prereg/agents_v1.json",
+  "plan_seed": 1962,
+  "unreported_cost_usd": 0.5,
+  "unreported_cost_note": "a session that reports no cost counts as this much against the spend cap"
+ }
+}

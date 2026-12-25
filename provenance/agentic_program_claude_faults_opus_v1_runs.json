@@ -1,0 +1,48 @@
+{
+  "activation_receipts": [
+    {
+      "block_order": 2,
+      "path": "outputs/agentic_program_claude_faults_opus_v1/activation/block-2.json",
+      "sha256": "00affdeb5bfeaf8246f1a862852563fa3ef5d3306111b51714a7c7179de58ca9"
+    }
+  ],
+  "activities": {},
+  "all_required_comparisons_measured": false,
+  "cohort": "agentic-prereg-claude-faults-opus-v1",
+  "configuration": "provenance/prereg/agentic_prereg_claude_faults_opus_v1.yaml",
+  "harness": "Claude Code CLI",
+  "models": {
+    "primary": "claude-opus-5-5"
+  },
+  "prereg_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526",
+  "program_manifest": "data/provenance/agentic_program_claude_faults_opus_v1_manifest.yaml",
+  "program_manifest_sha256": "08165ec6bd26a4200d22ecdc73e037fd5f26e029efdfa92ff7dd8360e0fffccc",
+  "provenance_namespace": "agentic_claude_faults_opus_v1",
+  "registered_phases": [
+    "fault"
+  ],
+  "report": "outputs/agentic_program_claude_faults_opus_v1/reports/final-20261012T2146Z",
+  "report_sha256": "b5df465daf68ba2d8b45f7a26c4dd736f744fcf7b2062cb6f4d4cfa88113bd12",
+  "status": "UNRESOLVED",
+  "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+  "unresolved_required_comparisons": [
+    {
+      "arm": "L2",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "L3",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "L0",
+      "model": "claude-opus-5-5",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    }
+  ]
+}

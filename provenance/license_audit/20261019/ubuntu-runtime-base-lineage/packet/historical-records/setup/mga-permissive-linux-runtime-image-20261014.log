@@ -1,0 +1,222 @@
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.permissive-linux-runtime-20261014
+#1 transferring dockerfile: 806B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.9
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.13.12-slim-bookworm
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04
+#4 ...
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/ubuntu:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04
+#4 ...
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.9
+#2 DONE 304.9s
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04
+#4 DONE 305.6s
+
+#3 [internal] load metadata for docker.io/library/python:3.13.12-slim-bookworm
+#3 DONE 305.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B 0.0s done
+#7 DONE 0.1s
+
+#8 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.9@sha256:f6e3549ed287fee0ddde2460a2a74a2d74366f84b04aaa34c1f19fec40da8652
+#8 resolve ghcr.io/astral-sh/uv:0.9.9@sha256:f6e3549ed287fee0ddde2460a2a74a2d74366f84b04aaa34c1f19fec40da8652 0.0s done
+#8 CACHED
+
+#9 [stage-2 1/5] FROM docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+#9 resolve docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55 0.0s done
+#9 DONE 0.0s
+
+#10 [python 1/1] FROM docker.io/library/python:3.13.12-slim-bookworm@sha256:a58daefb915e1e03ad48f3ca4df8832065412c5c35cacb9d39f4229184de12b6
+#10 resolve docker.io/library/python:3.13.12-slim-bookworm@sha256:a58daefb915e1e03ad48f3ca4df8832065412c5c35cacb9d39f4229184de12b6 0.0s done
+#10 sha256:1a5d5ceee780f62bbc17992864ce48c62881ae46354f7d8edf73600bf6f415ca 250B / 250B 0.1s done
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 0B / 12.38MB 0.2s
+#10 sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706 0B / 3.35MB 0.2s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 0B / 28.12MB 0.2s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 1.05MB / 12.38MB 0.6s
+#10 sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706 1.05MB / 3.35MB 0.8s
+#10 sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706 2.10MB / 3.35MB 0.9s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 2.10MB / 28.12MB 0.9s
+#10 sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706 3.35MB / 3.35MB 1.1s done
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 4.19MB / 28.12MB 1.2s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 2.10MB / 12.38MB 1.5s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 6.29MB / 28.12MB 1.5s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 3.15MB / 12.38MB 1.8s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 8.39MB / 28.12MB 1.8s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 10.49MB / 28.12MB 2.1s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 4.19MB / 12.38MB 2.3s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 12.58MB / 28.12MB 2.6s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 5.24MB / 12.38MB 2.7s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 14.68MB / 28.12MB 2.9s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 6.29MB / 12.38MB 3.2s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 16.78MB / 28.12MB 3.2s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 7.34MB / 12.38MB 3.6s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 18.87MB / 28.12MB 3.6s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 8.39MB / 12.38MB 3.9s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 20.97MB / 28.12MB 3.9s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 9.44MB / 12.38MB 4.4s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 23.07MB / 28.12MB 4.4s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 10.49MB / 12.38MB 4.7s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 25.17MB / 28.12MB 4.8s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 11.53MB / 12.38MB 5.0s
+#10 sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 12.38MB / 12.38MB 5.2s done
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 27.26MB / 28.12MB 5.3s
+#10 sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 28.12MB / 28.12MB 5.3s done
+#10 extracting sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e
+#10 extracting sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e 0.8s done
+#10 extracting sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706
+#10 extracting sha256:bcc111eb32e84cf05eeb12780d63babae4fcc30fa11cef7347e5fad339105706 0.1s done
+#10 extracting sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4
+#10 extracting sha256:aab9b09dd410ef6a9d0069ee0d2c3f2501d70e7e29cd43158ddc6e0a831960b4 0.3s done
+#10 DONE 6.6s
+
+#9 [stage-2 1/5] FROM docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+#9 sha256:90812e242c93750dbd37ce847c7d3db62c2c53035367d1d89c61184f168f5d37 28.94MB / 28.94MB 6.5s done
+#9 extracting sha256:90812e242c93750dbd37ce847c7d3db62c2c53035367d1d89c61184f168f5d37
+#9 ...
+
+#10 [python 1/1] FROM docker.io/library/python:3.13.12-slim-bookworm@sha256:a58daefb915e1e03ad48f3ca4df8832065412c5c35cacb9d39f4229184de12b6
+#10 extracting sha256:1a5d5ceee780f62bbc17992864ce48c62881ae46354f7d8edf73600bf6f415ca done
+#10 DONE 6.6s
+
+#9 [stage-2 1/5] FROM docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+#9 extracting sha256:90812e242c93750dbd37ce847c7d3db62c2c53035367d1d89c61184f168f5d37 0.5s done
+#9 DONE 7.0s
+
+#11 [stage-2 2/5] COPY --from=uv /uv /uvx /usr/local/bin/
+#11 DONE 0.3s
+
+#12 [stage-2 3/5] COPY --from=python /usr/local/ /usr/local/
+#12 DONE 0.2s
+
+#13 [stage-2 4/5] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates libbz2-1.0 libexpat1 libffi8 liblzma5 libreadline8t64     libsqlite3-0 libssl3t64 libncursesw6 libuuid1 libstdc++6     && ldconfig && rm -rf /var/lib/apt/lists/*
+#13 0.319 Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+#13 0.739 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+#13 0.843 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+#13 0.947 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+#13 1.053 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+#13 1.118 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+#13 1.321 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+#13 1.331 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+#13 2.955 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [104 kB]
+#13 2.962 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2212 kB]
+#13 3.152 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3251 kB]
+#13 3.431 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1786 kB]
+#13 3.600 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [36.3 kB]
+#13 3.605 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [49.0 kB]
+#13 3.611 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
+#13 3.611 Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3129 kB]
+#13 3.910 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1636 kB]
+#13 4.049 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [99.1 kB]
+#13 4.058 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1475 kB]
+#13 4.235 Fetched 35.6 MB in 4s (8706 kB/s)
+#13 4.235 Reading package lists...
+#13 4.905 Reading package lists...
+#13 5.480 Building dependency tree...
+#13 5.613 Reading state information...
+#13 5.800 libbz2-1.0 is already the newest version (1.0.8-5.1ubuntu0.1).
+#13 5.800 libffi8 is already the newest version (3.4.6-1build1).
+#13 5.800 liblzma5 is already the newest version (5.6.1+really5.4.5-1ubuntu0.3).
+#13 5.800 libncursesw6 is already the newest version (6.4+20240113-1ubuntu2.2).
+#13 5.800 libuuid1 is already the newest version (2.39.3-9ubuntu6.6).
+#13 5.800 libstdc++6 is already the newest version (14.2.0-4ubuntu2~24.04.1).
+#13 5.800 The following additional packages will be installed:
+#13 5.800   openssl readline-common
+#13 5.801 Suggested packages:
+#13 5.801   readline-doc
+#13 5.832 The following NEW packages will be installed:
+#13 5.832   ca-certificates libexpat1 libreadline8t64 libsqlite3-0 openssl
+#13 5.832   readline-common
+#13 5.833 The following packages will be upgraded:
+#13 5.833   libssl3t64
+#13 6.008 1 upgraded, 6 newly installed, 0 to remove and 4 not upgraded.
+#13 6.008 Need to get 3953 kB of archives.
+#13 6.008 After this operation, 5210 kB of additional disk space will be used.
+#13 6.008 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libssl3t64 arm64 3.0.13-0ubuntu3.16 [1838 kB]
+#13 6.686 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 openssl arm64 3.0.13-0ubuntu3.16 [985 kB]
+#13 6.769 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20260601~24.04.1 [139 kB]
+#13 6.781 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libexpat1 arm64 2.6.1-2ubuntu0.6 [89.8 kB]
+#13 6.789 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 readline-common all 8.2-4build1 [56.5 kB]
+#13 6.794 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libreadline8t64 arm64 8.2-4build1 [153 kB]
+#13 6.807 Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsqlite3-0 arm64 3.45.1-1ubuntu2.8 [691 kB]
+#13 6.965 debconf: delaying package configuration, since apt-utils is not installed
+#13 6.991 Fetched 3953 kB in 1s (3861 kB/s)
+#13 7.002 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#13 7.006 Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.16_arm64.deb ...
+#13 7.010 Unpacking libssl3t64:arm64 (3.0.13-0ubuntu3.16) over (3.0.13-0ubuntu3.15) ...
+#13 7.076 Setting up libssl3t64:arm64 (3.0.13-0ubuntu3.16) ...
+#13 7.094 Selecting previously unselected package openssl.
+#13 7.094 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#13 7.096 Preparing to unpack .../0-openssl_3.0.13-0ubuntu3.16_arm64.deb ...
+#13 7.098 Unpacking openssl (3.0.13-0ubuntu3.16) ...
+#13 7.126 Selecting previously unselected package ca-certificates.
+#13 7.127 Preparing to unpack .../1-ca-certificates_20260601~24.04.1_all.deb ...
+#13 7.128 Unpacking ca-certificates (20260601~24.04.1) ...
+#13 7.156 Selecting previously unselected package libexpat1:arm64.
+#13 7.157 Preparing to unpack .../2-libexpat1_2.6.1-2ubuntu0.6_arm64.deb ...
+#13 7.158 Unpacking libexpat1:arm64 (2.6.1-2ubuntu0.6) ...
+#13 7.170 Selecting previously unselected package readline-common.
+#13 7.171 Preparing to unpack .../3-readline-common_8.2-4build1_all.deb ...
+#13 7.172 Unpacking readline-common (8.2-4build1) ...
+#13 7.191 Selecting previously unselected package libreadline8t64:arm64.
+#13 7.192 Preparing to unpack .../4-libreadline8t64_8.2-4build1_arm64.deb ...
+#13 7.195 Adding 'diversion of /lib/aarch64-linux-gnu/libhistory.so.8 to /lib/aarch64-linux-gnu/libhistory.so.8.usr-is-merged by libreadline8t64'
+#13 7.200 Adding 'diversion of /lib/aarch64-linux-gnu/libhistory.so.8.2 to /lib/aarch64-linux-gnu/libhistory.so.8.2.usr-is-merged by libreadline8t64'
+#13 7.202 Adding 'diversion of /lib/aarch64-linux-gnu/libreadline.so.8 to /lib/aarch64-linux-gnu/libreadline.so.8.usr-is-merged by libreadline8t64'
+#13 7.204 Adding 'diversion of /lib/aarch64-linux-gnu/libreadline.so.8.2 to /lib/aarch64-linux-gnu/libreadline.so.8.2.usr-is-merged by libreadline8t64'
+#13 7.205 Unpacking libreadline8t64:arm64 (8.2-4build1) ...
+#13 7.220 Selecting previously unselected package libsqlite3-0:arm64.
+#13 7.221 Preparing to unpack .../5-libsqlite3-0_3.45.1-1ubuntu2.8_arm64.deb ...
+#13 7.222 Unpacking libsqlite3-0:arm64 (3.45.1-1ubuntu2.8) ...
+#13 7.249 Setting up libexpat1:arm64 (2.6.1-2ubuntu0.6) ...
+#13 7.254 Setting up libsqlite3-0:arm64 (3.45.1-1ubuntu2.8) ...
+#13 7.259 Setting up openssl (3.0.13-0ubuntu3.16) ...
+#13 7.265 Setting up readline-common (8.2-4build1) ...
+#13 7.269 Setting up ca-certificates (20260601~24.04.1) ...
+#13 7.310 debconf: unable to initialize frontend: Dialog
+#13 7.310 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 7.310 debconf: falling back to frontend: Readline
+#13 7.310 debconf: unable to initialize frontend: Readline
+#13 7.310 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/aarch64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#13 7.310 debconf: falling back to frontend: Teletype
+#13 7.483 Updating certificates in /etc/ssl/certs...
+#13 7.702 121 added, 0 removed; done.
+#13 7.715 Setting up libreadline8t64:arm64 (8.2-4build1) ...
+#13 7.720 Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+#13 7.729 Processing triggers for ca-certificates (20260601~24.04.1) ...
+#13 7.735 Updating certificates in /etc/ssl/certs...
+#13 7.906 0 added, 0 removed; done.
+#13 7.906 Running hooks in /etc/ca-certificates/update.d...
+#13 7.907 done.
+#13 DONE 8.0s
+
+#14 [stage-2 5/5] WORKDIR /work
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.0s done
+#15 exporting manifest sha256:a22faa56f05c4b365703f896e43054185e43e2b39f1688af3b640e5cc9400b3a done
+#15 exporting config sha256:bb4417f4959d85f0fd192a04f9cedc06113426ec0435fb0fcf3ec76287c13781 done
+#15 exporting attestation manifest sha256:fa65e88d8408f20500326e8d54bcf648c52fd89a2c6caf182f490d8500e62d77 done
+#15 exporting manifest list sha256:f2eed46017bb14ea030768f70b1a657f6d8e5abbd85e8fbb2c17c4a1203478db done
+#15 naming to docker.io/library/mga-permissive-linux-runtime:20261014 done
+#15 unpacking to docker.io/library/mga-permissive-linux-runtime:20261014
+#15 unpacking to docker.io/library/mga-permissive-linux-runtime:20261014 0.4s done
+#15 DONE 1.5s

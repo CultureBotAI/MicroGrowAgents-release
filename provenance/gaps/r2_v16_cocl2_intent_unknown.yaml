@@ -1,0 +1,67 @@
+gap_id: gap:r2_v16_cocl2_intent_unknown
+gap_type: MISSING_PARAMETER
+severity: MINOR
+status: CLOSED
+identified_at: '2026-08-03'
+affected_activities:
+- act:r2_v16_recommendation
+description: 'ANSWERED 2026-08-05, THEN REVERSED BY THE OWNER 2026-08-06. The B3c harvest (2026-08-05)
+  read ''we can vary Cobalt in round 3'' / ''keep Nd constant, because of variation in bioavailable Nd
+  due to precipitation'' - i.e. vary CoCl2, fix Nd (Option A). The OWNER REVERSED it 2026-08-06: round
+  3 should FIX CoCl2 and VARY Nd (Option B), ''but the Nd range is very limited due to the arsenazo assay''.
+  So the CURRENT round-3 direction is CoCl2 FIXED, Nd VARIABLE - the direction the adopted/deployed Option
+  B design already takes (Nd 0-30 uM, CoCl2 75 uM). Round-3 Nd assay RESOLVED 2026-08-06 (#272): ARSENAZO,
+  not LanM - so the 0-30 uM Nd span is NARROWED to the arsenazo window ~0.1-10 uM (owner 2026-08-06, #282
+  resolved - narrow, not dilute-to-preserve-0-30; recorded, not applied - v16 not regenerated, so the
+  deployed design keeps 0-30 uM and the round-3 RUN uses ~0.1-10 uM), and the PQQ-Nd interference is a
+  real confound regardless of assay - complexation/precipitation lowers soluble Nd and biases any soluble-Nd
+  readout (arsenazo AND LanM), not an arsenazo-specific cross-reactivity LanM would dodge - so the original
+  ''LanM avoids it'' rationale was mistaken. DECIDED 2026-08-06 (owner, #275 resolved): KEEP PQQ variable
+  - disclose the confound and detect/quantify it via an assay-independent paired FRACTIONATED ICP-MS mass
+  balance on anchors (input, supernatant, washed pellet, vessel/precipitate; pellet Nd cell-associated),
+  not by fixing PQQ. Verbatim: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0d. ORIGINAL STATEMENT OF THE PROBLEM:
+  Whether the bench intends CoCl2 to VARY in round 3 is not recorded, and the adopted plan holds it FIXED
+  at 75 uM. Raised 2026-08-03 out of an error of ours rather than a silence of theirs. Asked to confirm
+  the v16 factor set (B3), the operator replied ''cocl2 is not fixed, it is chnaged'' and then, to B3b,
+  ''CoCl2 (0.92-100 uM)''. We recorded that as a v16 answer and rewrote STATUS.md and generate_v16_maxpro_design_long.py
+  to make CoCl2 variable. That is RETRACTED: round 3 has not been plated (the campaign index holds DBTL1
+  and DBTL2 only, and no round-3 results exist), so there was no deployed v16 CoCl2 to describe, and 0.92-100
+  uM is round 2''s own range - 0.917-99.4 uM over 70 distinct values across its 70 conditions, checkable
+  from OUR OWN condition_design_outputs_merged.csv without the operator''s repository, and matching the
+  design_concentrations.csv he sent, the file we had quoted to him moments earlier. Read as round 2, his
+  answer is simply correct. Tracked as B3c.'
+consequence: 'Bounded. Round 3 is unplated, and the generator, the generated design (75 uM in 296 of 296
+  rows) and this manifest all agree on Option B. The MGA v16 DESIGN is manuscript-reportable (#259) -
+  so a reported result does rest on the factor set - and the factor DIRECTION is now settled as Option
+  B (fix CoCl2, vary Nd), matching the deployed design. Round-3 Nd assay RESOLVED 2026-08-06 (#272): ARSENAZO,
+  not LanM - so the 0-30 uM Nd span is NARROWED to the arsenazo window ~0.1-10 uM (owner 2026-08-06, #282
+  resolved - narrow, not dilute) and the PQQ-Nd interference (complexation/precipitation lowering soluble
+  Nd, biasing any soluble-Nd assay - arsenazo AND LanM, not an arsenazo-specific cross-reactivity) was
+  DECIDED 2026-08-06 (owner, #275 resolved): KEEP PQQ variable - disclose the confound and detect/quantify
+  it via the assay-independent paired fractionated ICP-MS mass balance on anchors. The Nd-range decision
+  (#282, narrow to ~0.1-10 uM) is a future-run item, not a defect in the reported artifact, since v16
+  is not being regenerated. The cost of getting it wrong is a round-3 design that answers a different
+  question than intended. Varying CoCl2 is not a range correction but an option switch: the recommendation''s
+  budget is six variable factors, and CoCl2 varies only in Option A, which fixes Nd3+ at 15 uM and gives
+  up the Nd dose-response, or Option C, which fixes PQQ at 362 nM. Both were rejected. So acting on the
+  answer as first read would have swapped the adopted design for one we turned down, silently.'
+remediation: 'ANSWERED, WITH A REVERSAL. The 2026-08-05 B3c harvest read ''vary CoCl2, keep Nd constant''
+  (Option A); the OWNER REVERSED it 2026-08-06: round 3 should FIX CoCl2 and VARY Nd (Option B), ''but
+  the Nd range is very limited due to the arsenazo assay''. So the CURRENT round-3 factor direction is
+  CoCl2 fixed, Nd variable - which the deployed Option B design already takes (CoCl2 75 uM, Nd 0-30 uM).
+  Round-3 Nd assay RESOLVED 2026-08-06 (#272): ARSENAZO, not LanM - so the 0-30 uM Nd span is NARROWED
+  to the arsenazo window ~0.1-10 uM (owner 2026-08-06, #282 resolved - narrow, not dilute), and the PQQ-Nd
+  interference (complexation/precipitation lowering soluble Nd, biasing any soluble-Nd assay - arsenazo
+  AND LanM, not an arsenazo-specific cross-reactivity) was DECIDED 2026-08-06 (owner, #275 resolved):
+  KEEP PQQ variable - disclose the confound and detect/quantify it via an assay-independent paired FRACTIONATED
+  ICP-MS mass balance on anchors (input, supernatant, washed pellet, vessel/precipitate; pellet Nd cell-associated),
+  not by fixing PQQ. SCOPE (#258/#259): ART is NOT part of this manuscript (future round); the MGA v16
+  round-3 DESIGN IS reportable (an MGA output, distinct from ART). Do NOT regenerate v16 now: the deployed
+  Option B design stands as the reported MGA round-3 design with Nd 0-30 uM; the Nd-range decision (#282)
+  is settled - narrow to the arsenazo window ~0.1-10 uM (recorded, not applied to the unregenerated v16);
+  the PQQ decision (#275) is settled - keep PQQ variable, which the deployed design already is. Superseded
+  wording, kept because it is what the record asked for until the answer arrived: ''Ask B3c, which puts
+  the trade-off rather than the range: keep Option B (CoCl2 fixed at 75 uM, Nd3+ variable 0-30 uM) as
+  planned, or switch to A or C?'' The warning against the earlier misread was in docs/EXPERIMENTALIST_QS_RESOLVED.md
+  SS0b - ''do not treat round-2 evidence as settling a round-3 question''; the answer now is a round-3
+  intent stated as such, not round-2 evidence.'

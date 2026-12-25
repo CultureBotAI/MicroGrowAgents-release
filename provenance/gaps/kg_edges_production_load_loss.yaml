@@ -1,0 +1,99 @@
+gap_id: gap:kg_edges_production_load_loss
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: OPEN
+identified_at: '2026-08-11'
+description: 'Raised 2026-08-11 (#435). CORRECTED 2026-09-02 (Codex review of PR #675 caught an
+  entity/number mixup in the original text of this record, verified before this correction):
+  production was actually loaded from ent:kg_microbe_0124 (the 2026-01-24 snapshot, 6,369,983 edges),
+  NOT ent:kg_microbe_0131 (the CURRENT pinned snapshot, 2026-01-31, 6,134,514 edges) -- the two are
+  close in size but not the same file, and 0124''s edges file is the larger of the two. Two separate,
+  both-correct comparisons exist and must not be conflated:
+  (1) Production (5,173,205 rows) vs its OWN actual load source, ent:kg_microbe_0124 (6,369,983 rows):
+  a 1,196,778-edge / ~18.8% (~19%) deficit -- THIS is the load-loss root-caused below.
+  (2) Production (5,173,205 rows) vs ent:kg_microbe_0131, the snapshot `just build-db` uses TODAY
+  (6,134,514 rows): a 961,309-edge / ~15.7% deficit -- this is what the #435 rebuild-and-compare
+  (2026-09-02, a scratch DB built via the documented `just build-db` chain) actually measured, since
+  that scratch DB was built from the CURRENT pinned snapshot, not the one production was originally
+  loaded from. Root-caused against ent:kg_microbe_0124 (full trace in #435''s comments, not restated
+  here): its edges TSV carries 425,974 data rows with an embedded carriage return in a trailing field;
+  a CR-aware parser splits those rows, a CR-naive one does not, and production was loaded before the
+  parsing/chunking fixes PR #369 (#232''s defect class) landed. The deficit is a chunked/partial-load
+  signature: 57 of 74 predicates are byte-exact between the ent:kg_microbe_0124 source file and
+  production, while nine specific predicates (METPO:2000303, METPO:2000037, METPO:2000302,
+  METPO:2000038, METPO:2000027, biolink:has_part, ...) sit at 51-65% kept. Production is a strict
+  subset of ent:kg_microbe_0124 for every truncated predicate (verified by anti-join, prod-only=0),
+  ruling out a different-release or dedup explanation.'
+consequence: 'Bounded by a rebuild-and-compare (#435 comment, 2026-09-02) -- a scratch DB built from
+  ent:kg_microbe_0131, the CURRENT pinned snapshot, i.e. measuring comparison (2) above (961,309 edges
+  / ~15.7%), not the original diagnosis''s ent:kg_microbe_0124 comparison -- across every kg_edges-touching,
+  manuscript-relevant component this repository has, not assumed: `IngredientCooccurrenceAgent` (the one
+  sensitive family — its hierarchical query joins kg_edges on biolink:has_part, one of the truncated
+  predicates; full-matrix comparison found 53,909 pairs in production vs 304,653 in a clean rebuild, 5.65x,
+  251,073 pairs present only in the rebuild), MediaMatch (confirmed insensitive — its cross-organism
+  traversal filters on biolink:subclass_of, found byte-exact/100% kept, not just empirically checked for
+  one organism), alternate_ingredient_agent.py and sql_agent.py (query kg_nodes only, never kg_edges), and
+  Lanthanide-genes/Transporter/GenomeFunction (query genome_annotations, not kg_edges at all — structurally
+  unaffected). KGReasoningAgent IS kg_edges-sensitive (unfiltered neighbor traversal) but is held back from
+  the manuscript by #59 (still OPEN) — revisit this gap if #59 ever ships, since that would make a
+  currently-out-of-scope sensitive component manuscript-relevant. Critically, no in-repo generated report,
+  doc, or provenance record cites a specific co-occurrence number (checked via git grep across the whole
+  tracked repo, and the co-occurrence CSVs themselves are gitignored local artifacts, never committed) — so
+  no CURRENTLY TRUSTED number in this repository is wrong because of this gap; docs/MANUSCRIPT_CONTRIBUTION_MAP.md
+  describes IngredientCooccurrenceAgent only qualitatively ("statistical association engine... underpins
+  recommendation/validation"), never with a specific figure. Separately and independently confirmed: the
+  round0/round1/round2 DBTL provenance manifests (data/provenance/, all files, not just the three round
+  manifests) contain zero mentions of co-occurrence anywhere — the actual round-1/round-2 experimental
+  factor set, including PQQ, traces entirely to act:r0_mp_plus_design (an LLM+literature-driven design
+  activity; PQQ specifically to XoxF-MDH/lanthanide-dependent methanol oxidation biology, cited literature,
+  not KG statistics). So this gap has NO effect on the wet-lab experimental designs of either DBTL round.
+  The one residual, unverifiable-from-this-repository exposure: IF the external manuscript draft
+  (repo-research-writer/manuscript/MicroGrowAgents_v8, a separate repository, out of scope to check from
+  here) quotes a specific co-occurrence statistic as evidence rather than describing the engine''s
+  architecture only, that number would need re-derivation or a caveat — a manuscript-repo task, not a
+  code fix here.
+  CORRECTED 2026-12-23 (#2337): the survey above looked at the components that query kg_edges. It did not
+  look at components that read the tables the loader fills from those edges. One does: the Det-MD baseline
+  (scripts/ablation/det_md_baseline.py, act:r2_det_md_ablation) reads media_ingredients. The loader fills
+  that table in three steps: one row per biolink:has_part edge (48,266 rows in production, 85,510 in the
+  rebuild), the rows of the concentration table (66,165 and 66,199) and the 20 rows of the MP template,
+  which makes 114,451 rows in production and 151,729 in the rebuild. The baseline was run read-only on both
+  databases (provenance/reproduction/det_md_on_complete_kg_load_2026-12-23.json). Arm Det-MD-A and the
+  chemical-identity metrics are byte-identical. Arm Det-MD-B selects 301 entries in production and 439 in
+  the rebuild. Its six factors are the same and have the same value statistics (count, quartiles, median),
+  but each is found in more entries (Total_Phosphate 258 against 393, NaCl 203 against 319, NH4Cl 180
+  against 280, Na2S x 9 H2O 154 against 212, Methanol 145 against 234, NaHCO3 123 against 204), and the
+  fourth and fifth factors change places. So the archived entry counts of Det-MD-B are those of the partial
+  load: they reproduce on the frozen database and are larger on a complete one. The six selected factors
+  and the overlap metrics do not change. The snapshots ent:kg_microbe_0124 and ent:kg_microbe_0131 hold the
+  same 85,510 has_part edges. Production also lacks 34 concentration rows that the rebuild holds: its
+  loader numbered those rows from 100,000, and INSERT OR IGNORE dropped a row whose number was taken, 20 by
+  an MP template row and 14 by an edge row (#437). To tell the causes apart (#2341), the baseline was also
+  run on a scratch database with the production copies of the four tables it reads plus only the 37,244
+  edge rows that production lacks. That run gives the three output files of the rebuild byte for byte. So
+  the difference comes from the has_part edges missing in the partial load, and not from the newer
+  snapshot, the 34 concentration rows or the organism tables. The statement above that no currently trusted
+  number depends on this gap has this one exception: the Det-MD-B entry counts are correct for the frozen
+  database and lower than a complete load gives. Whether the manuscript states them is, as before, a matter
+  for the manuscript repository.'
+remediation: 'DECIDED 2026-09-02: FREEZE, not rebuild. The mechanics of a rebuild are fully proven out (a
+  scratch DB built via the documented `just build-db` chain reproduces the diagnosed numbers exactly:
+  1,511,670 nodes / 6,134,514 edges / 18,254,382 hierarchies) and the comparison work above is exactly what
+  a rebuild-then-diff would need — but promoting a rebuild over production is not warranted right now,
+  because (a) the sensitivity analysis found only one manuscript-relevant family affected, and it does not
+  feed the round1/round2 experimental design or the PQQ decision; (b) no number currently trusted anywhere
+  in this repository is wrong because of this gap; (c) at the time of the original comparison, promoting
+  the rebuild would ALSO have silently dropped the AM1 genome (a separate, unrelated gap, #672, now FIXED
+  and merged as PR #673 — a rebuild attempted today would no longer have that problem, but it is noted here
+  so a future reader does not treat that consideration as still live). If the manuscript draft is later
+  found to cite a specific co-occurrence number, or if #59 ships and KGReasoningAgent becomes
+  manuscript-relevant, re-open this gap and reconsider path (a) rebuild — the scratch-rebuild recipe and
+  comparison methodology above are directly reusable, not one-off. DONE WHEN (for a future rebuild, should
+  one become warranted): production is replaced from a documented `just build-db` run, downstream
+  manuscript-relevant analyses are re-run and diffed against their current outputs, and any changed number
+  is either shown stable or the corrected number is carried into the manuscript.
+  RE-CONFIRMED 2026-12-23 (owner decision, #2338): FREEZE stands. The frozen database stays the database of
+  record; no database is rebuilt or replaced and no reported value is changed. The Det-MD comparison of
+  2026-12-23 (see the consequence) was recorded so that the dependence of the Det-MD-B entry counts on the
+  load is stated. It is not the rebuild that the DONE WHEN clause describes. Reason (a) above now counts two
+  components, the co-occurrence family and the Det-MD-B arm.'

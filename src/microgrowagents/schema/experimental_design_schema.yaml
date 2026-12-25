@@ -1,0 +1,438 @@
+id: https://w3id.org/microgrow/experimental-design
+name: experimental-design-schema
+title: Experimental Design Schema
+description: >-
+  LinkML schema for experimental design outputs from MaxPro OptBlock and
+  Latin Hypercube Sampling methods. Defines structure for design matrices,
+  pipetting protocols, replicate management, and control strategies.
+
+  Version 1.1 (2026-01-29): Added support for control counts, optimization metrics,
+  excluded components, control strategies, and randomization documentation.
+
+license: LicenseRef-LBNL-NonCommercial-2.0
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  microgrow: https://w3id.org/microgrow/
+  schema: http://schema.org/
+
+default_prefix: microgrow
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+
+  ExperimentalDesignDataset:
+    tree_root: true
+    description: >-
+      Complete experimental design with metadata and runs.
+      Supports both unique conditions and replicated designs.
+    attributes:
+      design_metadata:
+        description: Design generation metadata and parameters
+        range: DesignMetadata
+        required: true
+      design_runs:
+        description: Individual experimental runs (conditions × replicates)
+        range: DesignRun
+        multivalued: true
+        required: true
+        inlined_as_list: true
+
+  DesignMetadata:
+    description: Metadata about the experimental design generation
+    attributes:
+      design_id:
+        description: Unique design identifier (e.g., v8_revised, MPOB_v8)
+        range: string
+        required: true
+        identifier: true
+      design_method:
+        description: Design generation method
+        range: DesignMethodEnum
+        required: true
+      n_unique_conditions:
+        description: Number of unique experimental conditions
+        range: integer
+        required: true
+        minimum_value: 1
+      n_replicates:
+        description: Number of replicates per condition
+        range: integer
+        required: true
+        minimum_value: 1
+        maximum_value: 10
+      n_experimental_runs:
+        description: Number of experimental runs (excludes controls)
+        range: integer
+        required: false
+        minimum_value: 1
+      n_control_runs:
+        description: Number of control wells in design
+        range: integer
+        required: false
+        minimum_value: 0
+      n_total_runs:
+        description: Total runs (n_experimental + n_control)
+        range: integer
+        required: true
+        minimum_value: 1
+      n_plates:
+        description: Number of 96-well plates required
+        range: integer
+        required: true
+        minimum_value: 1
+      maxpro_criterion:
+        description: MaxPro space-filling quality metric (if applicable)
+        range: float
+        minimum_value: 0.0
+      optimization_converged:
+        description: Whether optimization algorithm converged
+        range: boolean
+        required: false
+      optimization_iterations:
+        description: Number of optimization iterations completed
+        range: integer
+        required: false
+        minimum_value: 1
+      optimization_time_seconds:
+        description: Time spent on optimization (seconds)
+        range: float
+        required: false
+        minimum_value: 0.0
+      generation_date:
+        description: Date design was generated (ISO 8601)
+        range: date
+      factors:
+        description: Varied factors in the design
+        range: FactorDefinition
+        multivalued: true
+        required: true
+        inlined_as_list: true
+      fixed_components:
+        description: Fixed ingredients (not varied)
+        range: FixedComponent
+        multivalued: true
+        inlined_as_list: true
+      excluded_components:
+        description: Ingredients intentionally excluded from design
+        range: string
+        multivalued: true
+        required: false
+        inlined_as_list: true
+      control_types_in_design:
+        description: Control types included in design files
+        range: string
+        multivalued: true
+        required: false
+        inlined_as_list: true
+      control_strategy:
+        description: Documentation of control implementation approach
+        range: ControlStrategy
+        required: false
+      random_seed:
+        description: Random seed for reproducible randomization
+        range: integer
+        required: false
+      randomization_strategy:
+        description: Method for well position randomization
+        range: string
+        required: false
+      replicate_distribution:
+        description: How replicates are distributed across plates
+        range: string
+        required: false
+      organism:
+        description: Target organism for the experiment
+        range: string
+      medium_base:
+        description: Base medium formulation (e.g., MP_medium, M9_minimal)
+        range: string
+      output_directory:
+        description: >-
+          Output directory path where design files are saved.
+          Must follow convention: data/designs/{design_type}/plate_designs_{version}_{method}_long
+        range: string
+        required: false
+        pattern: "^data/designs/[^/]+/plate_designs_v[0-9]+_[a-z]+_long$"
+
+  FactorDefinition:
+    description: Definition of a varied experimental factor
+    attributes:
+      factor_name:
+        description: Name of the factor (ingredient or parameter)
+        range: string
+        required: true
+      min_concentration:
+        description: Minimum concentration in design space
+        range: float
+        required: true
+      max_concentration:
+        description: Maximum concentration in design space
+        range: float
+        required: true
+      unit:
+        description: Concentration unit
+        range: ConcentrationUnit
+        required: true
+
+  FixedComponent:
+    description: Fixed ingredient not varied in design
+    attributes:
+      component_name:
+        description: Name of the fixed component
+        range: string
+        required: true
+      concentration:
+        description: Fixed concentration value
+        range: float
+        required: true
+      unit:
+        description: Concentration unit
+        range: ConcentrationUnit
+        required: true
+
+  ControlStrategy:
+    description: >-
+      Strategy for implementing experimental controls.
+      Documents how different control types are handled (in-design, split-plate, dummy plates).
+    attributes:
+      in_design:
+        description: Controls included directly in design files
+        range: string
+        required: false
+      split_plate:
+        description: Controls implemented via split-plate approach (e.g., +/- bacteria)
+        range: string
+        required: false
+      dummy_plates:
+        description: Controls implemented via separate dummy plates
+        range: string
+        required: false
+
+  AnalysisOutput:
+    description: >-
+      Analysis output metadata with enforced naming conventions.
+      Analysis directories must be named: {analysis_type}_{source_design_version}
+      Example: experimental_analysis_v10, clustering_v10, reconciliation_v11
+    attributes:
+      analysis_id:
+        description: Unique analysis identifier
+        range: string
+        required: true
+        identifier: true
+      analysis_type:
+        description: Type of analysis performed
+        range: AnalysisTypeEnum
+        required: true
+      source_design_version:
+        description: >-
+          Design version this analysis is based on (e.g., v10, v11, v12).
+          Must match the source experimental data.
+        range: string
+        required: true
+        pattern: "^v[0-9]+$"
+      source_design_path:
+        description: Path to source experimental design
+        range: string
+        required: true
+        pattern: "^data/(experimental|designs)/[^/]+$"
+      output_directory:
+        description: >-
+          Analysis output directory path.
+          Must follow convention: outputs/{analysis_type}_{source_design_version}
+        range: string
+        required: true
+        pattern: "^outputs/[a-z_]+_v[0-9]+$"
+      analysis_date:
+        description: Date analysis was performed (ISO 8601)
+        range: date
+        required: true
+      agent_name:
+        description: Name of agent that performed the analysis
+        range: string
+        required: false
+
+  DesignRun:
+    description: >-
+      Single experimental run representing one condition-replicate combination.
+      Includes plate position, formulation details, and v6-style metadata.
+    attributes:
+      # Plate position and identification
+      plate:
+        description: Plate identifier (e.g., Plate_1, Plate_2)
+        range: string
+        required: true
+        pattern: "^Plate_[1-9][0-9]*$"
+      well:
+        description: Well position in 96-well format (A1-H12)
+        range: string
+        required: true
+        pattern: "^[A-H](0[1-9]|1[0-2])$"
+      condition_id:
+        description: Unique condition identifier (e.g., MPOB_001, LHS_042, ctrl_negative)
+        range: string
+        required: true
+        pattern: "^((MPOB|LHS|COND)_[0-9]{3,4}|ctrl_(negative|media|positive|blank))$"
+      mpob_condition_number:
+        description: Numeric condition index (1 to n_unique_conditions, 0 for controls)
+        range: integer
+        required: false
+        minimum_value: 0
+      type:
+        description: Run type (experimental, control, etc.)
+        range: RunType
+        required: true
+      replicate:
+        description: Replicate number (1 to n_replicates, 0 for controls)
+        range: integer
+        required: false
+        minimum_value: 0
+        maximum_value: 10
+      # Volume metadata
+      volume_ml:
+        description: Total well volume in mL
+        range: float
+        required: true
+        minimum_value: 0.0
+        maximum_value: 2.0
+      transfer_ml:
+        description: Transfer volume in mL (excluding inoculum)
+        range: float
+        required: true
+        minimum_value: 0.0
+        maximum_value: 2.0
+      # Ingredient concentrations (v6-style with unit conversions)
+      total_phosphate_mM:
+        description: Total phosphate concentration in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      k2hpo4_mM:
+        description: Dibasic potassium phosphate (K₂HPO₄) in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      nah2po4_mM:
+        description: Monobasic sodium phosphate (NaH₂PO₄) in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      nh4_2so4_mM:
+        description: Ammonium sulfate ((NH₄)₂SO₄) in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      cocl2_uM:
+        description: Cobalt chloride (CoCl₂) in µM (not mM)
+        range: float
+        required: false
+        minimum_value: 0.0
+      succinate_mM:
+        description: Succinate concentration in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      methanol_mM:
+        description: Methanol concentration in mM
+        range: float
+        required: false
+        minimum_value: 0.0
+      pqq_nM:
+        description: Pyrroloquinoline quinone (PQQ) in nM (not mM)
+        range: float
+        required: false
+        minimum_value: 0.0
+      # Additional common ingredients (optional, for extensibility)
+      mgso4_mM:
+        description: Magnesium sulfate (MgSO₄) in mM
+        range: float
+        required: false
+      cacl2_uM:
+        description: Calcium chloride (CaCl₂) in µM
+        range: float
+        required: false
+      feso4_uM:
+        description: Ferrous sulfate (FeSO₄) in µM
+        range: float
+        required: false
+      citrate_mM:
+        description: Citrate concentration in mM
+        range: float
+        required: false
+
+enums:
+
+  DesignMethodEnum:
+    description: Experimental design generation methods
+    permissible_values:
+      MAXPRO_OPTIMAL:
+        description: MaxPro optimal space-filling design
+      LATIN_HYPERCUBE:
+        description: Latin Hypercube Sampling (LHS)
+      MAXPRO_OPTBLOCK:
+        description: MaxPro optimal with optimal blocking
+      MAXPRO_OPTBLOCK_WITH_CONTROLS:
+        description: MaxPro optimal with optimal blocking and control samples
+      RANDOM:
+        description: Random sampling
+      FACTORIAL:
+        description: Full factorial design
+      FRACTIONAL_FACTORIAL:
+        description: Fractional factorial design
+
+  ConcentrationUnit:
+    description: Units for ingredient concentrations
+    permissible_values:
+      mM:
+        description: Millimolar (10⁻³ M)
+      uM:
+        description: Micromolar (10⁻⁶ M)
+      nM:
+        description: Nanomolar (10⁻⁹ M)
+      M:
+        description: Molar
+      g_L:
+        description: Grams per liter
+      mg_L:
+        description: Milligrams per liter
+      ug_L:
+        description: Micrograms per liter
+      percent:
+        description: Percent (w/v or v/v)
+
+  RunType:
+    description: Experimental run types
+    permissible_values:
+      experimental:
+        description: Regular experimental condition
+      ctrl_negative:
+        description: Negative control (no inoculum or no nutrients)
+      ctrl_media:
+        description: Media-only control (inoculated baseline medium)
+      ctrl_positive:
+        description: Positive control (known good growth conditions)
+      ctrl_blank:
+        description: Blank control (sterile medium, no inoculum)
+      calibration:
+        description: Calibration standard for measurements
+
+  AnalysisTypeEnum:
+    description: Types of analyses performed on experimental data
+    permissible_values:
+      experimental_analysis:
+        description: General experimental data analysis
+      experimental_analysis_clustering:
+        description: Clustering analysis of experimental results
+      optimization:
+        description: Media optimization analysis
+      reconciliation:
+        description: Prediction vs experimental reconciliation
+      clustering:
+        description: General clustering analysis
+      sensitivity:
+        description: Sensitivity analysis
+      statistical:
+        description: Statistical analysis

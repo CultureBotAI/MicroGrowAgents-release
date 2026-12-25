@@ -1,0 +1,23 @@
+gap_id: gap:r2_t2_paired_biology_stale
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-25'
+affected_activities:
+- act:r2_t2_paired_biology
+affected_entities:
+- ent:r2_t2_biology
+- ent:r2_t2_biology_report
+description: 'RESOLVED 2026-07-26 by re-running the analysis. Found by replay 2026-07-25: the committed
+  per_condition_signal.tsv had been built on 2026-05-15 against Monte-Carlo frequencies from the legacy
+  t3 endpoint, while mc_pareto_membership.tsv was regenerated at the canonical t2 endpoint on 2026-06-24
+  and the paired-biology analysis was never re-run. Diffed before re-running: only 2 of 14 columns changed
+  (pareto_frequency, pct_depleted), both IMPORTED from upstream analyses, and both changed TO values already
+  published in mc_pareto_membership.tsv. Every measured column - biotic/abiotic drift, cells_only endpoint,
+  t2_biology_class, is_pareto - was bit-identical. The re-run removed a contradiction between two files
+  rather than producing a new result.'
+consequence: 'Resolved, with one downstream effect: MPOB_008''s convergence verdict falls from 2/3 to
+  1/3 because it loses the MC-stability flag (t2 frequency 0.677 against a 0.8 threshold). MPOB_058, MPOB_022
+  and MPOB_019 now tie at 2/3, so MPOB_008 is no longer the leading convergent candidate. This corroborates
+  the supersession of claim:r2_mpob008_biology on independent grounds.'
+remediation: Done. All 21 replay steps across both rounds now verify.

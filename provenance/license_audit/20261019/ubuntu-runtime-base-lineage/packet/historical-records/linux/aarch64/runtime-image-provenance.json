@@ -1,0 +1,56 @@
+[
+    {
+        "Id": "sha256:f2eed46017bb14ea030768f70b1a657f6d8e5abbd85e8fbb2c17c4a1203478db",
+        "RepoTags": [
+            "mga-permissive-linux-runtime:20261014"
+        ],
+        "RepoDigests": [
+            "mga-permissive-linux-runtime@sha256:f2eed46017bb14ea030768f70b1a657f6d8e5abbd85e8fbb2c17c4a1203478db"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-14T19:16:52.076040729-07:00",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "PYTHONUNBUFFERED=1",
+                "UV_CACHE_DIR=/work/uv-cache"
+            ],
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "WorkingDir": "/work",
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 64283119,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:1e9178dc90058fa454a60803300219ee8c17e515be8718817ed824b96fa1207b",
+                "sha256:29775930455e358dfeb22df5ac5c8afacc5e917a1dcd75a1df7626551ec4e359",
+                "sha256:bb69d4dbf5d2abaf15583a1c2fa46454c5b8be735cb7a978d3ff64e1c466f3cf",
+                "sha256:41861067e65f68178d6d54d1fb79b4de4a9a9ec49eaca1525a68ada45a55888e",
+                "sha256:8618f50c005e90169a00a49164e6cf0bc2ed884ba809f26e9ce1b7af79d2aa7b"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-15T02:16:53.122307524Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:f2eed46017bb14ea030768f70b1a657f6d8e5abbd85e8fbb2c17c4a1203478db",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "iexfkf5ue6gkzuq95sowifg32",
+                    "CreatedAt": "2026-10-14T19:16:53.537459467-07:00"
+                }
+            ]
+        }
+    }
+]

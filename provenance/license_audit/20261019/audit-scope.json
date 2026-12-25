@@ -1,0 +1,30 @@
+{
+  "issue": 1457,
+  "assessment_date": "2026-10-19",
+  "audit_branch_base": "0335a9a8900aacb19bd2189186ba811a93210d00",
+  "incorporation_continuation_base": "2f46a89adf8b330d49f4e0d5de46437fcbb193c7",
+  "candidate_reviewed_code": "8a85667ce82e3a4648c2dc5c525bcfd51d0b5702",
+  "candidate_identity": "20261014 publication dependency candidate; not the current full development environment",
+  "requested_delivery": "MGA package and installation instructions; users obtain dependencies separately and supply Python/OS",
+  "delivery_basis": "Owner clarified on 2026-10-19 that dependency wheels can be downloaded by users; no bundled interpreter/container is assumed.",
+  "custom_artifact_acquisition_plan": "custom-acquisition-plan.md",
+  "acquisition_plan_status": "Owner selected separate project-hosted downloads pinned by hash on 2026-10-19. This approves the plan only; hosting, uploading, public access and release remain unauthorized.",
+  "platforms_being_reconciled": ["Linux ARM64 CPython 3.13", "macOS ARM64 CPython 3.13"],
+  "platform_scope_status": "Owner selected the retained candidate on both Linux ARM64 and macOS ARM64 on 2026-10-19, including its custom builds. No substitution with ordinary upstream builds; no x86_64 or other platform coverage claimed.",
+  "analysis_type": "Read-only artifact identity, publisher verification, and source-incorporation investigation",
+  "static_incorporation_complete": false,
+  "legal_clearance": false,
+  "scientific_changes": false,
+  "release_manifest_finalized": false,
+  "source_identification_rule": "A published-wheel hash match identifies bytes. Matching-version source, publisher identity, and a package licence alone do not prove all code incorporated into those bytes.",
+  "distribution_rule": "Customer download changes what MGA redistributes but does not itself establish compatibility of the combined runtime. Custom candidate builds must not be silently substituted with ordinary published versions.",
+  "primary_license_references": [
+    "https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html",
+    "https://spdx.org/licenses/GCC-exception-3.1.html",
+    "https://spdx.org/licenses/Bison-exception-2.2.html"
+  ],
+  "publisher_verification_reference": "https://docs.pypi.org/attestations/consuming-attestations/",
+  "prior_evidence_root": "provenance/license_alternatives/20261015-upstream-review",
+  "prior_evidence_status": "Local prior-session evidence is not assumed committed; new checks fingerprint consumed records and retain their audit outputs.",
+  "excluded_actions": ["No candidate installation or binary execution", "No scientific replay or database access", "No dependency replacement", "No licence change", "No upload, sharing or message to reviewer"]
+}

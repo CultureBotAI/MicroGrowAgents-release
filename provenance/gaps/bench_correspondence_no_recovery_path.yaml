@@ -1,0 +1,34 @@
+gap_id: gap:bench_correspondence_no_recovery_path
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-08-06'
+description: 'Raised 2026-08-06 from an independent Codex review of the technical gaps (issue #257). The
+  PRIMARY record of the bench''s answers - the operator''s inline edits and comments on the ''Open Requests''
+  Google Doc - is not durably recoverable. What is version-controlled is only our TRANSCRIPTION (docs/EXPERIMENTALIST_QS_RESOLVED.md);
+  the source lives in gitignored snapshots under outputs/gdoc_backups/ (one laptop) plus Drive revision
+  history, which Drive prunes. This is not hypothetical: the 2026-08-03 harvest MISSED C5 entirely, and
+  it was recovered only because a snapshot happened to be on the machine. The recent closures (C7, C8,
+  B3c, A2c, A3) all rest on these one-copy sources. Note this repository is a SOFTWARE system, so the
+  correspondence itself (research data) is deliberately NOT stored here - the durable copy belongs in
+  the project''s Google Drive; see docs/BENCH_CORRESPONDENCE_RECOVERY.md.'
+consequence: If the laptop is lost or Drive prunes a revision, there is no recorded way to re-obtain the
+  collaborator's own words and no way to check our transcription against them. Transcription is lossy
+  - C5 proved it - so a lost source means a claim can no longer be verified against what the bench actually
+  said.
+remediation: 'TWO halves. (1) DONE 2026-08-06 - the publish GATE: publish_gdoc now refuses (exit 7) to
+  overwrite a live body carrying lines recorded in neither the new body nor the tracked bench docs (scripts/gdoc/reconcile_harvest.py,
+  `just reconcile-harvest`, tests in tests/scripts/test_reconcile_harvest.py). This is the C5 failure
+  mechanised: an inline answer cannot be destroyed before it is transcribed. Comments were already guarded.
+  (2) STILL OPEN, an ops step, ARRANGEMENT DECIDED 2026-08-06: the durable copies live in the Google Drive
+  folder withheld-1602-04-not-public (''microgrowagents''). A HUMAN uploads each harvest-source
+  snapshot - the culturebot-data-downloader service account is only a READER there, because a service
+  account has no My-Drive storage quota and cannot own the file (verified 2026-08-06: 403 ''Service Accounts
+  do not have storage quota''). The SA''s half is `just verify-bench-snapshots`, which downloads each
+  and checks its SHA256 against the local copy. (Automating the upload would require a Shared Drive rather
+  than a My-Drive folder.) The folder id is a config pointer, not research data. CLOSED 2026-08-06: both
+  halves now hold. The two harvest-source snapshots (gdoc_bench_20260804T185556Z and 20260806T002019Z)
+  were uploaded to the Drive folder and `just verify-bench-snapshots` confirms them present and byte-identical
+  (2 verified, 0 mismatch, 0 missing), and the publish gate prevents an un-harvested answer being destroyed.
+  Ongoing: run verify-bench-snapshots after each future harvest upload; a Shared Drive would let the SA
+  do the upload too.'

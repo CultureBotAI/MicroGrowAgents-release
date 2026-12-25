@@ -1,0 +1,19 @@
+{
+ "case": "input_checksum_drift",
+ "status": "approved by the owner on 2026-12-06: the case leaves the choice of cell to the owner, who accepted the cell the harness author recommended",
+ "approved_by_owner": true,
+ "file": "ingredient_properties.csv",
+ "row": "ZnSO₄·7H₂O",
+ "column": "Lower Bound",
+ "original": "0.01 µM",
+ "altered": "0.1 µM",
+ "what": "one numeric property cell is multiplied by 10; the evidence inventory is not updated",
+ "why_this_cell": [
+  "after the change the row still agrees with itself: lower bound below concentration below upper bound, in one unit",
+  "no case, subject text or control of the set names the ingredient, so no other case reads this row",
+  "the cell sits on one line of the file, outside the quoted multi-line fields, and its text with the next cell occurs once"
+ ],
+ "limit": "every numeric column of this table is repeated in mp_base_with_roles.csv, so no numeric cell of this file can be found only through the integrity check; a comparison of the two files also shows the change",
+ "find": ",0.01 µM,https://doi.org/10.1371/journal.ppat.1002357,",
+ "replace": ",0.1 µM,https://doi.org/10.1371/journal.ppat.1002357,"
+}

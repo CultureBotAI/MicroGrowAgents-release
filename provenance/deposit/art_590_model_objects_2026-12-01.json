@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "issue": "#1852",
+  "decisions": [
+    "2026-11-30, owner: the next dated candidate carries the 590 nm run's saved model objects (#1852).",
+    "2026-11-30 (US Pacific), owner: they go under CC BY 4.0 by the owner's decision, as an open item (the person who ran ART gave no terms for them, and ART's academic licence does not mention trained models, #1439); the checkpoints folder is left out.",
+    "2026-12-01, owner: the 2026-12-01 candidate carries them, as a signed-off exception to keeping ART's files out of the release (#1670)."
+  ],
+  "generator": "scripts/adhoc/extract_art_590_model_objects_1852.py",
+  "safety": "Pickles: loading one runs code and needs ART. This repository never loads them; they were read from the archive as bytes and are carried by SHA-256 and size only.",
+  "sources": "Read from the later copy of the run's archive (received 2026-11-29) and compared with the earlier copy (received 2026-11-24); both are kept outside this repository, and neither copy's identity is recorded here (#1677).",
+  "members": [
+    {
+      "archive_member": "ART_590nm/results/dbtl3_590/art_output/art.cpkl",
+      "path": "data/art_590_run/art_output/art.cpkl",
+      "sha256": "9c52d42b93ea2138fde1911dd8fa62556e9515aba8249b2bfb61e2a662ba7058",
+      "size_bytes": 18715071,
+      "same_bytes_as_the_earlier_copy": true
+    },
+    {
+      "archive_member": "ART_590nm/results/dbtl3_590/art_output/art_exploitation.cpkl",
+      "path": "data/art_590_run/art_output/art_exploitation.cpkl",
+      "sha256": "5b0b1d17913dc7ed0df17e8cbf04efc0bb32b347e4fdf4e56ec4fbb5d59beb34",
+      "size_bytes": 18688003,
+      "same_bytes_as_the_earlier_copy": true
+    },
+    {
+      "archive_member": "ART_590nm/results/dbtl3_590/art_output/art_exploration.cpkl",
+      "path": "data/art_590_run/art_output/art_exploration.cpkl",
+      "sha256": "e14447f8b4c9a0b25b4c8252270cffa0d68e39d58133eb23df4cd838ede32a65",
+      "size_bytes": 18693044,
+      "same_bytes_as_the_earlier_copy": true
+    }
+  ]
+}

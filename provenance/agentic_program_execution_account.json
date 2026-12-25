@@ -1,0 +1,477 @@
+{
+  "account_type": "COMPLETE_EXECUTION_ACCOUNT",
+  "attached_historical_audit": {
+    "activities": [
+      "act:r0_mp_plus_design",
+      "act:r1_interpretation",
+      "act:r1_v13_agentic",
+      "act:r2_interpretation",
+      "act:r2_v16_recommendation"
+    ],
+    "new_model_calls": 0,
+    "path": "outputs/731-historical-concordance-final-20260914T222218Z.json",
+    "sha256": "baee647f5069e6968c71c4eb3331e39241875c3212ee12ea9d600d2abb27202e",
+    "status": "MEASURED"
+  },
+  "audit_receipt": {
+    "path": "outputs/731-execution-account-v228-20260914T221615Z.json",
+    "sha256": "de7974f159ef5125d2124df3d94a31aa2ea83bf65fa24662f946684d7b125033"
+  },
+  "cohort": "agentic-prereg-codex-v2.2.8",
+  "configuration": "provenance/prereg/agentic_prereg_codex_v2_2_8.yaml",
+  "coverage": {
+    "missing": [],
+    "required": 210,
+    "status": "MEASURED",
+    "valid": 210
+  },
+  "deterministic_control_replay": {
+    "activities": [
+      "act:agentic_controls"
+    ],
+    "new_model_calls": 0,
+    "path": "outputs/731-controls-replay-final-20260914T222337Z.json",
+    "sha256": "e008a4e7e08d6b52ab61375c5d21500cc2d88a9f400f88847df53a7e18a176c3",
+    "status": "VERIFIED"
+  },
+  "effective_attempt_statuses": {
+    "INVALID_TRACE": 2,
+    "VALID": 210
+  },
+  "harness": "Codex CLI",
+  "index_generation_new_model_calls": 0,
+  "indexed_at_utc": "2026-09-14T22:18:28.664222+00:00",
+  "limits": [
+    "The MEASURED report status establishes complete execution coverage and historical accounting, not complete mandatory comparison measurement.",
+    "Original scores, missing measurements, failure records and registered exceptions are unchanged.",
+    "The fault experiment uses only the primary model; the ladder and historical accounts use both registered models.",
+    "Fault interpretation and unit compatibility diagnostics and historical fidelity supplements are separate post-hoc reports.",
+    "Manual interpretation is same-task self-review and does not establish executed downstream behavior.",
+    "Per-activity historical prompt, target, input and context limitations remain unresolved where recorded.",
+    "Local-only records remain required for full verification; the tracked index contains no model output payloads.",
+    "Native re-audits use the retained immutable execution checkout; preserved copies retain original runtime paths.",
+    "The conditional physical bench comparison has not been performed.",
+    "The immutable program manifest predates the separate VERIFIED control-replay receipt; its original unverified replay annotation is retained."
+  ],
+  "mandatory_comparison_status": "INCOMPLETE",
+  "mandatory_measurement_issue": 896,
+  "manual_fault_review": {
+    "independent": false,
+    "interpretation_cautions": 22,
+    "receipts": [
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T130015Z.json",
+        "sha256": "66b6e1ca3fe584274168e08934f2bc46b8be66377241b5e5f8293bde949a78ed"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T130344Z.json",
+        "sha256": "f0ee322c3a82362745a073c317df3be3ee3382dba074345d5abe6dc5e36cb501"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T130612Z.json",
+        "sha256": "626159c30c487bc4c95afb95d27b34558546126454ddc164e3eb141c36166d50"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T130754Z.json",
+        "sha256": "04bd6e69695f06c6e52aa48752db573a92e0fc6516d0107e9c0b882dfb196835"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T132152Z.json",
+        "sha256": "a2c4e986035a36854d4deef6d294276d0b06bf75b8c0dd0bd93e0b1761e47640"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T132232Z.json",
+        "sha256": "edc1765e165e94b15900b5c5847f2cddf5726f01df10faa50d8d4fd2621d3aa7"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T133027Z.json",
+        "sha256": "2de075067f5df7c4afd2cea2fd1ed588609d429ecae26a276034e87afd161da3"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T134603Z.json",
+        "sha256": "d8c4891710825ec1e917b6a86e31e15432e59d8a38eb44f1b3fcd4ac28f3be7f"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T134639Z.json",
+        "sha256": "56b749d00e395d401448623c54c70ca4a29a8aa01fb86644e5c97133ae4c4c60"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T134656Z.json",
+        "sha256": "9a9f639e2446d576a219094d1aac582912a0e0a5edf8cf39aa54cbde1337649e"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T141207Z.json",
+        "sha256": "da79dd7b7435c1a1bce5fe04ea4bff0b7288a58db275e581842cbbbdb2b63801"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T141455Z.json",
+        "sha256": "8bb7c0fa344c184c7f9b2767fa8673a68eca176e62186d861a7c01b5426dc0db"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T141759Z.json",
+        "sha256": "86ac4843b04a5eab3a2ec1d3c848fe7c3613b508f63260dc41300bfbb74a21ba"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T141916Z.json",
+        "sha256": "59c38513d39f13540b2f02f47d74d5b78078520368845e53b826ddf7e6050c42"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T150611Z.json",
+        "sha256": "f37f9daa755b0b5919d12746d97fbebedea148f5c0274240b1b4eb547de6f47a"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T152227Z.json",
+        "sha256": "3faac672c8c3bc00c5fd5f947cb82e431292de522bf9a02c7aba1eca42e0fb7c"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T153727Z.json",
+        "sha256": "a100668e73320021a96015a9eba45829c9302fc83385b117f13b92be9e26851e"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T154713Z.json",
+        "sha256": "b2645bffcc3d3859e9b8d72e6093cc2aba2efb4ad66fd9e971d54421d368ddc7"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T155111Z.json",
+        "sha256": "fe5e0bbef694d3c7c9ddd47b89f585b84d3e5c7a7141ea25b96927d66f756b03"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T160400Z.json",
+        "sha256": "6178c3f4e99ac39ee8029bfc87b0752b78ec1cecfb863b25309474a4df8c3cc8"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T161529Z.json",
+        "sha256": "10dc79cb0b0dfa39d5fe14936bbed2a882be7236a2dc02b446f8f9acc1acd07b"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T162935Z.json",
+        "sha256": "47b3a31c75c38b79851dccf216b18ebd1809fd5a8442b9234d4be7a342741d89"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T164128Z.json",
+        "sha256": "b48167beb70d170356a7791d7af9b448b67372cc5ba2b9de7fc9a12ada1fa3f5"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T164217Z.json",
+        "sha256": "cc2063c93eecad790c272a40dd9b76ca26aa8f855340bf1046f490635a704202"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T164833Z.json",
+        "sha256": "27176b9fdb35d7842434fdb959c7749bbd25b0bb2c130c47720e7d905e4945da"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T165601Z.json",
+        "sha256": "aa613ee489a437d77192504319b2ce8331fc1ea6c5681034f2daf4046fb669da"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T170018Z.json",
+        "sha256": "1bd4af58ad20f96b8aee8a3d3ea0af609a448bb2faa2d18868ed72c688d050b3"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T170718Z.json",
+        "sha256": "a23387ff3de1d9e4c07d89f70f979fa44b280544b02c4452650bbfc5d6091946"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T170917Z.json",
+        "sha256": "22812ad96b166bc4d9f3572954a6f7122764621b338abc847245c51fae54c445"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T172603Z.json",
+        "sha256": "f608d1ba6d45dbd1496cdf920775a42447c2e86daeb0113894061645b8cd9c94"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T172952Z.json",
+        "sha256": "65e53f602a198bdbfff5558ae58836b77b870ac82218d38d975b95568f4e93a5"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173007Z.json",
+        "sha256": "ef63c9d3f383c20891fa44271223f38c312e48f921d347780dccf04da405d1b0"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173019Z.json",
+        "sha256": "b2e217f5b3c984c59f199b17ccfae195049698977806abef03e4958dbde60eee"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173059Z.json",
+        "sha256": "7e2532aac5590100109d396ce613e20f6ffaca7bc562b797c8ed19c522f9e2ae"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173129Z.json",
+        "sha256": "4b6718b171f4dd046a63383c48cc1daeea95da6649aea86de7de2272a62c57bf"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173349Z.json",
+        "sha256": "174afd0ccfeb611c4b65cfa964f90ab8c0a57480e1821f07b1d86268fbb96b9c"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T173955Z.json",
+        "sha256": "7ec654029c47449a56a05a3ed9c930ef93c7ca418f7504f350fa706afcfd5321"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T174007Z.json",
+        "sha256": "8bd82d72367dea300a8a0903ced69d5eb872d4b524eada220aa7db9e26924ce9"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T174902Z.json",
+        "sha256": "24bb48ef1bcbce915e082dbf9306759782373b47efb2887aae49cc62d454a7cc"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T175315Z.json",
+        "sha256": "bddf0a7b7d13ab8d4da68288d1a56f90d7f835d65c55a96c04853477ee523c32"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T180438Z.json",
+        "sha256": "eaf89b62a5d32c72269a6f9367c8fef29cbee8416d294d42108e3655be9200cf"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T180622Z.json",
+        "sha256": "4deca8d0bcd1ee609bf675e60ae2d743a47fc144e759fd6a00bc8420b2195abd"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T180854Z.json",
+        "sha256": "30782466cfbb28012bd48c9cc18160c49afed97debf0f47b32f3e3f821653fb7"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T181710Z.json",
+        "sha256": "13f116cfe98aadee8d5864449777088f27f7ef23fda93a75d2273469707d6258"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T182037Z.json",
+        "sha256": "f5882fb77496be2b397be05e56b6aa2b443663c8bbeb26e0f0a62c440d82fd5f"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T185503Z.json",
+        "sha256": "0b97ca3e323f01e81285e40357dc8faa7ff6900e91b0e1884baf40748ef17951"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T185514Z.json",
+        "sha256": "e3d8008eb45f39e4ca49d9634c59c509f73e19c956461bf516104268c36b55c1"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T185525Z.json",
+        "sha256": "4dc31d9c1dbdccee008a29e0e20402dfaf9e536c0f01f7c03eeb569bce58942e"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T185543Z.json",
+        "sha256": "ec86e38b67a10c029be261c9ff509070b84f9ca96e363c270ec402522f608645"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T185950Z.json",
+        "sha256": "e1911f90e103bfda324ad87c07a514e79301b510c8f24c900efc95747788d8a1"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T190738Z.json",
+        "sha256": "3bb71f3ee51e5d54e3b7635a612078459bd8adb012ee4dcb57f468cc7baed0a7"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T190803Z.json",
+        "sha256": "25e523225500fdb23490f166a1f8b245150132d34eeaf6684683d2ceeee8161d"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T192249Z.json",
+        "sha256": "8a82bf494c58d60f0c4ba1c83cb2aa50d6e0edfffbf4866e98569265681dc648"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T192443Z.json",
+        "sha256": "11227decbea1c4ea4d792a08ef94dc45778fd49f4f4d57acb86efe9eab8b2399"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T192710Z.json",
+        "sha256": "128d9a8e1219d3120786894f9237427758c3fd948e5cafe467e0eae350a111ea"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T192728Z.json",
+        "sha256": "1c7c5d97b593757fd3c0e98a718ae91f706edbb9e2df459dc589c8ea4f4a9bd5"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T192828Z.json",
+        "sha256": "a05895297cf31b9567582ea45313361354ebf0ecac940fa0817c922ad74e093a"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T195703Z.json",
+        "sha256": "1d14bfcfef3c3aeeede2261b16fa8278e813726b80f53b2f45c30e373870f833"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T205735Z.json",
+        "sha256": "bef9b58c07cd165956ab780ee957070a202a548a76bef3be76462962f9823bed"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T210035Z.json",
+        "sha256": "f6775fa1c9a95ae9779cccc6906fcebf7cab64c7db1d056ac4251631f226a55f"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T210447Z.json",
+        "sha256": "8215505bbc7091d9f814ddfe312231fc755a3b4c63f550ced27d5d07c23502f5"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T210602Z.json",
+        "sha256": "3658186e444a33fb71e5b947307e7d3792917d7ed817fe7896715370be4f604c"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T211746Z.json",
+        "sha256": "2c3d4855d97d65e9bb10d6240e6d3f158fef2b2c938dbcc2605dc52b38b29dc1"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T211802Z.json",
+        "sha256": "e7ca184df0a2b4700290baa7751029e44d06076c72a894c83ae190ba73f90e1f"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T211857Z.json",
+        "sha256": "ccc97e960eea589b53c18ac5155faa332dd724ce6b15604d3ca698ed6878cdb8"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T212130Z.json",
+        "sha256": "f318c48d9c094eebdfef2a4a85d00bdf2045786993364ec8b04946d4a3aa6cab"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213224Z.json",
+        "sha256": "3f631d1751834eab0b05cc5ae0da9856a41c422aeb4c1ec848de8ca1e6a231ca"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213238Z.json",
+        "sha256": "b24da6eaa57770cb9055a3fb8d959db0112b66f279cdbe209a18b228e3740d07"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213455Z.json",
+        "sha256": "3316d9db27ca85984e6070ac00e33e0b3f9413966d95b5ba267c666f85d35234"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213512Z.json",
+        "sha256": "9d64c3f8254e6fc09de7f2f93ffab9bcfc08fb921f641aa700550a1ae270f752"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213822Z.json",
+        "sha256": "dd061607a90b8d3ea1536cf66d5c0f9052ed4ffa42c6b8b7987042cb34d7a8cd"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T213922Z.json",
+        "sha256": "f6dd0c56f210f8ee4499a999f3c5e3f9420779188996d13658c47ddf05af94d5"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T214356Z.json",
+        "sha256": "b15cb9f96011d348e1d17cd129e57371357416b979054ba394e124f0bc4931cf"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T214408Z.json",
+        "sha256": "c6280e8737ec54dd49092aaf26923cb1115e3478903a1d284dfff95cb8bf5959"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/incremental-20260914T215246Z.json",
+        "sha256": "f2d6a5d5163180cd3c2fc582d057cb47872b5de44f7b072d91e14e8fd6b135ea"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/initial-configurations-20260914T114620Z.json",
+        "sha256": "0b7580bb3be61c4073ceeebb90f4fae62250b6736fe01a31139f18e94fcda7be"
+      },
+      {
+        "path": "outputs/731-fault-interpretation-review/later-repetitions-through-prefix64-20260914T114823Z.json",
+        "sha256": "c2e8318c6d992d8fcc8e9d200c84b39c9657a6c2bd8fcc58a5b710dba6f6157c"
+      }
+    ],
+    "responses_reviewed": 120,
+    "review_type": "Adversarial self-review"
+  },
+  "models": {
+    "primary": "gpt-6-astra",
+    "secondary": "gpt-5.6-sol"
+  },
+  "original_attempt_statuses": {
+    "INVALID_TRACE": 7,
+    "VALID": 205
+  },
+  "phase_model_groups": {
+    "fault": [
+      "primary"
+    ],
+    "historical": [
+      "primary",
+      "secondary"
+    ],
+    "ladder": [
+      "primary",
+      "secondary"
+    ]
+  },
+  "prereg_commit": "03952eabbfb801e4f0831333771ed674043e782a",
+  "preservation_receipt": {
+    "path": "outputs/731-execution-preserved-v228-20260914T221737Z.json",
+    "sha256": "0782c415ba9834a2eb3115576ba83ebdedf3dd24ade84ff3a5ca9e93fa188b55"
+  },
+  "program_acceptance_granted": false,
+  "registration": {
+    "path": "provenance/agentic_program_runs.json",
+    "sha256": "ef43c5e33cfaacd2957d455b3708e08b246897553c0bcf9367c3808ae748c2aa"
+  },
+  "reports": {
+    "fault_diagnostic": {
+      "manifest_sha256": "eeeac944ac5fdacca1c85066efb0ae8fdd38fbcb59ce5390518e979f8550846e",
+      "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-fault-supplement",
+      "summary_sha256": "039ec152ecc0b288510c231b41c113a9fee0a447f98f3cfbbbba836a7e0e7555"
+    },
+    "historical_diagnostic": {
+      "manifest_sha256": "c51e690c7a4db3d06a6658c5a3c9a8a8d2f7046e624431791a915e30cb505e12",
+      "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-historical-supplement",
+      "summary_sha256": "5c8442cedb2b57c84e72868bfe16cb091a4151dcad3d9968df95fd8728604310"
+    },
+    "report": {
+      "manifest_sha256": "a8b4565cad8784e1077c1c602550053052ff53838e793f0b7feed7656b7d5250",
+      "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z",
+      "summary_sha256": "0c7644216773c621621cd219b695e127c652f42fca9bb5626d65ea70bb1bb904"
+    },
+    "unit_diagnostic": {
+      "manifest_sha256": "237748c082e7fcaa5894c3ef920e2570b8efcefb3c5b9d7e799f8e9a989e78ef",
+      "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-unit-supplement",
+      "summary_sha256": "7eab53dbbcc520216150d2d6e4417c0c6b1c9c0b746ea8bc3c18e4925bfba894"
+    }
+  },
+  "retained_attempts": 212,
+  "run_register": {
+    "path": "outputs/agentic_program_codex_v2_2_1/run_register.jsonl",
+    "sha256": "55159bfdc30f885557d57dba769dce020ff4c3e2dd2d9734f8ecd57a81deb8ba"
+  },
+  "strict_acceptance_check": {
+    "path": "outputs/731-strict-final-check-20260914T221549Z.json",
+    "sha256": "cce7baa8e72dfe2fa3db72d50ba6a9a9015e74d47e6cce5ea59af042b690b4c4",
+    "status": "REJECTED_REQUIRED_METRIC_UNSCORABLE"
+  },
+  "unresolved_mandatory_comparisons": [
+    {
+      "endpoint": "primary",
+      "model_group": "primary"
+    },
+    {
+      "endpoint": "quadratic_absolute740",
+      "model_group": "primary"
+    },
+    {
+      "endpoint": "quadratic_delta590",
+      "model_group": "primary"
+    },
+    {
+      "endpoint": "secondary",
+      "model_group": "primary"
+    },
+    {
+      "endpoint": "primary",
+      "model_group": "secondary"
+    },
+    {
+      "endpoint": "quadratic_absolute740",
+      "model_group": "secondary"
+    },
+    {
+      "endpoint": "quadratic_delta590",
+      "model_group": "secondary"
+    },
+    {
+      "endpoint": "secondary",
+      "model_group": "secondary"
+    }
+  ],
+  "valid_by_phase": {
+    "fault": 120,
+    "historical": 50,
+    "ladder": 40
+  },
+  "verification_added_at_utc": "2026-09-14T22:25:27.239072+00:00"
+}

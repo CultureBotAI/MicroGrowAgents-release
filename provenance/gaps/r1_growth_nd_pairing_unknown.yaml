@@ -1,0 +1,39 @@
+gap_id: gap:r1_growth_nd_pairing_unknown
+gap_type: MISSING_PROTOCOL
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-30'
+affected_activities:
+- act:r1_measurement
+- act:r1_analysis
+description: 'RESOLVED 2026-08-03 by the bench; closed 2026-08-04 after two independent Codex reviews
+  flagged that this record still called it open while its own remediation already carried the answer.
+  Asked as C5, the operator replied ''yes'' - round 1 used the same plate and the same wells. Original
+  statement of the problem: whether round-1 cell-density and arsenazo measurements came from the same
+  plate and the same wells was not recorded anywhere. Round 2 is now known to have used two preparations
+  of one culture - the 660 nm arsenazo read follows sample processing and dye addition, the 600 nm read
+  does not (collaborator answer to Q2d) - and PR #95 had to retract a figure that joined the wrong two
+  plates. Round 1 has the same two-measurement structure and no equivalent answer. Tracked as C5 (renumbered
+  from Q2c).'
+consequence: 'RESOLVED. Historical statement of the consequence, while it was open: round-1 growth/Nd
+  pairing could not be shown free of the defect found and corrected in round 2, so any joint round-1 growth-vs-Nd
+  statement carried an unquantified risk. The bench answer removes that - the pairing is physical, and
+  joint round-1 statements may be made. THE SECOND ITEM NEVER BELONGED HERE and was NOT resolved when this was written: the round-1
+  growth wavelength then stayed INFERRED_NOT_OBSERVED in measurement_modalities.yaml, which was why round-1 columns
+  kept the generic OD600_* name while round 2 became Abs740_*. That was gap:missing_instrument_detail,
+  then open and bench-owned; carrying it here is what kept this record looking unresolved. UPDATED
+  2026-12-15 (#2234): the operator stated 600 nm for round 1''s growth on 2026-12-14, so that wavelength
+  is ATTESTED_BY_PARTICIPANT in measurement_modalities.yaml; the round-1 columns keep OD600_*.'
+remediation: 'ANSWERED BY THE BENCH 2026-08-03: yes, round 1 used the same plate and the same wells. Asked
+  as C5, the operator replied ''yes''. We had inferred this from the files - the two round-1 files carry
+  identical OD600 across all 288 wells at all three timepoints, which is only consistent with one set
+  of measurements - but that was a fact about the FILES. It is now a statement about the physical execution,
+  so round-1 growth-vs-Nd pairing can be asserted rather than hedged. NOTE the round-2 caveat does NOT
+  transfer: there, ''same-well'' is shorthand for one culture split into two preparations. Originally:
+  ask whether round-1 OD600 and arsenazo were read from the same wells or from parallel plates, and whether
+  the arsenazo sample was processed separately as in round 2. An instrument export header for the round-1
+  run would settle the wavelength at the same time - see gap:missing_instrument_detail.'
+wavelength_claims:
+- modality: mod:r1_od600
+  wavelength_nm: 600.0
+  evidence_class: ATTESTED_BY_PARTICIPANT

@@ -1,0 +1,190 @@
+## BER-CMM-AM1 Project Data
+## M. extorquens AM1 cultivation, lanthanide biology, and MP medium optimization
+##
+## Download with:
+##   just download-project
+##   OR: uv run downloader download_ber_cmm_am1.yaml --output-dir data/raw
+##
+## Requires access to CultureBot shared drive.
+## Service account: the client_email of the project's credentials file (#1602: not named here).
+##
+## This downloads project-specific data ON TOP of the framework data from download.yaml.
+## Run `just download` first to get the framework data (KG-Microbe, MediaDive, embeddings).
+---
+
+# **** Reference Data ****
+
+#
+# Pinned curated inputs and the approved privacy derivative (#966)
+# Archive SHA256: da4c6cfa03a2e9aba25c42ce1506b61c283e536aec8d4f64ab87e8d3ccb0cee7
+# Per-member hashes and exclusions: provenance/input_availability.json
+# setup_collaborator verifies all members before installing without replacement.
+#
+-
+  url: gdrive:withheld-1602-34-not-public
+  local_name: curated_inputs.tar.gz
+
+#
+# Bakta genome annotations for M. extorquens AM1 and related organisms
+# 57 GFF3 files, pre-computed to avoid hours of re-annotation
+#
+-
+  url: gdrive:withheld-1602-20-not-public
+  local_name: bakta_annotations_am1.tar.gz
+
+#
+# SBML metabolic models (COBRApy, CarveMe-reconstructed)
+# Genome-scale models for SAMN31331780 (M. extorquens AM1)
+#
+-
+  url: gdrive:withheld-1602-22-not-public
+  local_name: models_am1.tar.gz
+
+#
+# MP Medium Ingredient Properties
+# Detailed ingredient properties and concentration effects (project-curated)
+#
+-
+  url: gdrive:1YKetbULW6_Z52_zXvZw_Jd0s8DfBnfmd
+  local_name: mp_medium_ingredient_properties.csv
+
+#
+# Research PDFs and markdown conversions
+# 250+ papers on methylotrophy, lanthanides, PQQ, MP medium, growth optimization
+#
+-
+  url: gdrive:withheld-1602-12-not-public
+  local_name: pdfs_am1.tar.gz
+
+# **** Experimental Designs ****
+
+#
+# Plate design files (v7-v15)
+# LHS designs, factor ranges, pipetting protocols, validation reports
+#
+-
+  url: gdrive:withheld-1602-29-not-public
+  local_name: designs.tar.gz
+
+# **** Experimental Results ****
+
+#
+# Plate reader data (v10 OD600 + asezuran Nd depletion)
+# Primary experimental measurements — not regenerable
+#
+# Repacked 2026-10-01 (#984) so every member matches the record: frozen_baseline.json and the
+# round-1/round-2 provenance manifests. Raw plate data is byte-identical to the previous archive;
+# only derived files changed (PLATE_PROTOCOL_COMPARISON_REPORT.md, the three plate*_vs_protocol
+# mismatch tables, README.md; .DS_Store dropped). Archive sha256 d0e032185b6f82913c2c8328…
+# The previous archive stays on the shared drive: gdrive:withheld-1602-18-not-public.
+-
+  url: gdrive:withheld-1602-08-not-public
+  local_name: experimental.tar.gz
+
+# **** Analysis Outputs ****
+
+#
+# Frozen supporting artifacts selected in provenance/frozen_distribution/manifest.json (#984)
+# Archive SHA256: 153977e1ababdb31374ce83fb7e1f62480400c4cf6b23080ee0bb9cd05a25f6f
+# Compressed bytes: 13122681. The guarded installer checks every selected frozen pin.
+# Private originals and separate redacted derivatives are outside this archive.
+#
+-
+  url: gdrive:withheld-1602-23-not-public
+  local_name: frozen_supporting_artifacts.tar.gz
+
+#
+# Round-2 primary-data text sidecars; the private workbook is excluded (#1072).
+# SHA256: 2df6c0b5f6529c56baa2819df387faf677d5e276351390a2dc68c8c44e6ecbe3
+# Exact original member pins: provenance/frozen_distribution/round2_primary_manifest.json
+#
+-
+  url: gdrive:withheld-1602-25-not-public
+  local_name: round2_primary_sidecars.tar.gz
+
+#
+# Separate redacted views and their derivation record; no private originals (#984).
+# SHA256: 50ac863c74ceb3f6e644f5c48db46b7d0def3c470d815433523169356ba33c0e
+# Exact view pins: provenance/frozen_distribution/availability.json
+#
+-
+  url: gdrive:withheld-1602-33-not-public
+  local_name: frozen_redacted_views.tar.gz
+
+#
+# v10 absolute analysis (raw OD600 biomass)
+#
+-
+  url: gdrive:withheld-1602-15-not-public
+  local_name: v10_experimental_analysis_absolute.tar.gz
+
+#
+# v10 relative analysis (fold-change vs control)
+#
+-
+  url: gdrive:withheld-1602-16-not-public
+  local_name: v10_experimental_analysis_relative.tar.gz
+
+#
+# v10 clustering (absolute)
+#
+-
+  url: gdrive:withheld-1602-31-not-public
+  local_name: v10_experimental_analysis_clustering_absolute.tar.gz
+
+#
+# v10 clustering (relative)
+#
+-
+  url: gdrive:withheld-1602-28-not-public
+  local_name: v10_experimental_analysis_clustering_relative.tar.gz
+
+#
+# v10 asezuran absolute analysis (Nd depletion measurements)
+#
+# Repacked 2026-10-01 (#984) from the run of record: the 2026-08-27 regeneration (#638) that
+# frozen_baseline.json and round1_manifest.yaml pin (#754). Same inputs as the original run.
+# Archive sha256 94d3db1ea0e51aa23446cd6c…
+# The original 2026-02-23 run, which act:r1_v14_recommendation actually read (all-zero OD600-labelled
+# Sobol table), stays on the shared drive for the record: gdrive:withheld-1602-21-not-public.
+-
+  url: gdrive:withheld-1602-13-not-public
+  local_name: v10_asezuran_experimental_analysis_absolute.tar.gz
+
+#
+# v10 asezuran relative analysis
+#
+-
+  url: gdrive:withheld-1602-07-not-public
+  local_name: v10_asezuran_experimental_analysis_relative.tar.gz
+
+#
+# Design recommendations (v14/v15 concentration ranges)
+#
+-
+  url: gdrive:withheld-1602-10-not-public
+  local_name: recommendations.tar.gz
+
+#
+# v10 growth improvement analysis
+#
+-
+  url: gdrive:withheld-1602-19-not-public
+  local_name: v10_growth_improvement.tar.gz
+
+#
+# Cofactor analysis for M. extorquens AM1
+#
+-
+  url: gdrive:withheld-1602-26-not-public
+  local_name: cofactor_analysis.tar.gz
+
+#
+# Pinned matched-culture replay tables and separate public modality views (#1138, #1141).
+# Private original modality sidecars are not distributed.
+# Archive SHA256: 8639dddfc58f1794e380259612c6621f86d8fe4a58faeb828a5ac9afd5f9a1eb
+# Exact member pins and original identities: provenance/replay_inputs/matched_culture_pareto.json
+#
+-
+  url: gdrive:withheld-1602-24-not-public
+  local_name: matched_culture_replay_inputs.tar.gz

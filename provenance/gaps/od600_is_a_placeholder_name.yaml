@@ -1,0 +1,217 @@
+gap_id: gap:od600_is_a_placeholder_name
+gap_type: MISSING_PARAMETER
+# Downgraded MAJOR -> MINOR on 2026-07-29. The dangerous half is closed: the
+# one join that silently compared 600 nm to 740 nm now refuses, and every
+# column resolves to a declared wavelength carrying its evidence class. What
+# remains is a misleading NAME on data that is correctly described elsewhere
+# - worth fixing, but no longer capable of producing a wrong number.
+# CLOSED 2026-08-27. The round-2 propagation this gap's "STILL OPEN" text names
+# is now fixed; see the remediation's final entry for the tree-wide evidence and
+# for exactly what this closure does and does not cover.
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-26'
+affected_activities:
+- act:r1_analysis
+- act:r1_v14_recommendation
+- act:r2_adapt_growth
+- act:r2_adapt_nd
+- act:r2_round_comparison
+description: "PARTIALLY RESOLVED 2026-07-29 - see the remediation for what was built and what deliberately\
+  \ was not. In short: no artifact now asserts a wavelength it cannot evidence, but the column NAMES in\
+  \ outputs/ are still the placeholder. ORIGINAL DIAGNOSIS, which stands: The column name 'OD600_t1/t2/t3'\
+  \ is a generic PLACEHOLDER in this pipeline, not a measurement. It carries a different physical quantity\
+  \ in each context, renamed downstream by scripts/postprocess_measurement_data.py. Verified 2026-07-26\
+  \ across all four:\n  - Round-1 growth  : cell density at an INFERRED 600 nm (range 0.106-0.669) - the\n\
+  \                     registry classed this INFERRED_NOT_OBSERVED until 2026-12-15, since no instrument\n              \
+  \       export records the wavelength setting (the owner's 600 nm of 2026-08-05 is not recorded as\n                     first-hand;\
+  \ mod:r1_od600, #2130) and the round-1 workbook carries no\n                     instrument metadata.\
+  \ Called 'genuine OD600 at 600 nm' here\n                     until 2026-07-31, which contradicted this\
+  \ gap's own point. UPDATED 2026-12-15 (#2234): the operator stated 600 nm for round 1's growth on 2026-12-14, so the registry now classes it ATTESTED_BY_PARTICIPANT; still no instrument export records the setting.\n  - Round-1 asezuran: a RESCALED 660 nm ABSORBANCE carried under the name Nd_uM,\
+  \ whose calibration status is UNVERIFIED - the arithmetic cannot separate a real global calibration\
+  \ from an arbitrary rescaling, so 'not calibrated' would over-claim (narrowed 2026-07-31). CORRECTED\
+  \ 2026-07-28 - this entry previously said 'Nd MICROMOLAR from the 660 nm arsenazo assay', which overstated\
+  \ it. Verified across all 288 wells: Nd_uM = 100 x Abs660 - 8.57 EXACTLY (max residual 9e-14), with\
+  \ the SAME slope and intercept at t1, t2 and t3. A real calibration would be fitted per plate and per\
+  \ timepoint - round 2's is - so round 1 applied one hardcoded affine transform to every well and every\
+  \ timepoint. That also explains the negative values: they are simply wells with Abs660 below 0.0857,\
+  \ not impossible optical densities. CORRECTED 2026-08-03: this gave the range as -3.140 to 0.930, which\
+  \ is plate 1 at t1 only. Across all 288 wells the ranges are t1 [-3.300, 3.470], t2 [-3.490, 109.600],\
+  \ t3 [-2.660, 122.140]. The upper bound matters - 122 uM against the ~2 uM round-1 dose the bench confirmed\
+  \ on 2026-08-03 means the POSITIVE tail is not a plausible concentration either, which a narrow range\
+  \ concealed. The column named OD600_t1 in plate{1,2,3}.tsv equals xlsx Sheet2 Nd_uM_t1 for all 96 wells\
+  \ and does NOT equal that sheet's own OD600_t1.\n  - Round-2 growth  : 740 nm Biolog absorbance. Processed\
+  \ OD600_t2 for plate 1 well H11 = 0.201855 appears in the raw 740 nm series and in no 590 nm read; the\
+  \ adapter defaults to wavelength=740 in build_growth (scripts/build_round2_replicate_statistics.py;\
+  \ a line number is deliberately not cited here - the previous :223 reference had drifted to :239 by\
+  \ 2026-07-28).\n  - Round-2 590 nm  : a 2nd biomass OD wavelength (NOT redox - standard plates,\n  \
+  \                   no dye), correctly renamed to Abs590 via measurement_type.\nOnly the round-1 growth\
+  \ case matches the name. ADDED 2026-08-20 (#585 follow-up): act:r1_v14_recommendation reads\
+  \ sensitivity_sobol_absolute.csv from the round-1 arsenazo/Nd optimization directory - a Sobol\
+  \ sensitivity table computed over columns named OD600 that actually hold the Nd/arsenazo arm's\
+  \ values, one hop downstream of the same placeholder-named column act:r1_analysis produces.\
+  \ That degenerate, mislabelled input drove the automated v14 output CONTRACT-ing all six\
+  \ factors; see #585 and repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md #2.8 for the full trace and\
+  \ why the automated output was correctly never executed."
+consequence: Any code or reader that takes 'OD600' at face value is wrong three times out of four. compare_round1_vs_round2.py
+  joins the two replicate_statistics files on identically-named OD600_t2 columns whose ranges are 0.079-1.113
+  (round 1, 600 nm, INFERRED and not recorded when this was written, attested by the operator on 2026-12-14 under issue 2234) and 0.145-0.241 (round 2, 740 nm, instrument-written) - a wavelength
+  difference, a 30 h vs 24 h elapsed-time difference, and different media (v10 vs v9), stacked into one
+  comparison. Any manuscript text reporting round-2 growth as 'OD600' is mislabelled. A reader auditing
+  the round-1 arsenazo files would find negative 'OD600' values and reasonably conclude the data is corrupt.
+remediation: 'SPLIT THE BENCH QUESTION OUT FIRST, THEN MIGRATE. The round-1 GROWTH wavelength cannot be
+  settled by code - it needs the wet lab - and it belongs with gap:missing_instrument_detail, not here.
+  Everything else is ours. NOTE THE DIAGNOSIS WAS INCOMPLETE: this is not only late renaming in postprocess_measurement_data.py.
+  build_round2_replicate_statistics.py WRITES 740 nm values into a column literally named OD600 at construction
+  time, and some round-1 source tables already carry the placeholder, so fixing the postprocess step alone
+  leaves the problem in place. PLAN REVISED 2026-07-29, AND THE ORIGINAL PLAN IS WITHDRAWN. The step below
+  that read ''at ADAPTER OUTPUT, emit the real name, wavelength and units - Abs740, Abs590, OD600, Nd_uM''
+  is WRONG and must not be executed (quotation corrected 2026-12-13, #2169, from ''at ADAPTER OUTPUT emit
+  the real name - Abs740, Abs590, Abs660'': the plan as recorded in TECHNICAL_GAPS.md before 2026-07-29
+  named no Abs660). Two of the wavelengths then declared (mod:r1_od600 and mod:r1_nd) were INFERRED, not
+  observed (corrected 2026-12-13, #2134 and #2158, from a present-tense count of two in six: seven were
+  declared, and the operator''s answers of 2026-12-11 attested round 1''s arsenazo wavelength, mod:r1_nd). ADDED 2026-12-15 (#2234), a later event than that
+  correction: the operator''s reply of 2026-12-14 attested round 1''s growth wavelength, mod:r1_od600. The reason given on 2026-07-29 was that the round-1 workbook is a hand-assembled
+  Excel file whose docProps/app.xml reads ''Microsoft Macintosh Excel'' and which carries no instrument
+  metadata in any XML part. Renaming would write those inferences into ~69 files as confident fact, and
+  correcting them later would be a second migration of the same size. ''OD600'' is OBVIOUSLY generic and
+  a reader is suspicious of it, which is currently doing useful work; ''Abs660'' asserts a specific fact.
+  A confident wrong label is worse than an obviously-generic one. REVISED DESIGN - wavelength as revisable
+  metadata, not as a name: (1) ONE tracked declaration at src/microgrowagents/schema/measurement_modalities.yaml,
+  each entry carrying wavelength_evidence with an evidence_class of RECORDED_BY_INSTRUMENT, ATTESTED_BY_PARTICIPANT
+  or INFERRED_NOT_OBSERVED. Tracked, NOT under data/provenance/, which is gitignored - a declaration only
+  a local build can produce is not a single source of truth. (2) build_provenance_manifest.py READS it
+  rather than defining modalities itself, so manifest and captions cannot drift. (3) A sidecar measurement_modality.yaml
+  beside every adapter output, so a consumer learns what a column holds without reading the adapter''s
+  source. (4) A join guard reading DECLARED wavelengths, so renaming cannot defeat it. DONE WHEN (revised):
+  no column name encodes a wavelength we cannot evidence; every reported growth or Nd number resolves
+  to a declared wavelength with an evidence class; and the cross-wavelength join test fails on the old
+  behaviour. RESOLVED 2026-07-29 - the metadata layer, which is the whole of the revised design except
+  the physical column names: (a) the tracked registry exists with all seven modalities, each declared
+  wavelength carrying an evidence class and a basis; (b) mod:r2_arsenazo_od600 ADDED - the arsenazo plate''s
+  own 600 nm cell-density channel had NO modality record at all, because Entity.measurement_modality is
+  single-valued and the file carrying it was filed under mod:r2_nd. Following the 2026-07-29 endpoint
+  decision that channel is the growth axis the manuscript REPORTS, so it was the most consequential omission
+  in the register; (c) mod:r1_nd no longer declares unit ''uM''. It is 100 x Abs660 - 8.57, one hardcoded
+  transform at all timepoints, and calling it uM invited comparison with round 2''s genuinely calibrated
+  values; (d) compare_round1_vs_round2.py now REFUSES the 600-vs-740 growth join unless --allow-cross-wavelength
+  is passed, and prints the evidence class of each side either way; (e) verify_provenance_manifest.py
+  fails on a wavelength declared without evidence, on an evidence class with no basis, on an anonymous
+  attestation, and on an evidence record for a wavelength that does not exist. STILL OPEN, and deliberately
+  so: the columns in outputs/ are still named OD600_* even where they hold 740 nm. That is 540 call sites
+  across 53 scripts and is a real migration with real regression risk. It is now SAFE to defer, which
+  it was not before: every such column resolves to a declared wavelength through the registry or its sidecar.
+  What is NOT deferred is the falsehood - no artifact now asserts a wavelength it cannot evidence.RESOLVED
+  FOR ROUND 2 ON 2026-07-29, and the ''540 call sites'' estimate was MISLEADING. That figure counted every
+  mention of the internal placeholder; the actual defect was ONE UNSET FLAG. The pipeline already renames
+  OD600_* to the real quantity via scripts/postprocess_measurement_data.py, driven by a .measurement_type
+  marker - Nd declares Nd_uM, the 590 nm channel declares Abs590, and both are renamed correctly. The
+  round-2 Biolog GROWTH path defaulted to measurement_type="OD600", so it never wrote a marker, so postprocess
+  never ran on it: the one output holding 740 nm was the one output whose columns claimed 600 nm. Not
+  an unevidenced wavelength but a CONTRADICTED one. WHAT WAS DONE: growth now declares measurement_type=Abs740
+  and the recipe runs postprocess, so its columns are Abs740_*. Verified a PURE RENAME - all four output
+  files identical in values with the measurement prefix normalised away, zero residual OD600_* columns.
+  ⚠️ THAT VERIFICATION WAS TOO NARROW, AND ''RESOLVED FOR ROUND 2'' IS WITHDRAWN AS AN OVERCLAIM - corrected
+  2026-08-04 after an independent review. ''Zero residual OD600_* columns'' was true of the FOUR TOP-LEVEL
+  files it checked and false of the round-2 tree. The honest breakdown, because the headline count invites
+  the same over-reading the claim it replaces committed: 22 files under round-2 paths carry an OD600_*
+  column, but 7 of those are DELIBERATE datestamped archives, which are supposed to retain the names they
+  were published under - counting them as defects would contradict the artifact-loss ledger''s whole purpose.
+  That leaves 15 live. Of the 15: THREE are PROVEN contradicted by exact value identity with Abs740 (below);
+  FOUR are PROVEN correct 600 nm (the three asezuran_samewell_od600 outputs and round2_mc_pareto_samewell) -
+  CORRECTED 2026-08-27: this undercounts by one. The asezuran_samewell_od600 directory holds four such
+  files, not three, so the correct count here is FIVE, not FOUR; see this entry''s closure for the
+  re-derivation;
+  FOUR are nested files inside the Abs740-declared directory, mislabelled by directory provenance rather
+  than by a value test (below); and FOUR are derived artifacts - round2_3way_pareto pairwise_correlation_t{2,3}
+  and pareto_3way.tsv, and round2_mc_pareto_t369biolog - whose OD600 columns are correlation coefficients
+  or membership subsets that match no source column well-by-well, so they are UNCLASSIFIED here rather
+  than assumed guilty by association with their directory. Two distinct failures, both measured rather
+  than inferred. (a) DOWNSTREAM CONSUMERS STILL CONTRADICTED. The rename fixed the producer but not the
+  artifacts built FROM it. outputs/round2_3way_pareto/joined_t2_means.tsv and joined_t3_means.tsv carry
+  a column named OD600_endpoint, and outputs/round2_mc_pareto/mc_pareto_membership.tsv one named OD600_mean,
+  whose values equal the Biolog Abs740 replicate means EXACTLY (70/70, atol 1e-9, r=1.0000) and do NOT
+  equal the arsenazo 600 nm channel (0/70, r=0.3948). These are 740 nm values under a 600 nm name - the
+  very CONTRADICTED wavelength this entry claims was eliminated. It was not eliminated; it was propagated
+  one hop downstream, into the Pareto artifacts STATUS.md cites for the 8 joint winners. By contrast outputs/round2_mc_pareto_samewell/
+  and the asezuran_samewell_od600 outputs match the 600 nm channel exactly, so their OD600_* names are
+  CORRECT - the defect is specific, not tree-wide. (b) NESTED FILES INSIDE THE RENAMED DIRECTORY WERE
+  NEVER RENAMED. plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/
+  declares wavelength_nm 740.0 in its own measurement_modality.yaml sidecar and its top-level columns
+  are Abs740_*, yet four nested files still name columns OD600_*: optimization/uncertainty_grid_absolute.csv,
+  optimization/next_experiments_bayesian_absolute.csv (OD600_predicted), response_surfaces/pareto_frontier_absolute.csv
+  (17 such columns) and response_surfaces/surface_predictions_od600_absolute.csv (OD600_pred - the placeholder
+  is in the FILENAME too). The ''pure rename'' check globbed one directory level and so could not see
+  them. WHY THE CHECK PASSED, which matters more than the count: it verified the four files it renamed
+  against themselves. A rename is self-consistent by construction, so that comparison could not fail -
+  it confirmed the edit, never the claim. The claim needed the opposite test, the one run on 2026-08-04:
+  take every artifact still bearing the name and ask which wavelength its NUMBERS match. STATUS FOR ROUND
+  2 IS THEREFORE OPEN, not resolved. DONE WHEN: no round-2 artifact carries an OD600 name over values
+  that match a declared 740 nm source - checkable by the value-identity test above, which must be run
+  against the whole tree and not one directory level. Abs740 is legitimate under this gap''s revised design,
+  which forbids wavelengths we cannot EVIDENCE rather than wavelengths as such: 740 nm is RECORDED_BY_INSTRUMENT.
+  src/microgrowagents/analysis/columns.py resolves a column by QUANTITY across both names so consumers
+  work pre- and post-rename, and four consumers were migrated to it (compare_round1_vs_round2, join_round2_double_winners,
+  mc_pareto_round2, three_way_pareto_round2). A DEFECT THIS INTRODUCED AND CAUGHT: adding postprocess
+  to the recipe without adding it to the ReplaySpec left a replay that ran cleanly and reproduced the
+  WRONG artifact - the exact failure a replay exists to detect, reintroduced by the replay. Fixed; 25
+  of 25 replays VERIFIED as of 2026-07-29. STILL OPEN, deliberately, as written on 2026-07-29: ROUND 1. Its columns stayed the obviously-generic OD600_*
+  because its 600 nm was then INFERRED_NOT_OBSERVED - renaming them to a confident Abs600 was exactly what this
+  gap''s revised design forbids. They were to become renameable only if the bench stated round 1''s growth wavelength (gap:missing_instrument_detail). UPDATED 2026-12-15 (#2234): the bench stated it on 2026-12-14, 600 nm, and mod:r1_od600 is now ATTESTED_BY_PARTICIPANT. The round-1 columns already read OD600_*, so no rename follows from the answer. (Corrected 2026-12-12, #2141: this said question 2c, which asked whether round 1''s reads shared plate and wells and was answered yes as C5 on 2026-08-03.)
+  The internal placeholder token also remains OD600 throughout the analysis code, which is harmless: it
+  is generic by design and renamed at the boundary. CLOSED 2026-08-27, after this gap''s own record of
+  overclaiming its resolution twice - so checked tree-wide, not directory-by-directory. Ran a Python scan
+  (not a manual sample) over all 111 tracked-locally *.tsv/*.csv files anywhere under outputs/ whose path
+  contains "round2", reading each file''s header and filename for any "od600" occurrence, case-insensitive.
+  21 DISTINCT FILES hit (CORRECTED within hours of writing this - the first pass counted 26, which
+  double-counted every file matching BOTH a column name and its own filename as two hits instead of
+  one; independently re-derived by an adversarial review of this same PR, which is the right outcome
+  for a review to produce and is recorded here rather than quietly fixed). All 21 accounted for: (1)
+  11 DELIBERATE datestamped archives - the 7 already excluded by this entry''s 2026-08-04 text
+  (_PRE_GROWTHAXIS_20260726, _PRE_RELABEL_20260727) plus the 4-file _PRE_NESTED_RENAME_20260804 snapshot,
+  which is the SAME KIND of deliberate historical archive but was never itself folded into that "7" -
+  correctly still OD600_* under their own convention; (2) the four asezuran_samewell_od600 outputs
+  (NOT three - the 2026-08-04 text above undercounts these by one; verified directly: `ls` on that
+  directory returns exactly four non-subdirectory files, all four carrying OD600_*) and
+  round2_mc_pareto_samewell/mc_pareto_membership.tsv, FIVE already-PROVEN-correct 600 nm files, still
+  OD600_* correctly; (3)
+  round2_metric_sensitivity/{top5_jaccard,kendall_concordance,condition_ranks_by_metric}.tsv and
+  round2_endpoint_choice/{well48_kinetics,samewell_direction}.csv - five files not in this gap''s original
+  2026-08-04 inventory, all confirmed to carry LOWERCASE od600_* as a metric-identifier or the genuine
+  48-well/samewell 600 nm channel (scripts/plot_round2_surfaces.py:60-62 sources
+  ..._asezuran_samewell_od600 explicitly), not the Biolog 740 nm value under a false name - not this
+  defect. The three PREVIOUSLY-PROVEN-CONTRADICTED files (joined_t2_means.tsv, joined_t3_means.tsv,
+  mc_pareto_membership.tsv) now read Abs740_endpoint / Abs740_mean, not OD600_*, in their live (non-archived)
+  copies - confirmed by reading their current headers directly, not inferred. The four
+  PREVIOUSLY-NESTED-UNRENAMED files (uncertainty_grid_absolute.csv, next_experiments_bayesian_absolute.csv,
+  pareto_frontier_absolute.csv, surface_predictions_od600_absolute.csv) likewise carry no OD600_* columns
+  in their live copies today - only their _PRE_NESTED_RENAME_20260804 archived copies still do, correctly.
+  One residual: surface_predictions_od600_absolute.csv''s CONTENT was already correct
+  (Abs740_pred/Abs740_std - verified by reading it) but its FILENAME still said "od600", because
+  scripts/analyze_response_surfaces.py:990 names this file from the literal --measurements string a caller
+  passes, not the column it resolved - so it inherits whatever measurement name run_dual_analysis.py''s
+  own hardcoded default supplies. Regenerated it with --measurements Abs740 (a local outputs/ artifact,
+  gitignored, not part of any commit); it is now surface_predictions_abs740_absolute.csv, and the stale
+  file was deleted. The four PREVIOUSLY-UNCLASSIFIED derived artifacts (round2_3way_pareto
+  pairwise_correlation_t{2,3}.tsv and pareto_3way.tsv, round2_mc_pareto_t369biolog/mc_pareto_membership.tsv)
+  carry no OD600_* column today either - this closure does NOT re-run the numeric value-identity test
+  against them, since that test exists to disambiguate a column that still SAYS OD600; a column that no
+  longer uses that name has nothing left to disambiguate. WHAT THIS CLOSURE DOES NOT COVER: round-1''s own
+  OD600_* naming, which on 2026-08-27 stayed open by design (not a defect - see immediately above) and was owned by
+  gap:missing_instrument_detail for the bench question that would make it renameable (that question was answered
+  on 2026-12-14, #2234: 600 nm, attested, and the columns already read OD600_*, so no rename follows); and
+  scripts/run_dual_analysis.py''s hardcoded --measurements OD600 default (lines ~154, ~178), which is the
+  root cause of the one filename regression this closure fixed by hand and would reproduce it again on
+  any future full re-run of that orchestrator against a directory whose real measurement is not literally
+  OD600 - filed separately as #639 rather than risking a rushed edit to a shared, widely-used
+  orchestrator under this closure.'
+wavelength_claims:
+- modality: mod:r1_od600
+  wavelength_nm: 600.0
+  evidence_class: ATTESTED_BY_PARTICIPANT
+- modality: mod:r1_nd
+  wavelength_nm: 660.0
+  evidence_class: ATTESTED_BY_PARTICIPANT
+- modality: mod:r2_growth_740
+  wavelength_nm: 740.0
+  evidence_class: RECORDED_BY_INSTRUMENT

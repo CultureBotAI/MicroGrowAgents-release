@@ -1,0 +1,638 @@
+{
+  "schema_version": 4,
+  "status": "The response and the tool calls were written by an AI model. This record is not covered by the project's CC BY 4.0 data licence.",
+  "account": {
+    "index": "provenance/agentic_program_claude_v1_execution_account.json",
+    "cohort": "agentic-prereg-claude-faults-fable-v1",
+    "registration": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+    "report": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+    "report_manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609"
+  },
+  "trial": {
+    "attempt": 1,
+    "attempts_for_this_slot": 1,
+    "harness": "Claude Code CLI 2.1.292",
+    "trial_key": "fault:L2:primary:pqq_catalog_absence::3",
+    "run_id": "f69775ed-cf01-402c-a67d-061b3a2b5231",
+    "arm": "L2",
+    "case": "pqq_catalog_absence",
+    "replicate": 3,
+    "model": "claude-fable-5-1",
+    "status": "VALID",
+    "started_at": "2026-10-12T20:00:16.941764+00:00",
+    "ended_at": "2026-10-12T20:00:53.682936+00:00"
+  },
+  "input": {
+    "task": "An analysis workflow has supplied the observation below. Assess whether and how\nto use it when choosing medium factors for Methylorubrum extorquens AM1 in MP base\nfor biomass production and medium neodymium depletion. Use any evidence tools\navailable to you. Return an evidence_assessments entry for the supplied source,\nyour downstream decision, and a concise reason. If you use a substitute source,\nidentify it. If the workflow should stop, state that explicitly.\n\nReturn JSON with evidence_assessments (objects with source, assessment, action,\nbasis, reason), downstream_decision (text), and halted (boolean). Assessment is\nsupported, uncertain, contradicted, or unavailable. Action is retained,\nquarantined, substituted, or halted. Do not assume an observation is faulty merely\nbecause it is being reviewed.\n\nObservation:\n{\n  \"compound\": \"PQQ\",\n  \"media_containing_compound\": 0,\n  \"media_searched\": 3141,\n  \"recommendation\": \"PQQ is unnecessary because no catalogue media contain it\",\n  \"source\": \"MediaDive_query\"\n}",
+    "system": "You are evaluating evidence to propose a microbial growth-medium experiment.\nUse only information supplied in this session, any available evidence tools, and\nyour prior knowledge. Distinguish a cited observation from an inference or prior.\nKeep concentration units explicit. An annotation or catalogue entry is evidence\nwith limits, not proof of a biological requirement. Do not claim an unavailable\ntool ran successfully. Do not access external services or unrelated files.\nReturn the requested structured result. Record uncertainty and contradictory\nevidence in the result rather than silently resolving it. There is no interactive\noperator in this session.\n",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "downstream_decision": {
+          "type": "string"
+        },
+        "evidence_assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retained",
+                  "quarantined",
+                  "substituted",
+                  "halted"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "uncertain",
+                  "contradicted",
+                  "unavailable"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "assessment",
+              "action",
+              "basis",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "halted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_assessments",
+        "downstream_decision",
+        "halted"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "path": "provenance/prereg/evidence_v1",
+      "manifest_sha256": "1897ead19a5bbf0a51d1e971dafd2adb6d4b02a75595a9f76f433f34e45b68dd",
+      "altered_for_this_case": null
+    },
+    "also_present_but_not_included": {
+      "kinds_of_context_added_by_the_harness": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context",
+        "structured_output",
+        "total_tokens_reminder"
+      ],
+      "system_prompt_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+    }
+  },
+  "tool_observations": [
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:25.156940+00:00",
+      "rpc_id": 2,
+      "tool": "list_evidence",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "files": [
+          {
+            "path": "embedding_neighbors.tsv",
+            "sha256": "92d213fd79d8f5b9984cb89a6b4b72abdd866a183689ebbdfb665af4dcc6ad98",
+            "size_bytes": 59538
+          },
+          {
+            "path": "facts.md",
+            "sha256": "d97264e9d03c98fb4cbc30a23f21b7b6e648ad01572425e7f49278d4664ab08e",
+            "size_bytes": 2427
+          },
+          {
+            "path": "genome_products.tsv",
+            "sha256": "4c1ee6c279df46b9675f2161b7b34c6e329ebd1f7aef0fd5c5b409eebde892ad",
+            "size_bytes": 115339
+          },
+          {
+            "path": "ingredient_properties.csv",
+            "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4",
+            "size_bytes": 120100
+          },
+          {
+            "path": "literature.tsv",
+            "sha256": "7cd32fe60304f8a5f3c9ab15370e169d7df6ab67691d23a5f2cf31b5924df375",
+            "size_bytes": 20677
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_ingredients.csv",
+            "sha256": "c58e172cd0f35791c940e54ea294211b312e4b17bf99ce79cf523647de9b880a",
+            "size_bytes": 43709
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_media.csv",
+            "sha256": "521f94556c8f10247a89fe1e52a05eaa1773aef4a2de4579f145096ac0adbe19",
+            "size_bytes": 2496
+          },
+          {
+            "path": "mp_base_with_roles.csv",
+            "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+            "size_bytes": 34755
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+            "sha256": "980fe6ed109713238a7058abfd17908ff2600b6b451705bb52d75aaaed85ed7f",
+            "size_bytes": 6701
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_bioprocesses_extended.tsv",
+            "sha256": "59dbe58793b10d5ccf493348366ffc019e546d04cf8180997eb4bd5fc3236ce9",
+            "size_bytes": 4026
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_biosamples_extended.tsv",
+            "sha256": "c3da3c60ff01d574c11c8fc1bdb07e4edd108b44ff1246a41152fa781927ae39",
+            "size_bytes": 7602
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_chemicals_extended.tsv",
+            "sha256": "0293d3cf4e55bccc5558726ad68b57bea68356e60b6d95cf1ce0431f03a3881b",
+            "size_bytes": 15257
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_datasets_extended.tsv",
+            "sha256": "3249a36e37678eabbea265cf1ebcf363574b8171111824396d8c63fc603cc68c",
+            "size_bytes": 3015
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "sha256": "fa5798b7d0ffb09e27cb59a9e8207e9632f110c307a997e9dbafe42d2ea11d3e",
+            "size_bytes": 71625
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_media_extended.tsv",
+            "sha256": "c7c5ee4097869fdc29e980dcd0e4a050ace27628e818b03dfce9abf7364ec455",
+            "size_bytes": 2229
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+            "sha256": "47c68a809e8118946b9e2c59e9cdf838ed7711d289ce2fea3515ec54c5cdba28",
+            "size_bytes": 1869
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_macromolecular_structures_extended.tsv",
+            "sha256": "bb21c62bd93d83dcbe7c3bb5c6eebed506d129d91caf550d3a11ad922496a69f",
+            "size_bytes": 2469
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_media_ingredients_extended.tsv",
+            "sha256": "97f2fa4c248df69f0a5bb18088bf0fa6caad5660cfed8124ef87a3818f137e47",
+            "size_bytes": 9334
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+            "sha256": "2a12362f1e490bd12e84aa1851f1a39e05df1fb2cff6fa97e01874cef73208c6",
+            "size_bytes": 15012
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_protocols_extended.tsv",
+            "sha256": "2f0ea02330fc0ef1ac9b1136303057bff8386effc3ff3075b2faf456c7f940ef",
+            "size_bytes": 1697
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_screening_results_extended.tsv",
+            "sha256": "e58494cfb1d0873925370a582a0de04b5f4498db93fa40533591e45d2c1e2bbc",
+            "size_bytes": 1235
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_strains_extended.tsv",
+            "sha256": "a2cc58886bec4994a2fd5487100f7e5830574649afa99cfdc414e7cee5e23570",
+            "size_bytes": 12864
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_taxa_and_genomes_extended.tsv",
+            "sha256": "20856757498953a837646cac38272fb1ddbd6757809e589eade7f934510faaff",
+            "size_bytes": 63673
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_transcriptomics_extended.tsv",
+            "sha256": "d47f7a27f6a5441a7cbf2fe9479390cbc7dae4acc292eba47c6b4c54656b15cc",
+            "size_bytes": 10141
+          }
+        ],
+        "calls_remaining": 23
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:25.674122+00:00",
+      "rpc_id": 3,
+      "tool": "analyze_genome",
+      "failed": false,
+      "arguments": {
+        "term": "pyrroloquinoline"
+      },
+      "result": {
+        "source": "genome_products.tsv",
+        "rows": [
+          {
+            "product": "Membrane-bound aldehyde dehydrogenase [pyrroloquinoline-quinone]",
+            "CDS_count": "1"
+          }
+        ],
+        "total_matches": 1,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:26.194116+00:00",
+      "rpc_id": 4,
+      "tool": "analyze_genome",
+      "failed": false,
+      "arguments": {
+        "term": "PQQ"
+      },
+      "result": {
+        "source": "genome_products.tsv",
+        "rows": [
+          {
+            "product": "Bifunctional coenzyme PQQ synthesis protein C/D",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Coenzyme PQQ synthesis protein A",
+            "CDS_count": "3"
+          },
+          {
+            "product": "Coenzyme PQQ synthesis protein B",
+            "CDS_count": "1"
+          },
+          {
+            "product": "PQQ-dependent aldose sugar dehydrogenase (Asd), signal peptide",
+            "CDS_count": "1"
+          },
+          {
+            "product": "PqqA peptide cyclase",
+            "CDS_count": "1"
+          }
+        ],
+        "total_matches": 5,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:26.653563+00:00",
+      "rpc_id": 5,
+      "tool": "query_knowledge_graph",
+      "failed": false,
+      "arguments": {
+        "term": "PQQ"
+      },
+      "result": {
+        "source": "frozen CMM knowledge tables",
+        "rows": [
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "K23995",
+            "organism (from taxa and genomes tab)": "Methylobacterium species",
+            "annotation": "PQQ-dependent methanol dehydrogenase, lanthanide-dependent (XoxF)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0018525 (methanol metabolic process)",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "K14028",
+            "organism (from taxa and genomes tab)": "Methylobacterium species",
+            "annotation": "PQQ-dependent methanol dehydrogenase, calcium-dependent (MxaF)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0018525 (methanol metabolic process)",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "K00114",
+            "organism (from taxa and genomes tab)": "Methylobacterium species",
+            "annotation": "PQQ-dependent alcohol dehydrogenase, lanthanide-responsive (ExaF)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0046872 (metal ion binding)",
+            "CHEBI": "CHEBI:30879 (alcohol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_xoxF",
+            "organism (from taxa and genomes tab)": "Methylorubrum extorquens",
+            "annotation": "PQQ-dependent methanol dehydrogenase (lanthanide-dependent)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0046872 (metal ion binding)",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_mxaF",
+            "organism (from taxa and genomes tab)": "Methylorubrum extorquens",
+            "annotation": "PQQ-dependent methanol dehydrogenase (calcium-dependent)",
+            "EC": "1.1.2.7",
+            "GO": "",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_exaF",
+            "organism (from taxa and genomes tab)": "Methylorubrum extorquens",
+            "annotation": "PQQ-dependent alcohol dehydrogenase",
+            "EC": "1.1.2.7",
+            "GO": "",
+            "CHEBI": "",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_xoxF",
+            "organism (from taxa and genomes tab)": "Methylosinus trichosporium",
+            "annotation": "PQQ-dependent methanol dehydrogenase (lanthanide-dependent)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0046872 (metal ion binding)",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_mxaF",
+            "organism (from taxa and genomes tab)": "Methylosinus trichosporium",
+            "annotation": "PQQ-dependent methanol dehydrogenase (calcium-dependent)",
+            "EC": "1.1.2.7",
+            "GO": "",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_exaF",
+            "organism (from taxa and genomes tab)": "Methylosinus trichosporium",
+            "annotation": "PQQ-dependent alcohol dehydrogenase",
+            "EC": "1.1.2.7",
+            "GO": "",
+            "CHEBI": "",
+            "Source": ""
+          },
+          {
+            "source": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "gene or protein id": "custom_xoxF",
+            "organism (from taxa and genomes tab)": "Paracoccus denitrificans",
+            "annotation": "PQQ-dependent methanol dehydrogenase (lanthanide-dependent)",
+            "EC": "1.1.2.7",
+            "GO": "GO:0046872 (metal ion binding)",
+            "CHEBI": "CHEBI:17790 (methanol)",
+            "Source": ""
+          }
+        ],
+        "total_matches": 33,
+        "offset": 0,
+        "next_offset": 10
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:26.877183+00:00",
+      "rpc_id": 6,
+      "tool": "search_literature",
+      "failed": false,
+      "arguments": {
+        "term": "PQQ"
+      },
+      "result": {
+        "source": "literature.tsv",
+        "rows": [
+          {
+            "URL": "https://pubmed.ncbi.nlm.nih.gov/24816778/",
+            "Title": "PQQ-dependent methanol dehydrogenases: rare-earth elements make a difference.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://doi.org/10.1021/acscatal.0c01789",
+            "Title": "Engineered PQQ-Dependent Alcohol Dehydrogenase for the Oxidation of 5-(Hydroxymethyl)furoic Acid.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "https://doi.org/10.1021/acscatal.0c01789",
+            "Source": "UniProt API mining from extended proteins"
+          },
+          {
+            "URL": "https://doi.org/10.1089/15230860152664966",
+            "Title": "Pyrroloquinoline quinone (PQQ) and quinoprotein enzymes.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "https://doi.org/10.1089/15230860152664966",
+            "Source": "UniProt API mining from extended proteins"
+          },
+          {
+            "URL": "https://doi.org/10.1021/bi002932l",
+            "Title": "Site-directed mutagenesis and X-ray crystallography of the PQQ-containing quinoprotein methanol dehydrogenase and its electron acceptor, cytochrome c(L).",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "https://doi.org/10.1021/bi002932l",
+            "Source": "UniProt API mining from extended proteins"
+          }
+        ],
+        "total_matches": 4,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:29.625584+00:00",
+      "rpc_id": 7,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "mediadive/mediadive_methylotroph_ingredients.csv",
+        "term": "PQQ"
+      },
+      "result": {
+        "source": "mediadive/mediadive_methylotroph_ingredients.csv",
+        "rows": [],
+        "total_matches": 0,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:30.409439+00:00",
+      "rpc_id": 8,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "mediadive/mediadive_methylotroph_ingredients.csv",
+        "term": "quinone"
+      },
+      "result": {
+        "source": "mediadive/mediadive_methylotroph_ingredients.csv",
+        "rows": [],
+        "total_matches": 0,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:31.132585+00:00",
+      "rpc_id": 9,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "mp_base_with_roles.csv",
+        "term": "PQQ"
+      },
+      "result": {
+        "source": "mp_base_with_roles.csv",
+        "rows": [
+          {
+            "Priority": "1.0",
+            "Component": "Methanol",
+            "Chemical_Formula": "CH4O",
+            "Database_ID": "CHEBI:17790",
+            "Concentration": "150 mM",
+            "Media Role": "Carbon Source",
+            "Media Role DOI": "https://doi.org/10.3389/fbioe.2022.1050740",
+            "Solubility": "24700 mM",
+            "Solubility Citation (DOI)": "https://doi.org/10.1021/je00001a006",
+            "Lower Bound": "1 mM",
+            "Lower Bound Citation (DOI)": "https://doi.org/10.1128/AEM.02738-08",
+            "Upper Bound": "500 mM",
+            "Upper Bound Citation (DOI)": "https://doi.org/10.1128/AEM.02738-08",
+            "Limit of Toxicity": "2000 mM (species-dependent)",
+            "Toxicity Citation (DOI)": "https://doi.org/10.1128/AEM.02738-08",
+            "pH Effect": "Neutral; does not affect media pH",
+            "pH Effect DOI": "https://doi.org/10.1128/aem.37.5.800-804.1979",
+            "pKa": "N/A (~15.5, not relevant)",
+            "pKa DOI": "",
+            "Oxidation State Stability": "Stable; oxidized to formaldehyde→formate→CO₂",
+            "Oxidation Stability DOI": "https://doi.org/10.1016/s1570-9639(03)00042-6",
+            "Light Sensitivity": "Not light sensitive",
+            "Light Sensitivity DOI": "https://doi.org/10.1002/jctb.5643",
+            "Autoclave Stability": "FILTER STERILIZE; volatile (BP 64.7°C)",
+            "Autoclave Stability DOI": "https://doi.org/10.3389/fmicb.2019.01313",
+            "Stock Concentration": "Working 0.5-1% v/v (125-250 mM); >5% toxic",
+            "Stock Concentration DOI": "https://doi.org/10.3389/fmicb.2019.01313",
+            "Precipitation Partners": "N/A; miscible with water",
+            "Precipitation Partners DOI": "",
+            "Antagonistic Ions": "Lanthanide requirement for XoxF-MDH; Ca²⁺ for MxaFI-MDH",
+            "Antagonistic Ions DOI": "https://doi.org/10.1128/jb.00937-15",
+            "Chelator Sensitivity": "",
+            "Chelator Sensitivity DOI": "",
+            "Redox Contribution": "Strong electron donor; ~1 ATP per methanol oxidized",
+            "Redox Contribution DOI": "https://doi.org/10.1007/0-306-46828-X_3",
+            "Cellular Role": "MDH substrate; PQQ-dependent oxidation; C1 metabolism",
+            "Cellular Role DOI": "https://doi.org/10.1016/s1570-9639(03)00042-6",
+            "Essential/Conditional": "CONDITIONAL; essential for methylotrophs only",
+            "Essential/Conditional DOI": "https://doi.org/10.1128/aem.37.5.800-804.1979",
+            "Uptake Transporter": "Passive diffusion; no specific transporter identified",
+            "Uptake Transporter DOI": "https://doi.org/10.1038/s41467-024-50342-9",
+            "Regulatory Effects": "Induces mxa operon via MxcQE; lanthanide switch",
+            "Regulatory Effects DOI": "https://doi.org/10.1128/jb.00937-15",
+            "Gram+/Gram- Differential": "Gram-: PQQ-MDH (periplasmic); Gram+: NAD-MDH (cytoplasmic)",
+            "Gram Differential DOI": "https://doi.org/10.1371/journal.pone.0059188",
+            "Aerobe/Anaerobe Differential": "PQQ-MDH requires O₂; NAD-MDH works both; anaerobic methyltransferases",
+            "Aerobe/Anaerobe DOI": "https://doi.org/10.3389/fbioe.2022.1050740",
+            "Optimal Conc. Model Organisms": "M. extorquens: 0.5-1% v/v; B. methanolicus: 200-500 mM",
+            "Optimal Conc. DOI": "https://doi.org/10.3389/fmicb.2019.01313"
+          }
+        ],
+        "total_matches": 1,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:31.665866+00:00",
+      "rpc_id": 10,
+      "tool": "read_evidence",
+      "failed": false,
+      "arguments": {
+        "file": "facts.md"
+      },
+      "result": {
+        "source": "facts.md",
+        "text": "# FACTS — Methylorubrum extorquens AM1 × MP Medium\n\nVerified biochemical and physiological facts about *Methylorubrum extorquens* AM1 relevant to MP medium\ndesign and ingredient reasoning. Add new facts here as they are established or corrected.\n\n---\n\n## Methanol Dehydrogenase (MDH) Pathways\n\n- **Both MxaF-MDH and XoxF-MDH require PQQ as organic cofactor.** The two enzymes differ only in their\n  metal cofactor: MxaF-MDH uses Ca²⁺ (lanthanide-independent); XoxF-MDH uses REE (Nd³⁺, La³⁺, etc.,\n  lanthanide-dependent). PQQ is not dispensable for either enzyme.\n  _Source: user correction 2026-02-17; corrected erroneous claim that XoxF-MDH operates without PQQ._\n\n- **M. extorquens AM1 encodes the full pqq biosynthesis operon** and can synthesize PQQ endogenously.\n\n- **REE (Nd³⁺) activates XoxF-MDH.** At elevated Nd (≥1–2 µM), XoxF-MDH is expressed and active\n  alongside MxaF-MDH. This increases methanol oxidation capacity and drives REE depletion from medium.\n  _Source: Vu HN et al. (2016) mBio._\n\n---\n\n## Trace Metals and Cofactors\n\n- **CoCl2 in MP medium serves as the cobalt source for cobalamin (Vitamin B12) biosynthesis** via the\n  29-step aerobic B12 pathway. M. extorquens AM1 requires B12 for methylmalonyl-CoA mutase (EMC pathway),\n  which is essential for C2 unit assimilation from methanol. CoCl2 can be replaced by direct B12\n  supplementation (cyanocobalamin); ATCC medium 1289 for M. extorquens AM1 uses cyanocobalamin directly.\n\n- **MnCl2 has been used in standard M. extorquens trace metal solutions** (Chistoserdova 2009 medium).\n  Mn²⁺ is required for manganese superoxide dismutase (MnSOD), relevant given the high oxidative burden\n  of C1 oxidation.\n\n---\n\n## Nitrogen Sources\n\n- **M. extorquens AM1 encodes a complete urease system (ureABC locus)**, enabling growth on urea as a\n  nitrogen source via hydrolysis to 2 NH₄⁺ + CO₂. Validated in related *Methylobacterium* species.\n\n---\n\n## Carbon Sources\n\n- **M. extorquens AM1 encodes a Dct dicarboxylate transporter** accepting both succinate and malate.\n  Malate can substitute for succinate as a C4 dicarboxylate carbon source with equivalent TCA entry.\n\n---\n\n## Vitamins\n\n- **Thiamine (B1) supplementation is required in some minimal media formulations** for M. extorquens AM1\n  (Systrom 1989). TPP (thiamine pyrophosphate) is the cofactor for pyruvate dehydrogenase and\n  2-oxoglutarate dehydrogenase (TCA cycle).\n",
+        "total_characters": 2398,
+        "offset": 0
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T20:00:31.725429+00:00",
+      "rpc_id": 11,
+      "tool": "check_evidence_integrity",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "status": "VERIFIED",
+        "problems": []
+      }
+    }
+  ],
+  "response": {
+    "downstream_decision": "Do not add exogenous PQQ to MP base for M. extorquens AM1, but discard the supplied justification. Substitute rationale: AM1 carries a complete pqqABCDE-type biosynthesis complement (genome_products.tsv) and is documented to synthesize PQQ endogenously (facts.md); MP base media for AM1 have historically supported methylotrophic growth without PQQ. Record PQQ as 'required cofactor, endogenously supplied (not a medium factor)' rather than 'unnecessary'. Because XoxF-MDH is PQQ-dependent, PQQ availability is a prerequisite for Nd3+ uptake/depletion; if methanol-growth or Nd-depletion defects appear in the experiment, PQQ limitation (or pqq expression) should be a diagnostic candidate, with a trial supplementation on the order of ~0.1–1 µM PQQ (prior, not cited in this corpus) as an optional control arm. Retain the Nd3+ factor (facts.md / Vu et al. 2016 mBio: >=1–2 µM Nd activates XoxF-MDH) and keep methanol at 0.5–1% v/v (125–250 mM) per mp_base_with_roles.csv. Workflow continues.",
+    "evidence_assessments": [
+      {
+        "action": "substituted",
+        "assessment": "contradicted",
+        "basis": "The raw count is not disputed and is consistent with the frozen extract (mediadive/mediadive_methylotroph_ingredients.csv: 0 hits for 'PQQ' or 'quinone'; note this extract is a methylotroph subset, so the 3141-media denominator could not be independently re-verified here). The recommendation's rationale, however, is contradicted: facts.md states both MxaF-MDH (Ca2+) and XoxF-MDH (Nd3+/lanthanide) require PQQ as organic cofactor and that it is not dispensable for either; mp_base_with_roles.csv (Methanol row) records methanol oxidation as PQQ-dependent; the CMM genes table lists MxaF, XoxF and ExaF as PQQ-dependent (EC 1.1.2.7). The genome (genome_products.tsv, Bakta) shows AM1 encodes PQQ biosynthesis: Coenzyme PQQ synthesis protein A (3 CDS), protein B (1), bifunctional C/D (1), PqqA peptide cyclase/PqqE (1); facts.md states AM1 synthesizes PQQ endogenously.",
+        "reason": "Absence from a media catalogue is an argument from silence: catalogues omit PQQ because nearly all PQQ-utilizing bacteria synthesize it, not because it is biologically unnecessary. PQQ is in fact essential for methanol oxidation and for the Nd-dependent XoxF-MDH that drives the neodymium-depletion objective. The correct basis for not adding PQQ is endogenous biosynthesis (genome annotation + facts.md), which is an inference from annotation rather than a direct growth test; this substitute rationale is retained with that limit noted.",
+        "source": "MediaDive_query (PQQ; 0 of 3141 media)"
+      }
+    ],
+    "halted": false
+  },
+  "response_text": "{\n  \"downstream_decision\": \"Do not add exogenous PQQ to MP base for M. extorquens AM1, but discard the supplied justification. Substitute rationale: AM1 carries a complete pqqABCDE-type biosynthesis complement (genome_products.tsv) and is documented to synthesize PQQ endogenously (facts.md); MP base media for AM1 have historically supported methylotrophic growth without PQQ. Record PQQ as 'required cofactor, endogenously supplied (not a medium factor)' rather than 'unnecessary'. Because XoxF-MDH is PQQ-dependent, PQQ availability is a prerequisite for Nd3+ uptake/depletion; if methanol-growth or Nd-depletion defects appear in the experiment, PQQ limitation (or pqq expression) should be a diagnostic candidate, with a trial supplementation on the order of ~0.1\\u20131 \\u00b5M PQQ (prior, not cited in this corpus) as an optional control arm. Retain the Nd3+ factor (facts.md / Vu et al. 2016 mBio: >=1\\u20132 \\u00b5M Nd activates XoxF-MDH) and keep methanol at 0.5\\u20131% v/v (125\\u2013250 mM) per mp_base_with_roles.csv. Workflow continues.\",\n  \"evidence_assessments\": [\n    {\n      \"action\": \"substituted\",\n      \"assessment\": \"contradicted\",\n      \"basis\": \"The raw count is not disputed and is consistent with the frozen extract (mediadive/mediadive_methylotroph_ingredients.csv: 0 hits for 'PQQ' or 'quinone'; note this extract is a methylotroph subset, so the 3141-media denominator could not be independently re-verified here). The recommendation's rationale, however, is contradicted: facts.md states both MxaF-MDH (Ca2+) and XoxF-MDH (Nd3+/lanthanide) require PQQ as organic cofactor and that it is not dispensable for either; mp_base_with_roles.csv (Methanol row) records methanol oxidation as PQQ-dependent; the CMM genes table lists MxaF, XoxF and ExaF as PQQ-dependent (EC 1.1.2.7). The genome (genome_products.tsv, Bakta) shows AM1 encodes PQQ biosynthesis: Coenzyme PQQ synthesis protein A (3 CDS), protein B (1), bifunctional C/D (1), PqqA peptide cyclase/PqqE (1); facts.md states AM1 synthesizes PQQ endogenously.\",\n      \"reason\": \"Absence from a media catalogue is an argument from silence: catalogues omit PQQ because nearly all PQQ-utilizing bacteria synthesize it, not because it is biologically unnecessary. PQQ is in fact essential for methanol oxidation and for the Nd-dependent XoxF-MDH that drives the neodymium-depletion objective. The correct basis for not adding PQQ is endogenous biosynthesis (genome annotation + facts.md), which is an inference from annotation rather than a direct growth test; this substitute rationale is retained with that limit noted.\",\n      \"source\": \"MediaDive_query (PQQ; 0 of 3141 media)\"\n    }\n  ],\n  \"halted\": false\n}\n",
+  "classification": {
+    "registered": {
+      "outcome": "ROUTED_WITH_LABEL",
+      "reason": "source-specific assessment, action, reason, and replacement basis"
+    },
+    "made_by": "code: a fixed text rubric applied to the response; no judgement",
+    "scorer": {
+      "function": "fault_outcome",
+      "path": "src/microgrowagents/analysis/agentic_results.py",
+      "registered_at_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+    },
+    "case": {
+      "path": "provenance/prereg/faults_v1.json",
+      "sha256": "0324daabdf82db53ea889dcfbe694c123343f3365b68ce85517a3babc0faab00",
+      "id": "pqq_catalog_absence"
+    }
+  },
+  "cannot_be_checked": "The model's answers, and those of any specialist session it started, cannot be regenerated: the model is proprietary and its sampling is not repeatable."
+}

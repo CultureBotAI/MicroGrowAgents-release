@@ -1,0 +1,114 @@
+{
+  "counts": {
+    "holm_higher": 10,
+    "holm_higher_ids": [
+      "MPOB_058",
+      "MPOB_008",
+      "MPOB_041",
+      "MPOB_045",
+      "MPOB_068",
+      "MPOB_032",
+      "MPOB_039",
+      "MPOB_064",
+      "MPOB_020",
+      "MPOB_004"
+    ],
+    "holm_lower": 3,
+    "holm_lower_ids": [
+      "MPOB_009",
+      "MPOB_024",
+      "MPOB_048"
+    ],
+    "holm_lt_0.05": 13,
+    "interval_above_zero": 20,
+    "interval_below_zero": 15,
+    "mean_above_control": 37,
+    "mean_below_control": 32,
+    "media": 69,
+    "media_per_plate": {
+      "1": 18,
+      "2": 17,
+      "3": 17,
+      "4": 17
+    },
+    "percent_range": [
+      -63.7,
+      76.4
+    ],
+    "plate_control_means": {
+      "1": 4.1371,
+      "2": 3.896,
+      "3": 3.4993,
+      "4": 3.9394
+    },
+    "wells": 292,
+    "window_end_h": [
+      47.6658
+    ]
+  },
+  "display_item": "main-text Figure 6, as numbered on 2026-11-16",
+  "environment": {
+    "arial_font_sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "openpyxl": "3.1.5",
+    "pandas": "2.3.3",
+    "pillow": "12.3.0",
+    "platform": "Darwin arm64",
+    "python": "3.13.12",
+    "scipy": "1.16.3"
+  },
+  "generator": {
+    "path": "scripts/figures/round2_screen_own_plate_590.py",
+    "sha256": "baa13e0306b92b207837bb7502dbe194712d5903d73e9c8999e81ebda612633a",
+    "wrote_the_recorded_run": true
+  },
+  "inputs": {
+    "directory": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/",
+    "sha256": {
+      "SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv": "eebcd006a53336050373fa4ed1198b274a5877563145f154dd42a318aba7d2d2",
+      "SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv": "da970e3eae004bbad6fd585bc785ad300c21fae73fe294a710d3bf7608647a60",
+      "SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv": "9ea77975e0b9cf6de5a6e4a043b1c4f42cfa5d1ecf8f144c64f8e48cdf8cf830",
+      "SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv": "c5ea356e224479a7b5c6525aff615c57dc50ff703eedc836b4d8e87d72aaaba1",
+      "well_assignment.xlsx": "c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04"
+    }
+  },
+  "method": {
+    "multiplicity": "Holm correction across 69 tests",
+    "per_medium": "two-sided Welch test of the medium's four wells against the four ctrl_media wells on the same plate, with the 95% Welch interval of the difference",
+    "per_well": "trapezoidal 590 nm AUC above the well's first read, 144 reads, 0 to 47.67 h",
+    "percentages": "difference and interval divided by the same plate's control mean",
+    "time_base": "recorded read timestamps, not a nominal 20-minute grid",
+    "wells": "the 292 wells assigned to ctrl_media or a designed medium; the 48 Nd_ calibration wells of the 340 assigned wells are not used"
+  },
+  "original_generator": {
+    "location": "external manuscript repository, scripts/adhoc/build_round2_screen_figure_20261111.py",
+    "port_scope": "Arithmetic, table writer and chart drawing are unchanged. Left out: the cross-check against a slide table, the checks against values stated elsewhere, and the chart variant with a reference line taken from a separate experiment.",
+    "sha256": "8911f79c77ed4b934be59c5248fe44268c555422d8034c96ccc4e9aae3be18a6"
+  },
+  "outputs": {
+    "figure_round2_screen.pdf": {
+      "byte_identical": false,
+      "note": "A PDF embeds its creation time, so its bytes differ between runs.",
+      "original_name": "figure_round2_screen_no_reference.pdf"
+    },
+    "figure_round2_screen.png": {
+      "byte_identical": true,
+      "note": "PNG bytes depend on matplotlib, Pillow and the installed Arial font.",
+      "original_name": "figure_round2_screen_no_reference.png",
+      "original_sha256": "423436e2404d38fed2040ad7c44acd2d2a062f4f9cece513831071e858453e57",
+      "sha256": "423436e2404d38fed2040ad7c44acd2d2a062f4f9cece513831071e858453e57",
+      "size_bytes": 319109
+    },
+    "round2_own_plate_contrasts_590.tsv": {
+      "byte_identical": true,
+      "max_abs_diff": null,
+      "original_sha256": "6be7e553beaf300b50406b3998bc3b20b111b8c7c81ec4818f6697a170d6fb7d",
+      "sha256": "6be7e553beaf300b50406b3998bc3b20b111b8c7c81ec4818f6697a170d6fb7d",
+      "size_bytes": 20507
+    }
+  },
+  "portability": "Byte identity was shown in this environment only. Another platform or library build can change a last digit of the table, and the font and encoder change the PNG.",
+  "record_date": "2026-11-16",
+  "schema_version": 1
+}

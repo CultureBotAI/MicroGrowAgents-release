@@ -1,0 +1,221 @@
+{
+  "activities": [
+    {
+      "activity_id": "act:r0_mp_plus_design",
+      "bundle": "outputs/agentic_program_v1/historical_inputs/r0_mp_plus_design",
+      "comparison_reference": "provenance/prereg/references/r0_mp_plus_design_v1.json",
+      "fidelity": "RECOVERED_ARCHIVED_PROMPT; current manifest-pinned ingredient table, not a claim of recovered January input bytes",
+      "input_manifest_sha256": "1eeb20e118f6dcb553dcf5dfdef6449d49fb939c3784b4c7faaac9bf34f440b3",
+      "inputs": [
+        {
+          "entity_id": "ent:published_mp_reference",
+          "path": "data/raw/mp_medium_ingredient_properties.csv",
+          "role": "manifest_used",
+          "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4"
+        }
+      ],
+      "key": "r0_mp_plus_design",
+      "prompt": "provenance/prereg/prompts/r0_mp_plus_design_v1.txt",
+      "prompt_sha256": "eb1fb96770b1293783fa75dfe324713397c555f5cc5b09df0c7c74184fa98eea",
+      "prompt_source": "data/designs/MP_plus/MP_plus_v1/prompt.md",
+      "requires_reconstruction_acceptance": false,
+      "round_id": "round0"
+    },
+    {
+      "activity_id": "act:r1_v13_agentic",
+      "bundle": "outputs/agentic_program_v1/historical_inputs/r1_v13_agentic",
+      "comparison_reference": "provenance/prereg/references/r1_v13_agentic_v1.json",
+      "fidelity": "RECOVERED_PRE_RUN_GIT_PROMPT; regenerated embedding substitute and artifact-named extra experimental inputs explicitly pinned",
+      "input_manifest_sha256": "721ae4f015ec1624206ce4a296d998814a00f9dc8b9dc8cdf85054e0bdccd55f",
+      "inputs": [
+        {
+          "entity_id": "ent:kg_microbe_0131",
+          "path": "data/raw/kg_microbe_core/merged-kg_nodes.tsv",
+          "role": "manifest_used",
+          "sha256": "8b4cda73ca7e9d021a05277863446e13d065b8a1e8e22db58d42600923d595e5"
+        },
+        {
+          "entity_id": "ent:r1_v13_embedding_index",
+          "path": "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz",
+          "role": "manifest_used",
+          "sha256": "0ef4ab2216975a8bb1f9aa39fbd0d33b7840ec89c47d71119ac956ae37160855"
+        },
+        {
+          "entity_id": "ent:ingredient_properties",
+          "path": "data/raw/mp_medium_ingredient_properties.csv",
+          "role": "manifest_used",
+          "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4"
+        },
+        {
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/v10_maxprooptblock_long__results_replicate_statistics_absolute.tsv",
+          "role": "historical_artifact_data_source",
+          "sha256": "18dba81dd4f63eb80fa934b937a491464e0a260b94d33ccaa12ad716ff21bf47"
+        },
+        {
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_asezuran_experimental_analysis_absolute/v10_maxprooptblock_long__results_asezuran_replicate_statistics_absolute.tsv",
+          "role": "historical_artifact_data_source",
+          "sha256": "c52734ea1039d09e408e8d77f92561b4a2f68531b883e2b7fc2b5ab8c44a2f47"
+        },
+        {
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_clustering_absolute/v10_maxprooptblock_long__results_cluster_assignments_growth.csv",
+          "role": "historical_artifact_data_source",
+          "sha256": "3e68f48cc7da88bf86229022d7dd04365dc8356cfbef590431118d3e1241d8f3"
+        }
+      ],
+      "key": "r1_v13_agentic",
+      "prompt": "provenance/prereg/prompts/r1_v13_agentic_v1.txt",
+      "prompt_sha256": "d2f1038f3e68988b7578875b11dc0af63f7eff269f439478e96cd7c43399a445",
+      "prompt_source": "011575a:.claude/prompts/SUGGEST_ADDITIONAL_INGREDIENTS__EXPERIMENTAL_ANALYSIS__ME_AM1_v13.md",
+      "requires_reconstruction_acceptance": false,
+      "round_id": "round1"
+    },
+    {
+      "activity_id": "act:r1_interpretation",
+      "bundle": "outputs/agentic_program_v1/historical_inputs/r1_interpretation",
+      "comparison_reference": "provenance/prereg/references/r1_interpretation_v1.json",
+      "fidelity": "RECONSTRUCTED_PROMPT; original prompt and historical model trace unavailable",
+      "input_manifest_sha256": "9f38385c18a68ee7909b5189391099169d7e1a3530a7d29738ad579a18b254ed",
+      "inputs": [
+        {
+          "entity_id": "ent:r1_replicate_statistics",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/v10_maxprooptblock_long__results_replicate_statistics_absolute.tsv",
+          "role": "manifest_used",
+          "sha256": "18dba81dd4f63eb80fa934b937a491464e0a260b94d33ccaa12ad716ff21bf47"
+        },
+        {
+          "entity_id": "ent:r1_growth_improvement",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_growth_improvement/growth_improvement_analysis.tsv",
+          "role": "manifest_used",
+          "sha256": "f58d74a62f13ba5673ec03bdaeebe9678cab7f741146d3e015e6e0e8355e32a6"
+        },
+        {
+          "entity_id": "ent:r1_sobol",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv",
+          "role": "manifest_used",
+          "sha256": "864b473180c0654c96aa27e9059b7840269c03b0a54d08837080755483b57d10"
+        },
+        {
+          "entity_id": "ent:r1_bo_suggestions",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/next_experiments_bayesian_absolute.csv",
+          "role": "manifest_used",
+          "sha256": "846903ed6ab90e8c89956a4a88bceddc3d3bcd773fec4e07e30995d62fcd3380"
+        }
+      ],
+      "key": "r1_interpretation",
+      "prompt": "provenance/prereg/prompts/r1_interpretation_v1.txt",
+      "prompt_sha256": "ea5608b68138bbf7fd242fdc4efbaf8751e94a0b01e4d3e465d4453a811f581f",
+      "prompt_source": "new fixed reconstruction, requires author acceptance before execution",
+      "requires_reconstruction_acceptance": true,
+      "round_id": "round1"
+    },
+    {
+      "activity_id": "act:r2_interpretation",
+      "bundle": "outputs/agentic_program_v1/historical_inputs/r2_interpretation",
+      "comparison_reference": "provenance/prereg/references/r2_interpretation_v1.json",
+      "fidelity": "RECONSTRUCTED_PROMPT; original prompt and historical model trace unavailable",
+      "input_manifest_sha256": "db5d64fb1a19722c276753b59038eb5f098fe503542d0db79cd191f7db8abd90",
+      "inputs": [
+        {
+          "entity_id": "ent:r2_growth_statistics",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/v10_maxprooptblock_long__round2_results_replicate_statistics_absolute.tsv",
+          "role": "manifest_used",
+          "sha256": "68c7caafe7d1190421fbc7030495533b184a8cb0bbef73317bdaaf04fc5009d8"
+        },
+        {
+          "entity_id": "ent:r2_clusters",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_clustering_absolute/v10_maxprooptblock_long__round2_results_cluster_assignments_growth.csv",
+          "role": "manifest_used",
+          "sha256": "e17d1598897ddc05879b6ad5529b18cef920f2dabca0d1e881d22597f85af0d9"
+        },
+        {
+          "entity_id": "ent:r2_pareto_3way",
+          "path": "outputs/round2_3way_pareto/pareto_3way.tsv",
+          "role": "manifest_used",
+          "sha256": "859498a126d1ae9fbf6242e8f5174f50d6057d52b860a54236eed5d26a088260"
+        },
+        {
+          "entity_id": "ent:r2_mc_membership",
+          "path": "outputs/round2_mc_pareto/mc_pareto_membership.tsv",
+          "role": "manifest_used",
+          "sha256": "1a30cb081482fa83c01f853650a1ea18ed87002e0376cf66ae30f3611e2cd127"
+        },
+        {
+          "entity_id": "ent:r2_abiotic_diagnostics",
+          "path": "outputs/round2_abiotic_correction/per_condition_abiotic_diagnostics.tsv",
+          "role": "manifest_used",
+          "sha256": "773cc2fdc2df52d1b8d5787f5cc50a508dafc97a1a7ef2d6012da7835052caf5"
+        },
+        {
+          "entity_id": "ent:r2_t2_biology",
+          "path": "outputs/round2_t2_paired_biology/per_condition_signal.tsv",
+          "role": "manifest_used",
+          "sha256": "504c9d3f665f0a14f18a0bdbf4ed587fa9d898e18bbec22d98492d02501911fb"
+        },
+        {
+          "entity_id": "ent:r2_reproducibility_report",
+          "path": "outputs/round1_vs_round2/REPRODUCIBILITY_REPORT.md",
+          "role": "manifest_used",
+          "sha256": "425d81aa43dac8d8f60b551c9819612057c8a770bfdaf411d03fe68ca2e62709"
+        }
+      ],
+      "key": "r2_interpretation",
+      "prompt": "provenance/prereg/prompts/r2_interpretation_v1.txt",
+      "prompt_sha256": "af2d1ed81d2050b9134d4a320ca4096d783d9f2c3192bc76070bfd1f0a13878f",
+      "prompt_source": "new fixed reconstruction, requires author acceptance before execution",
+      "requires_reconstruction_acceptance": true,
+      "round_id": "round2"
+    },
+    {
+      "activity_id": "act:r2_v16_recommendation",
+      "bundle": "outputs/agentic_program_v1/historical_inputs/r2_v16_recommendation",
+      "comparison_reference": "provenance/prereg/references/r2_v16_recommendation_v1.json",
+      "fidelity": "RECONSTRUCTED_PROMPT; original prompt and historical model trace unavailable",
+      "input_manifest_sha256": "137f91a3822e05979b9392fd9409f59bb9bd89bad9eec067576f6eb2959a005a",
+      "inputs": [
+        {
+          "entity_id": "ent:r2_pareto_3way",
+          "path": "outputs/round2_3way_pareto/pareto_3way.tsv",
+          "role": "manifest_used",
+          "sha256": "859498a126d1ae9fbf6242e8f5174f50d6057d52b860a54236eed5d26a088260"
+        },
+        {
+          "entity_id": "ent:r2_mc_membership",
+          "path": "outputs/round2_mc_pareto/mc_pareto_membership.tsv",
+          "role": "manifest_used",
+          "sha256": "1a30cb081482fa83c01f853650a1ea18ed87002e0376cf66ae30f3611e2cd127"
+        },
+        {
+          "entity_id": "ent:r2_t2_biology",
+          "path": "outputs/round2_t2_paired_biology/per_condition_signal.tsv",
+          "role": "manifest_used",
+          "sha256": "504c9d3f665f0a14f18a0bdbf4ed587fa9d898e18bbec22d98492d02501911fb"
+        },
+        {
+          "entity_id": "ent:r2_abiotic_diagnostics",
+          "path": "outputs/round2_abiotic_correction/per_condition_abiotic_diagnostics.tsv",
+          "role": "manifest_used",
+          "sha256": "773cc2fdc2df52d1b8d5787f5cc50a508dafc97a1a7ef2d6012da7835052caf5"
+        },
+        {
+          "entity_id": "ent:r2_kinetic_fits",
+          "path": "outputs/round2_kinetic_fits/per_well_gompertz_740nm.tsv",
+          "role": "manifest_used",
+          "sha256": "f96fd1b8ffc2fad660d686aab4ae2d1cb51de9d14366e640abeef9ccace09681"
+        },
+        {
+          "entity_id": "ent:r2_interpretation",
+          "path": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/INTERPRETATION_REPORT.md",
+          "role": "manifest_used",
+          "sha256": "fc0557e508a9b6d93f77b6c5637b2c746f521c39d1083399c7b5a6c3426a4ac8"
+        }
+      ],
+      "key": "r2_v16_recommendation",
+      "prompt": "provenance/prereg/prompts/r2_v16_recommendation_v1.txt",
+      "prompt_sha256": "7fdec95e652ea5f14ab9859c19241cc706cb4ec4abb36cfb3a438b0e06ce92ac",
+      "prompt_source": "new fixed reconstruction, requires author acceptance before execution",
+      "requires_reconstruction_acceptance": true,
+      "round_id": "round2"
+    }
+  ],
+  "schema_version": 1
+}

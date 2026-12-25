@@ -1,0 +1,173 @@
+{
+  "issue": 1457,
+  "date": "2026-10-19",
+  "helper_sha256": "22e4d9d294a35aa6e54caa98047d4fb46e74e622082df1560d885e7d3e041d2d",
+  "inputs": {
+    "crosswalk_sha256": "bfefbff1252337466682d01014f47a0b4728d317d3303fb3ec026f49f19b57a1",
+    "receipt_sha256": "c3a2c2857e76e8606a476d22f196e0dad3fa3591f0b2384fa559056188dde976",
+    "deb_sha256": "b9055566f71a6fa2e818174dcc3622aa0fb5d16cdff1bc5346e52492ba27b57c",
+    "deb_filename": "linux-libc-dev_6.12.111-1_all.deb"
+  },
+  "binary_package": "linux-libc-dev",
+  "binary_version": "6.12.111-1",
+  "architecture": "all",
+  "declared_source": [
+    "linux",
+    "6.12.111-1"
+  ],
+  "canary": false,
+  "resolved_count": 7,
+  "classification": "correlated package target bytes; no historical installed-byte equality asserted",
+  "archive_resolution_only": true,
+  "host_filesystem_link_following": false,
+  "results": [
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/bitsperlong.h",
+      "consumers": [
+        "numpy",
+        "scikit-learn",
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/bitsperlong.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/bitsperlong.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/bitsperlong.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/bitsperlong.h",
+      "target_sha256": "84fc9dd6bb62530cda94516a8cc023483dcfc29ba55566c0a551b98159da400e",
+      "bytes": 841,
+      "saved_as": "targets/bitsperlong.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/errno.h",
+      "consumers": [
+        "numpy",
+        "scikit-learn",
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/errno.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/errno.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/errno.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/errno.h",
+      "target_sha256": "4ee384515a4325315992e61dd957f0fa91f3858fe7c079de59f56edded51de86",
+      "bytes": 31,
+      "saved_as": "targets/errno.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/hwcap.h",
+      "consumers": [
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/hwcap.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/hwcap.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/hwcap.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/hwcap.h",
+      "target_sha256": "30bf5e8db4af18d4f8bda6032ff767378423e6fa79cae8ed2dbacb6143c86638",
+      "bytes": 4097,
+      "saved_as": "targets/hwcap.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/posix_types.h",
+      "consumers": [
+        "numpy",
+        "scikit-learn",
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/posix_types.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/posix_types.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/posix_types.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/posix_types.h",
+      "target_sha256": "ef6ce264aa33309c5b69ad09c2bd293c9bb79a6fc2c3cd22f34dbbd8f5acfb1f",
+      "bytes": 325,
+      "saved_as": "targets/posix_types.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/sigcontext.h",
+      "consumers": [
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/sigcontext.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/sigcontext.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/sigcontext.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/sigcontext.h",
+      "target_sha256": "12fc70741a549e2763bd25e24b570063db360d07c275ba6190ed592249b2796d",
+      "bytes": 11231,
+      "saved_as": "targets/sigcontext.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/sve_context.h",
+      "consumers": [
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/sve_context.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/sve_context.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/sve_context.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/sve_context.h",
+      "target_sha256": "ee682f949d8280869a987cce776c5ef11dad366755eed9e35d018d830b7988b1",
+      "bytes": 1994,
+      "saved_as": "targets/sve_context.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    },
+    {
+      "path": "/usr/include/aarch64-linux-gnu/asm/types.h",
+      "consumers": [
+        "numpy",
+        "scikit-learn",
+        "scipy"
+      ],
+      "chain": [
+        {
+          "member": "usr/include/aarch64-linux-gnu/asm/types.h",
+          "kind": "symlink",
+          "target": "../../../lib/linux/uapi/arm64/asm/types.h",
+          "resolved": "usr/lib/linux/uapi/arm64/asm/types.h"
+        }
+      ],
+      "target_member": "usr/lib/linux/uapi/arm64/asm/types.h",
+      "target_sha256": "b6bdcd528bce555b2ecb58e8a1624e3e13e09312c31318023c4e86b957e2b01f",
+      "bytes": 31,
+      "saved_as": "targets/types.h",
+      "historical_installed_byte_equality": "unverified",
+      "final_machine_code_survival": "unverified"
+    }
+  ]
+}

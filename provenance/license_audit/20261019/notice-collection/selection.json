@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "issue": 1462,
+  "status": "draft",
+  "approval": "pending",
+  "delivery_route": "undecided",
+  "incorporation_complete": false,
+  "components": [
+    {
+      "id": "matplotlib-linux-original-wheel-notices",
+      "artifact_ids": ["matplotlib-linux"],
+      "material_ids": ["matplotlib-linux--matplotlib-3.10.8.dist-info--LICENSE", "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU", "matplotlib-linux--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX"],
+      "evidence_locators": ["provenance/license_audit/20261019/incorporation/matplotlib.json:profiles[linux-aarch64-cp313].all_named_wheel_notices"],
+      "applicability": "Unchanged notice files actually present in this exact Linux wheel, including the aggregate project/font/data material. Supplemental notices do not replace them.",
+      "open_actions": ["Confirm accompanying-material placement under the final delivery contract; existing notice presence is not an exhaustive obligation determination."]
+    },
+    {
+      "id": "matplotlib-macos-original-wheel-notices",
+      "artifact_ids": ["matplotlib-macos"],
+      "material_ids": ["matplotlib-macos--matplotlib-3.10.8.dist-info--LICENSE", "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_DEJAVU", "matplotlib-macos--matplotlib--mpl-data--fonts--ttf--LICENSE_STIX"],
+      "evidence_locators": ["provenance/license_audit/20261019/incorporation/matplotlib.json:profiles[macos-arm64-cp313].all_named_wheel_notices"],
+      "applicability": "Unchanged notice files actually present in this exact macOS wheel; equal bytes in a Linux wheel do not erase the separate artifact binding.",
+      "open_actions": ["Confirm accompanying-material placement under the final delivery contract; preserve all existing font and data notices."]
+    },
+    {
+      "id": "duckdb-linux-original-wheel-notices",
+      "artifact_ids": ["duckdb-linux"],
+      "material_ids": ["duckdb-linux--duckdb-1.4.3.dist-info--licenses--LICENSE", "duckdb-linux--duckdb--experimental--spark--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/incorporation/duckdb.json:profiles[linux-aarch64-cp313].all_named_wheel_notices"],
+      "applicability": "Unchanged DuckDB and Spark-compatibility notice files present in the exact Linux wheel. Presence of the Python compatibility layer does not imply shipping a separate Spark runtime.",
+      "open_actions": ["Keep these original materials in addition to the proposed nested-source supplement; determine delivery applicability."]
+    },
+    {
+      "id": "duckdb-macos-original-wheel-notices",
+      "artifact_ids": ["duckdb-macos"],
+      "material_ids": ["duckdb-macos--duckdb-1.4.3.dist-info--licenses--LICENSE", "duckdb-macos--duckdb--experimental--spark--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/incorporation/duckdb.json:profiles[macos-arm64-cp313].all_named_wheel_notices"],
+      "applicability": "Unchanged notice files present in the exact macOS wheel. Linux-only jemalloc applicability is handled separately and is not inferred here.",
+      "open_actions": ["Keep these original materials in addition to the proposed nested-source supplement; determine delivery applicability."]
+    },
+    {
+      "id": "matplotlib-source-grant",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["matplotlib-source--LICENSE--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E1]", "provenance/license_audit/20261019/notice-review/technical-obligation-inventory.md:Matplotlib core"],
+      "applicability": "Source project's full grant supplements the original wheel aggregation. No MGA changes to either retained wheel are made by this collection.",
+      "open_actions": ["If altered artifacts are distributed, identify applicable modifications and provide the required change summary; approve actual delivery placement."]
+    },
+    {
+      "id": "agg-2.4-permissive-source",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["matplotlib-source--extern--agg24-svn--src--copying", "matplotlib-source--extern--agg24-svn--include--agg_basics.h"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E2,E3]", "provenance/license_audit/20261019/incorporation/matplotlib.json:components[vendored AGG 2.4]"],
+      "applicability": "The retained AGG 2.4 permission/copyright text and complete header source reference are preserved. Later GPL AGG versions do not determine this source's grant; exact final linker selection remains incomplete.",
+      "open_actions": ["Retain the complete source grant and disclaimer in the approved accompanying materials; keep version-specific attribution."]
+    },
+    {
+      "id": "freetype-2.6.1-unelected-alternatives",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["freetype-source--docs--LICENSE.TXT", "freetype-source--docs--FTL.TXT", "freetype-source--docs--GPLv2.TXT"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E4,E5]", "provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.freetype"],
+      "applicability": "FreeType 2.6.1 offers FTL OR GPL-2.0-or-later, subject to separately licensed files. Both texts and the version-specific choice notice are retained without electing a route. The older ledger's selected_route records an audit proposal only.",
+      "open_actions": ["Reviewer must elect the applicable route and evaluate file exceptions; retaining both texts does not settle the choice.", "If the FTL route is selected, approve the actual version-specific acknowledgment and its placement in distribution documentation."]
+    },
+    {
+      "id": "freetype-bdf-pcf-gzip-exceptions",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["freetype-source--src--bdf--README", "freetype-source--src--pcf--README", "freetype-source--src--gzip--zlib.h"],
+      "evidence_locators": ["freetype-2.6.1/docs/LICENSE.TXT", "provenance/license_audit/20261019/incorporation/matplotlib.json:components[FreeType 2.6.1]"],
+      "applicability": "The FreeType version's overview identifies distinct BDF/PCF and gzip grants. Complete referenced files are preserved, including attribution and disclaimer text. Top-level FTL/GPL alternatives do not replace these source-specific conditions.",
+      "open_actions": ["Confirm the complete applicable file-exception scope against the chosen build and delivery contract; source recipe inclusion is not proof that every section survived linking."]
+    },
+    {
+      "id": "freetype-md5-source-reference",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["freetype-source--src--base--md5.c", "freetype-source--src--base--md5.h"],
+      "evidence_locators": ["freetype-2.6.1/docs/LICENSE.TXT:MD5 debugging-only description"],
+      "applicability": "Conservative source-reference retention for the overview's MD5 exception. The overview describes debugging/development use; this is not a claim that the release wheels incorporate the MD5 implementation.",
+      "open_actions": ["Record any confirmed release-build exclusion or inclusion before treating this source-reference material as an applicable binary obligation."]
+    },
+    {
+      "id": "freetype-upstream-overlay-reference",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["matplotlib-source--subprojects--freetype-2.6.1.wrap", "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--LICENSE.build", "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--builds--unix--ftconfig.h.in", "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--include--freetype--config--ftoption.h.in", "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--meson.build", "matplotlib-source--subprojects--packagefiles--freetype-2.6.1-meson--src--gzip--zconf.h"],
+      "evidence_locators": ["provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.freetype.patches"],
+      "applicability": "Exact Matplotlib release overlay and source-selection references, including their existing notices. These are upstream packaging/configuration materials, not an invented MGA patch record or recovered generated configuration.",
+      "open_actions": ["Determine which overlay differences require modification documentation under the selected grant; approve responsible-party/date/reason statements from actual records rather than inferring them."]
+    },
+    {
+      "id": "qhull-8.0.2-source-and-overlay",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["qhull-source--COPYING.txt", "matplotlib-source--subprojects--qhull.wrap", "matplotlib-source--subprojects--packagefiles--qhull-8.0.2--meson.build"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E6]", "provenance/license_audit/20261019/incorporation/matplotlib.json:native_source_archives.qhull"],
+      "applicability": "Complete Qhull notice and exact Matplotlib overlay/source reference. The existing wheel's Qhull marker is preserved separately and is not a replacement for the full conditions.",
+      "open_actions": ["Review original-source availability wording and whether the overlay changes Qhull itself; approve any required modification identification by responsible party, date and reason."]
+    },
+    {
+      "id": "tcl-tk-copied-header",
+      "artifact_ids": ["matplotlib-linux", "matplotlib-macos"],
+      "material_ids": ["matplotlib-source--src--_tkmini.h--lines-1-58"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E7]", "provenance/license_audit/20261019/incorporation/matplotlib.json:components[Tcl/Tk header excerpts]"],
+      "applicability": "Complete copied header notice, including disclaimers, retained as an exact line excerpt. Runtime Tcl/Tk acquisition is a separate boundary; dynamic lookup does not imply runtime redistribution.",
+      "open_actions": ["Include the copied notice verbatim where required by the selected distribution contract; identify any modifications separately."]
+    },
+    {
+      "id": "libpg-query-wrapper",
+      "artifact_ids": ["duckdb-linux", "duckdb-macos"],
+      "material_ids": ["duckdb-source--external--duckdb--third_party--libpg_query--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E8]"],
+      "applicability": "Full BSD-3-Clause wrapper notice. It does not replace PostgreSQL-origin terms or the generated Bison skeleton's grant and exception.",
+      "open_actions": ["Approve the accompanying documentation/materials placement; preserve copyright, conditions and disclaimer without implying endorsement."]
+    },
+    {
+      "id": "postgresql-origin-parser-grant",
+      "artifact_ids": ["duckdb-linux", "duckdb-macos"],
+      "material_ids": ["postgresql-10.5-copyright"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/postgresql-origin-resolution.json", "provenance/license_audit/20261019/notice-review/postgresql-origin-recovery.md"],
+      "applicability": "The separately recovered PostgreSQL 10.5 COPYRIGHT matches the documented import-source family. This notice retains that bounded attribution; later imports and exact final compiled selection remain unresolved.",
+      "open_actions": ["Review later PostgreSQL-origin changes and applicable accompanying materials; do not treat the wrapper's BSD notice as the complete upstream grant."]
+    },
+    {
+      "id": "bison-generated-parser-exception",
+      "artifact_ids": ["duckdb-linux", "duckdb-macos"],
+      "material_ids": ["duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34", "freetype-source--docs--GPLv2.TXT"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E9]", "provenance/license_audit/20261019/incorporation/duckdb.json:bison_exception"],
+      "applicability": "Exact Bison 2.3 skeleton header retains GPL-2.0-or-later WITH Bison-exception-2.2. The full GNU GPLv2 text is retained from the bound FreeType archive as a common licence-text source, not as evidence that the Bison code came from FreeType. No alternative is elected and no exception is extended to unrelated components.",
+      "open_actions": ["Reviewer must confirm the special exception's applicability to the actual larger work and delivery form; distinguish larger-work use from a parser-generator distribution and preserve the exception with the original grant."]
+    },
+    {
+      "id": "jemalloc-linux-only",
+      "artifact_ids": ["duckdb-linux"],
+      "material_ids": ["duckdb-source--external--duckdb--extension--jemalloc--jemalloc--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E10]", "provenance/license_audit/20261019/incorporation/duckdb.json:selection"],
+      "applicability": "Linux recipe and symbol evidence support this component. The macOS release recipe excludes jemalloc; this mapping intentionally does not assign the Linux inclusion finding to the macOS artifact. File-specific exceptions remain authoritative.",
+      "open_actions": ["Review applicable source-specific exceptions and reproduce required conditions/disclaimer in accompanying materials for the actual Linux delivery route."]
+    },
+    {
+      "id": "icu-complete-combined-notice",
+      "artifact_ids": ["duckdb-linux", "duckdb-macos"],
+      "material_ids": ["duckdb-source--external--duckdb--extension--icu--third_party--icu--LICENSE"],
+      "evidence_locators": ["provenance/license_audit/20261019/notice-review/evidence-bindings.json:members[E11]", "provenance/license_audit/20261019/notice-review/technical-obligation-inventory.md:ICU and nested data/software"],
+      "applicability": "Entire combined ICU notice retained conservatively, including earlier ICU, dictionary, IPADIC/ICOT, timezone and double-conversion material. Notice retention does not establish that every named nested component was incorporated or elect any grant.",
+      "open_actions": ["Determine the actual included subset, any nested terms requiring separate disposition, and sufficiency/placement of the full combined notice for the final delivery contract."]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+gap_id: gap:missing_operator_attribution
+gap_type: MISSING_OPERATOR
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+description: 'RESOLVED 2026-11-29 (#1832): the owner, an author, signed off that Saad Naseem
+  (LBNL), recorded as agent:expert_naseem, is the bench operator of Rounds 1 and 2, and the
+  same day of Round 3. See the remediation for what changed. The original finding follows.
+  Wet-lab operator identity is not recorded in repository artifacts, so agent:wet_lab_operator
+  remains a role placeholder. Project correspondence establishes Saad Naseem (LBNL) as the
+  operator for both rounds — he reports completing the DBTL cycle and running the arsenazo
+  assays including the paired abiotic controls — but attribution from email has not been
+  promoted into the record without author sign-off.'
+consequence: 'Before 2026-11-29, responsibility for the bench steps was attributed to a role,
+  not to a named person. Since then it is attributed to the named operator.'
+remediation: 'Resolved 2026-11-29 (#1832), with the owner''s sign-off: the role placeholder
+  agent:wet_lab_operator was merged into agent:expert_naseem. That agent is one of the common
+  agents of every manifest and carries the ORCID that CITATION.cff gives for the same
+  person. Every activity of Rounds 1, 2 and 3 that cited the placeholder, act:r2_art_590_run
+  among them, cites agent:expert_naseem instead, and so do the operator parameters of the
+  wet-lab steps. tests/test_provenance_operator_1832.py checks that no agent or activity
+  cites the placeholder, that the ORCID equals the one in CITATION.cff, and that each of
+  those activities cites the named agent. The deposit candidate mga-deposit-2026-11-26 keeps
+  the placeholder in its manifest copies; the next dated candidate carries the named agent.'

@@ -1,0 +1,760 @@
+{
+  "agg_static_source_files": [
+    {
+      "bytes": 8653,
+      "path": "extern/agg24-svn/src/agg_bezier_arc.cpp",
+      "sha256": "3e1da242cbad468bfdcfe6b1e21f78b0674ae3b0508114ca69836af6973d1be8"
+    },
+    {
+      "bytes": 19609,
+      "path": "extern/agg24-svn/src/agg_curves.cpp",
+      "sha256": "e5fb497af60da455b513fc9af40fc1b4413a0210d36236ddcf68107f1185f4c2"
+    },
+    {
+      "bytes": 3568,
+      "path": "extern/agg24-svn/src/agg_image_filters.cpp",
+      "sha256": "1897b57c3069ea393e79966487312e676f8eba7d35da46d203327a7bf62dcf6d"
+    },
+    {
+      "bytes": 6202,
+      "path": "extern/agg24-svn/src/agg_trans_affine.cpp",
+      "sha256": "2825514a0d399719bdfde9012676caf86e5c0b2c8910a03590f89e74fc06ca64"
+    },
+    {
+      "bytes": 5120,
+      "path": "extern/agg24-svn/src/agg_vcgen_contour.cpp",
+      "sha256": "1df6e2ffdf965d1c195249c3ecad22394feaf6684d539ceeb576cb549f975338"
+    },
+    {
+      "bytes": 7073,
+      "path": "extern/agg24-svn/src/agg_vcgen_dash.cpp",
+      "sha256": "f266ed30d69e62ef1be937378f9784daaf63fa3170119298e495315a77bd9cb8"
+    },
+    {
+      "bytes": 6961,
+      "path": "extern/agg24-svn/src/agg_vcgen_stroke.cpp",
+      "sha256": "00c41d524a4c280f1da61c6a696a33ef65e3039a6f0d3960615594bd75edee6e"
+    },
+    {
+      "bytes": 1949,
+      "path": "extern/agg24-svn/src/agg_vpgen_segmentator.cpp",
+      "sha256": "f93a9a713e5148b3b4ca4fdf9027e2e14d71fd233406029872a94322dd2bae40"
+    }
+  ],
+  "components": [
+    {
+      "component": "Matplotlib",
+      "evidence": [
+        "LICENSE/LICENSE"
+      ],
+      "license": "LicenseRef-Matplotlib (PSF-derived)",
+      "obligation": "retain copyright, license and warranty terms; document modifications"
+    },
+    {
+      "binding": "release unconditionally compiles its patched AGG static library; this is the permissively licensed 2.4 source, not a later GPL AGG release",
+      "component": "vendored AGG 2.4",
+      "evidence": [
+        "extern/agg24-svn/meson.build",
+        "extern/agg24-svn/include/agg_basics.h"
+      ],
+      "license": "LicenseRef-AGG-2.4-Permissive",
+      "obligation": "retain the source copyright/permission notice in all copies"
+    },
+    {
+      "binding": "hashed source plus Matplotlib patches build static FreeType by default; its gzip code includes internal zlib sources; no system library inference from version alone",
+      "component": "FreeType 2.6.1",
+      "evidence": [
+        "subprojects/freetype-2.6.1.wrap",
+        "subprojects/packagefiles/freetype-2.6.1-meson/meson.build"
+      ],
+      "license": "(FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND MIT AND MIT-Modern-Variant AND Zlib",
+      "obligation": "include FreeType acknowledgement, preserve FTL and individual notices",
+      "selected_route": "FTL plus the indicated source-specific permissive terms"
+    },
+    {
+      "binding": "hashed source; explicit 17-file reentrant qhull static target linked into _qhull",
+      "component": "Qhull 8.0.2",
+      "evidence": [
+        "subprojects/qhull.wrap",
+        "subprojects/packagefiles/qhull-8.0.2/meson.build"
+      ],
+      "license": "Qhull",
+      "obligation": "retain copyright/permission/disclaimer and identify source modifications"
+    },
+    {
+      "binding": "build requirement >=2.13.2 excluding2.13.3; binary ABI marker corroborates compilation but does not identify exact patch version",
+      "component": "pybind11 headers",
+      "evidence": [
+        "pyproject.toml",
+        "meson.build",
+        "src/meson.build"
+      ],
+      "license": "BSD-3-Clause",
+      "obligation": "retain pybind11 copyright, conditions and disclaimer; establish exact build header revision"
+    },
+    {
+      "binding": "_tkagg builds copied header declarations and looks up Tcl/Tk dynamically; external Tcl/Tk runtime remains a separate boundary",
+      "component": "Tcl/Tk header excerpts",
+      "evidence": [
+        "src/_tkmini.h",
+        "src/_tkagg.cpp",
+        "src/meson.build"
+      ],
+      "license": "TCL",
+      "obligation": "retain full Tcl/Tk notice verbatim"
+    },
+    {
+      "binding": "data assets are additional distribution obligations, not statically linked executable code",
+      "component": "fonts and non-native assets",
+      "evidence": [
+        "LICENSE/LICENSE",
+        "LICENSE/LICENSE_AMSFONTS",
+        "LICENSE/LICENSE_BAKOMA",
+        "LICENSE/LICENSE_CARLOGO",
+        "LICENSE/LICENSE_COLORBREWER",
+        "LICENSE/LICENSE_COURIERTEN",
+        "LICENSE/LICENSE_JSXTOOLS_RESIZE_OBSERVER",
+        "LICENSE/LICENSE_QT4_EDITOR",
+        "LICENSE/LICENSE_SOLARIZED",
+        "LICENSE/LICENSE_STIX",
+        "LICENSE/LICENSE_YORICK"
+      ],
+      "license": "source-specific font/data licenses",
+      "obligation": "preserve every wheel/source license entry, including STIX, DejaVu, BaKoMa and other shipped font notices"
+    }
+  ],
+  "date": "2026-10-19",
+  "generator_sha256": "d34a7a9ef6991825382df66306af4e16eea2d9de33fb8612b68c7e57df15e275",
+  "inputs": [
+    {
+      "path": "tmp/incorporation-cpp/matplotlib-v1/receipt.json",
+      "sha256": "5e606f0045b942fe57c5459f6c1ed9621574c21cd1f6685e9292dbd439795b14"
+    },
+    {
+      "path": "provenance/license_alternatives/20261015-upstream-review/sources/matplotlib.json",
+      "sha256": "6ee3960cb828996bbc2fb449db714ccb19978c9858dc60df33dfe84f356965e7"
+    }
+  ],
+  "issue": 1457,
+  "legal_clearance_asserted": false,
+  "method": "verify archive, receipt and every inspected native hash; read source files and ELF/Mach-O symbol tables without candidate imports/execution; positive symbols corroborate incorporation, missing symbols never establish absence",
+  "native_inventory_verifier_sha256": "823c76ab4d6ea269b72a9d50832a24efd4693b3a8b91aa844dd203c74d970570",
+  "native_source_archives": {
+    "freetype": {
+      "filename": "freetype-2.6.1.tar.gz",
+      "inventory_sha256": "8177a41f261139d494a10d2ce9a14a09362d25c92d9efec416d4257e8661ba45",
+      "notices": [
+        {
+          "bytes": 6741,
+          "path": "docs/FTL.TXT",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "bytes": 1611,
+          "path": "docs/LICENSE.TXT",
+          "sha256": "f6333b3a9106f10190e96d9f994f934deb7a5632851a1aaf846b94651a80f4da"
+        }
+      ],
+      "patches": [
+        {
+          "bytes": 1070,
+          "path": "subprojects/packagefiles/freetype-2.6.1-meson/LICENSE.build",
+          "sha256": "cb3101cb814ef48ae95cdbdb74ef44a335484f4e190837fc8df38e3c3c1f9361"
+        },
+        {
+          "bytes": 19537,
+          "path": "subprojects/packagefiles/freetype-2.6.1-meson/builds/unix/ftconfig.h.in",
+          "sha256": "7d41e983f240e683a4863f0209c2cb01dca4a045fb42d3b26c6900f0a51ecfc4"
+        },
+        {
+          "bytes": 55591,
+          "path": "subprojects/packagefiles/freetype-2.6.1-meson/include/freetype/config/ftoption.h.in",
+          "sha256": "333ecde836cf7f1b1ec9957b19de8c4ab57f1ebff6da37ab168795f30de536ca"
+        },
+        {
+          "bytes": 4994,
+          "path": "subprojects/packagefiles/freetype-2.6.1-meson/meson.build",
+          "sha256": "3d07aeb40642e9e3945d646a7dc4db9a435c5bc34401068d20a8a69a611857ed"
+        },
+        {
+          "bytes": 8077,
+          "path": "subprojects/packagefiles/freetype-2.6.1-meson/src/gzip/zconf.h",
+          "sha256": "f6df44fcba16712efb5c9bc5bc9dcf2b10430e5e0f76025d9376deb40366dfcb"
+        }
+      ],
+      "sha256": "0a3c7dfbda6da1e8fce29232e8e96d987ababbbf71ebc8c75659e4132c367014",
+      "source_file_count": 757,
+      "status": "verified archive digest equals hash enforced by retained release Meson wrap",
+      "url": "https://download.savannah.gnu.org/releases/freetype/freetype-old/freetype-2.6.1.tar.gz",
+      "wrap": {
+        "bytes": 423,
+        "path": "subprojects/freetype-2.6.1.wrap",
+        "sha256": "5524fafeba28336e31fd34a21a0c01463b88fffa7d68fd4c14ab2a75a4f758ac"
+      }
+    },
+    "qhull": {
+      "filename": "qhull-8.0.2.tgz",
+      "inventory_sha256": "b41a25c610e136a743c6aaba2032bf78dc3b104123801952c53eb85e5fb7ead0",
+      "notices": [
+        {
+          "bytes": 1720,
+          "path": "COPYING.txt",
+          "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+        }
+      ],
+      "patches": [
+        {
+          "bytes": 919,
+          "path": "subprojects/packagefiles/qhull-8.0.2/meson.build",
+          "sha256": "f775a97bfa6cba8a7c7666da14d22c842d936f076f084485ff7fdc4aac627406"
+        }
+      ],
+      "sha256": "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b",
+      "source_file_count": 319,
+      "status": "verified archive digest equals hash enforced by retained release Meson wrap",
+      "url": "https://github.com/qhull/qhull/archive/v8.0.2/qhull-8.0.2.tar.gz",
+      "wrap": {
+        "bytes": 368,
+        "path": "subprojects/qhull.wrap",
+        "sha256": "07db19912ca52af938ac3026e7fbbfa32de1053a5a246aa1056b0e1d607bf2cf"
+      }
+    }
+  },
+  "package": "matplotlib",
+  "profiles": [
+    {
+      "all_named_wheel_notices": [
+        {
+          "bytes": 4816,
+          "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+        },
+        {
+          "bytes": 5476,
+          "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+          "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+        },
+        {
+          "bytes": 40129,
+          "path": "matplotlib-3.10.8.dist-info/LICENSE",
+          "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18"
+        }
+      ],
+      "native_members": [
+        {
+          "defined_symbol_count": 860,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/_c_internal_utils.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "0a56f786a088f65fcd409fa0a815c71305a86a811337a4eef4d1e31769ba8235",
+          "string_marker_counts": {
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 1033,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 40,
+              "examples": [
+                "_Z8resampleIN3agg6gray16EEvPKviiPviiR17resample_params_t",
+                "_Z8resampleIN3agg6gray32EEvPKviiPviiR17resample_params_t",
+                "_Z8resampleIN3agg6gray64EEvPKviiPviiR17resample_params_t",
+                "_Z8resampleIN3agg6gray8TINS0_6linearEEEEvPKviiPviiR17resample_params_t",
+                "_Z8resampleIN3agg6rgba16EEvPKviiPviiR17resample_params_t"
+              ]
+            }
+          },
+          "member": "matplotlib/_image.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "d621209e0bd088d6a84aef81827d2c22d4a325f7910725166247768165792509",
+          "string_marker_counts": {
+            "3agg": 40,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 1069,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 140,
+              "examples": [
+                "_Z12cleanup_pathIN3mpl12PathIteratorEEvRT_RN3agg12trans_affineEbbRKNS4_9rect_baseIdEE11e_snap_modedbb12SketchParamsRSt6vectorIdSaIdEERSD_IhSaIhEE.constprop.0",
+                "_Z12path_in_pathIN3mpl12PathIteratorES1_EbRT_RN3agg12trans_affineERT0_S6_",
+                "_Z13point_in_pathIN3mpl12PathIteratorEEbdddRT_RN3agg12trans_affineE",
+                "_Z17clip_path_to_rectIN3mpl12PathIteratorEEvRT_RN3agg9rect_baseIdEEbRSt6vectorIS8_I2XYSaIS9_EESaISB_EE.constprop.0",
+                "_Z17convert_to_stringIN3mpl12PathIteratorEEbRT_RN3agg12trans_affineERNS4_9rect_baseIdEEb12SketchParamsiPPcbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.constprop.0"
+              ]
+            }
+          },
+          "member": "matplotlib/_path.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "2567e4f1b14140dccd8b3340dc6848bc8c3aa4e1e0ccfdc34b3d7312202f8e70",
+          "string_marker_counts": {
+            "3agg": 164,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 1031,
+          "defined_symbol_markers": {
+            "qh_new_qhull": {
+              "count": 1,
+              "examples": [
+                "qh_new_qhull.constprop.0"
+              ]
+            }
+          },
+          "member": "matplotlib/_qhull.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "9f1d99ad42aac7941f5ab40fd86148f91781443be5b1235dc810a594fac87be8",
+          "string_marker_counts": {
+            "2020.2": 1,
+            "pybind11_internals": 1,
+            "qh_new_qhull": 4
+          }
+        },
+        {
+          "defined_symbol_count": 1008,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/_tri.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "fad669525876f0827b547634de6ccdd27e65f92609b3118d24d6710b84702a49",
+          "string_marker_counts": {
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 2412,
+          "defined_symbol_markers": {
+            "FT_Init_FreeType": {
+              "count": 1,
+              "examples": [
+                "FT_Init_FreeType.constprop.0"
+              ]
+            },
+            "inflate": {
+              "count": 5,
+              "examples": [
+                "inflate.lto_priv.0",
+                "inflateEnd.lto_priv.0",
+                "inflate_flush",
+                "inflate_mask",
+                "inflate_trees_bits"
+              ]
+            }
+          },
+          "member": "matplotlib/ft2font.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "e5986b684b6a62c9697b563d923b07e26b0c4fe64406b5be77c70b5f8494cb73",
+          "string_marker_counts": {
+            "FT_Init_FreeType": 1,
+            "inflate": 5,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 1180,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 144,
+              "examples": [
+                "_ZGVN3agg14sRGB_conv_baseIfE3lutE",
+                "_ZGVN3agg14sRGB_conv_baseItE3lutE",
+                "_ZL23PyRendererAgg_draw_pathP11RendererAggR5GCAggN3mpl12PathIteratorEN3agg12trans_affineEN8pybind116objectE.lto_priv.0",
+                "_ZL26PyRendererAgg_draw_markersP11RendererAggR5GCAggN3mpl12PathIteratorEN3agg12trans_affineES4_S6_N8pybind116objectE.lto_priv.0",
+                "_ZL28PyRendererAgg_draw_quad_meshP11RendererAggR5GCAggN3agg12trans_affineEjjN8pybind117array_tIdLi17EEENS6_IdLi16EEES4_S8_bS8_"
+              ]
+            }
+          },
+          "member": "matplotlib/backends/_backend_agg.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "c13574a287883dec8f67cf76c59e10e6572b5710f39840861fd4399b89d04921",
+          "string_marker_counts": {
+            "3agg": 154,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 871,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/backends/_tkagg.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "1405bf3954ec05a77d5711780c789c0c7b6c1b7e46ed9f24d846e69e39ef063b",
+          "string_marker_counts": {
+            "Tk_PhotoPutBlock": 2,
+            "pybind11_internals": 1
+          }
+        }
+      ],
+      "notice_marker_coverage": {
+        "limit": "Positive hits are locators only. Negative hits indicate missing exact source-notice markers within this wheel, not absence of differently worded/external notices or a legal conclusion.",
+        "markers": {
+          "agg-permission": [],
+          "freetype-ftl": [],
+          "matplotlib-license": [
+            "matplotlib-3.10.8.dist-info/LICENSE",
+            "matplotlib-3.10.8.dist-info/METADATA"
+          ],
+          "pybind11-name": [
+            "matplotlib/_c_internal_utils.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/_image.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/_path.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/_qhull.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/_tri.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/ft2font.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/backends/_backend_agg.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib/backends/_tkagg.cpython-313-aarch64-linux-gnu.so",
+            "matplotlib-3.10.8.dist-info/METADATA"
+          ],
+          "qhull-notice": [
+            "matplotlib-3.10.8.dist-info/LICENSE",
+            "matplotlib-3.10.8.dist-info/METADATA"
+          ],
+          "tcl-header-notice": []
+        },
+        "member_count": 594,
+        "scope": "all bytes of every non-directory wheel member; ignored files and filename conventions do not limit this search"
+      },
+      "profile": "linux-aarch64-cp313",
+      "wheel": "matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel_sha256": "646d95230efb9ca614a7a594d4fcacde0ac61d25e37dd51710b36477594963ce",
+      "wheel_url": "https://files.pythonhosted.org/packages/01/be/cd478f4b66f48256f42927d0acbcd63a26a893136456cd079c0cc24fbabf/matplotlib-3.10.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    {
+      "all_named_wheel_notices": [
+        {
+          "bytes": 40129,
+          "path": "matplotlib-3.10.8.dist-info/LICENSE",
+          "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18"
+        },
+        {
+          "bytes": 5476,
+          "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+          "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+        },
+        {
+          "bytes": 4816,
+          "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+        }
+      ],
+      "native_members": [
+        {
+          "defined_symbol_count": 606,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 33,
+              "examples": [
+                "__Z8resampleIN3agg6gray16EEvPKviiPviiR17resample_params_t",
+                "__Z8resampleIN3agg6gray32EEvPKviiPviiR17resample_params_t",
+                "__Z8resampleIN3agg6gray64EEvPKviiPviiR17resample_params_t",
+                "__Z8resampleIN3agg6gray8TINS0_6linearEEEEvPKviiPviiR17resample_params_t",
+                "__Z8resampleIN3agg6rgba16EEvPKviiPviiR17resample_params_t"
+              ]
+            }
+          },
+          "member": "matplotlib/_image.cpython-313-darwin.so",
+          "sha256": "b58d9f9cd8fcc341f0b5f1da632bd86433d15f75d04adbdca884ffd93fca7a0a",
+          "string_marker_counts": {
+            "3agg": 33,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 595,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/_tri.cpython-313-darwin.so",
+          "sha256": "ed7642ab22b0af2377d86975813dc01afc7806070bb4a241049115b77c228985",
+          "string_marker_counts": {
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 542,
+          "defined_symbol_markers": {
+            "qh_new_qhull": {
+              "count": 1,
+              "examples": [
+                "_qh_new_qhull"
+              ]
+            }
+          },
+          "member": "matplotlib/_qhull.cpython-313-darwin.so",
+          "sha256": "88fbd3c141d3d49be91c2d5829c97cdd07b1f1338c0708fce965f098d2806cd4",
+          "string_marker_counts": {
+            "2020.2": 1,
+            "pybind11_internals": 1,
+            "qh_new_qhull": 4
+          }
+        },
+        {
+          "defined_symbol_count": 695,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 155,
+              "examples": [
+                "__Z12path_in_pathIN3mpl12PathIteratorES1_EbRT_RN3agg12trans_affineERT0_S6_",
+                "__Z13point_in_pathIN3mpl12PathIteratorEEbdddRT_RN3agg12trans_affineE",
+                "__Z19update_path_extentsIN3mpl12PathIteratorEEvRT_RN3agg12trans_affineER13extent_limits",
+                "__ZGVN3agg14sRGB_conv_baseIfE3lutE",
+                "__ZGVN3agg14sRGB_conv_baseItE3lutE"
+              ]
+            }
+          },
+          "member": "matplotlib/_path.cpython-313-darwin.so",
+          "sha256": "598a81155f2c6594656097c6ee39ca250068b983d8f3df7dbb0b92c369770a7b",
+          "string_marker_counts": {
+            "3agg": 179,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 2153,
+          "defined_symbol_markers": {
+            "inflate": {
+              "count": 5,
+              "examples": [
+                "_inflate",
+                "_inflateEnd",
+                "_inflateInit2_",
+                "_inflate_flush",
+                "_inflate_mask"
+              ]
+            }
+          },
+          "member": "matplotlib/ft2font.cpython-313-darwin.so",
+          "sha256": "136f2a1f8e475bb203d9b59604061dd0c07862dcdbf68c248de6b2cf58772c11",
+          "string_marker_counts": {
+            "inflate": 5,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 336,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/_c_internal_utils.cpython-313-darwin.so",
+          "sha256": "0f2a229dca2f7c039141bd03ea88c45e6ee564c6afc2c46a523e10f4df2f09ab",
+          "string_marker_counts": {
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 372,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/backends/_tkagg.cpython-313-darwin.so",
+          "sha256": "0cda83069efbbe7549e600e33c4e85e02318fff50fbf88b8a06f1512d8cfad53",
+          "string_marker_counts": {
+            "Tk_PhotoPutBlock": 2,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 886,
+          "defined_symbol_markers": {
+            "3agg": {
+              "count": 150,
+              "examples": [
+                "__ZGVN3agg14sRGB_conv_baseIfE3lutE",
+                "__ZGVN3agg14sRGB_conv_baseItE3lutE",
+                "__ZL23PyRendererAgg_draw_pathP11RendererAggR5GCAggN3mpl12PathIteratorEN3agg12trans_affineEN8pybind116objectE",
+                "__ZL26PyRendererAgg_draw_markersP11RendererAggR5GCAggN3mpl12PathIteratorEN3agg12trans_affineES4_S6_N8pybind116objectE",
+                "__ZL28PyRendererAgg_draw_quad_meshP11RendererAggR5GCAggN3agg12trans_affineEjjN8pybind117array_tIdLi17EEENS6_IdLi16EEES4_S8_bS8_"
+              ]
+            }
+          },
+          "member": "matplotlib/backends/_backend_agg.cpython-313-darwin.so",
+          "sha256": "80c94fbbfbd2f58e63de9f1515e80ece7961a92ae3edb8345266dba5b017314f",
+          "string_marker_counts": {
+            "3agg": 160,
+            "pybind11_internals": 1
+          }
+        },
+        {
+          "defined_symbol_count": 317,
+          "defined_symbol_markers": {},
+          "member": "matplotlib/backends/_macosx.cpython-313-darwin.so",
+          "sha256": "e5701f39a0d958034b664d1749b0d5c3102b87a4793a8cb25e30f488d4b7f2ef",
+          "string_marker_counts": {}
+        }
+      ],
+      "notice_marker_coverage": {
+        "limit": "Positive hits are locators only. Negative hits indicate missing exact source-notice markers within this wheel, not absence of differently worded/external notices or a legal conclusion.",
+        "markers": {
+          "agg-permission": [],
+          "freetype-ftl": [],
+          "matplotlib-license": [
+            "matplotlib-3.10.8.dist-info/LICENSE",
+            "matplotlib-3.10.8.dist-info/METADATA"
+          ],
+          "pybind11-name": [
+            "matplotlib-3.10.8.dist-info/METADATA",
+            "matplotlib/_image.cpython-313-darwin.so",
+            "matplotlib/_tri.cpython-313-darwin.so",
+            "matplotlib/_qhull.cpython-313-darwin.so",
+            "matplotlib/_path.cpython-313-darwin.so",
+            "matplotlib/ft2font.cpython-313-darwin.so",
+            "matplotlib/_c_internal_utils.cpython-313-darwin.so",
+            "matplotlib/backends/_tkagg.cpython-313-darwin.so",
+            "matplotlib/backends/_backend_agg.cpython-313-darwin.so"
+          ],
+          "qhull-notice": [
+            "matplotlib-3.10.8.dist-info/LICENSE",
+            "matplotlib-3.10.8.dist-info/METADATA"
+          ],
+          "tcl-header-notice": []
+        },
+        "member_count": 595,
+        "scope": "all bytes of every non-directory wheel member; ignored files and filename conventions do not limit this search"
+      },
+      "profile": "macos-arm64-cp313",
+      "wheel": "matplotlib-3.10.8-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel_sha256": "56271f3dac49a88d7fca5060f004d9d22b865f743a12a23b1e937a0be4818ee1",
+      "wheel_url": "https://files.pythonhosted.org/packages/8d/a0/2ba3473c1b66b9c74dc7107c67e9008cb1782edbe896d4c899d39ae9cf78/matplotlib-3.10.8-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  ],
+  "recipe_evidence": [
+    {
+      "bytes": 1392,
+      "path": "meson.build",
+      "sha256": "b033d06daddbc489740bb9fe00caa3d111404a31efc4732d1dcb86d4fa01da4f"
+    },
+    {
+      "bytes": 1560,
+      "path": "meson.options",
+      "sha256": "27dc22f6fe9583e52b5ee5aebe6bad785d154993308842d767f8e985fa9c534c"
+    },
+    {
+      "bytes": 4182,
+      "path": "src/meson.build",
+      "sha256": "2e073457ade7dd1c7a8cd43747332f2012cc2f5bdc67c7c8b23dce7cacac8c71"
+    },
+    {
+      "bytes": 1168,
+      "path": "extern/meson.build",
+      "sha256": "8b753381b97bf722371537118b6a207b9253b71005617dba18628e8494dccc13"
+    },
+    {
+      "bytes": 572,
+      "path": "extern/agg24-svn/meson.build",
+      "sha256": "ecb429166547f711f671eb3271b2278223b57cb866f799f1f8b1a8efd46cc914"
+    },
+    {
+      "bytes": 9828,
+      "path": "pyproject.toml",
+      "sha256": "2d2dfb07b8826fceb38575e2ba0451a8d9072111295184091bd5bebce5f758ae"
+    },
+    {
+      "bytes": 8567,
+      "path": ".github/workflows/cibuildwheel.yml",
+      "sha256": "8b1eecafcb66558bbef59f945bd183a688c5a233bd57c18bfe2565b4b379eb3d"
+    }
+  ],
+  "schema": "mga-incorporation-package-v1",
+  "scope": "both retained scientifically tested ARM64 candidate profiles",
+  "selection": [
+    "system-freetype=false and system-qhull=false are release defaults; retained wheel symbol/link evidence must be considered alongside these defaults",
+    "macOS adds _macosx with Cocoa framework headers; Linux does not build that target",
+    "AGG, FreeType and Qhull headers/static objects may survive only partially after optimization; no linker map was recovered"
+  ],
+  "source": {
+    "archive_sha256": "2299372c19d56bcd35cf05a2738308758d32b9eaed2371898d8f5bd33f084aa3",
+    "archive_url": "https://files.pythonhosted.org/packages/8a/76/d3c6e3a13fe484ebe7718d14e269c9569c4eb0020a968a327acb3b9a8fe6/matplotlib-3.10.8.tar.gz"
+  },
+  "source_inventory": {
+    "file_count": 4430,
+    "sha256": "f95ed17a8998dce85766edd2c9548300d8464c3dd9dd69d2ec8f45c40105f491"
+  },
+  "source_notices": [
+    {
+      "bytes": 4830,
+      "path": "LICENSE/LICENSE",
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    {
+      "bytes": 12675,
+      "path": "LICENSE/LICENSE_AMSFONTS",
+      "sha256": "155141d59877f338f6e1c0805de9b79964dce71fe5d2a56c44e38b2c0f7e35ee"
+    },
+    {
+      "bytes": 1440,
+      "path": "LICENSE/LICENSE_BAKOMA",
+      "sha256": "93adb2b53c02b7ce06b26bff41358c21248f42fed287b633ec4c31038377cdbb"
+    },
+    {
+      "bytes": 4455,
+      "path": "LICENSE/LICENSE_CARLOGO",
+      "sha256": "61902d5eef34dd24870b7287a96260d3328233b96f7202bf70ad6e2a0da2de3f"
+    },
+    {
+      "bytes": 695,
+      "path": "LICENSE/LICENSE_COLORBREWER",
+      "sha256": "01173653fe745ce2124ec156d78b460582d2a719d2d9212804267e95fd2c97e7"
+    },
+    {
+      "bytes": 802,
+      "path": "LICENSE/LICENSE_COURIERTEN",
+      "sha256": "ac81f717aaff9456b88010fc55382a8dff199e4c4bcc5d61e040c3f7063beb43"
+    },
+    {
+      "bytes": 6799,
+      "path": "LICENSE/LICENSE_JSXTOOLS_RESIZE_OBSERVER",
+      "sha256": "597756adcb51f243ef4fb386920377f61d012ace0904364e1a8ee9aaec6afc84"
+    },
+    {
+      "bytes": 1230,
+      "path": "LICENSE/LICENSE_QT4_EDITOR",
+      "sha256": "b2b50ca8b6172aca23095adf15db89d3727e9ef2d6ef0178e427234011bed3cd"
+    },
+    {
+      "bytes": 1121,
+      "path": "LICENSE/LICENSE_SOLARIZED",
+      "sha256": "12d5327fbc4df845a86883de99ed5fdf4198445d56dbacdf5fad8f0efdc97513"
+    },
+    {
+      "bytes": 5476,
+      "path": "LICENSE/LICENSE_STIX",
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    {
+      "bytes": 2313,
+      "path": "LICENSE/LICENSE_YORICK",
+      "sha256": "cab753d38c093651e8deb5abb684e3ed68020e0e418034f94d79e890dc7ae84d"
+    },
+    {
+      "bytes": 165,
+      "path": "doc/_static/fa/LICENSE",
+      "sha256": "4cc5fbbff99f642706ab61e85da0b81880dd1239f4d77e8f0a35cbf028a8cb2c"
+    },
+    {
+      "bytes": 3714,
+      "path": "doc/devel/license.rst",
+      "sha256": "4418ab1df329106263e10cf08fc4b93fbe469d3c7ed2d0155b390a67f81b3bab"
+    },
+    {
+      "bytes": 3522,
+      "path": "doc/project/license.rst",
+      "sha256": "12d6eab120faaeea334cbb3c3519912d7bd4180d4225b9b37c7dc80717a8e1d4"
+    },
+    {
+      "bytes": 443,
+      "path": "extern/agg24-svn/src/copying",
+      "sha256": "8142eedcb45844b6d082766cb02caef344ae444b806607d50d0f2bb8b5e8719c"
+    },
+    {
+      "bytes": 4816,
+      "path": "lib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    {
+      "bytes": 5476,
+      "path": "lib/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    {
+      "bytes": 1070,
+      "path": "subprojects/packagefiles/freetype-2.6.1-meson/LICENSE.build",
+      "sha256": "cb3101cb814ef48ae95cdbdb74ef44a335484f4e190837fc8df38e3c3c1f9361"
+    }
+  ],
+  "status": "source selection and notice mapping recovered; exact historical transitive build inputs remain incomplete",
+  "symbol_parser_sha256": "02a0a11ffa03457f01dd960497f78e1e596907b69e8f184f5670c8ffc35fccad",
+  "unresolved": [
+    "exact build-time pybind11 header version and complete transitive include list",
+    "original compiler/linker map and generated FreeType configuration",
+    "confirm full notice aggregation for statically incorporated dependencies; upstream generic wheel notice is not by itself source-license closure"
+  ],
+  "version": "3.10.8"
+}

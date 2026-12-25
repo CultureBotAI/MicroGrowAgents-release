@@ -1,0 +1,1890 @@
+id: https://w3id.org/microgrow/provenance-manifest
+name: provenance-manifest
+title: DBTL Provenance Manifest Schema
+description: >-
+  Standardized, PROV-O-aligned provenance manifest for a single round of a
+  Design–Build–Test–Learn (DBTL) media-optimisation campaign.
+
+  One manifest describes one round end-to-end: the recommendations that set the
+  design space, the statistical design that was generated from it, the wet-lab
+  execution and measurement that produced data, and the analyses and
+  interpretations that turned that data into claims and into the next round's
+  recommendations. Rounds are chained through `derived_from_manifests`, and a
+  `CampaignIndex` ties the round manifests into one campaign.
+
+  DESIGN GOAL — "reproducible up to but excluding nondeterministic steps".
+
+  Every `Activity` carries a required `determinism` class. Classes split into
+  two disjoint groups:
+
+    REPLAYABLE  — DETERMINISTIC, SEEDED_STOCHASTIC, TOLERANCE_REPRODUCIBLE
+    BOUNDARY    — NONDETERMINISTIC_COMPUTATIONAL, NONDETERMINISTIC_GENERATIVE,
+                  HUMAN_JUDGEMENT, PHYSICAL_EXECUTION
+
+  A REPLAYABLE activity must carry a `ReplaySpec`: an exact command, a pinned
+  `ExecutionEnvironment`, every random seed it consumed, and the checksums its
+  outputs are expected to reproduce. A BOUNDARY activity cannot be re-executed
+  to the same result — an LLM will not re-emit the same prose, a technician will
+  not re-pipette the same plate — so instead it must (a) carry a
+  `NondeterminismRecord` explaining what varies and how a third party can audit
+  the step *without* replaying it, and (b) FREEZE its outputs: every entity it
+  generates must have `frozen: true` and a `sha256`.
+
+  Freezing is what makes the guarantee precise. A frozen artifact is a pinned
+  input for everything downstream, so the deterministic closure — the set of
+  activities replayable from checksummed inputs alone — can be computed
+  mechanically and can span *across* nondeterministic steps rather than
+  terminating at them. `microgrowagents.provenance.manifest` computes that
+  closure, emits an ordered replay plan, and refuses manifests where a boundary
+  activity leaks an unfrozen output.
+
+  Unknowns are recorded as `ProvenanceGap` entries rather than omitted or
+  invented; a manifest with declared gaps is honest, a manifest with silent
+  holes is not.
+
+  Version 1.0.0 (2026-07-24): Initial schema. Covers DBTL rounds 1 and 2 of the
+  Methylorubrum extorquens AM1 dmxaF media-optimisation campaign.
+
+  Version 1.1.0 (2026-07-25): Added `InterpretiveClaim.expert_priors`. A claim can
+  rest on domain-expert judgement that predates and motivates the analysis
+  producing it — a distinct thing from the evidence that supports it. Without this
+  slot such priors were invisible, and a model-derived claim looked as though it
+  originated with the model.
+
+  Version 1.9.0 (2026-09-11): Added LLMActivitySpec and DECISION_CONCORDANCE
+  for prospective repeated-run accounts. Auditing recorded decisions does not
+  make a generative activity part of the deterministic closure.
+
+  Version 1.2.0 (2026-07-27): Added `CONFLICTING_RECORD` to `GapTypeEnum`. An
+  independent audit found three gaps that none of the existing types described: the
+  repository holding two mutually contradictory records of the same fact with no way
+  to adjudicate. That is not a MISSING_* gap — the information is present twice and
+  inconsistent — and forcing it into one understated it.
+
+license: LicenseRef-LBNL-NonCommercial-2.0
+version: "1.9.0"
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  microgrow: https://w3id.org/microgrow/provenance-manifest/
+  prov: http://www.w3.org/ns/prov#
+  dcterms: http://purl.org/dc/terms/
+  schema: http://schema.org/
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+default_prefix: microgrow
+default_range: string
+
+imports:
+  - linkml:types
+
+# ===========================================================================
+# TYPES
+# ===========================================================================
+
+types:
+
+  IsoTimestamp:
+    uri: xsd:string
+    base: str
+    description: >-
+      An ISO-8601 timestamp whose UTC offset is OPTIONAL.
+
+      Several timestamps in this record were copied verbatim from artifacts that
+      stored naive local time (design metrics, decision logs, correction file
+      suffixes). A value with no offset means the offset was not recorded — it
+      does NOT mean UTC. Stamping one in would assert a fact the source does not
+      support, so the type permits the omission and
+      `gap:naive_timestamps` records the consequence.
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?$"
+
+  IsoTimestampUTC:
+    uri: xsd:string
+    base: str
+    description: >-
+      An ISO-8601 timestamp whose UTC offset is REQUIRED. Added in 1.8.0 for
+      `gap:naive_timestamps`.
+
+      Deliberately a SEPARATE type rather than a tightening of `IsoTimestamp`.
+      Thirteen slots use the permissive form for values copied verbatim from artifacts
+      that never recorded an offset, and stamping one in would assert a fact the source
+      does not support — worse, it would invalidate every historical value at once.
+      This type applies only to timestamps THIS CODE generates now, where the offset is
+      known because we wrote it.
+
+      The runtime counterpart is `STRICT_ISO_PATTERN` in
+      `microgrowagents/provenance/timestamps.py`, and a test asserts the two agree so
+      they cannot drift apart.
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+
+
+# ===========================================================================
+# CLASSES
+# ===========================================================================
+
+classes:
+
+  # -----------------------------------------------------------------------
+  # Root
+  # -----------------------------------------------------------------------
+
+  ProvenanceManifest:
+    tree_root: true
+    class_uri: prov:Bundle
+    description: >-
+      Complete provenance record for one DBTL round: agents, entities,
+      activities, interpretive claims, and the reproducibility assessment
+      derived from them.
+    attributes:
+      manifest_id:
+        description: Stable identifier for this manifest (e.g. microgrow:round1_manifest)
+        identifier: true
+        required: true
+      schema_version:
+        description: Version of this provenance-manifest schema the file conforms to
+        required: true
+        pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      manifest_version:
+        description: Version of this manifest's own content, bumped on regeneration
+        pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      generated_at:
+        description: When this manifest was assembled
+        # IsoTimestampUTC, not the permissive form: this value is generated by
+        # scripts/build_provenance_manifest.py, so its offset is known because we wrote
+        # it. Until 2026-07-29 the strict type existed and NO SLOT USED IT, which made
+        # the "schema enforcement" decorative — a review of the gap remediations caught
+        # that the type validated nothing.
+        range: IsoTimestampUTC
+        slot_uri: dcterms:created
+      generated_by:
+        description: Software agent that assembled this manifest
+        range: Agent
+      round_id:
+        description: Round identifier (e.g. DBTL1, DBTL2)
+        required: true
+      campaign:
+        description: Campaign this round belongs to
+        range: Campaign
+        required: true
+        inlined: true
+      round:
+        description: Round-level metadata
+        range: DBTLRound
+        inlined: true
+      derived_from_manifests:
+        description: >-
+          Upstream round manifests this round consumed, pinned by checksum.
+          This is how a campaign's rounds are chained without duplicating
+          their contents.
+        range: ManifestReference
+        multivalued: true
+        inlined_as_list: true
+      agents:
+        description: All agents (software, people, instruments, language models)
+        range: Agent
+        multivalued: true
+        inlined_as_list: true
+      environments:
+        description: Execution environments referenced by replay specs
+        range: ExecutionEnvironment
+        multivalued: true
+        inlined_as_list: true
+      entities:
+        description: All artifacts — inputs, intermediates, outputs — content-addressed
+        range: Entity
+        multivalued: true
+        inlined_as_list: true
+      activities:
+        description: All activities that used or generated entities
+        range: Activity
+        multivalued: true
+        inlined_as_list: true
+      measurement_modalities:
+        description: >-
+          Assay/instrument configurations used to produce measurements. Declared
+          separately because cross-round comparability depends on them.
+        range: MeasurementModality
+        multivalued: true
+        inlined_as_list: true
+      corrections:
+        description: Post-hoc data corrections applied to this round's artifacts
+        range: DataCorrection
+        multivalued: true
+        inlined_as_list: true
+      claims:
+        description: Interpretive claims asserted from this round's results
+        range: InterpretiveClaim
+        multivalued: true
+        inlined_as_list: true
+      reproducibility:
+        description: Computed reproducibility assessment for this manifest
+        range: ReproducibilitySummary
+        inlined: true
+      gaps:
+        description: Known provenance gaps — what is missing and why
+        range: ProvenanceGap
+        multivalued: true
+        inlined_as_list: true
+      notes:
+        description: Free-text notes that do not fit elsewhere
+        multivalued: true
+
+  CampaignIndex:
+    description: >-
+      Lightweight index tying a campaign's round manifests together. Kept
+      separate from the round manifests so adding a round does not rewrite
+      prior rounds.
+    attributes:
+      index_id:
+        identifier: true
+        required: true
+      campaign:
+        range: Campaign
+        required: true
+        inlined: true
+      schema_version:
+        required: true
+      generated_at:
+        range: IsoTimestamp
+      round_manifests:
+        description: Round manifests in chronological order, pinned by checksum
+        range: ManifestReference
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      cross_round_notes:
+        description: >-
+          Caveats that only exist across rounds — e.g. measurement-modality
+          changes that make raw values non-comparable.
+        multivalued: true
+
+  ManifestReference:
+    description: Pinned pointer to another provenance manifest
+    attributes:
+      manifest_id:
+        required: true
+      path:
+        description: Repository-relative path to the manifest file
+      round_id:
+      sha256:
+        description: >-
+          Canonical content digest of the referenced manifest: SHA256 over the
+          manifest with assembly metadata (`generated_at`) removed and keys
+          sorted, as computed by
+          `microgrowagents.provenance.manifest.canonical_manifest_sha256`.
+          Content-based rather than file-based so the reference stays stable
+          when the upstream manifest is rebuilt without substantive change.
+        pattern: "^[a-f0-9]{64}$"
+      relationship:
+        description: How this round relates to the referenced one
+        range: ManifestRelationshipEnum
+
+  # -----------------------------------------------------------------------
+  # Campaign framing
+  # -----------------------------------------------------------------------
+
+  Campaign:
+    description: A multi-round DBTL optimisation campaign
+    attributes:
+      campaign_id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      description:
+      organism_name:
+        description: Scientific name of the organism under study
+      organism_taxon:
+        description: NCBITaxon CURIE for the organism
+        pattern: "^NCBITaxon:[0-9]+$"
+      strain:
+        description: Strain designation
+      genotype:
+        description: Relevant genotype (e.g. delta-mxaF knockout)
+      objectives:
+        description: Optimisation objectives pursued by the campaign
+        range: Objective
+        multivalued: true
+        inlined_as_list: true
+      principal_investigator:
+        description: Agent id of the responsible PI
+        range: Agent
+      institution:
+
+  Objective:
+    description: >-
+      A single optimisation objective. `proxy_for` is required whenever the
+      measured quantity stands in for the quantity actually cared about —
+      this is a frequent source of over-claiming.
+    attributes:
+      objective_id:
+        identifier: true
+        required: true
+      name:
+        required: true
+      description:
+      measurement_type:
+        description: Measured quantity (e.g. OD600, AUC_740, Nd_uM)
+      unit:
+      direction:
+        range: OptimizationDirectionEnum
+        required: true
+      proxy_for:
+        description: >-
+          The true objective this measurement approximates, if it is a proxy
+          (e.g. AUC_740 growth is a proxy for the downstream REE objective).
+      proxy_caveat:
+        description: Why the proxy may diverge from the true objective
+
+  DBTLRound:
+    description: Round-level metadata
+    attributes:
+      round_id:
+        identifier: true
+        required: true
+      round_number:
+        range: integer
+        minimum_value: 0
+        description: >-
+          DBTL round number. 0 is the knowledge-driven design round (DBTL0, the
+          MP_plus design that produced ctrl_media, #518) — a Design-only round with
+          no data-driven Build/Test/Learn; 1+ are the executed DBTL rounds.
+      design_version:
+        description: Design version executed in this round (e.g. v10)
+      phases_covered:
+        range: DBTLPhaseEnum
+        multivalued: true
+      executed_start:
+        range: date
+      executed_end:
+        range: date
+      preceding_round:
+        description: Round id of the immediately preceding round
+      n_conditions:
+        range: integer
+      n_replicates:
+        range: integer
+      n_plates:
+        range: integer
+      n_wells_total:
+        range: integer
+      summary:
+
+  # -----------------------------------------------------------------------
+  # PROV triad — Agent
+  # -----------------------------------------------------------------------
+
+  Agent:
+    class_uri: prov:Agent
+    description: >-
+      Anything that bears responsibility for an activity: a script, a person,
+      an instrument, or a language model.
+
+      Slot applicability by `agent_type` (enforced by
+      `microgrowagents.provenance.manifest.check_manifest_integrity`, not by
+      LinkML, so that partial records remain loadable):
+
+        SOFTWARE       — requires `version` or `git_commit`; usually `entry_point`
+        PERSON         — requires `name`; `orcid`/`role` recommended
+        INSTRUMENT     — requires `model`; `serial_number` recommended
+        LANGUAGE_MODEL — requires `model_id` and `provider`
+        ORGANIZATION   — requires `name`
+    attributes:
+      agent_id:
+        identifier: true
+        required: true
+      agent_type:
+        range: AgentTypeEnum
+        required: true
+      name:
+        required: true
+      description:
+      # --- SOFTWARE
+      version:
+        description: Software version
+      repository_url:
+      git_commit:
+        description: Commit SHA the software was at
+        pattern: "^[a-f0-9]{7,40}$"
+      entry_point:
+        description: Script path or console entry point
+      # --- PERSON / ORGANIZATION
+      role:
+        description: Role played in the campaign (e.g. wet-lab operator, analyst)
+      affiliation:
+      orcid:
+        pattern: "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+      # --- INSTRUMENT
+      model:
+        description: Instrument model designation
+      serial_number:
+      instrument_settings:
+        range: Parameter
+        multivalued: true
+        inlined_as_list: true
+      # --- LANGUAGE_MODEL
+      provider:
+        description: Model provider (e.g. Anthropic)
+      model_id:
+        description: Exact model identifier, including any version suffix
+      interface:
+        description: How the model was invoked (e.g. Claude Code CLI)
+      acted_on_behalf_of:
+        description: Agent id this agent acted for (prov:actedOnBehalfOf)
+        range: Agent
+        slot_uri: prov:actedOnBehalfOf
+
+  # -----------------------------------------------------------------------
+  # PROV triad — Entity
+  # -----------------------------------------------------------------------
+
+  Entity:
+    class_uri: prov:Entity
+    description: >-
+      A content-addressed artifact. `sha256` is what makes an entity usable as
+      a pinned input; `frozen` marks an entity as the immutable record of a
+      nondeterministic step's output.
+    attributes:
+      entity_id:
+        identifier: true
+        required: true
+      label:
+        description: Human-readable name
+      description:
+      entity_role:
+        range: EntityRoleEnum
+        required: true
+      path:
+        description: Repository-relative path, when the artifact lives in this repo
+      external_location:
+        description: >-
+          Location when the artifact is not in this repo (collaborator machine,
+          shared drive, instrument export). Recorded even when unreachable, so
+          the lineage is complete.
+      media_type:
+        description: IANA media type or informal format tag (e.g. text/tab-separated-values)
+      size_bytes:
+        range: integer
+        minimum_value: 0
+      sha256:
+        description: SHA256 of the file contents
+        pattern: "^[a-f0-9]{64}$"
+      checksum_recorded_at:
+        # Also generated by the builder, not copied from an artifact.
+        range: IsoTimestampUTC
+      availability:
+        range: AvailabilityEnum
+        required: true
+      retention_tier:
+        description: Retention class per docs/ARTIFACT_CLEANUP_POLICY.md
+        range: RetentionTierEnum
+      frozen:
+        description: >-
+          True when this entity is the pinned, immutable output of a boundary
+          (nondeterministic) activity. Frozen entities restore determinism for
+          everything downstream of them.
+        range: boolean
+      freeze_rationale:
+        description: Why this artifact is treated as frozen rather than regenerable
+      generated_by:
+        description: Activity that produced this entity
+        range: Activity
+        slot_uri: prov:wasGeneratedBy
+      derived_from:
+        description: Entities this one was derived from
+        range: Entity
+        multivalued: true
+        slot_uri: prov:wasDerivedFrom
+      record_count:
+        description: Number of records/rows, where meaningful
+        range: integer
+        minimum_value: 0
+      column_count:
+        range: integer
+        minimum_value: 0
+      schema_ref:
+        description: Path to the LinkML schema this artifact validates against
+      schema_target_class:
+        description: Target class within `schema_ref`
+      validation_status:
+        range: ValidationStatusEnum
+      superseded:
+        description: True when a later corrected artifact replaces this one
+        range: boolean
+      superseded_by:
+        description: Entity that replaces this one
+        range: Entity
+        slot_uri: prov:wasRevisionOf
+      measurement_modality:
+        description: Modality that produced this artifact, for measurement entities
+        range: MeasurementModality
+
+  # -----------------------------------------------------------------------
+  # PROV triad — Activity
+  # -----------------------------------------------------------------------
+
+  Activity:
+    class_uri: prov:Activity
+    description: >-
+      A step that used entities and generated entities. `determinism` is
+      required and drives the whole reproducibility model.
+    attributes:
+      activity_id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      description:
+      activity_type:
+        range: ActivityTypeEnum
+        required: true
+      dbtl_phase:
+        range: DBTLPhaseEnum
+      determinism:
+        description: >-
+          Reproducibility class. REPLAYABLE classes require a `replay` spec;
+          BOUNDARY classes require a `nondeterminism` record and frozen outputs.
+        range: DeterminismClassEnum
+        required: true
+      status:
+        range: ActivityStatusEnum
+      started_at:
+        range: IsoTimestamp
+        slot_uri: prov:startedAtTime
+      ended_at:
+        range: IsoTimestamp
+        slot_uri: prov:endedAtTime
+      duration_seconds:
+        range: float
+        minimum_value: 0
+      was_associated_with:
+        description: Agents responsible for this activity
+        range: Agent
+        multivalued: true
+        slot_uri: prov:wasAssociatedWith
+      used:
+        description: Entities consumed by this activity
+        range: Entity
+        multivalued: true
+        slot_uri: prov:used
+      usage_details:
+        description: >-
+          Optional per-input detail (the role an input played). Complements
+          `used`, which stays a flat list so lineage traversal is simple.
+        range: EntityUsage
+        multivalued: true
+        inlined_as_list: true
+      generated:
+        description: Entities produced by this activity
+        range: Entity
+        multivalued: true
+      informed_by:
+        description: Upstream activities this one depended on (prov:wasInformedBy)
+        range: Activity
+        multivalued: true
+        slot_uri: prov:wasInformedBy
+      parameters:
+        description: Parameters that governed this activity
+        range: Parameter
+        multivalued: true
+        inlined_as_list: true
+      replay:
+        description: How to re-execute this activity (REPLAYABLE classes)
+        range: ReplaySpec
+        inlined: true
+      llm_activity:
+        description: Prospective model-run registration and decision-concordance audit
+        range: LLMActivitySpec
+        inlined: true
+      nondeterminism:
+        description: What is irreproducible and how to audit it (BOUNDARY classes)
+        range: NondeterminismRecord
+        inlined: true
+      wet_lab:
+        description: Wet-lab execution detail, for PHYSICAL_EXECUTION activities
+        range: WetLabExecution
+        inlined: true
+      design_spec:
+        description: Design detail, for DESIGN_GENERATION activities
+        range: DesignSpecification
+        inlined: true
+      model_fit:
+        description: Model performance, for MODELING/OPTIMIZATION activities
+        range: ModelFitMetric
+        multivalued: true
+        inlined_as_list: true
+      supersedes:
+        description: Activity whose result this one replaces
+        range: Activity
+      superseded_by:
+        description: Activity that replaced this one
+        range: Activity
+      supersession_reason:
+
+  EntityUsage:
+    description: The role a specific input played in an activity
+    attributes:
+      entity_ref:
+        range: Entity
+        required: true
+      role:
+        description: e.g. training_data, config, reference_design, prior_round_result
+        required: true
+      note:
+
+  # -----------------------------------------------------------------------
+  # Reproducibility machinery
+  # -----------------------------------------------------------------------
+
+  LLMActivitySpec:
+    description: >-
+      A pinned prospective repeated-run account. Verification recomputes decision
+      concordance from deposited decisions and traces; it never launches a model
+      and never changes the activity's generative determinism class.
+    attributes:
+      run_register:
+        range: string
+        required: true
+      comparison_reference:
+        range: string
+        required: true
+      reference_sha256:
+        range: string
+        required: true
+        pattern: "^[a-f0-9]{64}$"
+      comparison_method:
+        range: ComparisonMethodEnum
+        required: true
+      models:
+        range: string
+        multivalued: true
+        required: true
+      minimum_runs_per_model:
+        range: integer
+        minimum_value: 5
+        required: true
+      preregistration_ref:
+        range: string
+        required: true
+      prompt_ref:
+        range: string
+      prompt_sha256:
+        range: string
+        pattern: "^[a-f0-9]{64}$"
+      fidelity:
+        range: string
+        description: Recovered prompt or explicitly labeled reconstruction, with known input substitutions
+
+  ReplaySpec:
+    description: >-
+      Everything needed to re-execute a REPLAYABLE activity and check the
+      result. `verification_status` records whether replay was actually
+      attempted — an unverified spec is a claim, not a demonstration.
+    attributes:
+      command:
+        description: Exact command line, runnable from `working_directory`
+        required: true
+      working_directory:
+        description: >-
+          Directory the command is run from; defaults to the repository root.
+      environment_ref:
+        description: ExecutionEnvironment id the command must be run under
+        range: ExecutionEnvironment
+        required: true
+      random_seeds:
+        description: Every seed the activity consumed
+        range: RandomSeed
+        multivalued: true
+        inlined_as_list: true
+      expected_outputs:
+        description: Entities whose checksums a successful replay must reproduce
+        range: Entity
+        multivalued: true
+      comparison_method:
+        description: How replay output is compared to the recorded output
+        range: ComparisonMethodEnum
+      relative_tolerance:
+        description: rtol for NUMERIC_TOLERANCE comparison
+        range: float
+        minimum_value: 0
+      absolute_tolerance:
+        description: atol for NUMERIC_TOLERANCE comparison
+        range: float
+        minimum_value: 0
+      verification_status:
+        range: ReplayVerificationEnum
+      verified_at:
+        range: IsoTimestamp
+      known_obstacles:
+        description: >-
+          Documented reasons replay may not reproduce byte-identically
+          (e.g. BLAS thread count, unpinned transitive dependency).
+        multivalued: true
+      runtime_estimate_seconds:
+        range: float
+        minimum_value: 0
+      key_exclusions:
+        description: >-
+          Keys a replay leaves out when it compares one named YAML or JSON output with
+          its recorded file. That output is otherwise compared exactly, with no numeric
+          tolerance, and the receipt names the keys; the activity's other outputs keep
+          `comparison_method`. For a recorded output kept as the frozen record after a
+          descriptive text it was rendered from changed. Added within schema version
+          1.9.0 on 2026-12-13 (#2198).
+        range: KeyExclusion
+        multivalued: true
+        inlined_as_list: true
+      bound_source_files:
+        description: >-
+          Repository-relative files, other than the command's scripts, whose bytes the
+          replay result depends on, such as the modality registry a sidecar is rendered
+          from. The replay records their digest, and a later edit to any of them marks
+          the receipt STALE. Added within schema version 1.9.0 on 2026-12-13 (#2198).
+        multivalued: true
+
+  KeyExclusion:
+    description: >-
+      One expected YAML or JSON output whose replay comparison leaves out a declared
+      list of keys (#2198). The keys are dotted paths into the parsed document. The
+      comparison is with the pinned recorded file. A receipt records the declaration it
+      ran under, and stays valid only while the activity declares exactly that: the
+      same outputs, keys and pins (#2215). An output may be named by one exclusion only
+      (#2219).
+    attributes:
+      entity:
+        description: The expected output the exclusion applies to; must be in `expected_outputs`
+        range: Entity
+        required: true
+      keys:
+        description: >-
+          Dotted key paths left out of the comparison, e.g. `wavelength_evidence.basis`.
+          Each must exist in both the recorded and the regenerated file, with the same
+          value type. Each is a dotted path of non-empty parts; the replay runner and the
+          manifest verifier apply the same pattern (#2223).
+        multivalued: true
+        required: true
+        minimum_cardinality: 1
+        pattern: "^[^.]+(\\.[^.]+)*$"
+      reason:
+        description: Why these keys may differ from the recorded file
+        required: true
+      recorded_sha256:
+        description: >-
+          SHA256 of the frozen recorded file the comparison is made against, read from a
+          tracked pin rather than from the file on disk, so a re-rendered file cannot
+          become its own baseline. Added within schema version 1.9.0 on 2026-12-14, after
+          the review of PR #2199 (#2202).
+        range: string
+        required: true
+        pattern: "^[a-f0-9]{64}$"
+
+  ExecutionEnvironment:
+    description: >-
+      Pinned software environment. Thread/BLAS settings are included because
+      they are a common cause of floating-point non-reproducibility in the
+      numerical steps of this pipeline.
+    attributes:
+      environment_id:
+        identifier: true
+        required: true
+      description:
+      python_version:
+      platform:
+        description: Platform string (e.g. darwin/arm64)
+      os_version:
+      git_commit:
+        description: Repository commit the environment corresponds to
+        pattern: "^[a-f0-9]{7,40}$"
+      git_dirty:
+        description: True if the working tree had uncommitted changes
+        range: boolean
+      lockfile_ref:
+        description: Entity id of the dependency lockfile (uv.lock)
+        range: Entity
+      package_versions:
+        description: Versions of packages that materially affect numerical results
+        range: PackageVersion
+        multivalued: true
+        inlined_as_list: true
+      environment_variables:
+        description: Environment variables that affect determinism (e.g. OMP_NUM_THREADS)
+        range: Parameter
+        multivalued: true
+        inlined_as_list: true
+      container_image:
+        description: Container image reference, if containerised
+      hardware_notes:
+
+  PackageVersion:
+    description: A pinned package version
+    attributes:
+      name:
+        required: true
+      version:
+        required: true
+      determinism_relevant:
+        description: True if this package's version can change numerical output
+        range: boolean
+
+  RandomSeed:
+    description: A random seed consumed by an activity
+    attributes:
+      name:
+        description: What the seed controls (e.g. numpy_global, maxpro_candidate_draw)
+        required: true
+      value:
+        description: Seed value
+        range: integer
+        required: true
+      scope:
+        description: Library/API the seed was applied to (e.g. numpy.random.seed)
+      note:
+
+  NondeterminismRecord:
+    description: >-
+      Documentation of a BOUNDARY activity: what varies between executions, and
+      how someone can audit the step's output without re-running it.
+    attributes:
+      kind:
+        range: NondeterminismKindEnum
+        required: true
+      description:
+        description: What specifically is not reproducible
+        required: true
+      verification_strategy:
+        description: >-
+          How a third party gains confidence in this step's output without
+          replaying it — e.g. schema validation, human review sign-off, an
+          independent deterministic recomputation of the numbers cited.
+        required: true
+      frozen_outputs:
+        description: Entities frozen to pin this step's result
+        range: Entity
+        multivalued: true
+      downstream_determinism_restored:
+        description: >-
+          True when all outputs are frozen and checksummed, so every downstream
+          activity remains replayable.
+        range: boolean
+      llm_invocation:
+        description: Language-model detail, for NONDETERMINISTIC_GENERATIVE steps
+        range: LanguageModelInvocation
+        inlined: true
+      human_decision:
+        description: Human-judgement detail, for HUMAN_JUDGEMENT steps
+        range: HumanDecisionRecord
+        inlined: true
+      expected_variation:
+        description: >-
+          What would legitimately differ on re-execution (e.g. wording of prose;
+          plate-to-plate biological variation within observed CV).
+      reproducibility_note:
+
+  LanguageModelInvocation:
+    description: >-
+      A language-model call. Prompt and response are recorded as entities so
+      the exact text is auditable even though the mapping between them is not
+      reproducible.
+    attributes:
+      agent_ref:
+        description: Agent id of the language model
+        range: Agent
+        required: true
+      interface:
+        description: Harness used (e.g. Claude Code CLI)
+      session_id:
+      invoked_at:
+        range: IsoTimestamp
+      temperature:
+        range: float
+      top_p:
+        range: float
+      prompt_ref:
+        description: Entity holding the prompt text
+        range: Entity
+      prompt_sha256:
+        pattern: "^[a-f0-9]{64}$"
+      response_ref:
+        description: Entity holding the generated output
+        range: Entity
+      tool_calls_log_ref:
+        description: Entity holding the tool-call/action log for the session
+        range: Entity
+      human_review:
+        description: Human review applied to the output before it was accepted
+        range: HumanDecisionRecord
+        inlined: true
+      inferred_model:
+        description: >-
+          A RETROACTIVE ESTIMATE of which model ran, for activities where no model was
+          captured. Deliberately a SEPARATE slot from any recorded model id: an estimate
+          and an observation must never share a field, because a reader cannot then tell
+          which they are looking at. Populate only where nothing was recorded.
+        range: InferredModelAttribution
+        inlined: true
+
+  InferredModelAttribution:
+    description: >-
+      A best estimate of the model behind a generative step whose model was never
+      captured, with what the estimate rests on and what would refute it. Exists
+      because this project chose to record such estimates rather than leave the field
+      blank, while keeping them structurally impossible to mistake for a measurement.
+    attributes:
+      model_id:
+        description: >-
+          The estimated model, or ABSENT when the honest answer is a range rather than
+          a value. An absent id with a stated bracket is a legitimate outcome and is
+          preferred to a fabricated identifier.
+      base_model_id:
+        description: >-
+          The model family/version without a context-window or deployment variant, when
+          `model_id` carries one (e.g. base claude-opus-4-8 for claude-opus-4-8[1m]).
+          Kept separate so a query for the model does not have to parse a suffix, and
+          so a variant recorded at one granularity stays comparable with one recorded
+          at another.
+      evidence_class:
+        description: >-
+          How this value is known: INFERRED_NOT_OBSERVED (reasoned after the fact) or
+          ATTESTED_BY_PARTICIPANT (stated from memory by someone who was there).
+          Required, so the value can never be read as a machine record.
+        range: EvidenceClassEnum
+        required: true
+      confidence:
+        range: ConfidenceEnum
+        required: true
+      basis:
+        description: What the estimate rests on, specifically enough to be argued with
+        required: true
+      bounded_below_by:
+        description: Nearest recorded model BEFORE the gap, where one exists
+      bounded_above_by:
+        description: Nearest observed model AFTER the gap, where one exists
+      attested_by:
+        description: >-
+          Who stated the value, when evidence_class is ATTESTED_BY_PARTICIPANT. An
+          attestation without an attributable source is an anonymous assertion, which
+          is not evidence of anything.
+      consistency_check:
+        description: >-
+          Whether independent evidence agrees with, contradicts, or is silent on an
+          attested value. Recorded because a corroborated recollection and an
+          uncorroborated one are different things and should not read alike.
+      falsifier:
+        description: What evidence would settle or overturn this estimate
+
+  HumanDecisionRecord:
+    description: A judgement call made by a person
+    attributes:
+      decision:
+        required: true
+      rationale:
+        required: true
+      alternatives_considered:
+        multivalued: true
+      decided_by:
+        range: Agent
+      decided_at:
+        range: IsoTimestamp
+      review_status:
+        range: ReviewStatusEnum
+      evidence_refs:
+        description: Entities consulted when making the decision
+        range: Entity
+        multivalued: true
+
+  ReproducibilitySummary:
+    description: >-
+      Computed assessment of what in this manifest can actually be replayed.
+      Regenerated by `microgrowagents.provenance.manifest.summarize_reproducibility`;
+      stored in the manifest so the claim travels with the record and drift can
+      be detected by re-computing it.
+    attributes:
+      total_activities:
+        range: integer
+        minimum_value: 0
+      activity_counts_by_determinism:
+        description: Activity count per determinism class
+        range: DeterminismCount
+        multivalued: true
+        inlined_as_list: true
+      deterministic_closure:
+        description: >-
+          Activities replayable from checksummed inputs alone, in dependency
+          order. This is the concrete extent of the reproducibility claim.
+        range: Activity
+        multivalued: true
+      boundary_activities:
+        description: Activities that cannot be replayed to an identical result
+        range: Activity
+        multivalued: true
+      frozen_entities:
+        description: Entities pinning boundary outputs
+        range: Entity
+        multivalued: true
+      closure_coverage_fraction:
+        description: deterministic_closure size / count of REPLAYABLE-class activities
+        range: float
+        minimum_value: 0
+        maximum_value: 1
+      entities_pinned:
+        description: >-
+          Path-carrying entities whose sha256 was computed at build time.
+          Pins come from hashing LOCAL files, so closure figures are a
+          property of the artifact set; pinned/pinnable makes an
+          incomplete-checkout build self-evidently incomplete (#467).
+        range: integer
+        minimum_value: 0
+      entities_pinnable:
+        description: Entities that carry a path (the set the build tries to pin)
+        range: integer
+        minimum_value: 0
+      replay_verified_count:
+        range: integer
+        minimum_value: 0
+      replay_not_attempted_count:
+        range: integer
+        minimum_value: 0
+      replay_failed_count:
+        description: >-
+          Replay specs whose last execution FAILED (#414/H1: without this
+          count, a FAILED replay silently left both the numerator and the
+          denominator of the generated statement — "3 of 3 VERIFIED" beside
+          three FAILED stamps).
+        range: integer
+        minimum_value: 0
+      reproducibility_statement:
+        description: Prose statement of exactly what is and is not reproducible
+      assessed_at:
+        range: IsoTimestamp
+
+  DeterminismCount:
+    description: Count of activities in one determinism class
+    attributes:
+      determinism:
+        range: DeterminismClassEnum
+        required: true
+      count:
+        range: integer
+        required: true
+        minimum_value: 0
+
+  # -----------------------------------------------------------------------
+  # Domain specializations
+  # -----------------------------------------------------------------------
+
+  WetLabExecution:
+    description: >-
+      Physical execution detail. Never replayable in silico; recorded so the
+      biological result can be interpreted and repeated in the lab.
+    attributes:
+      protocol_ref:
+        description: Entity holding the protocol document
+        range: Entity
+      protocol_version:
+      operator:
+        range: Agent
+      site:
+      executed_start:
+        range: date
+      executed_end:
+        range: date
+      inoculum_description:
+      inoculation_od:
+        range: float
+      plate_format:
+        description: e.g. 96-well, Biolog PM08
+      n_plates:
+        range: integer
+      incubation_temperature_c:
+        range: float
+      incubation_shaking_rpm:
+        range: float
+      incubation_duration_hours:
+        range: float
+      instruments:
+        range: Agent
+        multivalued: true
+      deviations:
+        description: Departures from protocol, and their consequences
+        range: ProtocolDeviation
+        multivalued: true
+        inlined_as_list: true
+
+  ProtocolDeviation:
+    description: A departure from the intended protocol
+    attributes:
+      deviation_id:
+        identifier: true
+        required: true
+      description:
+        required: true
+      detected_at:
+        range: IsoTimestamp
+      affected_entities:
+        range: Entity
+        multivalued: true
+      impact:
+        description: Effect on interpretability of the affected data
+      remediation:
+      severity:
+        range: SeverityEnum
+
+  DataCorrection:
+    description: >-
+      A post-hoc correction applied to already-generated artifacts — for
+      example a condition-label swap discovered after analysis. Corrections are
+      first-class provenance: the superseded artifacts stay in the record.
+    attributes:
+      correction_id:
+        identifier: true
+        required: true
+      description:
+        required: true
+      detected_at:
+        range: IsoTimestamp
+      applied_at:
+        range: IsoTimestamp
+      detected_by:
+        range: Agent
+      correction_activity:
+        description: Activity that applied the correction
+        range: Activity
+      superseded_entities:
+        description: Artifacts invalidated by this correction
+        range: Entity
+        multivalued: true
+        slot_uri: prov:wasInvalidatedBy
+      corrected_entities:
+        description: Artifacts that replace them
+        range: Entity
+        multivalued: true
+      evidence_ref:
+        description: Entity documenting how the error was detected
+        range: Entity
+      impact_assessment:
+        description: What downstream results changed as a result
+      severity:
+        range: SeverityEnum
+
+  WavelengthAttribution:
+    description: >-
+      How a modality's wavelength is known. Mirrors InferredModelAttribution and exists
+      for the same reason: an estimate and an observation must not share a field.
+
+      When this design was chosen on 2026-07-29, two of the wavelengths then declared
+      (mod:r1_od600 and mod:r1_nd) were inferred — round 1's workbook was never an instrument export, so
+      nothing recorded what it was read at. The tempting repair was to rename the
+      generic `OD600` columns to `Abs660`/`Abs740`, which would have written those
+      inferences into ~69 files as confident fact and made correcting them a second
+      migration of the same size. Declaring the wavelength here instead keeps it
+      revisable in one place, which is the entire design. The operator's answers of
+      2026-12-11 attested round 1's arsenazo wavelength (mod:r1_nd); the registry holds
+      the current evidence for round 1's growth wavelength (mod:r1_od600). (#2134)
+    attributes:
+      evidence_class:
+        description: >-
+          RECORDED_BY_INSTRUMENT, ATTESTED_BY_PARTICIPANT or INFERRED_NOT_OBSERVED.
+          Required: a wavelength without one reads as an observation by default, and for
+          half of these it would not be.
+        range: EvidenceClassEnum
+        required: true
+      basis:
+        description: What the claim rests on, specifically enough to be argued with
+        required: true
+      attributed_by:
+        description: >-
+          Who stated it, when evidence_class is ATTESTED_BY_PARTICIPANT. An attestation
+          with no attributable source is an anonymous assertion.
+      revisable:
+        description: >-
+          Whether a future answer could change this value. False for instrument records;
+          true for anything resting on inference or recollection.
+        range: boolean
+      revision_note:
+        description: What would settle it, and who can settle it
+
+  MeasurementModality:
+    description: >-
+      An assay + instrument + readout configuration. Declared explicitly because
+      changing modality between rounds makes raw values non-comparable even when
+      the biology is unchanged — a fact that must not be rediscovered as an
+      apparent biological finding.
+    attributes:
+      modality_id:
+        identifier: true
+        required: true
+      measurement_type:
+        description: e.g. OD600, AUC_740, Nd_uM, od_590
+        required: true
+      assay:
+        description: e.g. arsenazo III colorimetric, Biolog Odin OD (740/590 nm)
+      instrument:
+        range: Agent
+      quantity:
+        description: >-
+          The physical quantity measured — cell_density, nd_remaining, redox. This is
+          what a column name should encode, because it is the part we are sure of. The
+          wavelength is not, which is why it lives in `wavelength_evidence` instead.
+      wavelength_nm:
+        range: float
+      wavelength_evidence:
+        description: >-
+          How `wavelength_nm` is known. Must be present whenever a wavelength is, and
+          absent when none is claimed — declaring an evidence class for a value that
+          does not exist would imply we know the readout was optical and merely lost the
+          number. Enforced by verify_provenance_manifest.py, not by this schema, because
+          LinkML cannot express the conditional.
+        range: WavelengthAttribution
+      contexts:
+        description: >-
+          The named settings in which this modality's columns are resolved (e.g.
+          round1_growth, round2_arsenazo). Resolution always requires one: `OD600_net_t2`
+          has no correct answer in the abstract, and that ambiguity is the defect this
+          class exists to remove.
+        multivalued: true
+      column_patterns:
+        description: >-
+          Regular expressions, fully matched, for the columns this modality produced.
+          Column-level rather than file-level because one file can carry two channels:
+          master_wide_with_nd_predictions.csv holds both a 600 nm cell-density readout
+          and a 660 nm arsenazo readout, and the former went undeclared for months
+          because Entity.measurement_modality is single-valued.
+        multivalued: true
+      calibrated:
+        description: >-
+          Whether values are calibrated to the stated unit. False for round-1 Nd, which
+          is `100 * Abs660 - 8.57` — one hardcoded transform applied at all timepoints,
+          not a calibration — and was nonetheless labelled uM.
+        range: boolean
+      unit:
+      n_timepoints:
+        range: integer
+      timepoint_labels:
+        multivalued: true
+      calibration_ref:
+        description: Entity holding the calibration data or curve
+        range: Entity
+      comparable_to:
+        description: Modality ids whose values are directly comparable to this one
+        range: MeasurementModality
+        multivalued: true
+      comparability_note:
+        description: >-
+          Explicit statement of what can and cannot be compared across
+          modalities, and what transformation (if any) makes them comparable.
+
+  DesignSpecification:
+    description: Statistical design detail for a DESIGN_GENERATION activity
+    attributes:
+      design_id:
+        required: true
+      design_method:
+        description: e.g. MaxPro OptBlock with replicates and controls
+        required: true
+      n_unique_conditions:
+        range: integer
+      n_replicates:
+        range: integer
+      n_control_runs:
+        range: integer
+      n_total_runs:
+        range: integer
+      n_plates:
+        range: integer
+      optimality_criterion_name:
+      optimality_criterion_value:
+        range: float
+      optimization_converged:
+        range: boolean
+      optimization_iterations:
+        range: integer
+      factor_ranges:
+        range: FactorRange
+        multivalued: true
+        inlined_as_list: true
+      fixed_components:
+        range: Parameter
+        multivalued: true
+        inlined_as_list: true
+      excluded_components:
+        multivalued: true
+      control_types:
+        multivalued: true
+      control_strategy:
+      constraint_satisfaction:
+        description: Fraction or percentage of runs satisfying design constraints
+
+  FactorRange:
+    description: The searched range for one design factor
+    attributes:
+      factor_name:
+        required: true
+      minimum_value:
+        range: float
+        required: true
+      maximum_value:
+        range: float
+        required: true
+      unit:
+      compound_id:
+        description: CHEBI CURIE for the compound, where applicable
+      rationale:
+        description: Why this range was chosen
+      derived_from_claim:
+        description: Interpretive claim that motivated this range
+        range: InterpretiveClaim
+
+  ModelFitMetric:
+    description: >-
+      A model performance number. `is_optimistic` distinguishes training-set
+      fit from held-out estimates so the honest number is unambiguous.
+    attributes:
+      metric_name:
+        required: true
+      value:
+        range: float
+        required: true
+      evaluation_scheme:
+        description: e.g. train, 10-fold CV, held-out test
+        required: true
+      is_optimistic:
+        description: True for training-set metrics that overstate generalisation
+        range: boolean
+      target_variable:
+      note:
+
+  # -----------------------------------------------------------------------
+  # Interpretation
+  # -----------------------------------------------------------------------
+
+  InterpretiveClaim:
+    description: >-
+      A scientific claim asserted from this round's results. Claims are versioned
+      and can be refuted or superseded; the refuted ones stay in the manifest so
+      the reasoning history is auditable rather than silently rewritten.
+    attributes:
+      claim_id:
+        identifier: true
+        required: true
+      claim_text:
+        required: true
+      claim_type:
+        range: ClaimTypeEnum
+        required: true
+      status:
+        range: ClaimStatusEnum
+        required: true
+      confidence:
+        range: ConfidenceEnum
+      confidence_basis:
+        description: What the confidence rating rests on
+      asserted_by:
+        description: Activity that asserted this claim
+        range: Activity
+      asserted_at:
+        range: IsoTimestamp
+      derived_from_activities:
+        description: >-
+          Activities whose outputs the claim rests on. Combined with each
+          activity's determinism class, this shows how much of the claim's
+          support is machine-reproducible.
+        range: Activity
+        multivalued: true
+      evidence:
+        range: Evidence
+        multivalued: true
+        inlined_as_list: true
+      expert_priors:
+        description: >-
+          Domain-expert judgements that motivated this claim BEFORE the analysis
+          that produced it. Distinct from `evidence`, which is what supports the
+          claim after the fact.
+
+          Recording these matters for attribution and for interpreting a
+          refutation: when a model-derived claim is refuted, whether the
+          underlying expert prior was also wrong is a separate question, and
+          conflating the two either over-credits or over-blames the model.
+        range: HumanDecisionRecord
+        multivalued: true
+        inlined_as_list: true
+      falsifiable:
+        range: boolean
+      falsification_test:
+        description: The observation or experiment that would refute this claim
+      refuted_by_activity:
+        range: Activity
+      refutation_note:
+      supersedes:
+        range: InterpretiveClaim
+      superseded_by:
+        range: InterpretiveClaim
+      supports:
+        description: Other claims this one supports
+        range: InterpretiveClaim
+        multivalued: true
+      contradicts:
+        range: InterpretiveClaim
+        multivalued: true
+      reporting_decision:
+        description: >-
+          What the authors decided to REPORT for a claim whose status is CONTESTED,
+          and why. Deliberately separate from `status`: choosing what to publish does
+          not resolve the underlying uncertainty, and a decision recorded in the status
+          field would make it look as though it had. A CONTESTED claim with a reporting
+          decision is still contested; the decision records which defensible option was
+          taken and what caveat must travel with it.
+      human_reviewed:
+        range: boolean
+      reviewed_by:
+        range: Agent
+      generative_contribution:
+        description: >-
+          What part of this claim came from a nondeterministic generative step
+          versus deterministic computation — set when an LLM authored or framed
+          the interpretation.
+
+  Evidence:
+    description: A specific piece of support for a claim
+    attributes:
+      description:
+        required: true
+      entity_ref:
+        description: Artifact containing the evidence
+        range: Entity
+      statistic_name:
+      statistic_value:
+        range: float
+      effect_size:
+        range: float
+      p_value:
+        range: float
+      uncertainty:
+        description: Reported uncertainty (e.g. 1 sigma, 95% CI)
+      n:
+        range: integer
+      evidence_strength:
+        range: ConfidenceEnum
+
+  # -----------------------------------------------------------------------
+  # Honesty
+  # -----------------------------------------------------------------------
+
+  ProvenanceGap:
+    description: >-
+      Something the provenance record does not capture. Declaring gaps is what
+      separates an honest manifest from one that merely looks complete.
+    attributes:
+      gap_id:
+        identifier: true
+        required: true
+      gap_type:
+        range: GapTypeEnum
+        required: true
+      description:
+        required: true
+      severity:
+        range: SeverityEnum
+        required: true
+      affected_activities:
+        range: Activity
+        multivalued: true
+      affected_entities:
+        range: Entity
+        multivalued: true
+      acknowledges:
+        description: >-
+          The integrity error codes this gap acknowledges on the activities and
+          entities it names. An acknowledged error is reported but does not fail
+          the integrity gate. A gap that states none acknowledges none, so naming
+          an activity in a gap about one thing does not excuse an unrelated error
+          on it (#2250).
+        range: IntegrityErrorCodeEnum
+        multivalued: true
+      wavelength_claims:
+        description: >-
+          What this gap's prose says about how a wavelength is known, stated as
+          fields so it can be checked. The verifier compares each claim with the
+          modality's record, whatever the prose says and whether or not the prose
+          is exempt as history, so a record that states an outdated evidence class
+          fails when the registry changes (#2242).
+        range: WavelengthClaim
+        multivalued: true
+        inlined_as_list: true
+      consequence:
+        description: What cannot be verified or reproduced because of this gap
+      remediation:
+        description: What would close the gap
+        required: true
+      status:
+        range: GapStatusEnum
+        required: true
+      identified_at:
+        range: date
+
+  WavelengthClaim:
+    description: >-
+      One statement a gap makes about a modality's wavelength: which modality, what
+      wavelength, and how that wavelength is known. It restates the modality's
+      record on purpose; the verifier fails when the two differ (#2242).
+    attributes:
+      modality:
+        description: The modality the claim is about
+        range: MeasurementModality
+        required: true
+      wavelength_nm:
+        description: The wavelength the gap says that modality was read at
+        range: float
+        required: true
+      evidence_class:
+        description: How the gap says that wavelength is known
+        range: EvidenceClassEnum
+        required: true
+
+  Parameter:
+    description: A named parameter value
+    attributes:
+      name:
+        required: true
+      value:
+        required: true
+      unit:
+      source:
+        description: Where the value came from (default, config file, CLI flag, curated)
+      note:
+
+# ===========================================================================
+# ENUMS
+# ===========================================================================
+
+enums:
+
+  DeterminismClassEnum:
+    description: >-
+      Reproducibility class of an activity. The first three are REPLAYABLE and
+      belong to the deterministic closure; the last four are BOUNDARY classes
+      that must freeze their outputs instead.
+    permissible_values:
+      DETERMINISTIC:
+        description: >-
+          Pure function of its recorded inputs. Re-execution under the pinned
+          environment yields bitwise-identical outputs.
+      SEEDED_STOCHASTIC:
+        description: >-
+          Uses randomness, but every seed is recorded. Reproducible given the
+          same seeds and library versions.
+      TOLERANCE_REPRODUCIBLE:
+        description: >-
+          Reproducible only within a numeric tolerance — parallel floating-point
+          reduction, iterative solvers, seeded MCMC. `relative_tolerance` /
+          `absolute_tolerance` state the accepted deviation.
+      NONDETERMINISTIC_COMPUTATIONAL:
+        description: >-
+          Stochastic with no recoverable seed (e.g. parallel AutoML search).
+          Outputs must be frozen.
+      NONDETERMINISTIC_GENERATIVE:
+        description: >-
+          Language-model or agentic generation. Not replayable; outputs must be
+          frozen and the invocation recorded.
+      HUMAN_JUDGEMENT:
+        description: >-
+          A decision made by a person — curation, range selection, accepting an
+          interpretation. Outputs must be frozen and the rationale recorded.
+      PHYSICAL_EXECUTION:
+        description: >-
+          Wet-lab work. Not re-executable in silico at all; repeatable only as a
+          new experiment. Outputs (raw measurements) must be frozen.
+
+  DBTLPhaseEnum:
+    permissible_values:
+      DESIGN:
+      BUILD:
+      TEST:
+      LEARN:
+
+  ActivityTypeEnum:
+    permissible_values:
+      RECOMMENDATION_GENERATION:
+        description: Producing ingredient/factor-range recommendations
+      DESIGN_GENERATION:
+        description: Generating a statistical design and plate layout
+      PROTOCOL_GENERATION:
+        description: Converting a design into pipetting/stock protocols
+      WET_LAB_EXECUTION:
+        description: Physically preparing and running the experiment
+      MEASUREMENT:
+        description: Instrument readout of the physical experiment
+      DATA_ADAPTATION:
+        description: Converting collaborator/instrument formats into the analysis schema
+      DATA_CORRECTION:
+        description: Applying a correction to already-generated artifacts
+      STATISTICAL_ANALYSIS:
+        description: Replicate statistics, clustering, comparison
+      MODELING:
+        description: Fitting response-surface or predictive models
+      OPTIMIZATION:
+        description: Pareto/Bayesian/sensitivity analysis over fitted models
+      INTERPRETATION:
+        description: Turning results into scientific claims
+      VALIDATION:
+        description: Schema/constraint validation of artifacts
+      CURATION:
+        description: Human curation of data or literature evidence
+      MANIFEST_ASSEMBLY:
+        description: Building this provenance manifest
+
+  EntityRoleEnum:
+    permissible_values:
+      CURATED_INPUT:
+        description: Hand-curated reference data (ingredient properties, corrections)
+      CONFIG:
+      SCHEMA:
+      DESIGN:
+        description: Design matrix, plate layout, protocol
+      RAW_MEASUREMENT:
+        description: Instrument output as received
+      PROCESSED_DATA:
+      STATISTIC:
+      MODEL:
+        description: A serialized fitted model
+      MODEL_METRIC:
+      RECOMMENDATION:
+      FIGURE:
+      REPORT:
+        description: Narrative interpretation document
+      LOG:
+      MANIFEST:
+      PROMPT:
+      INTERMEDIATE:
+
+  AgentTypeEnum:
+    permissible_values:
+      SOFTWARE:
+      PERSON:
+      INSTRUMENT:
+      LANGUAGE_MODEL:
+      ORGANIZATION:
+
+  AvailabilityEnum:
+    permissible_values:
+      IN_REPO:
+        description: Tracked in this repository at `path`
+      GITIGNORED:
+        description: Present at `path` locally but not tracked in git
+      EXTERNAL:
+        description: Outside this repository; `external_location` records where
+      COLLABORATOR_PRIVATE:
+        description: Held by a collaborator and not redistributable
+      NOT_RETAINED:
+        description: Existed but was not kept
+      NOT_RELEASED:
+        description: >-
+          Present only in the development checkout; in neither the public release nor
+          the deposit. Set only in deposit copies of a manifest (#1776). The recorded
+          hash identifies the file. A reader does not have it, so the verifier skips it
+          when it is absent. If a reader has regenerated it, the verifier hashes it: a
+          match is reported, and a difference is a warning, never a failure (#1794).
+
+  RetentionTierEnum:
+    permissible_values:
+      ARCHIVAL:
+      TEMPORARY:
+      EPHEMERAL:
+
+  ValidationStatusEnum:
+    permissible_values:
+      PASS:
+      FAIL:
+      NOT_VALIDATED:
+      NOT_APPLICABLE:
+
+  ClaimTypeEnum:
+    permissible_values:
+      FINDING:
+        description: An empirical result
+      MECHANISTIC_HYPOTHESIS:
+        description: A proposed biological/chemical explanation
+      MODEL_ASSERTION:
+        description: A statement about model behaviour or performance
+      RECOMMENDATION:
+        description: A proposed action for the next round
+      CAVEAT:
+        description: A limitation that constrains how results may be used
+
+  ClaimStatusEnum:
+    permissible_values:
+      SUPPORTED:
+        description: Backed by evidence and not contradicted
+      PROVISIONAL:
+        description: Asserted but not yet independently checked
+      CONTESTED:
+        description: >-
+          Independently checked and found to hold only under some defensible
+          analysis choices. Distinct from PROVISIONAL, which has not been checked
+          at all, and from SUPERSEDED, which has a replacement. The claim text
+          must state which part survives and which analysis choice breaks it, so
+          a reader cannot cite the robust part as though the whole claim stood.
+      REFUTED:
+        description: Contradicted by later evidence; retained for the record
+      SUPERSEDED:
+        description: Replaced by a revised claim
+      WITHDRAWN:
+        description: Retracted by the authors
+
+  EvidenceClassEnum:
+    permissible_values:
+      INFERRED_NOT_OBSERVED:
+        description: >-
+          A retroactive estimate. Nothing observed this value; it was reasoned to after
+          the fact. Never cite it as a record.
+      ATTESTED_BY_PARTICIPANT:
+        description: >-
+          Stated from memory by someone who was there. Distinct from
+          INFERRED_NOT_OBSERVED, which is reasoning by a party who was not, and from a
+          machine record, which does not depend on recollection. Stronger than an
+          inference and weaker than an observation, and labelled so a reader can weigh
+          it accordingly rather than having it silently promoted to either.
+      RECORDED_BY_INSTRUMENT:
+        description: >-
+          Written by the instrument into its own export, in a field nobody here
+          supplied. The only class that does not depend on human recollection or
+          reasoning. Added in 1.7.0 for wavelength attribution: the Biolog raw export
+          carries an explicit `Wavelength` column, while the round-1 workbook is a
+          hand-assembled Excel file with no instrument metadata at all — the two must
+          not be readable as equally certain, which is precisely what a bare
+          `wavelength_nm: 600.0` on both made them.
+
+  ConfidenceEnum:
+    permissible_values:
+      HIGH:
+      MEDIUM:
+      LOW:
+
+  ComparisonMethodEnum:
+    permissible_values:
+      BYTEWISE:
+        description: Output files must be byte-identical
+      NUMERIC_TOLERANCE:
+        description: Numeric columns must agree within rtol/atol
+      SET_EQUALITY:
+        description: The set of selected items must match, order-insensitively
+      RANK_ORDER:
+        description: The ranking must match, values need not
+      DECISION_CONCORDANCE:
+        description: Measure decision agreement over recorded prospective runs; never assert byte-identical regeneration
+      NOT_COMPARED:
+
+  ReplayVerificationEnum:
+    permissible_values:
+      VERIFIED:
+        description: Replay was executed and matched under `comparison_method`
+      FAILED:
+        description: Replay was executed and did not match
+      NOT_ATTEMPTED:
+        description: Replay spec is recorded but has not been exercised
+
+  NondeterminismKindEnum:
+    permissible_values:
+      LLM_GENERATION:
+      HUMAN_DECISION:
+      UNSEEDED_STOCHASTIC:
+      EXTERNAL_SERVICE:
+        description: Depends on a third-party service whose response may change
+      NETWORK_RETRIEVAL:
+      PHYSICAL_PROCESS:
+      INPUT_SUPERSEDED:
+        description: >-
+          The recorded inputs were later reprocessed or superseded, so the
+          execution cannot be repeated against them even though the code path
+          is deterministic (#412: the round-1 Pareto frontier reproduces
+          run-to-run byte-identically today, but from inputs that no longer
+          exist in their February form).
+      EXTERNAL_EXECUTION:
+        description: >-
+          The step was executed outside this repository, and its environment
+          and intermediate files are not held here, so it cannot be run again
+          from this repository whatever its own seeding (#1787: the 590 nm ART
+          run, whose delivered configuration sets a seed).
+
+  ActivityStatusEnum:
+    permissible_values:
+      COMPLETED:
+      FAILED:
+      PARTIAL:
+      SUPERSEDED:
+
+  ReviewStatusEnum:
+    permissible_values:
+      REVIEWED_ACCEPTED:
+      REVIEWED_MODIFIED:
+      REVIEWED_REJECTED:
+      NOT_REVIEWED:
+
+  OptimizationDirectionEnum:
+    permissible_values:
+      MAXIMIZE:
+      MINIMIZE:
+      TARGET_VALUE:
+
+  ManifestRelationshipEnum:
+    permissible_values:
+      PRECEDING_ROUND:
+      REANALYSIS_OF:
+      TRAINING_INPUT:
+
+  GapTypeEnum:
+    permissible_values:
+      MISSING_CHECKSUM:
+      MISSING_SEED:
+      MISSING_ENVIRONMENT:
+      MISSING_PROTOCOL:
+      MISSING_OPERATOR:
+      MISSING_PARAMETER:
+      MISSING_PROMPT:
+      UNAVAILABLE_ARTIFACT:
+      EXTERNAL_DEPENDENCY:
+      UNVERIFIED_REPLAY:
+      CONFLICTING_RECORD:
+        description: >-
+          The repository holds two or more mutually contradictory records of the
+          same fact and nothing in it can adjudicate between them. Distinct from
+          the MISSING_* types: the information is not absent but duplicated and
+          inconsistent, so any downstream claim silently depends on which record
+          was believed. Added in v1.2.0 after an independent audit found three
+          instances.
+
+  GapStatusEnum:
+    permissible_values:
+      OPEN:
+      CLOSED:
+      WONTFIX:
+
+  IntegrityErrorCodeEnum:
+    description: >-
+      The codes check_manifest_integrity raises as errors, and so the codes a gap
+      can acknowledge. Kept equal to INTEGRITY_ERROR_CODES in
+      microgrowagents.provenance.manifest by a test.
+    permissible_values:
+      CYCLE:
+        description: An activity participates in a lineage cycle
+      DANGLING_REFERENCE:
+        description: A record references an entity, activity or agent that is absent
+      MISSING_NONDETERMINISM_RECORD:
+        description: A boundary activity does not document its nondeterminism
+      MISSING_REPLAY_SPEC:
+        description: A replayable activity has no replay record, or its determinism class is unknown
+      MISSING_SEED:
+        description: A seeded stochastic activity records no random seed
+      UNFROZEN_BOUNDARY_OUTPUT:
+        description: An output of a boundary activity is not frozen, or has no digest to pin it
+
+  SeverityEnum:
+    permissible_values:
+      BLOCKING:
+        description: Prevents reproduction or invalidates a claim
+      MAJOR:
+        description: Materially weakens reproducibility or interpretation
+      MINOR:
+        description: Noted for completeness; no material impact

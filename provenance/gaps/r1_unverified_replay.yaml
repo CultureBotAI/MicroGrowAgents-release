@@ -1,0 +1,24 @@
+gap_id: gap:r1_unverified_replay
+gap_type: UNVERIFIED_REPLAY
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+description: 'RESOLVED 2026-07-27. Every replayable step in the round-1 deterministic closure has been
+  executed and compared against its recorded output: 6 of 6 VERIFIED as of 2026-07-27. Outcomes are stamped
+  into each ReplaySpec from data/provenance/replay_results.json, which scripts/run_provenance_replay.py
+  writes. Originally raised when every ReplaySpec carried NOT_ATTEMPTED. (Count dated 2026-08-07 per #211:
+  replay state is machine-local, so a closure count is recorded as a dated snapshot rather than a live
+  claim; `just verify-provenance-replay` reports the current state on any machine.)
+
+  CORRECTED 2026-08-10 (#412/#428): two of those six VERIFIED stamps were VACUOUS - the #403
+  untouched-output guard later showed act:r1_response_surfaces and act:r1_optimization ran commands
+  that never wrote their expected outputs, so the harness had verified untouched files against their
+  own recorded hashes (a third, act:r1_sheet_extraction, had the same defect and was fixed with a
+  corrected replay command that verifies genuinely). Both vacuous activities are now boundary-class
+  with sha-frozen outputs; the honest round-1 closure snapshot is 4 of 4 VERIFIED as of 2026-08-10.
+  This gap stays CLOSED - its subject was whether replays had been EXECUTED, and they had - but the
+  6-of-6 figure above must not be quoted as evidence those six all reproduced.'
+consequence: None remaining. The deterministic closure is now a demonstrated claim for round 1, not a
+  structural one.
+remediation: Done. Re-run `just verify-provenance-replay` after changing any replayed script or its inputs,
+  so the stamped outcomes do not go stale.

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_reported_results_20261203.py",
+  "det_md_baseline": {
+    "source": {
+      "path": "data/processed/microgrow.duckdb",
+      "sha256": "6e174600d34ef15c68f7c8ef68ec6e7eb3f661ff606dddae77967edb9707c763",
+      "availability": "not distributed; see docs/DATABASE_SNAPSHOT.md"
+    },
+    "selection_rules_from": "scripts/ablation/det_md_baseline.py",
+    "organisms_in_the_15_genera": 3116,
+    "of_these_linked_to_any_medium": 79,
+    "selected_entries": {
+      "Det-MD-A": {
+        "total": 37,
+        "media": 37,
+        "solutions": 0,
+        "templates": 0
+      },
+      "Det-MD-B": {
+        "total": 301,
+        "media": 149,
+        "solutions": 151,
+        "templates": 1
+      }
+    },
+    "det_md_b_entries_matching_only_tris_buffer_names": 8,
+    "note": "Det-MD-A selects through organisms. Det-MD-B uses no organisms: it selects every entry with an ingredient whose name contains one of methanol, formate, methylamin, formaldehyde."
+  },
+  "design_archive_2026-01-29": {
+    "source": {
+      "path": "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz",
+      "sha256": "d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e",
+      "availability": "withheld; docs/exploratory/V10_DESIGN_EVALUATION_20261009.md reproduces the criterion"
+    },
+    "maxpro_criterion": 0.6650877629782945,
+    "criterion_scale": "concentrations in mM; it depends on units and bounds, so it does not rank designs",
+    "optimization_seconds": 122.17368793487549,
+    "optimization_iterations": 15,
+    "candidate_points": 1147
+  },
+  "round2_nd_below_lowest_standard": {
+    "source": {
+      "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+      "sha256": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4",
+      "availability": "in the data deposit"
+    },
+    "rule": "absorbance at 660 nm below the lowest per-level median of the same plate's standards (three wells a level)",
+    "sample_wells": 292,
+    "below": {
+      "t1": 87,
+      "t2": 63,
+      "t3": 16
+    },
+    "fuller_check": "scripts/adhoc/arsenazo_range_check_round2_1520.py"
+  },
+  "held_out_benchmark_590": {
+    "source": {
+      "path": "provenance/prediction_error_supplement/inputs/benchmark_predictions_590.tsv",
+      "sha256": "4032b67b7910d90e5b9c2ee6594e6b6a5723bab3f2525f82235b5555b6e07711",
+      "availability": "in this repository"
+    },
+    "bootstrap_from": "scripts/benchmark/benchmark_uncertainty.py",
+    "conditions": 70,
+    "resamples": 2000,
+    "seed": 0,
+    "r2": {
+      "RandomForest": {
+        "point": 0.5101,
+        "ci95": [
+          0.1863,
+          0.7228
+        ]
+      },
+      "GradientBoosting": {
+        "point": 0.5875,
+        "ci95": [
+          0.3344,
+          0.774
+        ]
+      },
+      "GaussianProcess": {
+        "point": 0.6075,
+        "ci95": [
+          0.2864,
+          0.8063
+        ]
+      }
+    },
+    "limitation": "percentile intervals: with 70 conditions, resampled R2 is skewed and biased downward"
+  }
+}

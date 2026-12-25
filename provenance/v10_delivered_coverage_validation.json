@@ -1,0 +1,101 @@
+{
+  "issue": 929,
+  "source": {
+    "version": "v10-maxprooptblock-long-20260129-500mM",
+    "archive": {
+      "filename": "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz",
+      "sha256": "d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e",
+      "path": "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz",
+      "verified": true
+    },
+    "members": {
+      "candidate_points_v10.csv": {
+        "member": "plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv",
+        "sha256": "664a5c003d16fe3c32c0b68b7890cc7094313af00b263d17901b4e65d1e126c6"
+      },
+      "design_matrix_v10.csv": {
+        "member": "plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv",
+        "sha256": "19702c939e135e508159ee87eb7f81cef4f52564d70b108c91fdb33df99e43be"
+      },
+      "factors_v10.json": {
+        "member": "plate_designs_v10_maxprooptblock_long/factors_v10.json",
+        "sha256": "a8535a9ee8673f0163001afd17e84b21ae303b4838d60715fc1bbd26ff358792"
+      }
+    },
+    "extracted_directory": null,
+    "manifest_sha256": "ff3963af07a23ae4d85794a11364c6c8b479aa0f8179342c2f9ade5b9b0ca906",
+    "candidate_count": 1147,
+    "selected_exact_candidate_members": 69,
+    "coordinate_checks": {
+      "delivered_cells_checked": 414,
+      "delivered_max_absolute_difference_mM": "4.999803E-8",
+      "delivered_rule": "half one unit in the last decimal place of each recorded CSV coordinate",
+      "well_cells_checked": 1656,
+      "well_to_delivered_half_unit_mM": "5E-7",
+      "well_to_archive_rule": "sum of the delivered cell half-unit and the six-decimal well half-unit",
+      "well_cells_requiring_combined_allowance": 16
+    },
+    "delivered_sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+    "executed_sha256": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4"
+  },
+  "coordinates": "delivered",
+  "wells_per_plate": {
+    "1": 72,
+    "2": 68,
+    "3": 68,
+    "4": 68
+  },
+  "outside_candidate_envelope": {
+    "Total_Phosphate": [
+      0,
+      0.5060937441885471,
+      49.932124668266624
+    ],
+    "(NH4)2SO4": [
+      0,
+      1.358377842232585,
+      99.86922846361995
+    ],
+    "CoCl2": [
+      0,
+      0.0003151220703497529,
+      0.09996127414498479
+    ],
+    "Succinate": [
+      0,
+      0.42172535955905915,
+      149.4539879567921
+    ],
+    "Methanol": [
+      0,
+      15.02185283228755,
+      499.94259137194604
+    ],
+    "PQQ": [
+      0,
+      5.323516945354641e-05,
+      0.004999019005103037
+    ]
+  },
+  "render": {
+    "command": "uv run python scripts/regenerate_v10_scatterplot_matrix.py --coordinates delivered --no-title",
+    "dpi": 300,
+    "title_visible": false,
+    "producer_sha256": "0faeced90beed90774ea9fa6189f50aa9c40a1dd547668936eab72dbf4f8a4ad",
+    "png_path": "outputs/round2_design_coverage_matched_20260129/scatterplot_matrix_v10_delivered_coordinates.png",
+    "png_sha256": "363ac7b31e700ad751f855066f4f3201db759e580247cda80abe43f289b31d1a"
+  },
+  "preserved_originals": {
+    "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz": "d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4",
+    "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv": "1205b5bcc58c502f81e547a53a365303222d4542438db5671dd58fb08f6e037e",
+    "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv": "c49ec395036e2be8832c74741bc479a4229817d594412b44153ebfea97e19b1e",
+    "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/block_assignments_v10.csv": "c788dac511faadfb67b5bc151d5be3500ee7640a99516da5f7c0648749b5a6cb",
+    "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/factors_v10.json": "09a895fc76eb5556fb4758beff339cbd59efe61b399b911139c200129ec85bee",
+    "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/lhs_scatterplot_matrix_v10_maxprooptblock_long.png": "5dcb904f35e3809b2ab4e30fee0468ce218d27ba8330e884a4569442c0365bf9",
+    "outputs/round2_design_coverage_delivered/scatterplot_matrix_v10_delivered_coordinates_render.json": "6dc4d88953866aed0613c950a856620c32143a434527d99d82fa1a560f0d1a9e",
+    "outputs/round2_design_coverage_delivered/scatterplot_matrix_v10_delivered_coordinates.pdf": "8fbb5f334660dc679e90ab9f6068c6c977749706b4593bf3cb84f58bdf76d176",
+    "outputs/round2_design_coverage_delivered/scatterplot_matrix_v10_delivered_coordinates.png": "543c85b3941e768c6d2f41efd7180481ca345b2a7988d97731441f0221a9d751"
+  }
+}

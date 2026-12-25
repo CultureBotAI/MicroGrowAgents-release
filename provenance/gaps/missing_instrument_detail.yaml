@@ -1,0 +1,59 @@
+gap_id: gap:missing_instrument_detail
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-24'
+affected_activities:
+- act:r1_measurement
+- act:r2_measurement_growth
+- act:r2_measurement_nd
+- act:r2_validation_48well_measurement
+description: 'NARROWED 2026-12-15 (#2234). On 2026-12-14 the operator stated that round 1''s growth was
+  read at 600 nm on the Synergy H4, and that round 2''s OD600 biomass read, the preparation without dye,
+  was done on the same Synergy H4 reader as the arsenazo read (docs/EXPERIMENTALIST_QS_RESOLVED.md, section
+  0h, the reply of 2026-12-14). mod:r1_od600 is ATTESTED_BY_PARTICIPANT with that answer, and the device
+  of round 2''s undyed 600 nm read is named. A statement is not an export header, so the serial, firmware
+  and settings of those runs remain unrecorded. NARROWED 2026-12-11. The operator named the reader model of round 1''s growth reads, a
+  BioTek Synergy H4 (docs/EXPERIMENTALIST_QS_RESOLVED.md, section 0h, answer 3). For the arsenazo reads,
+  the operator confirmed one wavelength for both rounds and pointed to the data files'' labels, which name
+  660 nm; that the same answer confirms the Synergy H4 for both rounds is the record''s reading of it
+  (answer 2). A model name is not an export header, so the serial, firmware and settings of those runs
+  remain unrecorded. NARROWED 2026-07-28. What REMAINS: Biolog reader serial, firmware and gain settings were
+  not captured, and no export header exists for the round-1 run or the round-2 arsenazo run. RESOLVED,
+  and previously overstated here: this gap used to say the 48-well validation''s plate reader and shaker
+  are ''recorded NOWHERE''. They are. The Gen5 header in the delivered workbook gives BioTek Synergy H1,
+  serial 201105D, Gen5 3.10.06, 48-well plate, 30 C setpoint, 48:00:00 runtime at 20-minute intervals,
+  600 nm, and shake ''double orbital, continuous, 807 cpm (1 mm)'' - see docs/EXPERIMENTALIST_QS_RESOLVED.md.
+  The 2026-06-24 ''AUTHOR INPUT NEEDED'' manuscript comment asking for that make and model is therefore
+  answerable from data already in hand and does not need the bench.'
+consequence: 'CORRECTED 2026-08-02: this said the orthogonal validation''s cultivation hardware ''is unspecified'',
+  two lines after this same record lists the 48-well workbook''s complete Gen5 header as the thing we
+  already have. The 48-well validation''s instrument IS specified. What is unspecified is the BIOLOG reader''s
+  serial, firmware and gain, and the round-1 run''s export header — as the What-it-is field above states.
+  So the format-difference argument that gives Figure 7 its value is assessable; what remains incomplete
+  is the manuscript''s Key Resources Table, for the round-1 and Biolog rows rather than the 48-well one.
+  ADDED 2026-12-15 (#2239): the round-2 arsenazo run on the Synergy H4, undyed read included (act:r2_measurement_nd),
+  has no export header either, as the What-it-is field states; that activity is now listed among the affected ones.'
+remediation: 'SPLIT 2026-07-31, because this asked the bench for something we already have and that made
+  the whole item look blocked on them. OURS, no bench input needed: paste the 48-well hardware into the
+  Key Resources Table - it is already recovered from the Gen5 header in the delivered workbook (BioTek
+  Synergy H1, serial 201105D, Gen5 3.10.06, 48-well, 30 C, 48:00:00 at 20-minute intervals, 600 nm, shake
+  ''double orbital''). THEIRS, and the only part that needs asking: a plate-reader export header for the
+  round-1 run and for the round-2 arsenazo run, plus the Biolog firmware, gain and path-length settings
+  - tracked as A3 in the published questions document. The round-1 workbook has no instrument metadata
+  in any internal part, so no further digging on our side can produce it. ADDED 2026-12-12 (#2126):
+  also the wavelength round 1''s growth was read at. A direct question of 2026-12-10 left it unanswered
+  (#2144). The owner decided on 2026-12-12 to ask it again as an open question that names no
+  wavelength; ASKED 2026-12-13 (#2138). ANSWERED 2026-12-14 (#2234): 600 nm, on the Synergy H4;
+  mod:r1_od600 moved to ATTESTED_BY_PARTICIPANT with the answer. Of THEIRS, the export headers and the
+  Biolog settings are what still needs asking.'
+wavelength_claims:
+- modality: mod:r1_od600
+  wavelength_nm: 600.0
+  evidence_class: ATTESTED_BY_PARTICIPANT
+- modality: mod:r1_nd
+  wavelength_nm: 660.0
+  evidence_class: ATTESTED_BY_PARTICIPANT
+- modality: mod:r2_nd
+  wavelength_nm: 660.0
+  evidence_class: ATTESTED_BY_PARTICIPANT

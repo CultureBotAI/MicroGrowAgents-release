@@ -1,0 +1,214 @@
+# A4 statements file (records only): testable statements about growth or a factor's effect,
+# extracted from the design records, with each statement's rule, factor, predicted sign of
+# RAISING the factor and date-gate class FIXED HERE, with the WP8 plan, before any result.
+# Part of knowledge_layer_attribution_v1.yaml. Nothing here is a label; labels are computed
+# later under the plan's rules.
+#
+# Paths are under the maintainer checkout's gitignored data/ unless they start with notes/ or
+# src/. Excerpts are at most 25 words, quoted from the record.
+schema_version: 1
+plan_id: exploratory-knowledge-layer-attribution-v1
+
+gate:
+  round1_data_first: '2026-01-31 (Round-1 growth workbook docProps created; first evidence of data 2026-02-09)'
+  round2_data_first: '2026-05-01 (first Round-2 plate read)'
+  prior_means: recorded before the first Round-1 data; every scored measure uses Round-2 data, so a prior also precedes the data it is scored against
+  date_evidence_pass: [commit date of a tracked copy, date written in the document]
+  every_prior_below: dated 2026-01-26 or earlier by an in-document date, so the choice between the two Round-1 dates changes no class
+
+version_chain:   # A4 step 1, records only
+  dbtl0_activity: act:r0_mp_plus_design (MP_plus v1, 2026-01-24); its prompt is byte-identical to MP_plus_v1/prompt.md
+  ctrl_media_recipe_record: >-
+    No MP_plus record (v1-v4, VERSION_HISTORY.md, IMPLEMENTATION_SUMMARY_2026-01-24.md, the copies
+    tracked at 233562fd) states the six-factor recipe. Succinate 15 mM, methanol 125 mM and PQQ 1 uM
+    are already the Control row of the LHS v6/v7 designs of 2026-01-21. Phosphate 25 mM, (NH4)2SO4 50
+    mM and CoCl2 1 uM, and the label "MP_plus standard", first appear in the v10 design archive of
+    2026-01-28. act:r1_range_selection (HUMAN_JUDGEMENT) and act:r1_design_generation have no MP_plus
+    input. Who chose 25 mM, 50 mM and 1 uM, and why, is not recorded.
+  nitrogen_phosphate_enrichment: >-
+    No design record dated before the Round-1 data states a direction for nitrogen or phosphate
+    enrichment; the "boosted N/P" wording is the 2026-08 builder's description (statement L4).
+
+statements:
+  - id: P1
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    date_evidence: in-document (section "MP_plus_v1 (2026-01-24)"; "Last Updated 2026-01-24")
+    record_family: MP_plus v1 (DBTL0)
+    excerpt: "Sodium Succinate (5-15 mM, vs. 0-2 mM baseline) ... co-substrate with methanol ... Expected Impact: Increased biomass"
+    topic: succinate as co-substrate
+    rule: directional
+    factor: Succinate
+    raise_sign: 1
+    date_gate: prior
+    test_data: Round 2 E1 (succinate varied)
+  - id: P2
+    source: data/designs/MP_plus/MP_plus_v2/CRITICAL_CORRECTIONS.md
+    sha256: b0f3702479a6cb39ea80c821eb88ddac0fec8940c4a3a91c4c05511f34c22abc
+    date: '2026-01-24'
+    date_evidence: in-document ("Date 2026-01-24")
+    record_family: MP_plus v2
+    excerpt: "PQQ is ESSENTIAL for XoxF-MDH ... Without PQQ, XoxF-MDH CANNOT function"
+    topic: PQQ supplementation
+    rule: directional
+    factor: PQQ
+    raise_sign: 1
+    date_gate: prior
+    note: the same document makes removal conditional on a genome check of PQQ biosynthesis
+    test_data: Round 2 E1 (PQQ varied; MP level 0 lies outside the design)
+  - id: P3
+    source: data/designs/MP_plus/MP_PLUS_V4_FINAL_SUMMARY.md
+    sha256: 48c70990f5d046bb425a99bebc260b72feb209022b72fdd5213f79a15f55eab5
+    date: '2026-01-26'
+    date_evidence: in-document ("Date 2026-01-26")
+    record_family: MP_plus v4
+    excerpt: "PQQ removal prevented (maintained at >=0.5 uM, mechanistically essential)"
+    topic: PQQ supplementation
+    rule: directional
+    factor: PQQ
+    raise_sign: 1
+    date_gate: prior
+    test_data: Round 2 E1 (PQQ varied; MP level 0 lies outside the design)
+  - id: P4
+    source: data/designs/MP_plus/MP_plus_v2/ingredient_recommendations.md
+    sha256: 9d687bdcf291e98757aebf15ad621f42700c0aeaf79c1ea434bea5f850182f3e
+    date: '2026-01-24'
+    date_evidence: in-document ("Generated 2026-01-24")
+    record_family: MP_plus v2
+    excerpt: "suggests M. extorquens biosynthesizes PQQ endogenously. Current 0.5 uM likely sufficient. Not recommended unless growth limitation observed."
+    topic: endogenous PQQ synthesis
+    rule: not_testable
+    factor: PQQ
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: a no-effect statement; the plan sets no equivalence margin, so absence of an effect cannot be scored
+  - id: P5
+    source: data/designs/MP_latinhypercube/VARIED_COMPONENTS_v4.md
+    sha256: 50b7d4d926a489c91249c64e4cc9d1d63e6df52baed65b506f761960ab91fff1
+    date: '2026-01-21'
+    date_evidence: in-document ("Date 2026-01-21")
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Role: B12 (cobalamin) biosynthesis cofactor. Interaction: Co2+ x Methanol -> B12-dependent methylotrophy"
+    topic: cobalt rather than B12
+    rule: importance
+    factor: Co
+    raise_sign: null
+    date_gate: prior
+    test_data: Round 2 E1 H_tot for Co
+  - id: P6
+    source: data/designs/MP_latinhypercube/VARIED_COMPONENTS_v4.md
+    sha256: 50b7d4d926a489c91249c64e4cc9d1d63e6df52baed65b506f761960ab91fff1
+    date: '2026-01-21'
+    date_evidence: in-document ("Date 2026-01-21")
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Growth Mode: XoxF-dependent methylotrophy (Ca-free, lanthanide-dependent)"
+    topic: XoxF and rare earths in the dmxaF strain
+    rule: not_testable
+    factor: null
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: Nd was fixed and calcium absent in Round 2; neither was varied
+  - id: P7
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    date_evidence: in-document
+    record_family: MP_plus v1 (DBTL0)
+    excerpt: "No Ca2+ sources, no strong Nd chelators, commercially available"
+    topic: calcium and citrate exclusions
+    rule: not_testable
+    factor: null
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: a design constraint; calcium was never varied
+  - id: P8
+    source: data/designs/MP_plus/MP_PLUS_V4_FINAL_SUMMARY.md
+    sha256: 48c70990f5d046bb425a99bebc260b72feb209022b72fdd5213f79a15f55eab5
+    date: '2026-01-26'
+    date_evidence: in-document
+    record_family: MP_plus v4
+    excerpt: "Cobalamin (0.05-0.1 uM) - Vitamin B12 [NEW in v4] ... Methyltransferases, methionine synthase, C1 metabolism support"
+    topic: cobalt rather than B12
+    rule: not_testable
+    factor: null
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: vitamin B12 was never added or varied in Rounds 1-2
+  - id: P9
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    date_evidence: in-document
+    record_family: MP_plus v1 (DBTL0)
+    excerpt_is_summary: true
+    excerpt: "summary of five growth-category entries - sodium L-malate, sodium formate, riboflavin, alpha-ketoglutarate, taurine"
+    topic: other growth additions
+    rule: not_testable
+    factor: null
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: none of these ingredients was added or varied in Rounds 1-2
+
+recorded_later:   # listed, not scored as priors
+  - id: L1
+    source: notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md
+    sha256: aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b
+    date: '2026-05-16 (first commit 8e809812); cites v10 plate data'
+    excerpt: "absence of a dose-response to supplemental PQQ across 50-5000 nM in v10 plate data suggests endogenous PQQ synthesis may saturate"
+    topic: endogenous PQQ synthesis
+    rule: directional
+    factor: PQQ
+    raise_sign: null
+    date_gate: recorded_later
+  - id: L2
+    source: notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md
+    sha256: aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b
+    date: '2026-02-17 (in-document correction); first commit 2026-05-16'
+    excerpt: "Both MxaF-MDH and XoxF-MDH require PQQ as organic cofactor ... PQQ is not dispensable for either enzyme"
+    topic: PQQ supplementation
+    rule: directional
+    factor: PQQ
+    raise_sign: 1
+    date_gate: recorded_later
+  - id: L3
+    source: notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md
+    sha256: aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b
+    date: '2026-05-16 (first commit)'
+    excerpt: "CoCl2 in MP medium serves as the cobalt source for cobalamin (Vitamin B12) biosynthesis"
+    topic: cobalt rather than B12
+    rule: importance
+    factor: Co
+    raise_sign: null
+    date_gate: recorded_later
+  - id: L4
+    source: src/microgrowagents/provenance/builder/round0.py
+    sha256: ada05dadb020d562733e91d9805f78b3c2a17620e283e25947d05d71f6b6a7a1
+    date: '2026-08-26 (first commit cb42e789); round recorded 2026-08-12 (#518)'
+    excerpt: "enriching published MP into the MP_plus formulation whose standard point is ctrl_media: boosted N/P, succinate added"
+    topic: nitrogen and phosphate enrichment
+    rule: directional
+    factor: null
+    raise_sign: null
+    date_gate: recorded_later
+
+out_of_scope_nd:   # Nd-depletion predictions; listed, not scored
+  - id: N1
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    excerpt: "Recommend additional ingredients to enhance Nd depletion beyond MP-Nd-10 baseline (92% -> >95%)"
+  - id: N2
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    excerpt: "Increased PQQ (1-5 uM, vs. 0.5 uM baseline) ... Expected Impact: 1-2% Nd depletion via faster methanol oxidation"
+  - id: N3
+    source: data/designs/MP_plus/VERSION_HISTORY.md
+    sha256: 7834cc2c3a975ca94ad13ae86a96b7dff76c69990693f26c5a19d3b4213ab94f
+    date: '2026-01-24'
+    excerpt: "Increased Sodium Citrate (15-25 mM, vs. 12 mM baseline) ... Expected Impact: Prevent precipitation at higher Nd concentrations"
+
+owner_questions:
+  - Who chose phosphate 25 mM, (NH4)2SO4 50 mM and CoCl2 1 uM for ctrl_media on 2026-01-28, and from which record?
+  - Do the MP_plus v5-v9 records, dated 2026-02-02/03 only by file modification time, belong to Round 0?

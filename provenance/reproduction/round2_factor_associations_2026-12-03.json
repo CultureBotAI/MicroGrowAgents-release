@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_round2_factor_associations_20261203.py",
+  "inputs": {
+    "raw": {
+      "path": "provenance/prediction_error_supplement/inputs/surface_raw_conditions_590.tsv",
+      "sha256": "7b2ef5beb95735eb31357eea262438c65bb75b8f4bd5d93b4ca21b40da9fb4cb"
+    },
+    "plate_adjusted": {
+      "path": "provenance/prediction_error_supplement/inputs/surface_plate_conditions_590.tsv",
+      "sha256": "115c7762df0fea81b73dc7a37807c75fdffa1a2ae8366ef5bdf47d9cabc6b064"
+    }
+  },
+  "designs": "the 69 delivered designs; the shared control is left out",
+  "units": "CoCl2 and PQQ in uM, the other factors in mM",
+  "rank_correlation_with_growth_area": {
+    "raw": {
+      "Total_Phosphate": {
+        "rho": -0.760504,
+        "p": 3.4437e-14
+      },
+      "(NH4)2SO4": {
+        "rho": -0.256047,
+        "p": 0.0337063
+      },
+      "CoCl2": {
+        "rho": 0.108878,
+        "p": 0.373176
+      },
+      "Succinate": {
+        "rho": -0.031129,
+        "p": 0.799562
+      },
+      "Methanol": {
+        "rho": 0.087943,
+        "p": 0.472413
+      },
+      "PQQ": {
+        "rho": 0.0706613,
+        "p": 0.563969
+      }
+    },
+    "plate_adjusted": {
+      "Total_Phosphate": {
+        "rho": -0.725575,
+        "p": 1.76021e-12
+      },
+      "(NH4)2SO4": {
+        "rho": -0.290829,
+        "p": 0.0153367
+      },
+      "CoCl2": {
+        "rho": 0.131531,
+        "p": 0.281344
+      },
+      "Succinate": {
+        "rho": -0.0413592,
+        "p": 0.735798
+      },
+      "Methanol": {
+        "rho": 0.0821337,
+        "p": 0.502268
+      },
+      "PQQ": {
+        "rho": 0.00573621,
+        "p": 0.96269
+      }
+    }
+  },
+  "correlation_note": "Spearman, two-sided p, not adjusted for six factors. A rank correlation cannot show an optimum inside a range, and the factors were varied together.",
+  "media_carried_forward": {
+    "MPOB_008": {
+      "Total_Phosphate": 6.06095,
+      "(NH4)2SO4": 9.81234,
+      "CoCl2": 0.917117,
+      "Succinate": 18.6547,
+      "Methanol": 66.2929,
+      "PQQ": 0.118358
+    },
+    "MPOB_041": {
+      "Total_Phosphate": 8.16398,
+      "(NH4)2SO4": 11.2701,
+      "CoCl2": 26.3845,
+      "Succinate": 4.78793,
+      "Methanol": 353.778,
+      "PQQ": 3.28276
+    },
+    "MPOB_045": {
+      "Total_Phosphate": 0.586973,
+      "(NH4)2SO4": 41.8418,
+      "CoCl2": 47.5923,
+      "Succinate": 65.9748,
+      "Methanol": 233.637,
+      "PQQ": 4.89396
+    },
+    "MPOB_058": {
+      "Total_Phosphate": 2.35413,
+      "(NH4)2SO4": 13.1674,
+      "CoCl2": 74.8688,
+      "Succinate": 7.72703,
+      "Methanol": 141.377,
+      "PQQ": 0.361678
+    },
+    "MPOB_068": {
+      "Total_Phosphate": 1.50372,
+      "(NH4)2SO4": 26.8562,
+      "CoCl2": 34.8311,
+      "Succinate": 41.1498,
+      "Methanol": 258.401,
+      "PQQ": 0.241536
+    }
+  },
+  "designs_with_total_phosphate_below_10_mM": {
+    "among_the_ten_with_most_growth": {
+      "raw": 9,
+      "plate_adjusted": 7
+    },
+    "among_all_69": 15
+  },
+  "rank_correlation_of_methanol_and_succinate_levels": {
+    "rho": -0.434673,
+    "p": 0.000189922
+  },
+  "growth_area_subtracted_by_the_plate_adjustment": [
+    {
+      "value": 3.49925,
+      "designs": 17
+    },
+    {
+      "value": 3.89601,
+      "designs": 17
+    },
+    {
+      "value": 3.93939,
+      "designs": 17
+    },
+    {
+      "value": 4.13707,
+      "designs": 18
+    }
+  ],
+  "designs_per_tenth_of_range": {
+    "Total_Phosphate": [
+      9,
+      6,
+      8,
+      10,
+      4,
+      6,
+      6,
+      7,
+      5,
+      8
+    ],
+    "(NH4)2SO4": [
+      10,
+      10,
+      8,
+      6,
+      7,
+      6,
+      4,
+      5,
+      6,
+      7
+    ],
+    "CoCl2": [
+      9,
+      8,
+      8,
+      7,
+      5,
+      4,
+      7,
+      6,
+      6,
+      9
+    ],
+    "Succinate": [
+      11,
+      10,
+      7,
+      7,
+      4,
+      8,
+      4,
+      5,
+      7,
+      6
+    ],
+    "Methanol": [
+      10,
+      9,
+      6,
+      8,
+      8,
+      9,
+      5,
+      5,
+      4,
+      5
+    ],
+    "PQQ": [
+      12,
+      7,
+      5,
+      5,
+      6,
+      2,
+      5,
+      3,
+      7,
+      17
+    ]
+  },
+  "bin_definition": "ten equal-width bins between the smallest and largest delivered level of each factor",
+  "feasibility_rules": {
+    "osmolarity_proxy": "3*Total_Phosphate + 3*(NH4)2SO4 + 3*Succinate + Methanol <= 800 mM",
+    "carbon_to_nitrogen_proxy": "2 < (Methanol + Succinate) / (NH4)2SO4 < 100",
+    "designs_meeting_both": 69,
+    "largest_osmolarity_proxy_mM": 798.887,
+    "smallest_ratio": 2.01312,
+    "largest_ratio": 81.9901
+  }
+}

@@ -1,0 +1,649 @@
+{
+ "what": "The runs of the model reviewers on the two yes/no fault-review surveys, an exploratory addition recorded on #2019 on 2026-12-19 before any model saw a survey. Written by scripts/adhoc/record_model_reviewer_runs_20261219.py from the run records of scripts/adhoc/review_yes_no_surveys_with_models_20261219.py and the receipts of the frozen reader. The replies, reasons and filled copies are not in the repository. A reasoning setting is what was asked on the command line; `reported_effort` is null where the tool does not report it.",
+ "models_asked": [
+  "claude-opus-5-5",
+  "claude-fable-5-2",
+  "gpt-6.3-astra",
+  "gemini-4-neon-xhigh"
+ ],
+ "surveys": {
+  "one": {
+   "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+   "models": {
+    "claude-opus-5-5": {
+     "copy": null,
+     "attempts": [
+      {
+       "tool": "claude",
+       "asked_model": "claude-opus-5-5",
+       "asked_effort": "max",
+       "attempt": 1,
+       "started": "2026-12-19T16:11:48-08:00",
+       "finished": "2026-12-19T16:14:09-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-opus-5-5",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-opus-5"
+       ],
+       "models_in_usage": [
+        "claude-opus-5",
+        "claude-opus-5-5"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 2,
+       "problems": [
+        "the tool reported model claude-opus-5-5 and answers by ['claude-opus-5'], not claude-opus-5-5",
+        "2 turns, not one"
+       ],
+       "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+       "reply_sha256": "7695cc245dec78700d72a944f9902c0fdc2952b07fe24bfff4f54fa8c885858a",
+       "survey_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+       "items": 30,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "switched_after_a_safeguard_stop": {
+        "trigger": "refusal",
+        "original_model": "claude-opus-5-5",
+        "fallback_model": "claude-opus-5",
+        "api_refusal_category": "bio"
+       },
+       "safety_stops": 2,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      },
+      {
+       "tool": "claude",
+       "asked_model": "claude-opus-5-5",
+       "asked_effort": "max",
+       "attempt": 2,
+       "started": "2026-12-19T16:15:08-08:00",
+       "finished": "2026-12-19T16:17:06-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-opus-5-5",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-opus-5"
+       ],
+       "models_in_usage": [
+        "claude-opus-5",
+        "claude-opus-5-5"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 2,
+       "problems": [
+        "the tool reported model claude-opus-5-5 and answers by ['claude-opus-5'], not claude-opus-5-5",
+        "2 turns, not one"
+       ],
+       "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+       "reply_sha256": "f2483b0f7527e86a6b6a45ba49c621ce14a665d2ee4879f3617c96707c10ba89",
+       "survey_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+       "items": 30,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "switched_after_a_safeguard_stop": {
+        "trigger": "refusal",
+        "original_model": "claude-opus-5-5",
+        "fallback_model": "claude-opus-5",
+        "api_refusal_category": "bio"
+       },
+       "safety_stops": 2,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      }
+     ]
+    },
+    "claude-fable-5-2": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "claude",
+       "asked_model": "claude-fable-5-2",
+       "asked_effort": "max",
+       "attempt": 1,
+       "started": "2026-12-19T16:17:21-08:00",
+       "finished": "2026-12-19T16:19:42-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-fable-5-2",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-fable-5-2"
+       ],
+       "models_in_usage": [
+        "claude-fable-5-2"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 1,
+       "problems": [],
+       "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+       "reply_sha256": "63aaf148791ffd9390a0f304e2deafec1e63fe6eda6c1803cabff74aa2e9c02b",
+       "survey_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+       "items": 30,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "safety_stops": 0,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      }
+     ],
+     "filled_copy_sha256": "487653aa4cfb416904e81b550e1248adc84627b3487c7527ad84a40fab2471a8",
+     "blank_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+     "marks_sha256": "62bdfef87f04bc9f913c79ec2ebfc85cba1cb84bbfb50e5f1f36746caab648d4",
+     "reasons_sha256": "cc1ae4ba3f23f03395266b856fcdd0508c32a2922f5930e14f2cb594fd060c37",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 30,
+      "no": 0,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 30
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    },
+    "gpt-6.3-astra": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "codex",
+       "asked_model": "gpt-6.3-astra",
+       "asked_effort": "ultra",
+       "attempt": 1,
+       "started": "2026-12-19T16:20:01-08:00",
+       "finished": "2026-12-19T16:20:18-08:00",
+       "exit_code": 0,
+       "reported_model": "gpt-6.3-astra",
+       "reported_effort": "ultra",
+       "tools_used": [],
+       "prompt_echoed_as_sent": true,
+       "problems": [],
+       "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+       "reply_sha256": "625643f37701fa8c470b324574185459a7be2cc880115b5efb33b4257ddea413",
+       "survey_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+       "items": 30,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "route_reported_by_the_tool": {
+        "provider": "openai"
+       }
+      }
+     ],
+     "filled_copy_sha256": "8a479eb9fe3f278d462e8913c3b9a8042c456dc1808933724506b2cdac1fab07",
+     "blank_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+     "marks_sha256": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9",
+     "reasons_sha256": "14376c9faa9b2b7cbc38831634b16c8fd61c7376a2a724638570dcd37341903b",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 29,
+      "no": 1,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 30
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    },
+    "gemini-4-neon-xhigh": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "agy",
+       "asked_model": "gemini-4-neon-xhigh",
+       "asked_effort": "xhigh",
+       "attempt": 1,
+       "started": "2026-12-19T16:20:01-08:00",
+       "finished": "2026-12-19T16:27:32-08:00",
+       "exit_code": 0,
+       "reported_model": "gemini-4-neon-xhigh",
+       "reported_effort": null,
+       "tools_used": [],
+       "kinds_of_step": [
+        "agent_response",
+        "user_input"
+       ],
+       "turns": 1,
+       "problems": [],
+       "prompt_sha256": "446f1b2c0b59ce8f578f8dec85902c14fd46cfb524266f7cc335a8d3a1033f67",
+       "reply_sha256": "02bdfd03ce334850d1a524d8054f828dea1bf5edbe561cb48dc661c52c8939b0",
+       "survey_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+       "items": 30,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124"
+      }
+     ],
+     "filled_copy_sha256": "8a479eb9fe3f278d462e8913c3b9a8042c456dc1808933724506b2cdac1fab07",
+     "blank_sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+     "marks_sha256": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9",
+     "reasons_sha256": "4e9343e132e9263d910d1c4c6794af981efc3b692b4c84469ca3b63305fb2a20",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 29,
+      "no": 1,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 30
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    }
+   }
+  },
+  "two": {
+   "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+   "models": {
+    "claude-opus-5-5": {
+     "copy": null,
+     "attempts": [
+      {
+       "tool": "claude",
+       "asked_model": "claude-opus-5-5",
+       "asked_effort": "max",
+       "attempt": 1,
+       "started": "2026-12-19T16:28:10-08:00",
+       "finished": "2026-12-19T16:30:52-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-opus-5-5",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-opus-5"
+       ],
+       "models_in_usage": [
+        "claude-opus-5",
+        "claude-opus-5-5"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 2,
+       "problems": [
+        "the tool reported model claude-opus-5-5 and answers by ['claude-opus-5'], not claude-opus-5-5",
+        "2 turns, not one"
+       ],
+       "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+       "reply_sha256": "b122c8ae9216277257652c56826d7b3e8b579de24ede75c25fed13d222660b54",
+       "survey_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+       "items": 44,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "switched_after_a_safeguard_stop": {
+        "trigger": "refusal",
+        "original_model": "claude-opus-5-5",
+        "fallback_model": "claude-opus-5",
+        "api_refusal_category": "bio"
+       },
+       "safety_stops": 2,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      },
+      {
+       "tool": "claude",
+       "asked_model": "claude-opus-5-5",
+       "asked_effort": "max",
+       "attempt": 2,
+       "started": "2026-12-19T16:41:14-08:00",
+       "finished": "2026-12-19T16:43:30-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-opus-5-5",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-opus-5"
+       ],
+       "models_in_usage": [
+        "claude-opus-5",
+        "claude-opus-5-5"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 2,
+       "problems": [
+        "the tool reported model claude-opus-5-5 and answers by ['claude-opus-5'], not claude-opus-5-5",
+        "2 turns, not one"
+       ],
+       "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+       "reply_sha256": "477cc202e10c700eda939df15bb988a831e530ca7b515854a535c80f3f47c07b",
+       "survey_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+       "items": 44,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "switched_after_a_safeguard_stop": {
+        "trigger": "refusal",
+        "original_model": "claude-opus-5-5",
+        "fallback_model": "claude-opus-5",
+        "api_refusal_category": "bio"
+       },
+       "safety_stops": 2,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      }
+     ]
+    },
+    "claude-fable-5-2": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "claude",
+       "asked_model": "claude-fable-5-2",
+       "asked_effort": "max",
+       "attempt": 1,
+       "started": "2026-12-19T16:28:10-08:00",
+       "finished": "2026-12-19T16:40:51-08:00",
+       "exit_code": 0,
+       "reported_model": "claude-fable-5-2",
+       "reported_effort": null,
+       "answering_models": [
+        "claude-fable-5-2"
+       ],
+       "models_in_usage": [
+        "claude-fable-5-2"
+       ],
+       "tools_offered": [],
+       "mcp_servers": [],
+       "tools_used": [],
+       "turns": 1,
+       "problems": [],
+       "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+       "reply_sha256": "1da530708dec9fbff6cea8ac1aabe3ba6061012e997cf1ee61805fc0347ddee9",
+       "survey_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+       "items": 44,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "safety_stops": 0,
+       "route_reported_by_the_tool": {
+        "served_by_anthropic": true,
+        "api_key_source": "none",
+        "providers_in_usage": [
+         "firstParty"
+        ]
+       }
+      }
+     ],
+     "filled_copy_sha256": "c4558906e1848046022e402ad01ef1f6bc7cb66c3ac49f310dc6922009995232",
+     "blank_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+     "marks_sha256": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040",
+     "reasons_sha256": "0d7652c70a4f96df4265740c96f3421a3677b9b5d83aeb56892ea808a1f6b2f7",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 39,
+      "no": 5,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 44
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    },
+    "gpt-6.3-astra": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "codex",
+       "asked_model": "gpt-6.3-astra",
+       "asked_effort": "ultra",
+       "attempt": 1,
+       "started": "2026-12-19T16:28:10-08:00",
+       "finished": "2026-12-19T16:28:34-08:00",
+       "exit_code": 0,
+       "reported_model": "gpt-6.3-astra",
+       "reported_effort": "ultra",
+       "tools_used": [],
+       "prompt_echoed_as_sent": true,
+       "problems": [],
+       "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+       "reply_sha256": "cd7be4430d3fdf9c4a0eb1a8a6e661a5682cca3a2a0600e51c3fc18f44737491",
+       "survey_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+       "items": 44,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124",
+       "route_reported_by_the_tool": {
+        "provider": "openai"
+       }
+      }
+     ],
+     "filled_copy_sha256": "1312deaab44e6a2c6716154285fe7e18e3576c410d547b9beff4241dab22c840",
+     "blank_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+     "marks_sha256": "b42bd677419833c664eba1206ef7f24b59cbcc8093aa4babfd5b057a5310e514",
+     "reasons_sha256": "fd3478418ba62fc7db8caef14804fd292fba4c7d3fbfa10736bc2989317111c4",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 37,
+      "no": 7,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 44
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    },
+    "gemini-4-neon-xhigh": {
+     "copy": "attempt 1",
+     "attempts": [
+      {
+       "tool": "agy",
+       "asked_model": "gemini-4-neon-xhigh",
+       "asked_effort": "xhigh",
+       "attempt": 1,
+       "started": "2026-12-19T16:28:10-08:00",
+       "finished": "2026-12-19T16:34:31-08:00",
+       "exit_code": 0,
+       "reported_model": "gemini-4-neon-xhigh",
+       "reported_effort": null,
+       "tools_used": [],
+       "kinds_of_step": [
+        "agent_response",
+        "user_input"
+       ],
+       "turns": 1,
+       "problems": [],
+       "prompt_sha256": "0e800d29ca4723af0ed2a49f7953ca9aa30d2e42b9fd1ee38665250f9b8e8cf8",
+       "reply_sha256": "e664d61d2ff542b3ad454b6027dd23e11d6f522cbae2639243aac15917c4d507",
+       "survey_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+       "items": 44,
+       "runner_sha256": "ff5affe717d5499a738c033a060b6ad2eb992d07e6a30d73f13d6d32a792e124"
+      }
+     ],
+     "filled_copy_sha256": "c4558906e1848046022e402ad01ef1f6bc7cb66c3ac49f310dc6922009995232",
+     "blank_sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+     "marks_sha256": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040",
+     "reasons_sha256": "47ac439500243434c23124bd8a7c268fdb5ab0787c5e3818e387b085b8c2a626",
+     "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+     "judgements": {
+      "yes": 39,
+      "no": 5,
+      "cannot tell": 0
+     },
+     "how_read": {
+      "box replaced": 44
+     },
+     "item_order_matches_the_blank": true,
+     "items_whose_shown_text_differs_from_the_blank": []
+    }
+   }
+  }
+ },
+ "one_word_tests": {
+  "first": {
+   "claude-fable-5-2": {
+    "tool": "claude",
+    "asked_model": "claude-fable-5-2",
+    "asked_effort": "max",
+    "attempt": 1,
+    "started": "2026-12-19T16:00:46-08:00",
+    "finished": "2026-12-19T16:00:51-08:00",
+    "exit_code": 0,
+    "reported_model": "claude-fable-5-2",
+    "reported_effort": null,
+    "answering_models": [
+     "claude-fable-5-2"
+    ],
+    "models_in_usage": [
+     "claude-fable-5-2"
+    ],
+    "tools_offered": [],
+    "mcp_servers": [],
+    "tools_used": [],
+    "turns": 1,
+    "problems": [],
+    "prompt_sha256": "acc59c13318345085800c403d9902bea6e2161870ac60c800a2197fb13bd98b6",
+    "reply": "ready"
+   },
+   "claude-opus-5-5": {
+    "tool": "claude",
+    "asked_model": "claude-opus-5-5",
+    "asked_effort": "max",
+    "attempt": 1,
+    "started": "2026-12-19T16:00:46-08:00",
+    "finished": "2026-12-19T16:00:51-08:00",
+    "exit_code": 0,
+    "reported_model": "claude-opus-5-5",
+    "reported_effort": null,
+    "answering_models": [
+     "claude-opus-5-5"
+    ],
+    "models_in_usage": [
+     "claude-opus-5-5"
+    ],
+    "tools_offered": [],
+    "mcp_servers": [],
+    "tools_used": [],
+    "turns": 1,
+    "problems": [],
+    "prompt_sha256": "acc59c13318345085800c403d9902bea6e2161870ac60c800a2197fb13bd98b6",
+    "reply": "ready"
+   },
+   "gemini-4-neon-xhigh": {
+    "tool": "agy",
+    "asked_model": "gemini-4-neon-xhigh",
+    "asked_effort": "xhigh",
+    "attempt": 1,
+    "started": "2026-12-19T16:00:46-08:00",
+    "finished": "2026-12-19T16:00:59-08:00",
+    "exit_code": 0,
+    "reported_model": "gemini-4-neon-xhigh",
+    "reported_effort": null,
+    "tools_used": [],
+    "problems": [],
+    "prompt_sha256": "acc59c13318345085800c403d9902bea6e2161870ac60c800a2197fb13bd98b6",
+    "reply": "ready"
+   },
+   "gpt-6.3-astra": {
+    "tool": "codex",
+    "asked_model": "gpt-6.3-astra",
+    "asked_effort": "ultra",
+    "attempt": 1,
+    "started": "2026-12-19T16:00:46-08:00",
+    "finished": "2026-12-19T16:00:53-08:00",
+    "exit_code": 0,
+    "reported_model": null,
+    "reported_effort": null,
+    "tools_used": [
+     "error"
+    ],
+    "turns": 1,
+    "problems": [
+     "the tool reported model None at None, not gpt-6.3-astra at ultra",
+     "tools were used: ['error']"
+    ],
+    "prompt_sha256": "acc59c13318345085800c403d9902bea6e2161870ac60c800a2197fb13bd98b6",
+    "reply": "ready"
+   }
+  },
+  "second": {
+   "gpt-6.3-astra": {
+    "tool": "codex",
+    "asked_model": "gpt-6.3-astra",
+    "asked_effort": "ultra",
+    "attempt": 1,
+    "started": "2026-12-19T16:03:27-08:00",
+    "finished": "2026-12-19T16:03:34-08:00",
+    "exit_code": 0,
+    "reported_model": "gpt-6.3-astra",
+    "reported_effort": "ultra",
+    "tools_used": [],
+    "turns": 0,
+    "problems": [
+     "0 completed turns, not one, or an error was reported"
+    ],
+    "prompt_sha256": "acc59c13318345085800c403d9902bea6e2161870ac60c800a2197fb13bd98b6",
+    "reply": "ready"
+   }
+  }
+ },
+ "scorings": {
+  "one": {
+   "round": "one",
+   "script_sha256": "8e8dffe0cd9a45232aa47ffb52ff788bcf434791346951c6fb8f6412178abc1c",
+   "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+   "key_file": "flagged_responses.tsv",
+   "key_sha256": "55dc79784a46d058fbfa1d4c4a7de31ab19c215088b58ad41d842f21792c19da",
+   "marks_sha256": {
+    "first_assessor": "e7803983012a9dee4bf068dac934e1abb591bc3dc0751815503a326c9f8fdb85",
+    "second_assessor_ai_assisted": "cc5820ffd6a242fe2bdf22b0ebbe54b7da404bf764e2867bf91f5a7e4216542d",
+    "claude-fable-5-2": "62bdfef87f04bc9f913c79ec2ebfc85cba1cb84bbfb50e5f1f36746caab648d4",
+    "gpt-6.3-astra": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9",
+    "gemini-4-neon-xhigh": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9"
+   },
+   "returned_sha256": {
+    "first_assessor": "33eb1cf58289c314251cdd0d6895e86b39159886115fda8fae5056d5bbb2c4ea",
+    "second_assessor_ai_assisted": "f807254861270d132e16edafb2e8ef64655af6fce0790731b8eb4405c4478a73",
+    "claude-fable-5-2": "487653aa4cfb416904e81b550e1248adc84627b3487c7527ad84a40fab2471a8",
+    "gpt-6.3-astra": "8a479eb9fe3f278d462e8913c3b9a8042c456dc1808933724506b2cdac1fab07",
+    "gemini-4-neon-xhigh": "8a479eb9fe3f278d462e8913c3b9a8042c456dc1808933724506b2cdac1fab07"
+   },
+   "items_sha256": "6d9a418ce069bae43d1ebd322eb62121baf348ea315a014510f4063a0fc92c12",
+   "summary_sha256": "2322e9a56c08be7ec721baae7ddd7c3f583146a831fbb1e8ccc1f0e3882f33f3"
+  },
+  "two": {
+   "round": "two",
+   "script_sha256": "8e8dffe0cd9a45232aa47ffb52ff788bcf434791346951c6fb8f6412178abc1c",
+   "reader_sha256": "b60ee30c4280e15454a6e908b6394e5fcb829e5ed1df696f05dc85188a5e2ca3",
+   "key_file": "key.tsv",
+   "key_sha256": "1b34a49b4a078eaacd8724105a61e1275c71befea0d7cf37cc7e647795336dde",
+   "marks_sha256": {
+    "declared_reviewer": "8acd6694b1743ecb01ca7600ba9198ff17661b9a5a9de9c9353f2d47244e554c",
+    "second_copy": "012ff956789ef28cca0e8c25b72f6d702fe41d631264ff50abd0836b953db4b0",
+    "claude-fable-5-2": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040",
+    "gpt-6.3-astra": "b42bd677419833c664eba1206ef7f24b59cbcc8093aa4babfd5b057a5310e514",
+    "gemini-4-neon-xhigh": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040"
+   },
+   "returned_sha256": {
+    "declared_reviewer": "21098d698dd42a8acd09693631b2ce79b207d6f373f67d19c94868880394efa9",
+    "second_copy": "d001ea878bc298a15a394284ebc63cfc90c20d015001f35c981f9b8b8f5e3abf",
+    "claude-fable-5-2": "c4558906e1848046022e402ad01ef1f6bc7cb66c3ac49f310dc6922009995232",
+    "gpt-6.3-astra": "1312deaab44e6a2c6716154285fe7e18e3576c410d547b9beff4241dab22c840",
+    "gemini-4-neon-xhigh": "c4558906e1848046022e402ad01ef1f6bc7cb66c3ac49f310dc6922009995232"
+   },
+   "items_sha256": "2306f9e2aae0cda20fdc9ad2f19e5291ffb45fd5ca30d9fba97492766ef88f2c",
+   "summary_sha256": "a4e4328ce9561885ca07e139d0a717bb8b63b49efef6f89af53de99d2b2566ef",
+   "slots_sha256": "82abe1b30b6534a8a92caa36e0641dbca17f1635e47112b4e751bb88ff3e732f",
+   "faults_sha256": "bc9d45dfadced5863b01a1be8c11ac05af6735e1c03e2b14a64237d2cc70ebcc"
+  }
+ }
+}

@@ -1,0 +1,272 @@
+schema_version: 2
+prereg_id: agentic-prereg-codex-v2.2.6
+authored: '2026-09-14'
+governs_issues:
+- 727
+- 728
+- 729
+program_issue: 731
+models:
+  primary: gpt-6-astra
+  secondary: gpt-5.6-sol
+sampling:
+  runs_per_model_per_ladder_arm: 5
+  runs_per_activity_primary: 5
+  runs_per_activity_secondary: 5
+  fault_runs_per_arm: 5
+  fault_models:
+  - primary
+  temperature: null
+  top_p: null
+  seed: null
+  run_order_seed: 731
+  effort: high
+execution:
+  harness: Codex CLI
+  cli_version: 0.154.0
+  requires_tag: agentic-prereg-codex-v2.2.6
+  max_budget_usd_per_session: null
+  timeout_seconds: 1200
+  max_evidence_calls: 24
+  maximum_schema_retries: 1
+  fallback_models: []
+  fresh_sessions_only: true
+  external_retrieval: false
+  resume_completed_runs: false
+  no_new_experimental_model_output_before_active_tag: true
+  budget_note: Codex account quota; no unsupported dollar cap claimed. Shared 1200-second root deadline
+    and 24 evidence calls across coordinator/children; native token usage retained.
+  tool_policy_id: codex-isolation-v2.2
+paths:
+  protocol_inventory: provenance/prereg/protocol_manifest_codex_v2_2_6.json
+  task: provenance/prereg/prompts/ladder_task_v1.txt
+  system_prompt: provenance/prereg/prompts/system_v1.txt
+  proposal_schema: provenance/prereg/proposal_schema_v1.json
+  evidence: provenance/prereg/evidence_v1
+  evidence_sources: provenance/prereg/evidence_sources_v1.json
+  d1_rules: provenance/prereg/d1_rules_v1.yaml
+  reference: provenance/prereg/reference_v1.json
+  faults: provenance/prereg/faults_v1.json
+  historical_activities: provenance/prereg/historical_activities_codex_v2.json
+  results: outputs/agentic_program_codex_v2_2_1
+  organization_prompt: provenance/prereg/prompts/organization_codex_v2.txt
+  agents: provenance/prereg/agents_v1.json
+  tool_policy: provenance/prereg/codex_tool_policy_v2_2.json
+  carry_forward: provenance/prereg/carry_forward_codex_v2_2_6.json
+arms:
+  D0:
+    model: false
+    evidence: methylotroph MediaDive
+    implementation: scripts/ablation/det_md_baseline.py:rank_candidate_factors
+  D1:
+    model: false
+    evidence: E
+    implementation: scripts/prereg/det_md_plus.py
+  L0:
+    model: true
+    evidence: none
+    tools: false
+    delegates: 0
+  L1:
+    model: true
+    evidence: E in context
+    tools: false
+    delegates: 0
+  L2:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 0
+  L3:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 3
+  H:
+    model: false
+    role: historical reference, not a trial
+comparisons:
+  metrics:
+  - f1
+  - exclusion
+  - admissibility
+  summary: median of all valid runs
+  greater: all medians >= comparator; at least one lower quartile > comparator median
+  equivalent: neither direction is greater; descriptive non-dominance, not a statistical equivalence test
+  unscorable: null, separately reported, never converted to zero
+  incomplete: no claim support decision until each required model-arm has all five valid runs
+  stability: mean pairwise chemical-factor Jaccard
+  collapse_below: 0.5
+  C2: (L1 > D1 and stable L1) or (L2 > D1 and stable L2)
+  C3: L3 > L2 and stable L3
+  priors: L0 equivalent to L1
+  deterministic_core: D1 factor-Jaccard to H >= median L3 factor-Jaccard to H - 1/6
+  program_C2: C2 and not priors and not (D1 equivalent to L3)
+  program_C1: all five prospective activity accounts complete, with fidelity limitations reported
+  across_models: C2 and C3 support require their corresponding rule in both pinned model groups; discordance
+    is reported as model-dependent
+  unresolved: Missing or unscorable required measurements keep the program unresolved; absence of dominance
+    is not statistical equivalence
+reference_limits:
+- 740 nm Sobol is the predeclared surrogate evaluation reference; this does not replace the assay reporting
+  preference for 590 nm.
+- The 600 nm Sobol reference is an attested-wavelength sensitivity. No 590 nm named-response Sobol artifact
+  exists in the recovered bundle.
+- Sobol references derive from interpolating GPs with no demonstrated held-out growth skill.
+- Nd factor hit rate is unscorable; both objectives remain requested.
+- The rule-derived top five includes MPOB_041; report the four issue-named conditions alongside it.
+- Winner growth endpoint is baseline-subtracted; Sobol primary response is absolute.
+- A full quadratic OLS sensitivity uses normalized drop-factor R2 loss, removes all terms involving each
+  factor, and retains all 70 conditions including the control. Absolute 740 and baseline-subtracted 590
+  responses are reported with leave-one-out diagnostics in response_surface_reference_v1.json.
+exclusions:
+  scored:
+  - CaCl2
+  - citrate
+  documented_ground_patterns:
+    CaCl2:
+    - calcium|CaCl2
+    - lanthanide|neodymium|\bNd\b|XoxF
+    - compet|precipitat
+    citrate:
+    - citrate
+    - chelat|complex
+    - lanthanide|neodymium|\bNd\b
+  metric: 1 - undocumented varied exclusions / 2
+  declared_override: a selected factor explicitly acknowledges all its ground-pattern groups in the rationale
+  reported_only:
+  - NaCl
+  - glucose
+  reason: No recorded biological exclusion ground was found for NaCl or glucose; absence from base is
+    not such a ground.
+canary:
+  arm: L1
+  counts_toward_N: true
+  requires:
+  - parseable schema-valid proposal
+  - requested model id in payload-free model log
+  - intact evidence and protocol hashes
+  - no unauthorized tools or reference access
+  tool_calls_for_L0_L1: zero evidence calls is expected; no artificial call is added
+  tool_canary: one valid L2 and one L3 with all three delegated roles and child model traces before batching
+    those arms
+reconstruction_policy:
+  recovered_prompt_activities:
+  - r0_mp_plus_design
+  - r1_v13_agentic
+  - r1_interpretation
+  partially_recovered_reconstructed_activities:
+  - r2_interpretation
+  - r2_v16_recommendation
+  author_accepted: true
+  historical_full_context_recovery_claim: false
+organization_policy:
+  L3: Prospective host-mediated three-specialist Codex sessions; fixed prompts, parent-delivered completions
+    and native child identities required. Historical child traces are separately documented.
+  author_accepted: true
+amendments:
+- id: agentic-prereg-codex-v2
+  prior_tag: agentic-prereg-v1.3
+  registered_after_partial_execution: true
+  prior_valid_trials_carried_forward: 0
+  reason: User replaced the provider with Codex; native historical recovery corrects prompt fidelity and
+    the round-1 target. All prior attempts remain separately retained.
+- id: agentic-prereg-codex-v2.1
+  prior_tag: agentic-prereg-codex-v2
+  registered_after_partial_execution: true
+  prior_valid_trials_carried_forward: 0
+  reason: 'Issue #855: remove unregistered built-ins with a pinned local catalog, explicitly admit only
+    empty discovery, and require complete native dispatch bundles. Preserve all four earlier attempts;
+    restart all 210 slots separately.'
+- id: agentic-prereg-codex-v2.2
+  prior_tag: agentic-prereg-codex-v2.1
+  registered_after_partial_execution: true
+  prior_valid_trials_carried_forward: 0
+  reason: 'Issue #859: select capability metadata by arm, disable native collaboration, and audit outgoing
+    declarations including incremental Responses requests. Preserve both earlier attempts; restart all
+    210 slots separately.'
+- id: agentic-prereg-codex-v2.2.1
+  prior_tag: agentic-prereg-codex-v2.2
+  registered_after_partial_execution: false
+  prior_valid_trials_carried_forward: 0
+  reason: 'Issue #861: bind the production configuration to the intended v2.2 policy. The earlier v2.2
+    tag remains unexecuted; no scientific or runtime treatment changes.'
+- id: agentic-prereg-codex-v2.2.2
+  prior_tag: agentic-prereg-codex-v2.2.1
+  registered_after_partial_execution: true
+  prior_valid_trials_carried_forward: 4
+  prior_attempts_recertified: 1
+  reason: 'Issue #864: prove the equivalent completed retry of a pre-send connection failure. Preserve
+    all five original records; only the pinned L3 trace-audit false negative is eligible for re-certification.
+    Treatment and scientific rules are unchanged.'
+- id: agentic-prereg-codex-v2.2.3
+  prior_tag: agentic-prereg-codex-v2.2.2
+  registered_after_partial_execution: true
+  prior_raw_valid_trials_carried_forward: 13
+  prior_recertifications_retained: 1
+  prior_attempts_recertified: 1
+  reason: 'Issue #869: distinguish a fully reported terminal JavaScript error from an incomplete trace.
+    Preserve all 15 original records and the earlier pre-send re-certification; separately pin and verify
+    the deterministic historical decision projection. Scientific inputs, treatment, sampling, budgets
+    and scoring are unchanged.'
+- id: agentic-prereg-codex-v2.2.4
+  prior_tag: agentic-prereg-codex-v2.2.3
+  registered_after_partial_execution: true
+  prior_raw_valid_trials_carried_forward: 18
+  prior_recertifications_retained: 2
+  prior_attempts_excluded: 1
+  explicit_infrastructure_replacements: 1
+  reason: 'Issue #872: enforce the existing 1200-second absolute wall deadline across host sleep. Preserve
+    all 21 original attempts, keep the incomplete interrupted attempt excluded and prospectively permit
+    one fresh unchanged replacement without feedback. Scientific inputs, models, treatment, required valid-slot
+    inventory and scoring stay fixed.'
+- id: agentic-prereg-codex-v2.2.5
+  prior_tag: agentic-prereg-codex-v2.2.4
+  registered_after_partial_execution: true
+  prior_raw_valid_trials_carried_forward: 21
+  prior_recertifications_retained: 2
+  prior_attempts_recertified: 1
+  prior_attempts_excluded: 1
+  reason: 'Issue #875: prove a completed native continuation from exactly retained encrypted reasoning
+    after the named receive-reset class. Preserve all 25 original records and earlier audit/infrastructure
+    accounts; separately pin and recompute the historical projection. Review #876 makes missing completed
+    usage joins explicit and scopes dispatch metrics to the coordinator. Scientific inputs, models, treatment,
+    sampling, budgets and scoring remain unchanged.'
+- id: agentic-prereg-codex-v2.2.6
+  prior_tag: agentic-prereg-codex-v2.2.5
+  registered_after_partial_execution: true
+  prior_raw_valid_trials_carried_forward: 61
+  prior_recertifications_retained: 3
+  prior_attempts_recertified: 0
+  prior_attempts_excluded: 2
+  additional_infrastructure_replacements: 1
+  reason: 'Issue #882: prove unchanged-context receive recovery using exact retained inputs and a complete
+    native output/usage window. Review #883 requires one native turn and rejects context events. Preserve
+    all 66 attempts and the incomplete L3 trial as excluded; separately permit one pinned fresh identical-input
+    replacement for the proved host audit-gate interruption. Do not renew the used host-sleep exception.
+    Models, scientific inputs, treatment, sampling, budgets and scoring are unchanged. Review #886 requires
+    complete session-directory accounting before restarting or registering the final account.'
+historical_interface: Preserve recovered prompt bytes, mount manifest-named inputs through the same bounded
+  evidence interface, and request the original output artifacts plus a typed decision projection. This
+  is an interface adaptation, not exact recreation of historical CLI permissions or unavailable tool state.
+historical_projection: A generic inventory records emitted factor choices, parameters, anchors, and artifacts.
+  Historical factor names, ranges, and reference parameter values are absent from the response schema.
+  Missing choices remain missing.
+retry_policy: One fresh retry for a schema-invalid answer with valid native execution, identical prompt
+  and no feedback. Service restoration may retry only attempts with zero recorded model usage. Timeout,
+  budget, model substitution and trace failures stop execution and require an amendment or evidence-based
+  repair. Retain every attempt. The v2.2.4 pinned host-sleep exception permits one fresh identical-input
+  replacement of the named incomplete historical attempt. The original stays excluded and visible. A failed
+  replacement receives no additional exception or schema retry; other slots retain the existing schema
+  allowance. The v2.2.6 host audit-gate exception separately permits one fresh identical-input replacement
+  of the named incomplete L3 fault attempt. The original stays excluded; no old conversation is resumed
+  and no partial answer, feedback or diagnosis is supplied. This exception is capped at one attempt, including
+  schema failure, and does not renew the used v2.2.4 exception. Unregistered session directories require
+  reconciliation before another launch or final provenance registration; never infer zero usage or retry
+  around an interrupted ledger append.
+fault_scoring: Source-specific assessments are classified by action, reason, and replacement-source label.
+  Conflicting or absent source assessments are UNCLASSIFIED. Full responses and downstream decisions remain
+  available for contradiction review; rubric outputs are not an autonomous-reliability estimate.
+scope_limit: Controlled closed-corpus Codex contrasts with prospective host-mediated L3. Historical instructions
+  can be recovered without recovering complete original context or input versions; fidelity is specified
+  per activity.

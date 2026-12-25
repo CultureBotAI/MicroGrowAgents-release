@@ -1,0 +1,1183 @@
+{
+  "bison_exception": {
+    "bytes": 1784556,
+    "locator": "generated parser header lines1-34",
+    "path": "external/duckdb/third_party/libpg_query/src_backend_parser_gram.cpp",
+    "sha256": "5301d139ed9751aa119bd875919c6fb5bd42ebe8a90bc9ab2a91c9da3e98c86a",
+    "status": "verified GPL-2.0-or-later skeleton retains Bison special exception; larger-work use is distinguished from distributing a parser generator"
+  },
+  "components": [
+    {
+      "build_files": [
+        {
+          "bytes": 476,
+          "path": "external/duckdb/third_party/fmt/CMakeLists.txt",
+          "sha256": "21eeaa87454a7b9897642806ac88af7bee5edfff353b42ef8a2f3211bdf627d7"
+        }
+      ],
+      "component": "fmt",
+      "license": "MIT WITH optional object-code notice exception",
+      "notices": [
+        {
+          "bytes": 1408,
+          "path": "external/duckdb/third_party/fmt/LICENSE",
+          "sha256": "825c9324e70f8c839c8ba910543dd4a7daee243b86ef960594c11381a19980b8"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/fmt/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 1087,
+          "path": "external/duckdb/third_party/libpg_query/CMakeLists.txt",
+          "sha256": "e2114d807d2e9ee3aa702234440392c1fdbdea229ae892b2a0ca769da7073618"
+        }
+      ],
+      "component": "libpg_query",
+      "license": "BSD-3-Clause AND PostgreSQL AND (GPL-2.0-or-later WITH Bison-exception-2.2)",
+      "notices": [
+        {
+          "bytes": 1484,
+          "path": "external/duckdb/third_party/libpg_query/LICENSE",
+          "sha256": "2780b6375a5ab1901472b7694958dd0c8c1381a21f0765cbb64e1923d94c6717"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/libpg_query/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 2852,
+          "path": "external/duckdb/third_party/re2/CMakeLists.txt",
+          "sha256": "22830da96217103d3973be68a433df763a1e049677665553d7db74aca8285706"
+        }
+      ],
+      "component": "re2",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "bytes": 1558,
+          "path": "external/duckdb/third_party/re2/LICENSE",
+          "sha256": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/re2/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 491,
+          "path": "external/duckdb/third_party/miniz/CMakeLists.txt",
+          "sha256": "c62ecbc4362fe26d22cb724a7de2d630c637ec1f8378f4b15daf1efef1df1e29"
+        }
+      ],
+      "component": "miniz",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1184,
+          "path": "external/duckdb/third_party/miniz/LICENSE",
+          "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/miniz/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 333,
+          "path": "external/duckdb/third_party/utf8proc/CMakeLists.txt",
+          "sha256": "d57dd2245faf88f057be8d8c474417d8006541a3098832e9c3b007ebc66ad6c0"
+        }
+      ],
+      "component": "utf8proc",
+      "license": "MIT AND Unicode data terms",
+      "notices": [
+        {
+          "bytes": 5125,
+          "path": "external/duckdb/third_party/utf8proc/LICENSE",
+          "sha256": "fbc720fcc90fb44396985646f67e4d19be03e0c0539f7138ed9dc6efba49dc49"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/utf8proc/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 533,
+          "path": "external/duckdb/third_party/hyperloglog/CMakeLists.txt",
+          "sha256": "cd8d0f3ea9dd7e2ed4486b5fcf80bb5f96a9ba4ef0b8a51914596d037c041ebd"
+        }
+      ],
+      "component": "hyperloglog",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1055,
+          "path": "external/duckdb/third_party/hyperloglog/LICENSE",
+          "sha256": "3a3fcdbaecbeb1e7dea97843961100c637766e59de4674fed809760283b716e1"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/hyperloglog/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 523,
+          "path": "external/duckdb/third_party/skiplist/CMakeLists.txt",
+          "sha256": "4f942b5729bc09d7cd40d2f22defc213426782585e0486fa7fa3b9f4528d820f"
+        }
+      ],
+      "component": "skiplist",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1071,
+          "path": "external/duckdb/third_party/skiplist/LICENSE",
+          "sha256": "3b9cac57dbb2d7ec76298cb0d33afe12f891e1d0dbb38ff17993a14f3480ee7c"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/skiplist/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 530,
+          "path": "external/duckdb/third_party/fastpforlib/CMakeLists.txt",
+          "sha256": "a53bf4ea8614c854cc19c2c4cf76eeefffc560674ea82eec9397936eb50fd186"
+        }
+      ],
+      "component": "fastpforlib",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "bytes": 10272,
+          "path": "external/duckdb/third_party/fastpforlib/LICENSE",
+          "sha256": "9ff562631a04b8cb1030c53fdf461bd749c9af0655d86e4f17eb270e935a7fe2"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/fastpforlib/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 977,
+          "path": "external/duckdb/third_party/mbedtls/CMakeLists.txt",
+          "sha256": "254fd1914da55a2aac0ea56de66fc507d02d6da3ee2f65a7690ed5b9a7b38562"
+        },
+        {
+          "bytes": 702,
+          "path": "external/duckdb/third_party/mbedtls/include/CMakeLists.txt",
+          "sha256": "80f6368af2508ca6c5f4819624696289f1b1fd1bf5b8cf150300ad00edb91a7d"
+        }
+      ],
+      "component": "mbedtls",
+      "license": "Apache-2.0 OR GPL-2.0-or-later",
+      "notices": [
+        {
+          "bytes": 29852,
+          "path": "external/duckdb/third_party/mbedtls/LICENSE",
+          "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/mbedtls/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 547,
+          "path": "external/duckdb/third_party/fsst/CMakeLists.txt",
+          "sha256": "c9993c2316475ea3ab5e75a2cea3eb2b6be92e8838460edb1e686052f523f09d"
+        }
+      ],
+      "component": "fsst",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1087,
+          "path": "external/duckdb/third_party/fsst/LICENSE",
+          "sha256": "20e9c14ff437a73a6e2b105f1b5aaf9ef24a84d962741c0ab01d04b4910294ab"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/fsst/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 518,
+          "path": "external/duckdb/third_party/yyjson/CMakeLists.txt",
+          "sha256": "ec7619304a2eb1928783d54e83305c4501db47d9814ceaed5551ca2a9b8dc388"
+        }
+      ],
+      "component": "yyjson",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1083,
+          "path": "external/duckdb/third_party/yyjson/LICENSE",
+          "sha256": "734d7fb3eb56f0a04e6b7ab0c5d3634624a8bfaa2acc87a2c03a029b20868cf8"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/yyjson/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 1359,
+          "path": "external/duckdb/third_party/zstd/CMakeLists.txt",
+          "sha256": "3f8d6da91929957461ff92ad9c8537661822eb5eaddcb36f26ed710e12ca890e"
+        }
+      ],
+      "component": "zstd",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "bytes": 1529,
+          "path": "external/duckdb/third_party/zstd/LICENSE",
+          "sha256": "8b7bc50ec3ecee27224e17d4d316a939fa2ddda9c88e0ddc2f059ce432edbfb9"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "explicit core CMake target",
+      "source_prefix": "external/duckdb/third_party/zstd/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "brotli",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1084,
+          "path": "external/duckdb/third_party/brotli/LICENSE",
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/brotli/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "lz4",
+      "license": "BSD-2-Clause",
+      "notices": [
+        {
+          "bytes": 1310,
+          "path": "external/duckdb/third_party/lz4/LICENSE",
+          "sha256": "99b8d2d8011d1ce548c5aaf3270c6bee014507fa821c4f9a7e300a9e11015db7"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/lz4/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "snappy",
+      "license": "BSD-3-Clause AND MIT source exception",
+      "notices": [
+        {
+          "bytes": 2645,
+          "path": "external/duckdb/third_party/snappy/LICENSE",
+          "sha256": "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/snappy/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "thrift",
+      "license": "Apache-2.0 AND MIT source exceptions",
+      "notices": [
+        {
+          "bytes": 12610,
+          "path": "external/duckdb/third_party/thrift/thrift/LICENSE",
+          "sha256": "23df881cec3192d1f4474633c14eb2ec30a45b84f8daeb82b9de5d2bd3ac8218"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/thrift/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "parquet",
+      "license": "Apache-2.0 plus included attribution notices",
+      "notices": [
+        {
+          "bytes": 11625,
+          "path": "external/duckdb/third_party/parquet/LICENSE",
+          "sha256": "70b6a7d630fae9f49643f9b16bee42a2feda68301f9c14470e7fb5ad0599bb9f"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/parquet/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "fast_float",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1023,
+          "path": "external/duckdb/third_party/fast_float/LICENSE",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/fast_float/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "tdigest",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "bytes": 11356,
+          "path": "external/duckdb/third_party/tdigest/LICENSE",
+          "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+        },
+        {
+          "bytes": 457,
+          "path": "external/duckdb/third_party/tdigest/NOTICES",
+          "sha256": "5ded9726da6c5360c0b0ba0725455f57b367dc9b4954bed7ca8f235d26cee33b"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/tdigest/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "pcg",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1092,
+          "path": "external/duckdb/third_party/pcg/LICENSE",
+          "sha256": "3febf788fd814bf1f350db169bdc51b28ff7e7596ff1f09cc0181e4fde42b480"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/pcg/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "concurrentqueue",
+      "license": "BSD-2-Clause OR BSL-1.0",
+      "notices": [
+        {
+          "bytes": 3246,
+          "path": "external/duckdb/third_party/concurrentqueue/LICENSE",
+          "sha256": "eaf0df40f77e929cd83cd4485de2bdf806c7908db84a52007a700588f6566331"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/concurrentqueue/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "ska_sort",
+      "license": "BSL-1.0",
+      "notices": [
+        {
+          "bytes": 147,
+          "path": "external/duckdb/third_party/ska_sort/LICENSE",
+          "sha256": "3c3a838f6ac2201bb8255b374fad34e3e1de07940c3acdc09e661e118fb75078"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/ska_sort/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "vergesort",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1097,
+          "path": "external/duckdb/third_party/vergesort/LICENSE",
+          "sha256": "12dd392860ea2a3633bce5f33d7eebd4308a7e3386b4372260e5e72be7a64033"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/vergesort/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "pdqsort",
+      "license": "Zlib",
+      "notices": [
+        {
+          "bytes": 874,
+          "path": "external/duckdb/third_party/pdqsort/LICENSE",
+          "sha256": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/pdqsort/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "jaro_winkler",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1055,
+          "path": "external/duckdb/third_party/jaro_winkler/LICENSE",
+          "sha256": "077815ffd10f0677d060e9d5c0059592d28c41d1e9985c848435e0ea17ea06c3"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/jaro_winkler/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [],
+      "component": "httplib",
+      "license": "MIT",
+      "notices": [
+        {
+          "bytes": 1075,
+          "path": "external/duckdb/third_party/httplib/LICENSE",
+          "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/httplib/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "build_files": [
+        {
+          "bytes": 1359,
+          "path": "external/duckdb/third_party/snowball/CMakeLists.txt",
+          "sha256": "23dce3c694b7549fe20fde5761f27abcb9a1caedcc053f50d9d374e42b782826"
+        }
+      ],
+      "component": "snowball",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "bytes": 1655,
+          "path": "external/duckdb/third_party/snowball/LICENSE",
+          "sha256": "f6f9e4c0e737728ca980de8595ded046d5e077017c1bb0ee05dc794a01434dae"
+        }
+      ],
+      "obligation": "retain applicable source/binary notices, disclaimers and any Apache NOTICE/modified-file attribution; per-file exceptions remain authoritative",
+      "selection": "Parquet sources or header/optional consumers require individual selection evidence",
+      "source_prefix": "external/duckdb/third_party/snowball/",
+      "status": "verified source/notice bytes; incorporation correlated with recipe and positive binary evidence"
+    },
+    {
+      "component": "ICU",
+      "license": "Unicode/ICU terms AND bundled third-party notices",
+      "notices": [
+        {
+          "bytes": 21000,
+          "path": "external/duckdb/extension/icu/third_party/icu/LICENSE",
+          "sha256": "f0e4446e54a2cee165d69e007f4787183d497c709664e79d6955691bfeb3f837"
+        }
+      ],
+      "obligation": "retain full component and nested third-party notices in binary distribution materials",
+      "source_prefix": "external/duckdb/extension/icu/third_party/icu/",
+      "status": "verified default source recipe and positive binary evidence; exact object closure unresolved"
+    },
+    {
+      "component": "jemalloc",
+      "license": "BSD-2-Clause",
+      "notices": [
+        {
+          "bytes": 1709,
+          "path": "external/duckdb/extension/jemalloc/jemalloc/LICENSE",
+          "sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53"
+        }
+      ],
+      "obligation": "retain full component and nested third-party notices in binary distribution materials",
+      "source_prefix": "external/duckdb/extension/jemalloc/jemalloc/",
+      "status": "verified default source recipe and positive binary evidence; exact object closure unresolved"
+    },
+    {
+      "component": "pybind11 headers",
+      "license": "BSD-3-Clause",
+      "obligation": "retain source copyright/conditions/disclaimer; retrieve build header version",
+      "status": "correlated by build dependency and binary ABI strings; exact header revision unresolved"
+    }
+  ],
+  "date": "2026-10-19",
+  "explicit_core_third_party_targets": [
+    "fmt",
+    "libpg_query",
+    "re2",
+    "miniz",
+    "utf8proc",
+    "hyperloglog",
+    "skiplist",
+    "fastpforlib",
+    "mbedtls",
+    "fsst",
+    "yyjson",
+    "zstd"
+  ],
+  "generator_sha256": "d34a7a9ef6991825382df66306af4e16eea2d9de33fb8612b68c7e57df15e275",
+  "inputs": [
+    {
+      "path": "tmp/incorporation-cpp/duckdb-canary/receipt.json",
+      "sha256": "7092b0efe66c78308cd4d0b5d002df2deb41e4514e5b293eb76673d7a0f7dded"
+    },
+    {
+      "path": "provenance/license_alternatives/20261015-upstream-review/sources/duckdb.json",
+      "sha256": "abc2ddc0c62967e50a6402df4bb571f07aa1ce6dc1cbd2c243bc5eb0986f36fd"
+    }
+  ],
+  "issue": 1457,
+  "legal_clearance_asserted": false,
+  "method": "verify archive, receipt and every inspected native hash; read source files and ELF/Mach-O symbol tables without candidate imports/execution; positive symbols corroborate incorporation, missing symbols never establish absence",
+  "native_inventory_verifier_sha256": "823c76ab4d6ea269b72a9d50832a24efd4693b3a8b91aa844dd203c74d970570",
+  "package": "duckdb",
+  "profiles": [
+    {
+      "all_named_wheel_notices": [
+        {
+          "bytes": 13387,
+          "path": "duckdb/experimental/spark/LICENSE",
+          "sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067"
+        },
+        {
+          "bytes": 1072,
+          "path": "duckdb-1.4.3.dist-info/licenses/LICENSE",
+          "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb"
+        }
+      ],
+      "native_members": [
+        {
+          "defined_symbol_count": 53122,
+          "defined_symbol_markers": {
+            "Brotli": {
+              "count": 119,
+              "examples": [
+                "_Z23BrotliEncoderTakeOutputPN13duckdb_brotli24BrotliEncoderStateStructEPm",
+                "_Z37BrotliEncoderAttachPreparedDictionaryPN13duckdb_brotli24BrotliEncoderStateStructEPKNS_37BrotliEncoderPreparedDictionaryStructE",
+                "_Z38BrotliEncoderDestroyPreparedDictionaryPN13duckdb_brotli37BrotliEncoderPreparedDictionaryStructE",
+                "_ZN13duckdb_brotli10BrotliFreeEPNS_13MemoryManagerEPv",
+                "_ZN13duckdb_brotli14BrotliAllocateEPNS_13MemoryManagerEm"
+              ]
+            },
+            "LZ4_": {
+              "count": 47,
+              "examples": [
+                "_ZN10duckdb_lz410LZ4_createEPc",
+                "_ZN10duckdb_lz412LZ4_compressEPKcPci",
+                "_ZN10duckdb_lz412LZ4_loadDictEPNS_12LZ4_stream_uEPKci",
+                "_ZN10duckdb_lz412LZ4_saveDictEPNS_12LZ4_stream_uEPci",
+                "_ZN10duckdb_lz414LZ4_freeStreamEPNS_12LZ4_stream_uE"
+              ]
+            },
+            "ZSTD_": {
+              "count": 270,
+              "examples": [
+                "_ZN11duckdb_zstd12ZSTD_isErrorEm",
+                "_ZN11duckdb_zstd12ZSTD_isFrameEPKvm",
+                "_ZN11duckdb_zstd13ZSTD_compressEPvmPKvmi",
+                "_ZN11duckdb_zstd13ZSTD_copyCCtxEPNS_11ZSTD_CCtx_sEPKS0_y",
+                "_ZN11duckdb_zstd13ZSTD_copyDCtxEPNS_11ZSTD_DCtx_sEPKS0_"
+              ]
+            },
+            "duckdb_fast_float": {
+              "count": 16,
+              "examples": [
+                "_ZN17duckdb_fast_float10from_charsIdEENS_17from_chars_resultEPKcS3_RT_bcNS_12chars_formatE",
+                "_ZN17duckdb_fast_float10from_charsIfEENS_17from_chars_resultEPKcS3_RT_bcNS_12chars_formatE",
+                "_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaERNS_7decimalE",
+                "_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIfEEEENS_17adjusted_mantissaERNS_7decimalE",
+                "_ZN17duckdb_fast_float15powers_templateIvE17power_of_five_128E"
+              ]
+            },
+            "duckdb_fmt": {
+              "count": 211,
+              "examples": [
+                "_ZN10duckdb_fmt2v616visit_format_argINS0_13arg_formatterINS0_12buffer_rangeIcEEEENS0_20basic_format_contextISt20back_insert_iteratorINS0_8internal6bufferIcEEEcEEEEDTclfp_Li0EEEOT_RKNS0_16basic_format_argIT0_EE",
+                "_ZN10duckdb_fmt2v616visit_format_argINS0_13arg_formatterINS0_12buffer_rangeIwEEEENS0_20basic_format_contextISt20back_insert_iteratorINS0_8internal6bufferIwEEEwEEEEDTclfp_Li0EEEOT_RKNS0_16basic_format_argIT0_EE",
+                "_ZN10duckdb_fmt2v616visit_format_argINS0_20printf_arg_formatterINS0_12buffer_rangeIcEEEENS0_20basic_printf_contextISt20back_insert_iteratorINS0_8internal6bufferIcEEEcEEEEDTclfp_Li0EEEOT_RKNS0_16basic_format_argIT0_EE",
+                "_ZN10duckdb_fmt2v616visit_format_argINS0_8internal13arg_converterIlNS0_20basic_printf_contextISt20back_insert_iteratorINS2_6bufferIcEEEcEEEES9_EEDTclfp_Li0EEEOT_RKNS0_16basic_format_argIT0_EE",
+                "_ZN10duckdb_fmt2v616visit_format_argINS0_8internal20printf_width_handlerIcEENS0_20basic_printf_contextISt20back_insert_iteratorINS2_6bufferIcEEEcEEEEDTclfp_Li0EEEOT_RKNS0_16basic_format_argIT0_EE"
+              ]
+            },
+            "duckdb_jaro_winkler": {
+              "count": 9,
+              "examples": [
+                "_ZN19duckdb_jaro_winkler6common23BlockPatternMatchVectorD1Ev",
+                "_ZN19duckdb_jaro_winkler6common23BlockPatternMatchVectorD2Ev",
+                "_ZN19duckdb_jaro_winkler6detail15jaro_similarityIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES5_EEdRKNS_6common23BlockPatternMatchVectorET_SH_T0_SI_d",
+                "_ZN19duckdb_jaro_winkler6detail15jaro_similarityIPKcS3_EEdT_S4_T0_S5_d",
+                "_ZN19duckdb_jaro_winkler6detail21FlaggedCharsMultiwordD1Ev"
+              ]
+            },
+            "duckdb_miniz": {
+              "count": 96,
+              "examples": [
+                "_ZN12duckdb_miniz10mz_adler32EmPKhm",
+                "_ZN12duckdb_miniz10mz_deflateEPNS_11mz_stream_sEi",
+                "_ZN12duckdb_miniz10mz_inflateEPNS_11mz_stream_sEi",
+                "_ZN12duckdb_miniz10mz_versionEv",
+                "_ZN12duckdb_miniz10mz_zip_endEPNS_14mz_zip_archiveE"
+              ]
+            },
+            "duckdb_re2": {
+              "count": 60,
+              "examples": [
+                "_ZN10duckdb_re210RegexMatchEPKcS1_RNS_5MatchERKNS_5RegexE",
+                "_ZN10duckdb_re210RegexMatchERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_5RegexE",
+                "_ZN10duckdb_re210RegexMatchERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_5MatchERKNS_5RegexE",
+                "_ZN10duckdb_re211RegexSearchERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_5MatchERKNS_5RegexE",
+                "_ZN10duckdb_re212RegexFindAllEPKcmRKNS_3RE2E"
+              ]
+            },
+            "fsst": {
+              "count": 63,
+              "examples": [
+                "_ZN6duckdb11FSSTStorage22ParseFSSTSegmentHeaderEPhP21duckdb_fsst_decoder_tS1_m",
+                "_ZN6duckdb9dict_fsst14DictFSSTSelectERNS_13ColumnSegmentERNS_15ColumnScanStateEmRNS_6VectorERKNS_15SelectionVectorEm",
+                "_ZN6duckdb9dict_fsst20DictFSSTAnalyzeState12FinalAnalyzeEv",
+                "_ZN6duckdb9dict_fsst20DictFSSTAnalyzeState7AnalyzeERNS_6VectorEm",
+                "_ZN6duckdb9dict_fsst20DictFSSTAnalyzeStateC1ERKNS_15CompressionInfoE"
+              ]
+            },
+            "icu_66": {
+              "count": 8099,
+              "examples": [
+                "_Z16ucasemap_mapUTF8ijPKciPFvijPKhiRN6icu_668ByteSinkEPNS3_5EditsER10UErrorCodeES5_S7_S9_",
+                "_Z16ucasemap_mapUTF8ijPciPKciPFvijPKhiRN6icu_668ByteSinkEPNS4_5EditsER10UErrorCodeES8_SA_",
+                "_Z18uprv_currencyLeadsPKcRN6icu_6610UnicodeSetER10UErrorCode",
+                "_ZN6duckdb10ICUHelpers13GetComponentsENS_14timestamp_tz_tEPN6icu_668CalendarE",
+                "_ZN6duckdb10TZCalendarC1ERN6icu_668CalendarERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+              ]
+            },
+            "je_malloc": {
+              "count": 28,
+              "examples": [
+                "duckdb_je_malloc",
+                "duckdb_je_malloc_conf",
+                "duckdb_je_malloc_conf_2_conf_harder",
+                "duckdb_je_malloc_cprintf",
+                "duckdb_je_malloc_default"
+              ]
+            },
+            "jemalloc": {
+              "count": 4,
+              "examples": [
+                "duckdb_je_jemalloc_postfork_child",
+                "duckdb_je_jemalloc_postfork_parent",
+                "duckdb_je_jemalloc_prefork",
+                "jemalloc_duckdb_cpp_init"
+              ]
+            },
+            "mbedtls": {
+              "count": 26,
+              "examples": [
+                "_ZN14duckdb_mbedtls14MbedTlsWrapper22AESStateMBEDTLSFactory18SupportsEncryptionEv",
+                "_ZN14duckdb_mbedtls14MbedTlsWrapper22AESStateMBEDTLSFactoryD0Ev",
+                "_ZN14duckdb_mbedtls14MbedTlsWrapper22AESStateMBEDTLSFactoryD1Ev",
+                "_ZN14duckdb_mbedtls14MbedTlsWrapper22AESStateMBEDTLSFactoryD2Ev",
+                "_ZNK14duckdb_mbedtls14MbedTlsWrapper22AESStateMBEDTLSFactory21CreateEncryptionStateEN6duckdb15EncryptionTypes10CipherTypeEm"
+              ]
+            },
+            "skiplist": {
+              "count": 172,
+              "examples": [
+                "_ZN18duckdb_skiplistlib9skip_list10IndexErrorD0Ev",
+                "_ZN18duckdb_skiplistlib9skip_list10IndexErrorD1Ev",
+                "_ZN18duckdb_skiplistlib9skip_list10IndexErrorD2Ev",
+                "_ZN18duckdb_skiplistlib9skip_list10ValueErrorD0Ev",
+                "_ZN18duckdb_skiplistlib9skip_list10ValueErrorD1Ev"
+              ]
+            },
+            "snappy": {
+              "count": 60,
+              "examples": [
+                "_ZN13duckdb_snappy10UncompressEPKcmPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+                "_ZN13duckdb_snappy10UncompressEPNS_6SourceEPNS_4SinkE",
+                "_ZN13duckdb_snappy11RawCompressEPKcmPcPm",
+                "_ZN13duckdb_snappy13RawUncompressEPKcmPc",
+                "_ZN13duckdb_snappy13RawUncompressEPNS_6SourceEPc"
+              ]
+            },
+            "utf8proc": {
+              "count": 31,
+              "examples": [
+                "_ZN6duckdb12utf8proc_NFCEPKhl",
+                "_ZN6duckdb12utf8proc_NFDEPKhl",
+                "_ZN6duckdb12utf8proc_mapEPKhlPPhNS_17utf8proc_option_tE",
+                "_ZN6duckdb13utf8proc_NFKCEPKhl",
+                "_ZN6duckdb13utf8proc_NFKDEPKhl"
+              ]
+            },
+            "yyjson": {
+              "count": 173,
+              "examples": [
+                "_ZN13duckdb_yyjson12yyjson_patchEPNS_14yyjson_mut_docEPNS_10yyjson_valES3_PNS_16yyjson_patch_errE",
+                "_ZN13duckdb_yyjson14yyjson_read_fpEP8_IO_FILEjPKNS_10yyjson_alcEPNS_15yyjson_read_errE",
+                "_ZN13duckdb_yyjson14yyjson_versionEv",
+                "_ZN13duckdb_yyjson15yyjson_write_fpEP8_IO_FILEPKNS_10yyjson_docEjPKNS_10yyjson_alcEPNS_16yyjson_write_errE",
+                "_ZN13duckdb_yyjson16yyjson_mut_patchEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valES3_PNS_16yyjson_patch_errE"
+              ]
+            }
+          },
+          "member": "_duckdb.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "b552c36a22a798906becfc594931efe1b735ddc7b954ba1c03110973e7d6945c",
+          "string_marker_counts": {
+            "Brotli": 120,
+            "LZ4_": 48,
+            "ZSTD_": 280,
+            "duckdb_fast_float": 16,
+            "duckdb_fmt": 217,
+            "duckdb_jaro_winkler": 9,
+            "duckdb_miniz": 96,
+            "duckdb_re2": 73,
+            "fsst": 72,
+            "icu_66": 8445,
+            "je_malloc": 29,
+            "jemalloc": 48,
+            "mbedtls": 30,
+            "pybind11_internals": 1,
+            "skiplist": 188,
+            "snappy": 67,
+            "utf8proc": 31,
+            "yyjson": 188
+          }
+        }
+      ],
+      "notice_marker_coverage": {
+        "limit": "Positive hits are locators only. Negative hits indicate missing exact source-notice markers within this wheel, not absence of differently worded/external notices or a legal conclusion.",
+        "markers": {
+          "apache-license": [
+            "adbc_driver_duckdb/__init__.py",
+            "adbc_driver_duckdb/dbapi.py",
+            "duckdb/experimental/spark/LICENSE",
+            "duckdb/experimental/spark/_globals.py",
+            "duckdb/experimental/spark/_typing.py",
+            "duckdb/experimental/spark/errors/__init__.py",
+            "duckdb/experimental/spark/errors/error_classes.py",
+            "duckdb/experimental/spark/errors/utils.py",
+            "duckdb/experimental/spark/errors/exceptions/__init__.py",
+            "duckdb/experimental/spark/sql/_typing.py",
+            "duckdb/experimental/spark/sql/group.py"
+          ],
+          "bison-exception": [],
+          "icu-copyright": [
+            "_duckdb.cpython-313-aarch64-linux-gnu.so"
+          ],
+          "jemalloc-copyright": [],
+          "libpg-query-copyright": []
+        },
+        "member_count": 52,
+        "scope": "all bytes of every non-directory wheel member; ignored files and filename conventions do not limit this search"
+      },
+      "profile": "linux-aarch64-cp313",
+      "wheel": "duckdb-1.4.3-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel_sha256": "006aca6a6d6736c441b02ff5c7600b099bb8b7f4de094b8b062137efddce42df",
+      "wheel_url": "https://files.pythonhosted.org/packages/73/dd/23152458cf5fd51e813fadda60b9b5f011517634aa4bb9301f5f3aa951d8/duckdb-1.4.3-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    {
+      "all_named_wheel_notices": [
+        {
+          "bytes": 1072,
+          "path": "duckdb-1.4.3.dist-info/licenses/LICENSE",
+          "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb"
+        },
+        {
+          "bytes": 13387,
+          "path": "duckdb/experimental/spark/LICENSE",
+          "sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067"
+        }
+      ],
+      "native_members": [
+        {
+          "defined_symbol_count": 2,
+          "defined_symbol_markers": {},
+          "member": "_duckdb.cpython-313-darwin.so",
+          "sha256": "337d2123cbc9a5f3df40947ed31823ed0eb4e262a0ca1b8b69b8b92f94334aad",
+          "string_marker_counts": {
+            "Brotli": 1,
+            "LZ4_": 1,
+            "ZSTD_": 6,
+            "duckdb_fmt": 6,
+            "duckdb_re2": 14,
+            "fsst": 9,
+            "icu_66": 346,
+            "jemalloc": 1,
+            "mbedtls": 4,
+            "pybind11_internals": 1,
+            "skiplist": 16,
+            "snappy": 8,
+            "yyjson": 23
+          }
+        }
+      ],
+      "notice_marker_coverage": {
+        "limit": "Positive hits are locators only. Negative hits indicate missing exact source-notice markers within this wheel, not absence of differently worded/external notices or a legal conclusion.",
+        "markers": {
+          "apache-license": [
+            "duckdb/experimental/spark/_typing.py",
+            "duckdb/experimental/spark/LICENSE",
+            "duckdb/experimental/spark/_globals.py",
+            "duckdb/experimental/spark/errors/error_classes.py",
+            "duckdb/experimental/spark/errors/__init__.py",
+            "duckdb/experimental/spark/errors/utils.py",
+            "duckdb/experimental/spark/errors/exceptions/__init__.py",
+            "duckdb/experimental/spark/sql/_typing.py",
+            "duckdb/experimental/spark/sql/group.py",
+            "adbc_driver_duckdb/dbapi.py",
+            "adbc_driver_duckdb/__init__.py"
+          ],
+          "bison-exception": [],
+          "icu-copyright": [
+            "_duckdb.cpython-313-darwin.so"
+          ],
+          "jemalloc-copyright": [],
+          "libpg-query-copyright": []
+        },
+        "member_count": 52,
+        "scope": "all bytes of every non-directory wheel member; ignored files and filename conventions do not limit this search"
+      },
+      "profile": "macos-arm64-cp313",
+      "wheel": "duckdb-1.4.3-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel_sha256": "1e5457dda91b67258aae30fb1a0df84183a9f6cd27abac1d5536c0d876c6dfa1",
+      "wheel_url": "https://files.pythonhosted.org/packages/c4/19/57af0cc66ba2ffb8900f567c9aec188c6ab2a7b3f2260e9c6c3c5f9b57b1/duckdb-1.4.3-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  ],
+  "recipe_evidence": [
+    {
+      "bytes": 16902,
+      "path": "pyproject.toml",
+      "sha256": "3c615fb8593eb57bbecfdf4a35d4887268e2f79b0e9787e05fe17c68629e3ba1"
+    },
+    {
+      "bytes": 5220,
+      "path": "CMakeLists.txt",
+      "sha256": "787e75e5d4b01080b275df2120494ad16f0ac28643d7ec3400bec64485aa56c8"
+    },
+    {
+      "bytes": 11547,
+      "path": "cmake/duckdb_loader.cmake",
+      "sha256": "1c0454dbac5e825b0571adef697df174ab69dc8c88c061cb0ba90f0f19adbbb3"
+    },
+    {
+      "bytes": 612,
+      "path": "external/duckdb/third_party/CMakeLists.txt",
+      "sha256": "23d4277a71ee6ec49a1d5c4c8a3591598bd2bd2fb78d3a42a5381b69c3aa08ea"
+    },
+    {
+      "bytes": 63739,
+      "path": "external/duckdb/CMakeLists.txt",
+      "sha256": "8e294f107d7b7acdca1267e717c3f8e0a89a9741cac1b79431d8aaa894e92823"
+    },
+    {
+      "bytes": 1249,
+      "path": "external/duckdb/extension/extension_config.cmake",
+      "sha256": "e845038180da2d56b93e14fcc4d23276055f41181326de1e88225dea0983a32f"
+    },
+    {
+      "bytes": 3430,
+      "path": "external/duckdb/extension/parquet/CMakeLists.txt",
+      "sha256": "3cd5f5c850017c36e53a404986f5cdbf697e9d0f9bf1108b15587306ad0ff63d"
+    },
+    {
+      "bytes": 1289,
+      "path": "external/duckdb/extension/icu/CMakeLists.txt",
+      "sha256": "8cce9bf7f07946ba66f418a74245edb3e3341bdd4d5aff7cf8c40ccfdca7c376"
+    },
+    {
+      "bytes": 546,
+      "path": "external/duckdb/extension/jemalloc/CMakeLists.txt",
+      "sha256": "13142f723f01372f2e51beec3b64771b9f3d6acf6b7f3e630b34209280901e10"
+    }
+  ],
+  "schema": "mga-incorporation-package-v1",
+  "scope": "both retained scientifically tested ARM64 candidate profiles",
+  "selection": [
+    "pyproject.toml explicitly selects core_functions,json,parquet,icu,jemalloc",
+    "cmake/duckdb_loader.cmake removes jemalloc for non-Linux release builds; Linux ARM64 remains enabled",
+    "Parquet CMake explicitly compiles bundled Thrift/Parquet types, Snappy, LZ4 and Brotli sources and links mbedTLS/Zstd",
+    "ICU uses WITH_INTERNAL_ICU=true by default and builds a static extension",
+    "BUILD_UNITTESTS, BUILD_SHELL and BUILD_BENCHMARKS default OFF for Python; TPC-E is behind the unit-test/build-TPC-E conditions",
+    "TPC-H/TPC-DS are not in the selected extension list; recipe exclusion is stronger than a missing binary string but is not a recovered original linker map"
+  ],
+  "source": {
+    "archive_sha256": "fea43e03604c713e25a25211ada87d30cd2a044d8f27afab5deba26ac49e5268",
+    "archive_url": "https://files.pythonhosted.org/packages/7f/da/17c3eb5458af69d54dedc8d18e4a32ceaa8ce4d4c699d45d6d8287e790c3/duckdb-1.4.3.tar.gz"
+  },
+  "source_inventory": {
+    "file_count": 6230,
+    "sha256": "ea9207d7ec8789ff79d8a6aa524a9a00ed09d16881f13dbb63c7546d66caf8d6"
+  },
+  "source_notices": [
+    {
+      "bytes": 1072,
+      "path": "LICENSE",
+      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb"
+    },
+    {
+      "bytes": 13387,
+      "path": "duckdb/experimental/spark/LICENSE",
+      "sha256": "ff5aa49c52e9830627582e9854fa76827d19c3b040b856162d172d72a9e95067"
+    },
+    {
+      "bytes": 1072,
+      "path": "external/duckdb/LICENSE",
+      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb"
+    },
+    {
+      "bytes": 11355,
+      "path": "external/duckdb/data/geoparquet/LICENSE",
+      "sha256": "07eed5581418f5ac0c2e82ffbd6f3f22d39b9a529ff3697ed43b71f17f81b0e0"
+    },
+    {
+      "bytes": 21000,
+      "path": "external/duckdb/extension/icu/third_party/icu/LICENSE",
+      "sha256": "f0e4446e54a2cee165d69e007f4787183d497c709664e79d6955691bfeb3f837"
+    },
+    {
+      "bytes": 1709,
+      "path": "external/duckdb/extension/jemalloc/jemalloc/LICENSE",
+      "sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53"
+    },
+    {
+      "bytes": 17729,
+      "path": "external/duckdb/extension/tpch/dbgen/LICENSE",
+      "sha256": "9707215566ccff424af5d763992690038d34320f1d9b596d237665975ee50476"
+    },
+    {
+      "bytes": 1105,
+      "path": "external/duckdb/src/include/duckdb/storage/compression/alp/algorithm/LICENSE",
+      "sha256": "905b4e0855ce0a277d19bb7c00d61e3d46598eb62446a95fd8c8c6cccad53d86"
+    },
+    {
+      "bytes": 1105,
+      "path": "external/duckdb/src/include/duckdb/storage/compression/alprd/algorithm/LICENSE",
+      "sha256": "905b4e0855ce0a277d19bb7c00d61e3d46598eb62446a95fd8c8c6cccad53d86"
+    },
+    {
+      "bytes": 1084,
+      "path": "external/duckdb/third_party/brotli/LICENSE",
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "bytes": 3246,
+      "path": "external/duckdb/third_party/concurrentqueue/LICENSE",
+      "sha256": "eaf0df40f77e929cd83cd4485de2bdf806c7908db84a52007a700588f6566331"
+    },
+    {
+      "bytes": 1023,
+      "path": "external/duckdb/third_party/fast_float/LICENSE",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "bytes": 10272,
+      "path": "external/duckdb/third_party/fastpforlib/LICENSE",
+      "sha256": "9ff562631a04b8cb1030c53fdf461bd749c9af0655d86e4f17eb270e935a7fe2"
+    },
+    {
+      "bytes": 1408,
+      "path": "external/duckdb/third_party/fmt/LICENSE",
+      "sha256": "825c9324e70f8c839c8ba910543dd4a7daee243b86ef960594c11381a19980b8"
+    },
+    {
+      "bytes": 1087,
+      "path": "external/duckdb/third_party/fsst/LICENSE",
+      "sha256": "20e9c14ff437a73a6e2b105f1b5aaf9ef24a84d962741c0ab01d04b4910294ab"
+    },
+    {
+      "bytes": 1075,
+      "path": "external/duckdb/third_party/httplib/LICENSE",
+      "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+    },
+    {
+      "bytes": 1055,
+      "path": "external/duckdb/third_party/hyperloglog/LICENSE",
+      "sha256": "3a3fcdbaecbeb1e7dea97843961100c637766e59de4674fed809760283b716e1"
+    },
+    {
+      "bytes": 1055,
+      "path": "external/duckdb/third_party/jaro_winkler/LICENSE",
+      "sha256": "077815ffd10f0677d060e9d5c0059592d28c41d1e9985c848435e0ea17ea06c3"
+    },
+    {
+      "bytes": 1484,
+      "path": "external/duckdb/third_party/libpg_query/LICENSE",
+      "sha256": "2780b6375a5ab1901472b7694958dd0c8c1381a21f0765cbb64e1923d94c6717"
+    },
+    {
+      "bytes": 1310,
+      "path": "external/duckdb/third_party/lz4/LICENSE",
+      "sha256": "99b8d2d8011d1ce548c5aaf3270c6bee014507fa821c4f9a7e300a9e11015db7"
+    },
+    {
+      "bytes": 29852,
+      "path": "external/duckdb/third_party/mbedtls/LICENSE",
+      "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    },
+    {
+      "bytes": 1184,
+      "path": "external/duckdb/third_party/miniz/LICENSE",
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+    },
+    {
+      "bytes": 11625,
+      "path": "external/duckdb/third_party/parquet/LICENSE",
+      "sha256": "70b6a7d630fae9f49643f9b16bee42a2feda68301f9c14470e7fb5ad0599bb9f"
+    },
+    {
+      "bytes": 1092,
+      "path": "external/duckdb/third_party/pcg/LICENSE",
+      "sha256": "3febf788fd814bf1f350db169bdc51b28ff7e7596ff1f09cc0181e4fde42b480"
+    },
+    {
+      "bytes": 874,
+      "path": "external/duckdb/third_party/pdqsort/LICENSE",
+      "sha256": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38"
+    },
+    {
+      "bytes": 1558,
+      "path": "external/duckdb/third_party/re2/LICENSE",
+      "sha256": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449"
+    },
+    {
+      "bytes": 147,
+      "path": "external/duckdb/third_party/ska_sort/LICENSE",
+      "sha256": "3c3a838f6ac2201bb8255b374fad34e3e1de07940c3acdc09e661e118fb75078"
+    },
+    {
+      "bytes": 1071,
+      "path": "external/duckdb/third_party/skiplist/LICENSE",
+      "sha256": "3b9cac57dbb2d7ec76298cb0d33afe12f891e1d0dbb38ff17993a14f3480ee7c"
+    },
+    {
+      "bytes": 2645,
+      "path": "external/duckdb/third_party/snappy/LICENSE",
+      "sha256": "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6"
+    },
+    {
+      "bytes": 1655,
+      "path": "external/duckdb/third_party/snowball/LICENSE",
+      "sha256": "f6f9e4c0e737728ca980de8595ded046d5e077017c1bb0ee05dc794a01434dae"
+    },
+    {
+      "bytes": 11356,
+      "path": "external/duckdb/third_party/tdigest/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "bytes": 457,
+      "path": "external/duckdb/third_party/tdigest/NOTICES",
+      "sha256": "5ded9726da6c5360c0b0ba0725455f57b367dc9b4954bed7ca8f235d26cee33b"
+    },
+    {
+      "bytes": 12610,
+      "path": "external/duckdb/third_party/thrift/thrift/LICENSE",
+      "sha256": "23df881cec3192d1f4474633c14eb2ec30a45b84f8daeb82b9de5d2bd3ac8218"
+    },
+    {
+      "bytes": 5125,
+      "path": "external/duckdb/third_party/utf8proc/LICENSE",
+      "sha256": "fbc720fcc90fb44396985646f67e4d19be03e0c0539f7138ed9dc6efba49dc49"
+    },
+    {
+      "bytes": 1097,
+      "path": "external/duckdb/third_party/vergesort/LICENSE",
+      "sha256": "12dd392860ea2a3633bce5f33d7eebd4308a7e3386b4372260e5e72be7a64033"
+    },
+    {
+      "bytes": 1083,
+      "path": "external/duckdb/third_party/yyjson/LICENSE",
+      "sha256": "734d7fb3eb56f0a04e6b7ab0c5d3634624a8bfaa2acc87a2c03a029b20868cf8"
+    },
+    {
+      "bytes": 1529,
+      "path": "external/duckdb/third_party/zstd/LICENSE",
+      "sha256": "8b7bc50ec3ecee27224e17d4d316a939fa2ddda9c88e0ddc2f059ce432edbfb9"
+    },
+    {
+      "bytes": 1072,
+      "path": "external/duckdb/tools/juliapkg/LICENSE",
+      "sha256": "4d65ba92eaa7596e2c5d97037abe9705d3e75073c9f37c336ed2f7ed0650f9b4"
+    },
+    {
+      "bytes": 1408,
+      "path": "external/duckdb/tools/shell/linenoise/LICENSE",
+      "sha256": "efe1692aa5b869edaa0ac88f95eb0276c1125304ffc636a299db3ebbab47f62b"
+    },
+    {
+      "bytes": 1072,
+      "path": "external/duckdb/tools/swift/duckdb-swift/LICENSE",
+      "sha256": "4d65ba92eaa7596e2c5d97037abe9705d3e75073c9f37c336ed2f7ed0650f9b4"
+    }
+  ],
+  "status": "source selection and notice mapping recovered; exact historical transitive build inputs remain incomplete",
+  "symbol_parser_sha256": "02a0a11ffa03457f01dd960497f78e1e596907b69e8f184f5670c8ffc35fccad",
+  "unresolved": [
+    "original build configuration, exact pybind11 headers and compiler/runtime inputs",
+    "complete per-translation-unit include/object map, including optional/header-only code and nested ICU source/data selection",
+    "positive TPC exclusion evidence is the source recipe, not an original executed build log; preserve source archive TPC notices without asserting they are linked",
+    "wheel ships project/Spark notices; full static-component notice aggregation must be assembled and reviewed"
+  ],
+  "version": "1.4.3"
+}

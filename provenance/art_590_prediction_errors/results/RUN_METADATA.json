@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "activity": "art-590-prediction-errors",
+  "classification": "new retrospective diagnostics from delivered predictions",
+  "created_utc": "2026-12-01T05:07:29.735252+00:00",
+  "command": [
+    "scripts/summarize_art_590_prediction_errors.py",
+    "--output-dir",
+    "outputs/reproduction/art-590-prediction-errors-20261201a",
+    "--iterations",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "git_revision": "10ae7c0dc78f8a2fe622d8dd413e58892971d0e8",
+  "git_status": [],
+  "model_fitting_performed": false,
+  "datasets": [
+    "art_590"
+  ],
+  "source_verification": {
+    "sources_sha256": "d8fc3e2bb48e5c3c9a6d52330fa00ccda4abedd01abd0a96de94734305ec8623",
+    "inputs": {
+      "art_cv_590.csv": {
+        "path_in_archive": "ART_590nm/results/dbtl3_590/art_output/cv_metric_AUC_590.csv",
+        "sha256": "f875826933295fda1b365fc258dbce7a3ad11bb84bf52986834e0d90481377ba",
+        "size_bytes": 56554
+      },
+      "art_training_590.csv": {
+        "path_in_archive": "ART_590nm/training/art_training_590.csv",
+        "sha256": "79e155273627ba07b207d1f5a709600d032da5cf5bbfa21049c24c7693acc14e",
+        "size_bytes": 28746
+      }
+    },
+    "reference_condition_table": {
+      "path": "provenance/prediction_error_supplement/inputs/surface_raw_conditions_590.tsv",
+      "sha256": "7b2ef5beb95735eb31357eea262438c65bb75b8f4bd5d93b4ca21b40da9fb4cb",
+      "size_bytes": 14536
+    },
+    "one_held_out_prediction_per_design": true,
+    "factor_values_that_differ_from_the_condition_table": 0,
+    "factor_unit_scale": {
+      "art_value_times_scale_equals_table_value": {
+        "CoCl2": 1000.0,
+        "PQQ": 1000.0
+      },
+      "art_table_unit": "millimolar",
+      "condition_table_unit": "micromolar",
+      "relative_tolerance": 1e-12,
+      "columns_compared_as_written": [
+        "Phosphates",
+        "NH4SO4",
+        "Succinate",
+        "Methanol"
+      ]
+    },
+    "conditions_of_the_table_absent_here": [
+      "MPOB_001"
+    ],
+    "stated_metric_max_absolute_difference": {
+      "MAE": 4.293814193090384e-10,
+      "MSE": 8.592355715819622e-10,
+      "$R^2$": 1.050086129161798e-09
+    },
+    "benchmark_predictions": {
+      "path": "provenance/prediction_error_supplement/inputs/benchmark_predictions_590.tsv",
+      "sha256": "4032b67b7910d90e5b9c2ee6594e6b6a5723bab3f2525f82235b5555b6e07711",
+      "size_bytes": 5240
+    }
+  },
+  "settings": {
+    "iterations": 2000,
+    "seed": 0,
+    "rng": "numpy.default_rng/PCG64",
+    "interval": "pointwise percentile 95%",
+    "resampling": "whole designs",
+    "condition_level_resampling": "conditions, shared across models",
+    "condition_level_iterations": 100000,
+    "condition_level_intervals": "pointwise percentile 95% and basic 95%",
+    "art_weighting": "pooled replicate errors; unequal group sizes retained"
+  },
+  "environment": {
+    "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 06:11:05) [Clang 19.1.7 ]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.16.3"
+    }
+  },
+  "code_sha256": {
+    "scripts/summarize_art_590_prediction_errors.py": "9bfe709f40b5771b62068d84c706adc5215e8d12c595378cca7dbd2edd69a2a5",
+    "scripts/summarize_retained_prediction_errors.py": "c535103b320428bae8bc75448f3367bef7021bc76d6d1c9332c19a881cb42662",
+    "src/microgrowagents/analysis/prediction_error_summary.py": "78101915120f667c83f5474dc57e98935e2068e23cdc51fca380a058fd036372",
+    "src/microgrowagents/analysis/archived_reasoning_replay.py": "079c1ea673cd4a77e0a6ac11f55be75a804bce484748c183b82f3e282789de16",
+    "uv.lock": "89a62592302c758e1991bc083a459ac654b81c7395e29b602dd68c3a893e745a",
+    "pyproject.toml": "03a04e6c76283502ad6ed77a590d26cde87f3a37d76f932c58b50063366a4fa6"
+  },
+  "outputs": {
+    "summary.json": "f3063966f53a891d2a369a281e9a5fa9c3ce3fd4fe710463bb608111b6543c89",
+    "metrics.tsv": "2d91b4be673aa2ea597901da94da6de4fecf269054272b047682874826b19a38",
+    "condition_level.tsv": "fbcfe7acaba4a587f7ff8418a89a931ce68c390730273ec1c11628b800f1d45d",
+    "REPORT.md": "e94975eec484dd7ecb87c6ca8d4bf530ae071fda676233b3fd9d8f30ac7aa5b0"
+  }
+}

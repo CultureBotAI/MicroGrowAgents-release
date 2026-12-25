@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "kind": "HISTORICAL_ANNOTATION_IMPORT_AUDIT",
+  "audit_date_utc": "2026-10-06",
+  "native_execution": {
+    "scope": "Read-only extraction from retained original Claude tool-call/tool-result records; current retained annotation files hashed separately. No transcript copied and no database or scientific tool executed. Tool result success is distinct from a mere queued background invocation.",
+    "source": {
+      "path": "~/.claude.backup/projects/-Users-<user>-Documents-VIMSS-ontology-KG-Hub-KG-Microbe-MicroGrowAgents-MicroGrowAgents/6f125e60-26e0-4403-bd50-3c86d8af3e00.jsonl",
+      "bytes": 14473499,
+      "sha256": "b7ca041b0da33039ef49fff3a911bd71bc9f70d3b3e26075de43b7a8192e996c",
+      "size_mtime_unchanged": true
+    },
+    "native_chain": [
+      {
+        "classification": "successful RefSeq import",
+        "call_line": 1128,
+        "call_timestamp": "2026-02-07T07:16:04.092Z",
+        "tool_use_id": "toolu_01LJ3GSaTUzSuTJQTuVoSCsS",
+        "command": "uv run python scripts/import_am1_ncbi_annotations.py",
+        "result_line": 1137,
+        "result_timestamp": "2026-02-07T07:16:13.349Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "c7184ba0a9a08241dbd97f9612aa2eade361832826d599304f7d1647ac725544",
+        "technical_outcome": {
+          "input_gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/022/685/GCF_000022685.1_ASM2268v1/GCF_000022685.1_ASM2268v1_genomic.gff.gz",
+          "genome_id": "SAMN02604258",
+          "imported_features": 12904,
+          "reported_CDS": 6479
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": {
+          "path": "scripts/import_am1_ncbi_annotations.py",
+          "sha256": "1bfb22589e47957037c3ea49e25a6733708122ac5ca0c79d59dc46ddde54cd56",
+          "write_edit_call_lines": [
+            1123
+          ]
+        }
+      },
+      {
+        "classification": "successful Bakta annotation",
+        "call_line": 1826,
+        "call_timestamp": "2026-02-07T07:44:34.168Z",
+        "tool_use_id": "toolu_01Dcs3w2tufCb7wPNVaMXzs4",
+        "command": "source ~/miniforge3/etc/profile.d/conda.sh && conda activate bakta-tools && bakta --db data/bakta_db/db-light --output data/processed/bakta_annotations/SAMN02604258 --prefix SAMN02604258 --genus Methylorubrum --species extorquens --strain AM1 --locus-tag MEAM --complete --threads 4 --skip-crispr --force data/raw/genomes/SAMN02604258/GCF_000022685.1_ASM2268v1_genomic.fna 2>&1 | tail -50",
+        "result_line": 2095,
+        "result_timestamp": "2026-02-07T07:49:03.517Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "04b4205120a172331b80ff025462d774edb307f45baabd42b59ace19def5ded9",
+        "technical_outcome": {
+          "reported_CDS": 6484,
+          "reported_duration": "4:21 [mm:ss]",
+          "database_version": "6.0 light; native log line48 date2025-02-24",
+          "tool_version": "1.12.0; native JSON/log",
+          "raw_sequence_match": "all five retained input FASTA nucleotide strings exactly match the retained Bakta JSON sequences"
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": null
+      },
+      {
+        "classification": "failed Bakta import",
+        "call_line": 2195,
+        "call_timestamp": "2026-02-07T07:58:41.971Z",
+        "tool_use_id": "toolu_018u9p96mR9DtxgK3WZJfLuR",
+        "command": "uv run python scripts/import_am1_bakta_annotations.py",
+        "result_line": 2198,
+        "result_timestamp": "2026-02-07T07:58:45.804Z",
+        "result_is_error": true,
+        "tool_result_text_sha256": "f2d87c126a39801a52a1f957ada56c24a322a126cabe59f105e4d6b1aa537148",
+        "technical_outcome": {
+          "found_annotations": 0,
+          "error": "EOFError before import"
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": null
+      },
+      {
+        "classification": "failed Bakta import",
+        "call_line": 2239,
+        "call_timestamp": "2026-02-07T08:00:24.985Z",
+        "tool_use_id": "toolu_01RkY9kywcXNmPioB65ysfrM",
+        "command": "uv run python scripts/import_am1_bakta_annotations.py",
+        "result_line": 2240,
+        "result_timestamp": "2026-02-07T08:00:26.548Z",
+        "result_is_error": true,
+        "tool_result_text_sha256": "d811f0f27f5926b550dba170457ee323a865ccf665d24aa8dd3f1c70fb9eabd8",
+        "technical_outcome": {
+          "error": "IndentationError before import"
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": null
+      },
+      {
+        "classification": "successful Bakta import",
+        "call_line": 2250,
+        "call_timestamp": "2026-02-07T08:00:47.995Z",
+        "tool_use_id": "toolu_01DmdSVHBW3bK9ve3FkbZKta",
+        "command": "uv run python scripts/import_am1_bakta_annotations.py",
+        "result_line": 2255,
+        "result_timestamp": "2026-02-07T08:00:53.999Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "4e2c12e33e5bf1a0074d5acf7540f455b08885894c6bf99f0bb7d3257cad2d17",
+        "technical_outcome": {
+          "genome_id": "SAMN02604258",
+          "deleted_existing_features": 12904,
+          "inserted_features": 6602,
+          "verified_features": 6602,
+          "target_database": "data/processed/microgrow.duckdb from reconstructed source main()",
+          "JSON_feature_types": {
+            "cds": 6484,
+            "oriC": 1,
+            "tRNA": 68,
+            "rRNA": 15,
+            "ncRNA-region": 20,
+            "ncRNA": 13,
+            "tmRNA": 1
+          }
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": {
+          "path": "scripts/import_am1_bakta_annotations.py",
+          "sha256": "31f6fa19f34df1338e9e77051208ecef571bf5b01b917163ef4823a9ca068b93",
+          "write_edit_call_lines": [
+            869,
+            2226,
+            2234,
+            2246
+          ]
+        }
+      },
+      {
+        "classification": "successful program execution with empty query results before casing fix",
+        "call_line": 2290,
+        "call_timestamp": "2026-02-07T08:01:57.377Z",
+        "tool_use_id": "toolu_01WoRjK71s2tAFwsYoaYtstz",
+        "command": "uv run python scripts/generate_am1_lanthanide_genes.py && echo \"---\" && uv run python scripts/generate_am1_lanthanide_genes_core.py && echo \"---\" && uv run python scripts/generate_am1_lanthanide_genes_curated.py",
+        "result_line": 2297,
+        "result_timestamp": "2026-02-07T08:02:04.868Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "c23d4913fec09ef0fb281aedc557d1418d37a56c371c794c7838c15d35ae43f2",
+        "technical_outcome": {
+          "full_total_genes": 0,
+          "core_total_genes": 0,
+          "curated_found": 0,
+          "curated_candidates": 1,
+          "curated_not_found": 4
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": null
+      },
+      {
+        "classification": "successful downstream full-table generator after casing fix",
+        "call_line": 2319,
+        "call_timestamp": "2026-02-07T08:02:48.471Z",
+        "tool_use_id": "toolu_014tNgapCxqqdWRkxoJuF4r9",
+        "command": "uv run python scripts/generate_am1_lanthanide_genes.py 2>&1 | tail -40",
+        "result_line": 2322,
+        "result_timestamp": "2026-02-07T08:02:51.954Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "48579e5cad680525cb460cc9596cc8bc88f84e829fef356987e5e25d535f5a0a",
+        "technical_outcome": {
+          "total_genes": 38,
+          "output_paths": [
+            "outputs/lanthanide_genes/lanthanide_genes_am1.md",
+            "outputs/lanthanide_genes/lanthanide_genes_am1.json",
+            "outputs/lanthanide_genes/lanthanide_genes_am1.tsv"
+          ]
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": {
+          "path": "scripts/generate_am1_lanthanide_genes.py",
+          "sha256": "d9acffb84489dda5be2752baa9a496739f587c38af93523e14990687d76a767b",
+          "write_edit_call_lines": [
+            120,
+            2278
+          ]
+        }
+      },
+      {
+        "classification": "successful downstream core-table generator after casing fix",
+        "call_line": 2324,
+        "call_timestamp": "2026-02-07T08:02:58.321Z",
+        "tool_use_id": "toolu_01EnAtpiSo4KM3xYpzjx14B2",
+        "command": "uv run python scripts/generate_am1_lanthanide_genes_core.py 2>&1 | tail -30",
+        "result_line": 2327,
+        "result_timestamp": "2026-02-07T08:03:01.762Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "c554a6faa8948883cf9770671c6fe3430d450e517b89870fc6b213997b32512b",
+        "technical_outcome": {
+          "category_gene_counts": [
+            3,
+            0,
+            0,
+            4,
+            0
+          ],
+          "summed_category_gene_count": 7,
+          "output_paths": [
+            "outputs/lanthanide_genes/lanthanide_genes_am1_core.md",
+            "outputs/lanthanide_genes/lanthanide_genes_am1_core.json",
+            "outputs/lanthanide_genes/lanthanide_genes_am1_core.tsv"
+          ]
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": {
+          "path": "scripts/generate_am1_lanthanide_genes_core.py",
+          "sha256": "11f7d645145958229a91b61e5896812ced13c26bfd20f6f21fe39dafb0fab6b9",
+          "write_edit_call_lines": [
+            259,
+            348,
+            352,
+            356,
+            2285
+          ]
+        }
+      },
+      {
+        "classification": "successful downstream curated-table generator after casing/locus fix",
+        "call_line": 2350,
+        "call_timestamp": "2026-02-07T08:03:43.110Z",
+        "tool_use_id": "toolu_01LXhaLLvHvMPPTcLBAEENPw",
+        "command": "uv run python scripts/generate_am1_lanthanide_genes_curated.py",
+        "result_line": 2353,
+        "result_timestamp": "2026-02-07T08:03:46.377Z",
+        "result_is_error": false,
+        "tool_result_text_sha256": "0a3316e5d170e57aaa1556ac15aa488208548a18b4f2809f213d986f9368483e",
+        "technical_outcome": {
+          "found": 3,
+          "candidates": 2,
+          "not_found": 0,
+          "output_paths": [
+            "outputs/lanthanide_genes/lanthanide_genes_am1_curated.md",
+            "outputs/lanthanide_genes/lanthanide_genes_am1_curated.json",
+            "outputs/lanthanide_genes/lanthanide_genes_am1_curated.tsv"
+          ]
+        },
+        "source_reconstructed_from_successful_tool_writes_and_edits": {
+          "path": "scripts/generate_am1_lanthanide_genes_curated.py",
+          "sha256": "c7119f648f3c50501c82fd77036a0f15fb934bee6ca5ff74a2ad2be4e2518671",
+          "write_edit_call_lines": [
+            493,
+            510,
+            578,
+            582,
+            586,
+            590,
+            594,
+            598,
+            1140,
+            1144,
+            1170,
+            2339,
+            2346
+          ]
+        }
+      }
+    ],
+    "native_corrections": [
+      {
+        "call_line": 2278,
+        "timestamp": "2026-02-07T08:01:39.909Z",
+        "path": "scripts/generate_am1_lanthanide_genes.py",
+        "result_line": 2280,
+        "result_is_error": null,
+        "technical_change": "generator genome ID SAMN31331780 -> SAMN02604258"
+      },
+      {
+        "call_line": 2285,
+        "timestamp": "2026-02-07T08:01:50.842Z",
+        "path": "scripts/generate_am1_lanthanide_genes_core.py",
+        "result_line": 2287,
+        "result_is_error": null,
+        "technical_change": "core generator genome ID SAMN31331780 -> SAMN02604258"
+      },
+      {
+        "call_line": 2314,
+        "timestamp": "2026-02-07T08:02:43.269Z",
+        "path": "src/microgrowagents/agents/lanthanide_genes_agent.py",
+        "result_line": 2316,
+        "result_is_error": null,
+        "technical_change": "LanthanideGenesAgent query exact feature_type = 'CDS' -> LOWER(feature_type) = 'cds'"
+      },
+      {
+        "call_line": 2339,
+        "timestamp": "2026-02-07T08:03:23.111Z",
+        "path": "scripts/generate_am1_lanthanide_genes_curated.py",
+        "result_line": 2341,
+        "result_is_error": null,
+        "technical_change": "curated generator query exact feature_type = 'CDS' -> LOWER(feature_type) = 'cds'"
+      },
+      {
+        "call_line": 2346,
+        "timestamp": "2026-02-07T08:03:37.797Z",
+        "path": "scripts/generate_am1_lanthanide_genes_curated.py",
+        "result_line": 2348,
+        "result_is_error": null,
+        "technical_change": "curated locus tag JKFIOO_14125 -> MEAM_01710"
+      }
+    ],
+    "reconstructed_source_bindings": [
+      {
+        "call_line": 1128,
+        "path": "scripts/import_am1_ncbi_annotations.py",
+        "sha256": "1bfb22589e47957037c3ea49e25a6733708122ac5ca0c79d59dc46ddde54cd56",
+        "write_edit_call_lines": [
+          1123
+        ],
+        "exact_hash_matching_Git_revisions": [
+          "33850e0044bfb4859af95100f47deed3cde73a28"
+        ]
+      },
+      {
+        "call_line": 2250,
+        "path": "scripts/import_am1_bakta_annotations.py",
+        "sha256": "31f6fa19f34df1338e9e77051208ecef571bf5b01b917163ef4823a9ca068b93",
+        "write_edit_call_lines": [
+          869,
+          2226,
+          2234,
+          2246
+        ],
+        "exact_hash_matching_Git_revisions": [
+          "04e4ed06d997f57f1ce955bed6c906fb211cd14f"
+        ]
+      },
+      {
+        "call_line": 2319,
+        "path": "scripts/generate_am1_lanthanide_genes.py",
+        "sha256": "d9acffb84489dda5be2752baa9a496739f587c38af93523e14990687d76a767b",
+        "write_edit_call_lines": [
+          120,
+          2278
+        ],
+        "exact_hash_matching_Git_revisions": [
+          "04e4ed06d997f57f1ce955bed6c906fb211cd14f"
+        ]
+      },
+      {
+        "call_line": 2324,
+        "path": "scripts/generate_am1_lanthanide_genes_core.py",
+        "sha256": "11f7d645145958229a91b61e5896812ced13c26bfd20f6f21fe39dafb0fab6b9",
+        "write_edit_call_lines": [
+          259,
+          348,
+          352,
+          356,
+          2285
+        ],
+        "exact_hash_matching_Git_revisions": [
+          "04e4ed06d997f57f1ce955bed6c906fb211cd14f"
+        ]
+      },
+      {
+        "call_line": 2350,
+        "path": "scripts/generate_am1_lanthanide_genes_curated.py",
+        "sha256": "c7119f648f3c50501c82fd77036a0f15fb934bee6ca5ff74a2ad2be4e2518671",
+        "write_edit_call_lines": [
+          493,
+          510,
+          578,
+          582,
+          586,
+          590,
+          594,
+          598,
+          1140,
+          1144,
+          1170,
+          2339,
+          2346
+        ],
+        "exact_hash_matching_Git_revisions": [
+          "04e4ed06d997f57f1ce955bed6c906fb211cd14f"
+        ]
+      }
+    ],
+    "prior_record_check": {
+      "paths": [
+        "docs/HISTORICAL_ACTIVITY_RECOVERY.md",
+        "provenance/historical_recovery/2026-09-13.json"
+      ],
+      "search_terms": [
+        "SAMN02604258",
+        "6602",
+        "6484",
+        "12904",
+        "6f125e60",
+        "AM1",
+        "Bakta",
+        "cofactor",
+        "47c10"
+      ],
+      "case_insensitive_matching_lines": 0,
+      "qualification": "Prior records already catalog the backup and other recovered activity; this receipt is a newly detailed AM1 import/output chain, not discovery of the backup itself."
+    },
+    "limitations": [
+      "Native tool output has no contemporaneous full-file SHA256 for the imported JSON, input FASTA, or generated lanthanide tables. Present retained byte hashes are observed now, not backdated.",
+      "All five FASTA nucleotide sequences match retained Bakta JSON exactly, but a historical formatting-level input FASTA hash was not recorded.",
+      "Tool return excerpt is tailed for final full/core table calls; successful completion text and outputs are present but shell tail alone would not propagate every producer failure. Independent native Bakta log/JSON and successful import receipt support the annotation chain.",
+      "The February annotation/import and later generators cannot establish January cofactor generator invocation or mapping versions.",
+      "The casing fix here applies to LanthanideGenesAgent and the curated generator; it does not establish a fix in GenomeFunction enzyme/transporter paths tracked by deferred issue1043.",
+      "No evidence here establishes which manuscript display consumes these tables, nor validates biological conclusions.",
+      "The January table attributed by its commit to SAMN31331780 remains a distinct organism/output lineage."
+    ]
+  },
+  "retained_annotation_metadata": {
+    "scope": "Exact retained file bytes, metadata headers and feature/source type counts only. No database opened or analysis regenerated. Filesystem timestamps are not execution proof.",
+    "files": [
+      {
+        "path": "data/raw/genomes/SAMN02604258/GCF_000022685.1_ASM2268v1_genomic.gff.gz",
+        "bytes": 526935,
+        "sha256": "2f38c84fcd1fd480ee4ab279efe38ebff5aab8eb87b5bd938ad8a26707e514f5",
+        "mtime_utc": "2026-02-07T07:16:06.613664+00:00",
+        "birthtime_utc": "2026-02-07T07:16:06.287022+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 1,
+            "value": "##gff-version 3"
+          },
+          {
+            "line": 2,
+            "value": "#!gff-spec-version 1.21"
+          },
+          {
+            "line": 3,
+            "value": "#!processor NCBI annotwriter"
+          },
+          {
+            "line": 4,
+            "value": "#!genome-build ASM2268v1"
+          },
+          {
+            "line": 5,
+            "value": "#!genome-build-accession NCBI_Assembly:GCF_000022685.1"
+          },
+          {
+            "line": 6,
+            "value": "#!annotation-date 05/23/2025 10:10:48"
+          },
+          {
+            "line": 7,
+            "value": "#!annotation-source NCBI RefSeq GCF_000022685.1-RS_2025_05_23"
+          }
+        ],
+        "feature_types": {
+          "region": 5,
+          "gene": 6339,
+          "CDS": 6479,
+          "pseudogene": 164,
+          "tRNA": 64,
+          "exon": 83,
+          "rRNA": 15,
+          "riboswitch": 8,
+          "sequence_feature": 3,
+          "SRP_RNA": 1,
+          "ncRNA": 1,
+          "tmRNA": 1,
+          "RNase_P_RNA": 1
+        },
+        "source_column_counts": {
+          "RefSeq": 6508,
+          "Protein Homology": 6191,
+          "GeneMarkS-2+": 288,
+          "tRNAscan-SE": 128,
+          "cmsearch": 49
+        }
+      },
+      {
+        "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.gff3",
+        "bytes": 8253418,
+        "sha256": "6e0514bd8e04d43e4943c8d4fddd7fa0079f35649741862aa2e158e90c64e80b",
+        "mtime_utc": "2026-02-07T07:48:57.080848+00:00",
+        "birthtime_utc": "2026-02-07T07:48:57.042006+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 1,
+            "value": "##gff-version 3"
+          },
+          {
+            "line": 4,
+            "value": "# Annotated with Bakta"
+          },
+          {
+            "line": 5,
+            "value": "# Software: v1.12.0"
+          },
+          {
+            "line": 6,
+            "value": "# Database: v6.0, light"
+          }
+        ],
+        "feature_types": {
+          "region": 5,
+          "oriC": 1,
+          "CDS": 6484,
+          "tRNA": 68,
+          "rRNA": 15,
+          "regulatory_region": 20,
+          "ncRNA": 13,
+          "tmRNA": 1
+        },
+        "source_column_counts": {
+          "Bakta": 5,
+          "BLAST+": 1,
+          "Pyrodigal": 6484,
+          "tRNAscan-SE": 68,
+          "Infernal": 48,
+          "Aragorn": 1
+        }
+      },
+      {
+        "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.json",
+        "bytes": 22193523,
+        "sha256": "90dbfab877e18df3716b7ceda2e3adc0e4cd80a6d3ec4c397375c74f24e25665",
+        "mtime_utc": "2026-02-07T07:49:03.363644+00:00",
+        "birthtime_utc": "2026-02-07T07:49:03.156159+00:00",
+        "top_keys": [
+          "genome",
+          "stats",
+          "features",
+          "sequences",
+          "run",
+          "version"
+        ],
+        "metadata": {
+          "genome": {
+            "genus": "Methylorubrum",
+            "species": "extorquens",
+            "strain": "AM1",
+            "taxon": "Methylorubrum extorquens AM1",
+            "complete": true,
+            "gram": "?",
+            "translation_table": 11
+          },
+          "stats": {
+            "size": 6879778,
+            "gc": 0.6848444819004335,
+            "n_ratio": 0.0,
+            "n50": 5511322,
+            "n90": 1261460,
+            "coding_ratio": 0.8608020491358879
+          },
+          "run": {
+            "start": "2026-02-06 23:44:35",
+            "end": "2026-02-06 23:48:57",
+            "duration": "4.35 min"
+          },
+          "version": {
+            "bakta": "1.12.0",
+            "db": {
+              "version": "6.0",
+              "type": "light"
+            }
+          }
+        },
+        "technical_metadata_lines": []
+      },
+      {
+        "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.log",
+        "bytes": 2134119,
+        "sha256": "2e58971f989c2cf65b952171267eb146b2affaa99bfba188ed29466cf43e1ad4",
+        "mtime_utc": "2026-02-07T07:49:03.379994+00:00",
+        "birthtime_utc": "2026-02-07T07:31:14.936752+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 1,
+            "value": "23:44:36.678 - INFO - UTILS - version=1.12.0"
+          },
+          {
+            "line": 7,
+            "value": "23:44:36.684 - INFO - UTILS - python: version=3.12.12, implementation=CPython"
+          }
+        ]
+      },
+      {
+        "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.txt",
+        "bytes": 395,
+        "sha256": "7ffa0dbb2a556df409553e188fcfb3ec33d3d18082f17131357fb4b4049f89ae",
+        "mtime_utc": "2026-02-07T07:49:03.366977+00:00",
+        "birthtime_utc": "2026-02-07T07:49:03.363895+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 28,
+            "value": "Database: v6.0, light"
+          }
+        ]
+      },
+      {
+        "path": "data/processed/bakta_annotations/bakta_run.log",
+        "bytes": 2262,
+        "sha256": "f9bc6e0d95aa577801619236b9e6586b244abf03149bb6ffacdb1e09869dd8d0",
+        "mtime_utc": "2026-02-07T07:42:10.640685+00:00",
+        "birthtime_utc": "2026-02-07T07:30:26.514912+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 39,
+            "value": "\tskip UPS/IPS detection with light db version"
+          }
+        ]
+      },
+      {
+        "path": "data/bakta_cmm/SAMN31331780.bakta.gff3",
+        "bytes": 7585446,
+        "sha256": "e7a5d0ca2907f5c4bebb8d1059d404a728c52af7be48b11661003c442677943b",
+        "mtime_utc": "2026-01-09T01:44:00.395792+00:00",
+        "birthtime_utc": "2026-01-09T01:43:52.865170+00:00",
+        "technical_metadata_lines": [
+          {
+            "line": 1,
+            "value": "##gff-version 3"
+          },
+          {
+            "line": 3,
+            "value": "# Annotated with Bakta"
+          },
+          {
+            "line": 4,
+            "value": "# Software: v1.9.4"
+          },
+          {
+            "line": 5,
+            "value": "# Database: v5.1, full"
+          }
+        ],
+        "feature_types": {
+          "region": 51,
+          "CDS": 5268,
+          "tRNA": 53,
+          "ncRNA": 14,
+          "tmRNA": 1,
+          "regulatory_region": 19,
+          "oriC": 1,
+          "rRNA": 3
+        },
+        "source_column_counts": {
+          "Bakta": 53,
+          "Pyrodigal": 5266,
+          "tRNAscan-SE": 53,
+          "Infernal": 36,
+          "Aragorn": 1,
+          "BLAST+": 1
+        }
+      }
+    ]
+  },
+  "retained_sequence_comparison": {
+    "source_log": {
+      "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.log",
+      "sha256": "2e58971f989c2cf65b952171267eb146b2affaa99bfba188ed29466cf43e1ad4",
+      "line_count": 16942
+    },
+    "execution_metadata": [
+      {
+        "line": 1,
+        "value": "23:44:36.678 - INFO - UTILS - version=1.12.0"
+      },
+      {
+        "line": 3,
+        "value": "23:44:36.678 - INFO - UTILS - command: <HOME>/miniforge3/envs/bakta-tools/bin/bakta --db data/bakta_db/db-light --output data/processed/bakta_annotations/SAMN02604258 --prefix SAMN02604258 --genus Methylorubrum --species extorquens --strain AM1 --locus-tag MEAM --complete --threads 4 --skip-crispr --force data/raw/genomes/SAMN02604258/GCF_000022685.1_ASM2268v1_genomic.fna"
+      },
+      {
+        "line": 4,
+        "value": "23:44:36.678 - INFO - UTILS - local time: 2026-02-06 23:44:36"
+      },
+      {
+        "line": 7,
+        "value": "23:44:36.684 - INFO - UTILS - python: version=3.12.12, implementation=CPython"
+      },
+      {
+        "line": 11,
+        "value": "23:44:36.684 - INFO - CONFIG - database: type=parameter, path=<HOME>/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/data/bakta_db/db-light"
+      },
+      {
+        "line": 13,
+        "value": "23:44:36.685 - INFO - CONFIG - genome-path=<HOME>/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/data/raw/genomes/SAMN02604258/GCF_000022685.1_ASM2268v1_genomic.fna"
+      },
+      {
+        "line": 16,
+        "value": "23:44:36.685 - INFO - CONFIG - output-path=<HOME>/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/data/processed/bakta_annotations/SAMN02604258"
+      },
+      {
+        "line": 17,
+        "value": "23:44:36.685 - INFO - CONFIG - force=True"
+      },
+      {
+        "line": 40,
+        "value": "23:44:36.685 - INFO - CONFIG - skip-CRISPR=True"
+      },
+      {
+        "line": 48,
+        "value": "23:44:36.686 - INFO - DB - detected: major=6, minor=0, type=light, date=2025-02-24"
+      },
+      {
+        "line": 16925,
+        "value": "23:48:56.994 - INFO - UTILS - genome-size=6879778"
+      },
+      {
+        "line": 16941,
+        "value": "23:49:03.155 - INFO - JSON - write JSON: path=<HOME>/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/MicroGrowAgents/MicroGrowAgents/data/processed/bakta_annotations/SAMN02604258/SAMN02604258.json"
+      },
+      {
+        "line": 16942,
+        "value": "native log records removal of its temporary directory"
+      }
+    ],
+    "retained_fasta": {
+      "path": "data/raw/genomes/SAMN02604258/GCF_000022685.1_ASM2268v1_genomic.fna",
+      "sha256": "940881b3dced94df9b236361b2bfce6622bb90976cebaff50f10f76f7c81ac18",
+      "bytes": 6966143
+    },
+    "retained_json": {
+      "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.json",
+      "sha256": "90dbfab877e18df3716b7ceda2e3adc0e4cd80a6d3ec4c397375c74f24e25665",
+      "run_metadata": {
+        "start": "2026-02-06 23:44:35",
+        "end": "2026-02-06 23:48:57",
+        "duration": "4.35 min"
+      },
+      "version": {
+        "bakta": "1.12.0",
+        "db": {
+          "version": "6.0",
+          "type": "light"
+        }
+      }
+    },
+    "sequence_bindings": [
+      {
+        "original_sequence_id": "NC_012808.1",
+        "output_sequence_id": "contig_1",
+        "length": 5511322,
+        "sequence_sha256": "6880599f8798e0da3b2521f99dfa2de6efb59d5c9ee77fadd921f014871cda81",
+        "source_fasta_sequence_sha256": "6880599f8798e0da3b2521f99dfa2de6efb59d5c9ee77fadd921f014871cda81",
+        "exact_sequence_match": true
+      },
+      {
+        "original_sequence_id": "NC_012811.1",
+        "output_sequence_id": "contig_2",
+        "length": 1261460,
+        "sequence_sha256": "71e5421088dea264355a1a5e80983306d0bc562fab3db6d74ff0faf1d5f6fe81",
+        "source_fasta_sequence_sha256": "71e5421088dea264355a1a5e80983306d0bc562fab3db6d74ff0faf1d5f6fe81",
+        "exact_sequence_match": true
+      },
+      {
+        "original_sequence_id": "NC_012807.1",
+        "output_sequence_id": "contig_3",
+        "length": 44195,
+        "sequence_sha256": "620757159d1cda996bec24c07eda59d2a594e8445a57a3798f890e5c319212f3",
+        "source_fasta_sequence_sha256": "620757159d1cda996bec24c07eda59d2a594e8445a57a3798f890e5c319212f3",
+        "exact_sequence_match": true
+      },
+      {
+        "original_sequence_id": "NC_012809.1",
+        "output_sequence_id": "contig_4",
+        "length": 37858,
+        "sequence_sha256": "767847ab116bc7d64b52143bd3b687ee7eba03c3a213e3c4799e05d0b311dc6f",
+        "source_fasta_sequence_sha256": "767847ab116bc7d64b52143bd3b687ee7eba03c3a213e3c4799e05d0b311dc6f",
+        "exact_sequence_match": true
+      },
+      {
+        "original_sequence_id": "NC_012810.1",
+        "output_sequence_id": "contig_5",
+        "length": 24943,
+        "sequence_sha256": "b97521696738b6a459c0a02313c964e0b1362e070f5d964e89fdc6b9a0e88c51",
+        "source_fasta_sequence_sha256": "b97521696738b6a459c0a02313c964e0b1362e070f5d964e89fdc6b9a0e88c51",
+        "exact_sequence_match": true
+      }
+    ],
+    "limitations": [
+      "The log records the command and tool versions; it does not supply a contemporaneous input-file SHA256.",
+      "Exact sequence equality is verified now between the retained source FASTA and retained Bakta JSON, not a new annotation run.",
+      "No DB-import execution or downstream result consumption follows from this package alone."
+    ]
+  }
+}

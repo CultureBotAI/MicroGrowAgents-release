@@ -1,0 +1,23 @@
+gap_id: gap:r1_kg_not_modelled_as_entities
+gap_type: MISSING_CHECKSUM
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: 'RESOLVED 2026-07-27. Four entities were added and declared in the `used` list of the activities
+  that consumed them: ent:kg_microbe_0124 (the design-time graph, used by act:r1_range_selection), ent:kg_microbe_0131
+  and ent:r1_v13_embedding_index (used by act:r1_v14_recommendation), and ent:deepwalk_embedding_0201
+  which the index derives from. Their checksums are filled from disk at build time like every other entity,
+  so the pinning now lives INSIDE the provenance record. Round 1 still spans both KG snapshots - that
+  is a fact about the campaign, not a gap - and the manifest now says so per-activity rather than leaving
+  it unanswerable. As raised: the KG-Microbe snapshots and DeepWalk embeddings were checksummed in kg_artifacts_manifest.json
+  but were NOT entities in this manifest and no activity declares consuming one. The pinning therefore
+  sits BESIDE the provenance record rather than inside it: the deterministic closure does not reach these
+  artifacts, and the manifest cannot answer which KG or embedding any activity used. Round 1 is where
+  this bites - the v13 agentic run (2026-02-17) demonstrably consumed a 208,811-node embedding index,
+  recorded in recommendations_v13_agentic.yaml, and nothing in this manifest links that consumption to
+  an artifact.'
+consequence: None remaining. A reader can now determine from the manifest which knowledge-graph snapshot
+  and which embedding index fed each round-1 activity. The v13 index is recorded as REGENERATED rather
+  than original, with the count-match-not-byte-identity caveat carried on the entity itself.
+remediation: Done. When a future round consumes a KG or embedding, add it the same way at generation time
+  rather than reconstructing the link months later from file dates.

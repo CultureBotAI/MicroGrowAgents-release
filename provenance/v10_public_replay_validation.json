@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "issue": 1126,
+  "source_commit": "b34db16d14bfdf90f23fd5d6be7d159ea7a613bc",
+  "producer": "scripts/regenerate_v10_scatterplot_matrix.py",
+  "producer_sha256": "0faeced90beed90774ea9fa6189f50aa9c40a1dd547668936eab72dbf4f8a4ad",
+  "source_binding": "provenance/v10_delivered_source.json",
+  "comparison_reference": "provenance/v10_delivered_coverage_validation.json",
+  "distribution_binding": "provenance/frozen_distribution/availability.json",
+  "public_archive": {
+    "path": "data/redacted/frozen/MP_latinhypercube_v10_maxprooptblock_long_20260129.redacted.tar.gz",
+    "sha256": "2d7a4d31f5be11a7d0fb3503e715bae0367b6fac8be65698afd0cdf9fa1d2a5e"
+  },
+  "execution": {
+    "command": "uv run python scripts/regenerate_v10_scatterplot_matrix.py --coordinates delivered --design-dir data/reproduction_sources/delivered-v10 --no-title --output-dir outputs/reproduction/delivered-v10-coverage",
+    "environment_lock": "uv.lock",
+    "python": "3.13.12",
+    "same_producer_as_reference": true,
+    "original_archive_verified": false
+  },
+  "checks": {
+    "coordinates": true,
+    "wells_per_plate": true,
+    "outside_candidate_envelope": true,
+    "members_match": true,
+    "coordinate_checks_match": true,
+    "png_bytes_match_recorded_reference": true,
+    "all_staged_and_source_inputs_unchanged": true
+  },
+  "outputs": {
+    "scatterplot_matrix_v10_delivered_coordinates.png": "363ac7b31e700ad751f855066f4f3201db759e580247cda80abe43f289b31d1a",
+    "scatterplot_matrix_v10_delivered_coordinates.pdf": "5cf92550e979998886e5c2ffaf17de9927d433f17d22bc99450e9a5bbe844613"
+  },
+  "input_hashes": {
+    "plate_designs_v10_maxprooptblock_long/candidate_points_v10.csv": "664a5c003d16fe3c32c0b68b7890cc7094313af00b263d17901b4e65d1e126c6",
+    "plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv": "19702c939e135e508159ee87eb7f81cef4f52564d70b108c91fdb33df99e43be",
+    "plate_designs_v10_maxprooptblock_long/factors_v10.json": "a8535a9ee8673f0163001afd17e84b21ae303b4838d60715fc1bbd26ff358792",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+    "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4"
+  },
+  "limits": [
+    "No original private archive was copied or represented as verified.",
+    "PDF timestamp metadata is not a byte-identity test.",
+    "This checks the technical artifact identity, not external document placement."
+  ]
+}

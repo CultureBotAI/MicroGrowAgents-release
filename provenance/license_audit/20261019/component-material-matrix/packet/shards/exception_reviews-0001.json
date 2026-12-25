@@ -1,0 +1,94 @@
+{
+  "rows": [
+    {
+      "elected_license": null,
+      "exception_applicability": "pending",
+      "id": "BISON-PARSER",
+      "material_bindings": [
+        {
+          "id": "notice-collection:duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34",
+          "path": "provenance/license_audit/20261019/notice-collection/payload/notices/duckdb-source--external--duckdb--third_party--libpg_query--src_backend_parser_gram.cpp--lines-1-34.txt",
+          "sha256": "59877e216d0b522bf69a9d8c6ca000c99794297e306a1daa08cdeca5e61d2d65"
+        },
+        {
+          "id": "notice-collection:freetype-source--docs--GPLv2.TXT",
+          "path": "provenance/license_audit/20261019/notice-collection/payload/notices/freetype-source--docs--GPLv2.TXT.txt",
+          "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+        }
+      ],
+      "notice_component_ids": [
+        "notice-collection:bison-generated-parser-exception"
+      ],
+      "review_action": "Confirm the exception for the actual larger work and delivery form; preserve the original grant/exception and distinguish parser-generator distribution. It does not cover GCC, LLVM or unrelated source.",
+      "satisfied": false,
+      "source_declaration": "GPL-2.0-or-later WITH Bison-exception-2.2 in the retained generated parser skeleton."
+    },
+    {
+      "elected_license": null,
+      "exception_applicability": "pending",
+      "id": "GCC-RUNTIME-HEADERS",
+      "material_bindings": [
+        {
+          "id": "debian-headers:libstdc++-14-dev/source-notices/debian/copyright",
+          "path": "provenance/license_audit/20261019/debian-headers/libstdc++-14-dev/source-notices/debian/copyright",
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        }
+      ],
+      "notice_component_ids": [],
+      "review_action": "Assess the exact file grants, eligible compilation and actual incorporated material; correlated Debian header versions do not establish historical installed-byte equality or satisfaction of exception conditions.",
+      "satisfied": false,
+      "source_declaration": "The retained GCC source-package copyright includes Runtime Library Exception 3.1; individual header notices and eligible-compilation conditions still need review."
+    },
+    {
+      "elected_license": null,
+      "exception_applicability": "pending",
+      "id": "LLVM-EMBEDDED-OBJECTS",
+      "material_bindings": [
+        {
+          "id": "flang-runtime-sources:selected-source-materials/compiler-rt/LICENSE.TXT",
+          "path": "provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/compiler-rt/LICENSE.TXT",
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "id": "flang-runtime-sources:selected-source-materials/flang-rt/LICENSE.TXT",
+          "path": "provenance/license_audit/20261019/flang-runtime-sources/selected-source-materials/flang-rt/LICENSE.TXT",
+          "sha256": "94b301bb652ae351f5941655bf533f1a136300ad1396be7452c8a04ff2c91374"
+        },
+        {
+          "id": "macos-publisher-lineage:notices/openmp-11.1.0-LICENSE.txt",
+          "path": "provenance/license_audit/20261019/macos-publisher-lineage/notices/openmp-11.1.0-LICENSE.txt",
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        },
+        {
+          "id": "remaining-native-notices:pydantic-cargo-target-lexicon-0-13-2--target-lexicon-0.13.2--LICENSE",
+          "path": "provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-cargo-target-lexicon-0-13-2--target-lexicon-0.13.2--LICENSE.txt",
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        },
+        {
+          "id": "remaining-native-notices:pydantic-compiler-file-pydantic-runtime-rust-library-compiler-builtins-LICENSE-txt--LICENSE.txt",
+          "path": "provenance/license_audit/20261019/remaining-native-notices/payload/notices/pydantic-compiler-file-pydantic-runtime-rust-library-compiler-builtins-LICENSE-txt--LICENSE.txt.txt",
+          "sha256": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b"
+        },
+        {
+          "id": "remaining-native-notices:rpds-cargo-target-lexicon-0-13-3--target-lexicon-0.13.3--LICENSE",
+          "path": "provenance/license_audit/20261019/remaining-native-notices/payload/notices/rpds-cargo-target-lexicon-0-13-3--target-lexicon-0.13.3--LICENSE.txt",
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        },
+        {
+          "id": "remaining-native-notices:rpds-compiler-file-rpds-runtime-rust-library-compiler-builtins-LICENSE-txt--LICENSE.txt",
+          "path": "provenance/license_audit/20261019/remaining-native-notices/payload/notices/rpds-compiler-file-rpds-runtime-rust-library-compiler-builtins-LICENSE-txt--LICENSE.txt.txt",
+          "sha256": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b"
+        }
+      ],
+      "notice_component_ids": [
+        "remaining-native-notices:rpds-cargo-target-lexicon-0-13-3-grant",
+        "remaining-native-notices:rpds-compiler-builtins-grant",
+        "remaining-native-notices:pydantic-cargo-target-lexicon-0-13-2-grant",
+        "remaining-native-notices:pydantic-compiler-builtins-grant"
+      ],
+      "review_action": "Assess each retained source grant and the conditional embedded-object provisions for its actual integration. Preserve conjunctive and file-specific terms; this is not a compiler-wide exemption.",
+      "satisfied": false,
+      "source_declaration": "Source-specific Apache-2.0 WITH LLVM-exception texts and compiler-builtins conjunctions remain distinct."
+    }
+  ]
+}

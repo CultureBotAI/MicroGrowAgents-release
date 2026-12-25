@@ -1,0 +1,34 @@
+gap_id: gap:r2_arsenazo_calibration_not_reimplemented
+gap_type: EXTERNAL_DEPENDENCY
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-28'
+affected_entities:
+- ent:r2_nd_predictions
+description: 'RESOLVED 2026-07-28 - and the answer is that the collaborator''s calibration is CORRECT.
+  Refitted independently from the 48 retained row-B standards (scripts/refit_arsenazo_calibration.py,
+  `just refit-arsenazo-calibration`), per plate and per timepoint, following the procedure the round-2
+  README specifies: abs660 = m*[Nd] + b with a studentised-residual outlier pass, then back-calculate
+  each sample as (abs660 - b)/m. Result across all 292 sample wells: max |difference| from the delivered
+  Nd_uM_remaining is 5.0e-07 uM at t2 AND at t3 - floating-point agreement, not merely ''within tolerance''.
+  The one step in the Nd chain that nothing checked is now checked and reproduces exactly. t1 diverges
+  (mean -1.34 uM, max 4.1 uM), which CONFIRMS the README''s documented artifact rather than contradicting
+  it: the colour reaction is unequilibrated at 3 h, R^2 falls to 0.44-0.93 against 0.90-0.96 at t2/t3,
+  and the README already excludes t1 from quantitative use. A METHODOLOGICAL WARNING WORTH KEEPING: the
+  first version of the refit regressed concentration ON absorbance instead of the reverse, and reported
+  a SYSTEMATIC discrepancy at every timepoint (slope 0.956 at t2). That was an artifact of the estimator
+  - reversed regression differs by a factor of R^2, and 0.956 matched the t2 R^2 almost exactly. It would
+  have raised a false alarm against a collaborator''s work, and it produced precisely the finding the
+  analysis was looking for, which is when to be most suspicious. AS RAISED: the absorbance-to-uM conversion
+  was computed with code not in this repository, and every uM figure in the Nd arm depends on it.'
+consequence: 'The one step in the Nd chain that nothing checks is also the step that sets the absolute
+  scale of every Nd result the manuscript reports. Until it is refitted independently, a systematic calibration
+  error would be invisible: it would shift every condition together and leave the rankings - which is
+  what we mostly look at - undisturbed. The within-plate Nd test was designed to be calibration-FREE precisely
+  because of this, so the negative result does not depend on it; the reported uM magnitudes do.'
+remediation: 'Done. `just refit-arsenazo-calibration` reproduces the delivered Nd_uM_remaining at t2 and
+  t3 to 5.0e-07 uM across all 292 sample wells; outputs and the per-plate fits are in outputs/round2_arsenazo_calibration_refit/.
+  Re-run it if the source data is ever replaced. What does NOT need doing: obtaining the collaborator''s
+  original script. It would add exact provenance of the absolute values and nothing else, since the numbers
+  are now independently reproduced - it stays a nice-to-have under gap:r2_external_rollup_pipeline and
+  should not be requested as though the result depended on it.'

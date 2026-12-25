@@ -1,0 +1,104 @@
+{
+  "bakta": {
+    "excerpt": {
+      "database": "v6.0, light",
+      "locus_tags": [
+        "MEAM_01718",
+        "MEAM_01719",
+        "MEAM_01720",
+        "MEAM_01721",
+        "MEAM_04501",
+        "MEAM_04502",
+        "MEAM_04748"
+      ],
+      "path": "provenance/reproduction/pqq_evidence_record/SAMN02604258_bakta_pqq_rows.tsv",
+      "rows_kept": 7,
+      "selection": "the five header comment lines and the column header verbatim, then every data row whose Product column contains 'pqq' (case-insensitive), in file order",
+      "sha256": "17b4a8c7e243694c778cf8e3f1c67e1ffa5e704645a7eadb58546a314a3eec7f",
+      "size_bytes": 1029,
+      "software": "v1.12.0"
+    },
+    "full_table": {
+      "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.tsv",
+      "sha256": "f49868b493183cd46a2fce6b7cfc9d1162e0052dc95b19a4a4c32cc2fb75b0b6",
+      "size_bytes": 683814,
+      "tracked": false
+    }
+  },
+  "copies": {
+    "evidence_sources_pqq.tsv": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/evidence_sources_pqq.tsv",
+      "sha256": "d5a7b802526cdcbb3db3ba0fb9fb319eb67c796b97696cf5a427bccf4a6df239",
+      "size_bytes": 265
+    },
+    "pqq_evidence_details.json": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/pqq_evidence_details.json",
+      "sha256": "f39c3820734aea0ec69d4f277db18c0502c59bdcdc5f2fb3bc3f753d350d1afa",
+      "size_bytes": 11415
+    }
+  },
+  "facts_sheet": {
+    "copied": false,
+    "path": "notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md",
+    "pinned_by": "provenance/prereg/evidence_sources_v1.json",
+    "sha256": "aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b"
+  },
+  "left_out": {
+    "FILE_MANIFEST.md": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/FILE_MANIFEST.md",
+      "reason": "historical narrative whose counts and file references disagree with the TSV, the JSON and the clean tree; not copied (#1653). The locator scan of this file is in locator_scan.left_out",
+      "sha256": "dbb7443b60e7b84bf118c5b0e053e0d49600140121b9c63acb1ff42a90b5f0ef",
+      "size_bytes": 8707
+    },
+    "README.md": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/README.md",
+      "reason": "historical narrative whose counts and file references disagree with the TSV, the JSON and the clean tree; not copied (#1653). The locator scan of this file is in locator_scan.left_out",
+      "sha256": "ff3fa35492c598027594183dcbf4686f33e8c249c3ee841138ddcd7a71c8c5e3",
+      "size_bytes": 4715
+    },
+    "SUMMARY.md": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/SUMMARY.md",
+      "reason": "historical narrative whose counts and file references disagree with the TSV, the JSON and the clean tree; not copied (#1653). The locator scan of this file is in locator_scan.left_out",
+      "sha256": "01dc144ec342fc520a94bcf55f92abbd0b9d51b77d7cbf67a33bd43284a9cb7b",
+      "size_bytes": 16808
+    },
+    "provenance.md": {
+      "original_path": "data/designs/MP_plus/MP_plus_PQQ_baseline_evidence/provenance.md",
+      "reason": "carries absolute home-directory paths; no redacted copy is added",
+      "sha256": "59311e66ef964ae89487d7bb420ab3769f651129b0471b6b93a4b3b1a80d58eb",
+      "size_bytes": 15495
+    }
+  },
+  "locator_scan": {
+    "files_per_class": {
+      "drive_locator": 0,
+      "email": 0,
+      "home_path": 0,
+      "private_repo_link": 0
+    },
+    "left_out": {
+      "FILE_MANIFEST.md": {
+        "drive_locator": 0,
+        "email": 0,
+        "home_path": 0,
+        "private_repo_link": 0
+      },
+      "README.md": {
+        "drive_locator": 0,
+        "email": 0,
+        "home_path": 0,
+        "private_repo_link": 0
+      },
+      "SUMMARY.md": {
+        "drive_locator": 0,
+        "email": 0,
+        "home_path": 0,
+        "private_repo_link": 0
+      }
+    },
+    "scanner": "scripts/adhoc/scan_clean_tree_private_locators_20261117.py"
+  },
+  "purpose": "Tracked, byte-identical copies of the PQQ evidence record behind main-text Figure 4, and a tracked excerpt of the AM1 Bakta annotation table, so that the figure's generator runs from the public clean tree. The originals stay gitignored.",
+  "record_date": "2026-11-19",
+  "schema_version": 1
+}

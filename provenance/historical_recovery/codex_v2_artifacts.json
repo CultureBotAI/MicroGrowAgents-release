@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "data/provenance/historical_recovery/codex_v2/r1_interpretation_requests.txt": {
+      "bytes": 656,
+      "sha256": "9d69c8a65545f910de776c55f8e8d6a056ac06e59bfa912da69beb584a152a9c",
+      "source": "Native r1_request and r1_evidence_request; original turns composed into one prospective task, labels added"
+    },
+    "data/provenance/historical_recovery/codex_v2/r1_v13_executed_prompt.txt": {
+      "bytes": 30386,
+      "sha256": "e8e932879a2aa786e189ad67e4376fb0e2f803131de9a85ff81485b9bddca7aa",
+      "source": "native v13_prompt_read, complete toolUseResult file content"
+    },
+    "data/provenance/historical_recovery/codex_v2/r2_interpretation_requests_and_reconstruction.txt": {
+      "bytes": 1781,
+      "sha256": "cdbb9cff33cd70b013c16407f3f684ce288e17353edf029972621915fceeabd5",
+      "source": {
+        "completion_instruction": "provenance/prereg/prompts/r2_interpretation_v1.txt",
+        "completion_instruction_sha256": "af2d1ed81d2050b9134d4a320ca4096d783d9f2c3192bc76070bfd1f0a13878f",
+        "user_history_events": [
+          "r2_analysis_request",
+          "r2_continue_paste",
+          "r2_abiotic_update",
+          "r2_t2_update"
+        ]
+      }
+    },
+    "data/provenance/historical_recovery/codex_v2/r2_v16_recommendation_requests_and_reconstruction.txt": {
+      "bytes": 1781,
+      "sha256": "1384b147f32703fd93f14a15e74818f94afd74a787702c5c68c686a7bba1a460",
+      "source": {
+        "completion_instruction": "provenance/prereg/prompts/r2_v16_recommendation_v1.txt",
+        "completion_instruction_sha256": "7fdec95e652ea5f14ab9859c19241cc706cb4ec4abb36cfb3a438b0e06ce92ac",
+        "user_history_events": [
+          "v16_update_request",
+          "v16_fix_ingredient_request",
+          "v16_full_request",
+          "v16_pqq_request",
+          "v16_human_selection"
+        ]
+      }
+    }
+  },
+  "raw_content": "local only",
+  "schema_version": 1,
+  "source_audit": "provenance/historical_recovery/2026-09-13.json"
+}

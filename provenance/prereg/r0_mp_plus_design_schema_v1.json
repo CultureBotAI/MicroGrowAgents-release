@@ -1,0 +1,208 @@
+{
+  "type": "object",
+  "properties": {
+    "decisions": {
+      "type": "object",
+      "properties": {
+        "factor_choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "selection": {
+                "enum": [
+                  "varied",
+                  "fixed",
+                  "promoted",
+                  "excluded",
+                  "additional",
+                  "replaced"
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "replacement": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "selection",
+              "min",
+              "max",
+              "unit",
+              "replacement",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value_json": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value_json",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "anchor_allocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "replicates": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "condition",
+              "replicates"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conclusion_class": {
+          "enum": [
+            "nutrient_limited_boundary",
+            "plateau_within_range",
+            "no_supported_class",
+            "mixed",
+            "other",
+            null
+          ]
+        },
+        "expand_ranges": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "recommended_ingredients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "underperformers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternate_choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "factor_choices",
+        "parameters",
+        "anchor_allocations",
+        "conclusion_class",
+        "expand_ranges",
+        "recommended_ingredients",
+        "underperformers",
+        "alternate_choices"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decisions",
+    "artifacts",
+    "evidence_assessments",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

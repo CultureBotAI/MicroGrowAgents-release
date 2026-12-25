@@ -1,0 +1,24 @@
+# Exclude LOCAL-ONLY heavy state; keep every TRACKED path (the first cut
+# excluded .claude/ and data/exports/ and broke the doc-coverage test and two
+# links inside the container — the image must hold exactly the tracked tree).
+# Mirrors .gitignore's data exceptions.
+data/*
+!data/exports/
+!data/exports/**
+!data/raw/
+!data/processed/
+!data/cache/
+outputs/
+external_tools/
+.venv/
+.mypy_cache/
+.pytest_cache/
+**/__pycache__/
+# (data/raw|processed|cache re-included as DIRS for their tracked .gitkeep;
+# their heavy contents are re-excluded here.)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/*
+!data/cache/.gitkeep

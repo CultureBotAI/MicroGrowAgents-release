@@ -1,0 +1,859 @@
+{
+  "schema_version": 2,
+  "record": "Terms review of the deposit's KG and embedding members",
+  "issue": "#1831",
+  "date": "2026-11-29",
+  "candidate": "provenance/deposit/candidate_2026-11-26.json",
+  "scope": "The eight members of terms profile kg_and_embeddings in the candidate; each matched the candidate's size_bytes and sha256 on 2026-11-29 (scripts/adhoc/verify_kg_members_1831.py).",
+  "members": [
+    {
+      "repository_path": "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz",
+      "size_bytes": 448526550,
+      "sha256": "0ef4ab2216975a8bb1f9aa39fbd0d33b7840ec89c47d71119ac956ae37160855"
+    },
+    {
+      "repository_path": "data/cache/embeddings/metadata.json",
+      "size_bytes": 1080,
+      "sha256": "8b5a13f85c66b4eefce8022099cb59f165d8a5442d25749d9c3e208f7664b88f"
+    },
+    {
+      "repository_path": "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz",
+      "size_bytes": 3481466528,
+      "sha256": "f95729c1ce4d2b9c36344dc1c5226139dfbbf282522a77a9cdd10b72fe169493"
+    },
+    {
+      "repository_path": "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz",
+      "size_bytes": 5693643085,
+      "sha256": "0de03c4d059be0890cbb820459af36c15dc4c3be6f053aae4ed0948cffff48b2"
+    },
+    {
+      "repository_path": "data/raw/kg_microbe_core/historical/merged-kg_edges.tsv",
+      "size_bytes": 1077184974,
+      "sha256": "22ba418c21809b67691eac3cf9d394f6c57a6cf336bd52ad3cc1a679b9ce8568"
+    },
+    {
+      "repository_path": "data/raw/kg_microbe_core/historical/merged-kg_nodes.tsv",
+      "size_bytes": 209096591,
+      "sha256": "e7f82ff13d2aa6019208551716179ef8a81ff30a3e1ab83056f2bdde00eba78f"
+    },
+    {
+      "repository_path": "data/raw/kg_microbe_core/merged-kg_edges.tsv",
+      "size_bytes": 1034256091,
+      "sha256": "d13812a436bd0b1c51cfe20c97076912a131f72b2b8e8ca3bb2db15095ab9ebb"
+    },
+    {
+      "repository_path": "data/raw/kg_microbe_core/merged-kg_nodes.tsv",
+      "size_bytes": 209545218,
+      "sha256": "8b4cda73ca7e9d021a05277863446e13d065b8a1e8e22db58d42600923d595e5"
+    }
+  ],
+  "graph_sources": {
+    "basis": "The snapshots are KG-Microbe releases 20260117 (the 2026-01-24 download) and 20260120 (the 2026-01-31 download), per docs/ZENODO_DEPOSIT.md. KG-Microbe's merge.yaml lists the same 12 sources at commits a2737f121 (2026-01-17) and a194c1b72 (2026-01-30).",
+    "merged": [
+      "ncbitaxon",
+      "chebi",
+      "envo",
+      "go",
+      "ec",
+      "metpo",
+      "bacdive",
+      "mediadive",
+      "rhea_mappings",
+      "upa",
+      "madin_etal",
+      "bactotraits"
+    ],
+    "other_inputs": [
+      "assay_metadata",
+      "micromediaparam",
+      "madin_environments"
+    ]
+  },
+  "nodes": {
+    "current_nodes": {
+      "rows": 1511670,
+      "id_prefixes": {
+        "NCBITaxon": 883097,
+        "kgmicrobe.strain": 252156,
+        "CHEBI": 224106,
+        "RHEA": 73398,
+        "GO": 51842,
+        "EC": 8848,
+        "mediadive.solution": 5403,
+        "ENVO": 4366,
+        "mediadive.medium": 3350,
+        "UPA": 1086,
+        "mediadive.ingredient": 732,
+        "UBERON": 599,
+        "assay": 503,
+        "FOODON": 436,
+        "PATO": 404,
+        "METPO": 362,
+        "bacdive.isolation_source": 358,
+        "RO": 171,
+        "pathways": 73,
+        "OBO": 56,
+        "PO": 48,
+        "envo": 44,
+        "PubChem": 36,
+        "BFO": 34,
+        "IAO": 33,
+        "OIO": 29,
+        "kgmicrobe.genus": 12,
+        "CAS-RN": 12,
+        "dcterms": 9,
+        "chemrof": 8,
+        "PCO": 8,
+        "foodon": 7,
+        "OBI": 6,
+        "dc": 6,
+        "pato": 6,
+        "WD_Entity": 4,
+        "pubchem.compound": 3,
+        "PUBCHEM.COMPOUND": 3,
+        "http": 2,
+        "doap": 2,
+        "rdfs": 2,
+        "mediadive.medium-type": 2,
+        "carbon_substrates": 2,
+        "foaf": 1,
+        "FAO": 1,
+        "schema": 1,
+        "owl": 1,
+        "skos": 1,
+        "po": 1
+      }
+    },
+    "historical_nodes": {
+      "rows": 1509390,
+      "id_prefixes": {
+        "NCBITaxon": 883097,
+        "kgmicrobe.strain": 252156,
+        "CHEBI": 224106,
+        "RHEA": 71153,
+        "GO": 51842,
+        "EC": 8813,
+        "mediadive.solution": 5403,
+        "ENVO": 4366,
+        "mediadive.medium": 3350,
+        "UPA": 1086,
+        "mediadive.ingredient": 732,
+        "UBERON": 599,
+        "assay": 503,
+        "FOODON": 436,
+        "PATO": 404,
+        "METPO": 362,
+        "bacdive.isolation_source": 358,
+        "RO": 171,
+        "pathways": 73,
+        "OBO": 56,
+        "PO": 48,
+        "envo": 44,
+        "PubChem": 36,
+        "BFO": 34,
+        "IAO": 33,
+        "OIO": 29,
+        "kgmicrobe.genus": 12,
+        "CAS-RN": 12,
+        "dcterms": 9,
+        "chemrof": 8,
+        "PCO": 8,
+        "foodon": 7,
+        "OBI": 6,
+        "dc": 6,
+        "pato": 6,
+        "WD_Entity": 4,
+        "pubchem.compound": 3,
+        "PUBCHEM.COMPOUND": 3,
+        "http": 2,
+        "doap": 2,
+        "rdfs": 2,
+        "mediadive.medium-type": 2,
+        "carbon_substrates": 2,
+        "foaf": 1,
+        "FAO": 1,
+        "schema": 1,
+        "owl": 1,
+        "skos": 1,
+        "po": 1
+      }
+    }
+  },
+  "edges": {
+    "current_edges": {
+      "rows": 6134514,
+      "primary_knowledge_source": {
+        "infores:bacdive": 3951525,
+        "(empty)": 1348679,
+        "bacdive": 231468,
+        "infores:rhea": 190505,
+        "infores:madin_etal": 182889,
+        "infores:bactotraits": 90768,
+        "infores:mediadive": 85510,
+        "ec.json": 11770,
+        "infores:metpo": 3333,
+        "MediaDive": 3327,
+        "upa.json": 2317,
+        "infores:chebi": 847,
+        "infores:assay-metadata": 563,
+        "infores:upa": 429
+      },
+      "bacdive_record_values": {
+        "distinct": 24909,
+        "rows": 39677
+      }
+    },
+    "historical_edges": {
+      "rows": 6369983,
+      "primary_knowledge_source": {
+        "infores:bacdive": 3951525,
+        "(empty)": 1348679,
+        "infores:rhea": 413723,
+        "bacdive": 231468,
+        "infores:madin_etal": 173796,
+        "infores:mediadive": 85510,
+        "infores:bactotraits": 81675,
+        "Rhea2*": 12251,
+        "ec.json": 11770,
+        "['infores:madin_etal', 'infores:bactotraits']": 9093,
+        "MediaDive": 3327,
+        "upa.json": 2317,
+        "infores:metpo": 1774,
+        "['infores:metpo', 'infores:metpo']": 1559,
+        "infores:chebi": 689,
+        "infores:assay-metadata": 563,
+        "infores:upa": 429,
+        "['infores:chebi', 'infores:chebi']": 158
+      },
+      "bacdive_record_values": {
+        "distinct": 24909,
+        "rows": 39677
+      }
+    }
+  },
+  "knowledge_source_map": {
+    "infores:bacdive": "bacdive",
+    "bacdive": "bacdive",
+    "bacdive:<record id>": "bacdive",
+    "infores:rhea": "rhea",
+    "Rhea2*": "rhea",
+    "infores:madin_etal": "madin_etal",
+    "infores:bactotraits": "bactotraits",
+    "['infores:madin_etal', 'infores:bactotraits']": "madin_etal+bactotraits",
+    "infores:mediadive": "mediadive",
+    "MediaDive": "mediadive",
+    "ec.json": "ec",
+    "infores:metpo": "metpo",
+    "['infores:metpo', 'infores:metpo']": "metpo",
+    "upa.json": "upa",
+    "infores:upa": "upa",
+    "infores:chebi": "chebi",
+    "['infores:chebi', 'infores:chebi']": "chebi",
+    "infores:assay-metadata": "assay_metadata",
+    "(empty)": "the merged ontologies' structure (see unsourced_edges)"
+  },
+  "unsourced_edges": {
+    "rows": 1348679,
+    "note": "The same in both snapshots: the merged ontologies' own structure, chiefly subclass_of and related_to within NCBITaxon, ChEBI, GO, ENVO, UBERON, FOODON, PATO and METPO.",
+    "top": {
+      "NCBITaxon biolink:subclass_of NCBITaxon": 882440,
+      "CHEBI biolink:subclass_of CHEBI": 284688,
+      "CHEBI biolink:related_to CHEBI": 94603,
+      "GO biolink:subclass_of GO": 60096,
+      "GO biolink:related_to GO": 16957,
+      "ENVO biolink:subclass_of ENVO": 4135,
+      "ENVO biolink:related_to ENVO": 1698,
+      "UBERON biolink:subclass_of UBERON": 840,
+      "UBERON biolink:related_to UBERON": 631,
+      "FOODON biolink:subclass_of FOODON": 560,
+      "PATO biolink:subclass_of PATO": 488,
+      "METPO biolink:subclass_of METPO": 262
+    }
+  },
+  "restricted_identifiers_by_carrier": {
+    "current_nodes": {
+      "xref": {
+        "cas on CHEBI": 30094,
+        "hmdb on CHEBI": 19809,
+        "reaxys on CHEBI": 17789,
+        "kegg.compound on CHEBI": 17456,
+        "metacyc.compound on CHEBI": 7121,
+        "beilstein on CHEBI": 5947,
+        "MetaCyc on GO": 4868,
+        "kegg.drug on CHEBI": 4499,
+        "gmelin on CHEBI": 3460,
+        "KEGG_REACTION on GO": 1728,
+        "kegg.glycan on CHEBI": 831,
+        "KEGG_PATHWAY on GO": 3,
+        "kegg.module on GO": 2,
+        "UniProtKB-KW on GO": 1
+      }
+    },
+    "historical_nodes": {
+      "xref": {
+        "cas on CHEBI": 30094,
+        "hmdb on CHEBI": 19809,
+        "reaxys on CHEBI": 17789,
+        "kegg.compound on CHEBI": 17456,
+        "metacyc.compound on CHEBI": 7121,
+        "beilstein on CHEBI": 5947,
+        "MetaCyc on GO": 4868,
+        "kegg.drug on CHEBI": 4499,
+        "gmelin on CHEBI": 3460,
+        "KEGG_REACTION on GO": 1728,
+        "kegg.glycan on CHEBI": 831,
+        "KEGG_PATHWAY on GO": 3,
+        "kegg.module on GO": 2,
+        "UniProtKB-KW on GO": 1
+      }
+    }
+  },
+  "embeddings": {
+    "2026-02-01": {
+      "rows": 1449336,
+      "note": "Its prefixes fit the current snapshot (release 20260120); the review of #1844 (#1845) found its 1,449,336 ids to be exactly that snapshot's connected nodes.",
+      "id_prefixes": {
+        "NCBITaxon": 882939,
+        "kgmicrobe.strain": 252141,
+        "CHEBI": 204736,
+        "RHEA": 45253,
+        "GO": 39438,
+        "EC": 7372,
+        "mediadive.solution": 5403,
+        "ENVO": 3913,
+        "mediadive.medium": 3343,
+        "UPA": 1075,
+        "mediadive.ingredient": 732,
+        "UBERON": 599,
+        "assay": 452,
+        "FOODON": 428,
+        "PATO": 403,
+        "bacdive.isolation_source": 358,
+        "METPO": 350,
+        "RO": 151,
+        "pathways": 73,
+        "PO": 48,
+        "PubChem": 36,
+        "BFO": 34,
+        "IAO": 13,
+        "CAS-RN": 12,
+        "PCO": 8,
+        "kgmicrobe.genus": 6,
+        "OBI": 6,
+        "WD_Entity": 4,
+        "OBO": 3,
+        "PUBCHEM.COMPOUND": 3,
+        "mediadive.medium-type": 2,
+        "carbon_substrates": 1,
+        "FAO": 1
+      }
+    },
+    "2026-04-25_v2": {
+      "rows": 2369563,
+      "note": "Trained on a larger graph: it adds GTDB identifiers and the GenBank nodes KG-Microbe's GTDB transform creates. Whether that graph also merged metatraits is not established.",
+      "id_prefixes": {
+        "NCBITaxon": 889049,
+        "GenBank": 732475,
+        "kgmicrobe.strain": 252165,
+        "CHEBI": 205221,
+        "GTDB": 181959,
+        "RHEA": 45285,
+        "GO": 38824,
+        "EC": 7372,
+        "mediadive.solution": 5422,
+        "ENVO": 3913,
+        "mediadive.medium": 3349,
+        "UPA": 1075,
+        "UBERON": 599,
+        "assay": 452,
+        "FOODON": 433,
+        "PATO": 403,
+        "METPO": 380,
+        "bacdive.isolation_source": 358,
+        "mediadive.ingredient": 287,
+        "RO": 151,
+        "kgmicrobe.compound": 122,
+        "pathways": 72,
+        "TAXRANK": 50,
+        "PO": 48,
+        "BFO": 34,
+        "kgmicrobe.species": 20,
+        "IAO": 13,
+        "PCO": 8,
+        "kgmicrobe.genus": 6,
+        "OBI": 6,
+        "WD_Entity": 4,
+        "kgmicrobe.trait": 3,
+        "mediadive.medium-type": 2,
+        "kgmicrobe.activity": 1,
+        "FAO": 1,
+        "carbon_substrates": 1
+      }
+    },
+    "cache_combined_ingredients": {
+      "rows": 208811,
+      "arrays": {
+        "embeddings": [
+          208811,
+          512
+        ],
+        "node_ids": [
+          208811
+        ]
+      },
+      "id_prefixes": {
+        "CHEBI": 204736,
+        "mediadive.medium": 3343,
+        "mediadive.ingredient": 732
+      },
+      "note": "Built from the 2026-02-01 embedding. The metadata.json beside it describes a later v2 build (#1843)."
+    }
+  },
+  "classes": {
+    "unrestricted": "No restriction on use or redistribution stated, or a public-domain dedication.",
+    "attribution": "Redistribution and derivatives allowed with attribution (CC BY 3.0 or 4.0).",
+    "attribution_with_request": "As attribution, plus a request the licence text does not make a condition.",
+    "permissive_notice": "A permissive software licence (MIT): redistribution allowed if its notice is kept.",
+    "attribution_sharealike": "Attribution; adaptations must carry the same licence (CC BY-SA 4.0).",
+    "attribution_noncommercial_sharealike": "Attribution; no commercial use; adaptations under the same licence (CC BY-NC-SA 4.0).",
+    "registry_label_only": "The source states no terms; only a registry label names a licence.",
+    "no_stated_terms": "The source states no licence.",
+    "software_licence_only": "Only a software licence is stated; no data licence.",
+    "identifier_policy": "The issuer restricts publishing its identifiers; they reach these files through another source.",
+    "trademark_notice": "A trademark notice; no terms for naming the product.",
+    "not_fetched": "The issuer's own terms were not fetched in this review."
+  },
+  "sources": [
+    {
+      "id": "kg_microbe",
+      "name": "KG-Microbe (the merged graph)",
+      "appears_in": "both graph snapshots; the graphs both embeddings were trained on",
+      "terms": "BSD 3-Clause (repository); no data licence for the graph files",
+      "class": "software_licence_only",
+      "statement": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:",
+      "url": "https://github.com/Knowledge-Graph-Hub/kg-microbe/blob/master/LICENSE.txt",
+      "attribution": "KG-Microbe, Knowledge-Graph-Hub/kg-microbe.",
+      "notes": "The README, documentation pages, 14 release notes and the 2025-03-07 core tarball state no terms for the data. At commit a194c1b72 (2026-01-30) pyproject.toml said license = \"MIT\". Asked upstream to state a data licence: Knowledge-Graph-Hub/kg-microbe#1900.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "ncbitaxon",
+      "name": "NCBI Taxonomy",
+      "appears_in": "883,097 nodes; 882,440 subclass_of edges",
+      "terms": "NCBI data-usage policy; the OBO conversion is CC0 1.0",
+      "class": "unrestricted",
+      "statement": "Therefore, NCBI itself places no restrictions on the use or distribution of the data contained therein. Nor do we accept data when the submitter has requested restrictions on reuse or redistribution.",
+      "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "attribution": "Schoch et al. 2020, NCBI Taxonomy: a comprehensive update on curation, resources and tools.",
+      "notes": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "chebi",
+      "name": "ChEBI",
+      "appears_in": "224,106 nodes, their cross-references and about 379,000 edges",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "The data on this website is available under the Creative Commons License (CC BY 4.0), and governed by EMBL-EBI's terms of use and Long-term data preservation policy.",
+      "url": "https://www.ebi.ac.uk/chebi/about",
+      "attribution": "Malik et al. 2025 (Nucleic Acids Research).",
+      "notes": "The same page: \"All data in the ChEBI database is non-proprietary or is derived from a non-proprietary source.\"",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "envo",
+      "name": "Environment Ontology (ENVO)",
+      "appears_in": "4,366 nodes; it imports terms of UBERON, PATO, FOODON, PO, RO, BFO, IAO, OBI and PCO, which carry their own licences (entries below)",
+      "terms": "CC0 1.0",
+      "class": "unrestricted",
+      "statement": "License CC0 1.0",
+      "url": "https://obofoundry.org/ontology/envo.html",
+      "attribution": "",
+      "notes": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "uberon",
+      "name": "Uberon",
+      "appears_in": "599 nodes, through ENVO and Madin et al.",
+      "terms": "CC BY 3.0",
+      "class": "attribution",
+      "statement": "License CC BY 3.0",
+      "url": "https://obofoundry.org/ontology/uberon.html",
+      "attribution": "Uberon (CC BY 3.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "pato",
+      "name": "Phenotype And Trait Ontology (PATO)",
+      "appears_in": "410 nodes, through ENVO and Madin et al.",
+      "terms": "CC BY 3.0",
+      "class": "attribution",
+      "statement": "License CC BY 3.0",
+      "url": "https://obofoundry.org/ontology/pato.html",
+      "attribution": "Phenotype And Trait Ontology (PATO) (CC BY 3.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "foodon",
+      "name": "FoodOn",
+      "appears_in": "443 nodes, through ENVO",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "License CC BY 4.0",
+      "url": "https://obofoundry.org/ontology/foodon.html",
+      "attribution": "FoodOn (CC BY 4.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "po",
+      "name": "Plant Ontology (PO)",
+      "appears_in": "49 nodes, through ENVO and Madin et al.",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "License CC BY 4.0",
+      "url": "https://obofoundry.org/ontology/po.html",
+      "attribution": "Plant Ontology (PO) (CC BY 4.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "iao",
+      "name": "Information Artifact Ontology (IAO)",
+      "appears_in": "33 nodes, through the merged ontologies",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "License CC BY 4.0",
+      "url": "https://obofoundry.org/ontology/iao.html",
+      "attribution": "Information Artifact Ontology (IAO) (CC BY 4.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "obi",
+      "name": "Ontology for Biomedical Investigations (OBI)",
+      "appears_in": "6 nodes, through the merged ontologies",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "License CC BY 4.0",
+      "url": "https://obofoundry.org/ontology/obi.html",
+      "attribution": "Ontology for Biomedical Investigations (OBI) (CC BY 4.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "bfo",
+      "name": "Basic Formal Ontology (BFO)",
+      "appears_in": "34 nodes, through the merged ontologies",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "License CC BY 4.0",
+      "url": "https://obofoundry.org/ontology/bfo.html",
+      "attribution": "Basic Formal Ontology (BFO) (CC BY 4.0)",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "ro",
+      "name": "Relation Ontology (RO)",
+      "appears_in": "171 nodes and the relation column",
+      "terms": "CC0 1.0",
+      "class": "unrestricted",
+      "statement": "License CC0 1.0",
+      "url": "https://obofoundry.org/ontology/ro.html",
+      "attribution": "",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "pco",
+      "name": "Population and Community Ontology (PCO)",
+      "appears_in": "8 nodes, through ENVO",
+      "terms": "CC0 1.0",
+      "class": "unrestricted",
+      "statement": "License CC0 1.0",
+      "url": "https://obofoundry.org/ontology/pco.html",
+      "attribution": "",
+      "notes": "Licence as given on the OBO Foundry registry page; the ontology's own repository was not checked.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "go",
+      "name": "Gene Ontology",
+      "appears_in": "51,842 nodes; about 77,000 edges",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "Gene Ontology Consortium data and data products are licensed under the Creative Commons Attribution 4.0 Unported License.",
+      "url": "https://geneontology.org/docs/go-citation-policy/",
+      "attribution": "Ashburner et al. 2000 and the latest GO update paper; name the GO release.",
+      "notes": "Redistributors must provide creator identification, a copyright notice, a licence notice, a disclaimer notice and a URI.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "ec",
+      "name": "EC numbers (biopragmatics eccode, built from ExPASy ENZYME)",
+      "appears_in": "8,848 nodes; 11,770 edges",
+      "terms": "CC BY 4.0 (the resource and ExPASy ENZYME)",
+      "class": "attribution",
+      "statement": "Copyrighted by the SIB Swiss Institute of Bioinformatics and distributed under the Creative Commons Attribution (CC BY 4.0) License",
+      "url": "https://ftp.expasy.org/databases/enzyme/enzyme.dat",
+      "attribution": "ExPASy ENZYME, SIB Swiss Institute of Bioinformatics (CC BY 4.0).",
+      "notes": "The eccode file states <terms:license>CC-BY-4.0</terms:license>. IUBMB states copyright only, with no reuse terms.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "metpo",
+      "name": "METPO",
+      "appears_in": "362 nodes; about 3,300 edges",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "Attribution 4.0 International",
+      "url": "https://github.com/berkeleybop/metpo/blob/main/LICENSE",
+      "attribution": "METPO, berkeleybop/metpo (CC BY 4.0).",
+      "notes": "The LICENSE file was added on 2026-06-02; the OWL file of the snapshot's time already carried dcterms:license CC BY 4.0.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "bacdive",
+      "name": "BacDive",
+      "appears_in": "about 4.22 million edges and 252,156 strain nodes",
+      "terms": "CC BY 4.0, with a request about commercial use",
+      "class": "attribution_with_request",
+      "statement": "This work is licensed under a Creative Commons Attribution 4.0 International License. If you wish to use BacDive commercially contact us.",
+      "url": "https://bacdive.dsmz.de/about",
+      "attribution": "BacDive in 2025: the core database for prokaryotic strain data (Nucleic Acids Research 2025).",
+      "notes": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "assay_metadata",
+      "name": "API assay metadata (CultureBotAI/assay-metadata)",
+      "appears_in": "503 assay nodes; 563 edges (assay to CHEBI, EC and GO), built in KG-Microbe's BacDive transform",
+      "terms": "no licence stated; CC BY 4.0 proposed by its owner",
+      "class": "no_stated_terms",
+      "statement": "",
+      "url": "https://github.com/CultureBotAI/assay-metadata",
+      "attribution": "CultureBotAI/assay-metadata.",
+      "notes": "Decision 5: a CC BY 4.0 licence is proposed in CultureBotAI/assay-metadata#6; until it merges the repository states no terms. Its well codes were curated from bioMérieux package inserts.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "mediadive",
+      "name": "MediaDive",
+      "appears_in": "about 9,500 nodes; 88,837 edges",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "MediaDive © 2022 by DSMZ is licensed under CC BY 4.0.",
+      "url": "https://mediadive.dsmz.de/imprint",
+      "attribution": "DSMZ; doi:10.1093/nar/gkac803.",
+      "notes": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "micromediaparam",
+      "name": "MediaDive compound mappings (CultureBotAI/MicroMediaParam)",
+      "appears_in": "the compound mappings MediaDive's transform consults first, including the 12 CAS-RN node ids",
+      "terms": "MIT, per its README",
+      "class": "permissive_notice",
+      "statement": "This project is licensed under the MIT License - see the LICENSE file for details.",
+      "url": "https://github.com/CultureBotAI/MicroMediaParam",
+      "attribution": "CultureBotAI/MicroMediaParam (MIT).",
+      "notes": "The README's LICENSE file did not exist; decision 5 (as corrected): add it, CultureBotAI/MicroMediaParam#1.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "rhea",
+      "name": "Rhea (including its mapping files)",
+      "appears_in": "73,398 nodes; 190,505 edges (current), 425,974 (historical)",
+      "terms": "CC BY 4.0",
+      "class": "attribution",
+      "statement": "Rhea is available under the Creative Commons Attribution 4.0 International (CC BY 4.0) License. This means that you are free to copy, distribute, display and make commercial use of the database in all legislations, provided you credit Rhea.",
+      "url": "https://www.rhea-db.org/help/license-disclaimer",
+      "attribution": "Rhea (www.rhea-db.org); reproduce the Rhea FTP copyright statement with each copy.",
+      "notes": "Its FTP licence: \"All files in the Rhea FTP directory may be copied and redistributed freely, without advance permission, provided that this copyright statement is reproduced with each copy.\" (https://ftp.expasy.org/databases/rhea/LICENSE.txt)",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "upa",
+      "name": "UniPathway (geneontology/unipathway upa.owl)",
+      "appears_in": "1,086 nodes; 2,746 edges",
+      "terms": "no statement by the source; OBO Foundry label CC BY 3.0",
+      "class": "registry_label_only",
+      "statement": "License CC BY 3.0",
+      "url": "https://obofoundry.org/ontology/upa.html",
+      "attribution": "Morgat et al. 2012, UniPathway: a resource for the exploration and annotation of metabolic pathways (Nucleic Acids Research).",
+      "notes": "The repository has no licence and the original site is gone; archived 2015 pages carry only a citation request.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "madin_etal",
+      "name": "Madin et al. 2020 (bacterial and archaeal phenotypic traits)",
+      "appears_in": "182,889 edges (current), 173,796 plus 9,093 shared with BactoTraits (historical); the 73 pathways nodes",
+      "terms": "CC BY 4.0 (the figshare data record and the article)",
+      "class": "attribution",
+      "statement": "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license, and indicate if changes were made.",
+      "url": "https://www.nature.com/articles/s41597-020-0497-4",
+      "attribution": "Madin et al. 2020, Scientific Data, doi:10.1038/s41597-020-0497-4.",
+      "notes": "figshare's metadata gives CC BY 4.0 for condensed_traits_NCBI v1.2.0 (https://figshare.com/articles/dataset/condensed_traits_NCBI_v1_2_0/13557827); the CSV KG-Microbe downloads is byte-identical to it.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "madin_environments",
+      "name": "Madin et al.'s environments.csv (bacteria-archaea-traits repository)",
+      "appears_in": "the environment terms of Madin et al.'s edges",
+      "terms": "no licence stated by the repository; recorded under the project's CC BY 4.0 data",
+      "class": "no_stated_terms",
+      "statement": "",
+      "url": "https://github.com/bacteria-archaea-traits/bacteria-archaea-traits",
+      "attribution": "Madin et al. 2020, Scientific Data, doi:10.1038/s41597-020-0497-4.",
+      "notes": "Decision 6: recorded as from the same project whose trait data is CC BY 4.0 on figshare; the repository itself has no licence and the file is not in the figshare collection.",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "bactotraits",
+      "name": "BactoTraits",
+      "appears_in": "90,768 edges (current), 81,675 plus 9,093 shared (historical); both embeddings and the cache by derivation",
+      "terms": "CC BY-NC-SA 4.0 (the dataset)",
+      "class": "attribution_noncommercial_sharealike",
+      "statement": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+      "url": "https://api.datacite.org/dois/10.24396/ORDAR-53",
+      "attribution": "Cébron et al. 2021, Ecological Indicators, doi:10.1016/j.ecolind.2021.108047; dataset doi:10.24396/ORDAR-53.",
+      "notes": "The live landing page returned HTTP 503 on 2026-11-29; a Wayback capture of 2026-03-25 reads \"License: Creative commons Attribution + Noncommercial + ShareAlike\".",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "gtdb",
+      "name": "GTDB",
+      "appears_in": "the April v2 embedding only (181,959 identifiers)",
+      "terms": "CC BY-SA 4.0",
+      "class": "attribution_sharealike",
+      "statement": "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",
+      "url": "https://gtdb.ecogenomic.org/downloads",
+      "attribution": "Parks et al. 2025 (Nucleic Acids Research).",
+      "notes": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "genbank",
+      "name": "GenBank accessions",
+      "appears_in": "the April v2 embedding only (732,475 identifiers)",
+      "terms": "NCBI data-usage policy",
+      "class": "unrestricted",
+      "statement": "Therefore, NCBI places no restrictions on the use or distribution of the GenBank data. However, some submitters may claim patent, copyright, or other intellectual property rights in all or a portion of the data they have submitted.",
+      "url": "https://www.ncbi.nlm.nih.gov/genbank/about/",
+      "notes": "KG-Microbe's GTDB transform creates these GenBank nodes, so in the v2 embedding they come with GTDB's CC BY-SA 4.0 data.",
+      "attribution": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "cas",
+      "name": "CAS Registry Numbers",
+      "appears_in": "30,094 cross-references on ChEBI nodes; 12 node ids, from MicroMediaParam's mappings",
+      "terms": "a CAS licence is required to publish CAS RNs",
+      "class": "identifier_policy",
+      "statement": "A CAS Registry Number license is required anytime an organization will \"publish\" CAS Registry Numbers to the public or use them to support features of a platform that is publicly or commercially available (i.e., as a \"search by CAS RN\" feature), even if the CAS Registry Number is not displayed as part of the answer.",
+      "url": "https://www.cas.org/support/documentation/chemical-substances/cas-rn-verified-partner-program",
+      "notes": "CAS's information-use policy (https://www.cas.org/sites/default/files/documents/info-use-policy.pdf) lets a user download and retain no more than 5,000 records; it governs information obtained from CAS. These numbers were obtained through ChEBI and MicroMediaParam, not from CAS.",
+      "attribution": "",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "kegg",
+      "name": "KEGG identifiers",
+      "appears_in": "24,519 cross-references: 22,786 on ChEBI nodes (compound, drug, glycan) and 1,733 on GO nodes (KEGG_REACTION, KEGG_PATHWAY, module)",
+      "terms": "not fetched in this review",
+      "class": "not_fetched",
+      "statement": "",
+      "url": "",
+      "notes": "Identifiers only. The owner accepted KEGG identifiers in curated inputs on 2026-11-24; decision 3 keeps these.",
+      "attribution": "",
+      "retrieved": ""
+    },
+    {
+      "id": "reaxys",
+      "name": "Reaxys, Beilstein and Gmelin registry numbers",
+      "appears_in": "27,196 cross-references on ChEBI nodes: Reaxys 17,789, Beilstein 5,947, Gmelin 3,460",
+      "terms": "not fetched in this review",
+      "class": "not_fetched",
+      "statement": "",
+      "url": "",
+      "notes": "Identifiers only; Beilstein and Gmelin numbers are Reaxys content. Decision 3 keeps them.",
+      "attribution": "",
+      "retrieved": ""
+    },
+    {
+      "id": "api_tests",
+      "name": "bioMérieux API test names",
+      "appears_in": "the names of the 503 assay nodes",
+      "terms": "trademark notice",
+      "class": "trademark_notice",
+      "statement": "The following signs (non-exhaustive list) are used, registered and/or recorded trademarks belonging to bioMérieux SA, to one of its subsidiaries or to one of its companies: [...] API, APIWEB, [...]",
+      "url": "https://www.biomerieux.com/corp/en/legal-notice.html",
+      "notes": "No terms on naming tests were found; the names are used to identify the tests.",
+      "attribution": "",
+      "retrieved": "2026-11-29"
+    }
+  ],
+  "decisions": {
+    "date": "2026-11-29",
+    "by": "the owner, choosing the recommended option each time (decision 5 re-asked once its facts were corrected)",
+    "items": [
+      {
+        "id": 1,
+        "question": "BactoTraits (CC BY-NC-SA 4.0) is merged into both graph snapshots; both embeddings and the cache derive from graphs that include it.",
+        "answer": "Keep the graph files, the 2026-02-01 embedding and the cache, labelled CC BY-NC-SA 4.0, with every source's credit."
+      },
+      {
+        "id": 2,
+        "question": "The 2026-04-25 v2 embedding adds GTDB (CC BY-SA 4.0) to BactoTraits (CC BY-NC-SA 4.0); no single licence meets both share-alike terms, and no released result uses it.",
+        "answer": "Leave it out of the next dated candidate; its size and SHA-256 stay recorded in provenance/reproduction/embedding_identity_2026-10-06.json."
+      },
+      {
+        "id": 3,
+        "question": "CAS, KEGG and Reaxys-family identifiers appear as node cross-references (from ChEBI and GO) and 12 node ids are CAS numbers; CAS requires a licence to publish CAS RNs.",
+        "answer": "Keep them, relying on the CC BY 4.0 data they come through; the record names CAS's policy, extending the owner's 2026-11-24 precedent for KEGG identifiers."
+      },
+      {
+        "id": 4,
+        "question": "KG-Microbe states no data licence for its merged graph files.",
+        "answer": "Record the files' terms as their sources' terms (in effect CC BY-NC-SA 4.0) and ask KG-Microbe upstream to state a data licence: Knowledge-Graph-Hub/kg-microbe#1900."
+      },
+      {
+        "id": 5,
+        "question": "CultureBotAI/assay-metadata and CultureBotAI/MicroMediaParam feed the graph; the first states no licence, the second's README says MIT but had no LICENSE file.",
+        "answer": "Add a CC BY 4.0 licence to assay-metadata (CultureBotAI/assay-metadata#6) and the MIT LICENSE file MicroMediaParam's README promises (CultureBotAI/MicroMediaParam#1); merging each is the owner's call."
+      },
+      {
+        "id": 6,
+        "question": "Madin et al.'s environments.csv comes from a repository with no licence and is not in the figshare collection.",
+        "answer": "Record it under the project's CC BY 4.0 data, saying plainly that its repository has no licence; credit Madin et al. 2020."
+      }
+    ]
+  },
+  "for_the_next_dated_candidate": [
+    "Leave out data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz (decision 2).",
+    "Give the kg_and_embeddings members CC BY-NC-SA 4.0 and the attribution of every source in sources (decision 1).",
+    "Name CAS's policy beside the cross-references (decision 3).",
+    "Cite assay-metadata and MicroMediaParam under the licences their PRs add, once merged (decision 5).",
+    "Say how to read the edge files, or replace them (#1842); settle what metadata.json describes (#1843)."
+  ],
+  "related": [
+    "#1779",
+    "#1842",
+    "#1843",
+    "#1845",
+    "Knowledge-Graph-Hub/kg-microbe#1900",
+    "CultureBotAI/assay-metadata#6",
+    "CultureBotAI/MicroMediaParam#1"
+  ],
+  "scripts": [
+    "scripts/adhoc/count_kg_sources_1831.py",
+    "scripts/adhoc/scan_kg_columns_1831.py",
+    "scripts/adhoc/count_embedding_prefixes_1831.py",
+    "scripts/adhoc/verify_kg_members_1831.py",
+    "scripts/adhoc/build_kg_terms_review_1831.py"
+  ]
+}

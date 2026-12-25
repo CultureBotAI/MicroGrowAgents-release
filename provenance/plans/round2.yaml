@@ -1,0 +1,72 @@
+# Experiment plan (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+plan_id: plan:round2
+round_id: DBTL2
+description: >-
+  Round 2 re-uses the v10 CONDITION IDS with different factor levels — NOT a
+  design repeat (over the 69 shared ids not one of the six factors matches
+  round 1; round-2 methanol reaches 499.94 mM against round-1's 149.28 mM) —
+  at a 15 uM Nd dose, read on two sibling culture sets (Odin static; arsenazo
+  set shaken, sharing only a preculture) plus a 48-well orthogonal growth
+  validation. The axis each objective is measured on is declared per objective
+  below — the record that makes "what was this round supposed to do, and on
+  what axis" a lookup instead of email archaeology.
+design_ref: >-
+  Round-2 factor levels live in the delivered
+  condition_design_outputs_merged.csv (ent:r2_condition_rollup), NOT in
+  data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long —
+  that directory holds round-1 levels, which match zero round-2 conditions;
+  only the condition-ID scheme is shared.
+nd_dose_um: 15.0
+endpoint_convention: >-
+  t2 (6 h) since 2026-05-15 — t1's arsenazo calibration is recorded as
+  unequilibrated. (The retired "only t2 has a paired abiotic control"
+  rationale is withdrawn: t1 and t2 are both paired, only t3 lacks one.)
+objectives:
+  - objective_id: obj:r2_growth_standalone
+    goal: Maximise biomass across the design space (standalone growth reporting).
+    analysis_axis: Odin 590 nm absolute OD at t2
+    instrument: agent:biolog_reader
+    assay: assay:od_biomass
+    modality: mod:r2_od_590
+    endpoint_timepoint: t2
+    notes: >-
+      The manuscript reports 590 nm (#258). The 740 nm kinetics include
+      AUC_740, ART's training response. The owner scoped ART out of the
+      manuscript on 2026-08-06 and back in on 2026-10-09. Decided 2026-10-11
+      (#1315): report ART's numbers on their own AUC_740 basis with disclosure
+      (no 590 nm ART refit, no cross-wavelength ranking against 590 nm benchmark;
+      590 nm remains the standalone round-2 growth axis). Reversed in part (owner;
+      confirmed 2026-11-24, #1785): the "no 590 nm ART refit" part no longer holds.
+      Current state: docs/INSTRUMENT_ASSAY_MAP.md, open item 1.
+  - objective_id: obj:r2_nd_depletion
+    goal: >-
+      Maximise soluble-Nd depletion (arsenazo-derived "uptake" — see the #292
+      terminology: depletion of unresolved biological vs abiotic origin).
+    analysis_axis: arsenazo 660 nm calibrated Nd_uM remaining at t2 (minimise remaining)
+    instrument: agent:arsenazo_plate_reader
+    assay: assay:arsenazo_nd
+    modality: mod:r2_nd
+    endpoint_timepoint: t2
+  - objective_id: obj:r2_joint_growth_nd
+    goal: Joint growth x Nd frontier (double winners).
+    analysis_axis: >-
+      Arsenazo plate's own 600 nm OD600_net at t2, joined per well with the
+      660 nm Nd read — the same-source-culture pairing (#241).
+    instrument: agent:arsenazo_plate_reader
+    assay: assay:od_biomass
+    modality: mod:r2_arsenazo_od600
+    endpoint_timepoint: t2
+    pairing: SAME_SOURCE_CULTURE_SPLIT
+    paired_with: obj:r2_nd_depletion
+    notes: >-
+      The retired alternative — Odin 740 nm biomass paired cross-plate with
+      arsenazo Nd — is exactly what the checker's cross-instrument rule
+      refuses (#241/B6; the frozen cross-plate Pareto artifacts carry their
+      biomass column relabelled Abs740 for the same reason, #306).
+  - objective_id: obj:r2b_growth_validation
+    goal: Orthogonal growth validation of selected conditions (round 2b).
+    analysis_axis: BioTek 48-well OD600
+    instrument: agent:plate_reader_48well
+    assay: assay:od_biomass
+    modality: mod:r2_validation_48well
+    notes: Growth-only; the round-2b set carries no Nd data.

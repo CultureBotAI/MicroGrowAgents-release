@@ -1,0 +1,42 @@
+{
+  "run_name": "dbtl3_590",
+  "_purpose": "DBTL3 recommendations from 590 nm AUC. All settings identical to the 740 nm DBTL3 run (decisions P1-P4, DECISION_LOG.md).",
+  "training_csv": "training/art_training_590.csv",
+  "bounds_csv": "input/bounds.csv",
+  "response": "AUC_590",
+  "components": [
+    "Phosphates",
+    "NH4SO4",
+    "CoCl2",
+    "Succinate",
+    "Methanol",
+    "PQQ"
+  ],
+  "objective": "maximize",
+  "heartbeat_seconds": 300,
+  "model": {
+    "num_sklearn_models": 7,
+    "num_tpot_models": 8,
+    "cross_val_partitions": 10,
+    "max_mcmc_cores": 10,
+    "seed": 10
+  },
+  "recommend": {
+    "niter": 100000,
+    "rec_id_prefix": "REE590_DBTL3",
+    "batches": [
+      {
+        "tag": "exploitation",
+        "alpha": 0.0,
+        "n": 35,
+        "rel_rec_distance": 1.0
+      },
+      {
+        "tag": "exploration",
+        "alpha": 0.9,
+        "n": 35,
+        "rel_rec_distance": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+gap_id: gap:r2_joint_axis_unconfirmed
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-08-05'
+affected_activities:
+- act:r2_double_winners
+- act:r2_nd_within_plate
+- act:r2_wet_lab
+description: 'RESOLVED 2026-08-06 (#241; gap CLOSED). Which biomass axis the joint growth-vs-Nd analysis
+  uses, and whether any artifact mislabels its wavelength, is settled on all three parts: (i) the DOUBLE-WINNER
+  (cross-cluster join) axis is the ARSENAZO-PLATE''s own 600 nm OD600 same-well read (the 2026-07-29 same-well
+  axis Figure 8 / Table 1 use), and join_round2_double_winners.py was rewritten to cluster OBSERVED wells
+  on it; (ii) the STANDALONE growth-axis reporting is Odin 590 nm (#258); (iii) the last residual, B6
+  — the cross-plate Pareto artifacts (round2_3way_pareto, round2_mc_pareto) carrying 740 nm values under
+  OD600 names — was FIXED (#306): three_way_pareto_round2.py and mc_pareto_round2.py now name the biomass
+  column by its resolved wavelength (Abs740 for the Biolog file, OD600 for the same-well 600 nm file),
+  so no artifact mislabels 740 as OD600; check-wavelength-labels passes. HISTORY: closed 2026-08-05 on
+  ''740 for growth, 600 wherever biomass sits beside Nd'' (C9 withdrawn); REOPENED 2026-08-06 when the
+  owner''s instrument answers moved it (round-2a Odin growth to REPORT is 590 nm not 740; standard plates
+  so 590/740 are both plain OD, no redox; the biomass-Nd correlation is BIOLOGICAL not optical - 740/590
+  carry no Nd signal, Nd only via arsenazo 660 nm + dye; round-2a arsenazo Nd was sampled from the 96
+  deep-well plate, which does NOT make it a same-well pairing with the Odin - C4b: sibling cultures, separate
+  machines/agitation, shared preculture only); then resolved as above. Instrument map: docs/INSTRUMENT_ASSAY_MAP.md;
+  verbatim: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0d. (#254 is the separate structured instrument/assay-records
+  task.)'
+consequence: 'The two candidate axes rank the design space differently - Spearman rho 0.443 across 70
+  conditions, 4 of 10 shared in the top ten - so the joint winners are not the same set under the two
+  readings. On the cross-plate axis MPOB_058 leads at 0.922; on the same-well axis it falls to 0.278 and
+  MPOB_020 leads at 0.871. That is why the choice mattered; the owner has now made it (same-well 600 nm,
+  #241), so the joint winners are those of the same-well axis. The 48-well orthogonal set could not have
+  arbitrated it: verified 2026-08-05 that it carries OD600 only, with no arsenazo or Nd column in any
+  file, so it is not a same-well growth-and-Nd measurement. NOTE the rho 0.443 and the MPOB_058/020 figures
+  above compare the Biolog 740 nm axis with the arsenazo 600 nm channel; the owner now reports Odin 590
+  nm, so a 590-vs-Nd comparison would have to be recomputed - the point that stands is that different
+  biomass axes rank the design space differently.'
+remediation: 'CLOSED 2026-08-06 (#241, owner decision + #306). The owner chose the arsenazo-plate 600
+  nm same-well axis for the joint/double-winner analysis, and the last artifact residual (B6) was fixed
+  by the #306 relabel (below). Done: (a) join_round2_double_winners.py was REWRITTEN (#301/#302) to cluster
+  the OBSERVED per-well values itself (deterministic Ward) and join growth and Nd 1:1 on (Condition_ID,
+  Replicate, Plate, Well), so co-membership is measured per physical well - the prior attempt clustered
+  SYNTHETIC replicates and counted membership per-condition, which was withdrawn; (b) it compares against
+  the same-well deterministic Pareto winners (ent:r2_mc_membership_samewell), not the retired cross-plate
+  pareto_3way; (c) the cross-plate result ''only MPOB_008'' did NOT survive - same-well double winners
+  are MPOB_020 and MPOB_063 (strict) plus MPOB_008, MPOB_058, MPOB_068 (majority), overlap with the same-well
+  Pareto = MPOB_020, MPOB_008; (d) act:r2_double_winners''s used-edges now name the same-well growth +
+  Nd + same-well-Pareto inputs and its DETERMINISTIC replay reproduces the result (SET_EQUALITY); (e)
+  a regression test pins the per-well co-membership (tests/scripts/test_join_double_winners.py); (f) act:r2_double_winners''s
+  used-edges name the actual per-well inputs it reads - ent:r2_samewell_growth_processed and ent:r2_nd_processed
+  (added to their generating activities) plus ent:r2_mc_membership_samewell; (g) STATUS.md and README
+  report the result explicitly. C9 stays WITHDRAWN. CLOSED 2026-08-06: the last residual (B6) is FIXED
+  (#306). three_way_pareto_round2.py and mc_pareto_round2.py now name the biomass endpoint column by its
+  RESOLVED wavelength - Abs740 for the Biolog file, OD600 for the same-well 600 nm file - so the cross-plate
+  artifacts carry Abs740_* not OD600_*, and the ''top predicted OD600 = 0.268'' BO bullet was relabeled
+  Abs740 in STATUS and README. check-wavelength-labels passes (no column name asserts a wavelength its
+  values contradict). Consumers of those artifacts read only Condition_ID + pareto_frequency, so the rename
+  breaks nothing. #258 (standalone 590 nm) and the double-winner axis (same-well 600 nm) were already
+  resolved.'

@@ -1,0 +1,18 @@
+{
+  "script": "scripts/benchmark/benchmark_uncertainty.py",
+  "git_commit": "01bde4315513da3ee3f2410faf6f9b6e3d9bbfff",
+  "target": "AUC_590_mean",
+  "n_conditions": 70,
+  "merged_csv": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+  "merged_csv_sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+  "archived_tsv": "outputs/table_s2_benchmark_590/benchmark_results.tsv",
+  "archived_tsv_sha256": "5b747f7b81dbd55b392a89a0fd9254838afe9c6dc46353090413c58b4fe18ad0",
+  "seeds": {
+    "models": "random_state=0 as in run_dry_benchmark.py",
+    "bootstrap": 0
+  },
+  "n_boot": 2000,
+  "sklearn": "1.8.0",
+  "numpy": "2.2.6",
+  "reproduced_archived_R2_within_tolerance": true
+}

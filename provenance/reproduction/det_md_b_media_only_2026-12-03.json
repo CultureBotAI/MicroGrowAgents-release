@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-03",
+  "generator": "scripts/adhoc/record_det_md_b_media_only_20261203.py",
+  "status": "post hoc: the archived results are unchanged",
+  "selection_code": "scripts/ablation/det_md_baseline.py",
+  "source": {
+    "path": "data/processed/microgrow.duckdb",
+    "sha256": "6e174600d34ef15c68f7c8ef68ec6e7eb3f661ff606dddae77967edb9707c763",
+    "availability": "not distributed; see docs/DATABASE_SNAPSHOT.md"
+  },
+  "historical_selection": [
+    "Total_Phosphate",
+    "(NH4)2SO4",
+    "CoCl2",
+    "Succinate",
+    "Methanol",
+    "PQQ"
+  ],
+  "drawing": {
+    "path": "provenance/sensitivity/det_md_factor_selection_chemical_identity.png",
+    "sha256": "8b6b0e8bb0baa685c33cbb844885ad2bf381231c55863372020089a353b4e66d",
+    "drawn_by": "render_figure_s2 in the selection code",
+    "shows": "arm_a and arm_b_as_published, by chemical identity"
+  },
+  "units": "p25, median and p75 of each factor's recorded amounts, in the unit given",
+  "stock_solution_amounts": {
+    "note": "The database lists the ingredients of a stock solution inside each medium at the stock's own concentration. Nearly all CoCl2 amounts are of that kind, and so are the 1 g/L amounts in arm B media that list NaCl twice: all those media also add a trace mix. The CoCl2 ranges, and arm B's NaCl range, are therefore not concentrations in the medium. CoCl2 is selected only because of these amounts: see the runs without CoCl2 from trace mixes. In arm B, Thiamin then takes its place. It comes mostly from vitamin mixes, and without it NaHCO3 is next, as published.",
+    "cocl2": {
+      "arm_a": {
+        "media_with_an_amount": 15,
+        "of_these_also_adding_a_trace_mix_by_volume": 14
+      },
+      "arm_b_media_only": {
+        "media_with_an_amount": 77,
+        "of_these_also_adding_a_trace_mix_by_volume": 76
+      }
+    },
+    "nacl": {
+      "arm_a": {
+        "media_with_an_amount": 18,
+        "listing_it_twice": 0,
+        "of_these_with_one_amount_of_1_g_per_L": 0,
+        "median_g_per_L": 1.5,
+        "median_without_those_amounts_g_per_L": 1.5
+      },
+      "arm_b_media_only": {
+        "media_with_an_amount": 111,
+        "listing_it_twice": 39,
+        "of_these_with_one_amount_of_1_g_per_L": 35,
+        "median_g_per_L": 2.19727,
+        "median_without_those_amounts_g_per_L": 9.98004
+      }
+    }
+  },
+  "runs": {
+    "arm_a": {
+      "entries": 37,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 29,
+          "unit": "g/L",
+          "n": 49,
+          "p25": 0.54,
+          "median": 2.0,
+          "p75": 2.9703
+        },
+        {
+          "name": "NaCl",
+          "entries": 18,
+          "unit": "g/L",
+          "n": 18,
+          "p25": 0.5,
+          "median": 1.5,
+          "p75": 5.0
+        },
+        {
+          "name": "CoCl2 x 6 H2O",
+          "entries": 15,
+          "unit": "g/L",
+          "n": 15,
+          "p25": 0.11952750000000001,
+          "median": 0.2,
+          "p75": 0.2
+        },
+        {
+          "name": "NH42SO4",
+          "entries": 14,
+          "unit": "g/L",
+          "n": 14,
+          "p25": 0.5,
+          "median": 0.805555,
+          "p75": 2.0
+        },
+        {
+          "name": "Methanol",
+          "entries": 12,
+          "unit": "g/L",
+          "n": 7,
+          "p25": 4.48,
+          "median": 5.0,
+          "p75": 7.92
+        },
+        {
+          "name": "Glucose",
+          "entries": 9,
+          "unit": "g/L",
+          "n": 9,
+          "p25": 0.5,
+          "median": 1.0,
+          "p75": 1.5
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "(NH4)2SO4",
+          "CoCl2",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.5
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "CoCl2",
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.5
+      }
+    },
+    "arm_b_as_published": {
+      "entries": 301,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 258,
+          "unit": "g/L",
+          "n": 186,
+          "p25": 0.28084875,
+          "median": 0.498504,
+          "p75": 2.0
+        },
+        {
+          "name": "NaCl",
+          "entries": 203,
+          "unit": "g/L",
+          "n": 150,
+          "p25": 1.0,
+          "median": 2.19727,
+          "p75": 22.459875
+        },
+        {
+          "name": "NH4Cl",
+          "entries": 180,
+          "unit": "g/L",
+          "n": 96,
+          "p25": 0.328608,
+          "median": 0.5,
+          "p75": 0.99059
+        },
+        {
+          "name": "Na2S x 9 H2O",
+          "entries": 154,
+          "unit": "g/L",
+          "n": 59,
+          "p25": 0.292969,
+          "median": 0.490196,
+          "p75": 0.499002
+        },
+        {
+          "name": "Methanol",
+          "entries": 145,
+          "unit": "g/L",
+          "n": 46,
+          "p25": 4.7857175000000005,
+          "median": 7.904225,
+          "p75": 9.48
+        },
+        {
+          "name": "NaHCO3",
+          "entries": 123,
+          "unit": "g/L",
+          "n": 53,
+          "p25": 1.91939,
+          "median": 3.91007,
+          "p75": 4.90196
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.2
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      }
+    },
+    "arm_b_media_only": {
+      "entries": 149,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 137,
+          "unit": "g/L",
+          "n": 186,
+          "p25": 0.28084875,
+          "median": 0.498504,
+          "p75": 2.0
+        },
+        {
+          "name": "NaCl",
+          "entries": 111,
+          "unit": "g/L",
+          "n": 150,
+          "p25": 1.0,
+          "median": 2.19727,
+          "p75": 22.459875
+        },
+        {
+          "name": "NH4Cl",
+          "entries": 96,
+          "unit": "g/L",
+          "n": 96,
+          "p25": 0.328608,
+          "median": 0.5,
+          "p75": 0.99059
+        },
+        {
+          "name": "Na2S x 9 H2O",
+          "entries": 80,
+          "unit": "g/L",
+          "n": 59,
+          "p25": 0.292969,
+          "median": 0.490196,
+          "p75": 0.499002
+        },
+        {
+          "name": "CoCl2 x 6 H2O",
+          "entries": 77,
+          "unit": "g/L",
+          "n": 77,
+          "p25": 0.19,
+          "median": 0.19,
+          "p75": 0.2
+        },
+        {
+          "name": "Methanol",
+          "entries": 72,
+          "unit": "g/L",
+          "n": 46,
+          "p25": 4.7857175000000005,
+          "median": 7.904225,
+          "p75": 9.48
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "CoCl2",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "CoCl2",
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.5
+      }
+    },
+    "arm_b_media_only_without_tris_name_matches": {
+      "entries": 145,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 136,
+          "unit": "g/L",
+          "n": 185,
+          "p25": 0.288462,
+          "median": 0.498504,
+          "p75": 2.0
+        },
+        {
+          "name": "NaCl",
+          "entries": 111,
+          "unit": "g/L",
+          "n": 150,
+          "p25": 1.0,
+          "median": 2.19727,
+          "p75": 22.459875
+        },
+        {
+          "name": "NH4Cl",
+          "entries": 95,
+          "unit": "g/L",
+          "n": 95,
+          "p25": 0.3296705,
+          "median": 0.5,
+          "p75": 0.991081
+        },
+        {
+          "name": "Na2S x 9 H2O",
+          "entries": 80,
+          "unit": "g/L",
+          "n": 59,
+          "p25": 0.292969,
+          "median": 0.490196,
+          "p75": 0.499002
+        },
+        {
+          "name": "CoCl2 x 6 H2O",
+          "entries": 75,
+          "unit": "g/L",
+          "n": 75,
+          "p25": 0.19,
+          "median": 0.19,
+          "p75": 0.2
+        },
+        {
+          "name": "Methanol",
+          "entries": 72,
+          "unit": "g/L",
+          "n": 46,
+          "p25": 4.7857175000000005,
+          "median": 7.904225,
+          "p75": 9.48
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "CoCl2",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "CoCl2",
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.5
+      }
+    },
+    "arm_a_without_cocl2_from_trace_mixes": {
+      "entries": 37,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 29,
+          "unit": "g/L",
+          "n": 49,
+          "p25": 0.54,
+          "median": 2.0,
+          "p75": 2.9703
+        },
+        {
+          "name": "NaCl",
+          "entries": 18,
+          "unit": "g/L",
+          "n": 18,
+          "p25": 0.5,
+          "median": 1.5,
+          "p75": 5.0
+        },
+        {
+          "name": "NH42SO4",
+          "entries": 14,
+          "unit": "g/L",
+          "n": 14,
+          "p25": 0.5,
+          "median": 0.805555,
+          "p75": 2.0
+        },
+        {
+          "name": "Methanol",
+          "entries": 12,
+          "unit": "g/L",
+          "n": 7,
+          "p25": 4.48,
+          "median": 5.0,
+          "p75": 7.92
+        },
+        {
+          "name": "Glucose",
+          "entries": 9,
+          "unit": "g/L",
+          "n": 9,
+          "p25": 0.5,
+          "median": 1.0,
+          "p75": 1.5
+        },
+        {
+          "name": "Peptone",
+          "entries": 8,
+          "unit": "g/L",
+          "n": 10,
+          "p25": 5.0,
+          "median": 5.0,
+          "p75": 5.0
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "(NH4)2SO4",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      }
+    },
+    "arm_b_media_only_without_cocl2_from_trace_mixes": {
+      "entries": 149,
+      "factors": [
+        {
+          "name": "Total_Phosphate",
+          "entries": 137,
+          "unit": "g/L",
+          "n": 186,
+          "p25": 0.28084875,
+          "median": 0.498504,
+          "p75": 2.0
+        },
+        {
+          "name": "NaCl",
+          "entries": 111,
+          "unit": "g/L",
+          "n": 150,
+          "p25": 1.0,
+          "median": 2.19727,
+          "p75": 22.459875
+        },
+        {
+          "name": "NH4Cl",
+          "entries": 96,
+          "unit": "g/L",
+          "n": 96,
+          "p25": 0.328608,
+          "median": 0.5,
+          "p75": 0.99059
+        },
+        {
+          "name": "Na2S x 9 H2O",
+          "entries": 80,
+          "unit": "g/L",
+          "n": 59,
+          "p25": 0.292969,
+          "median": 0.490196,
+          "p75": 0.499002
+        },
+        {
+          "name": "Methanol",
+          "entries": 72,
+          "unit": "g/L",
+          "n": 46,
+          "p25": 4.7857175000000005,
+          "median": 7.904225,
+          "p75": 9.48
+        },
+        {
+          "name": "Thiamin",
+          "entries": 66,
+          "unit": "g/L",
+          "n": 65,
+          "p25": 0.005,
+          "median": 0.05,
+          "p75": 0.05
+        }
+      ],
+      "overlap_by_chemical_identity": {
+        "shared": [
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.2
+      },
+      "overlap_with_ammonium_grouped": {
+        "shared": [
+          "ammonium_source",
+          "methanol",
+          "phosphate"
+        ],
+        "jaccard": 0.3333333333333333
+      }
+    }
+  }
+}

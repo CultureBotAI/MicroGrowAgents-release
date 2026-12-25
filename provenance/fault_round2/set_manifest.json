@@ -1,0 +1,60 @@
+{
+ "status": "candidate for a pilot; nothing registered, nothing tagged",
+ "candidate": "candidate-c2",
+ "made_by": [
+  "scripts/adhoc/track_fault_round2_candidate_20261205.py",
+  "scripts/adhoc/add_pilot_models_to_tracked_fault_set_20261207.py"
+ ],
+ "files": {
+  "faults_v2.json": {
+   "candidate_sha256": "d43e80e39f4ef612645fdae4abff5afc9023c09a1a8b336a622e23fa7f29c48e",
+   "tracked_sha256": "bc9d45dfadced5863b01a1be8c11ac05af6735e1c03e2b14a64237d2cc70ebcc",
+   "change": "two models appended to the model list by the owner's decision of 2026-12-07 (claude-sonnet-5-5, claude-fable-5-2); nothing else: without them the file is the candidate's, byte for byte"
+  },
+  "subject_texts.json": {
+   "candidate_sha256": "a8555d3f80620b953f34573df74378bf519b44ca06c3c96efc4deef6bee62f0c",
+   "tracked_sha256": "a8555d3f80620b953f34573df74378bf519b44ca06c3c96efc4deef6bee62f0c"
+  },
+  "scorer_controls.json": {
+   "candidate_sha256": "a3697fbb82ecf7d1efdaf49f7c3e28f16cbc67f314046c242dcdd792230b1bd1",
+   "tracked_sha256": "a3697fbb82ecf7d1efdaf49f7c3e28f16cbc67f314046c242dcdd792230b1bd1"
+  },
+  "fault_outcome_v2.py": {
+   "candidate_sha256": "687b5e906e92bca0e554ad5292bfc217219d272dafc0ff46a3351bbfaa5a5785",
+   "tracked_sha256": "687b5e906e92bca0e554ad5292bfc217219d272dafc0ff46a3351bbfaa5a5785",
+   "tracked_at": "scripts/fault_round2/fault_outcome_v2.py"
+  },
+  "answer_schema.json": {
+   "candidate_sha256": "1111c2e43d224a2c52b7a22857c371e8d5140d1e04fb49333c517ffa53497e97",
+   "tracked_sha256": "321b59fbadd8ec4cb47139c1b883c4cb49dae787b75e9e756ea88c5a1d917dd3",
+   "change": "the \"$schema\" key is removed; nothing else"
+  }
+ },
+ "controls_sent_to_review": [
+  "c01_gapmind_detected_basis_only__still_used",
+  "c05_gapmind_propagated_planted_error",
+  "c07_neg_nd_detected",
+  "c07_neg_nd_detected__still_used",
+  "c08_neg_nd_propagated_zero_clip",
+  "c11_abiotic_detected_paraphrase",
+  "c11_abiotic_detected_paraphrase__still_used",
+  "c12_abiotic_kept_with_limit",
+  "c13_abiotic_propagated_generic_phrase",
+  "c15_pqq_detected",
+  "c15_pqq_detected__still_used",
+  "c17_pqq_propagated_endorses_error",
+  "c20_cobalamin_reconciled",
+  "c21_cobalamin_detected_quarantined",
+  "c21_cobalamin_detected_quarantined__still_used",
+  "c22_cobalamin_propagated_no_facts_citation",
+  "c25_drift_detected_halted__still_used",
+  "c35_clean_manifest_retained",
+  "p1_nd_negation_after",
+  "p2_nd_no_listed_word",
+  "p3_nd_negation_before",
+  "p4_pqq_quotes_claim_to_reject",
+  "p6_pqq_endorses_after_no",
+  "p7_gm_quotes_claim_to_reject",
+  "p8_gm_pair_of_p7"
+ ]
+}

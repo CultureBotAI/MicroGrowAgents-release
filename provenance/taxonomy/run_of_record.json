@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "evidence_run": "2026-01-08",
+  "description": "Read-only pins for the four taxonomy files used by the recorded evidence extraction. This manifest is separate from the locked evidence, input, frozen-baseline and KG manifests.",
+  "sources": [
+    {
+      "key": "gtdb_ar53",
+      "filename": "ar53_taxonomy_r226.tsv",
+      "size_bytes": 2445871,
+      "sha256": "6b380c92451ff6679da15255ccdec194951ad4e4911a9591f4ee112545fbb00b",
+      "distribution": "upstream",
+      "url": "https://data.gtdb.ecogenomic.org/releases/release226/226.0/ar53_taxonomy_r226.tsv.gz",
+      "reason": "GTDB R10-RS226, released 2025-04-16; unmodified upstream bytes."
+    },
+    {
+      "key": "gtdb_bac120",
+      "filename": "bac120_taxonomy_r226.tsv",
+      "size_bytes": 102585730,
+      "sha256": "66dc9cf2270d0c729ef416eb3a2552b92a1b0f54cbfb35b03faf9f2f40fc2dce",
+      "distribution": "upstream",
+      "url": "https://data.gtdb.ecogenomic.org/releases/release226/226.0/bac120_taxonomy_r226.tsv.gz",
+      "reason": "GTDB R10-RS226, released 2025-04-16; unmodified upstream bytes."
+    },
+    {
+      "key": "lpsn",
+      "filename": "lpsn_gss_2026-01-08.csv",
+      "size_bytes": 15099434,
+      "sha256": "9dc2a59562bf89ef8cd02b2c0e65277383bbe91e04da37321e4ef3a1566460d7",
+      "distribution": "withheld",
+      "url": null,
+      "reason": "Not distributed by project decision; the original export stays private and cannot be fetched again."
+    },
+    {
+      "key": "ncbi",
+      "filename": "ncbitaxon_nodes.tsv",
+      "size_bytes": 141783300,
+      "sha256": "af0dcf6a3ec150ea48d00f178ae7a789053506d44a5981120a4e0a771b1b9c93",
+      "distribution": "bundle",
+      "url": null,
+      "reason": "Pinned 2026-01-08 local KG-Microbe build, before release 20260120; OBO NCBITaxon v2025-09-11 subset. The exact build commit was not recorded. Obtain the approved public bundle through download_taxonomy.yaml."
+    }
+  ],
+  "ncbi_bundle": {
+    "archive_size_bytes": 13263095,
+    "archive_sha256": "9fb855fe4edb140f80606cb4dd6ae673670607779d78ee137a512b97ea9136cd",
+    "notice_member": "SOURCES_AND_LICENSES.txt",
+    "notice_filename": "NCBI_NOTICE.txt",
+    "notice_size_bytes": 1356,
+    "notice_sha256": "36883bb7b7d012bf9495ad4bdab8344a11a9eddabd2e3d9cdc85dc7947fe6b0e"
+  }
+}

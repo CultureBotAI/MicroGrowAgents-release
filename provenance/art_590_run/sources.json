@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "folder": "provenance/art_590_run",
+  "issue": "#1787",
+  "source": {
+    "what": "ART's 590 nm run of November 2026, made outside this repository by the bench operator (agent:expert_naseem)",
+    "archive": "Four files are unchanged members of the later copy of the run's archive, received on 2026-11-29. The archive's identity is kept outside this repository (#1677).",
+    "decision_record": "Sent on 2026-11-30 as an attachment to a message held outside this repository."
+  },
+  "licence": {
+    "terms": "CC BY 4.0",
+    "stated_by": "agent:expert_naseem",
+    "stated_on": "2026-11-30",
+    "record": "provenance/deposit/operator_terms_2026-11-30.json"
+  },
+  "files": {
+    "config_used.json": {
+      "origin": "ART_590nm/results/dbtl3_590/config_used.json in the run's archive",
+      "what": "The run's configuration. The run's state record fingerprints the canonical JSON of the configuration it loaded; this file gives the same fingerprint.",
+      "sha256": "8e41b6e5b6f898da4883b076344b719905c82aef03d1875b1e56440dd0ce5827",
+      "size_bytes": 931
+    },
+    "state.json": {
+      "origin": "ART_590nm/results/dbtl3_590/state.json in the run's archive",
+      "what": "The run's own record of its stages, their start and finish times, and the fingerprints of its inputs.",
+      "sha256": "811cfd563c408703bb4f6c7fc2dbe28272471f6a70753eec43037eeb2d4f99b8",
+      "size_bytes": 1807
+    },
+    "excluded_wells.csv": {
+      "origin": "ART_590nm/training/excluded_wells.csv in the run's archive",
+      "what": "The four wells of design MPOB_001, left out of training and scoring.",
+      "sha256": "1378db75367886c6fed4c174783d0b2830d2cc73348fb604ab925e00d5b3c67b",
+      "size_bytes": 530
+    },
+    "environment_freeze.txt": {
+      "origin": "ART_590nm/results/dbtl3_590/environment_freeze.txt in the run's archive",
+      "what": "A package list read on 2026-11-28, after the run, from the ART Docker image that the person who ran it identifies as the run's. The run did not record the image's id, and it imported ART itself from a mounted copy of ART's repository.",
+      "sha256": "719529722e77b8a49294805996e207d263b410c6f1c86701640e88a90d2b8210",
+      "size_bytes": 3465
+    },
+    "DECISION_RECORD.md": {
+      "origin": "attachment to the operator's message of 2026-11-30",
+      "what": "The decisions behind the run, written by the person who ran it.",
+      "sha256": "b3eb1676e96ab089965dbd554d5eb5729e40fcb50b6efa773cb800000bc1c34d",
+      "size_bytes": 3233
+    }
+  },
+  "left_out": {
+    "art_src_local_patch.diff": "At the request of the person who ran it: it holds lines of ART's source. Their description of it is in provenance/deposit/operator_terms_2026-11-30.json."
+  },
+  "not_held": "The trained model, the run's decision log, its scripts, its other outputs, its software environment (only the package list is held), its other inputs such as the search bounds, and ART's code.",
+  "fingerprints_of_files_not_held": "state.json records the SHA-256 of the run's search-bounds file and the first 16 hex digits of the SHA-256 of the local change to ART; neither file is held here. The owner decided on 2026-11-30 that state.json ships as it is, with both fingerprints (#1849).",
+  "preservation": "unchanged copies; byte-identical to their origins"
+}

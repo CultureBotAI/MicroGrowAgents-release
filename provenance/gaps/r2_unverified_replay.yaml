@@ -1,0 +1,59 @@
+gap_id: gap:r2_unverified_replay
+gap_type: UNVERIFIED_REPLAY
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+description: 'RESOLVED 2026-07-28 (third time), and the third fix is the one that makes the first two
+  durable. HISTORY OF THIS REOPENING: an independent review on 2026-07-28 found every round-2 replay spec
+  reading NOT_ATTEMPTED - including act:r2_mc_pareto_samewell, the CORRECTED analysis that replaced the
+  retracted frontier - while this gap sat CLOSED asserting ''24 of 24 VERIFIED''. The invalidation itself
+  was CORRECT behaviour, not a regression: scripts/mc_pareto_round2.py, compare_round2_growth_axis.py
+  and analyze_round2_nd_within_plate.py were edited on 2026-07-27/28 while correcting the frontier, and
+  the code-hash binding did exactly what it was built to do. The defect was that a CLOSED gap''s quantitative
+  claim is a SNAPSHOT and nothing re-checked it, so the record asserted something false for a day. WHAT
+  WAS DONE: the four affected activities were replayed and all four PASS bytewise, restoring 24 of 24
+  — and 25 of 25 VERIFIED as of 2026-07-29, after act:r2_metric_sensitivity was registered as replayable
+  for issue #91; and scripts/audit_closed_gaps.py now parses any ''N of M VERIFIED'' claim out of a CLOSED
+  gap and compares it against the replay counts computed from the manifest, failing on mismatch. That
+  gate was tested against this exact case before being trusted. AMENDED 2026-08-07 (#211): that comparison
+  made the AUDIT itself machine-dependent — the computed counts reflect which replays the local checkout
+  has exercised, so identical closure text passed on the machine that wrote it and failed on a fresh clone.
+  The audit now enforces DATING instead of agreement: an undated ''N of M VERIFIED'' in a CLOSED gap fails
+  on every machine, and a dated or quoted one passes on every machine, so the verdict is a function of
+  the text alone. WIDENED 2026-08-07 (#331): the rule covers the ''N of M'' and ''N/M'' idioms adjacent
+  to VERIFIED or to the word replay(s) - not only the exact ''N of M VERIFIED'' phrase - so counts like
+  ''24 of 24 replay outcomes'' need dating too. PRIOR RESOLUTION 2026-07-27 (still true
+  as history): the replay was re-run against then-current code, and outcomes are now BOUND to a SHA256
+  of the scripts each command invokes. stamp_replay_outcomes refuses to carry a stamp forward when that
+  hash differs from the current code, and treats a missing hash as unverifiable rather than trusted -
+  so editing a replayed script now invalidates its VERIFIED stamp automatically. As of 2026-07-27, 21
+  of 24 outcomes were code-bound (PR #81 commit 68e374ab266036cc06d9f43b83feb0d7a61665be). CORRECTED
+  2026-08-07 (#344): this sentence previously read, in the present tense, ''21 of 24 outcomes are code-bound;
+  the other 3 invoke no in-repo script token, and record no hash rather than a false one'' - stale on
+  the count (binding has been uniform since the same evening, and covers 25 outcomes since 2026-07-29)
+  and imprecise about the three: only TWO of them lacked a script token (the `just <recipe>` commands,
+  gap:replay_binding_blind_to_just_recipes); the third had its token hidden behind a `cd` and was bound
+  minutes later by the cd-aware fix (commit 63d1ed70bb1294ae9931cbd5d3c9fec98cefc2ce, 22 of 24), then
+  the justfile resolver bound the last two the same evening (commit df2f66b77802ba1f4e26927ee898e75270bd8c20,
+  24 of 24). The 21-vs-22 pair that #344 flagged as an unexplained contradiction was two true snapshots
+  taken three minutes apart. EVIDENCE RECOVERY (#357): PR #81 was squash-merged, so these SHAs are not
+  ancestors of main - fetch them with `git fetch origin refs/pull/81/head` before `git show`. Scope of
+  the evidence (#358): the 21/24 snapshot and the two-lacked-a-token breakdown reproduce from tracked
+  sources alone (AST over the manifest builder at that commit); the 21-to-22 increment additionally rests
+  on a gitignored local file (data/experimental/round2_validation/48well/clean_omics.py), so it is commit
+  testimony plus local-only bytes, not tracked evidence.
+  History: REOPENED 2026-07-27 by independent audit, having been closed on the basis of ''15 of 15 VERIFIED'',
+  but those outcomes are STALE: replay_results.json is stamped 19:27:26 while scripts/build_round2_replicate_statistics.py
+  - one of the scripts it certifies - was modified at 19:46:57, 19 minutes later. The builder carries
+  a replay outcome forward by comparing only the COMMAND STRING, not the code or input hashes, so editing
+  a replayed script does not invalidate its VERIFIED stamp. The 15/15 claim was therefore unsupported
+  at the moment it was made.'
+consequence: None remaining as of 2026-07-29, when every replay spec in both manifests was VERIFIED against
+  then-current code. The stamp invalidates itself when a replayed script changes, `just verify-provenance-replay`
+  re-establishes the state on any machine, and the route by which this closure text could go stale without
+  anyone noticing is gated rather than merely documented.
+remediation: Done, and now enforced. After editing any replayed script run `just verify-provenance-replay`
+  (re-stamps outcomes and rebuilds the manifests), then `just audit-closed-gaps`, which FAILS on any undated
+  'N of M VERIFIED' claim in a CLOSED gap (#211 — replay counts are machine-local, so the audit checks
+  that counts are dated snapshots, not that they agree with this machine). The stamp invalidates itself
+  if you forget to replay; the audit catches the prose if you also forget to notice.

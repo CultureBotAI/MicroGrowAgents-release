@@ -1,0 +1,810 @@
+{
+  "issue": 1457,
+  "package": "scikit-learn",
+  "profile": "linux-aarch64-cp313",
+  "evidence_status": "in-progress source-incorporation investigation; not licensing clearance",
+  "build_receipt": {
+    "issue": 1457,
+    "package": "scikit-learn",
+    "assessment_date": "2026-10-19",
+    "method": "Passive retained Meson/Ninja record and byte inspection; no build or candidate execution",
+    "source": {
+      "name": "scikit-learn",
+      "version": "1.8.0",
+      "url": "https://files.pythonhosted.org/packages/0e/d4/40988bf3b8e34feec1d0e6a051446b1f66225f8529b9309becaeef62b6c4/scikit_learn-1.8.0.tar.gz",
+      "sha256": "9bccbb3b40e3de10351f8f5068e105d0f4083b1a65fa07b6634fbc401a6287fd"
+    },
+    "historical_record_hashes": [
+      {
+        "path": "scikit-learn-source.json",
+        "sha256": "ab64705f975a10182ce144850cf2f0427deed44d39d6ab2f0ec90b7f13ff7b52"
+      },
+      {
+        "path": "sources/scikit_learn-1.8.0.tar.gz",
+        "sha256": "9bccbb3b40e3de10351f8f5068e105d0f4083b1a65fa07b6634fbc401a6287fd"
+      },
+      {
+        "path": "scikit-learn-build/compile_commands.json",
+        "sha256": "3e6e89923bbf1cacc0a12add414231ed224dd00ddf23987a23d4a9f1d4968702"
+      },
+      {
+        "path": "scikit-learn-build/build.ninja",
+        "sha256": "a639d2af09a8d20d24f6ea9cbea17f67381370f908b4d2b858f70086d15b5cd3"
+      },
+      {
+        "path": "scikit-learn-build/.ninja_deps",
+        "sha256": "6c2a4bb9846b33f8446ec696985958a6dae1e8d234d1a5f501fded15a64fed45"
+      },
+      {
+        "path": "scikit-learn-build/.ninja_log",
+        "sha256": "1f751c4454da542f952bd8e821f45f24376e881562cfa13524cff357093ec3de"
+      },
+      {
+        "path": "scikit-learn-build/meson-info/intro-installed.json",
+        "sha256": "65ea134cddf31cba07e6a27c175b36c1e616bb931cbf2b62fb963fcb434f9ed8"
+      },
+      {
+        "path": "scikit-learn-build/meson-info/intro-targets.json",
+        "sha256": "8ca901d022586e9824ce896976243c44a27c32bf40a0e0380ee684c15877b0ae"
+      },
+      {
+        "path": "scikit-learn-build/meson-info/intro-compilers.json",
+        "sha256": "65ead08ff2057bae272bba62d0ffb5389fb0d6da813d283fa32f4e5abd31670c"
+      },
+      {
+        "path": "scikit-learn-build.log",
+        "sha256": "2f1d8c79da4831bbcd46ef65f75b8da8e2abbfe02749204e6bf89d6832338c32"
+      },
+      {
+        "path": "scikit-learn-build.log.command.json",
+        "sha256": "eda3a66a9e3f23f094aafd7bdb65ef835158dc40662a2bf54e7b8b5017485725"
+      },
+      {
+        "path": "scikit_learn-repair.log",
+        "sha256": "ef53be100da5e4ad55fdbe6bd69fc2b290cc97c33eae9e6c3a278ee94d53de66"
+      },
+      {
+        "path": "scikit_learn-repair.log.command.json",
+        "sha256": "3d90e40afd6a944913c224573970ffccfc2b7788ab3387ab8775b44b7163ae2e"
+      }
+    ],
+    "ninja_inspector": {
+      "sha256": "462b9efd9ae36da4bf3df15c1bb8414f559e45c4935251928d38bc726aef9aa7",
+      "version": "1.13.2"
+    },
+    "wheels": {
+      "raw": {
+        "path": "raw-wheels/scikit_learn-1.8.0-cp313-cp313-linux_aarch64.whl",
+        "sha256": "3c9dac42f89f19995177358e76180f63f43c367e0262ed9ef63968f39f975e69"
+      },
+      "repaired": {
+        "path": "repaired-wheels/scikit_learn/scikit_learn-1.8.0-cp313-cp313-manylinux_2_38_aarch64.manylinux_2_41_aarch64.whl",
+        "sha256": "bb538d18a7290184bdc4ed5899de90b38b9c29b761a4be4b31d18d46acc4968b"
+      },
+      "candidate": {
+        "path": "wheels/scikit_learn-1.8.0+mga.llvm1-cp313-cp313-manylinux_2_38_aarch64.manylinux_2_41_aarch64.whl",
+        "sha256": "d4cd07fa746c0eec17114b138a20da79054210db25a31a416fe5f9f4762c730f"
+      }
+    },
+    "compilation_database_entries": 73,
+    "entries_with_dependency_records": 73,
+    "present_output_kinds": {
+      "native-object": 73
+    },
+    "missing_outputs": 0,
+    "input_statuses": {
+      "retained-bytes": 102,
+      "external-to-retained-root; bytes-unresolved": 440
+    },
+    "source_comparisons": {
+      "equal": 15
+    },
+    "build_to_raw": {
+      "matched": 69,
+      "compared": 69,
+      "raw_members": 69
+    },
+    "repaired_to_candidate_native_identical": true,
+    "raw_to_repaired_native_identical": false,
+    "compilers": {
+      "host": {
+        "c": {
+          "id": "clang",
+          "exelist": [
+            "clang-19"
+          ],
+          "linker_exelist": [
+            "clang-19"
+          ],
+          "file_suffixes": [
+            "c"
+          ],
+          "default_suffix": "c",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cpp": {
+          "id": "clang",
+          "exelist": [
+            "clang++-19"
+          ],
+          "linker_exelist": [
+            "clang++-19"
+          ],
+          "file_suffixes": [
+            "cpp",
+            "cppm",
+            "cc",
+            "cp",
+            "cxx",
+            "c++",
+            "hh",
+            "hp",
+            "hpp",
+            "ipp",
+            "hxx",
+            "h++",
+            "ino",
+            "ixx",
+            "CPP",
+            "C",
+            "HPP",
+            "H"
+          ],
+          "default_suffix": "cpp",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cython": {
+          "id": "cython",
+          "exelist": [
+            "cython"
+          ],
+          "linker_exelist": [
+            "cython"
+          ],
+          "file_suffixes": [
+            "pyx"
+          ],
+          "default_suffix": "pyx",
+          "version": "3.1.8",
+          "full_version": null,
+          "linker_id": "cython"
+        }
+      },
+      "build": {
+        "c": {
+          "id": "clang",
+          "exelist": [
+            "clang-19"
+          ],
+          "linker_exelist": [
+            "clang-19"
+          ],
+          "file_suffixes": [
+            "c"
+          ],
+          "default_suffix": "c",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cpp": {
+          "id": "clang",
+          "exelist": [
+            "clang++-19"
+          ],
+          "linker_exelist": [
+            "clang++-19"
+          ],
+          "file_suffixes": [
+            "cpp",
+            "cppm",
+            "cc",
+            "cp",
+            "cxx",
+            "c++",
+            "hh",
+            "hp",
+            "hpp",
+            "ipp",
+            "hxx",
+            "h++",
+            "ino",
+            "ixx",
+            "CPP",
+            "C",
+            "HPP",
+            "H"
+          ],
+          "default_suffix": "cpp",
+          "version": "19.1.7",
+          "full_version": "Debian clang version 19.1.7 (3+b1)",
+          "linker_id": "ld.bfd"
+        },
+        "cython": {
+          "id": "cython",
+          "exelist": [
+            "cython"
+          ],
+          "linker_exelist": [
+            "cython"
+          ],
+          "file_suffixes": [
+            "pyx"
+          ],
+          "default_suffix": "pyx",
+          "version": "3.1.8",
+          "full_version": null,
+          "linker_id": "cython"
+        }
+      }
+    },
+    "detail_hashes": {
+      "build_to_raw.json": "d3aacd6f3384f3ad4b2f9b6ed4d0f008bfb42456c5c265d1aad8ef09b744e22b",
+      "compilation_database_entries.json": "c77c6bf628ec6a69d3dd14df961d1b3bf8049c1fbbd4d6f3f16dd9e8148506a3",
+      "inputs.json": "ee3cf7f6f50bccc3186408996c3e02d17ecb95ca3083a68c113149b7252ebef0",
+      "native_members.json": "bb2894ee1694634b1b7469a630d9dc76efb0ea1511632bb01f0490a8e5cadf3c"
+    },
+    "limitations": [
+      "Retained records are historical local evidence, not signed build attestations.",
+      "Compiled objects/headers include targets not necessarily linked or installed; inclusion requires final link analysis.",
+      "Header inclusion is not itself proof that copyrightable material survived compilation.",
+      "System/toolchain files outside retained /work remain unresolved, not substituted from this Mac.",
+      "Auditwheel relocation changes raw binary bytes; its recorded invocation does not alone prove every transformation.",
+      "Current retained bytes and timestamps alone do not prove those bytes were read historically."
+    ]
+  },
+  "details": {
+    "file": "scikit-learn-linux-build-details.json.gz",
+    "sha256": "b1248bf8f0a08214a180b564cf01b1623669b86d1f9bcf2bed50fef1de20ecbc",
+    "uncompressed_sha256": "22e1df304070577bd3f70a7b9346c03a14d67dd0c332fb86e25c439ce459de45"
+  },
+  "components": [
+    {
+      "name": "scikit-learn",
+      "source_prefix": "",
+      "declared_terms_for_review": "BSD-3-Clause with per-file exceptions",
+      "input_records": [
+        "/work/sources/scikit_learn-1.8.0/sklearn/utils/src/MurmurHash3.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/utils/src/MurmurHash3.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/newrand/newrand.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_template.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/svm.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/svm.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/_svm_cython_blas_helpers.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_helper.c",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_sparse_helper.c",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/linear.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/linear.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/_cython_blas_helpers.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/tron.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/tron.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/liblinear_helper.c"
+      ],
+      "retained_input_count": 15,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "COPYING",
+          "sha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "liblinear",
+      "source_prefix": "sklearn/svm/src/liblinear/",
+      "declared_terms_for_review": "BSD-3-Clause grant recorded in source",
+      "input_records": [
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/linear.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/linear.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/_cython_blas_helpers.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/tron.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/tron.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/liblinear/liblinear_helper.c"
+      ],
+      "retained_input_count": 6,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "sklearn/svm/src/liblinear/COPYRIGHT",
+          "sha256": "36f048db5651dd450f03e513016b77036cc99a44a66b2fdcecf4f6418657e0e1",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "libsvm",
+      "source_prefix": "sklearn/svm/src/libsvm/",
+      "declared_terms_for_review": "BSD-3-Clause grant recorded in source",
+      "input_records": [
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_template.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/svm.cpp",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/svm.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/_svm_cython_blas_helpers.h",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_helper.c",
+        "/work/sources/scikit_learn-1.8.0/sklearn/svm/src/libsvm/libsvm_sparse_helper.c"
+      ],
+      "retained_input_count": 6,
+      "status": "referenced-in-compile-or-header-record",
+      "notice_records": [
+        {
+          "path": "sklearn/svm/src/libsvm/svm.cpp",
+          "sha256": "290df8cd94564b29de567404452739b203e63672b8c7ee2f63a7a60182fb9c43",
+          "status": "retained"
+        }
+      ],
+      "notice_obligation": "Review exact grants and retain applicable attribution, conditions, disclaimers and any required notices; distribution-specific disposition pending."
+    },
+    {
+      "name": "build-environment headers and generated runtime inputs",
+      "input_records": [
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/arrayobject.h",
+          "sha256": "994e6fa5c43de4f1f58f76e9f0a62124e14707e1b1c118d252c47b9f19534919",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/ndarrayobject.h",
+          "sha256": "327ca45a6721c92d3995eaff67284522bff48fa73421c9dd122dd7de7d195839",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/ndarraytypes.h",
+          "sha256": "aa79c2eb417ea1e1b390ceb9bd5f1570cb1384b60a7035a484b40139f2778d99",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_common.h",
+          "sha256": "c1b57567a9b7c35878a9570ec5f177f2cdc7d7751f14712e04645f0e14de50a1",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/numpyconfig.h",
+          "sha256": "3af465adee1e6fd2815adea0004e5c4382be3f6b91988294d6b00ac561728260",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/_numpyconfig.h",
+          "sha256": "6ebaaa0c8e20c1f1841473085a2d28340d27fea9c1054585549b607dc769480d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_endian.h",
+          "sha256": "bef2bb6653add2f82a4d5ac8caf896ce8c50cfbd12f81bdf952e19fe4e97e571",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_cpu.h",
+          "sha256": "0142790aa960bad791dfe4742233ede6bca55adbef71c096b6dd06a6365b7b15",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/utils.h",
+          "sha256": "c0c3689921f70df8f4abbf0fae32d5b45b4df853e8ed4278a3489f0943bee84b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/_neighborhood_iterator_imp.h",
+          "sha256": "b3e1f0fe5e564702ad62fb22220845d1b83e980fc28169f314539854527eab89",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/dtype_api.h",
+          "sha256": "1a7dfb47339b99c4ec2fa614618f5a1b6d82b7c17eaf865a0b9dcd3c5a9a22ca",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/__multiarray_api.h",
+          "sha256": "6a47405dd350bc7c4f14f6dd7a86e1a06cf22d492855dc332838f375bb64e734",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/_public_dtype_api_table.h",
+          "sha256": "9fafca6fdf12cafb11fd7eecb62340e95b86a7f7395b57b87cc55c25d3b4c22b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_2_compat.h",
+          "sha256": "c1d8c1efff80b56de8a7aed76e3dc4547e9aa5217b7111ba877739841cfe60cb",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/arrayscalars.h",
+          "sha256": "2e5cab6486bfe6d775d417ea7cc0afd6161b886ebfff3c711afd4c463f2e215a",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/ufuncobject.h",
+          "sha256": "af65cce97c882ca5cbaa0987155bbc8d7aaf3a9fd9bfcb4b7d2f0e9a7e636e78",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_math.h",
+          "sha256": "69e485b3ad106d63f2d6020fc870cfad813189f9b999b0c07233ff98b93f3c5d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/build-env/lib/python3.13/site-packages/numpy/_core/include/numpy/__ufunc_api.h",
+          "sha256": "b5ac99b8309ebaa9b782016f5b126ea00473e686f3e9269ab3d2fb25c28efde4",
+          "status": "retained-bytes"
+        }
+      ],
+      "retained_input_count": 18,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    },
+    {
+      "name": "generated build inputs",
+      "input_records": [
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/_cyutility.c",
+          "sha256": "0cc7915b64e7531714c0dbf5887dabcb38c82bc002cbc80e4ee0063b8c08c20d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/_isotonic.cpython-313-aarch64-linux-gnu.so.p/_isotonic.c",
+          "sha256": "dda8b21693fdc2eeb1c074ce7153d1785df33376baf40310a859d15bfa53573d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/__check_build/_check_build.cpython-313-aarch64-linux-gnu.so.p/_check_build.c",
+          "sha256": "6ae9e4a0b33bd8ebd45c736189411c284c3dd754b508fe99648ae6f6f286e498",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/_loss/_loss.cpython-313-aarch64-linux-gnu.so.p/_loss.c",
+          "sha256": "c254ca5af29d5127348e49a0e691ffb331e798cc284de5a6120b84dae5988b0c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/sparsefuncs_fast.cpython-313-aarch64-linux-gnu.so.p/sparsefuncs_fast.c",
+          "sha256": "543347964199806e51520ffae534d6d197c491c944e31fb38d2be1895e6be499",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_cython_blas.cpython-313-aarch64-linux-gnu.so.p/_cython_blas.c",
+          "sha256": "d1a51e12ae9db3e792fe6efe7eb7e7f98f95cea2986d1341c4a7a623bc01182a",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/arrayfuncs.cpython-313-aarch64-linux-gnu.so.p/arrayfuncs.c",
+          "sha256": "4093ad56bf82fb912edc4b720c713ab870f0af7b1f2118c6a63c8fea5023d674",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/murmurhash.cpython-313-aarch64-linux-gnu.so.p/murmurhash.c",
+          "sha256": "e31edee1e9e6b06bb3b373afc9bd55b9b49131b858d1aac874c50a1b2ef5395c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_fast_dict.cpython-313-aarch64-linux-gnu.so.p/_fast_dict.cpp",
+          "sha256": "51bae26356245e16e72f95114e5fecdee5002236467bcf204920c1241a934a15",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_openmp_helpers.cpython-313-aarch64-linux-gnu.so.p/_openmp_helpers.c",
+          "sha256": "1a5e4cb678874677b1fe3fbd4e49119c01173f30c23baeb7a68ca409efce2298",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_random.cpython-313-aarch64-linux-gnu.so.p/_random.c",
+          "sha256": "29292817af18acda26d2a84f62a82dd7830f31fcf7ab67ea5543a191829cd725",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_typedefs.cpython-313-aarch64-linux-gnu.so.p/_typedefs.c",
+          "sha256": "71e58e0401f65041ef0981858303d7e1023e0d236103e891786836ef1f1f31ff",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_heap.cpython-313-aarch64-linux-gnu.so.p/_heap.c",
+          "sha256": "03a8552ab618d7f2162a08d7d3c807716ca82ded661a452b07aabf7225e1a399",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_sorting.cpython-313-aarch64-linux-gnu.so.p/_sorting.c",
+          "sha256": "91157639808b52d073be68e2fc99db1fc02d01684f129184e91261f6f17f3306",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_vector_sentinel.cpython-313-aarch64-linux-gnu.so.p/_vector_sentinel.cpp",
+          "sha256": "60fb5917381eba47a886ea3f33e2141a708b59640ef8f33d9b2bb9620429f51d",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_isfinite.cpython-313-aarch64-linux-gnu.so.p/_isfinite.c",
+          "sha256": "49d621277b585e63cb5ea037dd95de9fac45bcd1c92854c49751704362135a69",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_seq_dataset.cpython-313-aarch64-linux-gnu.so.p/_seq_dataset.c",
+          "sha256": "27b0a11cb24e95f06a17b1fab7a91fad0048c2bbbbdd8e835f1dfd849b792717",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/utils/_weight_vector.cpython-313-aarch64-linux-gnu.so.p/_weight_vector.c",
+          "sha256": "a89fbbc64c344337f452869821645ea7f757314b7a489dec726284ee726f86c6",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_dist_metrics.cpython-313-aarch64-linux-gnu.so.p/_dist_metrics.c",
+          "sha256": "2fe1bbd7ca251a3ecd17bd943ecae35a81ab8344d9eedef0a8b26ba550e9917e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_fast.cpython-313-aarch64-linux-gnu.so.p/_pairwise_fast.c",
+          "sha256": "88df226d9bd430da71aa89c96bea8c12ba5b1a0f36e1c751cdbc79297b4f5a31",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.cpython-313-aarch64-linux-gnu.so.p/_datasets_pair.cpp",
+          "sha256": "983b4753b6a877495fbc4a6f1bac0c85eca2e4278eb51e62e2521bdb420ef61e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_base.cpython-313-aarch64-linux-gnu.so.p/_base.cpp",
+          "sha256": "0135e42b01f34b6cc56af70e16e18879fab7c88ea7d83ba0036aab68612ff118",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.cpython-313-aarch64-linux-gnu.so.p/_middle_term_computer.cpp",
+          "sha256": "8890ab54738fd5bb3f17c6e587cba7b62653b42760a7641c3ec1f25f0990308b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_argkmin.cpython-313-aarch64-linux-gnu.so.p/_argkmin.cpp",
+          "sha256": "b6ec7dd61603b9cc413c7b329a3cfb27f3bb4237d484b728e68ba17ab56d072a",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.cpython-313-aarch64-linux-gnu.so.p/_radius_neighbors.cpp",
+          "sha256": "76b16f986461470d80a59702c0f6b47aa3f75e4b059e76f12e50f7b6abe56145",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_argkmin_classmode.cpython-313-aarch64-linux-gnu.so.p/_argkmin_classmode.cpp",
+          "sha256": "7a269f263363e5f43c13c8ed27504fa3a155d9628dbdeaf15d042911f61054ba",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors_classmode.cpython-313-aarch64-linux-gnu.so.p/_radius_neighbors_classmode.cpp",
+          "sha256": "c7a7bacfec31013498517c61710f89628facbafd181cb6887986982333de7ea8",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/metrics/cluster/_expected_mutual_info_fast.cpython-313-aarch64-linux-gnu.so.p/_expected_mutual_info_fast.c",
+          "sha256": "673cb16d3556e5ad5eba64b65d50f2dda684082ea6e3e16db0c909c821b0edb0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_dbscan_inner.cpython-313-aarch64-linux-gnu.so.p/_dbscan_inner.cpp",
+          "sha256": "a157717b588d5053fc66372be06dbe3f89b18ad0049aca2289a564cb9a3ccbdf",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_hierarchical_fast.cpython-313-aarch64-linux-gnu.so.p/_hierarchical_fast.cpp",
+          "sha256": "2653ca5ae8c38e010e1c83cf34e1823450637395522a651fb1fd6607d3db31c3",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_k_means_common.cpython-313-aarch64-linux-gnu.so.p/_k_means_common.c",
+          "sha256": "d9e3cc89effd68dc090528b5fc9c7d740a08075caaec118903c9c7d971e194f6",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_k_means_lloyd.cpython-313-aarch64-linux-gnu.so.p/_k_means_lloyd.c",
+          "sha256": "05274123ec3fc653920eb79f958e4fa754215c9437c354f4d17b43504ee75318",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_k_means_elkan.cpython-313-aarch64-linux-gnu.so.p/_k_means_elkan.c",
+          "sha256": "cd4943e7cd26b764b8b4a19e125461eaccd3f0636e8586a27d7c95d5470bd990",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_k_means_minibatch.cpython-313-aarch64-linux-gnu.so.p/_k_means_minibatch.c",
+          "sha256": "f118b3f9d9f4340a05523aa2eeec37ada4f0cff65c77f3e49c206cae271fc06c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_hdbscan/_linkage.cpython-313-aarch64-linux-gnu.so.p/_linkage.c",
+          "sha256": "1ae58c0c152bec4d234116aab94e5e6434de966457d88e5c6a19cee628637ff8",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_hdbscan/_reachability.cpython-313-aarch64-linux-gnu.so.p/_reachability.c",
+          "sha256": "e746be76e7251ea7047986a33e63cf8985d5f68a363abf74b91bc5cb5cf39dfa",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/cluster/_hdbscan/_tree.cpython-313-aarch64-linux-gnu.so.p/_tree.c",
+          "sha256": "a311288b20916b40a787f0d10bfafb1da263728bf0cc1f4bd1c9d8a7c963f07b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/datasets/_svmlight_format_fast.cpython-313-aarch64-linux-gnu.so.p/_svmlight_format_fast.c",
+          "sha256": "1733eb68ea840abc19a3c92ee689d8927f4a84c6ac291e49e363cb79a0eb9fda",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/decomposition/_online_lda_fast.cpython-313-aarch64-linux-gnu.so.p/_online_lda_fast.c",
+          "sha256": "432ac003d50a8786d6cf3b9509dd621509585929d87867122bb508f68a3b232e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/decomposition/_cdnmf_fast.cpython-313-aarch64-linux-gnu.so.p/_cdnmf_fast.c",
+          "sha256": "3e1e4c6cd9c048a92d7aa9e7f287d86a6b519bf2cd2fe8e8ac0070e4a64594cb",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_gradient_boosting.cpython-313-aarch64-linux-gnu.so.p/_gradient_boosting.c",
+          "sha256": "f1326cd9d4866d3ff461fed308ecfb6273f6eb4a334b0e515189a09f5a4ef42c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/_gradient_boosting.cpython-313-aarch64-linux-gnu.so.p/_gradient_boosting.c",
+          "sha256": "0e027790c49fdc19c3360b6fc0b60a5c551d50df35bb98ab1937f925a8e1728c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/histogram.cpython-313-aarch64-linux-gnu.so.p/histogram.c",
+          "sha256": "f8a3d8cb6febb744e1a25e3a1f2d0cd059b6995e5b38e6e7028ba017bc1ba39e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/splitting.cpython-313-aarch64-linux-gnu.so.p/splitting.c",
+          "sha256": "e72958cefff4af732b11717052eb456b5087f7e882a7759ec8a3ed3b2d951d97",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/_binning.cpython-313-aarch64-linux-gnu.so.p/_binning.c",
+          "sha256": "e37b491d7d0908bc5756e170e5814b3183d979920b6ddf59b03473c7e2953116",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/_predictor.cpython-313-aarch64-linux-gnu.so.p/_predictor.c",
+          "sha256": "75e7c21c362cd2d33089f97c0def3033aad16bbdc6fa86042f4dcc1d08c0a2e0",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/_bitset.cpython-313-aarch64-linux-gnu.so.p/_bitset.c",
+          "sha256": "bfb6f5867bf07ed77bc85f5857b225be27fdf3a79c46d540ddc285613be4cd61",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/ensemble/_hist_gradient_boosting/common.cpython-313-aarch64-linux-gnu.so.p/common.c",
+          "sha256": "30110ae8f69950c923b7413c21c17da3642f9e98d9faf73dc8e1bc309b5b9b61",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/feature_extraction/_hashing_fast.cpython-313-aarch64-linux-gnu.so.p/_hashing_fast.cpp",
+          "sha256": "fe6e73c0ce1e9da8e5d8e55cc34b2951fd08cf48e65c07e491b571eb154df5ee",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/linear_model/_cd_fast.cpython-313-aarch64-linux-gnu.so.p/_cd_fast.c",
+          "sha256": "ef12d8dfad0c34b70fbbf752508b3af2b844e6db0c193008353b616fa94e129c",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/linear_model/_sgd_fast.cpython-313-aarch64-linux-gnu.so.p/_sgd_fast.c",
+          "sha256": "b5431393b5e6c1971d3a17e71bf059767d2e89652c720e4e66463cbc1c21330b",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/linear_model/_sag_fast.cpython-313-aarch64-linux-gnu.so.p/_sag_fast.c",
+          "sha256": "43d49a41a659cde9feb8eb1c8c40c22f2feb0e0b64c8526217c602e4b45c5108",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/manifold/_utils.cpython-313-aarch64-linux-gnu.so.p/_utils.c",
+          "sha256": "21a52760538513302ce600070fc353d5cd59220642094d44e43751a5c15197ab",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/manifold/_barnes_hut_tsne.cpython-313-aarch64-linux-gnu.so.p/_barnes_hut_tsne.c",
+          "sha256": "2ce93bbf79c2f5f9e47752cdf7b91f63a5dd8043e9028f3e0a16525e97ac1cf5",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/neighbors/_ball_tree.cpython-313-aarch64-linux-gnu.so.p/_ball_tree.c",
+          "sha256": "63ecba1430455cf5ab49a0e67efc2b7df9c69bffc2c0b55ab3d4b98d4abd0b97",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/neighbors/_kd_tree.cpython-313-aarch64-linux-gnu.so.p/_kd_tree.c",
+          "sha256": "cc5fc54d3047a93d91d295853fdfa7fbf35264a7d4c09c1a289000e2dd7bcde9",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/neighbors/_partition_nodes.cpython-313-aarch64-linux-gnu.so.p/_partition_nodes.cpp",
+          "sha256": "6cc3861a374831416f65e422dc8c97cc5b19ca3b633da2f0076c4d56bdcdc167",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/neighbors/_quad_tree.cpython-313-aarch64-linux-gnu.so.p/_quad_tree.c",
+          "sha256": "29dbd00adbfe66a90cffbdda2918e3a21b3955737d7efd346c6005c12a554ddc",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/preprocessing/_csr_polynomial_expansion.cpython-313-aarch64-linux-gnu.so.p/_csr_polynomial_expansion.c",
+          "sha256": "dc59b5d25e4376b5428a6619ef8b944cad62fba590086ff29912a9f442d65ac4",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/preprocessing/_target_encoder_fast.cpython-313-aarch64-linux-gnu.so.p/_target_encoder_fast.cpp",
+          "sha256": "2d2120385b35554a11e4319199559519c06929da6ec094b1bbaf7e47acb48746",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/svm/_newrand.cpython-313-aarch64-linux-gnu.so.p/_newrand.cpp",
+          "sha256": "f6f590c32e6c2b7c6f431066e3d431ddc7d671332aa056b323e64b85cfebad5e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/svm/_libsvm.cpython-313-aarch64-linux-gnu.so.p/_libsvm.c",
+          "sha256": "858d89aefda6004e0354ee8e7dd6b610bab7ea2dcb3efffd2b7b4044db21e2fc",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/svm/_libsvm_sparse.cpython-313-aarch64-linux-gnu.so.p/_libsvm_sparse.c",
+          "sha256": "1b9f8cfe3d453b8b6f1b27889370e47f9ee8d6c202c8b7455a3b769f61e6b83e",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/svm/_liblinear.cpython-313-aarch64-linux-gnu.so.p/_liblinear.c",
+          "sha256": "58159fc566c7a52a91fc012dd6338b286ef2a03bcfb64b7be87fb997d81260f9",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/tree/_tree.cpython-313-aarch64-linux-gnu.so.p/_tree.cpp",
+          "sha256": "f95403102d03e45928dd4547705c78858cabd0bfe82c79048e6a5d1a4b67cd9f",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/tree/_splitter.cpython-313-aarch64-linux-gnu.so.p/_splitter.c",
+          "sha256": "d7eae39dc3781ee4d9b6e70dcfe4dacccfbc685a80e42c9884f65b784da2f873",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/tree/_partitioner.cpython-313-aarch64-linux-gnu.so.p/_partitioner.c",
+          "sha256": "78a7ee27355e65d3d98512067e13fa1d4e70ef5d262649f5a3498b32a252f743",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/tree/_criterion.cpython-313-aarch64-linux-gnu.so.p/_criterion.c",
+          "sha256": "d1f9b93e3a3fa7afef96a89aec6eb4e9935e6af18198846d7ea96ea2d9153c61",
+          "status": "retained-bytes"
+        },
+        {
+          "historical_path": "/work/scikit-learn-build/sklearn/tree/_utils.cpython-313-aarch64-linux-gnu.so.p/_utils.c",
+          "sha256": "86bf6952f73e026f88692651e5a16beca52a67eed0a5f5817ffd906eb45570ec",
+          "status": "retained-bytes"
+        }
+      ],
+      "retained_input_count": 69,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    },
+    {
+      "name": "OpenBLAS headers",
+      "input_records": [],
+      "retained_input_count": 0,
+      "status": "retained-bytes; source-and-notice-reconciliation-pending"
+    }
+  ],
+  "unresolved": [
+    "Compiler-database entries include separately classified generated sources and native-object outputs; these are not counts of linked object files.",
+    "Final link membership and static archive member selection need separate review.",
+    "System/compiler/CPython headers outside the retained root lack byte recovery; local Docker endpoint is unavailable.",
+    "OpenBLAS nested LAPACK and statically incorporated compiler-runtime contributions need source/link closure.",
+    "Per-file embedded notices may add to the named review groups; this is not a complete licence classification.",
+    "macOS source/build input reconciliation remains separate; Linux build receipts cannot establish it."
+  ],
+  "candidate_executed": false,
+  "reviewer_disposition": "pending"
+}

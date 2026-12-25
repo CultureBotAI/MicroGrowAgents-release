@@ -1,0 +1,15 @@
+gap_id: gap:r2_missing_recommendation_outputs
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+description: 'RESOLVED 2026-07-25. outputs/round2_recommendations/ was absent from the working tree and
+  believed lost. It was recovered from git history (commit 4f161b3^, immediately before ''repo: untrack
+  outputs/ and data/''), which also revealed a THIRD document that STATUS.md never cited: v16_revised_recommendation.md
+  (2026-05-19), the authoritative Option-B factor set that the deployed v16 design actually follows.'
+consequence: 'None remaining for the artifacts. Two documentation inconsistencies are tracked separately
+  in gap:r2_status_doc_stale, not here: STATUS.md still describes the superseded 13-well anchor base,
+  and this manifest previously cited 22 wells for the revised allocation. 22 belongs to the UNCHOSEN Option
+  C; the deployed Option B is 19 wells (13-well base plus MPOB_041/_045/_068 at 2 reps each). Corrected
+  2026-07-27.'
+remediation: Done. All four documents are pinned by checksum in this manifest.

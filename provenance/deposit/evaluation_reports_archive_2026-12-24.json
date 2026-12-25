@@ -1,0 +1,239 @@
+{
+  "account": {
+    "cohort": "agentic-prereg-codex-units-v1.1",
+    "path": "provenance/agentic_program_units_v1_1_execution_account.json",
+    "sha256": "cc4c5bd1629ec5cabeff1511268684923217eb981b6250123701a6e8f365d096",
+    "size_bytes": 55251
+  },
+  "archive": {
+    "repository_path": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+    "sha256": "6008591d323cc9b484a0f99d5f9ecaf7a70482c484241feb6f50b1466398f7f8",
+    "size_bytes": 4097919
+  },
+  "checks": "Each folder's MANIFEST.json and the audit receipt were read at the hash the account gives, and each other file of a folder at the hash and size its MANIFEST.json lists. A folder that held a file its MANIFEST.json does not list was refused. The preservation receipt was read at the hash the account gives and masked with the public tree's own function; the copy holds no home path with a user name and reads as JSON. The archive is stored uncompressed, so a scan of its bytes reads every text file in it.",
+  "decision": "The owner decided on 2026-12-23 (recorded on #2338) that the four report folders and the two receipts that the execution account of the Codex units cohort v1.1 indexes, and that neither release held, go into the deposit. The preservation receipt holds a home path and ships as a copy with the user name masked.",
+  "how_to_read": "The account indexes a folder by the SHA-256 of its MANIFEST.json, which lists the folder's other files with their sizes and hashes, and a receipt by its own SHA-256. Each member is in the archive under the path the account gives it. The masked copy is the one member the account does not pin: the account pins its original, which is not released.",
+  "issue": "#2338",
+  "items": [
+    {
+      "files": [
+        "outputs/913-ladder-descriptives-20260915T0546Z/MANIFEST.json",
+        "outputs/913-ladder-descriptives-20260915T0546Z/descriptives.json",
+        "outputs/913-ladder-descriptives-20260915T0546Z/metric_summaries.tsv"
+      ],
+      "indexed_as": "reports.descriptives",
+      "kind": "folder",
+      "manifest_sha256": "51c9e0b48e67a7af8c352e7d245998faa693923a17576527da3258100e9cfb0f",
+      "path": "outputs/913-ladder-descriptives-20260915T0546Z"
+    },
+    {
+      "files": [
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/MANIFEST.json",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/deterministic.json",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/fault_runs.json",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/ladder_runs.json",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/ladder_table.tsv",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/summary.json",
+        "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/trace_audit.json"
+      ],
+      "indexed_as": "reports.report",
+      "kind": "folder",
+      "manifest_sha256": "50611b6344e5fea023442d95306805732ab77d1b3c61c6ec7952f392107f158b",
+      "path": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z"
+    },
+    {
+      "files": [
+        "outputs/913-unit-compatibility-20260915T054308Z/MANIFEST.json",
+        "outputs/913-unit-compatibility-20260915T054308Z/summary.json",
+        "outputs/913-unit-compatibility-20260915T054308Z/unit_compatibility.json"
+      ],
+      "indexed_as": "reports.unit_diagnostic",
+      "kind": "folder",
+      "manifest_sha256": "1d435e6781e3da70ec42539d056c16ebdbeab65fe106bce229531945f525b1e9",
+      "path": "outputs/913-unit-compatibility-20260915T054308Z"
+    },
+    {
+      "files": [
+        "outputs/913-ladder-plots-20260915T0546Z/MANIFEST.json",
+        "outputs/913-ladder-plots-20260915T0546Z/factor_selection_f1.pdf",
+        "outputs/913-ladder-plots-20260915T0546Z/factor_selection_f1.png",
+        "outputs/913-ladder-plots-20260915T0546Z/plot-data.json",
+        "outputs/913-ladder-plots-20260915T0546Z/rule_components.pdf",
+        "outputs/913-ladder-plots-20260915T0546Z/rule_components.png"
+      ],
+      "indexed_as": "reports.visualizations",
+      "kind": "folder",
+      "manifest_sha256": "cb56f0ad8f50f35a926639f872224bf94cc1f01cb170662a9f823d8a61a18eba",
+      "path": "outputs/913-ladder-plots-20260915T0546Z"
+    },
+    {
+      "indexed_as": "audit_receipt",
+      "kind": "file",
+      "path": "outputs/913-completed-ladder-audit-20260915T054308Z.json",
+      "sha256": "ad94223f3a91b5a83afb5bd1667f3a2e68f54485581786507d7c6391e0d3521a",
+      "size_bytes": 8207
+    },
+    {
+      "copy": {
+        "name": "outputs/913-completed-ladder-preservation-20260915T0546Z.masked.json",
+        "sha256": "f86c12be5c26c201045afff5bc7084855f473fd4517631aba18a7a2c539f9217",
+        "size_bytes": 3356915
+      },
+      "home_paths_masked": 1,
+      "indexed_as": "preservation_receipt",
+      "kind": "masked_copy",
+      "original": {
+        "path": "outputs/913-completed-ladder-preservation-20260915T0546Z.json",
+        "sha256": "2b9f4ad020d62b7ac9f0cde7bfbcb5d6c89cd46d710639a42b25b281e6a19997"
+      },
+      "what_changed": "the user name in each home path, replaced in the file's bytes; nothing else"
+    }
+  ],
+  "made_by": "scripts/adhoc/archive_evaluation_reports_20261224.py",
+  "made_on": "2026-12-24",
+  "members": [
+    {
+      "name": "README.txt",
+      "sha256": "12a466476d20e561f38a8681f09ca7080bc1fe9019c0fb3a1f4d40589da7d47d",
+      "size_bytes": 2717
+    },
+    {
+      "name": "outputs/913-completed-ladder-audit-20260915T054308Z.json",
+      "pinned_by": "audit_receipt in provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "ad94223f3a91b5a83afb5bd1667f3a2e68f54485581786507d7c6391e0d3521a",
+      "size_bytes": 8207
+    },
+    {
+      "name": "outputs/913-completed-ladder-preservation-20260915T0546Z.masked.json",
+      "sha256": "f86c12be5c26c201045afff5bc7084855f473fd4517631aba18a7a2c539f9217",
+      "size_bytes": 3356915
+    },
+    {
+      "name": "outputs/913-ladder-descriptives-20260915T0546Z/MANIFEST.json",
+      "pinned_by": "reports.descriptives in provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "51c9e0b48e67a7af8c352e7d245998faa693923a17576527da3258100e9cfb0f",
+      "size_bytes": 628
+    },
+    {
+      "name": "outputs/913-ladder-descriptives-20260915T0546Z/descriptives.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "9a74371c228112abf868fae4d1ecc5e45b8156e6756749408e317fca7009a931",
+      "size_bytes": 73653
+    },
+    {
+      "name": "outputs/913-ladder-descriptives-20260915T0546Z/metric_summaries.tsv",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "02d6e0b702ef0032c8a6f808b98b0df4487232f136dcdaa3f6653c93833c19fa",
+      "size_bytes": 9853
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/MANIFEST.json",
+      "pinned_by": "reports.visualizations in provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "cb56f0ad8f50f35a926639f872224bf94cc1f01cb170662a9f823d8a61a18eba",
+      "size_bytes": 1114
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/factor_selection_f1.pdf",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "353e24aa2e606b4bcbcb8089358a64fe1bd970d8a0541f0e58a2094c751fcc6a",
+      "size_bytes": 40745
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/factor_selection_f1.png",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "534a1c6b8c4c4d74decc7416fe4115819be719d46310c6849d715a7f23299bd5",
+      "size_bytes": 152676
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/plot-data.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "8a7a786e2a75247e72d5945721050e950263e2c9a1379fc248d1699af9e099d5",
+      "size_bytes": 15609
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/rule_components.pdf",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "4bc750581e96eb06b0281ac4d885a15807f4377800805dc5df2716dee6b299da",
+      "size_bytes": 31792
+    },
+    {
+      "name": "outputs/913-ladder-plots-20260915T0546Z/rule_components.png",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "53a470eb08fc20a8f3990c7e816dcea644b6d0770212cfcfa2f1537706a104ee",
+      "size_bytes": 91998
+    },
+    {
+      "name": "outputs/913-unit-compatibility-20260915T054308Z/MANIFEST.json",
+      "pinned_by": "reports.unit_diagnostic in provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "1d435e6781e3da70ec42539d056c16ebdbeab65fe106bce229531945f525b1e9",
+      "size_bytes": 627
+    },
+    {
+      "name": "outputs/913-unit-compatibility-20260915T054308Z/summary.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "a0de7d2231db3f4b6676e5e26a1de527c4df68ee0c9045e69178f5faf10e603f",
+      "size_bytes": 1680
+    },
+    {
+      "name": "outputs/913-unit-compatibility-20260915T054308Z/unit_compatibility.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "0b35931eb0529e917ff9acaf0c0a232b9b391fb2b0c9b91dbc1da16d5016f26c",
+      "size_bytes": 100653
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/MANIFEST.json",
+      "pinned_by": "reports.report in provenance/agentic_program_units_v1_1_execution_account.json",
+      "sha256": "50611b6344e5fea023442d95306805732ab77d1b3c61c6ec7952f392107f158b",
+      "size_bytes": 1244
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/deterministic.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "79ed863b90032e0e0fa2fe49a193c5b3321bc024be4cb9349772e3f9628346f9",
+      "size_bytes": 32717
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/fault_runs.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size_bytes": 3
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/ladder_runs.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "20f8d726300037aff5e0db5b66ed79c9dd1700435f9e501ee0ba2601ae313460",
+      "size_bytes": 128244
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/ladder_table.tsv",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "feda2ad74d63b0408398e4296b731a4cbb466cf155c6932c7aef99ed9c20828e",
+      "size_bytes": 538
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/summary.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "b0bec7bb0850caf0183c27c999ade3e0225e3439214c576cd1d848dd0b27cb04",
+      "size_bytes": 10948
+    },
+    {
+      "name": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z/trace_audit.json",
+      "pinned_by": "the MANIFEST.json of its folder",
+      "sha256": "da3f606a79fbf0a4196f1b6befc636648f096f2ec2b4257ce140a7d4862e8d4f",
+      "size_bytes": 30456
+    }
+  ],
+  "not_in_the_archive": [
+    "the preservation receipt as the account indexes it, which holds a home path with a user name",
+    "the trial records of the cohort and the files the two receipts list"
+  ],
+  "record": "evaluation_reports_archive",
+  "schema_version": 1,
+  "status": "A local file, and a member of the deposit candidates from the one of 2026-12-24 on. Nothing has been uploaded.",
+  "totals": {
+    "files_the_account_indexes": 21,
+    "items": 6,
+    "member_bytes": 4093017,
+    "members": 22
+  }
+}

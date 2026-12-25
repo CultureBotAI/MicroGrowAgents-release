@@ -1,0 +1,256 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "microgrowagents"
+description = "Agent-based system for microbial growth predictions"
+authors = [
+  {name = "marcin p. joachimiak", email = "4625870+realmarcin@users.noreply.github.com"},
+]
+license = "LicenseRef-LBNL-NonCommercial-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dynamic = ["version"]
+
+dependencies = [
+  "click >= 8.0.0",
+  "linkml-runtime >=1.9.4",
+  "duckdb >= 0.9.0",
+  "pandas >= 2.0.0",
+  "requests >= 2.31.0",
+  "urllib3>=2.8.0,<3", # Proxy TLS policy and bounded streaming fixes (#1154)
+  "requests-cache >= 1.3.2", # < 1.3.2 cannot serialize responses under requests >= 2.34 (#701, #955)
+  "pyyaml >= 6.0",
+  "numpy >= 1.24.0",
+  "tqdm>=4.65.0",
+  "tomli>=2.0; python_version < '3.11'",
+  "url-normalize>=3.0.0", # requests-cache: avoid the removed IDNA transitional mode (#817)
+  "certifi>=2025.11.12",
+  "thefuzz>=0.22.1,<0.23", # MIT; fuzzywuzzy-compatible scoring over rapidfuzz; parity verified on 0.22.1 (#1501)
+]
+
+[project.optional-dependencies]
+# Numerical modelling, optimization, sensitivity analysis, and plotting.
+analysis = [
+  "scipy >= 1.10.0",
+  "numba >= 0.58.0", # JIT compilation for MaxPro optimization performance
+  "matplotlib >= 3.5.0",
+  "seaborn >= 0.12.0",
+  "scikit-learn>=1.3.0",
+  "scikit-optimize>=0.9.0",
+  "salib>=1.4.0",
+  "statsmodels>=0.14.0",
+  "pymoo>=0.6.0",
+]
+kg = [
+  "grape >= 0.1.0", # GRAPE: Graph Representation leArning (Rust-backed, optimized for large biological networks)
+]
+metabolic = [
+  "gemsembler >= 0.8.1, < 0.9.0", # CRITICAL: Avoid 0.9.0 breaking changes
+  "cobra >= 0.32.1, < 0.33", # #981: removes the unsafe diskcache dependency
+  "python-libsbml >= 5.20.0", # SBML format support
+]
+grodon = [
+  "rpy2 >= 3.5.0", # R interface for gRodon2
+]
+documents = [
+  "beautifulsoup4 >= 4.12.0",
+  "lxml >= 4.9.0",
+  "markitdown>=0.1.4",
+  "pypdf>=6.16.1", # < 6.16.1 has three DoS advisories (#960)
+  "python-pptx>=1.0.2",
+]
+gdoc = [
+  "google-api-python-client>=2.198.0",
+  "google-auth>=2.56.2",
+  "google-auth-oauthlib>=1.4.0",
+  "oauthlib>=4.0.0",
+]
+download = [
+  "kghub-downloader >= 0.3.0",
+]
+# Convenience extra for contributors and the complete analysis environment.
+full = [
+  "scipy >= 1.10.0",
+  "numba >= 0.58.0",
+  "matplotlib >= 3.5.0",
+  "seaborn >= 0.12.0",
+  "scikit-learn>=1.3.0",
+  "scikit-optimize>=0.9.0",
+  "salib>=1.4.0",
+  "statsmodels>=0.14.0",
+  "pymoo>=0.6.0",
+  "grape >= 0.1.0",
+  "gemsembler >= 0.8.1, < 0.9.0",
+  "cobra >= 0.32.1, < 0.33",
+  "python-libsbml >= 5.20.0",
+  "rpy2 >= 3.5.0",
+  "beautifulsoup4 >= 4.12.0",
+  "lxml >= 4.9.0",
+  "markitdown>=0.1.4",
+  "pypdf>=6.16.1", # < 6.16.1 has three DoS advisories (#960)
+  "python-pptx>=1.0.2",
+  "google-api-python-client>=2.198.0",
+  "google-auth>=2.56.2",
+  "google-auth-oauthlib>=1.4.0",
+  "oauthlib>=4.0.0",
+  "kghub-downloader >= 0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/CultureBotAI/MicroGrowAgents"
+Repository = "https://github.com/CultureBotAI/MicroGrowAgents"
+Documentation = "https://CultureBotAI.github.io/MicroGrowAgents"
+Issues = "https://github.com/CultureBotAI/MicroGrowAgents/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=9.0.0",
+    "pytest-cov>=7.0.0",
+]
+docs = [
+    "mkdocs-material>=9.7.7", # < 9.7.7 has a search-suggestion DOM XSS (#960)
+    "mkdocs-mermaid2-plugin>=1.1.1",
+    "mknotebooks>=0.8.0",
+]
+dev = [
+    {include-group = "test"},
+    {include-group = "docs"},
+    "mypy>=1.17.1",
+    "ruff>=0.4.8",
+    "jupyter>=1.0.0",
+    "linkml>=1.9.3",
+    "types-pyyaml>=6.0.12.20260518",
+    "types-requests>=2.33.0.20260518",
+]
+
+[project.scripts]
+MicroGrowAgents = "microgrowagents.cli:main"
+microgrowagents = "microgrowagents.cli:main"
+
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+  "/src/microgrowagents",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/microgrowagents"]
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+# Ref.: https://github.com/ninoseki/uv-dynamic-versioning/
+[tool.uv]
+# Security floors for packages MGA only gets transitively (#960). A relock that starts
+# from an older uv.lock keeps any version that still satisfies the dependency ranges, so
+# the fix must be a constraint, not just a locked version.
+constraint-dependencies = [
+    "anyio>=4.14.2",
+    # Docs/dev transitive packages: keep security floors across relocks (#1153).
+    "gitpython>=3.1.62",
+    "tornado>=6.5.9",
+    "jupyterlab>=4.6.4",
+    "notebook>=7.6.3",
+]
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+fallback-version = "0.0.0"
+
+# Ref.: https://docs.pytest.org/en/stable/reference/reference.html#configuration-options
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+doctest_optionflags = "NORMALIZE_WHITESPACE ELLIPSIS"
+# The default suite excludes tests that require an LLM or deliberately exercise
+# production-scale inputs. Strict config/markers catch misspelled options and
+# markers instead of silently shrinking the suite.
+# -p pytester: enables the `pytester` fixture, which runs a throwaway pytest session
+# in-process. tests/test_matplotlib_isolation.py uses it to prove the conftest isolation
+# fixture works WITHOUT depending on intra-file test order (#758). pytester is a bundled
+# pytest plugin; enabling it costs nothing when unused.
+addopts = '-m "not llm and not slow" --strict-config --strict-markers -p pytester'
+markers = [
+  "llm: requires a live language-model service",
+  "integration: crosses component or external-system boundaries",
+  "slow: production-scale variant of a property covered by a fast test",
+]
+# Zero-warning budget. New warnings fail the suite. These exact exceptions are
+# emitted while importing third-party native wrappers or by an upstream seaborn
+# call; numerical convergence warnings are handled only in the test modules that
+# intentionally fit tiny synthetic datasets.
+filterwarnings = [
+  "error",
+  "ignore:builtin type SwigPyPacked has no __module__ attribute:DeprecationWarning",
+  "ignore:builtin type SwigPyObject has no __module__ attribute:DeprecationWarning",
+  "ignore:builtin type swigvarlink has no __module__ attribute:DeprecationWarning",
+  "ignore:Attribute s is deprecated and will be removed in Python 3.14; use value instead:DeprecationWarning",
+  'ignore:the load_module\(\) method is deprecated and slated for removal in Python 3.15; use exec_module\(\) instead:DeprecationWarning',
+  'ignore:vert.*will be deprecated in a future version.*:PendingDeprecationWarning:seaborn\.categorical',
+  'ignore:faiss-cpu not available.*:ImportWarning:microgrowagents\.utils\.embedding_index',
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [
+  # Generated datamodels (LinkML output) — not hand-maintained.
+  "src/microgrowagents/datamodel/microgrowagents.py",
+  "src/microgrowagents/datamodel/microgrowagents_pydantic.py",
+  # One-off exploratory notebooks exported to .py.
+  "docs/notebooks",
+  # VENDORED code (#180). scripts/benchmark/run_dry_benchmark.py generates manuscript
+  # Table S2 and was vendored from repo-research-writer, where it lived in a gitignored
+  # directory and so was committed nowhere. Its value is FIDELITY to the artifact that
+  # produced the published numbers, which is worth more than conformance to our lint —
+  # it already carries two documented edits and a third, undocumented one (an unused
+  # `json` import) would weaken the byte-comparison against the original.
+  "scripts/benchmark",
+]
+
+[tool.ruff.lint]
+# Default rule set is Pyflakes (F) + a subset of pycodestyle (E). Keep it.
+[tool.ruff.lint.per-file-ignores]
+# Research/CLI scripts set up sys.path before importing project modules.
+"scripts/**" = ["E402"]
+# The DuckDB loader builds pandas DataFrames whose *variable names* are then
+# referenced inside SQL strings via DuckDB replacement scans (e.g.
+# `media_df = pd.DataFrame(...)` then `... FROM media_df`). Ruff can't see the
+# use inside the SQL literal and flags every one as F841; removing them would
+# break the loader. The whole module uses this idiom, so ignore F841 here.
+"src/microgrowagents/database/loader.py" = ["F841"]
+
+# Ref.: https://github.com/codespell-project/codespell
+[tool.codespell]
+skip = [
+  "LICENSE",
+  "pyproject.toml",
+  "uv.lock",
+  "project/*",
+  "src/microgrowagents/datamodel/microgrowagents_pydantic.py",
+  "src/microgrowagents/datamodel/microgrowagents.py",
+]
+
+# Reminder: words have to be lowercased for the ignore-words-list
+ignore-words-list = "linke"
+quiet-level = 3
+
+# Ref.: https://github.com/crate-ci/typos (spell checker)
+[tool.typos.default.extend-words]
+linke = "linke"
+[tool.typos.files]
+extend-exclude = [
+  "LICENSE",
+  "uv.lock",
+  "pyproject.toml",
+  "project/*",
+  "src/microgrowagents/datamodel/microgrowagents_pydantic.py",
+  "src/microgrowagents/datamodel/microgrowagents.py",
+]

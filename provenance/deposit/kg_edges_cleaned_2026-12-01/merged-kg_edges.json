@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "issue": "#1842",
+  "decision": "The owner decided on 2026-12-01 (recorded on #1842) that the next dated candidate carries cleaned copies of the two KG edge files and records the identity of each original and each copy.",
+  "generator": "scripts/adhoc/clean_kg_edge_carriage_returns_1842.py",
+  "rule": "Lines split on LF only; a carriage return is removed only inside a line, directly before a TAB; exactly one in the header, at most one in a data row, and the count of data rows with one equals the count #1842 gives; every other byte is unchanged.",
+  "source": {
+    "path": "data/raw/kg_microbe_core/merged-kg_edges.tsv",
+    "sha256": "d13812a436bd0b1c51cfe20c97076912a131f72b2b8e8ca3bb2db15095ab9ebb",
+    "size_bytes": 1034256091
+  },
+  "copy": {
+    "path": "data/cleaned/kg_microbe_core/merged-kg_edges.cleaned.tsv",
+    "sha256": "9ca9f7317059797feec54cd120d0739502d5915983550c1d0b2c4e6ad671d2f4",
+    "size_bytes": 1034065585
+  },
+  "counts": {
+    "lines": 6134515,
+    "header_carriage_returns": 1,
+    "data_rows_with_a_carriage_return": 190505,
+    "carriage_returns_removed": 190506
+  }
+}

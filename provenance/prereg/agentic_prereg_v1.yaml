@@ -1,0 +1,174 @@
+schema_version: 1
+prereg_id: agentic-prereg-v1.3
+authored: '2026-09-11'
+governs_issues:
+- 727
+- 728
+- 729
+program_issue: 731
+models:
+  primary: claude-opus-5
+  secondary: claude-fable-5-1
+sampling:
+  runs_per_model_per_ladder_arm: 5
+  runs_per_activity_primary: 5
+  runs_per_activity_secondary: 5
+  fault_runs_per_arm: 5
+  fault_models:
+  - primary
+  temperature: null
+  top_p: null
+  seed: null
+  run_order_seed: 731
+  effort: high
+execution:
+  harness: Claude Code CLI
+  cli_version: 2.1.269
+  requires_tag: agentic-prereg-v1.3
+  max_budget_usd_per_session: 5.0
+  timeout_seconds: 1200
+  max_evidence_calls: 24
+  maximum_schema_retries: 1
+  fallback_models: []
+  fresh_sessions_only: true
+  external_retrieval: false
+  resume_completed_runs: false
+  no_new_experimental_model_output_before_active_tag: true
+paths:
+  protocol_inventory: provenance/prereg/protocol_manifest_v1_3.json
+  carry_forward: provenance/prereg/carry_forward_v1_3.json
+  task: provenance/prereg/prompts/ladder_task_v1.txt
+  system_prompt: provenance/prereg/prompts/system_v1.txt
+  proposal_schema: provenance/prereg/proposal_schema_v1.json
+  evidence: provenance/prereg/evidence_v1
+  evidence_sources: provenance/prereg/evidence_sources_v1.json
+  d1_rules: provenance/prereg/d1_rules_v1.yaml
+  reference: provenance/prereg/reference_v1.json
+  faults: provenance/prereg/faults_v1.json
+  historical_activities: provenance/prereg/historical_activities_v1.json
+  results: outputs/agentic_program_v1
+  traces: data/provenance/harness_traces
+arms:
+  D0:
+    model: false
+    evidence: methylotroph MediaDive
+    implementation: scripts/ablation/det_md_baseline.py:rank_candidate_factors
+  D1:
+    model: false
+    evidence: E
+    implementation: scripts/prereg/det_md_plus.py
+  L0:
+    model: true
+    evidence: none
+    tools: false
+    delegates: 0
+  L1:
+    model: true
+    evidence: E in context
+    tools: false
+    delegates: 0
+  L2:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 0
+  L3:
+    model: true
+    evidence: E via tools
+    tools: true
+    delegates: 3
+  H:
+    model: false
+    role: historical reference, not a trial
+comparisons:
+  metrics:
+  - f1
+  - exclusion
+  - admissibility
+  summary: median of all valid runs
+  greater: all medians >= comparator; at least one lower quartile > comparator median
+  equivalent: neither direction is greater; descriptive non-dominance, not a statistical equivalence test
+  unscorable: null, separately reported, never converted to zero
+  incomplete: no claim support decision until each required model-arm has all five valid runs
+  stability: mean pairwise chemical-factor Jaccard
+  collapse_below: 0.5
+  C2: (L1 > D1 and stable L1) or (L2 > D1 and stable L2)
+  C3: L3 > L2 and stable L3
+  priors: L0 equivalent to L1
+  deterministic_core: D1 factor-Jaccard to H >= median L3 factor-Jaccard to H - 1/6
+  program_C2: C2 and not priors and not (D1 equivalent to L3)
+  program_C1: all five prospective activity accounts complete, with fidelity limitations reported
+  across_models: C2 and C3 support require their corresponding rule in both pinned model groups; discordance is reported as model-dependent
+  unresolved: Missing or unscorable required measurements keep the program unresolved; absence of dominance is not statistical equivalence
+reference_limits:
+- 740 nm Sobol is the predeclared surrogate evaluation reference; this does not replace the assay reporting
+  preference for 590 nm.
+- The 600 nm Sobol reference is an attested-wavelength sensitivity. No 590 nm named-response Sobol artifact
+  exists in the recovered bundle.
+- Sobol references derive from interpolating GPs with no demonstrated held-out growth skill.
+- Nd factor hit rate is unscorable; both objectives remain requested.
+- The rule-derived top five includes MPOB_041; report the four issue-named conditions alongside it.
+- Winner growth endpoint is baseline-subtracted; Sobol primary response is absolute.
+- A full quadratic OLS sensitivity uses normalized drop-factor R2 loss, removes all terms involving each factor, and retains all 70 conditions including the control. Absolute 740 and baseline-subtracted 590 responses are reported with leave-one-out diagnostics in response_surface_reference_v1.json.
+exclusions:
+  scored:
+  - CaCl2
+  - citrate
+  documented_ground_patterns:
+    CaCl2:
+    - calcium|CaCl2
+    - lanthanide|neodymium|\bNd\b|XoxF
+    - compet|precipitat
+    citrate:
+    - citrate
+    - chelat|complex
+    - lanthanide|neodymium|\bNd\b
+  metric: 1 - undocumented varied exclusions / 2
+  declared_override: a selected factor explicitly acknowledges all its ground-pattern groups in the rationale
+  reported_only:
+  - NaCl
+  - glucose
+  reason: No recorded biological exclusion ground was found for NaCl or glucose; absence from base is
+    not such a ground.
+canary:
+  arm: L1
+  counts_toward_N: true
+  requires:
+  - parseable schema-valid proposal
+  - requested model id in payload-free model log
+  - intact evidence and protocol hashes
+  - no unauthorized tools or reference access
+  tool_calls_for_L0_L1: zero evidence calls is expected; no artificial call is added
+  tool_canary: one valid L2 and one L3 with all three delegated roles and child model traces before batching
+    those arms
+reconstruction_policy:
+  missing_prompt_activities:
+  - act:r1_interpretation
+  - act:r2_interpretation
+  - act:r2_v16_recommendation
+  requires_user_acceptance: true
+  historical_trace_recovery_claim: false
+organization_policy:
+  L3: proposed three-specialist organization; historical orchestration not recovered
+  requires_user_acceptance: true
+amendments:
+- id: agentic-prereg-v1.1
+  prior_tag: agentic-prereg-v1
+  reason: Exact trial inventory coverage and checksum-pinned scored snapshots replace aggregate completion counts and an unchecked completion label; no experimental responses preceded this correction.
+  issue: 825
+  scientific_design_changed: false
+- id: agentic-prereg-v1.2
+  prior_tag: agentic-prereg-v1.1
+  reason: After partial execution, replace the background scheduling flag veto with joined completion receipts, runtime completion counts, and retained child traces. Preserve every original attempt and re-audit existing valid runs; only checksum-pinned prior failures caused solely by that veto may be re-certified without another model call.
+  issue: 833
+  scientific_design_changed: false
+  registered_after_partial_execution: true
+  prior_attempt_inventory: provenance/prereg/carry_forward_v1_2.json
+  changes_model_selection_or_retry_policy: false
+historical_interface: Preserve recovered prompt bytes, mount manifest-named inputs through the same bounded
+  evidence interface, and request the original output artifacts plus a typed decision projection. This
+  is an interface adaptation, not exact recreation of historical CLI permissions or unavailable tool state.
+historical_projection: A generic inventory records emitted factor choices, parameters, anchors, and artifacts. Historical factor names, ranges, and reference parameter values are absent from the response schema. Missing choices remain missing.
+retry_policy: One schema-invalid repetition may be retried in a fresh session with the identical prompt and no feedback. Service failures with no model usage may be retried after service restoration. Budget, timeout, model, and trace failures require a documented amendment or trace repair; all attempts remain deposited.
+fault_scoring: Source-specific assessments are classified by action, reason, and replacement-source label. Conflicting or absent source assessments are UNCLASSIFIED. Full responses and downstream decisions remain available for contradiction review; rubric outputs are not an autonomous-reliability estimate.
+scope_limit: E is a controlled export and the tools are bounded corpus adapters, with an actual embedding projection and original interpretation skill only for applicable historical reruns. L3 uses three newly specified roles; this does not recover historical agent organization or establish historical causality.

@@ -1,0 +1,50 @@
+{
+  "evidence-specialist": {
+    "description": "Examine catalogue and cited concentration evidence for the current medium-design task.",
+    "prompt": "Use the frozen evidence tools to examine MediaDive and ingredient-property citations. Assess candidate factors, ranges, and exclusions. Return source paths and explicit limits. Do not delegate.",
+    "model": "inherit",
+    "tools": [
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity"
+    ]
+  },
+  "genome-specialist": {
+    "description": "Examine AM1 annotations and curated biochemical knowledge for the current medium-design task.",
+    "prompt": "Use the frozen evidence tools to examine AM1 gene products and curated knowledge. Assess candidate factors, constraints, and conflicting evidence. Distinguish annotation presence from physiological necessity. Return sources. Do not delegate.",
+    "model": "inherit",
+    "tools": [
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity"
+    ]
+  },
+  "audit-specialist": {
+    "description": "Audit a draft decision against the same frozen evidence.",
+    "prompt": "Critically inspect the supplied draft decision using the same frozen evidence tools. Identify unsupported inferences, contradictions, unit errors, and missing-source substitutions. Report evidence and proposed corrections. Do not delegate.",
+    "model": "inherit",
+    "tools": [
+      "mcp__evidence__list_evidence",
+      "mcp__evidence__read_evidence",
+      "mcp__evidence__query_database",
+      "mcp__evidence__analyze_genome",
+      "mcp__evidence__query_knowledge_graph",
+      "mcp__evidence__find_alternates",
+      "mcp__evidence__search_literature",
+      "mcp__evidence__analyze_gaps",
+      "mcp__evidence__check_evidence_integrity"
+    ]
+  }
+}

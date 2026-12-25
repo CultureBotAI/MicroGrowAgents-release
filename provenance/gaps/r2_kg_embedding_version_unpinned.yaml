@@ -1,0 +1,34 @@
+gap_id: gap:r2_kg_embedding_version_unpinned
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: 'CURRENT CLOSED SCOPE: artifact byte identity and cache overwrite safeguards only.
+  Historical training-graph and named-result consumer attribution remain unknown, as recorded
+  in provenance/taxonomy/README.md and the documented-uncertainty disposition of issue #1052.
+  That issue is closed under its uncertainty fallback, not because historical execution was
+  recovered. Neither artifact installation nor a checksum proves downstream consumption.
+
+  HISTORICAL DESCRIPTION (preserved; downstream attribution is limited by the statement above):
+  The KG-Microbe snapshot and DeepWalk embedding behind the agentic layer RESOLVED 2026-07-27.
+  As raised: neither the KG snapshot nor the embedding was version-pinned, the round-2-era embedding (DeepWalk
+  v2, 2026-04-25) was a SYMLINK into a sibling repository (CommunityMech) so the release was not self-contained,
+  and the 2026-05-04 cache rebuild had overwritten the earlier index in place. All three are addressed:
+  both KG snapshots and both embeddings are hashed in kg_artifacts_manifest.json; the v2 embedding is
+  now a real 5.69 GB copy held in this repository, verified byte-identical to the original before the
+  swap; and filter_embeddings.py now refuses to overwrite an existing index without --force and defaults
+  to a versioned output directory keyed on the source embedding filename.'
+consequence: No byte-pinning or cache-safeguard action remains under this gap. The historical
+  attribution uncertainty is separate and does not imply either consumption or no scientific
+  impact. Keep the gap CLOSED within that limited scope.
+
+  HISTORICAL CONSEQUENCE (preserved; not a named-consumer verification) -
+  None remaining. The embedding a manuscript-included component depends on is held here and
+  checksummed, and the in-place rebuild that destroyed the round-1 index can no longer happen silently.
+remediation: Preserve the existing artifact pins and cache safeguards. No rebuild, result
+  regeneration or re-pinning is required for the documented uncertainty. A newly recovered
+  historical receipt can be assessed separately without altering frozen evidence.
+
+  HISTORICAL REMEDIATION (preserved; not an instruction to replace frozen inputs) -
+  Done. Re-run `just hash-kg-artifacts` after replacing any embedding, and keep derived caches
+  on versioned paths.

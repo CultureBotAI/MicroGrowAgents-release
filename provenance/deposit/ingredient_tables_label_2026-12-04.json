@@ -1,0 +1,61 @@
+{
+  "candidate": "provenance/deposit/candidate_2026-12-04.json",
+  "decided_by": "owner",
+  "decided_on": "2026-12-04",
+  "issues": [
+    "#1411",
+    "#1917"
+  ],
+  "label": [
+    "The notes in these ingredient tables appear to have been drafted by an AI model. There is no record of who wrote them. This was judged from their style.",
+    "Many of the papers cited beside the notes do not support them. A later review of the roles table set aside 174 of its 403 cited statements. The review was itself AI-assisted, and no person has checked it independently.",
+    "The tables are kept as they were, because two of them are part of the evidence of the registered trials.",
+    "Their licence is not decided. It waits for a check by Berkeley Lab's Intellectual Property Office."
+  ],
+  "limits": "The candidate mga-deposit-2026-12-04 was made before this label, and its record is not changed. Its attribution line for the roles table says that the table names the source of each value it has one for; read it with the second statement above. For the original sheet, the candidate's terms and provenance/curated_inputs/NOTICE.md show nothing open; this label is later and applies: its licence is not decided. The label lists the identical copies of each table under provenance/. The JSON files of the ingredient corpus repeat the notes as well. The next candidate takes this label into its terms.",
+  "record": "ingredient_tables_label",
+  "review": {
+    "manifest": "provenance/corpus/ingredient_properties/2026-09-19.1/manifest.json",
+    "page": "docs/INGREDIENT_CORPUS.md",
+    "set_aside": 174,
+    "set_aside_by_reason": {
+      "exclude_conflict": 13,
+      "exclude_pending_primary_review": 28,
+      "exclude_unresolved": 16,
+      "exclude_unsupported": 117
+    },
+    "statements": 403
+  },
+  "schema_version": 1,
+  "scripts": [
+    "scripts/adhoc/review_ingredient_roles_sources_20261204.py",
+    "scripts/adhoc/count_copied_excerpts_20261204.py"
+  ],
+  "tables": [
+    {
+      "deposit_member": "data/raw/mp_medium_ingredient_properties_original.csv",
+      "name": "the original ingredient sheet",
+      "repository_copies": [],
+      "sha256": "2f04e9e8014c1e7891e1344b147f35612aa3b3183a4194c66a6a335b2b223b3c"
+    },
+    {
+      "deposit_member": "data/processed/mp_medium_ingredient_properties_with_roles.csv",
+      "name": "the ingredient-roles table",
+      "repository_copies": [
+        "provenance/corpus/ingredient_properties/2026-09-16.1/historical.csv",
+        "provenance/corpus/ingredient_properties/2026-09-17.1/historical.csv",
+        "provenance/corpus/ingredient_properties/2026-09-19.1/historical.csv",
+        "provenance/prereg/evidence_v1/mp_base_with_roles.csv"
+      ],
+      "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e"
+    },
+    {
+      "deposit_member": null,
+      "name": "the enriched ingredient table, which repeats the notes and adds evidence snippets (#1917)",
+      "repository_copies": [
+        "provenance/prereg/evidence_v1/ingredient_properties.csv"
+      ],
+      "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4"
+    }
+  ]
+}

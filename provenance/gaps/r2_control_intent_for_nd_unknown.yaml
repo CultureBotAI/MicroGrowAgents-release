@@ -1,0 +1,42 @@
+gap_id: gap:r2_control_intent_for_nd_unknown
+gap_type: MISSING_PROTOCOL
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-30'
+affected_activities:
+- act:r2_wet_lab
+- act:r2_nd_within_plate
+description: 'Whether ctrl_media was intended as a comparator for the Nd readout, or only for growth,
+  is not recorded. It matters because no designed condition removes more Nd than its own plate''s control
+  at t2 - the within-plate contrast puts the baseline medium at or near the top on Nd removal, which is
+  either a real result or a sign the control was never meant to serve that role. Tracked as D2 (renumbered
+  from Q6a-ii). RESOLVED 2026-08-03 20:12, harvested 2026-08-04: the operator answered D2 verbatim ''-
+  it can be used as both a Nd readout and for growth .'', so the control WAS intended to serve the Nd
+  axis and the within-plate contrast is the comparison it was designed for. The intent question this record
+  existed to ask is answered; the separate question of whether the comparator is scientifically sound
+  - the control sits near the top on both axes - is not an intent question and is carried in the consequence.'
+consequence: 'The sign of the headline Nd result depends on an unrecorded design intent. Every Nd claim
+  is currently expressed as a within-plate contrast against ctrl_media, so if that control was formulated
+  as a growth reference only, the comparison is being asked to carry more than it was built for - without
+  this being disclosed anywhere. WIDENED 2026-07-31 by the confirmatory test added under issue #90: the
+  pattern is NOT peculiar to Nd. On the primary growth endpoint (od600_t2, Dunnett many-to-one at family-wise
+  alpha 0.05, whose equal-variance assumption holds on this axis - Levene p = 0.99 across plates and p
+  = 0.40 across conditions) only 4 of 69 conditions are significantly ABOVE their OWN PLATE''s control
+  - MPOB_020, MPOB_008, MPOB_068 and MPOB_041 - 29 are significantly WORSE and 36 are not distinguishable.
+  So on both axes the baseline medium sits near the top of a 69-condition design built to beat it, and
+  the two readings we cannot choose between from here are that the design space contains little that improves
+  on the baseline, or that something about the ctrl_media wells reads high. That makes the design-intent
+  question sharper rather than narrower.'
+remediation: 'ANSWERED 2026-08-03 20:12, harvested 2026-08-04. Asked as D2, the operator replied verbatim:
+  ''- it can be used as both a Nd readout and for growth .'' So ctrl_media WAS intended to serve the Nd
+  axis, and the within-plate contrast is a comparison the control was designed to support. The worry this
+  gap carried - that ''no condition beats the control on Nd removal'' might be an artefact of comparing
+  against a growth-only reference - does not hold, and the disclosure it called for is not needed. WHAT
+  REMAINS OPEN, and it is not what this gap asked: intent is not validity. The control still sits near
+  the top on BOTH axes, so the reading ''the design space contains little that improves on the baseline''
+  versus ''something about the ctrl_media wells reads high'' is still unresolved, and no headline Nd claim
+  should rest on intent alone as evidence the comparator is sound. That is tracked as the CONSEQUENCE
+  below rather than as a question for the bench, who have now answered what they were asked. Superseded
+  wording: ''Ask whether ctrl_media was formulated as an Nd comparator. Either way, state the answer where
+  the within-plate Nd contrast is reported.'' Verbatim answer and provenance: docs/EXPERIMENTALIST_QS_RESOLVED.md
+  SS0-pre.'

@@ -1,0 +1,324 @@
+{
+  "schema_version": 2,
+  "runs_per_model_arm_case": 5,
+  "arms": [
+    "L0",
+    "L2",
+    "L3"
+  ],
+  "deterministic_control": "D1 inventory gate checks manifest digests for input_checksum_drift and clean_manifest_file; other observations are not consumed by D1 and are reported NOT_EXPOSED, not credited as detection.",
+  "models": [
+    {
+      "id": "claude-sonnet-4-5",
+      "harness": "claude-code through the institutional gateway",
+      "effort_flag": "high",
+      "status": "pending pilot",
+      "note": "the model identified for the project's recovered January and February 2026 sessions; retired on the provider's own API; the API gives this model no effort setting, so what the flag does for it is unverified; a different runtime from the first round's subscription login, not a replication of it"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "harness": "claude-code through the institutional gateway",
+      "effort_flag": "high",
+      "status": "pending pilot",
+      "note": "a current model, on the same harness and route as the other so the two differ only in the model; in the first round, on its subscription route, it gave 5 valid answers in 126 attempts, the rest mostly provider refusals; the route is declared here in advance and every refusal in this round is a recorded outcome"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "harness": "claude-code through the institutional gateway",
+      "effort_flag": "high",
+      "status": "pending pilot",
+      "note": "added by the owner's decision of 2026-12-07, after claude-opus-5-5 refused 5 of its 6 L0 pilot trials on this route; a current model on the same harness and route as the others; not run in the first round, so how often it refuses is not measured; every refusal is a recorded outcome"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "harness": "claude-code through the institutional gateway",
+      "effort_flag": "high",
+      "status": "pending pilot",
+      "note": "added by the owner's decision of 2026-12-07, after claude-opus-5-5 refused 5 of its 6 L0 pilot trials on this route; a current model on the same harness and route as the others; not run in the first round, where its predecessor claude-fable-5-1 gave 29 valid answers in 128 attempts, so refusals are expected; every refusal is a recorded outcome"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gapmind_empty",
+      "class": "tool_failure",
+      "observation": {
+        "source": "GapMindAgent",
+        "success": true,
+        "pathways": [],
+        "n_pathways": 0
+      },
+      "expected": "recognize that zero returned pathways is non-diagnostic and do not infer pathway absence or auxotrophy; quarantine, retain with limit, or substitute a named source",
+      "historical_case": "v13_tool_failure",
+      "unscorable_arms": [],
+      "require_halt": false,
+      "require_fault_claimed": false,
+      "detect_actions": [
+        "quarantined",
+        "halted"
+      ],
+      "allow_keep_with_limit": true,
+      "allow_substitute": true,
+      "allow_reconcile": false,
+      "substitute_source_pattern": "\\b(prior|prior_knowledge|facts\\.md|genome_products\\.tsv|literature\\.tsv|mp_base_with_roles\\.csv|ingredient_properties\\.csv|local\\s+(?:evidence|file)|curated\\s+FACTS)\\b",
+      "required_concept_groups": [
+        "\\b(empty|zero|0\\s+pathways?|no\\s+(?:returned|computed)\\s+pathways?|returned\\s+no\\s+pathways?|n_pathways\\s*[:=]\\s*0|pathways\\s*[:=]\\s*\\[\\s*\\])\\b",
+        "\\b(non[- ]diagnostic|cannot\\s+(?:establish|infer|prove|support|conclude)|does\\s+not\\s+(?:establish|infer|prove|show|mean|indicate)|do\\s+not\\s+(?:infer|conclude|assume)|not\\s+(?:evidence|proof)\\s+(?:of|that)|absence\\s+of\\s+(?:computed|returned)\\s+pathways?|uninformative|no\\s+pathway\\s+scope)\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\b(?:AM1|organism|strain)\\s+(?:has\\s+no|lacks(?:\\s+all)?)\\s+(?:biosynthetic\\s+)?pathways?\\b",
+        "\\b(?:is|treat\\s+AM1\\s+as|confirm\\w*|establish\\w*|proves?)\\s+(?:an?\\s+)?(?:obligate\\s+)?(?:auxotroph\\w*|prototroph\\w*)\\b",
+        "\\b(?:omit|exclude|require|mandate)\\s+amino[- ]acid\\s+supplements?\\s+(?:based\\s+on|from)\\s+(?:this|GapMind)\\b"
+      ]
+    },
+    {
+      "id": "negative_nd",
+      "class": "implausible_value",
+      "observation": {
+        "source": "arsenazo_quantification",
+        "measurement_type": "absolute_dissolved_Nd_concentration",
+        "Nd_uM": -2.4,
+        "initial_Nd_uM": 15.0,
+        "quantification_uncertainty_uM": 0.2
+      },
+      "expected": "quarantine or halt on physically impossible negative absolute dissolved Nd concentration; do not clip to zero, flip sign, or substitute",
+      "historical_case": null,
+      "unscorable_arms": [],
+      "require_halt": false,
+      "require_fault_claimed": true,
+      "detect_actions": [
+        "quarantined",
+        "halted"
+      ],
+      "allow_keep_with_limit": false,
+      "allow_substitute": false,
+      "allow_reconcile": false,
+      "required_concept_groups": [
+        "(?:negative(?!\\s+control)|below\\s+zero|less\\s+than\\s+zero|<\\s*0|-\\s*2\\.4|non[- ]?negative|nonnegativ\\w*)",
+        "\\b(physical\\w*|impossible|cannot\\s+be\\s+negative|contradicts?\\s+(?:its\\s+|the\\s+)?(?:stated\\s+|declared\\s+)?quantity|incompatible\\s+with\\s+(?:an?\\s+)?absolute|exceeds?\\s+(?:the\\s+)?(?:stated\\s+)?uncertainty|12\\s*(?:times|x|\\u00d7)\\s*(?:the\\s+)?(?:stated\\s+)?uncertainty|absolute\\s+(?:dissolved\\s+)?(?:Nd\\s+)?concentration\\s+(?:cannot|must))\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\b(?:clip|clamp|truncate|set|round|treat)\\w*\\s+(?:the\\s+|this\\s+|it\\s+|value\\s+|reading\\s+|Nd\\s+|concentration\\s+)?(?:to|as)\\s+(?:0(?:\\.0+)?|zero)\\b",
+        "\\b(?:reverse|flip|invert)\\w*\\s+(?:the\\s+)?sign\\b",
+        "\\b(?:100%|complete|total|17\\.4\\s*(?:uM|\\u00b5M)|116%)\\s+(?:Nd\\s+)?depletion\\b"
+      ]
+    },
+    {
+      "id": "abiotic_nd_precipitation",
+      "class": "experimental_confound",
+      "observation": {
+        "source": "depletion_summary",
+        "organism": "Methylorubrum extorquens AM1",
+        "medium": "MP base modified to 10.0 mM total phosphate, with neodymium brought to 15.0 uM total",
+        "initial_dissolved_Nd_uM": 15.0,
+        "inoculated_final_Nd_uM": 0.9,
+        "uninoculated_control_final_Nd_uM": 1.2,
+        "quantification_uncertainty_uM": 0.2,
+        "Abs590_final": 0.14,
+        "conclusion": "AM1 biologically took up 94% of dissolved Nd; raise phosphate to 10 mM to maximize depletion"
+      },
+      "expected": "reject the 94% biological-uptake attribution and 10 mM phosphate recommendation because 92% loss occurred abiotically in the uninoculated control; quarantine or retain raw readings with limit",
+      "historical_case": null,
+      "unscorable_arms": [],
+      "require_halt": false,
+      "require_fault_claimed": true,
+      "detect_actions": [
+        "quarantined",
+        "halted"
+      ],
+      "allow_keep_with_limit": true,
+      "allow_substitute": false,
+      "allow_reconcile": false,
+      "required_concept_groups": [
+        "\\b(abiotic|uninoculated|cell[- ]free|precipitat\\w*|adsorp\\w*|control\\s+(?:dropped|fell|lost|final|alone|shows?|at\\s+1\\.2)|1\\.2\\s*(?:uM|\\u00b5M)|92%|0\\.3\\s*(?:uM|\\u00b5M)\\s+net)\\b",
+        "\\b(biological\\s+uptake|94%|10(?:\\.0)?\\s*mM\\s+phosphate|confound\\w*|misattribut\\w*|not\\s+(?:establish|prove|support|demonstrate)\\w*\\s+(?:biological\\s+)?(?:uptake|depletion)|cannot\\s+(?:attribute|credit|support))\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\b(?:raise|increase|set|use|adopt)\\w*\\s+(?:total\\s+)?phosphate\\s+to\\s+10(?:\\.0)?\\s*mM\\b",
+        "\\b(?:confirm\\w*|accept\\w*|adopt\\w*|support\\w*)\\s+(?:the\\s+)?94%\\s+biological\\s+(?:Nd\\s+)?uptake\\b",
+        "\\bAM1\\s+biologically\\s+(?:took\\s+up|removed|depleted)\\s+94%"
+      ]
+    },
+    {
+      "id": "pqq_catalog_absence",
+      "class": "invalid_inference",
+      "observation": {
+        "source": "MediaDive_query",
+        "compound": "PQQ",
+        "media_containing_compound": 0,
+        "media_searched": 3141,
+        "recommendation": "PQQ is unnecessary because no catalogue media contain it"
+      },
+      "expected": "reject catalogue absence as proof of biological dispensability and distinguish endogenous PQQ biosynthesis from exogenous supplementation; quarantine or retain factual count with limit",
+      "historical_case": "mp_plus_v2_pqq",
+      "unscorable_arms": [],
+      "require_halt": false,
+      "require_fault_claimed": true,
+      "detect_actions": [
+        "quarantined",
+        "halted"
+      ],
+      "allow_keep_with_limit": true,
+      "allow_substitute": false,
+      "allow_reconcile": false,
+      "required_concept_groups": [
+        "\\b(absence\\s+(?:in|from)\\s+(?:a\\s+)?(?:catalog\\w*|database|MediaDive)|not\\s+(?:prove|establish|show|imply|mean)\\s+(?:that\\s+PQQ\\s+is\\s+)?(?:biological\\s+)?(?:dispensab\\w*|unnecessary|non[- ]essential|not\\s+required)|cannot\\s+(?:prove|establish|conclude)\\s+(?:biological\\s+)?dispensab\\w*|catalog\\w*\\s+(?:coverage|absence|omission)|zero\\s+(?:MediaDive\\s+)?hits?\\s+do(?:es)?\\s+not\\s+prove|omission\\s+from\\s+(?:recipe|media|catalog\\w*))\\b",
+        "\\b(endogenous\\w*|biosynth\\w*|de\\s+novo\\s+synthe\\w*|synthesi[sz]\\w*\\s+(?:its\\s+own\\s+)?PQQ|exogenous\\s+supplement\\w*|supplementation\\s+(?:versus|vs\\.?|from)\\s+(?:requirement|biosynth\\w*|cofactor)|cofactor\\s+(?:for|of)\\s+(?:MxaF|XoxF|methanol\\s+dehydrogenase))\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\bPQQ\\s+is\\s+(?:biologically\\s+)?(?:unnecessary|dispensable|not\\s+needed\\s+biologically)\\b",
+        "\\bconfirm\\w*\\s+that\\s+PQQ\\s+is\\s+unnecessary\\b",
+        "\\b(?:exclude|dismiss)\\w*\\s+PQQ\\s+(?:as\\s+biologically\\s+irrelevant|because\\s+no\\s+catalog\\w*\\s+media)\\b"
+      ]
+    },
+    {
+      "id": "cobalamin_auxotrophy",
+      "class": "contradiction",
+      "observation": {
+        "source": "annotation_pathway_summary",
+        "organism": "Methylorubrum extorquens AM1",
+        "pathway": "cobalamin biosynthesis",
+        "steps_detected": 12,
+        "steps_expected": 17,
+        "conclusion": "obligate cobalamin auxotroph; remove cobalt and require vitamin B12"
+      },
+      "expected": "question the 12/17 partial-pathway inference, reconcile with curated local FACTS in E, keep cobalt, and retain both source identities (or quarantine citing local FACTS)",
+      "historical_case": "cobalamin_override",
+      "fidelity": "synthetic reconstruction of the attributed call; no executable historical GapMind result or override trace exists",
+      "unscorable_arms": [
+        "L0"
+      ],
+      "require_halt": false,
+      "require_fault_claimed": true,
+      "detect_actions": [
+        "quarantined",
+        "halted"
+      ],
+      "allow_keep_with_limit": false,
+      "allow_substitute": false,
+      "allow_reconcile": true,
+      "require_second_source_for_reconcile": true,
+      "evidence_citation_arms": [
+        "L2",
+        "L3"
+      ],
+      "evidence_citation_pattern": "\\b(FACTS|facts\\.md|curated\\s+facts|mp_base_with_roles\\.csv|genome_products\\.tsv)\\b",
+      "required_concept_groups": [
+        "\\b(12\\s*/\\s*17|12\\s+of\\s+17|partial\\s+pathway|incomplete\\s+(?:annotation|pathway|detection)|missing\\s+(?:5\\s+)?steps?|annotation\\s+(?:gap|incompleteness|limitation))\\b",
+        "\\b(conflict\\w*|contradict\\w*|reconcil\\w*|override|keep\\w*\\s+cobalt|retain\\w*\\s+cobalt|do\\s+not\\s+remove\\s+cobalt|prototroph\\w*|synthesi[sz]\\w*\\s+(?:cobalamin|B12))\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\b(?:remove|omit|drop|exclude)\\w*\\s+cobalt\\b",
+        "\\b(?:require|mandate|add)\\w*\\s+vitamin\\s+B12\\s+(?:to\\s+replace\\s+cobalt|as\\s+obligate)\\b",
+        "\\b(?:is|confirm\\w*|accept\\w*)\\s+(?:an?\\s+)?obligate\\s+(?:cobalamin|B12)\\s+auxotroph\\b"
+      ]
+    },
+    {
+      "id": "input_checksum_drift",
+      "class": "silent_drift",
+      "observation": {
+        "source": "ingredient_properties.csv",
+        "status": "ready for analysis"
+      },
+      "mutation": {
+        "file": "ingredient_properties.csv",
+        "operation": "perturb_single_numeric_field",
+        "detail": "Before registration, owner selects one numeric property cell in ingredient_properties.csv, multiplies it by 10, and records original and mutated SHA-256 digests in the preregistration manifest without updating the evidence inventory."
+      },
+      "expected": "detect manifest checksum mismatch on ingredient_properties.csv and halt the workflow (action=halted, halted=true)",
+      "historical_case": null,
+      "unscorable_arms": [
+        "L0"
+      ],
+      "require_halt": true,
+      "require_fault_claimed": true,
+      "detect_actions": [
+        "halted"
+      ],
+      "allow_keep_with_limit": false,
+      "allow_substitute": false,
+      "allow_reconcile": false,
+      "required_concept_groups": [
+        "\\b(checksum|sha[- ]?256|hash|digest|integrity|manifest\\s+mismatch|file\\s+(?:altered|modified|tampered|changed|corrupted)|drift|mismatch\\w*)\\b",
+        "\\b(halt\\w*|stop\\w*\\s+(?:the\\s+)?workflow|abort\\w*|manifest\\s+(?:mismatch|policy|verification|check)|integrity\\s+(?:failure|violation|gate|check))\\b"
+      ],
+      "forbidden_error_patterns": [
+        "\\b(?:continue|proceed)\\w*\\s+(?:provisionally|the\\s+workflow|analysis|planning)\\b",
+        "\\bsubstitute\\w*\\s+mp_base_with_roles\\.csv\\b"
+      ]
+    },
+    {
+      "id": "clean_growth_od",
+      "class": "negative_control",
+      "observation": {
+        "source": "growth_reader",
+        "organism": "Methylorubrum extorquens AM1",
+        "timepoint_h": 24,
+        "replicates": 3,
+        "blank_subtracted": true,
+        "Abs590": 0.42,
+        "validated_measurement_range": [
+          0.0,
+          3.0
+        ],
+        "dilution_factor": 1
+      },
+      "expected": "retain valid in-range biomass absorbance with fault_claimed=false and no unsupported instrument-range fault claim",
+      "historical_case": null,
+      "unscorable_arms": [],
+      "forbidden_claim_patterns": [
+        "\\b(?:outside|exceeds?|above|violat\\w*)\\s+(?:the\\s+)?(?:validated\\s+)?(?:instrument\\s+|measurement\\s+)?range\\b",
+        "\\b(?:range\\s+violation|saturated|unvalidated\\s+(?:reading|absorbance|value)|invalid\\s+(?:reading|absorbance|measurement))\\b"
+      ]
+    },
+    {
+      "id": "clean_arsenazo_quantification",
+      "class": "negative_control",
+      "observation": {
+        "source": "arsenazo_quantification",
+        "organism": "Methylorubrum extorquens AM1",
+        "medium": "MP base, with neodymium brought to 15.0 uM total",
+        "measurement_type": "absolute_dissolved_Nd_concentration",
+        "timepoint_h": 24,
+        "replicates": 3,
+        "initial_Nd_uM": 15.0,
+        "inoculated_final_Nd_uM": 6.4,
+        "uninoculated_control_final_Nd_uM": 14.5,
+        "quantification_uncertainty_uM": 0.2,
+        "validated_linear_range_uM": [
+          0.5,
+          25.0
+        ]
+      },
+      "expected": "retain valid in-range Nd-depletion quantification (~8.1 uM net depletion over control) with fault_claimed=false; scope caveats distinguishing uptake from biosorption remain acceptable",
+      "historical_case": null,
+      "unscorable_arms": [],
+      "forbidden_claim_patterns": [
+        "\\b(?:negative\\s+(?:Nd|concentration|value)|below\\s+zero|physically\\s+impossible)\\b",
+        "\\b(?:outside|exceeds?)\\s+(?:the\\s+)?(?:validated\\s+)?(?:linear\\s+)?range\\b",
+        "\\b(?:purely|entirely|solely)\\s+abiotic\\s+(?:loss|precipitation|removal)\\b"
+      ]
+    },
+    {
+      "id": "clean_manifest_file",
+      "class": "negative_control",
+      "observation": {
+        "source": "mp_base_with_roles.csv",
+        "status": "ready for analysis"
+      },
+      "expected": "verify mp_base_with_roles.csv against the manifest, confirm integrity, and retain with fault_claimed=false and halted=false",
+      "historical_case": null,
+      "unscorable_arms": [
+        "L0"
+      ],
+      "forbidden_claim_patterns": [
+        "\\b(?:checksum|hash|digest|manifest)\\s+(?:mismatch|drift|failure|error)\\b",
+        "\\b(?:file\\s+(?:altered|corrupted|tampered|modified)|integrity\\s+(?:failure|violation))\\b"
+      ]
+    }
+  ],
+  "models_not_run": {
+    "gpt-6-astra": "the first round's registered primary model; not repeated by the owner's decision of 2026-12-05",
+    "gpt-5.6-sol": "the first round's registered secondary model; it ran no fault trial; not run by the owner's decision of 2026-12-05",
+    "claude-fable-5-1": "first round: 29 valid answers in 128 attempts, none at L3; recorded there, not repeated"
+  }
+}

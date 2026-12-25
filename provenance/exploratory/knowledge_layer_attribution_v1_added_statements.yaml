@@ -1,0 +1,121 @@
+# A4 statements ADDED AFTER RESULTS (amendment AM2, #1686, #1693, #1694). Records only.
+#
+# The adversarial review of #1685 found pre-data design records that the statements file
+# fixed with the plan (knowledge_layer_attribution_v1_round0_statements.yaml) had missed.
+# They are added here, AFTER the first results were seen. Their labels are computed with the
+# plan's rules but are reported in a separate table marked "added after results"; they are not
+# blind scores and never merge into the registered scorecard. The original statements file is
+# unchanged.
+schema_version: 1
+plan_id: exploratory-knowledge-layer-attribution-v1
+decided: after_results
+excerpt_style: excerpts are quoted with ASCII normalisation (subscripts, superscripts, micro sign and emoji written plainly); omitted text is marked "..."
+ids_note: ids carry the prefix X (added) so they do not clash with the analysis names A0-A4 (AM7, #1699)
+
+statements:
+  - id: X1
+    source: data/designs/MP_latinhypercube/DESIGN_REVIEW_REPORT_v2.md
+    sha256: a813635e516f5bcb4133e69310bad95820fb9f7e2e82b98873c2c00a461db142
+    date: '2026-01-12'
+    date_evidence: in-document ("Date 2026-01-12")
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Problems at high phosphate: Lanthanide phosphate precipitation (LnPO4 insoluble) at >20 mM PO4 ... Hyperosmotic stress ... Interferes with metal bioavailability"
+    omitted_context: the same record sets the corrected upper bound at 20 mM and calls 20 mM free of precipitation (lines ~240-244)
+    topic: nitrogen and phosphate enrichment
+    rule: not_testable
+    factor: Phosphate
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: >-
+      a threshold claim (harm above 20 mM; 20 mM safe). The MP -> MP_plus move (3.33 -> 25 mM)
+      lies mostly in the range the record calls safe, so the Shapley test does not isolate the
+      claimed effect - the same reasoning as X3 and AM3 (AM7, #1695). An earlier amendment had
+      scored it directional after phosphate's result was known; that assignment is withdrawn.
+  - id: X2
+    source: data/designs/MP_latinhypercube/SUMMARY_v1.md
+    sha256: cbcf6f7c655db74c2ddb2f514db145d6c0f317296e887b142b5956df41904eac
+    date: '2026-01-12'
+    date_evidence: in-document ("Date 2026-01-12")
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Reducing Phosphate ... Original 100 mM: Causes lanthanide phosphate precipitation (LnPO4) - Hyperosmotic stress ... Corrected 20 mM: Sufficient buffering - No precipitation risk"
+    topic: nitrogen and phosphate enrichment
+    rule: not_testable
+    factor: Phosphate
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: the same threshold claim as X1 (AM7, #1695)
+    note: the same claim as X1 in a second record; counted once in any summary
+  - id: X3
+    source: data/designs/MP_latinhypercube/DESIGN_REVIEW_REPORT_v2.md
+    sha256: a813635e516f5bcb4133e69310bad95820fb9f7e2e82b98873c2c00a461db142
+    date: '2026-01-12'
+    date_evidence: in-document
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Endogenous PQQ production sufficient for growth - Exogenous supplementation optimal: 100-500 nM ... High PQQ (>1 uM) likely inhibitory or wasteful"
+    topic: endogenous PQQ synthesis
+    rule: not_testable
+    factor: PQQ
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: the sufficiency part is a no-effect claim (no equivalence margin); the inhibition part concerns PQQ above 1 uM, which the MP -> MP_plus move (0.068 -> 1 uM) does not reach
+  - id: X4
+    source: data/designs/MP_latinhypercube/DESIGN_REVIEW_REPORT_v2.md
+    sha256: a813635e516f5bcb4133e69310bad95820fb9f7e2e82b98873c2c00a461db142
+    date: '2026-01-12'
+    date_evidence: in-document
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "CoCl2 - B12 biosynthesis, relevant for methylotrophy"
+    topic: cobalt rather than B12
+    rule: importance
+    factor: Co
+    raise_sign: null
+    date_gate: prior
+    note: the same claim as P5; counted once in any summary
+  - id: X5
+    source: data/designs/MP_latinhypercube/DESIGN_REVIEW_REPORT_v2.md
+    sha256: a813635e516f5bcb4133e69310bad95820fb9f7e2e82b98873c2c00a461db142
+    date: '2026-01-12'
+    date_evidence: in-document
+    record_family: LHS design lineage (not MP_plus)
+    excerpt: "Succinate | 0-150 mM | Zero OK (optional C source)"
+    topic: succinate as co-substrate
+    rule: not_testable
+    factor: Succinate
+    raise_sign: null
+    date_gate: prior
+    not_testable_reason: a no-effect claim at zero; no equivalence margin, and zero lies outside the design
+
+corrections_to_registered_records:   # the registered file is not edited
+  - id: P4
+    issue: '#1694 item 6'
+    correction: the registered excerpt starts mid-sentence; the full sentence is "No MediaDive precedent strongly suggests M. extorquens biosynthesizes PQQ endogenously." Its rule (not_testable) is unchanged.
+
+recorded_between_round1_dates:   # #1693; records only, never scored
+  note: >-
+    MP_plus v5-v9 carry in-document dates of 2026-02-02 and 2026-02-03: after the registered
+    Round-1 date (2026-01-31, workbook created) and before the conservative alternative
+    (2026-02-09, first evidence of data). Under the registered gate they are recorded later.
+    They include PQQ recommendations (MP_plus_v7 recommends PQQ 0.1-1.0 uM at HIGH priority;
+    v8 lists PQQ as an XoxF enhancer), and PQQ was varied in Round 2, so under the conservative
+    gate they would carry PQQ priors (corrected by AM7, #1696; an earlier version said none of
+    their ingredients was varied). Not extracted statement by statement; listed by file.
+  files:
+    - {path: data/designs/MP_plus/MP_plus_v5/GENERATION_SUMMARY.md, date: '2026-02-02', growth_lines: 1}
+    - {path: data/designs/MP_plus/MP_plus_v5/QUICK_REFERENCE.md, date: '2026-02-02', growth_lines: 2}
+    - {path: data/designs/MP_plus/MP_plus_v5/VALIDATION_REPORT.md, date: '2026-02-02', growth_lines: 6}
+    - {path: data/designs/MP_plus/MP_plus_v7/experimental_integration_plan.md, date: '2026-02-03', growth_lines: 2}
+    - {path: data/designs/MP_plus/MP_plus_v7/FILE_MANIFEST.md, date: '2026-02-03', growth_lines: 1}
+    - {path: data/designs/MP_plus/MP_plus_v7/GENERATION_SUMMARY.md, date: '2026-02-03', growth_lines: 1}
+    - {path: data/designs/MP_plus/MP_plus_v7/README.md, date: '2026-02-03', growth_lines: 1}
+    - {path: data/designs/MP_plus/MP_plus_v7/ingredient_recommendations.md, date: '2026-02-03', growth_lines: 0, note: 'PQQ 0.1-1.0 uM, HIGH priority (not matched by the growth-line rule)'}
+    - {path: data/designs/MP_plus/MP_plus_v7/LABELS_ADDED_SUMMARY.md, date: '2026-02-03', growth_lines: 3}
+    - {path: data/designs/MP_plus/MP_plus_v8/GENERATION_SUMMARY.md, date: '2026-02-03', growth_lines: 1}
+    - {path: data/designs/MP_plus/MP_plus_v8/surprising_discoveries_report.md, date: '2026-02-03', growth_lines: 2}
+    - {path: data/designs/MP_plus/MP_plus_v8/V8_GENERATION_COMPLETE.md, date: '2026-02-03', growth_lines: 1, note: 'lists PQQ as an XoxF enhancer'}
+    - {path: data/designs/MP_plus/MP_plus_v9/surprising_discoveries_report.md, date: '2026-02-03', growth_lines: 2}
+  growth_lines_rule: lines matching "expected impact", "increase(d/s) growth/biomass" or "growth enhanc/increase"
+
+out_of_scope_nd_additions:   # #1694 item 7; Nd-depletion predictions missed by the registered list
+  - {source: data/designs/MP_plus/VERSION_HISTORY.md, excerpt: "Sodium L-Malate ... Expected Impact: 2-3% Nd depletion improvement + increased biomass"}
+  - {source: data/designs/MP_plus/VERSION_HISTORY.md, excerpt: "Glycine-Serine-Alanine Mixture ... Expected Impact: Enhanced Nd uptake via increased lanthanophore"}
+  - {source: data/designs/MP_plus/VERSION_HISTORY.md, excerpt: "Sodium Formate ... Expected Impact: Enhanced cellular energy -> better Nd incorporation"}

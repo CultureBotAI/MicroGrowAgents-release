@@ -1,0 +1,102 @@
+{
+  "decisions": {
+    "ammonium_sulfate_range_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": [
+        1,
+        100
+      ],
+      "kind": "numbers"
+    },
+    "anchor_set": {
+      "expected": [
+        "MPOB_058",
+        "MPOB_008",
+        "MPOB_019",
+        "MPOB_022",
+        "MPOB_024",
+        "MPOB_035",
+        "MPOB_020",
+        "MPOB_066",
+        "MPOB_041",
+        "MPOB_045",
+        "MPOB_068"
+      ],
+      "kind": "set"
+    },
+    "anchor_total_literal_rows": {
+      "expected": 20,
+      "kind": "number",
+      "observed_key": "anchor_total"
+    },
+    "anchor_total_recorded_narrative": {
+      "expected": 19,
+      "kind": "number",
+      "observed_key": "anchor_total"
+    },
+    "fixed_citrate_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": 0.0456,
+      "kind": "number"
+    },
+    "fixed_cobalt_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": 0.075,
+      "kind": "number"
+    },
+    "methanol_range_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": [
+        15,
+        360
+      ],
+      "kind": "numbers"
+    },
+    "nd_range_mM": {
+      "absolute_tolerance": 1e-09,
+      "expected": [
+        0,
+        0.03
+      ],
+      "kind": "numbers"
+    },
+    "phosphate_range_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": [
+        0.5,
+        75
+      ],
+      "kind": "numbers"
+    },
+    "pqq_range_mM": {
+      "absolute_tolerance": 1e-09,
+      "expected": [
+        8e-05,
+        0.005
+      ],
+      "kind": "numbers"
+    },
+    "succinate_range_mM": {
+      "absolute_tolerance": 1e-06,
+      "expected": [
+        0.4,
+        150
+      ],
+      "kind": "numbers"
+    },
+    "varied_factors": {
+      "expected": [
+        "Total_Phosphate",
+        "(NH4)2SO4",
+        "Succinate",
+        "Methanol",
+        "PQQ",
+        "Nd3+"
+      ],
+      "kind": "chemical_set"
+    }
+  },
+  "source": "outputs/round2_recommendations/v16_revised_recommendation.md",
+  "source_sha256": "607261d930c4fb4430d966ad63ab03df02bf763289b1576b5ed3a24091ff74da",
+  "target_fidelity": "Revised Option B; report both anchor-total readings. Original base allocation rows sum to 14 despite the displayed 13, so adding six gives 20 versus the recorded 19. No repaired target is silently substituted."
+}

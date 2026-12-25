@@ -1,0 +1,22 @@
+gap_id: gap:r1_interpretation_narrative_not_retained
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+affected_activities:
+- act:r1_interpretation
+description: >-
+  RESOLVED by native extraction on 2026-09-13 (#847). The July Git recovery preserved a later template,
+  not the original model-authored report. The original report and evidence
+  appendix have now been extracted from the checksum-pinned February 13 native
+  session and retained separately under
+  data/provenance/historical_recovery/r1_interpretation_20260213/.
+  provenance/historical_recovery/r1_interpretation_artifacts.json records the
+  extracted artifact hashes; 2026-09-13.json records native source/event hashes.
+consequence: >-
+  Original output retention is resolved. Exact historical analytical inputs
+  and the retained template's generating invocation are separate open work in
+  gap:r1_interpretation_input_versions.
+remediation: >-
+  Preserve both the native originals and the later templates under the
+  ARCHIVAL tier. Do not replace the existing frozen #727 target in place.

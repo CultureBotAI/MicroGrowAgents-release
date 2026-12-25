@@ -1,0 +1,230 @@
+id: https://w3id.org/microgrow/instrument-assay
+name: instrument-assay
+title: Instrument, Assay-Type and Experiment-Plan Records
+description: >-
+  Structured records for the many-to-many between instruments and assays, plus a
+  versioned experiment plan per DBTL round (#254).
+
+  WHY. The #241/#249/#250 thread cost real effort re-deriving facts that were
+  scattered across email, gdoc comments, an evidence dossier, and prose:
+  which instrument produces which wavelength, which culture conditions each
+  instrument implies, and therefore which numbers can legitimately be paired
+  (same-well 600 nm OD + 660 nm Nd vs the retired cross-plate 740 x 660
+  pairing). These classes make those facts declarative so
+  scripts/check_instrument_assay_records.py can catch a mismatch mechanically.
+
+  DIVISION OF LABOUR with measurement_modalities.yaml: the modality registry is
+  the single place a WAVELENGTH is asserted per measurement context, with
+  per-fact evidence. These records describe the INSTRUMENTS and ASSAYS behind
+  the modalities and the PLAN that says which objective draws from which. The
+  checker cross-validates the two: a modality's instrument must exist here and
+  its wavelength must be one of that instrument's channels.
+
+  Records live under tracked provenance/instruments/, provenance/assay_types/
+  and provenance/plans/ — one record per file, like the #219 gap store; never
+  under gitignored data/.
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  mga: https://w3id.org/microgrow/
+default_prefix: mga
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+
+  MeasurementChannel:
+    description: >-
+      One wavelength an instrument can read, with what it measures there and the
+      evidence class behind the claim (same three classes as
+      measurement_modalities.yaml, plus the record-level identity rule that
+      unstated facts stay OPEN rather than invented).
+    attributes:
+      wavelength_nm:
+        range: integer
+        required: true
+      quantity:
+        description: What the channel reads (aligns with modality `quantity`).
+        range: QuantityEnum
+        required: true
+      evidence_class:
+        range: EvidenceClassEnum
+        required: true
+      note:
+        description: Free-text context, e.g. which decision fixed this channel.
+
+  Instrument:
+    description: >-
+      A physical reader/incubator context. `culture_regime` matters because the
+      round-2 sibling cultures were incubated differently (Odin static vs
+      incubator shaken) — a fact that bounded which pairings are valid.
+    attributes:
+      instrument_id:
+        identifier: true
+        description: >-
+          Matches the `instrument:` refs in measurement_modalities.yaml
+          (agent:...), so the two registries cross-validate.
+      name:
+        required: true
+      identity_status:
+        description: >-
+          ATTESTED when a primary source or the owner names the device;
+          UNRESOLVED when the records only know the reads exist (the arsenazo
+          plate reader: no export or answer names it). The map's rule: anything
+          not stated by the owner is OPEN, never invented.
+        range: IdentityStatusEnum
+        required: true
+      plate_format:
+      culture_regime:
+        range: CultureRegimeEnum
+        required: true
+      channels:
+        range: MeasurementChannel
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      constraints:
+        description: >-
+          Hard capability limits, stated positively (e.g. "cannot measure Nd —
+          Nd is visible only via the arsenazo assay after dye addition").
+        multivalued: true
+      provenance_note:
+        description: Where the facts come from (owner answers, exports, map).
+
+  AssayType:
+    description: >-
+      What is measured and how, independent of the machine: the quantity, the
+      wavelengths it uses, which instruments it can run on, units, calibration
+      status, and known biases (e.g. t1 arsenazo unequilibrated; soluble-Nd
+      depletion is not confirmed uptake, #292).
+    attributes:
+      assay_id:
+        identifier: true
+      name:
+        required: true
+      quantity_measured:
+        range: QuantityEnum
+        required: true
+      wavelengths_nm:
+        range: integer
+        multivalued: true
+        required: true
+      runs_on:
+        description: instrument_ids this assay can run on.
+        multivalued: true
+        required: true
+      units:
+      calibration_status:
+      known_biases:
+        multivalued: true
+      terminology_ref:
+        description: Pointer to the governing definition (e.g. the #292 glossary).
+
+  Objective:
+    description: >-
+      One goal of a round, with the analysis axis it is measured on declared as
+      instrument + assay + modality. This is the record that lets the checker
+      refuse a cross-instrument pairing before it reaches a figure.
+    attributes:
+      objective_id:
+        identifier: true
+      goal:
+        required: true
+      analysis_axis:
+        description: Human-readable statement of the axis, e.g. "Odin 590 nm absolute OD at t2".
+        required: true
+      instrument:
+        description: instrument_id the axis draws from.
+        required: true
+      assay:
+        description: assay_id the axis draws from.
+        required: true
+      modality:
+        description: modality_id in measurement_modalities.yaml the axis reads.
+        required: true
+      endpoint_timepoint:
+      pairing:
+        description: >-
+          Present on joint objectives. SAME_SOURCE_CULTURE_SPLIT is the round-2
+          "same-well" pairing stated precisely: same source culture and
+          timepoint, split into two preparations (dyed 660 nm vs undyed 600 nm).
+        range: PairingEnum
+      paired_with:
+        description: objective_id this one is jointly analysed with.
+      notes:
+
+  ExperimentPlan:
+    tree_root: true
+    description: >-
+      The versioned plan for one DBTL round: what the round was supposed to do,
+      and on what axis each objective is measured — answerable without email
+      archaeology (#254).
+    attributes:
+      plan_id:
+        identifier: true
+      round_id:
+        required: true
+      description:
+        required: true
+      design_ref:
+        description: Pointer to the statistical design the round executed.
+      nd_dose_um:
+        range: float
+        description: >-
+          Delivered Nd dose. Round 1 = 2.0 (owner C2, 2026-08-03 — settling
+          gap:r1_nd_dose_records_disagree against our own 5.5 notes); round 2 =
+          15.0.
+      endpoint_convention:
+        description: e.g. "t2 (6 h) since 2026-05-15; t1 arsenazo unequilibrated".
+      objectives:
+        range: Objective
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+enums:
+
+  QuantityEnum:
+    description: Aligned with measurement_modalities.yaml `quantity` values.
+    permissible_values:
+      cell_density:
+      nd_remaining:
+      redox:
+        description: >-
+          Retained for schema compatibility only. Round 2a uses STANDARD plates
+          with no tetrazolium dye (owner 2026-08-05), so no current record
+          carries it; 'redox'/'_redox' file names are legacy (#263).
+
+  EvidenceClassEnum:
+    description: Same ladder as measurement_modalities.yaml, strongest first.
+    permissible_values:
+      RECORDED_BY_INSTRUMENT:
+      ATTESTED_BY_PARTICIPANT:
+      INFERRED_NOT_OBSERVED:
+
+  IdentityStatusEnum:
+    permissible_values:
+      ATTESTED:
+      UNRESOLVED:
+
+  CultureRegimeEnum:
+    permissible_values:
+      STATIC:
+      SHAKEN:
+      NOT_APPLICABLE:
+      UNKNOWN:
+
+  PairingEnum:
+    permissible_values:
+      SAME_SOURCE_CULTURE_SPLIT:
+        description: >-
+          Same source culture, same timepoint, two preparations. The precise
+          form of round-2 "same-well" (the loose shorthand is recorded and
+          corrected in mod:r2_arsenazo_od600's comparability note).
+      SAME_WELL_SINGLE_PREPARATION:
+      CROSS_INSTRUMENT:
+        description: >-
+          Declared only to be refused: the checker rejects joint objectives
+          whose two axes sit on different instruments (#241/B6's defect class).

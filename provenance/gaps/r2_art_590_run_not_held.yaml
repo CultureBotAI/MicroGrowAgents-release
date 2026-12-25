@@ -1,0 +1,99 @@
+gap_id: gap:r2_art_590_run_not_held
+gap_type: EXTERNAL_DEPENDENCY
+severity: MAJOR
+status: OPEN
+identified_at: '2026-11-25'
+affected_activities:
+- act:r2_art_590_run
+description: 'The 590 nm ART run (November 2026) was made outside this repository. Two of its
+  delivered tables are tracked with the prediction-error analysis: the training table and
+  the cross-validated metrics. Since 2026-11-30 five more of its files are tracked under
+  provenance/art_590_run/: its configuration, its state record, its list of excluded wells,
+  a package list written afterwards from the ART image that the person who ran it
+  identifies as the run''s, and its decision record. The trained model, the run''s decision
+  log, its scripts, its software environment (of which only that package list is held),
+  its other inputs such as the search bounds, the local change to ART it ran with and ART''s
+  code at that commit are not held in this repository and are not released, and no
+  identity of the delivered archive is tracked. The partition count, the seed and the run dates are the
+  run''s own statements in its configuration and state record; nothing here can check that
+  the run used them. How the run chose its models and assigned wells to partitions is
+  recorded from the answers of the person who ran it (see the remediation); the parts of
+  those answers that rest on ART''s source code cannot be checked here.'
+consequence: 'The cross-validated score can be recalculated from the tracked prediction
+  arrays, and provenance/art_590_prediction_errors does so. The fit cannot be repeated or
+  audited from this repository, and the protocol behind the score rests on the run''s own
+  records and on the answers of the person who ran it. The score is ART''s reported result,
+  so a reader has to take that protocol on trust.'
+remediation: 'On 2026-11-25 the owner of this repository sent four questions to the person
+  who ran ART, in a message that is held outside this repository, so no tracked file shows
+  it. The answers came back by the same route on 2026-11-28; the person said that part of
+  the reply was prepared with an AI assistant. As that person states them: (1) model
+  selection was nested: in each of the 10 partitions, the TPOT pipeline search, the refit
+  of the seven scikit-learn models, whose hyperparameters are fixed, and the fit of the
+  ensemble with its weights used only that partition''s training designs, and no
+  preprocessing was fit on all 288 wells; within a partition the ensemble weights are fit
+  on out-of-fold predictions of pipelines chosen on the same training designs, which can
+  make that inner fit slightly optimistic but does not touch the held-out designs; the
+  model fitted on all 288 wells made only the recommendations, and its metrics are not
+  cross-validated. (2) wells were assigned to partitions by design, all replicates of a
+  design together, and replicates were not averaged; the partitions used inside each
+  partition were grouped by design as well; the 69 designs went into nine partitions of 7
+  and one of 6. (3) the configuration file may be kept beside the two tracked tables, and
+  two more files of the run are offered, its stage times and its list of excluded wells;
+  the decision log should not be deposited as it is, and a short decision record will be
+  sent instead, giving why MPOB_001 was left out, that no plate correction was applied, and
+  the parameter choices. (4) the run used ART at commit ac26b2a, as the run''s own state
+  record states, with one uncommitted local change to its temporary-file cleanup; the run
+  recorded Python 3.12.13, numpy 1.26.4 and pandas 2.3.2; scikit-learn 1.6.1, TPOT 0.12.2,
+  PyMC 5.23.0, PyTensor 2.31.7 and xgboost 3.0.4 were read afterwards from the ART Docker
+  image, whose identity the run did not record; a rerun will not reproduce the result to
+  the last digit, because TPOT limits each pipeline evaluation to five minutes, so its
+  results depend on machine load. Compared on 2026-11-29, read-only, with the delivered
+  files (scripts/adhoc/check_art590_operator_answers_20261129.py, which needs those files
+  and so cannot be run from this repository): the run''s log repeats the pipeline search
+  and the ensemble fit ten times in its cross-validation stage, as one fit per partition
+  would, and once more for the final fit; the run script cross-validates before the final
+  fit and turns cross-validation off for that fit; the replicates of every design share
+  their inputs and their held-out prediction; the configuration, the stage times, the
+  excluded wells and the ART commit agree with the answers; the hash of the local change
+  equals the one the run recorded at launch; and the log records Python, numpy, pandas and
+  TPOT at the stated versions. Not checkable here: what rests on ART''s code at that
+  commit, namely that each partition''s search, fits and preprocessing used only its
+  training designs, that the partitions inside each partition were grouped by design, the
+  fixed hyperparameters and TPOT''s time limit. This repository holds no copy of that code;
+  on 2026-11-29 ART''s public repository (github.com/JBEI/ART) held no commit with that
+  hash, and the Docker image, which may hold it, was not examined. Not checkable either:
+  the partition sizes, since no file read for the comparison records which designs went
+  into which partition (the model files were not read); and the other four versions, which
+  appear only in a package list written after the run. The delivered archive was changed
+  after it reached this repository: two of the files the answers cite were added, and the
+  decision log gained entries dated after the run, its line on MPOB_001 unchanged; the two
+  tracked tables are the same in the later copy. On 2026-11-30, by the same route, that
+  person sent the decision record and stated terms: CC BY 4.0 for the configuration file,
+  the stage times, the list of excluded wells, the decision record and the package list,
+  which are now tracked under provenance/art_590_run/, and for the two tracked tables. They
+  asked that the local change to ART be left out, because it contains lines of ART''s
+  source, which they state JBEI distributes under a non-commercial academic licence (patent
+  pending), and they described it instead: the run used ART at commit ac26b2a with one
+  uncommitted local change, which only lets the parallel-tempering search''s temporary-file
+  cleanup ignore missing files and does not affect model fitting or cross-validation. They
+  also wrote that "the folder" holds ART files that may not be releasable and will have to
+  be removed; asked which, they named in a second reply that day (US Pacific) the local
+  change, and the run''s archive as it is, since it holds a copy of that change, and added
+  that the saved model objects may also be left out. The terms are recorded in
+  provenance/deposit/operator_terms_2026-11-30.json. Checked on 2026-11-30 against the
+  figures and settings the decision record states
+  (scripts/adhoc/check_art590_decision_record_20261130.py): the tracked training table has
+  288 wells of 69 designs, 16 of them control wells, and no well of MPOB_001; 12 of the kept
+  wells lie more than 15 % from their design''s median; the excluded wells are exactly
+  MPOB_001''s four wells in the well assignment, match a recalculation from the raw reads
+  and give a replicate coefficient of variation of 40 %, though the growth curves behind the
+  exclusion are not checked; the settings in the decision record''s table equal the
+  configuration; the configuration and the training table match the fingerprints in the
+  state record; and the control wells average an AUC_590 of 3.50 on plate SN1_3c against
+  3.90 to 4.14 on the other three plates, 10 to 15 % below each of them. The decision record
+  states that no plate correction was applied and that designs on plate SN1_3c may
+  therefore be about 10 % low; that estimate is not checked here. Still open: the model,
+  the scripts, the software environment and ART''s code at that commit are not held here,
+  so the fit cannot be repeated or audited from this repository; this gap stays open for
+  that.'

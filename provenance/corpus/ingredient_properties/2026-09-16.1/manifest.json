@@ -1,0 +1,54 @@
+{
+  "claim_count": 182,
+  "constraint_admissible_rows": 0,
+  "dispositions": {
+    "exclude_conflict": 6,
+    "exclude_pending_primary_review": 28,
+    "exclude_unresolved": 75,
+    "exclude_unsupported": 114,
+    "retain_scoped": 20,
+    "revise_scoped": 142,
+    "secondary_context": 18
+  },
+  "inputs": {
+    "conversion_checks.json": "1698f60fb1008d052f9341789b28be041b2c80a98d77b40c6aa2c53161705fb6",
+    "curation.json": "b37c0b30e7beec9b2df60d5c13035ea58953c0c4d2719aae14886b228521aeef",
+    "historical.csv": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+    "historical_rows.json": "5b2dc6b6ac0ebde282bf5cb4d1d9e4c9f7380a054aa22726858a2303ec292897",
+    "source_records.json": "69bb3babdb054b8ffeef9e80f8596699461df9bc96c327f85958bd8ac4927c75"
+  },
+  "ledger_sha256": "421c7594fa87eb961b08919c22e553818a1884731fae55fb88c61fa3f37d46db",
+  "outputs": {
+    "ledger.json": "421c7594fa87eb961b08919c22e553818a1884731fae55fb88c61fa3f37d46db",
+    "overlay.json": "fec32ce09553cf260e4bacdc97bcaee996fe0aa1fca7950202f9c3f9cb557b0e",
+    "remaining_evidence.json": "757ef4b74f26593e1eec8816ed06c9faad3d6d60d9e9fe0bbf85d59855938946"
+  },
+  "row_count": 403,
+  "rows_with_evidence_gaps": 383,
+  "schema_version": 1,
+  "transition": {
+    "CONTRADICTED": {
+      "exclude_conflict": 6,
+      "revise_scoped": 11
+    },
+    "QUALIFIED": {
+      "exclude_pending_primary_review": 26,
+      "revise_scoped": 118,
+      "secondary_context": 18
+    },
+    "UNRESOLVED": {
+      "exclude_unresolved": 75,
+      "revise_scoped": 2
+    },
+    "UNSUPPORTED": {
+      "exclude_unsupported": 114,
+      "revise_scoped": 10
+    },
+    "VERIFIED": {
+      "exclude_pending_primary_review": 2,
+      "retain_scoped": 20,
+      "revise_scoped": 1
+    }
+  },
+  "version": "2026-09-16.1"
+}

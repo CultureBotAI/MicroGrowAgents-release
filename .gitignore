@@ -1,0 +1,275 @@
+tests/output
+tests/*/*/output
+.idea
+
+# Manuscript figure binaries — regenerate from source (concept JSON + renderer);
+# never track figure images in git (no manuscript content in the repo).
+docs/architecture/microgrow_agents_architecture_fig1_concept.png
+docs/architecture/microgrow_agents_architecture_fig1_concept.svg
+
+# temp files
+tmp/
+
+# Private organism/program inputs, scientific state and results.
+organism-workspaces/
+
+# data files (keep .gitkeep and exports)
+data/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/cache/.gitkeep
+!data/exports/
+!data/exports/**
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Editor/tool backup files — never commit these; tests/test_no_backup_files.py
+# fails loudly if any land in the code trees (#221/#338). Ignoring alone is not
+# enough: an ignored file is also invisible to `git status`, hence the test.
+*.py.bak
+*.py.orig
+*.py.rej
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Claude Code provenance tracking
+# Ignore large action logs but keep manifests and summaries
+.claude/settings.local.json
+.claude/provenance/sessions/*/actions.jsonl
+.claude/provenance/indices/*.json
+
+# Keep session manifests, summaries, and templates
+!.claude/provenance/sessions/*/manifest.yaml
+!.claude/provenance/sessions/*/summary.md
+!.claude/provenance/README.md
+!.claude/provenance/*.yaml
+!.claude/provenance/metadata-schema.json
+
+# Results and data — local only, never committed (policy set 2026-06-15).
+# All experimental results, computed outputs, design specs, and data
+# exports stay on local disk for collaboration via shared filesystem /
+# external storage, not via git. Includes the DBTL3 ART bundle, all
+# experimental_analysis outputs, recommendations docs, plate designs,
+# and the data/{designs,exports,pdfs,…} subdirectories.
+outputs/
+data/
+
+# No PDFs tracked in the repo (policy set 2026-07-21). Third-party source papers
+# (copyright + large binaries) stay local under docs/references/papers/, and the
+# project's own figure PDFs are regenerated from scripts (e.g.
+# scripts/generate_provenance_heatmap.py), not versioned.
+*.pdf
+
+# Archives - gitignored (compressed backups)
+archives/
+
+# Design/experiment tarballs — kept locally, not committed
+/LHS_design_*.tar.gz
+/MP_latinhypercube_*.tar.gz
+/plate_designs_*.tar.gz
+
+# Ephemeral artifacts (Tier 3) - gitignored
+outputs/**/*.pkl
+outputs/**/*.tmp
+outputs/**/debug_*.log
+
+# pycharm
+.idea
+# Local vscode editor config
+.vscode
+
+# macOS Finder metadata
+.DS_Store
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
+
+# Reproducible round-2 analysis outputs (regenerable from scripts/*round2*.py)
+# Keep tracked: outputs/round{2,3}_recommendations/*.md and
+# outputs/round2_precipitation_risk/PRECIPITATION_RISK_REPORT.md
+outputs/round1_vs_round2/
+outputs/round2_3way_pareto/
+outputs/round2_abiotic_correction/
+outputs/round2_double_winners/
+outputs/round2_kinetic_fits/
+outputs/round2_mc_pareto/
+outputs/round2_t2_paired_biology/
+outputs/round2_figures_combined.pdf
+outputs/round2_precipitation_risk/pareto_winner_risk_table.md
+outputs/round2_precipitation_risk/per_condition_risk.tsv
+
+# External tool checkout — not a submodule. Vendored locally, untracked.
+# Pinned snapshot fetched on demand by `just setup-gapmind` (download_gapmind.yaml).
+external_tools/gapmind/PaperBLAST/
+external_tools/gapmind/*.tar.gz
+
+# Package data/modules under src/ must be tracked despite the broad `data/`
+# rule above (which is meant for the top-level data/ directory only).
+!src/microgrowagents/data/
+!src/microgrowagents/data/*.yaml
+!src/microgrowagents/data/*.py
+environment_current.json
+
+# ── NO MANUSCRIPT CONTENT IN THIS REPO (see CLAUDE.md) ────────────────────────
+# This is the code and analysis repo. The manuscript lives in Google Docs, with
+# its working copy in repo-research-writer/manuscript/<project>/ — a SEPARATE
+# git repo. Manuscript prose must never land here, in files or in issue/PR text.
+# Found untracked and not ignored on 2026-08-13: 23 gdoc backups, 1.6 MB of full
+# manuscript and SI text, one `git add -A` away from being committed.
+gdoc_backups/
+gdoc_edits/
+*_manuscript_snapshot*.txt
+manuscript_draft*.md
+/manuscript/
+reviewer_responses/
+cover_letter*.md
+MANUSCRIPT_CHANGES*.md
+MANUSCRIPT_REVISIONS*.md
+KEY_RESOURCES_TABLE.md
+*.docx
+*.odt
+*.rtf
+
+# Session handoffs, session guides and review prompts are not tracked
+# (docs/RELEASE_CONTENT_POLICY_AUDIT.md). Write new handoffs under tmp/handoffs/.
+# The design prompts in .claude/prompts/ stay tracked.
+/prompts/
+/.claude/prompts/REVIEW_*.md
+/.claude/prompts/VALIDATE_*.md
+/notes/*_IMPLEMENTATION_PROMPT.md
+/provenance/license_audit/20261019/REVIEW_HANDOFF.md
+HANDOFF_TO_*.md
+HANDOFF_FROM_*.md
+NEXT_SESSION_HANDOFF*
+PROMPT_FOR_*.md
+MANUSCRIPT_SESSION_PROMPT*
+codex_*prompt*.md
+# End of the session-prompt block (tests/test_release_consistency_gates.py reads to here).

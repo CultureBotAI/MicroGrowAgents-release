@@ -1,0 +1,216 @@
+## This file is a list of things to be downloaded using the command:
+#   run.py download
+
+# To add a new item to be download, add a block like this - must have 'url',
+# 'local_name' is optional, use to avoid name collisions
+
+#  #
+#  # Description of source
+#  #
+#  -
+#    # brief comment about file, and optionally a local_name:
+#    url: http://curefordisease.org/some_data.txt
+#    local_name: some_data_more_chars_prevent_name_collision.pdf
+#
+#  For downloading from Google Drive, use the gdrive: prefix with the file ID:
+#  gdrive:<file_id>
+#
+#  For downloading from S3 buckets, see here for information about what URL to use:
+#  https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingBucket.html#access-bucket-intro
+#  Amazon S3 virtual hosted style URLs follow the format shown below:
+#  https://bucket-name.s3.Region.amazonaws.com/key_name
+#
+---
+
+# **** Framework Data (shared, not project-specific) ****
+# Hosted on CultureBot shared drive (install_data/MGA-data)
+# Service account: the client_email of the project's credentials file (#1602: not named here).
+
+#
+# KG-Microbe-Core merged nodes and edges — 2026-01-31 snapshot
+#   = upstream KG-Microbe RELEASE 20260120 (default/clean build)
+# Complete knowledge graph (nodes + edges TSV) for microbial growth predictions.
+#
+# Snapshot identity CONFIRMED 2026-07-27 by downloading this tarball and hashing
+# its members: they match the 01-31 snapshot exactly (nodes 8b4cda73..., edges
+# d13812a4...) and neither matches 01-24. The Drive upload date (29 Apr) says
+# nothing about content — both candidate snapshots predate it.
+#
+# RELEASE ID established 2026-08-10 (#435). Our labels are DOWNLOAD DATES and carry
+# no information about which upstream build they are; this pair is byte-identical
+# to the members of the upstream 20260120.tar.gz. Note the upstream release-diff
+# report counts 6,325,020 edges for 20260120 while this file has 6,134,514; that
+# 190,506 difference equals the dangling-subject edge count the same report gives,
+# so the report ran on a fuller build than the tarball ships — VERIFIED ROW-WISE
+# 2026-08-11 (#448): our 6,134,514 rows contain ZERO dangling-subject, zero
+# dangling-object and zero no-prefix edges (full scan against the nodes id set),
+# i.e. none of the class the report counts, and 6,134,514 + 190,506 = 6,325,020
+# exactly.
+#
+# Availability by v13 (2026-02-17) and v14 (2026-02-23) does not establish their
+# consumption of this archive or a production database reload. The frozen database
+# retains partial-load lineage to 01-24 plus additions; see docs/DATABASE_SNAPSHOT.md.
+# For recorded activity dependencies see provenance/taxonomy/README.md.
+#
+-
+  url: gdrive:withheld-1602-11-not-public
+  local_name: kg_microbe_core.tar.gz
+
+#
+# KG-Microbe-Core — 2026-01-24 snapshot (design-time graph)
+#
+# Recorded as ent:kg_microbe_0124 in act:r1_range_selection for the v10 design
+# (2026-01-30T11:58:07). This retrospective dependency declaration does not recover
+# an original byte-consumption receipt; chronology alone does not establish one.
+#
+# Uploaded 2026-07-27. Until then it existed as a single local copy and was NOT
+# distributed: a fresh clone got 01-31 and would silently have reproduced round-1
+# design work against the wrong graph. The two are not interchangeable — 01-24 has
+# 22 nodes 01-31 lacks, 01-31 has 2,302 that 01-24 lacks, and the 01-24 edges file
+# is the larger of the two.
+#
+# Verified byte-exact on upload (drive md5 31e8584d… equals local). Members
+# round-trip to the sha256s pinned in kg_artifacts_manifest.json.
+#
+# RELEASE ID: 20260117 (#435, 2026-08-10 — gap:kg_snapshot_release_id_unrecorded).
+# Unlike the 01-31 pair, this one is NOT byte-identical to the release it came from,
+# and cannot be: the edge `id` column is a fresh `urn:uuid:` minted per merge run, so
+# all 6,369,983 rows differ on it and no two merge outputs of the same graph ever
+# agree byte-for-byte. Equivalence was therefore established at the triple level —
+# sorting (subject, predicate, object) over our file and the release member gives the
+# same SHA256 4ad4456b…, with zero triples unique to either side.
+#
+# The NODES half is a strict SUBSET: 1,509,390 rows against the release member's
+# 1,509,418. The 28 missing ids are all GO/OBO annotation-property housekeeping terms
+# (goslim_*, gocheck_*, OIO:status, IAO:0000233, RO:0002161, RO:0002175); none appears
+# as a subject or object in the edges file, so no query can reach them. Origin of the
+# deficit unexplained.
+#
+# Also: 425,974 of the edges file's data rows carry embedded carriage returns. A
+# CR-tolerant read yields 6,795,958 rows from 6,369,983 real ones — the defect class
+# behind the production DB's silent edge loss (#435, #443).
+#
+# Extracts to kg_microbe_core_2026-01-24/ so it cannot collide with the 01-31
+# tarball, which extracts to kg_microbe_core/.
+#
+-
+  url: gdrive:withheld-1602-06-not-public
+  local_name: kg_microbe_core_2026-01-24.tar.gz
+
+#
+# MediaDive Transform
+# Transformed MediaDive data for microbial growth predictions
+#
+-
+  url: gdrive:withheld-1602-17-not-public
+  local_name: mediadive_transform.tar.gz
+
+#
+# MediaDive Ingredient Concentrations
+# Detailed ingredient concentration data from MediaDive
+#
+-
+  # NOTE: file on Google Drive is plain TSV despite the historical
+  # ".tar.gz" naming; do not run through the tarball extractor.
+  url: gdrive:withheld-1602-09-not-public
+  local_name: mediadive_ingredient_concentrations.tsv
+
+#
+# MicroMediaParam Chemical Mappings
+# Comprehensive table of media ingredient chemical properties with ChEBI mappings,
+# hydration states, concentration data, and molecular weights
+#
+# Pinned to MicroMediaParam commit b926640f (2025-12-21), the version input_data_manifest.json
+# records; the main branch would hand fresh clones whatever changes next (#1017).
+-
+  url: https://raw.githubusercontent.com/CultureBotAI/MicroMediaParam/b926640f3aaa485b0e8b09448cc48ceb2a870960/pipeline_output/merge_mappings/compound_mappings_strict_final.tsv
+  local_name: compound_mappings_strict_final.tsv
+
+#
+# MP Medium Ingredient Properties and Concentration Effects
+# Detailed table of ingredient properties and concentration effects for the MP medium
+#
+# The pinned, manuscript-era copy on the shared drive (the same file download_ber_cmm_am1.yaml
+# uses; sha256 matches input_data_manifest.json). The live Google Sheet exports the 44-column
+# original; this path requires the enriched 89-column CSV (#965).
+-
+  url: gdrive:1YKetbULW6_Z52_zXvZw_Jd0s8DfBnfmd
+  local_name: mp_medium_ingredient_properties.csv
+
+#
+# Bakta genome annotations (57 GFF3 files for test organisms)
+# Pre-computed to avoid hours of re-annotation; generated from data/raw/genomes/
+#
+-
+  url: gdrive:withheld-1602-05-not-public
+  local_name: bakta_annotations.tar.gz
+
+#
+# Graph embeddings (DeepWalk/SkipGram, 512-dim) — 2026-02-01 build (~3.5 GB)
+# Chemical similarity embeddings for KG-based ingredient search.
+#
+# The July reconstruction from this source, filtered to CHEBI: +
+# mediadive.ingredient: + mediadive.medium:, matches the 208,811-node count in
+# recommendations_v13_agentic.yaml. Source and reconstructed index have separate
+# pins. The original v13 index was overwritten without a checksum; its original
+# byte identity is not recovered by that count or by current checksum matches.
+#
+# The local_name below was CORRECTED 2026-07-27. It previously claimed this ID
+# was the v2 (2026-04-25) embedding, so `run.py download` saved the 2026-02-01
+# file under the v2 filename — a silent version mislabel. Verified against the
+# Drive metadata: this ID is titled
+# DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz
+# and is 3,481,466,528 bytes, identical to the local 2026-02-01 file.
+#
+# sha256: f95729c1ce4d... (full value in kg_artifacts_manifest.json)
+#
+-
+  url: gdrive:withheld-1602-02-not-public
+  local_name: DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz
+
+#
+# Graph embeddings v2 (2026-04-25, ~5.7 GB)
+# Retained later source. Produces a DIFFERENT index from the 2026-02-01
+# build (208,857 vs 208,811 nodes) — the two are NOT interchangeable, so keep
+# both entries and let the filenames distinguish them.
+# Contemporaneous documented graph-run label: 20260423_nometatraits. Exact graph
+# bytes, executed training command and named frozen MGA consumers remain unverified;
+# see provenance/reproduction/embedding_identity_2026-10-06.json. Installation date
+# does not establish consumption by a particular activity.
+#
+# Uploaded 2026-07-27 (previously absent from Drive; the repo copy came from
+# CommunityMech). Verified byte-exact after upload: Drive md5 f5d51d51… equals
+# the local md5, and size 5,693,643,085 matches.
+#
+# sha256: 0de03c4d... (full value in kg_artifacts_manifest.json)
+#
+-
+  url: gdrive:withheld-1602-30-not-public
+  local_name: DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz
+
+#
+# Pre-built DuckDB (~3.4 GiB; 3,645,386,752 bytes)
+# Not part of the public release (#1779): in the public copy of this file the
+# location below is a placeholder; see docs/DATABASE_SNAPSHOT.md.
+# Lets collaborators skip the multi-hour 'just build-db' step. Optional but
+# strongly recommended for analyst-style use. The snapshot preserves the frozen
+# production graph and seventeen sheet tabs (the sixteen tracked bundle tabs plus
+# the publications tab metadata); publication full texts, provenance records and
+# runtime-cache rows are excluded. A rebuild
+# from raw inputs does not reproduce this frozen state (docs/DATABASE_SNAPSHOT.md).
+# The adapter installs a first download at data/processed/microgrow.duckdb;
+# existing databases and WALs are retained, with the new download in data/raw/.
+# Previous prebuilts, retained unchanged (docs/DATABASE_SNAPSHOT.md, Publication history):
+#   2026-05-13 ID: withheld-1602-03-not-public
+#              sha256: 1bcf8be0b4312e758d6e9a5eb45f8b175f7d1eb969ba63e8bf28a634771aef84
+#   2026-10-01 ID: withheld-1602-14-not-public (sixteen sheet tabs)
+#              sha256: bfc1101ce167e3de6343d393487ab3f66ccd074f723567597050a077ec5d94f9
+# Published snapshot (2026-10-07, seventeen sheet tabs):
+#   ID: withheld-1602-32-not-public
+#   sha256: 673248c026312efbf9442d72d9fcc4223d420c795a5eb42bbdb8698077282805
+#
+-
+  url: gdrive:withheld-1602-32-not-public
+  local_name: microgrow.duckdb
+  # setup_collaborator verifies this before adoption, including cached downloads.
+  sha256: 673248c026312efbf9442d72d9fcc4223d420c795a5eb42bbdb8698077282805

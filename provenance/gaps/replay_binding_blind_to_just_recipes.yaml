@@ -1,0 +1,24 @@
+gap_id: gap:replay_binding_blind_to_just_recipes
+gap_type: UNVERIFIED_REPLAY
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: 'RESOLVED 2026-07-27. The resolver now reads the justfile: a `just <recipe>` command is resolved
+  to the script(s) that recipe executes, and those are hashed. Both affected activities were re-run and
+  are bound; after this fix, as of 2026-07-27, 24 of 24 replay outcomes carry a code_sha256, so no stamp
+  can survive an edit to the code behind it. Resolution is deliberately one level deep - a recipe that calls another recipe returns
+  nothing rather than a partial hash, so no false binding is ever recorded. Originally raised while verifying
+  our own fix: replay outcomes were bound to a SHA256 of the scripts a command invokes, so editing a replayed
+  script invalidates its VERIFIED stamp. That binding resolves direct invocations (a direct `uv run python
+  <script>` invocation) and, since a follow-up fix, behind a `cd`. It does NOT resolve commands of the
+  form `just <recipe>`: the command string contains no script token, so no hash is recorded and the stamp
+  survives edits to whatever the recipe runs. Two activities are affected - act:r1_analysis and act:r2_clustering
+  (as of the cd-aware fix earlier on 2026-07-27, 22 of 24 outcomes were bound; the archaeology of the
+  21/22/24 sequence is reconstructed with commit evidence in gap:r2_unverified_replay, #344).'
+consequence: None remaining. As of 2026-07-27, 24 of 24 replay outcomes carried a code_sha256 (the resolver
+  fix), and as of 2026-08-07, 25 of 25 outcomes do (act:r2_metric_sensitivity added the 25th on 2026-07-29)
+  - dated N-of-M claims deliberately, so the count gate can see this sentence (#358); a reader can rely
+  on a VERIFIED stamp meaning the code behind it is unchanged.
+remediation: Done. If a recipe is ever made to call another recipe, extend the resolver or state the command
+  directly in the ReplaySpec - it will return no hash rather than a wrong one, which is safe but silently
+  weakens the binding.

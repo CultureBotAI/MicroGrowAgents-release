@@ -1,0 +1,224 @@
+id: https://w3id.org/microgrow/audit-outputs
+name: audit-outputs
+title: Research Auditor Output Schema
+description: >
+  Schema for ResearchAuditor multi-scale audit system outputs.
+  Defines structures for workflow monitoring, checkpoint management,
+  and multi-level audit results.
+
+license: LicenseRef-LBNL-NonCommercial-2.0
+version: "1.0.0"
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  audit: https://w3id.org/microgrow/audit-outputs/
+
+default_prefix: audit
+
+imports:
+  - linkml:types
+
+classes:
+  WorkflowAuditResult:
+    description: >
+      Complete workflow audit result including all checkpoints,
+      file/data/provenance audits, and overall verdict.
+    tree_root: true
+    attributes:
+      workflow_id:
+        description: Unique workflow identifier
+        range: string
+        required: true
+      workflow_type:
+        description: Type of workflow being audited
+        range: WorkflowType
+        required: true
+      start_time:
+        description: Workflow start timestamp (ISO 8601)
+        range: datetime
+      end_time:
+        description: Workflow end timestamp (ISO 8601)
+        range: datetime
+      checkpoints:
+        description: List of audit checkpoints created during workflow
+        range: AuditCheckpoint
+        multivalued: true
+      file_audit:
+        description: Aggregated file-level audit results
+        range: FileAuditResult
+      data_audit:
+        description: Aggregated data-level audit results
+        range: DataAuditResult
+      provenance_audit:
+        description: Aggregated provenance audit results
+        range: ProvenanceAuditResult
+      overall_verdict:
+        description: Overall audit verdict for entire workflow
+        range: AuditVerdict
+        required: true
+      recommendations:
+        description: List of recommendations based on audit findings
+        range: string
+        multivalued: true
+
+  AuditCheckpoint:
+    description: >
+      Audit state snapshot at a specific workflow step.
+      Enables incremental feedback and pause/assess/apply pattern.
+    attributes:
+      checkpoint_id:
+        description: Unique checkpoint identifier
+        range: string
+        required: true
+        identifier: true
+      workflow_id:
+        description: Parent workflow identifier
+        range: string
+        required: true
+      step_number:
+        description: Workflow step number (1-indexed)
+        range: integer
+        required: true
+      timestamp:
+        description: Checkpoint creation time (ISO 8601)
+        range: datetime
+        required: true
+      agent_type:
+        description: Type of agent executed at this step
+        range: string
+      session_id:
+        description: Provenance session ID for this step
+        range: string
+      verdict:
+        description: Audit verdict for this checkpoint
+        range: AuditVerdict
+        required: true
+      requires_human_review:
+        description: Whether checkpoint requires human review
+        range: boolean
+
+  FileAuditResult:
+    description: >
+      File-level audit findings including structure comparison,
+      checksum verification, and schema validation.
+    attributes:
+      files_expected:
+        description: List of expected file paths
+        range: string
+        multivalued: true
+      files_found:
+        description: List of files found matching expected
+        range: string
+        multivalued: true
+      files_missing:
+        description: List of expected files not found
+        range: string
+        multivalued: true
+      files_unexpected:
+        description: List of files found but not expected
+        range: string
+        multivalued: true
+      validation_status:
+        description: Overall file validation status
+        range: ValidationStatus
+        required: true
+
+  DataAuditResult:
+    description: >
+      Statistical data audit findings including schema validation,
+      summary statistics, outlier detection, and drift analysis.
+    attributes:
+      dataset_path:
+        description: Path to dataset being audited
+        range: string
+        required: true
+      schema_valid:
+        description: Whether dataset schema matches expectations
+        range: boolean
+        required: true
+      row_count:
+        description: Number of rows in dataset
+        range: integer
+      column_count:
+        description: Number of columns in dataset
+        range: integer
+      data_drift_score:
+        description: Data drift score (0.0 = no drift, 1.0 = maximum drift)
+        range: float
+        minimum_value: 0.0
+        maximum_value: 1.0
+      validation_status:
+        description: Overall data validation status
+        range: ValidationStatus
+        required: true
+
+  ProvenanceAuditResult:
+    description: >
+      Provenance trace audit findings including session analysis,
+      tool call tracking, decision logging, and consistency scoring.
+    attributes:
+      session_id:
+        description: Provenance session identifier
+        range: string
+        required: true
+        identifier: true
+      agent_type:
+        description: Type of agent that created this session
+        range: string
+      duration_ms:
+        description: Session duration in milliseconds
+        range: integer
+      event_count:
+        description: Number of events recorded in session
+        range: integer
+      consistency_score:
+        description: Provenance consistency score (0.0-1.0)
+        range: float
+        minimum_value: 0.0
+        maximum_value: 1.0
+      anomalies:
+        description: List of detected anomalies in execution
+        range: string
+        multivalued: true
+
+enums:
+  WorkflowType:
+    description: Types of workflows that can be audited
+    permissible_values:
+      experimental_analysis:
+        description: Experimental data analysis workflow
+      design_generation:
+        description: Plate design generation workflow
+      optimization:
+        description: Media optimization workflow
+      interpretation:
+        description: Results interpretation workflow
+      validation:
+        description: Data validation workflow
+
+  AuditVerdict:
+    description: Audit verdict levels
+    permissible_values:
+      PASS:
+        description: Audit passed all checks, workflow can proceed
+      WARNING:
+        description: Audit found issues but workflow can proceed with caution
+      FAIL:
+        description: Audit found critical issues, workflow should halt
+      SKIPPED:
+        description: >-
+          Step had no usable data to act on (e.g. no stats file, no recognized
+          measurement columns) and was not run at all -- an expected, benign
+          outcome, distinct from WARNING (which implies something ran and
+          needs review). Added for #660/#664: a checkpoint that never ran must
+          not be indistinguishable from one that ran and passed.
+
+  ValidationStatus:
+    description: Validation status levels
+    permissible_values:
+      PASS:
+        description: Validation passed
+      FAIL:
+        description: Validation failed
+      PARTIAL:
+        description: Partial validation (some checks passed, some failed)

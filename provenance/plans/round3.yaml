@@ -1,0 +1,61 @@
+# Experiment plan (#254, #1314). Schema: src/microgrowagents/schema/instrument_assay.yaml
+plan_id: plan:round3
+round_id: DBTL3
+description: >-
+  Round 3 (operator folder dbtl2; ART files DBTL3) tests the 70 medium recipes
+  recommended by ART after training on round-2 AUC_740 replicate data, split
+  into 35 exploitation and 35 exploration designs (plus ctrl_media and
+  MP_succinate controls across 4 plates, 312 wells total). Whether the round
+  enters the manuscript was subject to a pre-specified 3-part inclusion gate
+  (#1314); the gate's outcome and the round's results are in the Round-3
+  records, which the public release leaves out (#1670, #1680). Read on the Biolog Odin (continuous
+  590 and 740 nm growth kinetics) and 96 deep-well plates sampled at ~3, 7, 22 h
+  for OD600 and arsenazo III (650 nm) soluble-Nd depletion from a 15 uM spike.
+design_ref: data/experimental/dbtl2/design_assigned.csv
+nd_dose_um: 15.0
+endpoint_convention: >-
+  Kinetics integrated over the first 144 reads, the read count of ART's round-2
+  training window; the reads run longer. The times of those reads on each plate,
+  and how they compare with round 2's, are in the Round-3 records (#1427, #1680,
+  #1761). Deep-well timepoints sampled at ~3 h, ~7 h, and ~22 h.
+objectives:
+  - objective_id: obj:r3_growth_standalone
+    goal: Maximise biomass across the design space (primary standalone growth reporting).
+    analysis_axis: Odin 590 nm AUC (first 144 reads) against each design's own-plate ctrl_media
+    instrument: agent:biolog_reader
+    assay: assay:od_biomass
+    modality: mod:r3_growth_590
+    notes: >-
+      Primary growth readout is 590 nm AUC against own-plate ctrl_media (owner
+      decision 2026-10-12, #1314).
+  - objective_id: obj:r3_art_predicted_vs_observed
+    goal: Compare ART predictions against observed outcomes on ART's own basis.
+    analysis_axis: Odin 740 nm AUC (first 144 reads) at condition level
+    instrument: agent:biolog_reader
+    assay: assay:od_biomass
+    modality: mod:r3_growth_740
+    notes: >-
+      Condition-level comparison of ART predicted vs observed AUC_740 (#1314,
+      #1315). Never ranked against 590 nm metrics.
+  - objective_id: obj:r3_nd_depletion
+    goal: >-
+      Quantify soluble-Nd depletion from the 15 uM spike in deep-well cultures
+      (arsenazo III assay).
+    analysis_axis: arsenazo 650 nm calibrated Nd_uM remaining at ~3, 7, 22 h
+    instrument: agent:arsenazo_plate_reader_r3
+    assay: assay:arsenazo_nd
+    modality: mod:r3_nd_650
+    notes: >-
+      Measures soluble-Nd depletion at a single 15 uM dose, not confirmed
+      biological uptake (claim:r3_nd_depletion_not_uptake; round 2's proxy
+      caveat is a claim of the round-2 manifest of record). Read at 650 nm
+      (supplement).
+  - objective_id: obj:r3_deepwell_growth
+    goal: Endpoint optical density check on deep-well cultures.
+    analysis_axis: Deep-well 600 nm OD at ~3, 7, 22 h
+    instrument: agent:arsenazo_plate_reader_r3
+    assay: assay:od_biomass
+    modality: mod:r3_deepwell_od600
+    notes: >-
+      Biomass in the deep-well culture plates sampled at ~3, ~7, ~22 h
+      (supplement).

@@ -1,0 +1,239 @@
+{
+  "finished_utc": "2026-10-20T00:11:04.260853+00:00",
+  "gpg": {
+    "path": "/opt/homebrew/bin/gpg",
+    "sha256": "8fc5f38e275f071a09d0446b6514ceef7de4aee1b64477c382ed6ed1a510502e",
+    "version": "gpg (GnuPG) 2.5.20"
+  },
+  "gpgv": {
+    "path": "/opt/homebrew/bin/gpgv",
+    "sha256": "3acba9c56f2e5d02e92584771f2dfed78979c4c624cccaa8d6e1bac6039e06b4",
+    "version": "gpgv (GnuPG) 2.5.20"
+  },
+  "helper_sha256": "e6858ec03e829952491e1f1ee0b4701b0295176f910d6945fa0bd99371f0ef68",
+  "issue": 1457,
+  "limits": [
+    "Authenticates only these exact source descriptors against keys retrieved from the official current Debian developer/maintainer key service over HTTPS.",
+    "Current key-service membership does not independently establish historical membership or a complete historical revocation timeline.",
+    "Does not verify source archive payloads, Debian binary-package publisher signatures, original installed headers, build execution, or final incorporated source.",
+    "Previous recovery receipts remain unchanged; this is a later signature-verification supplement, not a historical build receipt.",
+    "The recorded DSC SHA256 binds the entire retained file. OpenPGP authenticates the canonicalized cleartext descriptor/checksum inventory, not every byte of its ASCII armor or transport formatting.",
+    "Offline replay retains the original key-acquisition time and response. It checks expiry at replay time but does not refresh later revocations or current Debian keyring membership."
+  ],
+  "packages": [
+    {
+      "descriptor": "libclang-common-19-dev/downloads/llvm-toolchain-19_19.1.7-3.dsc",
+      "descriptor_bytes": 8200,
+      "descriptor_sha256": "1559a483908ca0c8d4124448a551da5f87ab644771352a5335b1b01d07fe732f",
+      "expected_signing_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+      "key_acquisition": {
+        "bytes": 29268,
+        "http_status": 200,
+        "offline_replay": {
+          "replayed_utc": "2026-10-20T00:11:04.072292+00:00",
+          "scope": "copied exact earlier HTTPS key response; decoding, key-state inspection and native signature verification are rerun",
+          "source_receipt_sha256": "da3123f47545cdf2417eb80610972e06deb5159616950b4b93ff78faa6c25773"
+        },
+        "resolved_url": "https://keyring.debian.org/pks/lookup?op=get&search=0xB60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+        "retrieved_utc": "2026-10-20T00:06:34.931828+00:00",
+        "sha256": "26645f566f878450ff423d775058648aff3e67358ef0ce375873ed8b00d78d60",
+        "trust_basis": "HTTPS response from official current Debian developer/maintainer key service; full fingerprint checked separately",
+        "url": "https://keyring.debian.org/pks/lookup?op=get&search=0xB60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1"
+      },
+      "key_binding": {
+        "primary_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+        "relevant_keys": [
+          {
+            "capabilities": "scESC",
+            "created_unix": 1242053086,
+            "expires_unix": 0,
+            "fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+            "kind": "pub",
+            "primary_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+            "validity": "-"
+          }
+        ],
+        "signing_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+        "signing_key_kind": "pub"
+      },
+      "key_state_check": "gpg --show-keys machine-readable primary/signing-key revocation, expiry and capabilities checked separately from gpgv",
+      "keyring_sha256": "516e36f9a3f742e035a4ead0150c6cc910d62021d293fb313988ca550e2c5975",
+      "package": "libclang-common-19-dev",
+      "recovery_receipt": "provenance/license_audit/20261019/debian-headers/libclang-common-19-dev/receipt.json",
+      "recovery_receipt_sha256": "1694158baf129c87bde0e5781b94d20115492e66935b9cca7c9eca3394b3ee02",
+      "signature_scope": "OpenPGP canonicalized cleartext descriptor and its declared checksum inventory",
+      "source_archive_payloads_verified_by_this_check": false,
+      "status": "signature-verified",
+      "verification": {
+        "diagnostic_stderr_sha256": "92d3bada8e63a09029ce8ec6b3129391b30dc45d09776666acaf9ca9e8554c82",
+        "hash_algorithm": 10,
+        "observed_status_tags": [
+          "GOODSIG",
+          "KEY_CONSIDERED",
+          "NEWSIG",
+          "SIG_ID",
+          "VALIDSIG"
+        ],
+        "primary_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+        "public_key_algorithm": 1,
+        "signature_class": "01",
+        "signature_created_unix": 1741948838,
+        "signature_expires_unix": 0,
+        "signature_verified": true,
+        "signature_version": 4,
+        "signing_fingerprint": "B60DB5994D39BEC4D1A95CCF7E6528DA752F1BE1",
+        "status_stdout_sha256": "7f12633fdb93d94143c85889e4a2b93b5f51ac54419dd9ba544fc730e22f2a20",
+        "verification_returncode": 0
+      },
+      "whole_file_sha256_scope": "entire retained DSC, including armor; separate from signature coverage"
+    },
+    {
+      "descriptor": "libstdcxx-14-dev/downloads/gcc-14_14.2.0-19.dsc",
+      "descriptor_bytes": 47347,
+      "descriptor_sha256": "7db1e202cce66617e9134a662c877a3a773de5b612fd52179815877e0ecfb847",
+      "expected_signing_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+      "key_acquisition": {
+        "bytes": 8785,
+        "http_status": 200,
+        "offline_replay": {
+          "replayed_utc": "2026-10-20T00:11:04.141021+00:00",
+          "scope": "copied exact earlier HTTPS key response; decoding, key-state inspection and native signature verification are rerun",
+          "source_receipt_sha256": "da3123f47545cdf2417eb80610972e06deb5159616950b4b93ff78faa6c25773"
+        },
+        "resolved_url": "https://keyring.debian.org/pks/lookup?op=get&search=0xD56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+        "retrieved_utc": "2026-10-20T00:06:35.648201+00:00",
+        "sha256": "2593077d65942a9636a5f22a92a3d0428f1c6a313cd9412f3149d9ab9cf4413a",
+        "trust_basis": "HTTPS response from official current Debian developer/maintainer key service; full fingerprint checked separately",
+        "url": "https://keyring.debian.org/pks/lookup?op=get&search=0xD56571B88A8BBAF140BF63D6BD7EAA60778FA6F5"
+      },
+      "key_binding": {
+        "primary_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+        "relevant_keys": [
+          {
+            "capabilities": "scESC",
+            "created_unix": 1418121576,
+            "expires_unix": 0,
+            "fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+            "kind": "pub",
+            "primary_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+            "validity": "-"
+          }
+        ],
+        "signing_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+        "signing_key_kind": "pub"
+      },
+      "key_state_check": "gpg --show-keys machine-readable primary/signing-key revocation, expiry and capabilities checked separately from gpgv",
+      "keyring_sha256": "26ebf6413d5d2e604699a5ba891a3dcdda19d1423a6d6a4b3e10ae72c9e56dec",
+      "package": "libstdc++-14-dev",
+      "recovery_receipt": "provenance/license_audit/20261019/debian-headers/libstdc++-14-dev/receipt.json",
+      "recovery_receipt_sha256": "594bcb219d5d0f892d4d1d613204c2c29b0e468bbc3ddc0ca3c1034590eee0e9",
+      "signature_scope": "OpenPGP canonicalized cleartext descriptor and its declared checksum inventory",
+      "source_archive_payloads_verified_by_this_check": false,
+      "status": "signature-verified",
+      "verification": {
+        "diagnostic_stderr_sha256": "73b6a3795bc8ba2e8f5fe4b9350769e1bf78b89c74528256c88d68290781b899",
+        "hash_algorithm": 10,
+        "observed_status_tags": [
+          "GOODSIG",
+          "KEY_CONSIDERED",
+          "NEWSIG",
+          "SIG_ID",
+          "VALIDSIG"
+        ],
+        "primary_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+        "public_key_algorithm": 1,
+        "signature_class": "01",
+        "signature_created_unix": 1742004956,
+        "signature_expires_unix": 0,
+        "signature_verified": true,
+        "signature_version": 4,
+        "signing_fingerprint": "D56571B88A8BBAF140BF63D6BD7EAA60778FA6F5",
+        "status_stdout_sha256": "6225bdb162304af1d949db48f77055fb9a0eda2ccc096a483717b712480211c0",
+        "verification_returncode": 0
+      },
+      "whole_file_sha256_scope": "entire retained DSC, including armor; separate from signature coverage"
+    },
+    {
+      "descriptor": "linux-libc-dev/downloads/linux_6.12.111-1.dsc",
+      "descriptor_bytes": 290418,
+      "descriptor_sha256": "6935287a25ed12865714b53cb936959db5875ee025abdaadea8df6335fe74d55",
+      "expected_signing_fingerprint": "4644409808C171E05531DDEE054CB8F31343CF44",
+      "key_acquisition": {
+        "bytes": 486665,
+        "http_status": 200,
+        "offline_replay": {
+          "replayed_utc": "2026-10-20T00:11:04.204767+00:00",
+          "scope": "copied exact earlier HTTPS key response; decoding, key-state inspection and native signature verification are rerun",
+          "source_receipt_sha256": "da3123f47545cdf2417eb80610972e06deb5159616950b4b93ff78faa6c25773"
+        },
+        "resolved_url": "https://keyring.debian.org/pks/lookup?op=get&search=0x4644409808C171E05531DDEE054CB8F31343CF44",
+        "retrieved_utc": "2026-10-20T00:06:37.118864+00:00",
+        "sha256": "688c7897e208efa00d38e6c1f0330990bdf0e20293c5344f555e16011d362c62",
+        "trust_basis": "HTTPS response from official current Debian developer/maintainer key service; full fingerprint checked separately",
+        "url": "https://keyring.debian.org/pks/lookup?op=get&search=0x4644409808C171E05531DDEE054CB8F31343CF44"
+      },
+      "key_binding": {
+        "primary_fingerprint": "04A4407CB9142C23030C17AE789D6F057FD863FE",
+        "relevant_keys": [
+          {
+            "capabilities": "scESC",
+            "created_unix": 1242015102,
+            "expires_unix": 1817235812,
+            "fingerprint": "04A4407CB9142C23030C17AE789D6F057FD863FE",
+            "kind": "pub",
+            "primary_fingerprint": "04A4407CB9142C23030C17AE789D6F057FD863FE",
+            "validity": "-"
+          },
+          {
+            "capabilities": "s",
+            "created_unix": 1379600996,
+            "expires_unix": 1817235850,
+            "fingerprint": "4644409808C171E05531DDEE054CB8F31343CF44",
+            "kind": "sub",
+            "primary_fingerprint": "04A4407CB9142C23030C17AE789D6F057FD863FE",
+            "validity": "-"
+          }
+        ],
+        "signing_fingerprint": "4644409808C171E05531DDEE054CB8F31343CF44",
+        "signing_key_kind": "sub"
+      },
+      "key_state_check": "gpg --show-keys machine-readable primary/signing-key revocation, expiry and capabilities checked separately from gpgv",
+      "keyring_sha256": "312652912accf6699bea0c1f73955c8a617b667256b4496d8468278daabc0d49",
+      "package": "linux-libc-dev",
+      "recovery_receipt": "provenance/license_audit/20261019/debian-headers/linux-libc-dev/receipt.json",
+      "recovery_receipt_sha256": "c3a2c2857e76e8606a476d22f196e0dad3fa3591f0b2384fa559056188dde976",
+      "signature_scope": "OpenPGP canonicalized cleartext descriptor and its declared checksum inventory",
+      "source_archive_payloads_verified_by_this_check": false,
+      "status": "signature-verified",
+      "verification": {
+        "diagnostic_stderr_sha256": "5a849862d9ed712829256fed54667e3199861ff810fc5e7565b4ddc4d7af2dff",
+        "hash_algorithm": 10,
+        "observed_status_tags": [
+          "GOODSIG",
+          "KEY_CONSIDERED",
+          "NEWSIG",
+          "NOTATION_DATA",
+          "NOTATION_FLAGS",
+          "NOTATION_NAME",
+          "SIG_ID",
+          "VALIDSIG"
+        ],
+        "primary_fingerprint": "04A4407CB9142C23030C17AE789D6F057FD863FE",
+        "public_key_algorithm": 1,
+        "signature_class": "01",
+        "signature_created_unix": 1790598010,
+        "signature_expires_unix": 0,
+        "signature_verified": true,
+        "signature_version": 4,
+        "signing_fingerprint": "4644409808C171E05531DDEE054CB8F31343CF44",
+        "status_stdout_sha256": "9596a7d6eb8dde454aa05d2dbd4b16ded5159ccae2f683844786ec079d03718b",
+        "verification_returncode": 0
+      },
+      "whole_file_sha256_scope": "entire retained DSC, including armor; separate from signature coverage"
+    }
+  ],
+  "rpm_signatures_verified": false,
+  "schema_version": 1,
+  "started_utc": "2026-10-20T00:11:04.036064+00:00",
+  "status": "selected-descriptor-signatures-verified"
+}

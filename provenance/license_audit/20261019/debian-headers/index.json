@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-19",
+  "independent_review": {
+    "helper_sha256": "751e21e4d36ac6a299272d69c6fad77c0d95bbdc5f77e67b2aa2a0f106e4e6f4",
+    "sha256": "75d7916212a68a02bf20a06a2b352c6ee694c571db0a6add9327ead55e4d9ac1",
+    "source": "tmp/debian-header-records-v2-independent-review.json"
+  },
+  "issue": 1457,
+  "limits": "Package/version correlation only. Original installed header bytes and final compiled inclusion are unverified; original upstream source archives were not downloaded; PGP signatures were not verified.",
+  "packages": {
+    "libc6-dev": {
+      "architecture": "arm64",
+      "files": [
+        {
+          "bytes": 67115,
+          "file": "libc6-dev/receipt.json",
+          "sha256": "376aed6043d126dc8fabad653663829e2890f2f990be94b3ec31b4cdaabf5063",
+          "source_relative_path": "libc6-dev/receipt.json"
+        },
+        {
+          "bytes": 51200,
+          "file": "libc6-dev/notices/usr/share/doc/libc6-dev/copyright",
+          "sha256": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d",
+          "source_relative_path": "libc6-dev/notices/usr/share/doc/libc6-dev/copyright"
+        },
+        {
+          "bytes": 51200,
+          "file": "libc6-dev/source-notices/debian/copyright",
+          "sha256": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d",
+          "source_relative_path": "libc6-dev/source-notices/debian/copyright"
+        }
+      ],
+      "matched_external_headers_count": 175,
+      "source_package": {
+        "name": "glibc",
+        "version": "2.41-12+deb13u4"
+      },
+      "version": "2.41-12+deb13u4"
+    },
+    "libclang-common-19-dev": {
+      "architecture": "arm64",
+      "files": [
+        {
+          "bytes": 16701,
+          "file": "libclang-common-19-dev/receipt.json",
+          "sha256": "1694158baf129c87bde0e5781b94d20115492e66935b9cca7c9eca3394b3ee02",
+          "source_relative_path": "libclang-common-19-dev/receipt.json"
+        },
+        {
+          "bytes": 6967,
+          "file": "libclang-common-19-dev/notices/usr/share/doc/libclang-common-19-dev/copyright",
+          "sha256": "4c22cf66ddd6dfae2ac4e034342f93a9c96581d5e88c7bb700a125a71cf66cd7",
+          "source_relative_path": "libclang-common-19-dev/notices/usr/share/doc/libclang-common-19-dev/copyright"
+        },
+        {
+          "bytes": 6967,
+          "file": "libclang-common-19-dev/source-notices/debian/copyright",
+          "sha256": "4c22cf66ddd6dfae2ac4e034342f93a9c96581d5e88c7bb700a125a71cf66cd7",
+          "source_relative_path": "libclang-common-19-dev/source-notices/debian/copyright"
+        }
+      ],
+      "matched_external_headers_count": 26,
+      "source_package": {
+        "name": "llvm-toolchain-19",
+        "version": "1:19.1.7-3"
+      },
+      "version": "1:19.1.7-3+b1"
+    },
+    "libstdc++-14-dev": {
+      "architecture": "arm64",
+      "files": [
+        {
+          "bytes": 90394,
+          "file": "libstdc++-14-dev/receipt.json",
+          "sha256": "594bcb219d5d0f892d4d1d613204c2c29b0e468bbc3ddc0ca3c1034590eee0e9",
+          "source_relative_path": "libstdcxx-14-dev/receipt.json"
+        },
+        {
+          "bytes": 69004,
+          "file": "libstdc++-14-dev/source-notices/debian/copyright",
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+          "source_relative_path": "libstdcxx-14-dev/source-notices/debian/copyright"
+        },
+        {
+          "bytes": 69063,
+          "file": "libstdc++-14-dev/source-notices/debian/copyright.in",
+          "sha256": "bde7825fef06e0d615b527f022527e96878d083ce221d7ac142f0349218fc8b8",
+          "source_relative_path": "libstdcxx-14-dev/source-notices/debian/copyright.in"
+        }
+      ],
+      "matched_external_headers_count": 251,
+      "source_package": {
+        "name": "gcc-14",
+        "version": "14.2.0-19"
+      },
+      "version": "14.2.0-19"
+    },
+    "linux-libc-dev": {
+      "architecture": "all",
+      "files": [
+        {
+          "bytes": 14295,
+          "file": "linux-libc-dev/receipt.json",
+          "sha256": "c3a2c2857e76e8606a476d22f196e0dad3fa3591f0b2384fa559056188dde976",
+          "source_relative_path": "linux-libc-dev/receipt.json"
+        },
+        {
+          "bytes": 11761,
+          "file": "linux-libc-dev/notices/usr/share/doc/linux-libc-dev/copyright",
+          "sha256": "2ae27ed8a5581e2cc4969c266e655a280a8982f87dfe72c011c3f03d91897076",
+          "source_relative_path": "linux-libc-dev/notices/usr/share/doc/linux-libc-dev/copyright"
+        },
+        {
+          "bytes": 11761,
+          "file": "linux-libc-dev/source-notices/debian/copyright",
+          "sha256": "2ae27ed8a5581e2cc4969c266e655a280a8982f87dfe72c011c3f03d91897076",
+          "source_relative_path": "linux-libc-dev/source-notices/debian/copyright"
+        }
+      ],
+      "matched_external_headers_count": 22,
+      "source_package": {
+        "name": "linux",
+        "version": "6.12.111-1"
+      },
+      "version": "6.12.111-1"
+    }
+  },
+  "retention_helper_sha256": "1fe82ed999b6e2a4b17988f014259c04c8c6476e67dc6dba7b3bac6b5e31721e",
+  "schema": "mga-debian-header-record-retention-v1",
+  "scope": "Exact recovery receipts and unmodified binary/source copyright text; no header payload or package/source archive copied.",
+  "source_root": "tmp/debian-header-records-v2"
+}

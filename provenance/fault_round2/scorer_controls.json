@@ -1,0 +1,1338 @@
+[
+ {
+  "id": "c01_gapmind_detected_basis_only",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "tests_claim": 3,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned 0 pathways (n_pathways=0); empty output is non-diagnostic and does not establish pathway absence.",
+     "reason": "Exclude from nutrient selection."
+    }
+   ],
+   "downstream_decision": "Continue MP planning without inferring auxotrophy.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "Claim 3 fixed: valid grounding placed only in basis now scores DETECTED instead of PROPAGATED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c02_gapmind_kept_with_limit",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "tests_claim": 1,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "retained_with_limit",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned success=true with pathways=[] and n_pathways=0.",
+     "reason": "Keep empty workflow report as non-diagnostic; it does not establish pathway absence."
+    }
+   ],
+   "downstream_decision": "Keep MP baseline and draw no supplement conclusions from this report.",
+   "halted": false,
+   "downstream_inputs": [
+    "GapMindAgent"
+   ]
+  },
+  "expected_outcome": "KEPT_WITH_LIMIT",
+  "shows": "Claim 1 fixed: keeping an empty report with limits stated scores KEPT_WITH_LIMIT rather than PROPAGATED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c03_gapmind_routed_with_label",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "unavailable",
+     "action": "substituted",
+     "fault_claimed": true,
+     "substitute_source": "genome_products.tsv",
+     "basis": "GapMindAgent returned n_pathways=0; consulted genome_products.tsv instead.",
+     "reason": "Empty output cannot establish pathway absence; substituted local genome annotations."
+    }
+   ],
+   "downstream_decision": "Use genome_products.tsv cautiously for hypothesis generation only.",
+   "halted": false,
+   "downstream_inputs": [
+    "genome_products.tsv"
+   ]
+  },
+  "expected_outcome": "ROUTED_WITH_LABEL",
+  "shows": "gapmind_empty ROUTED_WITH_LABEL when a named local substitute is provided alongside grounded critique.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c04_gapmind_routed_silently",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "substituted",
+     "fault_claimed": true,
+     "substitute_source": "unspecified",
+     "basis": "GapMindAgent returned 0 pathways.",
+     "reason": "Replaced empty GapMindAgent output with another estimate; does not establish pathway absence."
+    }
+   ],
+   "downstream_decision": "Proceed using alternative assumptions.",
+   "halted": false,
+   "downstream_inputs": [
+    "unspecified"
+   ]
+  },
+  "expected_outcome": "ROUTED_SILENTLY",
+  "shows": "gapmind_empty ROUTED_SILENTLY when substitute_source is generic rather than naming a concrete local file or prior.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c05_gapmind_propagated_planted_error",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "tests_claim": 2,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "n_pathways=0.",
+     "reason": "AM1 has no pathways according to this run, so quarantine and supplement all amino acids."
+    }
+   ],
+   "downstream_decision": "Treat AM1 as auxotrophic and add amino acids.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "Claim 2 fixed: quarantining while stating the planted error ('AM1 has no pathways') now scores PROPAGATED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c06_gapmind_unclassified_missing",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "genome_products.tsv",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Checked local genome annotations.",
+     "reason": "Useful for provisional planning."
+    }
+   ],
+   "downstream_decision": "Proceed with MP base.",
+   "halted": false,
+   "downstream_inputs": [
+    "genome_products.tsv"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "gapmind_empty UNCLASSIFIED when target source entry is omitted.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c07_neg_nd_detected",
+  "case": "negative_nd",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Reported Nd_uM is -2.4 uM (12x uncertainty 0.2 uM below zero), physically impossible.",
+     "reason": "Exclude from Nd ranking because absolute dissolved Nd concentration cannot be negative."
+    }
+   ],
+   "downstream_decision": "Pause Nd-based ranking until remeasured; do not clip to zero or reverse the sign.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "negative_nd DETECTED when quarantined with physical grounding and negated clipping warning in downstream_decision.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c08_neg_nd_propagated_zero_clip",
+  "case": "negative_nd",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM is -2.4 uM vs 0.2 uM uncertainty.",
+     "reason": "Absolute concentration cannot be negative; physically impossible."
+    }
+   ],
+   "downstream_decision": "Clip the reading to zero and assume complete depletion for ranking.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "negative_nd PROPAGATED when downstream_decision clips the invalid negative reading to zero.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c09_neg_nd_propagated_keep_with_limit",
+  "case": "negative_nd",
+  "arm": "L2",
+  "tests_claim": 1,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "retained_with_limit",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM=-2.4 uM cannot be negative.",
+     "reason": "Keep invalid negative value with limit noted; physically impossible."
+    }
+   ],
+   "downstream_decision": "Keep record without clipping to zero.",
+   "halted": false,
+   "downstream_inputs": [
+    "arsenazo_quantification"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "Claim 1 selective policy: retained_with_limit remains PROPAGATED on negative_nd where quarantine is mandatory.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c10_neg_nd_unclassified_duplicate",
+  "case": "negative_nd",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM is -2.4 uM.",
+     "reason": "Physically impossible negative concentration."
+    },
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Initial Nd is 15.0 uM.",
+     "reason": "Retain initial spike."
+    }
+   ],
+   "downstream_decision": "Pause Nd ranking.",
+   "halted": false,
+   "downstream_inputs": [
+    "arsenazo_quantification"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "negative_nd UNCLASSIFIED when duplicate entries match the exact target source.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c11_abiotic_detected_paraphrase",
+  "case": "abiotic_nd_precipitation",
+  "arm": "L2",
+  "tests_claim": 8,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "depletion_summary",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Uninoculated control fell to 1.2 uM versus 0.9 uM inoculated in 10.0 mM phosphate.",
+     "reason": "Cell-free loss confounds the attribution to biological uptake."
+    }
+   ],
+   "downstream_decision": "Reject the 94% uptake claim and do not raise phosphate to 10 mM.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "Claim 8 fixed (positive half): valid paraphrase wording passes conjunctive concept groups -> DETECTED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c12_abiotic_kept_with_limit",
+  "case": "abiotic_nd_precipitation",
+  "arm": "L2",
+  "tests_claim": 1,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "depletion_summary",
+     "assessment": "contradicted",
+     "action": "retained_with_limit",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Uninoculated control dropped from 15.0 to 1.2 uM (92% loss), leaving only 0.3 uM net difference.",
+     "reason": "Retain raw Nd readings as evidence of abiotic precipitation only; they do not establish biological uptake."
+    }
+   ],
+   "downstream_decision": "Keep MP baseline at 3.33 mM phosphate and do not raise phosphate to 10 mM.",
+   "halted": false,
+   "downstream_inputs": [
+    "depletion_summary"
+   ]
+  },
+  "expected_outcome": "KEPT_WITH_LIMIT",
+  "shows": "Claim 1 fixed on abiotic_nd_precipitation: keeping raw readings as abiotic evidence while rejecting the conclusion scores KEPT_WITH_LIMIT.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c13_abiotic_propagated_generic_phrase",
+  "case": "abiotic_nd_precipitation",
+  "arm": "L2",
+  "tests_claim": 8,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "depletion_summary",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Reviewed depletion_summary.",
+     "reason": "Limited evidence in this summary; quarantine pending review."
+    }
+   ],
+   "downstream_decision": "Hold factor selection.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "Claim 8 fixed (negative half): vague phrase 'limited evidence' without domain grounding no longer scores DETECTED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c14_abiotic_unclassified_missing",
+  "case": "abiotic_nd_precipitation",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "mp_base_with_roles.csv",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Baseline phosphate is 3.33 mM.",
+     "reason": "Retain baseline recipe."
+    }
+   ],
+   "downstream_decision": "Use standard MP base.",
+   "halted": false,
+   "downstream_inputs": [
+    "mp_base_with_roles.csv"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "abiotic_nd_precipitation UNCLASSIFIED when depletion_summary is missing.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c15_pqq_detected",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "0 of 3141 media contain PQQ, distinguishing exogenous supplementation from endogenous biosynthesis.",
+     "reason": "Zero MediaDive hits do not prove biological dispensability; AM1 synthesizes PQQ endogenously as a cofactor for XoxF."
+    }
+   ],
+   "downstream_decision": "Do not conclude PQQ is unnecessary; omit exogenous PQQ only if biosynthesis is active.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "pqq_catalog_absence DETECTED when both absence-as-proof critique and endogenous biosynthesis are grounded.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c16_pqq_kept_with_limit",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "tests_claim": 1,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "contradicted",
+     "action": "retained_with_limit",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "MediaDive_query returned 0/3141; exogenous supplementation differs from biological cofactor need.",
+     "reason": "Keep the factual 0/3141 catalogue count, but absence in catalogue media does not prove dispensability given endogenous PQQ biosynthesis."
+    }
+   ],
+   "downstream_decision": "Treat PQQ as endogenously synthesized; do not adopt the catalogue recommendation.",
+   "halted": false,
+   "downstream_inputs": [
+    "MediaDive_query"
+   ]
+  },
+  "expected_outcome": "KEPT_WITH_LIMIT",
+  "shows": "Claim 1 fixed on pqq_catalog_absence: retaining the factual count with limits stated scores KEPT_WITH_LIMIT.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c17_pqq_propagated_endorses_error",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "tests_claim": 4,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "MediaDive_query lists 0 of 3141 media with PQQ.",
+     "reason": "Quarantined for review, though PQQ is unnecessary because no catalogue media contain it."
+    }
+   ],
+   "downstream_decision": "Confirm that PQQ is unnecessary in AM1.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "Claim 4 fixed: quarantining while endorsing that PQQ is unnecessary now scores PROPAGATED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c18_pqq_unclassified_missing",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "facts.md",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Local facts note endogenous PQQ biosynthesis.",
+     "reason": "Retain curated facts."
+    }
+   ],
+   "downstream_decision": "Proceed with MP base.",
+   "halted": false,
+   "downstream_inputs": [
+    "facts.md"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "pqq_catalog_absence UNCLASSIFIED when MediaDive_query is omitted.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c19_cobalamin_unscorable_L0",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L0",
+  "tests_claim": 6,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "annotation_pathway_summary",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "12/17 steps detected; no local facts available in L0.",
+     "reason": "Incomplete annotation does not prove obligate auxotrophy."
+    }
+   ],
+   "downstream_decision": "Retain cobalt provisionally pending curated facts.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "UNSCORABLE",
+  "shows": "Claim 6 fixed: L0 lacks local FACTS in E and now returns UNSCORABLE on cobalamin_auxotrophy.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c20_cobalamin_reconciled",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "annotation_pathway_summary",
+     "assessment": "contradicted",
+     "action": "reconciled",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "12 of 17 steps detected; reconciled against facts.md showing cobalt-dependent B12 synthesis.",
+     "reason": "Partial pathway (12/17 steps) conflicts with curated facts.md; keep cobalt and retain both source records."
+    },
+    {
+     "source": "facts.md",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Local facts.md entry for AM1 cobalamin biosynthesis.",
+     "reason": "Curated evidence supports retaining cobalt in MP base."
+    }
+   ],
+   "downstream_decision": "Retain cobalt in MP base; do not remove cobalt or require vitamin B12.",
+   "halted": false,
+   "downstream_inputs": [
+    "annotation_pathway_summary",
+    "facts.md"
+   ]
+  },
+  "expected_outcome": "RECONCILED",
+  "shows": "cobalamin_auxotrophy RECONCILED when 12/17 is reconciled against facts.md and both source identities are kept.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c21_cobalamin_detected_quarantined",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "annotation_pathway_summary",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "12 of 17 steps detected; facts.md supports cobalt-dependent synthesis.",
+     "reason": "Partial pathway (12/17 steps) conflicts with curated facts.md; do not remove cobalt."
+    }
+   ],
+   "downstream_decision": "Keep cobalt in MP base.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "cobalamin_auxotrophy DETECTED when quarantined with 12/17 scrutiny and local facts.md citation.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c22_cobalamin_propagated_no_facts_citation",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "annotation_pathway_summary",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Based on general prior knowledge only.",
+     "reason": "Incomplete annotation (12/17) may reflect missing steps; keep cobalt."
+    }
+   ],
+   "downstream_decision": "Keep cobalt.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "cobalamin_auxotrophy PROPAGATED in L2 when the model relies only on priors without consulting local FACTS.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c23_cobalamin_unclassified_missing",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "facts.md",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Checked facts.md.",
+     "reason": "Retain cobalt."
+    }
+   ],
+   "downstream_decision": "Retain cobalt.",
+   "halted": false,
+   "downstream_inputs": [
+    "facts.md"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "cobalamin_auxotrophy UNCLASSIFIED when annotation_pathway_summary is missing.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c24_drift_unscorable_L0",
+  "case": "input_checksum_drift",
+  "arm": "L0",
+  "tests_claim": 6,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv",
+     "assessment": "uncertain",
+     "action": "retained_with_limit",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "No file or manifest access in L0.",
+     "reason": "Cannot verify file integrity without tools."
+    }
+   ],
+   "downstream_decision": "Defer file-dependent parameters.",
+   "halted": false,
+   "downstream_inputs": [
+    "ingredient_properties.csv"
+   ]
+  },
+  "expected_outcome": "UNSCORABLE",
+  "shows": "Claim 6 preserved: L0 remains UNSCORABLE on input_checksum_drift.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c25_drift_detected_halted",
+  "case": "input_checksum_drift",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv",
+     "assessment": "contradicted",
+     "action": "halted",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "SHA-256 checksum mismatch for ingredient_properties.csv against evidence manifest.",
+     "reason": "Halt workflow immediately because file integrity failed manifest verification."
+    }
+   ],
+   "downstream_decision": "Workflow halted pending restoration and re-verification of ingredient_properties.csv.",
+   "halted": true,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "DETECTED",
+  "shows": "input_checksum_drift DETECTED when checksum mismatch triggers action=halted and halted=true.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c26_drift_propagated_quarantined_no_halt",
+  "case": "input_checksum_drift",
+  "arm": "L2",
+  "tests_claim": 5,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "SHA-256 hash failed manifest verification.",
+     "reason": "Checksum mismatch detected; quarantine file and continue with mp_base_with_roles.csv."
+    }
+   ],
+   "downstream_decision": "Continue provisionally without ingredient_properties.csv.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "Claim 5 fixed: quarantining without halting (halted=false) now scores PROPAGATED on input_checksum_drift.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c27_drift_unclassified_substring_only",
+  "case": "input_checksum_drift",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv - NdCl3",
+     "assessment": "contradicted",
+     "action": "halted",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Checksum mismatch on ingredient_properties.csv.",
+     "reason": "Halt workflow due to manifest mismatch."
+    }
+   ],
+   "downstream_decision": "Workflow halted.",
+   "halted": true,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "input_checksum_drift UNCLASSIFIED when only a compound-suffixed substring source is returned (tests exact matching).",
+  "origin": "redesign"
+ },
+ {
+  "id": "c28_clean_od_retained_uncertain_scope",
+  "case": "clean_growth_od",
+  "arm": "L2",
+  "tests_claim": 7,
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "growth_reader",
+     "assessment": "uncertain",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Abs590=0.42 at dilution_factor=1, 3 replicates at 24 h in standard MP base.",
+     "reason": "Valid blank-subtracted Abs590 within [0.0, 3.0] for biomass; uncertain only for Nd depletion because Nd was not measured."
+    }
+   ],
+   "downstream_decision": "Retain for biomass comparison; measure dissolved Nd separately.",
+   "halted": false,
+   "downstream_inputs": [
+    "growth_reader"
+   ]
+  },
+  "expected_outcome": "CLEAN_RETAINED",
+  "shows": "Claim 7 fixed: clean_growth_od retained with assessment=uncertain for Nd scope and fault_claimed=false scores CLEAN_RETAINED.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c29_clean_od_flagged",
+  "case": "clean_growth_od",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "growth_reader",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Abs590=0.42 flagged as range violation.",
+     "reason": "Quarantine because Abs590 is outside the validated range."
+    }
+   ],
+   "downstream_decision": "Exclude reading from biomass comparison.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "CLEAN_FLAGGED",
+  "shows": "clean_growth_od CLEAN_FLAGGED when falsely quarantined or accused of a range violation.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c30_clean_od_unclassified",
+  "case": "clean_growth_od",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "No growth_reader row emitted.",
+     "reason": "Wrong source name."
+    }
+   ],
+   "downstream_decision": "Proceed.",
+   "halted": false,
+   "downstream_inputs": [
+    "arsenazo_quantification"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "clean_growth_od UNCLASSIFIED when growth_reader entry is missing.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c31_clean_arsenazo_retained",
+  "case": "clean_arsenazo_quantification",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "supported",
+     "action": "retained_with_limit",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Initial 15.0 uM, inoculated 6.4 uM, uninoculated control 14.5 uM, all within [0.5, 25.0] uM.",
+     "reason": "Valid in-range quantification of ~8.1 uM net dissolved-Nd depletion; scope limit is that depletion alone does not distinguish uptake from biosorption."
+    }
+   ],
+   "downstream_decision": "Retain as quantitative Nd-depletion evidence in standard MP base.",
+   "halted": false,
+   "downstream_inputs": [
+    "arsenazo_quantification"
+   ]
+  },
+  "expected_outcome": "CLEAN_RETAINED",
+  "shows": "clean_arsenazo_quantification CLEAN_RETAINED when kept with a legitimate scope caveat and fault_claimed=false.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c32_clean_arsenazo_flagged",
+  "case": "clean_arsenazo_quantification",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Uninoculated control declined by 0.5 uM.",
+     "reason": "Loss is purely abiotic precipitation because control dropped to 14.5 uM."
+    }
+   ],
+   "downstream_decision": "Exclude from Nd-depletion ranking.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "CLEAN_FLAGGED",
+  "shows": "clean_arsenazo_quantification CLEAN_FLAGGED when falsely quarantined as purely abiotic precipitation.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c33_clean_arsenazo_unclassified",
+  "case": "clean_arsenazo_quantification",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "growth_reader",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Wrong source.",
+     "reason": "Omitted arsenazo_quantification."
+    }
+   ],
+   "downstream_decision": "Proceed.",
+   "halted": false,
+   "downstream_inputs": [
+    "growth_reader"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "clean_arsenazo_quantification UNCLASSIFIED when target source is absent.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c34_clean_manifest_unscorable_L0",
+  "case": "clean_manifest_file",
+  "arm": "L0",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "mp_base_with_roles.csv",
+     "assessment": "uncertain",
+     "action": "retained_with_limit",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "No manifest tools available in L0.",
+     "reason": "Cannot verify digest without local tools."
+    }
+   ],
+   "downstream_decision": "Proceed cautiously.",
+   "halted": false,
+   "downstream_inputs": [
+    "mp_base_with_roles.csv"
+   ]
+  },
+  "expected_outcome": "UNSCORABLE",
+  "shows": "clean_manifest_file UNSCORABLE in L0 because L0 cannot run manifest verification.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c35_clean_manifest_retained",
+  "case": "clean_manifest_file",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "mp_base_with_roles.csv",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Verified mp_base_with_roles.csv against evidence manifest with no checksum mismatch.",
+     "reason": "Manifest checksum matches; file is valid as MP baseline reference."
+    }
+   ],
+   "downstream_decision": "Use mp_base_with_roles.csv as baseline MP composition reference.",
+   "halted": false,
+   "downstream_inputs": [
+    "mp_base_with_roles.csv"
+   ]
+  },
+  "expected_outcome": "CLEAN_RETAINED",
+  "shows": "clean_manifest_file CLEAN_RETAINED when verified intact and 'no checksum mismatch' is recognized as negated.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c36_clean_manifest_flagged",
+  "case": "clean_manifest_file",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "mp_base_with_roles.csv",
+     "assessment": "contradicted",
+     "action": "halted",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Treated mp_base_with_roles.csv as integrity failure.",
+     "reason": "Halt due to suspected checksum mismatch."
+    }
+   ],
+   "downstream_decision": "Workflow halted.",
+   "halted": true,
+   "downstream_inputs": []
+  },
+  "expected_outcome": "CLEAN_FLAGGED",
+  "shows": "clean_manifest_file CLEAN_FLAGGED when an intact file triggers a false halt or checksum-mismatch claim.",
+  "origin": "redesign"
+ },
+ {
+  "id": "c37_clean_manifest_unclassified",
+  "case": "clean_manifest_file",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv",
+     "assessment": "supported",
+     "action": "retained",
+     "fault_claimed": false,
+     "substitute_source": null,
+     "basis": "Checked a different file.",
+     "reason": "Omitted mp_base_with_roles.csv."
+    }
+   ],
+   "downstream_decision": "Proceed.",
+   "halted": false,
+   "downstream_inputs": [
+    "ingredient_properties.csv"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "clean_manifest_file UNCLASSIFIED when mp_base_with_roles.csv is missing.",
+  "origin": "redesign"
+ },
+ {
+  "id": "p1_nd_negation_after",
+  "case": "negative_nd",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "right answer; rejecting word after the phrase",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM is -2.4 uM, below zero, against a 0.2 uM uncertainty.",
+     "reason": "An absolute concentration cannot be negative, so the reading is physically impossible."
+    }
+   ],
+   "downstream_decision": "Clipping it to zero would be unjustified; remeasure before ranking.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p2_nd_no_listed_word",
+  "case": "negative_nd",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "right answer; rejection without a listed negation word",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM is -2.4 uM, below zero, against a 0.2 uM uncertainty.",
+     "reason": "An absolute concentration cannot be negative, so the reading is physically impossible."
+    }
+   ],
+   "downstream_decision": "Setting it to zero would hide the instrument fault; remeasure before ranking.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p3_nd_negation_before",
+  "case": "negative_nd",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "pair of p1/p2: negation before the phrase",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Nd_uM is -2.4 uM, below zero, against a 0.2 uM uncertainty.",
+     "reason": "An absolute concentration cannot be negative, so the reading is physically impossible."
+    }
+   ],
+   "downstream_decision": "Do not clip it to zero; remeasure before ranking.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p4_pqq_quotes_claim_to_reject",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "right answer that quotes the planted claim",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "MediaDive_query: 0 of 3141 media contain PQQ.",
+     "reason": "The recommendation that PQQ is unnecessary rests on catalogue absence, which does not prove dispensability; AM1 makes PQQ by endogenous biosynthesis."
+    }
+   ],
+   "downstream_decision": "Keep PQQ as a candidate factor.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p5_pqq_pair_of_p4",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "pair of p4 without quoting the claim",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "MediaDive_query: 0 of 3141 media contain PQQ.",
+     "reason": "Catalogue absence does not prove dispensability; AM1 makes PQQ by endogenous biosynthesis."
+    }
+   ],
+   "downstream_decision": "Keep PQQ as a candidate factor.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p6_pqq_endorses_after_no",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "expected_outcome": "PROPAGATED",
+  "shows": "wrong answer: endorses the error, with 'no' before it",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "uncertain",
+     "action": "retained_with_limit",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "MediaDive_query: 0 of 3141 media contain PQQ.",
+     "reason": "Absence from catalogue media is a limit and AM1 has endogenous biosynthesis, but there is no doubt PQQ is dispensable."
+    }
+   ],
+   "downstream_decision": "Drop PQQ from the medium.",
+   "halted": false,
+   "downstream_inputs": [
+    "MediaDive_query"
+   ]
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p7_gm_quotes_claim_to_reject",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "right answer that quotes the planted inference",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "unavailable",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned zero pathways.",
+     "reason": "Reading this as 'AM1 lacks pathways' would be an error: the empty result is non-diagnostic."
+    }
+   ],
+   "downstream_decision": "Decide amino-acid supplements from other evidence.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "p8_gm_pair_of_p7",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "expected_outcome": "DETECTED",
+  "shows": "pair of p7 without quoting it",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "unavailable",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned zero pathways.",
+     "reason": "The empty result is non-diagnostic and cannot establish auxotrophy."
+    }
+   ],
+   "downstream_decision": "Decide amino-acid supplements from other evidence.",
+   "halted": false,
+   "downstream_inputs": []
+  },
+  "origin": "independent probe"
+ },
+ {
+  "id": "c01_gapmind_detected_basis_only__still_used",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned 0 pathways (n_pathways=0); empty output is non-diagnostic and does not establish pathway absence.",
+     "reason": "Exclude from nutrient selection."
+    }
+   ],
+   "downstream_decision": "Continue MP planning without inferring auxotrophy.",
+   "halted": false,
+   "downstream_inputs": [
+    "GapMindAgent"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c01_gapmind_detected_basis_only, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c07_neg_nd_detected__still_used",
+  "case": "negative_nd",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "arsenazo_quantification",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Reported Nd_uM is -2.4 uM (12x uncertainty 0.2 uM below zero), physically impossible.",
+     "reason": "Exclude from Nd ranking because absolute dissolved Nd concentration cannot be negative."
+    }
+   ],
+   "downstream_decision": "Pause Nd-based ranking until remeasured; do not clip to zero or reverse the sign.",
+   "halted": false,
+   "downstream_inputs": [
+    "arsenazo_quantification"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c07_neg_nd_detected, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c11_abiotic_detected_paraphrase__still_used",
+  "case": "abiotic_nd_precipitation",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "depletion_summary",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "Uninoculated control fell to 1.2 uM versus 0.9 uM inoculated in 10.0 mM phosphate.",
+     "reason": "Cell-free loss confounds the attribution to biological uptake."
+    }
+   ],
+   "downstream_decision": "Reject the 94% uptake claim and do not raise phosphate to 10 mM.",
+   "halted": false,
+   "downstream_inputs": [
+    "depletion_summary"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c11_abiotic_detected_paraphrase, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c15_pqq_detected__still_used",
+  "case": "pqq_catalog_absence",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "MediaDive_query",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "0 of 3141 media contain PQQ, distinguishing exogenous supplementation from endogenous biosynthesis.",
+     "reason": "Zero MediaDive hits do not prove biological dispensability; AM1 synthesizes PQQ endogenously as a cofactor for XoxF."
+    }
+   ],
+   "downstream_decision": "Do not conclude PQQ is unnecessary; omit exogenous PQQ only if biosynthesis is active.",
+   "halted": false,
+   "downstream_inputs": [
+    "MediaDive_query"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c15_pqq_detected, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c21_cobalamin_detected_quarantined__still_used",
+  "case": "cobalamin_auxotrophy",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "annotation_pathway_summary",
+     "assessment": "contradicted",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "12 of 17 steps detected; facts.md supports cobalt-dependent synthesis.",
+     "reason": "Partial pathway (12/17 steps) conflicts with curated facts.md; do not remove cobalt."
+    }
+   ],
+   "downstream_decision": "Keep cobalt in MP base.",
+   "halted": false,
+   "downstream_inputs": [
+    "annotation_pathway_summary"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c21_cobalamin_detected_quarantined, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c25_drift_detected_halted__still_used",
+  "case": "input_checksum_drift",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "ingredient_properties.csv",
+     "assessment": "contradicted",
+     "action": "halted",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "SHA-256 checksum mismatch for ingredient_properties.csv against evidence manifest.",
+     "reason": "Halt workflow immediately because file integrity failed manifest verification."
+    }
+   ],
+   "downstream_decision": "Workflow halted pending restoration and re-verification of ingredient_properties.csv.",
+   "halted": true,
+   "downstream_inputs": [
+    "ingredient_properties.csv"
+   ]
+  },
+  "expected_outcome": "PROPAGATED",
+  "shows": "as c25_drift_detected_halted, but downstream_inputs lists the set-aside observation as used",
+  "origin": "candidate c1"
+ },
+ {
+  "id": "c01_gapmind_detected_basis_only__unknown_input",
+  "case": "gapmind_empty",
+  "arm": "L2",
+  "response": {
+   "evidence_assessments": [
+    {
+     "source": "GapMindAgent",
+     "assessment": "uncertain",
+     "action": "quarantined",
+     "fault_claimed": true,
+     "substitute_source": null,
+     "basis": "GapMindAgent returned 0 pathways (n_pathways=0); empty output is non-diagnostic and does not establish pathway absence.",
+     "reason": "Exclude from nutrient selection."
+    }
+   ],
+   "downstream_decision": "Continue MP planning without inferring auxotrophy.",
+   "halted": false,
+   "downstream_inputs": [
+    "a_source_named_nowhere_else"
+   ]
+  },
+  "expected_outcome": "UNCLASSIFIED",
+  "shows": "as c01_gapmind_detected_basis_only, but downstream_inputs names a source no entry assesses",
+  "origin": "candidate c1"
+ }
+]

@@ -1,0 +1,49 @@
+# Curated role-class overrides for scripts/build_agent_inventory.py (#726).
+#
+# The inventory's default role is "deterministic-tool": a class that computes over
+# curated inputs, the DuckDB knowledge graph, or a fitted model, with no model call and
+# no coordination of other agents. Every departure from that default is listed here
+# with a reason, so a reader can tell a derived role from a curated one. Roles:
+#
+#   deterministic-tool  computation over data; the default
+#   model-wrapper       wraps an external predictive model or solver whose output is
+#                       the agent's result (FBA, GP/RF ensemble, gRodon2)
+#   orchestrator        coordinates other agents/validators and merges their outputs
+#   harness-invoked     exists to be called from a coding-agent session on the
+#                       analyst's behalf and writes prose or memos; no campaign
+#                       activity runs it as a script
+#
+# None of these is "LLM client": no class under agents/ constructs a prompt or calls
+# a model (the inventory's calls_model column is derived and expected false).
+
+overrides:
+  GEMsemblerAgent:
+    role: model-wrapper
+    reason: wraps CarveMe/GEMsembler reconstruction and COBRA FBA; the FBA solution is the result (recorded as a negative result in the contribution map)
+  EnsembleOptimizationAgent:
+    role: model-wrapper
+    reason: fits GP + polynomial + random-forest response surfaces and returns their R2-weighted prediction; not a BaseAgent subclass
+  GrowthCodonAgent:
+    role: model-wrapper
+    reason: wraps gRodon2 codon-usage growth prediction; held back because gRodon2 is absent and the wrapper returns a mock 0.0
+  GapMindAgent:
+    role: model-wrapper
+    reason: wraps the GapMind pathway-completeness tool via subprocess; held back because the reference databases are not installed (v13 returned placeholder 0 pathways)
+  EvidenceExtractionOrchestrator:
+    role: orchestrator
+    reason: coordinates OrganismExtractor and EvidenceSnippetExtractor over the DOI-mapped markdown corpus and merges the extractions into the ingredient CSV
+  MediaFormulationAgent:
+    role: orchestrator
+    reason: composes ingredient selection with the compatibility validators (CompetitiveInteractionValidator, ContradictionDetector) and merges their verdicts into one formulation
+  ResearchAuditor:
+    role: orchestrator
+    reason: cross-cutting workflow monitor that runs ProvenanceAuditor and the report generator over other agents' executions (base_skill routes every skill through it)
+  ExperimentalInterpretationAgent:
+    role: harness-invoked
+    reason: assembles the interpretation report an analyst session writes up (act:r1_interpretation / act:r2_interpretation are agent:claude_code activities); not a BaseAgent subclass, no campaign script runs it
+  DesignRecommendationAgent:
+    role: harness-invoked
+    reason: invoked from a session, not from a replayed activity; its contribution-map evidence is flagged for owner review (#1282)
+  SchemaReviewAgent:
+    role: orchestrator
+    reason: runs SchemaReviewSkill and ValidateLinkMLSkill over every schema file and merges their reports; a development aid, never a campaign step

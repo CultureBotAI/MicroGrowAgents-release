@@ -1,0 +1,50 @@
+# Round-2 (DBTL2) gap membership, in manifest order.
+#
+# Each id resolves to provenance/gaps/<id-without-prefix>.yaml — ONE canonical
+# record per gap, shared verbatim by every round that lists it. To add a gap:
+# create its file and append its id here (and/or to round1_gaps.yaml). The
+# builder (scripts/build_provenance_manifest.py, load_gap_records) fails on
+# dangling ids, orphan files and duplicates.
+- gap:missing_environment_capture
+- gap:missing_llm_invocation_detail
+- gap:missing_operator_attribution
+- gap:missing_instrument_detail
+- gap:r2_kg_embedding_version_unpinned
+- gap:r2_embedding_not_distributable
+- gap:r2_arsenazo_calibration_not_reimplemented
+- gap:r2_v16_anchor_count_record_contradicts
+- gap:reproducibility_statement_unchecked
+- gap:hand_compressed_collaborator_docs_unchecked
+- gap:pareto_objectives_may_not_conflict
+- gap:r2_retracted_frontier_still_live_in_artifacts
+- gap:r2_published_frontier_superseded
+- gap:r2_onboarding_paths_broken
+- gap:r2_primary_data_no_recovery_path
+- gap:bench_correspondence_no_recovery_path
+- gap:provenance_doc_stale
+- gap:naive_timestamps
+- gap:r2_external_rollup_pipeline
+# Added 2026-11-25 (#1805, #1807): what is not held of the 590 nm ART run.
+- gap:r2_art_590_run_not_held
+- gap:r2_missing_recommendation_outputs
+- gap:r2_48well_raw_data_missing
+- gap:r2_reproducibility_doc_misattributes_figure7
+- gap:r2_expert_priors_uncheckable
+- gap:r2_t2_paired_biology_stale
+- gap:od600_is_a_placeholder_name
+- gap:metric_heterogeneity_across_layers
+# Added 2026-09-02 (#435): production's kg_edges is a ~19% load-loss subset of its
+# own pinned snapshot (ent:kg_microbe_0131) -- shared with round1_gaps.yaml, see the
+# note there.
+- gap:kg_edges_production_load_loss
+# ---- Bench questions that were asked but carried no gap record -------------
+# See the matching block in round1_gaps.yaml for why these were added 2026-07-30.
+- gap:methanol_ceiling_scope_unknown
+- gap:r2_v16_cocl2_intent_unknown
+- gap:r2_control_intent_for_nd_unknown
+- gap:r2_joint_axis_unconfirmed
+- gap:r2_abiotic_controls_precipitate
+- gap:r2_nd_loss_not_apportioned
+- gap:r2_status_doc_stale
+- gap:r2_unverified_replay
+- gap:replay_binding_blind_to_imported_modules

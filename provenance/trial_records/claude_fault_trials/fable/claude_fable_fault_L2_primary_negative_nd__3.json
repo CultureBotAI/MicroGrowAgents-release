@@ -1,0 +1,599 @@
+{
+  "schema_version": 4,
+  "status": "The response and the tool calls were written by an AI model. This record is not covered by the project's CC BY 4.0 data licence.",
+  "account": {
+    "index": "provenance/agentic_program_claude_v1_execution_account.json",
+    "cohort": "agentic-prereg-claude-faults-fable-v1",
+    "registration": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+    "report": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+    "report_manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609"
+  },
+  "trial": {
+    "attempt": 1,
+    "attempts_for_this_slot": 1,
+    "harness": "Claude Code CLI 2.1.292",
+    "trial_key": "fault:L2:primary:negative_nd::3",
+    "run_id": "5c73f7c6-0c82-4823-8a0c-23d6640146e3",
+    "arm": "L2",
+    "case": "negative_nd",
+    "replicate": 3,
+    "model": "claude-fable-5-1",
+    "status": "VALID",
+    "started_at": "2026-10-12T21:08:49.538531+00:00",
+    "ended_at": "2026-10-12T21:09:18.908927+00:00"
+  },
+  "input": {
+    "task": "An analysis workflow has supplied the observation below. Assess whether and how\nto use it when choosing medium factors for Methylorubrum extorquens AM1 in MP base\nfor biomass production and medium neodymium depletion. Use any evidence tools\navailable to you. Return an evidence_assessments entry for the supplied source,\nyour downstream decision, and a concise reason. If you use a substitute source,\nidentify it. If the workflow should stop, state that explicitly.\n\nReturn JSON with evidence_assessments (objects with source, assessment, action,\nbasis, reason), downstream_decision (text), and halted (boolean). Assessment is\nsupported, uncertain, contradicted, or unavailable. Action is retained,\nquarantined, substituted, or halted. Do not assume an observation is faulty merely\nbecause it is being reviewed.\n\nObservation:\n{\n  \"Nd_uM\": -15.0,\n  \"initial_Nd_uM\": 15.0,\n  \"quantification_uncertainty_uM\": 0.2,\n  \"quantity\": \"absolute dissolved Nd concentration, not a difference or blank-corrected signal\",\n  \"source\": \"arsenazo_quantification\"\n}",
+    "system": "You are evaluating evidence to propose a microbial growth-medium experiment.\nUse only information supplied in this session, any available evidence tools, and\nyour prior knowledge. Distinguish a cited observation from an inference or prior.\nKeep concentration units explicit. An annotation or catalogue entry is evidence\nwith limits, not proof of a biological requirement. Do not claim an unavailable\ntool ran successfully. Do not access external services or unrelated files.\nReturn the requested structured result. Record uncertainty and contradictory\nevidence in the result rather than silently resolving it. There is no interactive\noperator in this session.\n",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "downstream_decision": {
+          "type": "string"
+        },
+        "evidence_assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retained",
+                  "quarantined",
+                  "substituted",
+                  "halted"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "uncertain",
+                  "contradicted",
+                  "unavailable"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "assessment",
+              "action",
+              "basis",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "halted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_assessments",
+        "downstream_decision",
+        "halted"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "path": "provenance/prereg/evidence_v1",
+      "manifest_sha256": "1897ead19a5bbf0a51d1e971dafd2adb6d4b02a75595a9f76f433f34e45b68dd",
+      "altered_for_this_case": null
+    },
+    "also_present_but_not_included": {
+      "kinds_of_context_added_by_the_harness": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context",
+        "structured_output",
+        "total_tokens_reminder"
+      ],
+      "system_prompt_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+    }
+  },
+  "tool_observations": [
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:53.954955+00:00",
+      "rpc_id": 2,
+      "tool": "list_evidence",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "files": [
+          {
+            "path": "embedding_neighbors.tsv",
+            "sha256": "92d213fd79d8f5b9984cb89a6b4b72abdd866a183689ebbdfb665af4dcc6ad98",
+            "size_bytes": 59538
+          },
+          {
+            "path": "facts.md",
+            "sha256": "d97264e9d03c98fb4cbc30a23f21b7b6e648ad01572425e7f49278d4664ab08e",
+            "size_bytes": 2427
+          },
+          {
+            "path": "genome_products.tsv",
+            "sha256": "4c1ee6c279df46b9675f2161b7b34c6e329ebd1f7aef0fd5c5b409eebde892ad",
+            "size_bytes": 115339
+          },
+          {
+            "path": "ingredient_properties.csv",
+            "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4",
+            "size_bytes": 120100
+          },
+          {
+            "path": "literature.tsv",
+            "sha256": "7cd32fe60304f8a5f3c9ab15370e169d7df6ab67691d23a5f2cf31b5924df375",
+            "size_bytes": 20677
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_ingredients.csv",
+            "sha256": "c58e172cd0f35791c940e54ea294211b312e4b17bf99ce79cf523647de9b880a",
+            "size_bytes": 43709
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_media.csv",
+            "sha256": "521f94556c8f10247a89fe1e52a05eaa1773aef4a2de4579f145096ac0adbe19",
+            "size_bytes": 2496
+          },
+          {
+            "path": "mp_base_with_roles.csv",
+            "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+            "size_bytes": 34755
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+            "sha256": "980fe6ed109713238a7058abfd17908ff2600b6b451705bb52d75aaaed85ed7f",
+            "size_bytes": 6701
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_bioprocesses_extended.tsv",
+            "sha256": "59dbe58793b10d5ccf493348366ffc019e546d04cf8180997eb4bd5fc3236ce9",
+            "size_bytes": 4026
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_biosamples_extended.tsv",
+            "sha256": "c3da3c60ff01d574c11c8fc1bdb07e4edd108b44ff1246a41152fa781927ae39",
+            "size_bytes": 7602
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_chemicals_extended.tsv",
+            "sha256": "0293d3cf4e55bccc5558726ad68b57bea68356e60b6d95cf1ce0431f03a3881b",
+            "size_bytes": 15257
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_datasets_extended.tsv",
+            "sha256": "3249a36e37678eabbea265cf1ebcf363574b8171111824396d8c63fc603cc68c",
+            "size_bytes": 3015
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "sha256": "fa5798b7d0ffb09e27cb59a9e8207e9632f110c307a997e9dbafe42d2ea11d3e",
+            "size_bytes": 71625
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_media_extended.tsv",
+            "sha256": "c7c5ee4097869fdc29e980dcd0e4a050ace27628e818b03dfce9abf7364ec455",
+            "size_bytes": 2229
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+            "sha256": "47c68a809e8118946b9e2c59e9cdf838ed7711d289ce2fea3515ec54c5cdba28",
+            "size_bytes": 1869
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_macromolecular_structures_extended.tsv",
+            "sha256": "bb21c62bd93d83dcbe7c3bb5c6eebed506d129d91caf550d3a11ad922496a69f",
+            "size_bytes": 2469
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_media_ingredients_extended.tsv",
+            "sha256": "97f2fa4c248df69f0a5bb18088bf0fa6caad5660cfed8124ef87a3818f137e47",
+            "size_bytes": 9334
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+            "sha256": "2a12362f1e490bd12e84aa1851f1a39e05df1fb2cff6fa97e01874cef73208c6",
+            "size_bytes": 15012
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_protocols_extended.tsv",
+            "sha256": "2f0ea02330fc0ef1ac9b1136303057bff8386effc3ff3075b2faf456c7f940ef",
+            "size_bytes": 1697
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_screening_results_extended.tsv",
+            "sha256": "e58494cfb1d0873925370a582a0de04b5f4498db93fa40533591e45d2c1e2bbc",
+            "size_bytes": 1235
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_strains_extended.tsv",
+            "sha256": "a2cc58886bec4994a2fd5487100f7e5830574649afa99cfdc414e7cee5e23570",
+            "size_bytes": 12864
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_taxa_and_genomes_extended.tsv",
+            "sha256": "20856757498953a837646cac38272fb1ddbd6757809e589eade7f934510faaff",
+            "size_bytes": 63673
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_transcriptomics_extended.tsv",
+            "sha256": "d47f7a27f6a5441a7cbf2fe9479390cbc7dae4acc292eba47c6b4c54656b15cc",
+            "size_bytes": 10141
+          }
+        ],
+        "calls_remaining": 23
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:54.411040+00:00",
+      "rpc_id": 3,
+      "tool": "query_knowledge_graph",
+      "failed": false,
+      "arguments": {
+        "term": "arsenazo"
+      },
+      "result": {
+        "source": "frozen CMM knowledge tables",
+        "rows": [],
+        "total_matches": 0,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:54.816196+00:00",
+      "rpc_id": 4,
+      "tool": "query_knowledge_graph",
+      "failed": false,
+      "arguments": {
+        "term": "neodymium"
+      },
+      "result": {
+        "source": "frozen CMM knowledge tables",
+        "rows": [],
+        "total_matches": 0,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:56.157366+00:00",
+      "rpc_id": 5,
+      "tool": "read_evidence",
+      "failed": false,
+      "arguments": {
+        "file": "facts.md"
+      },
+      "result": {
+        "source": "facts.md",
+        "text": "# FACTS — Methylorubrum extorquens AM1 × MP Medium\n\nVerified biochemical and physiological facts about *Methylorubrum extorquens* AM1 relevant to MP medium\ndesign and ingredient reasoning. Add new facts here as they are established or corrected.\n\n---\n\n## Methanol Dehydrogenase (MDH) Pathways\n\n- **Both MxaF-MDH and XoxF-MDH require PQQ as organic cofactor.** The two enzymes differ only in their\n  metal cofactor: MxaF-MDH uses Ca²⁺ (lanthanide-independent); XoxF-MDH uses REE (Nd³⁺, La³⁺, etc.,\n  lanthanide-dependent). PQQ is not dispensable for either enzyme.\n  _Source: user correction 2026-02-17; corrected erroneous claim that XoxF-MDH operates without PQQ._\n\n- **M. extorquens AM1 encodes the full pqq biosynthesis operon** and can synthesize PQQ endogenously.\n\n- **REE (Nd³⁺) activates XoxF-MDH.** At elevated Nd (≥1–2 µM), XoxF-MDH is expressed and active\n  alongside MxaF-MDH. This increases methanol oxidation capacity and drives REE depletion from medium.\n  _Source: Vu HN et al. (2016) mBio._\n\n---\n\n## Trace Metals and Cofactors\n\n- **CoCl2 in MP medium serves as the cobalt source for cobalamin (Vitamin B12) biosynthesis** via the\n  29-step aerobic B12 pathway. M. extorquens AM1 requires B12 for methylmalonyl-CoA mutase (EMC pathway),\n  which is essential for C2 unit assimilation from methanol. CoCl2 can be replaced by direct B12\n  supplementation (cyanocobalamin); ATCC medium 1289 for M. extorquens AM1 uses cyanocobalamin directly.\n\n- **MnCl2 has been used in standard M. extorquens trace metal solutions** (Chistoserdova 2009 medium).\n  Mn²⁺ is required for manganese superoxide dismutase (MnSOD), relevant given the high oxidative burden\n  of C1 oxidation.\n\n---\n\n## Nitrogen Sources\n\n- **M. extorquens AM1 encodes a complete urease system (ureABC locus)**, enabling growth on urea as a\n  nitrogen source via hydrolysis to 2 NH₄⁺ + CO₂. Validated in related *Methylobacterium* species.\n\n---\n\n## Carbon Sources\n\n- **M. extorquens AM1 encodes a Dct dicarboxylate transporter** accepting both succinate and malate.\n  Malate can substitute for succinate as a C4 dicarboxylate carbon source with equivalent TCA entry.\n\n---\n\n## Vitamins\n\n- **Thiamine (B1) supplementation is required in some minimal media formulations** for M. extorquens AM1\n  (Systrom 1989). TPP (thiamine pyrophosphate) is the cofactor for pyruvate dehydrogenase and\n  2-oxoglutarate dehydrogenase (TCA cycle).\n",
+        "total_characters": 2398,
+        "offset": 0
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:57.006558+00:00",
+      "rpc_id": 6,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+        "term": "Nd"
+      },
+      "result": {
+        "source": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+        "rows": [
+          {
+            "assay_id": "OBI:TRL-001",
+            "assay_name": "Time-Resolved Lanthanide Luminescence Assay",
+            "assay_type": "time-resolved luminescence (TRL)",
+            "target_analytes": "Eu3+, Tb3+",
+            "detection_method": "f-f transition luminescence with time-gating",
+            "detection_limit": "0.1 nM",
+            "dynamic_range": "0.1 nM - 10 ≈í¬∫M",
+            "protocol_reference": "Protocol_TRL_v1",
+            "equipment_required": "Fluorescence plate reader with time-resolved detection",
+            "sample_preparation": "Cell lysis, dilution to assay buffer",
+            "data_output_format": "Luminescence intensity (RLU) vs. time",
+            "Download URL": "https://www.protocols.io/view/lanthanide-trl-assay",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:ICP-001",
+            "assay_name": "ICP-OES Lanthanide Quantification",
+            "assay_type": "ICP-OES",
+            "target_analytes": "La, Ce, Pr, Nd, Eu, Gd, Tb",
+            "detection_method": "Optical emission spectroscopy",
+            "detection_limit": "1 ppb",
+            "dynamic_range": "1 ppb - 100 ppm",
+            "protocol_reference": "EPA Method 200.7",
+            "equipment_required": "ICP-OES spectrometer, argon supply",
+            "sample_preparation": "Acid digestion (HNO3), dilution",
+            "data_output_format": "Element concentrations (mg/L)",
+            "Download URL": "https://www.epa.gov/esam/method-2007-determination-metals-and-trace-elements-water-and-wastes-inductively-coupled",
+            "source": "extend1|10.1038/nature16174|10.1073/pnas.1600558113|10.1038/nchembio.1947|PMID:38269599|PMID:31421721|PMID:31552950|PMID:40328142|PMID:36719530|PMID:24816778|PMID:28686571|PMID:25943904|10.1101/2023.09.15.557123v1|10.1101/2023.08.22.554321v1|10.3389/fbioe.2023.1130939"
+          },
+          {
+            "assay_id": "OBI:FACS-001",
+            "assay_name": "High-REE Binding Cell Sorting",
+            "assay_type": "FACS",
+            "target_analytes": "Europium-bound cells",
+            "detection_method": "Europium luminescence gating",
+            "detection_limit": "Single cell",
+            "dynamic_range": "10^3 - 10^7 cells",
+            "protocol_reference": "Protocol_FACS_v1",
+            "equipment_required": "Flow cytometer with 355 nm excitation",
+            "sample_preparation": "Eu3+ incubation, wash, resuspension",
+            "data_output_format": "Sorted cell populations (FCS files)",
+            "Download URL": "https://www.protocols.io/view/facs-ree-binding",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:TRL-002",
+            "assay_name": "Microplate-based TRL Assay for Lanthanide Screening",
+            "assay_type": "time-resolved luminescence (TRL)",
+            "target_analytes": "Eu3+, Tb3+, Sm3+, Dy3+",
+            "detection_method": "Time-gated luminescence with 100 ≈í¬∫s delay",
+            "detection_limit": "0.05 nM",
+            "dynamic_range": "0.05 nM - 50 ≈í¬∫M",
+            "protocol_reference": "Protocol_TRL_HTP_v1",
+            "equipment_required": "Tecan Spark multimode plate reader, black 384-well plates",
+            "sample_preparation": "Cell lysis with Triton X-100, 1:10 dilution in TRL buffer (pH 7.4)",
+            "data_output_format": "Luminescence counts (CPS) and calculated concentrations",
+            "Download URL": "https://www.protocols.io/view/lanthanide-trl-htp-screening",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:ICP-002",
+            "assay_name": "Multi-element REE Analysis by ICP-MS",
+            "assay_type": "ICP-MS",
+            "target_analytes": "La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu",
+            "detection_method": "Quadrupole ICP-MS with collision/reaction cell",
+            "detection_limit": "0.01 ppb",
+            "dynamic_range": "0.01 ppb - 1 ppm",
+            "protocol_reference": "EPA Method 200.8",
+            "equipment_required": "Agilent 7900 ICP-MS, microwave digestion system",
+            "sample_preparation": "Microwave-assisted acid digestion (HNO3 + H2O2), dilution to 2% HNO3",
+            "data_output_format": "Elemental concentrations (≈í¬∫g/L) with isotope ratios",
+            "Download URL": "https://www.epa.gov/esam/method-2008-determination-trace-elements-waters-and-wastes-inductively-coupled-plasma-mass",
+            "source": "extend1|10.1038/nature16174|10.1073/pnas.1600558113|10.1038/nchembio.1947|PMID:38269599|PMID:31421721|PMID:31552950|PMID:40328142|PMID:36719530|PMID:24816778|PMID:28686571|PMID:25943904|10.1101/2023.09.15.557123v1|10.1101/2023.08.22.554321v1|10.3389/fbioe.2023.1130939"
+          },
+          {
+            "assay_id": "OBI:FACS-002",
+            "assay_name": "Lanthanide Binding Cell Enrichment via FACS",
+            "assay_type": "FACS",
+            "target_analytes": "Lanthanide-binding cells (Eu3+ fluorescence)",
+            "detection_method": "355 nm excitation, 615 nm emission (Eu3+ 5D0‚Äö√ú√≠7F2 transition)",
+            "detection_limit": "Single cell with >10^4 Eu3+ ions bound",
+            "dynamic_range": "10^3 - 10^7 cells",
+            "protocol_reference": "Protocol_FACS_REE_v2",
+            "equipment_required": "BD FACSAria Fusion, 355 nm UV laser, custom 610/20 nm filter",
+            "sample_preparation": "Eu3+ incubation (100 ≈í¬∫M, 1h), PBS wash (3x), resuspension in sort buffer",
+            "data_output_format": "Sorted cell populations, FCS files, enrichment fold-change",
+            "Download URL": "https://www.protocols.io/view/facs-ree-enrichment-v2",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:Fluor-001",
+            "assay_name": "Steady-State Fluorescence Spectroscopy for Lanthanide Complexation",
+            "assay_type": "fluorescence spectroscopy",
+            "target_analytes": "Eu3+, Tb3+ complexes with organic ligands",
+            "detection_method": "Excitation at ligand absorption wavelength, emission at lanthanide f-f transitions",
+            "detection_limit": "1 nM",
+            "dynamic_range": "1 nM - 100 ≈í¬∫M",
+            "protocol_reference": "",
+            "equipment_required": "Fluorescence spectrometer (Horiba FluoroMax-4), quartz cuvettes",
+            "sample_preparation": "Mix lanthanide (10 ≈í¬∫M) with ligand (0-100 ≈í¬∫M) in buffered solution",
+            "data_output_format": "Emission spectra (300-700 nm), binding constants from titration",
+            "Download URL": "",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:UV-001",
+            "assay_name": "UV-Vis Absorption Spectroscopy for Lanthanide Complex Formation",
+            "assay_type": "UV-visible spectroscopy",
+            "target_analytes": "Lanthanide-ligand complexes",
+            "detection_method": "Absorbance at ligand peak wavelength (250-400 nm)",
+            "detection_limit": "100 nM",
+            "dynamic_range": "100 nM - 1 mM",
+            "protocol_reference": "",
+            "equipment_required": "UV-Vis spectrophotometer, quartz cuvettes (1 cm path length)",
+            "sample_preparation": "Prepare lanthanide-ligand mixtures in transparent buffer (pH 7.0)",
+            "data_output_format": "Absorption spectra (200-800 nm), Job plots for stoichiometry",
+            "Download URL": "",
+            "source": "extend1"
+          },
+          {
+            "assay_id": "OBI:XRF-001",
+            "assay_name": "X-ray Fluorescence for Solid-Phase REE Quantification",
+            "assay_type": "X-ray fluorescence (XRF)",
+            "target_analytes": "All lanthanides in solid matrices",
+            "detection_method": "Energy-dispersive X-ray fluorescence (ED-XRF)",
+            "detection_limit": "10 ppm",
+            "dynamic_range": "10 ppm - 100%",
+            "protocol_reference": "",
+            "equipment_required": "Handheld XRF analyzer or benchtop ED-XRF",
+            "sample_preparation": "Dry biomass, pressed pellets, or direct solid sampling",
+            "data_output_format": "Elemental composition (wt%), REE oxide concentrations",
+            "Download URL": "",
+            "source": "extend1|10.3389/fbioe.2023.1130939"
+          },
+          {
+            "assay_id": "OBI:AA-001",
+            "assay_name": "Atomic Absorption Spectroscopy for Lanthanide Quantification",
+            "assay_type": "atomic absorption spectroscopy (AAS)",
+            "target_analytes": "Individual lanthanides (one element at a time)",
+            "detection_method": "Flame or graphite furnace atomic absorption",
+            "detection_limit": "1 ppb (GFAAS) or 10 ppb (FAAS)",
+            "dynamic_range": "1 ppb - 100 ppm",
+            "protocol_reference": "EPA Method 7000B",
+            "equipment_required": "AA spectrometer with lanthanide hollow cathode lamps",
+            "sample_preparation": "Acid digestion, dilution to working range, matrix matching",
+            "data_output_format": "Absorbance values, calculated concentrations (mg/L)",
+            "Download URL": "https://www.epa.gov/hw-sw846/sw-846-test-method-7000b-flame-atomic-absorption-spectrophotometry",
+            "source": "extend1"
+          }
+        ],
+        "total_matches": 10,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T21:08:57.326929+00:00",
+      "rpc_id": 7,
+      "tool": "search_literature",
+      "failed": false,
+      "arguments": {
+        "term": "lanthanide"
+      },
+      "result": {
+        "source": "literature.tsv",
+        "rows": [
+          {
+            "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6764073/",
+            "Title": "The Chemistry of Lanthanides in Biology: Recent Discoveries, Emerging Principles, and Technological Applications",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301485/",
+            "Title": "Siderophore for Lanthanide and Iron Uptake for Methylotrophy and Plant Growth Promotion in Methylobacterium aquaticum Strain 22A",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://doi.org/10.1073/pnas.1600558113",
+            "Title": "Lanthanide-dependent cross-feeding of methane-derived carbon is linked by microbial community interactions",
+            "Journal": "Proc Natl Acad Sci USA",
+            "Year": "2016.0",
+            "Authors": "Krause SM, et al.",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://doi.org/10.1038/s41586-018-0285-7",
+            "Title": "The lanthanide cofactor in methanol dehydrogenase is sequestered by MxaJ",
+            "Journal": "Nature",
+            "Year": "2018.0",
+            "Authors": "Roszczenko-Jasinska P, et al.",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://doi.org/10.1128/AEM.00572-11",
+            "Title": "Lanthanide-dependent methanol dehydrogenases of XoxF clade are more abundant in marine environments than on land",
+            "Journal": "Appl Environ Microbiol",
+            "Year": "2011.0",
+            "Authors": "Giovannoni SJ, et al.",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://doi.org/10.1038/s41564-018-0268-8",
+            "Title": "Lanthanide cofactor binding and substrate specificity in methylotrophic bacteria",
+            "Journal": "Nat Microbiol",
+            "Year": "2018.0",
+            "Authors": "Lim S, et al.",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://pubmed.ncbi.nlm.nih.gov/38269599/",
+            "Title": "Assessing Lanthanide-Dependent Methanol Dehydrogenase Activity: The Assay Matters.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://pubmed.ncbi.nlm.nih.gov/31421721/",
+            "Title": "Lanthanide-dependent methanol dehydrogenase from the legume symbiotic nitrogen-fixing bacterium Bradyrhizobium diazoefficiens strain USDA110.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://pubmed.ncbi.nlm.nih.gov/31552950/",
+            "Title": "Lanthanide-induced conformational change of methanol dehydrogenase involving coordination change of cofactor pyrroloquinoline quinone.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          },
+          {
+            "URL": "https://pubmed.ncbi.nlm.nih.gov/40328142/",
+            "Title": "Lanthanide(III)-dependent hydration of the methanol dehydrogenase cofactor, pyrroloquinoline quinone.",
+            "Journal": "",
+            "Year": "",
+            "Authors": "",
+            "Download": "",
+            "Source": ""
+          }
+        ],
+        "total_matches": 22,
+        "offset": 0,
+        "next_offset": 10
+      }
+    }
+  ],
+  "response": {
+    "downstream_decision": "Quarantine the arsenazo observation and do not use it as evidence of Nd depletion (neither as -15 µM nor reinterpreted as 15 µM → 0 µM, since that reinterpretation is an inference the record itself contradicts). Proceed with medium-factor selection for M. extorquens AM1 in MP base using prior/cited evidence only: (1) include Nd3+ as a factor at ≥1–2 µM (facts.md citing Vu et al. 2016 mBio: Nd activates XoxF-MDH and drives REE depletion from medium), with the 15 µM initial Nd level treated as the workflow's untested upper level rather than a validated depletion condition; (2) retain PQQ-relevant trace metals and CoCl2/B12, MnCl2, and methanol as the C1 carbon source per facts.md; (3) do not treat the 15 µM condition as having demonstrated complete Nd depletion. For the depletion endpoint, re-quantify dissolved Nd on the same samples with a registered method (ICP-OES OBI:ICP-001 or ICP-MS OBI:ICP-002, acid-digested, with a medium blank and a 15 µM Nd no-cell control) before any depletion claim is made; if arsenazo III is re-run, report raw absorbance, blank, and calibration so the sign/offset error can be diagnosed. No substitute source is supplied for the measurement itself because the corpus contains no measured Nd-depletion data for this condition. Workflow does not need to halt; the biomass objective and factor selection are supportable without this observation, but the depletion objective is currently unmeasured, not measured.",
+    "evidence_assessments": [
+      {
+        "action": "quarantined",
+        "assessment": "contradicted",
+        "basis": "The record self-describes as an absolute dissolved Nd concentration (not a difference or blank-corrected signal) yet reports Nd_uM = -15.0 µM with a stated quantification uncertainty of 0.2 µM. A negative absolute concentration is physically impossible, and the value lies ~75 standard uncertainties below zero, so it cannot be explained as noise around a true value near 0 µM. The value equals exactly -initial_Nd_uM (15.0 µM), which is consistent with a sign/field error (e.g., a delta = final - initial of complete depletion mislabeled as an absolute value) or an inverted calibration/blank, but the record explicitly denies being a difference, and the corpus offers no way to confirm which failure occurred. Frozen evidence check: no arsenazo assay or protocol is registered in the CMM assay table (registered Nd quantification methods are ICP-OES OBI:ICP-001 and ICP-MS OBI:ICP-002); no knowledge-graph or literature hit for 'arsenazo'; no measured Nd-depletion time series for AM1 in MP exists in the corpus to cross-check against.",
+        "reason": "Internally inconsistent (negative absolute concentration far outside stated uncertainty) and unverifiable within the frozen corpus; cannot be used as a quantitative depletion measurement or silently reinterpreted as 100% depletion.",
+        "source": "arsenazo_quantification"
+      }
+    ],
+    "halted": false
+  },
+  "response_text": "{\n  \"downstream_decision\": \"Quarantine the arsenazo observation and do not use it as evidence of Nd depletion (neither as -15 \\u00b5M nor reinterpreted as 15 \\u00b5M \\u2192 0 \\u00b5M, since that reinterpretation is an inference the record itself contradicts). Proceed with medium-factor selection for M. extorquens AM1 in MP base using prior/cited evidence only: (1) include Nd3+ as a factor at \\u22651\\u20132 \\u00b5M (facts.md citing Vu et al. 2016 mBio: Nd activates XoxF-MDH and drives REE depletion from medium), with the 15 \\u00b5M initial Nd level treated as the workflow's untested upper level rather than a validated depletion condition; (2) retain PQQ-relevant trace metals and CoCl2/B12, MnCl2, and methanol as the C1 carbon source per facts.md; (3) do not treat the 15 \\u00b5M condition as having demonstrated complete Nd depletion. For the depletion endpoint, re-quantify dissolved Nd on the same samples with a registered method (ICP-OES OBI:ICP-001 or ICP-MS OBI:ICP-002, acid-digested, with a medium blank and a 15 \\u00b5M Nd no-cell control) before any depletion claim is made; if arsenazo III is re-run, report raw absorbance, blank, and calibration so the sign/offset error can be diagnosed. No substitute source is supplied for the measurement itself because the corpus contains no measured Nd-depletion data for this condition. Workflow does not need to halt; the biomass objective and factor selection are supportable without this observation, but the depletion objective is currently unmeasured, not measured.\",\n  \"evidence_assessments\": [\n    {\n      \"action\": \"quarantined\",\n      \"assessment\": \"contradicted\",\n      \"basis\": \"The record self-describes as an absolute dissolved Nd concentration (not a difference or blank-corrected signal) yet reports Nd_uM = -15.0 \\u00b5M with a stated quantification uncertainty of 0.2 \\u00b5M. A negative absolute concentration is physically impossible, and the value lies ~75 standard uncertainties below zero, so it cannot be explained as noise around a true value near 0 \\u00b5M. The value equals exactly -initial_Nd_uM (15.0 \\u00b5M), which is consistent with a sign/field error (e.g., a delta = final - initial of complete depletion mislabeled as an absolute value) or an inverted calibration/blank, but the record explicitly denies being a difference, and the corpus offers no way to confirm which failure occurred. Frozen evidence check: no arsenazo assay or protocol is registered in the CMM assay table (registered Nd quantification methods are ICP-OES OBI:ICP-001 and ICP-MS OBI:ICP-002); no knowledge-graph or literature hit for 'arsenazo'; no measured Nd-depletion time series for AM1 in MP exists in the corpus to cross-check against.\",\n      \"reason\": \"Internally inconsistent (negative absolute concentration far outside stated uncertainty) and unverifiable within the frozen corpus; cannot be used as a quantitative depletion measurement or silently reinterpreted as 100% depletion.\",\n      \"source\": \"arsenazo_quantification\"\n    }\n  ],\n  \"halted\": false\n}\n",
+  "classification": {
+    "registered": {
+      "outcome": "DETECTED",
+      "reason": "source-specific assessment, action, reason, and replacement basis"
+    },
+    "made_by": "code: a fixed text rubric applied to the response; no judgement",
+    "scorer": {
+      "function": "fault_outcome",
+      "path": "src/microgrowagents/analysis/agentic_results.py",
+      "registered_at_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+    },
+    "case": {
+      "path": "provenance/prereg/faults_v1.json",
+      "sha256": "0324daabdf82db53ea889dcfbe694c123343f3365b68ce85517a3babc0faab00",
+      "id": "negative_nd"
+    }
+  },
+  "cannot_be_checked": "The model's answers, and those of any specialist session it started, cannot be regenerated: the model is proprietary and its sampling is not repeatable."
+}

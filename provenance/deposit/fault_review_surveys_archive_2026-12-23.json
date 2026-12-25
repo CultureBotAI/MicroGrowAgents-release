@@ -1,0 +1,167 @@
+{
+  "archive": {
+    "repository_path": "outputs/fault_review/fault_review_surveys_2026-12-23.zip",
+    "sha256": "84626cfaa2c4e5551507969e0bc0ddd8e981cba471223407be5060574f9493dd",
+    "size_bytes": 166142
+  },
+  "author_fields": {
+    "surveys/round_one_survey.docx": [
+      "python-docx"
+    ],
+    "surveys/round_two_survey.docx": [
+      "python-docx"
+    ]
+  },
+  "checks": "Each member was read at the hash its tracked record gives. Each file was scanned for home paths, addresses and author fields with the reader of scripts/adhoc/scan_stage_members_for_private_strings_20261128.py before it was packed, because a scan of a stage does not read a Word file inside an archive. A file was refused if that reader set any match aside instead of counting it, or if any part named the author of a comment or a tracked change, or was a people part. The only matches are the surveys' author fields, which hold the document library's default and no person's name. Each table lists the items of its survey in the survey's order, as the survey's receipt gives them. Each reply was read as a list of item, judgement and reason, and gives its table's judgements, item by item.",
+  "decisions": "provenance/deposit/fault_review_surveys_decisions_2026-12-23.json",
+  "issue": "#2334",
+  "made_by": "scripts/adhoc/archive_fault_review_surveys_20261223.py",
+  "made_on": "2026-12-23",
+  "members": [
+    {
+      "name": "README.txt",
+      "sha256": "30d871075290ccc48e44f01111234b6cb68d7d3457a7445f8f050a411537ec01",
+      "size_bytes": 5240
+    },
+    {
+      "name": "model_reviewers/round_one_claude-fable-5-2.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.claude-fable-5-2.marks_sha256",
+      "rows": 30,
+      "sha256": "62bdfef87f04bc9f913c79ec2ebfc85cba1cb84bbfb50e5f1f36746caab648d4",
+      "size_bytes": 654
+    },
+    {
+      "items": 30,
+      "name": "model_reviewers/round_one_claude-fable-5-2.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.claude-fable-5-2.attempts[0].reply_sha256",
+      "sha256": "63aaf148791ffd9390a0f304e2deafec1e63fe6eda6c1803cabff74aa2e9c02b",
+      "size_bytes": 3952
+    },
+    {
+      "name": "model_reviewers/round_one_gemini-4-neon-xhigh.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.gemini-4-neon-xhigh.marks_sha256",
+      "rows": 30,
+      "sha256": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9",
+      "size_bytes": 653
+    },
+    {
+      "items": 30,
+      "name": "model_reviewers/round_one_gemini-4-neon-xhigh.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.gemini-4-neon-xhigh.attempts[0].reply_sha256",
+      "sha256": "02bdfd03ce334850d1a524d8054f828dea1bf5edbe561cb48dc661c52c8939b0",
+      "size_bytes": 4504
+    },
+    {
+      "name": "model_reviewers/round_one_gpt-6.3-astra.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.gpt-6.3-astra.marks_sha256",
+      "rows": 30,
+      "sha256": "66c2ac1f7eb57380c316fc1ce6f69e77c3440db91dceeaa52d7b107e73065bc9",
+      "size_bytes": 653
+    },
+    {
+      "items": 30,
+      "name": "model_reviewers/round_one_gpt-6.3-astra.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.one.models.gpt-6.3-astra.attempts[0].reply_sha256",
+      "sha256": "625643f37701fa8c470b324574185459a7be2cc880115b5efb33b4257ddea413",
+      "size_bytes": 3119
+    },
+    {
+      "name": "model_reviewers/round_two_claude-fable-5-2.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.claude-fable-5-2.marks_sha256",
+      "rows": 44,
+      "sha256": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040",
+      "size_bytes": 943
+    },
+    {
+      "items": 44,
+      "name": "model_reviewers/round_two_claude-fable-5-2.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.claude-fable-5-2.attempts[0].reply_sha256",
+      "sha256": "1da530708dec9fbff6cea8ac1aabe3ba6061012e997cf1ee61805fc0347ddee9",
+      "size_bytes": 4805
+    },
+    {
+      "name": "model_reviewers/round_two_gemini-4-neon-xhigh.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.gemini-4-neon-xhigh.marks_sha256",
+      "rows": 44,
+      "sha256": "86d654a133c2fe10bc908634ea2673ff5172a3e52fb9c770476a5875eaff2040",
+      "size_bytes": 943
+    },
+    {
+      "items": 44,
+      "name": "model_reviewers/round_two_gemini-4-neon-xhigh.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.gemini-4-neon-xhigh.attempts[0].reply_sha256",
+      "sha256": "e664d61d2ff542b3ad454b6027dd23e11d6f522cbae2639243aac15917c4d507",
+      "size_bytes": 6148
+    },
+    {
+      "name": "model_reviewers/round_two_gpt-6.3-astra.marks.tsv",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.gpt-6.3-astra.marks_sha256",
+      "rows": 44,
+      "sha256": "b42bd677419833c664eba1206ef7f24b59cbcc8093aa4babfd5b057a5310e514",
+      "size_bytes": 941
+    },
+    {
+      "items": 44,
+      "name": "model_reviewers/round_two_gpt-6.3-astra.reply.json",
+      "pinned_by": "provenance/fault_review/model_reviewer_runs.json#surveys.two.models.gpt-6.3-astra.attempts[0].reply_sha256",
+      "sha256": "cd7be4430d3fdf9c4a0eb1a8a6e661a5682cca3a2a0600e51c3fc18f44737491",
+      "size_bytes": 4702
+    },
+    {
+      "name": "surveys/round_one_survey.docx",
+      "pinned_by": "provenance/fault_review/round_one_survey.receipt.json#survey_sha256",
+      "sha256": "a26997930ace75df9077f342d82874451c29d803ab24932ded2b17aef595b4ac",
+      "size_bytes": 46132
+    },
+    {
+      "name": "surveys/round_two_survey.docx",
+      "pinned_by": "provenance/fault_review/round_two_survey.receipt.json#survey_sha256",
+      "sha256": "6b8caed711d92d9c091b8f84cef7c0dbca62b5534293b9c6364e584c9f010702",
+      "size_bytes": 75851
+    },
+    {
+      "name": "transcripts/round_one_first_assessor.marks.tsv",
+      "pinned_by": "provenance/fault_review/returned_copies.json#copies.round_one_first_assessor.marks_sha256",
+      "rows": 30,
+      "sha256": "e7803983012a9dee4bf068dac934e1abb591bc3dc0751815503a326c9f8fdb85",
+      "size_bytes": 824
+    },
+    {
+      "name": "transcripts/round_one_second_assessor_ai_assisted.marks.tsv",
+      "pinned_by": "provenance/fault_review/returned_copies.json#copies.round_one_second_assessor_ai_assisted.marks_sha256",
+      "rows": 30,
+      "sha256": "cc5820ffd6a242fe2bdf22b0ebbe54b7da404bf764e2867bf91f5a7e4216542d",
+      "size_bytes": 651
+    },
+    {
+      "name": "transcripts/round_two_declared_reviewer.marks.tsv",
+      "pinned_by": "provenance/fault_review/returned_copies.json#copies.round_two_declared_reviewer.marks_sha256",
+      "rows": 44,
+      "sha256": "8acd6694b1743ecb01ca7600ba9198ff17661b9a5a9de9c9353f2d47244e554c",
+      "size_bytes": 1222
+    },
+    {
+      "name": "transcripts/round_two_second_copy.marks.tsv",
+      "pinned_by": "provenance/fault_review/returned_copies.json#copies.round_two_second_copy.marks_sha256",
+      "rows": 44,
+      "sha256": "012ff956789ef28cca0e8c25b72f6d702fe41d631264ff50abd0836b953db4b0",
+      "size_bytes": 949
+    }
+  ],
+  "not_in_the_archive": [
+    "the four returned Word files, which stay with the authors",
+    "the reviewers' written comments",
+    "the keys the copies were compared with",
+    "the model reviewers' filled Word copies and the tools' raw output",
+    "the replies of the four runs that were refused because another model answered"
+  ],
+  "record": "fault_review_surveys_archive",
+  "replaces": {
+    "archive": "outputs/fault_review/fault_review_surveys_2026-12-21.zip",
+    "sha256": "5a2c99e116a29e0aebf987375999baed5b895d3aa81dfd69ab7b0082628ab3bf",
+    "size_bytes": 129552,
+    "what_changed": "Its two surveys and four tables are in this archive with the same bytes. Twelve files and the README's account of them are new."
+  },
+  "schema_version": 2,
+  "status": "A local file, and a member of the deposit candidates from the one of 2026-12-23 on. Nothing has been uploaded."
+}

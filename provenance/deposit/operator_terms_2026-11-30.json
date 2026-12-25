@@ -1,0 +1,325 @@
+{
+  "schema_version": 2,
+  "record": "Terms stated on 2026-11-30 (US Pacific) by the bench operator, who also ran ART's 590 nm run",
+  "issue": "#1787",
+  "related": [
+    "#1411",
+    "#1439",
+    "#1572",
+    "#1778",
+    "#1846",
+    "#1850",
+    "#1852",
+    "#1853"
+  ],
+  "stated_by": "agent:expert_naseem: the bench operator, who also ran ART's 590 nm run (named by the owner on 2026-11-29, #1832)",
+  "stated_on": "2026-11-30",
+  "replies": {
+    "first": {
+      "sent_utc": "2026-11-30T20:02Z",
+      "answers": "the owner's terms request of 2026-11-30"
+    },
+    "second": {
+      "sent_utc": "2026-12-01T00:05Z",
+      "answers": "the owner's follow-up of 2026-11-30 on the Round-1 data and on the ART files"
+    }
+  },
+  "route": "Two replies to the owner's requests of 2026-11-30, both sent on 2026-11-30 US Pacific time. The messages are held outside this repository; this record gives their content as that person's statements.",
+  "licence": "CC BY 4.0",
+  "covered": [
+    {
+      "group": "round2_delivered_collection",
+      "what": "The four Round-2 analysis files the operator delivered (the candidate's terms profile of that name).",
+      "basis": "stated by the operator",
+      "reply": "first",
+      "files": [
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/README.md",
+          "sha256": "965775835ce51ad2780811a96dbc972dd235573466ec6257fdec3806692a73d1",
+          "size_bytes": 6369
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/analysis_brief.md",
+          "sha256": "7c2a85ae2ae6a81b899fa74a65eabe781129648e6e6712098f3d2a9056210aba",
+          "size_bytes": 8973
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+          "sha256": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4",
+          "size_bytes": 68470
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions_with_abs660_abiotic.csv",
+          "sha256": "64c02f9bc1402c1effe2db45c9a5b20bc0b5c9268df6f449cda4651b829237fa",
+          "size_bytes": 57138
+        }
+      ]
+    },
+    {
+      "group": "round1_results",
+      "what": "This project's five files computed from the Round-1 data, four tables and their run record, which the request called five small tables (#1778).",
+      "basis": "stated by the operator",
+      "reply": "first",
+      "files": [
+        {
+          "repository_path": "outputs/round1_nd_surrogate_refit/RUN_METADATA.json",
+          "sha256": "455b4f5168529bb5aaf468cde394d785492b2cb75e53244a0e9e8192ef8fef2c",
+          "size_bytes": 508
+        },
+        {
+          "repository_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor.csv",
+          "sha256": "5d83e642c6935b49185f7fffff1019a4ef361d770fdb1a6e89e03c76c1fe8384",
+          "size_bytes": 372
+        },
+        {
+          "repository_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor_ard.csv",
+          "sha256": "4c20b9b87d095e30cc234e268cbadd7eb5c9edb699f00cbdb69c3e2072d7fe5c",
+          "size_bytes": 379
+        },
+        {
+          "repository_path": "outputs/round1_nd_surrogate_refit/sobol_producer.csv",
+          "sha256": "a5825e712d7f71c76b8b08a6b64bd8098111878e826f9ea149835b5b729f6833",
+          "size_bytes": 168
+        },
+        {
+          "repository_path": "outputs/round1_nd_surrogate_refit/surrogate_comparison.csv",
+          "sha256": "3eee251556fa28398ca7e6b65eee00b5762b4da8f10d2d7fd753f5087e5ce2ee",
+          "size_bytes": 774
+        }
+      ]
+    },
+    {
+      "group": "art_590_tables",
+      "what": "The 590 nm run's training table and cross-validated metrics, tracked with the prediction-error analysis.",
+      "basis": "stated by the operator",
+      "reply": "first",
+      "files": [
+        {
+          "repository_path": "provenance/art_590_prediction_errors/inputs/art_training_590.csv",
+          "sha256": "79e155273627ba07b207d1f5a709600d032da5cf5bbfa21049c24c7693acc14e",
+          "size_bytes": 28746
+        },
+        {
+          "repository_path": "provenance/art_590_prediction_errors/inputs/art_cv_590.csv",
+          "sha256": "f875826933295fda1b365fc258dbce7a3ad11bb84bf52986834e0d90481377ba",
+          "size_bytes": 56554
+        }
+      ]
+    },
+    {
+      "group": "art_590_run",
+      "what": "The run's configuration, its state record (the stage times), its excluded wells, a package list written on 2026-11-28 from the ART image the operator identifies as the run's, and its decision record.",
+      "basis": "stated by the operator",
+      "reply": "first",
+      "files": [
+        {
+          "repository_path": "provenance/art_590_run/config_used.json",
+          "sha256": "8e41b6e5b6f898da4883b076344b719905c82aef03d1875b1e56440dd0ce5827",
+          "size_bytes": 931
+        },
+        {
+          "repository_path": "provenance/art_590_run/state.json",
+          "sha256": "811cfd563c408703bb4f6c7fc2dbe28272471f6a70753eec43037eeb2d4f99b8",
+          "size_bytes": 1807
+        },
+        {
+          "repository_path": "provenance/art_590_run/excluded_wells.csv",
+          "sha256": "1378db75367886c6fed4c174783d0b2830d2cc73348fb604ab925e00d5b3c67b",
+          "size_bytes": 530
+        },
+        {
+          "repository_path": "provenance/art_590_run/environment_freeze.txt",
+          "sha256": "719529722e77b8a49294805996e207d263b410c6f1c86701640e88a90d2b8210",
+          "size_bytes": 3465
+        },
+        {
+          "repository_path": "provenance/art_590_run/DECISION_RECORD.md",
+          "sha256": "b3eb1676e96ab089965dbd554d5eb5729e40fcb50b6efa773cb800000bc1c34d",
+          "size_bytes": 3233
+        }
+      ]
+    },
+    {
+      "group": "round1_data",
+      "what": "The two Round-1 (DBTL0) workbooks as delivered: the plate-reader (growth) workbook and the arsenazo workbook. Identities are frozen_baseline.json's pins.",
+      "basis": "stated by the operator",
+      "reply": "second",
+      "note": "The follow-up said that the operator had already agreed the data can go into the deposit and asked only about the licence; the reply confirms the licence and does not dispute that premise.",
+      "checked_here": "This repository's own check, not the operator's statement: the arsenazo workbook is byte-identical to the copy in the operator's dbtl0 folder (docs/EXPERIMENTALIST_QS_RESOLVED.md, hashed on 2026-11-04). The plate-reader workbook is linked to the reply by its name, BER_CMM_results_v1.xlsx.",
+      "files": [
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.xlsx",
+          "sha256": "fdfa5c1fbc6729e0a2f8986e21d74095a53ff5f8d26aea9c54bd5bf8ba50f846",
+          "size_bytes": 123963
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.xlsx",
+          "sha256": "ca6111094cafc62d1deaa1e26216732a5457f4e6bee22b6a5780cac5cbc5a96c",
+          "size_bytes": 90116
+        }
+      ]
+    }
+  ],
+  "inherited": [
+    {
+      "group": "cited_results",
+      "basis": "inference, not stated by the operator: these project-authored result files derive from the delivered Round-2 collection, and their only open terms item was that collection's (#1411, #1572)",
+      "files": [
+        {
+          "repository_path": "outputs/round2_mc_pareto_corrected_resampling/SE_CORRECTED_REPORT_t2.md",
+          "sha256": "dd73c77a60c2907ddcd5cd3f3b98f36db3f2efb137c21ed6986d9d52eb2ac213",
+          "size_bytes": 1570
+        },
+        {
+          "repository_path": "outputs/round2_mc_pareto_corrected_resampling/se_corrected_t2.tsv",
+          "sha256": "81ddd45aa934fe4ef29470c37e5d396cc1e42c05d9d23c043a32a952811fcb78",
+          "size_bytes": 5699
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/condition_ranks_by_metric.tsv",
+          "sha256": "850458245c7fd90d4714777f39e7411ff751262379dfba5572d23152734630fd",
+          "size_bytes": 4600
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/kendall_concordance.tsv",
+          "sha256": "1a9885552b64ee140dc9a03672fe91ba37285b4a8785feb6b58bca1ea0137a2c",
+          "size_bytes": 3929
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/metric_definitions.tsv",
+          "sha256": "2985424ba56516a3e09193fcf27dfb9b1c92b6430cedb193d94ec6186446adb8",
+          "size_bytes": 7484,
+          "regenerated": {
+            "after": "#2161",
+            "difference": "the caption phrase for an attested wavelength, in three places",
+            "earlier_sha256": "3858d42b700f64af561230dfb0e5aa088dab2574a961305cd2a96bf4fd2caf5e",
+            "earlier_size_bytes": 7559
+          }
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/metric_sensitivity.pdf",
+          "sha256": "039fb4338a5e7f02e089dbcd13a99a5696492ad7e33dbec4bbf0f1475a38e7ce",
+          "size_bytes": 44947
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/metric_sensitivity.png",
+          "sha256": "84ba426b41ff5fba91a76682ac24a3139a94d4799a376fa37ec94e4ded962282",
+          "size_bytes": 305095
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+          "sha256": "b9e9df7862890adc0c846034e1395845adb2039c3b6c7c07972e7a33c1da04c7",
+          "size_bytes": 7471
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/top5_jaccard.tsv",
+          "sha256": "a40fe69784e9458722d3996ce87745df785565c93959a65f7caddb52a4b46677",
+          "size_bytes": 2907
+        },
+        {
+          "repository_path": "outputs/round2_metric_sensitivity/within_plate_contrasts.tsv",
+          "sha256": "2c13654e5a00f4004ea35e008a600d968e699285de03328c7b0c2c7d7f2735fb",
+          "size_bytes": 64289
+        }
+      ]
+    },
+    {
+      "group": "round1_plate_tables",
+      "basis": "inference, not stated by the operator: that the two workbooks' CC BY 4.0 carries over to the six plate tables this project extracted from them, which the Round-1 analyses read: the growth tables from the plate-reader workbook (scripts/extract_plate_sheets_to_tsv.py) and the Nd tables from the arsenazo workbook (scripts/convert_ree_xlsx_to_plates.py). Depositing them is the owner's decision of 2026-11-30 (#1846).",
+      "notes": "The growth tables are pinned in frozen_baseline.json. The Nd tables are not pinned anywhere; their identities here are the local files' on 2026-11-30. The Nd tables name their columns OD600_t1 to OD600_t3 although they hold Nd values; their folder marks its measurement type as Nd_uM.",
+      "files": [
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv",
+          "sha256": "50135e9ededf851e166a496940a685c2c3dbf79bbbd203759606810221a1dd04",
+          "size_bytes": 14584
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv",
+          "sha256": "cba55733328db41257b867ed43ae657427f0873d30cc5dfe0e11466b2643daf9",
+          "size_bytes": 14598
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv",
+          "sha256": "30605c2cdc5aa840be1d4feb442aa23c0cddfb4be1511edfe9a30e1d818c222d",
+          "size_bytes": 14624
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate1.tsv",
+          "sha256": "b7f2af102db8611c648d9602441e72b4584eb64601eac412a17fd8bc2177e344",
+          "size_bytes": 16362
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate2.tsv",
+          "sha256": "f4015cb937155fc89040c59271e2d6bde9160be263acb60f713d997bf60d8364",
+          "size_bytes": 16418
+        },
+        {
+          "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate3.tsv",
+          "sha256": "cc82c2d303f8bdefb8da83b7cd6fdde863d207aa5aec030d256a766e4f4c20ec",
+          "size_bytes": 16322
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "file": "art_src_local_patch.diff",
+      "where": "ART_590nm/results/dbtl3_590/ in the run's archive; not tracked here",
+      "reply": "first",
+      "reason_as_stated": "It contains lines of the ART source code, which is distributed by JBEI under a non-commercial academic licence (patent pending), so I can't release it under CC BY. Please leave it out of the deposit and describe it instead.",
+      "described_instead": "The run used ART commit ac26b2a986ea6783d531affbfe0a9f4b54121154 with one uncommitted local change, which only lets the parallel-tempering search's temporary-file cleanup ignore files that are missing. It does not affect model fitting or cross-validation."
+    },
+    {
+      "file": "ART_590nm_dbtl3_run.zip",
+      "where": "the run's archive, kept outside this repository",
+      "reply": "second",
+      "reason_as_stated": "A copy is also inside ART_590nm_dbtl3_run.zip, so please don't deposit that zip as it is.",
+      "scope": "Only the archive as it is. The run files released on 2026-11-30 are tracked and deposited separately."
+    }
+  ],
+  "not_covered": [
+    {
+      "what": "The Round-1 (DBTL0) data itself",
+      "why": "The first request said that it was not in the deposit, so the first reply does not cover it. The owner then decided to deposit it (#1846).",
+      "superseded": "the second reply covers the two workbooks (group round1_data)"
+    },
+    {
+      "what": "Attribution text",
+      "why": "Not asked for in either request, and not given. The owner's decision of 2026-10-25 requires explicit operator terms and attribution text for the delivered Round-2 files (#1411)."
+    }
+  ],
+  "art_files": {
+    "first_reply": "The folder has some ART files which we may not be able to release; we will have to remove them.",
+    "second_reply": {
+      "cannot_be_released": [
+        "results/dbtl3_590/art_src_local_patch.diff in the 590 nm run folder: it contains ART source lines",
+        "ART_590nm_dbtl3_run.zip as it is, because it holds a copy of that change"
+      ],
+      "may_also_be_left_out": [
+        "590 nm run: results/dbtl3_590/art_output/art.cpkl, art_exploitation.cpkl and art_exploration.cpkl, and the checkpoints/ folder (the saved ART model objects)",
+        "740 nm run: REE/results/dbtl3/art.cpkl"
+      ],
+      "reason_given": "for the local change, which contains ART source lines (the first reply states ART's licence), and for the archive, because it holds a copy of that change; none is given for the model objects"
+    },
+    "note": "Searched on 2026-11-30 by file name with git ls-files and in the 2026-11-26 candidate: none of these is a tracked file or named in that candidate. The operator's 740 nm model is presumably the same file as this repository's archived 740 nm model in the frozen supporting-artifacts archive, which is shared by link; that identity is not checked. After a correction, the owner decided on 2026-11-30 that the archived model stays shared until submission (#1439); a removal plan (#1850) was closed. The owner also decided on 2026-11-30 to deposit the 590 nm run's three model objects (art.cpkl, art_exploitation.cpkl and art_exploration.cpkl) under CC BY 4.0, for which the operator has stated no terms, without the checkpoints/ folder (#1852)."
+  },
+  "derived_from": [
+    "provenance/deposit/candidate_2026-11-26.json",
+    "provenance/art_590_run/",
+    "provenance/art_590_prediction_errors/inputs/",
+    "frozen_baseline.json"
+  ],
+  "script": "scripts/adhoc/build_operator_terms_record_20261130.py",
+  "amendments": [
+    {
+      "on": "2026-12-21",
+      "issue": "#2318",
+      "what": "The row of outputs/round2_metric_sensitivity/metric_definitions.tsv among the inherited cited results gives the identity of the regenerated file, which the deposit candidate of 2026-12-21 carries. The row keeps the earlier identity. The inference that the file carries the collection's terms is the same for both. The operator's statements and every other row are unchanged."
+    },
+    {
+      "on": "2026-12-22",
+      "issue": "#1852",
+      "what": "The 590 nm run's three model objects (art.cpkl, art_exploitation.cpkl and art_exploration.cpkl) are left out of the deposit candidates from the one of 2026-12-22 on, by the owner's decision of 2026-12-22. The note under art_files gives the earlier decision of 2026-11-30 to deposit them, which the candidates of 2026-12-01 to 2026-12-21 follow; it stands as it was recorded. The operator named the three files among those that may also be left out and has stated no terms for them. The operator's statements and every row are unchanged."
+    }
+  ]
+}

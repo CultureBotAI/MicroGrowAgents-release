@@ -1,0 +1,41 @@
+gap_id: gap:r2_primary_data_no_recovery_path
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-27'
+description: 'Raised 2026-07-27 by independent audit. The round-2 primary data directories have no pinned
+  recovery source in this repository: they are gitignored, `git log --all` returns no history for them,
+  and download_ber_cmm_am1.yaml describes round-1 plate-reader data rather than round 2. Scope, per the
+  auditor: absence from git and download records does not prove no second copy exists - it proves the
+  repository records no pinned recovery source.'
+consequence: If the local copy is lost there is no recorded way to obtain the round-2 raw measurements
+  again from this record alone.
+remediation: 'RECLASSIFIED TECHNICAL 2026-07-28 - it had been filed as bench work on the assumption that
+  only the collaborator could close it. Not so: the data is present locally and frozen, so archiving it
+  and pinning a checksum is entirely ours. Asking where THEIR copy lives is a nice-to-have that does not
+  gate closure. CONCRETE STEPS: (1) hash the round-2 primary directories - plate_designs_v10_maxprooptblock_long__round2_results
+  and ..._round2_results_asezuran - with the same machinery as scripts/hash_input_data.py, so the fingerprint
+  is comparable to the curated-input manifest rather than ad hoc; (2) deposit a copy somewhere durable
+  and record the identifier in download.yaml beside those hashes - note download_ber_cmm_am1.yaml currently
+  describes ROUND-1 plate-reader data, not round 2, which is part of why this went unnoticed; (3) extend
+  `just verify-data-integrity` to cover them, so a silent corruption is detected rather than assumed absent.
+  PREFER THE SAME DOI as gap:r2_embedding_not_distributable rather than a second deposit - these are the
+  same class of artifact and a reviewer should follow one citation, not two. SCOPE, unchanged: absence
+  from git and from the download records does not prove no second copy exists; it proves this repository
+  records no pinned recovery source. DONE WHEN: a fresh clone can obtain the round-2 primary data from
+  a recorded identifier and verify it against committed checksums.PARTIALLY RESOLVED 2026-07-29, and the
+  diagnosis was WRONG in a way that matters. Checksums now exist: `just hash-round2-data` writes round2_primary_data_manifest.json
+  (19 files, 3.2 MB, combined SHA256 - was 20 until 2026-07-31, when the adapter-written .measurement_type
+  marker was excluded under issue #93 so the fingerprint covers only DELIVERED files), and `just verify-data-integrity`
+  covers it. But recording the bytes turned up an asymmetry this gap flattened. TWO OF THE THREE GROUPS
+  ARE ALREADY PUBLICLY ARCHIVED: the Biolog raw reads (SN1_RawReads) and the 48-well validation are in
+  github.com/saadnaseem/mga_experimental_data_V1 under CC-BY-4.0 with a CITATION.cff, and the local 48-well
+  copy is pinned by .source_commit 4f299a769e152561b17ab84e8fda4c72a85667c1 so the exact revision is recoverable,
+  not merely the current one. THE ARSENAZO PLATE IS NOT THERE - verified 2026-07-29, that repository''s
+  data/ directory holds only omics_growth. master_wide_with_nd_predictions.csv exists solely as a direct
+  delivery, and it is the entire primary data of the neodymium arm. So the one group with no recovery
+  path is the one carrying the retracted Nd claims. The recovery status is recorded per group INSIDE the
+  manifest rather than beside it, because verifying bytes you cannot re-obtain tells you the copy is intact,
+  not that the data is safe, and those are easy to confuse. STILL OPEN: depositing the arsenazo data.
+  That is the whole of what remains, and it is ~150 KB, not a 12 GB upload - it belongs with the Zenodo
+  work in gap:r2_embedding_not_distributable but is far smaller.'

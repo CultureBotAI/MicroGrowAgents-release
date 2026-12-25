@@ -1,0 +1,28 @@
+# Assay-type record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+assay_id: assay:arsenazo_nd
+name: Arsenazo III colorimetric Nd assay (post-dye 650/660 nm)
+quantity_measured: nd_remaining
+wavelengths_nm: [650, 660]
+runs_on:
+  - agent:plate_reader_r1
+  - agent:arsenazo_plate_reader
+  - agent:arsenazo_plate_reader_r3
+units: uM (round 2, calibrated per plate against 48 in-plate standards); rescaled absorbance (round 1, uncalibrated)
+calibration_status: >-
+  Round 2 calibrated (refit recovers delivered Nd_uM to 5e-07 uM across 292
+  wells); round 1 uncalibrated proxy (100·Abs660 − 8.57).
+known_biases:
+  - >-
+    Reads soluble-Nd DEPLETION, not confirmed biological uptake: precipitation
+    /complexation (e.g. the PQQ-Nd confound), cell-surface biosorption and
+    vessel adsorption all lower soluble Nd. Only a paired fractionated ICP-MS
+    mass balance attributes the loss (#292 glossary).
+  - >-
+    t1 (3 h) arsenazo calibration is recorded as unequilibrated and biased —
+    t2 (6 h) is the earliest defensible endpoint (project convention since
+    2026-05-15).
+  - >-
+    Requires sample processing and dye addition; destructive of the read
+    preparation, which is why the same-well pairing is precisely
+    "same source culture split into two preparations".
+terminology_ref: docs/INSTRUMENT_ASSAY_MAP.md#terminology

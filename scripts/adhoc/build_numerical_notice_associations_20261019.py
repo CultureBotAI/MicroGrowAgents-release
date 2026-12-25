@@ -1,0 +1,506 @@
+"""Bind six finite numerical source/notice associations for #1462; 2026-10-19.
+
+Inputs: exact retained archives, incorporation ledgers and prior notice receipts.
+Outputs: new association packet and two full Highway notices, without replacing evidence.
+No candidate execution, scientific run, grant election or whole-component closure.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from assemble_notice_collection_1462 import file_digest, relative, safe_path
+from build_numerical_source_notices_20261019 import (
+    INDEX_SHA as LINEAGE_INDEX_SHA,
+    PACKAGES,
+    read_sources,
+    source_roles,
+)
+
+Json = dict[str, Any]
+BASE = "provenance/license_audit/20261019"
+INDEX_SHA = "3f92443158503b60be2a34e24a6dc2f052fdb3a3562db10d8516a4d412a8f5bb"
+NOTICE_RECEIPT_SHA = "4f66cdaef6b7b02ac6fea36be92a33d95e923b4ba998d9ef68cf430a5b5e1b82"
+QHULL_RECIPE_SHA = "5c919ccff7435186cddf5ebd3b4d57c5a046ef87143dd1b1836635507bfaa2b4"
+LINUX, MACOS = "linux-aarch64-cp313", "macos-arm64-cp313"
+SCOPE = {
+    "component_coverage": "partial", "elected_license": None,
+    "legal_clearance": False, "incorporation_complete": False,
+    "final_section_survival": "not-established", "approval": "pending",
+}
+EXCERPTS = (
+    ("numpy-sun-header", "numpy", 0, "sun-msun",
+     "numpy/_core/src/npymath/npy_math_private.h", "direct-source-header"),
+    ("numpy-quickselect", "numpy", 0, "quickselect-attribution",
+     "numpy/_core/src/npysort/selection.cpp", "predecessor-attribution-only"),
+    ("numpy-generated-complex", "numpy", 9, "freebsd-complex-math",
+     "numpy/_core/src/npymath/npy_math_complex.c.src", "generated-source-template"),
+    ("sklearn-murmurhash", "scikit-learn", 0, "murmurhash3",
+     "sklearn/utils/src/MurmurHash3.cpp", "author-public-domain-declaration"),
+)
+
+
+def sha(raw: bytes) -> str:
+    """Hash exact bytes."""
+    return hashlib.sha256(raw).hexdigest()
+
+
+def json_bytes(value: Any) -> bytes:
+    """Serialize deterministic portable metadata."""
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+def unique(pairs: list[tuple[str, Any]]) -> Json:
+    """Reject duplicate JSON keys."""
+    result: Json = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def parse(raw: bytes) -> Json:
+    """Read a nonempty object without last-key-wins ambiguity."""
+    value = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(value, dict) or not value:
+        raise ValueError("nonempty JSON object required")
+    return value
+
+
+def escaped(value: str) -> str:
+    """Encode one exact JSON pointer segment."""
+    return value.replace("~", "~0").replace("/", "~1")
+
+
+def check_excerpt(source: bytes, notice: bytes, record: Json) -> None:
+    """Require separate exact source and selected-notice identities."""
+    expected = {
+        "kind": "complete-leading-comment-group", "offset": 0, "bytes": len(notice),
+    }
+    if (
+        sha(source) != record["source_sha256"]
+        or sha(notice) != record["notice_sha256"]
+        or record["selection"] != expected
+        or not notice or source[:len(notice)] != notice
+    ):
+        raise ValueError("source/excerpt identity or selection differs")
+
+
+def check_profile(record: Json, package: str, profile: str) -> None:
+    """Require the exact requested package/profile identity."""
+    if record.get("package") != package:
+        raise ValueError("package binding differs")
+    if record.get("profile") != profile:
+        raise ValueError("profile binding differs")
+
+
+def generated_binding(report: Json, generated: str, template: str,
+                      generated_sha: str, template_sha: str) -> Json:
+    """Bind the exact generated input and source-template edge."""
+    if report["inputs"].get(generated, {}).get("sha256") != generated_sha:
+        raise ValueError("generated input hash differs")
+    source = report["inputs"].get(template, {})
+    if (
+        source.get("sha256") != template_sha
+        or source.get("source_archive_member_sha256") != template_sha
+        or source.get("source_comparison") != "equal"
+    ):
+        raise ValueError("template source identity differs")
+    matches = [
+        (key, edge) for key, edge in report["generated_input_edges"].items()
+        if edge.get("output_input_record") == generated
+    ]
+    if len(matches) != 1 or matches[0][1].get("direct") != [template]:
+        raise ValueError("missing or ambiguous exact generated-template edge")
+    key, edge = matches[0]
+    return {
+        "edge_pointer": "/generated_input_edges/" + escaped(key), "edge": edge,
+        "generated_input": {"path": generated, "sha256": generated_sha},
+        "template_input": {"path": template, "sha256": template_sha},
+        "meaning": "recorded generation dependency; no regenerated bytes or final-section inference",
+    }
+
+
+def validate_scope(record: Json) -> None:
+    """Refuse promotion of a bounded association into component or legal closure."""
+    if any(type(record.get(key)) is not type(value) or record.get(key) != value
+           for key, value in SCOPE.items()):
+        raise ValueError("association must remain partial and pending")
+
+
+class Evidence:
+    """Read independently bound local evidence and recheck all consumed identities."""
+
+    def __init__(self, repo: Path) -> None:
+        self.repo = repo
+        self.observed: dict[Path, Json] = {}
+
+    def read(self, name: str, expected: str) -> bytes:
+        relative(name)
+        path = self.repo / name
+        safe_path(path)
+        raw = path.read_bytes()
+        if sha(raw) != expected:
+            raise ValueError(f"evidence hash differs: {name}")
+        self.observed[path] = {"path": name, "sha256": expected, "bytes": len(raw)}
+        return raw
+
+    def recheck(self) -> None:
+        """Require all recorded source/evidence bytes to remain unchanged."""
+        for path, record in self.observed.items():
+            if file_digest(path) != record["sha256"]:
+                raise ValueError("consumed input changed")
+
+
+def ledger(evidence: Evidence, index: Json, package: str, profile: str) -> tuple[Json, Json]:
+    """Bind a specific package/profile ledger and its exact candidate wheel record."""
+    suffix = "linux" if profile == LINUX else "macos"
+    name = f"{package}-{suffix}.json"
+    found = [row for row in index["ledger_records"] if row["file"] == name]
+    if len(found) != 1 or found[0]["package"] != package or found[0]["profiles"] != [profile]:
+        raise ValueError("ledger index package/profile binding differs")
+    path = BASE + "/incorporation/" + name
+    value = parse(evidence.read(path, found[0]["sha256"]))
+    check_profile(value, package, profile)
+    source_sha = (
+        value["build_receipt"]["source"]["sha256"] if profile == LINUX
+        else value["source_archive"]["archive_sha256"]
+    )
+    if source_sha != PACKAGES[package][1]:
+        raise ValueError("ledger source archive differs")
+    wheel = value["build_receipt"]["wheels"]["candidate"] if profile == LINUX else value["wheel"]
+    filename = wheel.get("path", wheel.get("filename"))
+    if not isinstance(filename, str):
+        raise ValueError("candidate wheel filename absent")
+    if profile == LINUX and "aarch64" not in filename or profile == MACOS and "arm64" not in filename:
+        raise ValueError("wheel/profile tag differs")
+    binding = {
+        "ledger": path, "ledger_sha256": found[0]["sha256"], "package": package, "profile": profile,
+        "wheel": {"filename": PurePosixPath(filename).name, "sha256": wheel["sha256"]},
+        "wheel_pointer": "/build_receipt/wheels/candidate" if profile == LINUX else "/wheel",
+        "wheel_identity_scope": "exact retained ledger identity; wheel bytes are not reopened",
+    }
+    return value, binding
+
+
+def component_binding(value: Json, index: int, name: str) -> Json:
+    """Retain the exact partial component pointer and original source qualification."""
+    component = value["components"][index]
+    if component["name"] != name:
+        raise ValueError("component pointer/name differs")
+    return {
+        "pointer": f"/components/{index}", "name": name,
+        "record_sha256": sha(json_bytes(component)), "original_status": component["status"],
+        "declared_terms": component.get("declared_terms_for_review", component.get("terms_for_review")),
+        "association_scope": "selected member only; other source files and obligations remain outside this row",
+    }
+
+
+def source_archive(evidence: Evidence, archive_dir: Path, package: str,
+                   members: list[str]) -> dict[str, bytes]:
+    """Rehash one retained archive and select only exact regular members."""
+    root, digest, _ = PACKAGES[package]
+    path = archive_dir / (root + ".tar.gz")
+    sources = read_sources(path, digest, root, members)
+    evidence.observed[path] = {
+        "filename": path.name, "kind": "retained-source-archive",
+        "sha256": digest, "bytes": path.stat().st_size,
+    }
+    return sources
+
+
+def whole_notice_record(component: Json, member: str, raw: bytes) -> Json:
+    """Require a unique independently recorded whole notice identity."""
+    found = [(i, row) for i, row in enumerate(component["notice_records"]) if row["path"] == member]
+    if len(found) != 1 or found[0][1]["sha256"] != sha(raw):
+        raise ValueError("whole notice member/hash binding differs")
+    index, record = found[0]
+    if "bytes" in record and record["bytes"] != len(raw):
+        raise ValueError("whole notice byte count differs")
+    return {"notice_record_index": index, "sha256": sha(raw), "bytes": len(raw)}
+
+
+def lineage(evidence: Evidence, index: Json, package: str) -> tuple[Json, Json]:
+    """Read the pinned original Linux role graph without rerunning historical inspection."""
+    binding = index["packages"][package]
+    path = BASE + "/link-lineage/" + relative(binding["file"])
+    raw = gzip.decompress(evidence.read(path, binding["compressed_sha256"]))
+    if sha(raw) != binding["uncompressed_sha256"]:
+        raise ValueError("expanded lineage hash differs")
+    value = parse(raw)
+    check_profile(value, package, LINUX)
+    return value, {"path": path, "compressed_sha256": binding["compressed_sha256"],
+                   "expanded_sha256": sha(raw)}
+
+
+def excerpt_record(receipt: Json, package: str, identifier: str, member: str) -> tuple[Json, str]:
+    """Resolve one exact prior source/excerpt pointer without fuzzy matching."""
+    found = []
+    for p, package_row in enumerate(receipt["packages"]):
+        if package_row["package"] != package:
+            continue
+        for c, component in enumerate(package_row["components"]):
+            if component["id"] != identifier:
+                continue
+            for s, source in enumerate(component["source_records"]):
+                if source["member"] == member:
+                    found.append((source, f"/packages/{p}/components/{c}/source_records/{s}"))
+    if len(found) != 1:
+        raise ValueError("source/excerpt pointer missing or ambiguous")
+    return found[0]
+
+
+def build(repo: Path, archive_dir: Path, highway_only: bool = False) -> tuple[Json, dict[str, bytes]]:
+    """Build the finite supplement, retaining old material bytes only by reference."""
+    evidence = Evidence(repo)
+    index = parse(evidence.read(BASE + "/incorporation-index.json", INDEX_SHA))
+    rows: list[Json] = []
+    payload: dict[str, bytes] = {}
+    h_members = ["numpy/_core/src/highway/LICENSE", "numpy/_core/src/highway/LICENSE-BSD3"]
+    numpy_sources = source_archive(evidence, archive_dir, "numpy", h_members)
+    for profile in (LINUX, MACOS):
+        value, binding = ledger(evidence, index, "numpy", profile)
+        component = component_binding(value, 1, "Highway")
+        materials = []
+        for member in h_members:
+            raw = numpy_sources[member]
+            notice = whole_notice_record(value["components"][1], member, raw)
+            name = "notices/highway/" + PurePosixPath(member).name + ".txt"
+            payload[name] = raw
+            materials.append({
+                **notice, "source_member": "numpy-2.2.6/" + member,
+                "source_archive_sha256": PACKAGES["numpy"][1], "output": name,
+                "selection": {"kind": "whole"},
+            })
+        rows.append({
+            "id": "highway-" + profile, "kind": "whole-source-notices",
+            **binding, "component": component, "materials": materials, **SCOPE,
+            "profile_limit": (
+                "Linux component has recorded compile/header references; whole notice association is not final-section proof."
+                if profile == LINUX else
+                "Matching-release source candidate only; exact historical macOS compiled subset and source bytes remain unresolved."
+            ),
+        })
+    if not highway_only:
+        q_member = "subprojects/qhull_r/libqhull_r/COPYING.txt"
+        q_source = source_archive(evidence, archive_dir, "scipy", [q_member])[q_member]
+        recipe_path = BASE + "/notice-collection/recipe.json"
+        recipe = parse(evidence.read(recipe_path, QHULL_RECIPE_SHA))
+        q_path = "notices/qhull-source--COPYING.txt.txt"
+        q_matches = [(i, row) for i, row in enumerate(recipe["materials"]) if row["output"] == q_path]
+        if len(q_matches) != 1:
+            raise ValueError("Qhull prior material missing or ambiguous")
+        mi, material = q_matches[0]
+        old_path = BASE + "/notice-collection/payload/" + q_path
+        old = evidence.read(old_path, material["sha256"])
+        if material["selection"] != {"kind": "whole"} or old != q_source or material["member_sha256"] != sha(old):
+            raise ValueError("Qhull whole-notice byte equality differs")
+        for profile in (LINUX, MACOS):
+            value, binding = ledger(evidence, index, "scipy", profile)
+            component = component_binding(value, 1, "Qhull")
+            notice = whole_notice_record(value["components"][1], q_member, q_source)
+            rows.append({
+                "id": "qhull-" + profile, "kind": "cross-package-whole-notice-byte-identity",
+                **binding, "component": component, **SCOPE,
+                "materials": [{
+                    **notice, "source_member": "scipy-1.16.3/" + q_member,
+                    "source_archive_sha256": PACKAGES["scipy"][1], "existing_path": old_path,
+                    "selection": {"kind": "whole"}, "prior_recipe": recipe_path,
+                    "prior_recipe_sha256": QHULL_RECIPE_SHA, "prior_material_pointer": f"/materials/{mi}",
+                    "prior_material_record": material,
+                }],
+                "profile_limit": (
+                    "Own SciPy component binding; equal notice bytes do not transfer Matplotlib applicability, overlays, or source identity. "
+                    + ("Linux source/header references do not prove final-section survival." if profile == LINUX else
+                       "Matching-release macOS source remains correlated, not proven historical compiler input.")
+                ),
+            })
+        receipt_path = BASE + "/numerical-source-notices/packet/receipt.json"
+        receipt = parse(evidence.read(receipt_path, NOTICE_RECEIPT_SHA))
+        line_index = parse(evidence.read(BASE + "/link-lineage/index.json", LINEAGE_INDEX_SHA))
+        reports: dict[str, tuple[Json, Json]] = {}
+        for identifier, package, ci, notice_id, member, relation in EXCERPTS:
+            root, archive_sha, _ = PACKAGES[package]
+            source = source_archive(evidence, archive_dir, package, [member])[member]
+            value, binding = ledger(evidence, index, package, LINUX)
+            expected_name = "generated build inputs" if ci == 9 else (
+                "NumPy" if package == "numpy" else "scikit-learn"
+            )
+            component = component_binding(value, ci, expected_name)
+            source_row, source_pointer = excerpt_record(receipt, package, notice_id, root + "/" + member)
+            notice_path = BASE + "/numerical-source-notices/packet/" + relative(source_row["notice"])
+            notice_bytes = evidence.read(notice_path, source_row["notice_sha256"])
+            check_excerpt(source, notice_bytes, source_row)
+            if package not in reports:
+                reports[package] = lineage(evidence, line_index, package)
+            report, line_binding = reports[package]
+            roles = source_roles(report, member, sha(source), root)
+            if roles != source_row["linux_roles"]:
+                raise ValueError("retained source-role association differs")
+            input_path = "/work/sources/" + root + "/" + member
+            generated = None
+            if ci == 9:
+                generated_path = "/work/numpy-build/numpy/_core/libnpymath.a.p/npy_math_complex.c"
+                inputs = [row for row in value["components"][ci]["input_records"] if row["historical_path"] == generated_path]
+                if len(inputs) != 1:
+                    raise ValueError("generated component member missing or ambiguous")
+                generated = generated_binding(report, generated_path, input_path, inputs[0]["sha256"], sha(source))
+            elif input_path not in value["components"][ci]["input_records"]:
+                raise ValueError("exact source absent from component input records")
+            rows.append({
+                "id": identifier, "kind": relation, **binding, "component": component, **SCOPE,
+                "source": {"archive_sha256": archive_sha, "member": root + "/" + member, "sha256": sha(source)},
+                "materials": [{"existing_path": notice_path, "sha256": sha(notice_bytes), "bytes": len(notice_bytes),
+                               "selection": source_row["selection"], "prior_receipt": receipt_path,
+                               "prior_receipt_sha256": NOTICE_RECEIPT_SHA, "prior_source_pointer": source_pointer}],
+                "linux_roles": roles, "lineage": line_binding, "generated_binding": generated,
+                "profile_limit": "Linux source/header/generation and retained link roles only; archive candidates and final-section survival remain distinct. This is not macOS historical evidence.",
+            })
+    for row in rows:
+        validate_scope(row)
+    if len(rows) != (2 if highway_only else 8) or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("finite association inventory differs")
+    evidence.recheck()
+    record = {
+        "schema_version": 1, "issue": 1462, "status": "draft-supplement", **SCOPE,
+        "view": "highway-canary" if highway_only else "six-association-kinds",
+        "helper_sha256": file_digest(Path(__file__)),
+        "utility_helpers": {name: file_digest(Path(__file__).with_name(name)) for name in (
+            "assemble_notice_collection_1462.py", "build_numerical_source_notices_20261019.py",
+        )},
+        "inputs": sorted(evidence.observed.values(), key=lambda row: str(row.get("path", row.get("filename", "")))),
+        "associations": rows, "candidate_executed": False, "source_acquisition_replayed": False,
+        "limits": [
+            "Six finite associations do not supply whole-component or complete delivery-notice coverage.",
+            "Whole-source files and selected excerpts have distinct identities and scope.",
+            "Quickselect records predecessor attribution, not a public-domain grant for the entire modified file.",
+            "MurmurHash records an author's declaration without a jurisdictional conclusion.",
+            "Existing frozen source, material, matrix and scientific records remain unchanged.",
+        ],
+    }
+    return record, payload
+
+
+def packet_files(record: Json, payload: dict[str, bytes]) -> dict[str, bytes]:
+    """Bind new notice bytes and association metadata with a deterministic receipt."""
+    files = {**payload, "associations.json": json_bytes(record)}
+    files["receipt.json"] = json_bytes({
+        "schema_version": 1, "issue": 1462, **SCOPE,
+        "helper_sha256": file_digest(Path(__file__)),
+        "files": {name: {"sha256": sha(raw), "bytes": len(raw)} for name, raw in sorted(files.items())},
+    })
+    return files
+
+
+def write_or_verify(output: Path, files: dict[str, bytes], verify: bool) -> None:
+    """Write a new bounded packet or compare its complete exact file inventory."""
+    safe_path(output)
+    if verify:
+        found = set()
+        for path in output.rglob("*"):
+            safe_path(path)
+            if path.is_file():
+                found.add(path.relative_to(output).as_posix())
+        if found != set(files):
+            raise ValueError("packet inventory differs")
+        if any((output / name).read_bytes() != raw for name, raw in files.items()):
+            raise ValueError("packet differs from bound derivation")
+        return
+    if output.exists():
+        raise FileExistsError(output)
+    for name in files:
+        relative(name)
+    output.mkdir(parents=True)
+    for name, raw in files.items():
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+
+def verify_retained(repo: Path, output: Path, reviewed_receipt: str) -> Json:
+    """Verify a separately pinned retained packet without pretending to reread archives."""
+    safe_path(output)
+    receipt_path = output / "receipt.json"
+    safe_path(receipt_path)
+    receipt_raw = receipt_path.read_bytes()
+    if sha(receipt_raw) != reviewed_receipt:
+        raise ValueError("reviewed receipt identity differs")
+    receipt = parse(receipt_raw)
+    validate_scope(receipt)
+    if receipt["helper_sha256"] != file_digest(Path(__file__)):
+        raise ValueError("current helper differs from reviewed receipt")
+    found = set()
+    for path in output.rglob("*"):
+        safe_path(path)
+        if path.is_file():
+            found.add(path.relative_to(output).as_posix())
+    if found != set(receipt["files"]) | {"receipt.json"}:
+        raise ValueError("packet inventory differs")
+    for name, binding in receipt["files"].items():
+        relative(name)
+        path = output / name
+        if path.stat().st_size != binding["bytes"] or file_digest(path) != binding["sha256"]:
+            raise ValueError("retained material hash/size differs")
+    record = parse((output / "associations.json").read_bytes())
+    validate_scope(record)
+    if record["helper_sha256"] != receipt["helper_sha256"]:
+        raise ValueError("association helper binding differs")
+    for row in record["associations"]:
+        validate_scope(row)
+    for name, digest in record["utility_helpers"].items():
+        relative(name)
+        if "/" in name or file_digest(Path(__file__).with_name(name)) != digest:
+            raise ValueError("utility helper identity differs")
+    evidence = Evidence(repo)
+    for binding in record["inputs"]:
+        if "path" in binding:
+            raw = evidence.read(binding["path"], binding["sha256"])
+            if len(raw) != binding["bytes"]:
+                raise ValueError("retained evidence byte count differs")
+    evidence.recheck()
+    return {
+        "status": "retained-packet-integrity-verified", "approval": "pending",
+        "archive_bytes_rechecked": False, "source_acquisition_replayed": False,
+        "candidate_executed": False,
+    }
+
+
+def main() -> None:
+    """Run the same passive path for a one-kind canary, full packet or verification."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--archive-dir", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--highway-only", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--reviewed-receipt-sha")
+    args = parser.parse_args()
+    safe_path(args.output)
+    try:
+        name = args.output.absolute().relative_to(args.repo.absolute()).as_posix()
+    except ValueError as error:
+        raise ValueError("output must be inside owned repository") from error
+    relative(name)
+    if not (name.startswith("tmp/") or name.startswith(BASE + "/numerical-notice-associations/")):
+        raise ValueError("output must be owned scratch or the new supplemental packet")
+    if args.reviewed_receipt_sha:
+        if args.highway_only or args.archive_dir or args.verify:
+            parser.error("retained verification is separate from source replay options")
+        print(json.dumps(verify_retained(args.repo, args.output, args.reviewed_receipt_sha), sort_keys=True))
+        return
+    if args.archive_dir is None:
+        parser.error("--archive-dir is required for source replay")
+    record, payload = build(args.repo, args.archive_dir, args.highway_only)
+    write_or_verify(args.output, packet_files(record, payload), args.verify)
+    print(json.dumps({"associations": len(record["associations"]), "new_full_notices": len(payload),
+                      "status": "verified" if args.verify else "draft-generated"}))
+
+
+if __name__ == "__main__":
+    main()

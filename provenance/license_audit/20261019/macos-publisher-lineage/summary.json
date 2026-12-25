@@ -1,0 +1,290 @@
+{
+  "candidate_code_executed": false,
+  "helper_sha256": "988d19f2262aa75b311b1ef10670d1f7147aa8e04221a6e197dcabda8bcf14be",
+  "inputs": {
+    "expected_repository": "https://github.com/scikit-learn/scikit-learn",
+    "expected_repository_basis": "Independently chosen official project repository; not accepted from attestation claims.",
+    "ledger": "provenance/license_audit/20261019/incorporation/scikit-learn-macos.json",
+    "ledger_sha256": "590f61d4f23067271b4d2e72a383f539240d62f4dac96eb503d58f86e48f44f8",
+    "runtime": {
+      "member": "sklearn/.dylibs/libomp.dylib",
+      "sha256": "7fe04d06d824817d39e4c99ec44e837fd6b5f0f75f2cc3e77a384c298f3f1709"
+    },
+    "wheel": {
+      "path": "tmp/handoffs/codex-upstream-binary-source-20261019/audit-tmp/mac-native-audit-final/wheels/scikit_learn-1.8.0-cp313-cp313-macosx_12_0_arm64.whl",
+      "sha256": "edec98c5e7c128328124a029bceb09eda2d526997780fef8d65e9a69eead963e"
+    }
+  },
+  "installed": false,
+  "issue": 1457,
+  "licensing": {
+    "disposition": "Retain actual OpenMP and feedstock notices for release-notice aggregation under #1462; registry NCSA shorthand does not replace source-specific terms. No blanket CSS clearance.",
+    "full_specific_openmp_notice_occurs_in_wheel": false,
+    "generic_upstream_llvm_notice_is_wheel_suffix": true,
+    "source_and_package_notice_identical": true,
+    "source_expression": "Apache-2.0 WITH LLVM-exception",
+    "source_file_examples": [
+      {
+        "declared_expression": "Apache-2.0 WITH LLVM-exception",
+        "path": "openmp-11.1.0.src/runtime/src/kmp_runtime.cpp",
+        "sha256": "e90ded450fee256e8503c10d7eaff20ef2d799739d063e8f79b69527319d0e7d"
+      },
+      {
+        "declared_expression": "Apache-2.0 WITH LLVM-exception",
+        "path": "openmp-11.1.0.src/runtime/src/thirdparty/ittnotify/ittnotify_static.cpp",
+        "sha256": "e77270001957ed2aa73e918353dc2bd234262a18dbfe10069103df68e4593e5d"
+      },
+      {
+        "declared_expression": "Apache-2.0 WITH LLVM-exception",
+        "path": "openmp-11.1.0.src/runtime/src/thirdparty/ittnotify/legacy/ittnotify.h",
+        "sha256": "5a5c0ca2929a804191d1a652345410c121ba30fdad2ead5b08c29ff384713f24"
+      }
+    ],
+    "source_notice_contains_legacy_terms": "NCSA OR MIT and Intel patent grant, retained in full; not inferred as blanket alternatives for every later source file.",
+    "source_notice_sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+    "wheel_notice_sha256": "35cbd755e60614a6a7b03fd29c3e95779ed3e991333f7e9e5947797916dd2e37"
+  },
+  "openmp_package_identity": {
+    "authenticity_limit": "Legacy registry MD5 checked over verified HTTPS; new SHA256 identifies recovered bytes, not an independently published historical SHA256.",
+    "basename": "osx-arm64/llvm-openmp-11.1.0-hf3c4609_1.tar.bz2",
+    "bytes": 253616,
+    "md5": "4b3af3bdd4276f3280b17593024c787c",
+    "registry_label": "NCSA",
+    "registry_sha256": "",
+    "rendered_recipe_sha256": "39bdb973d8ebdc74f5415eb671daf10617a06e24a9027cdf78654ea4559cf4c0",
+    "sha256": "29763e493e46801c416f2e75f20e9183719bde3b727d8983b1917a480b4076fe",
+    "source_metadata_member": "info/recipe/meta.yaml",
+    "status": "verified",
+    "upload_time": "2021-04-06 04:23:48.801000+00:00"
+  },
+  "publisher_verification": {
+    "certificate_der_sha256": "b6623b69038876e54d659983247489922533daebc4285aeb9991f34c583ad115",
+    "exit_code": 0,
+    "expected_repository": "https://github.com/scikit-learn/scikit-learn",
+    "lookup_helper_at_verification_sha256": "baaa0b8bb9a6db897846a2d4885bc3f0e1501e0a577df910200628b2bf494126",
+    "publish_run": {
+      "artifacts_url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20090307137/artifacts",
+      "conclusion": "success",
+      "created_at": "2025-12-10T07:06:43Z",
+      "event": "workflow_dispatch",
+      "head_branch": "1.8.X",
+      "head_sha": "646da0f072a8afef6a980aa427a710311e67eb9d",
+      "html_url": "https://github.com/scikit-learn/scikit-learn/actions/runs/20090307137",
+      "id": 20090307137,
+      "jobs_url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20090307137/jobs",
+      "name": "Publish to Pypi",
+      "node_id": "WFR_kwLOAAzd1s8AAAAErXnCQQ",
+      "path": ".github/workflows/publish_pypi.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2025-12-10T07:08:58Z",
+      "workflow_id": 3969801
+    },
+    "raw_verification_sha256": "28c6bc05aeff0050e463c516b6982a67a4f419fd50ef1e62509eb897c639e7f8",
+    "scope_limit": "Publication attestation: workflow fetched existing staging wheels; not a build attestation.",
+    "signature_independently_verified": true,
+    "source_commit": "646da0f072a8afef6a980aa427a710311e67eb9d",
+    "status": "verified",
+    "tool": "pypi-attestations==0.0.30",
+    "verification_helper_sha256": "16db2262144ac581b020ebd47dac89953d24d2cc22823d4d80487bc3428cc4ac"
+  },
+  "raw_root_relative_to_worktree": "tmp/macos-publisher-lineage",
+  "rebuild_performed": false,
+  "remaining_limits": [
+    "No original build log, signed wheel-build material list, compiler invocation or package installation receipt was recovered for this macOS job.",
+    "Package and wheel whole-file hashes differ; all 13 file-backed sections match and remaining differing bytes are confined to Mach-O headers/load commands and signature ranges.",
+    "Embedded conda recipe declares the source archive, patch and build dependencies; it is not an independent source-to-object or linker-selection attestation.",
+    "Exact source selection, compiler/SDK/header incorporation and any linker-dead-section survival are not exhaustively proven by this packet.",
+    "Anaconda's older OpenMP entry has no historical SHA256; verified HTTPS, registry MD5, new SHA256 and exact byte comparison provide the recorded authentication boundary."
+  ],
+  "retainer_sha256": "51bb1ab8c540f322c3ccc2e96bca857b69326ff2b3d81df51e71c03dd2ca6964",
+  "review_issue": 1465,
+  "runtime_correspondence": {
+    "all_file_backed_sections_identical": true,
+    "bytes_differing_outside_load_commands_and_signature_ranges": 0,
+    "comparison_record_sha256": "143ed5a708d3c5032be8e33846a5505741b85c45702dd2c858b2bedb0cd5cc5b",
+    "different_load_command_types": [
+      13,
+      25,
+      29
+    ],
+    "file_backed_section_count": {
+      "package": 13,
+      "wheel": 13
+    },
+    "first_differing_offsets_outside_those_ranges": [],
+    "scope": "Passive byte comparison. Equal sections are not a historical build attestation or proof of original source execution.",
+    "status": "verified_byte_comparison_correlated_lineage",
+    "whole_files_identical": false
+  },
+  "scope": "Exact retained macOS ARM64 CPython 3.13 scikit-learn 1.8.0 wheel and its bundled OpenMP runtime",
+  "source_identity": {
+    "archive_bytes": 971628,
+    "archive_sha256": "d187483b75b39acb3ff8ea1b7d98524d95322e3cb148842957e9b0fbb866052e",
+    "patch": {
+      "path": "info/recipe/parent/darwin_arm64.patch",
+      "sha256": "ef581fcffb9feef85689c19c49b9cafd92d32e4b8bdf912bd907953402b559e3"
+    },
+    "recipe": {
+      "patches": [
+        "darwin_arm64.patch"
+      ],
+      "sha256": "d187483b75b39acb3ff8ea1b7d98524d95322e3cb148842957e9b0fbb866052e",
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-11.1.0/openmp-11.1.0.src.tar.xz"
+    },
+    "source_receipt_sha256": "1f779e5a07376f2496acc23ea48eee094829e73b156302a1d486d1c9f13c0e58",
+    "status": "verified_declared_source"
+  },
+  "sources": [
+    {
+      "bytes": 9973,
+      "raw_relative_path": "pypi-canary/provenance.json",
+      "retrieval_receipt_sha256": "855cf00420fd14a697fa1f498c0aeffbaa5234e88a542871e23d4f9d2b3322f1",
+      "retrieved_utc": "2026-10-19T21:10:25.272392+00:00",
+      "sha256": "262e284fc872f995b3991993fbed153080a5ff2d54221ae97ef51f8d0fd94a5e",
+      "url": "https://pypi.org/integrity/scikit-learn/1.8.0/scikit_learn-1.8.0-cp313-cp313-macosx_12_0_arm64.whl/provenance"
+    },
+    {
+      "bytes": 1723,
+      "raw_relative_path": "publisher-workflow/publish_pypi.yml",
+      "retrieval_receipt_sha256": "b6b065ed1d21682d0382206b84a9b9f5324fabdbc028c3a288febff3a4cfb6f0",
+      "retrieved_utc": "2026-10-19T21:11:52.920016+00:00",
+      "sha256": "1c203e343915a8c6a2f273cba2c811e7f6349430f25f7e35ae8e40e0fad78a87",
+      "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/646da0f072a8afef6a980aa427a710311e67eb9d/.github/workflows/publish_pypi.yml"
+    },
+    {
+      "bytes": 12673,
+      "raw_relative_path": "publisher-run/publisher-run.json",
+      "retrieval_receipt_sha256": "7889189aa349440d9befb53e53f71e3725b41e693a6793f041e339827e25ad59",
+      "retrieved_utc": "2026-10-19T21:11:55.983383+00:00",
+      "sha256": "27e58c574a1c065b184da301dfb8029957b36d49a50a7de3ac1e9fda0c6340ac",
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20090307137"
+    },
+    {
+      "bytes": 10560,
+      "raw_relative_path": "wheel-workflow/wheels.yml",
+      "retrieval_receipt_sha256": "19cd7fba4cd06a9e1856e8ed577421594687bc6b9c768423ac025ab13fc476e9",
+      "retrieved_utc": "2026-10-19T21:14:23.114769+00:00",
+      "sha256": "4f42873f55140893665391818826c4981b05915529f411a03339a5ecada5c3c0",
+      "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/646da0f072a8afef6a980aa427a710311e67eb9d/.github/workflows/wheels.yml"
+    },
+    {
+      "bytes": 2362,
+      "raw_relative_path": "build-wheels-source/build_wheels.sh",
+      "retrieval_receipt_sha256": "7573a5cc4cc67592729b43efe4138fd681e3e9092de28e221e10a05fbf82dc2c",
+      "retrieved_utc": "2026-10-19T21:15:03.543374+00:00",
+      "sha256": "86813e7cee7f428a2471f081d871f611d6920ad7906a3cc84e808f629f13f171",
+      "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/646da0f072a8afef6a980aa427a710311e67eb9d/build_tools/wheels/build_wheels.sh"
+    },
+    {
+      "bytes": 520,
+      "raw_relative_path": "before-build-source/cibw_before_build.sh",
+      "retrieval_receipt_sha256": "4478cb69a5f6c923457f0dae06658636ab26207321d5f1475e17ef9a7ef71e7d",
+      "retrieved_utc": "2026-10-19T21:15:07.575572+00:00",
+      "sha256": "85e652c6a5a66b274303361a87d4bc5b2c47dc22be8ea0e15c3b72cf51486f23",
+      "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/646da0f072a8afef6a980aa427a710311e67eb9d/build_tools/wheels/cibw_before_build.sh"
+    },
+    {
+      "bytes": 12881,
+      "raw_relative_path": "wheel-runs/wheel-runs.json",
+      "retrieval_receipt_sha256": "0d3f18206d931be29a862b323c8cee4020bf4706f8c0e5a8be8205c6595394fc",
+      "retrieved_utc": "2026-10-19T21:15:11.843134+00:00",
+      "sha256": "55f068dcde0ce8be828a6f8ae3c36414ad7983eeea3cab3cc5614a199bd79170",
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/workflows/wheels.yml/runs?head_sha=646da0f072a8afef6a980aa427a710311e67eb9d&per_page=100"
+    },
+    {
+      "bytes": 930,
+      "raw_relative_path": "wheel-job/job.json",
+      "retrieval_receipt_sha256": "6628fdb348b6140d4d7a0304a841471ba199f0d851e350287734eb8bf75e8e2b",
+      "retrieved_utc": "2026-10-19T21:16:48.650780+00:00",
+      "sha256": "514ec5bdaf42f033faa4eefea0f2aaf8c3e82fa167082aa862fcb920c5e7faa6",
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/jobs/57570488968"
+    },
+    {
+      "bytes": 32,
+      "raw_relative_path": "wheel-artifacts/wheel-artifacts.json",
+      "retrieval_receipt_sha256": "ebf8c2f493a577616419a6b47fdafce7f5391bb4f61eaa6730ebe6a2a23a0df0",
+      "retrieved_utc": "2026-10-19T21:15:36.533186+00:00",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20070376948/artifacts?per_page=100"
+    },
+    {
+      "bytes": 31515,
+      "raw_relative_path": "staging-release/staging-release.json",
+      "retrieval_receipt_sha256": "ebb7bbfdb3fe3f8e9dbe89e91a4ac792668764ffbaac115b1d7ae46a24c8f18a",
+      "retrieved_utc": "2026-10-19T21:16:05.671607+00:00",
+      "sha256": "edc4479c7a184037705f560cb6ba4d48fdcc1faff4a50bb2abe3d72c32a20c96",
+      "url": "https://api.anaconda.org/release/scikit-learn-wheels-staging/scikit-learn/1.8.0"
+    },
+    {
+      "bytes": 11359,
+      "raw_relative_path": "openmp-release/release.json",
+      "retrieval_receipt_sha256": "d2f79db8cea06f8e1466ea160e9f76799bc81194220866d3948d8170792f4818",
+      "retrieved_utc": "2026-10-19T21:15:39.291308+00:00",
+      "sha256": "3febdf24e648f7b6657a0f485ec2d96a53bdc38b74632bd55bda6278afad7da2",
+      "url": "https://api.anaconda.org/release/conda-forge/llvm-openmp/11.1.0"
+    },
+    {
+      "bytes": 15342,
+      "raw_relative_path": "macos-notice-source/LICENSE_macos.txt",
+      "retrieval_receipt_sha256": "cde64074f08418516133751989446ff6c81cce0c8128b93ea1aef8590c9cd522",
+      "retrieved_utc": "2026-10-19T21:15:36.381990+00:00",
+      "sha256": "d959b421895aa93a6cb97c39c1dd7a43f80d335e62ead4a1a235471776687f2c",
+      "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/646da0f072a8afef6a980aa427a710311e67eb9d/build_tools/wheels/LICENSE_macos.txt"
+    }
+  ],
+  "staging_artifact_identity": {
+    "bytes": 8044458,
+    "filename": "scikit_learn-1.8.0-cp313-cp313-macosx_12_0_arm64.whl",
+    "matches_retained_and_pypi_wheel": true,
+    "scope_limit": "Current staging metadata reports the exact artifact hash; historical job consumption is not separately attested.",
+    "sha256": "edec98c5e7c128328124a029bceb09eda2d526997780fef8d65e9a69eead963e",
+    "status": "verified",
+    "upload_time": "2025-12-09 17:46:48.911000+00:00"
+  },
+  "wheel_build_metadata": {
+    "artifact_inventory": {
+      "artifacts": [],
+      "total_count": 0
+    },
+    "job": {
+      "completed_at": "2025-12-09T17:18:09Z",
+      "conclusion": "success",
+      "created_at": "2025-12-09T16:15:02Z",
+      "head_branch": "1.8.X",
+      "head_sha": "646da0f072a8afef6a980aa427a710311e67eb9d",
+      "html_url": "https://github.com/scikit-learn/scikit-learn/actions/runs/20070376948/job/57570488968",
+      "id": 57570488968,
+      "labels": [
+        "macos-14"
+      ],
+      "name": "Build wheel for cp313-macosx_arm64-",
+      "node_id": "CR_kwDOAAzd1s8AAAANZ3fyiA",
+      "run_attempt": 1,
+      "runner_group_name": "GitHub Actions",
+      "runner_name": "GitHub Actions 1000108850",
+      "started_at": "2025-12-09T17:05:36Z",
+      "status": "completed"
+    },
+    "run": {
+      "artifacts_url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20070376948/artifacts",
+      "conclusion": "success",
+      "created_at": "2025-12-09T16:14:52Z",
+      "event": "push",
+      "head_branch": "1.8.X",
+      "head_sha": "646da0f072a8afef6a980aa427a710311e67eb9d",
+      "html_url": "https://github.com/scikit-learn/scikit-learn/actions/runs/20070376948",
+      "id": 20070376948,
+      "jobs_url": "https://api.github.com/repos/scikit-learn/scikit-learn/actions/runs/20070376948/jobs",
+      "name": "Wheel builder",
+      "node_id": "WFR_kwLOAAzd1s8AAAAErEml9A",
+      "path": ".github/workflows/wheels.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2025-12-09T17:47:22Z",
+      "workflow_id": 1878380
+    },
+    "scope_limit": "Successful matching source/platform job; missing job artifact prevents direct artifact-to-job digest proof.",
+    "status": "correlated"
+  }
+}

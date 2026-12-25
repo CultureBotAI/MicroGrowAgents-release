@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "recorded_date_utc": "2026-10-21",
+  "run_window": {
+    "utc": "2026-10-21T03:27Z/2026-10-21T03:35Z",
+    "local": "2026-10-20 20:27-20:35 PDT"
+  },
+  "issue": 1500,
+  "scope": "Demonstration rerun, on main, of code paths affected by the dependency changes merged during the manuscript freeze (COBRApy 0.30.0 -> 0.32.1 with optlang 1.8.3 -> 1.9.1, #999; fuzzywuzzy/python-Levenshtein -> rapidfuzz in ChEBIClient), which also carries the #1453 code fix, compared with retained outputs from the earlier stack. Not a fresh-clone reproduction and not a historical-invocation claim.",
+  "policy": "Run in a disposable worktree with copied inputs and separate output paths; retained originals, frozen pins and reported artifacts are unchanged. Local evidence hashes are identifiers, not publication or accessibility claims.",
+  "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+  "stack": {
+    "platform": "macOS 26.5.1 arm64",
+    "python": "3.13.12",
+    "cobra": "0.32.1",
+    "optlang": "1.9.1",
+    "swiglpk": "5.0.12",
+    "python-libsbml": "5.21.0",
+    "rapidfuzz": "3.14.3",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "fuzzywuzzy": "absent"
+  },
+  "stack_evidence": [
+    {
+      "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/environment.txt",
+      "sha256": "2b9b6424a564d3e3b40bc8e2da917dc5c997fadf54afc9d96842ce11abd762a2"
+    },
+    {
+      "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/platform.txt",
+      "sha256": "9f36d7caa2eafbf5b0e49f069cc0de73db338c1d4f701e2e044ce572290e61e6"
+    },
+    {
+      "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/source_commit.txt",
+      "sha256": "c1e96759c78cced0d28db2bc15bf42d6fa839e51f8524b8c02c3e57aac57ce8e"
+    }
+  ],
+  "records": [
+    {
+      "artifact": "archived-model-fba-harness",
+      "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+      "producer": "scripts/adhoc/probe_permissive_fba_20261014.py reference (local-only prior-session harness)",
+      "harness_sha256": {
+        "rerun": "8d0eb923531efa292a93c7d202c6098cfc58531d09c4d68a27b4f1060ad54222",
+        "baseline": "f1aa1ef8b886ee2b5fb1b4d879a3028fac9fd5032675dbbee8586eb169e99bf3"
+      },
+      "baseline": {
+        "path": "provenance/license_alternatives/20261014/fba-reference.json.gz",
+        "stack": "cobra 0.30.0, optlang 1.8.3, swiglpk 5.0.12",
+        "recorded": "2026-10-14"
+      },
+      "observed_outcome": "Five archived AM1 models (curated v1, consensus, CarveMe, gapseq, ModelSEED), 16 scenarios each: model interpretation (metabolites, compartments, reactions, objective, direction, exchanges) identical, and 80/80 scenarios identical in status, bounds, objective and every flux (largest absolute difference 0.0); all 80 are optimal. iRP911 v1.1 fails to load under both stacks with the same GLPK row-name abort (return code -6). Input model hashes equal the baseline's.",
+      "limits": [
+        "The rerun used harness revision 8d0eb923 (the 2026-10-14 migration helper record); the baseline was produced by revision f1aa1ef8 (the 2026-10-14 summary). Their reference-mode outputs agree on every recorded field.",
+        "Numerical stack identical (numpy, scipy, python-libsbml, swiglpk/GLPK); besides COBRApy/optlang the environments also differ in pydantic, pydantic-core, pydantic-settings, rich, attrs and diskcache.",
+        "Every scenario is optimal, so the #1453 handling of NaN or absent objectives is not exercised."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/fba_all/fba-reference.json",
+          "sha256": "9710ba247f5b52aa33d806cdaf629bafb1d74c7608d891aadb0f9536a87773b8"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/fba_comparison.json",
+          "sha256": "dbb4f7b08501eae18414a7973eaf120e18abe972ec0a3641dabf06a2ffc0f064"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/compare_fba.py",
+          "sha256": "312192c8d17dcc678cc1477cc03925315770cbe4738b28a2966e2ebe3909f0ba"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/probe_permissive_fba_20261014.py",
+          "sha256": "8d0eb923531efa292a93c7d202c6098cfc58531d09c4d68a27b4f1060ad54222"
+        },
+        {
+          "path": "provenance/license_alternatives/20261014/fba-reference.json.gz",
+          "sha256": "5355b2a2ba8371e89c3ba81d40d7276e782422c0cb7593e5bf57f8cdaefffd71"
+        }
+      ]
+    },
+    {
+      "artifact": "consensus-model-fba-validation",
+      "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+      "producer": "scripts/fba_validate_am1_consensus.py",
+      "baseline": {
+        "path": "data/processed/models/consensus/fba_validation_report.{json,md}",
+        "stack": "inferred cobra 0.30.0, optlang 1.8.3",
+        "recorded": "2026-06-19"
+      },
+      "observed_outcome": "fba_validation_report.json and fba_validation_report.md are byte-identical to the retained files (six models; default and methanol-medium FBA status and growth rates, hallmark coverage).",
+      "limits": [
+        "The June run's executed environment is inferred from uv.lock on that date; the producer did not record it, and the script entered this repository only on 2026-06-27 (7beba691), so its June code revision is not recorded either."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/fba_validation_report.json",
+          "sha256": "294919852f92aed94e63088307e2c745f18321465d082641073ae6bb43e3c28a"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/fba_validation_report.md",
+          "sha256": "1f42a2e11a540a2de07c71d3af59bdb1869622e41d70c5995e3a82780b41deb3"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/fba_validate.log",
+          "sha256": "cc339f10856c84b9d70489dcb82f92ecbe152644a57a2f80fc29425336f7ec9c"
+        }
+      ]
+    },
+    {
+      "artifact": "am1-curated-v1-fba-scenarios",
+      "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+      "producer": "scripts/build_am1_curated_v1.py",
+      "baseline": {
+        "path": "data/processed/models/curated/fba_summary.json",
+        "stack": "inferred cobra 0.30.0, optlang 1.8.3",
+        "recorded": "2026-06-20"
+      },
+      "observed_outcome": "fba_summary.json (five scenarios: growth rate, MxaF/XoxF MDH fluxes, methanol uptake) is byte-identical to the retained file. The rebuilt SBML model differs from the retained model only in its gene products and in the gene-reaction rules of the eight reactions whose locus tags #1207 corrected (AM1_CCR, AM1_EMC_EPI, AM1_MCD, AM1_MCH, AM1_MCL, AM1_MxaF_MDH, AM1_ND3tpp, AM1_PQQ_BIOSYNTH); reactions, metabolites, stoichiometry, bounds and objective are identical.",
+      "limits": [
+        "The model-file difference is a code change (#1207), not a dependency effect; the retained model file is unchanged.",
+        "The June run's executed environment is inferred from uv.lock on that date; the producer did not record it, and the script entered this repository only on 2026-06-27 (7beba691), so its June code revision is not recorded either."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/fba_summary.json",
+          "sha256": "959fbd41ccf3100553716ec57fe87a0e378a35a4ad74777553a582c2dc3d4cbf"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/SAMN02604258_AM1_curated_v1.xml",
+          "sha256": "32e073cb120a448a224d42d22b5afefefdaf7b0a733f18e6f583a7e419f6ad09"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/curated_xml.diff",
+          "sha256": "9c9aa8297588ec181b8814786f82951d372b91cae2171e56e76aa0b2f858f3fe"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/build_curated.log",
+          "sha256": "47c55e06afae54ce3894e17b0ff5e130c3ce3b05919639d8b5d66d211f162782"
+        }
+      ]
+    },
+    {
+      "artifact": "held-out-benchmark-590",
+      "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+      "producer": "scripts/benchmark/run_dry_benchmark.py --target AUC_590_mean --naive fold",
+      "baseline": {
+        "path": "outputs/table_s2_benchmark_590/benchmark_results.{tsv,md} and provenance/reproduction/references/benchmark_results_590.tsv",
+        "stack": "matched on cobra 0.30.0 by the 2026-10-05 replay; historical solver identity unverified",
+        "recorded": "2026-09-09 (retained files); replay-matched 2026-10-05"
+      },
+      "observed_outcome": "benchmark_results.tsv and benchmark_results.md are byte-identical to the retained files and the tracked reference TSV. The mechanistic FBA baseline is reported only as a qualitative statement (feasible for 70/70 conditions, undifferentiated optimum), which is unchanged.",
+      "limits": [
+        "ART input absent, as in the 2026-10-05 replay; ART coverage is not claimed.",
+        "Per-condition FBA values are not part of the outputs, so the FBA comparison is the qualitative statement only."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/held-out-benchmark-590/benchmark_results.tsv",
+          "sha256": "5b747f7b81dbd55b392a89a0fd9254838afe9c6dc46353090413c58b4fe18ad0"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/producer_outputs/held-out-benchmark-590/benchmark_results.md",
+          "sha256": "0f795182b4e23486b8c40a17d77b7b89b000d098845d5ef861d3fffbb4026dbe"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/benchmark.log",
+          "sha256": "6e99dfc4d1b11d413f8240a217ac67b988a8ba7c58a669b0e6804978306c1075"
+        }
+      ]
+    },
+    {
+      "artifact": "chebi-fuzzy-matching",
+      "source_commit": "9bd914e1d279c8b3fffb03ca62481a88972f6cf0",
+      "producer": "ChEBIClient on main, driven by the 2026-10-14 case construction: 74 terms (23 fixture terms plus 51 added from 54 CHEBI-tagged MediaDive ingredient names) and 292 queries",
+      "baseline": {
+        "path": "provenance/license_alternatives/20261014/reference.json.gz",
+        "stack": "fuzzywuzzy 0.18.0, python-Levenshtein 0.27.3",
+        "recorded": "2026-10-14"
+      },
+      "observed_outcome": "Not behaviour-equivalent: accepted matches differ in 60 of 876 query-threshold cases (24 at 0.7, 18 at 0.8, 18 at 0.9) and the final match_compounds result changes in 31, almost all for Unicode subscript/hydrate names; two new matches at the default 0.8 threshold are wrong compounds (#1501). The ChEBI unit tests pass (26). No manuscript output uses this matcher: it needs a ChEBI OWL file that no recipe supplies.",
+      "limits": [
+        "Fixture-scale term set, not the full ChEBI ontology.",
+        "The 2026-10-14 TheFuzz candidate showed 0 accepted differences; main calls rapidfuzz directly."
+      ],
+      "local_evidence": [
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/matching_comparison.json",
+          "sha256": "022d60665f42aa0fc1778159fb5ecbd6a66db092e61992eac8d96dbe790d5303"
+        },
+        {
+          "path": "tmp/handoffs/claude-1500-dependency-rerun-20261020/matching_rerun.py",
+          "sha256": "b39525876a88433015adf9be344afc3ece9d3237006c5d10efe365803f4ea71b"
+        },
+        {
+          "path": "provenance/license_alternatives/20261014/reference.json.gz",
+          "sha256": "bbb7e1bb87ab4d1f4a333ba3839beacfbe8fba06a15eaf04944c7385b8b2c5f2"
+        }
+      ]
+    }
+  ],
+  "not_rerun": [
+    "GEMsemblerAgent (including its #1453 NaN handling) and the fba_gene_deletion_lanthanophore skill: no retained earlier-stack output to compare.",
+    "The 740 nm held-out benchmark's FBA baseline.",
+    "pypdf 6.15.0 -> 6.19.0: its only consumer, PDFEvidenceExtractor, produced the retained enrichment reports in January 2026 with PyPDF2, so no pypdf-era baseline exists."
+  ]
+}

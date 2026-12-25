@@ -1,0 +1,68 @@
+{
+ "record": "pqq_evidence_record_limits",
+ "schema_version": 1,
+ "issue": "#1912",
+ "decided_by": "owner",
+ "decided_on": "2026-12-07",
+ "decision": "The PQQ evidence chart stays a drawing of the evidence record as the agent wrote it. The record is not corrected and the chart is not redrawn. The limits below are stated wherever the chart is shown.",
+ "applies_to": {
+  "chart": "provenance/reproduction/pqq_evidence_provenance_2026-12-08.json",
+  "record": "provenance/reproduction/pqq_evidence_record/pqq_evidence_details.json",
+  "agent_run": "provenance/reproduction/pqq_evidence_agent_run_2026-02-25.json"
+ },
+ "reading": "The chart shows which sources the record cites for each category it marks. It does not show that those sources support the category. Each limit says what was checked here in tracked files, and what was taken from the review of #1911 without a new check.",
+ "limits": [
+  {
+   "id": "expected_result",
+   "categories": "all",
+   "statement": "Before any search, the prompt of the agent that wrote the record named the categories it expected to score 1, fixed two of them at 1 (C1_Pathway and Established_Biochemistry) and fixed four others at 0. Every marked category is among those expected, and every unmarked column of the record's table was fixed at 0.",
+   "checked_in_tracked_files": "The agent-run record's fields categories_the_prompt_expected_to_score_1 and scores_fixed_by_the_prompt, against the chart summary's marked_category_names and the record's table.",
+   "taken_from_the_review": null
+  },
+  {
+   "id": "c1_pathway_term",
+   "categories": ["C1_Pathway"],
+   "statement": "The record cites GO:0052934 for methanol dehydrogenase.",
+   "checked_in_tracked_files": "The record's first C1_Pathway source carries GO:0052934.",
+   "taken_from_the_review": "In KG-Microbe that activity is GO:0052933 (EC 1.1.2.7). Not checked again here."
+  },
+  {
+   "id": "no_gap_analysis",
+   "categories": ["Metabolic_Gap_Analysis"],
+   "statement": "The repository's gap-analysis agent did not run: GapMindAgent was requested and did not run. The record itself labels its source a GapMind-like analysis.",
+   "checked_in_tracked_files": "The agent-run record's agents_of_this_repository entry for GapMindAgent (requested, not run), and the type of the record's first Metabolic_Gap_Analysis source.",
+   "taken_from_the_review": "The gene list comes from search results. Not checked again here."
+  },
+  {
+   "id": "general_pathway",
+   "categories": ["Genome_Annotation"],
+   "statement": "The graph source cited for genome annotation is a pathway, UPA:UPA00539, not an annotation of the AM1 genome.",
+   "checked_in_tracked_files": "The record's first Genome_Annotation source is of type KG-Microbe and carries the pathway UPA:UPA00539.",
+   "taken_from_the_review": "The graph has no gene entries for AM1, and the pathway is a general one. Not checked again here."
+  },
+  {
+   "id": "published_media_sources",
+   "categories": ["Published_Media"],
+   "statement": "One of the record's two sources for published media is a paper on a genome-scale metabolic reconstruction, not a medium. The project's own count found PQQ in none of 3,141 MediaDive media.",
+   "checked_in_tracked_files": "The record's two Published_Media sources, and the count in docs/PQQ_STORY.md.",
+   "taken_from_the_review": null
+  }
+ ],
+ "not_changed": "The record's tracked copies, the chart, its producer and its run summary keep their bytes and hashes.",
+ "changed_later": [
+  {
+   "decided_on": "2026-12-08",
+   "decided_by": "owner",
+   "issue": "#2044",
+   "change": "The chart was redrawn without two boxes: the genome annotation and the curated fact sheet, with their two resources and three dashed edges. The agent's run opened neither source and the record cites neither. The chart now has three boxes and 12 edges, each for a source the record cites.",
+   "chart_before": "provenance/reproduction/pqq_evidence_provenance_2026-12-03.json",
+   "origin_record": "provenance/reproduction/pqq_fact_sheet_origin_2026-12-08.json",
+   "supersedes": [
+    "In decision: 'the chart is not redrawn'.",
+    "In not_changed: 'the chart, its producer and its run summary keep their bytes and hashes'."
+   ],
+   "still_true": "The record is not corrected, its tracked copies keep their bytes and hashes, and the five limits are unchanged. The marked categories are the same seven."
+  }
+ ],
+ "other_option": "Correcting the record in a new version and redrawing the chart remains possible. It would be a new result with its own run and review, and is the right choice if the chart is ever used as support for the biology instead of as a drawing of what the agent recorded."
+}

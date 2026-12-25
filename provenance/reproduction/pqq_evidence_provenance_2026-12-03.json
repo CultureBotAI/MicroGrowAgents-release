@@ -1,0 +1,76 @@
+{
+  "generator_sha256": "eaf0e7d7675da97d7d52afbad1f099ee70da85abfaeeeebd7d04f01389a1951e",
+  "inputs_sha256": {
+    "tsv": "d5a7b802526cdcbb3db3ba0fb9fb319eb67c796b97696cf5a427bccf4a6df239",
+    "json": "f39c3820734aea0ec69d4f277db18c0502c59bdcdc5f2fb3bc3f753d350d1afa",
+    "facts": "aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b",
+    "bakta_excerpt": "17b4a8c7e243694c778cf8e3f1c67e1ffa5e704645a7eadb58546a314a3eec7f",
+    "agent_run": "48c50493909943cef40f96ded7f36aa84e318a9462c8b68b3a18b9a319b3cd61"
+  },
+  "bakta_full_table_checked": true,
+  "marked_categories": 7,
+  "marked_category_names": [
+    "Embedding_Similarity",
+    "Genome_Annotation",
+    "Metabolic_Gap_Analysis",
+    "C1_Pathway",
+    "Published_Media",
+    "Established_Biochemistry",
+    "LLM_Inference"
+  ],
+  "edges": 15,
+  "components": [
+    {
+      "component": "bakta",
+      "name": "Genome annotation",
+      "agent": false,
+      "resources": [
+        "AM1 genome SAMN02604258"
+      ]
+    },
+    {
+      "component": "kg",
+      "name": "KG-Microbe term lookup",
+      "agent": true,
+      "resources": [
+        "KG-Microbe ChEBI · GO · UniPathway"
+      ]
+    },
+    {
+      "component": "facts",
+      "name": "Curated facts",
+      "agent": false,
+      "resources": [
+        "AM1 fact sheet curated notes"
+      ]
+    },
+    {
+      "component": "lit",
+      "name": "Literature search",
+      "agent": true,
+      "resources": [
+        "Papers 6 cited",
+        "PDB 6OC6"
+      ]
+    },
+    {
+      "component": "llm",
+      "name": "LLM reasoning",
+      "agent": true,
+      "resources": [
+        "Claude Sonnet 4.5"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.12",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0"
+  },
+  "outputs_sha256": {
+    "edges.tsv": "ccbf2921b2287d9550062b7e9705d36de757bd42105d8575a161ab4d53368d06",
+    "pqq_evidence_provenance.png": "b72b5de026013944914baeb61ceddcce7100707609dc6db4d70a3f45cdc4e555",
+    "pqq_evidence_provenance.pdf": "c0b202a85a69762bab427be486cbb564cba2fb0f1f995fe51e43fd490dea9b6d"
+  }
+}

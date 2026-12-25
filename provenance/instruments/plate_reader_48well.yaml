@@ -1,0 +1,24 @@
+# Instrument record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+instrument_id: agent:plate_reader_48well
+name: BioTek Synergy H1, serial 201105D (round-2b orthogonal growth validation)
+identity_status: ATTESTED
+plate_format: 48-well
+culture_regime: SHAKEN
+channels:
+  - wavelength_nm: 600
+    quantity: cell_density
+    evidence_class: RECORDED_BY_INSTRUMENT
+    note: >-
+      Not the Odin (owner, 2026-08-05). Growth-only: no arsenazo/Nd column in
+      any round-2b file (verified 2026-08-05). The Gen5 header in the
+      delivered workbook records the whole run: Gen5 3.10.06, 30 C setpoint,
+      48:00:00 runtime at 20-minute intervals, 600 nm, shake "double orbital,
+      continuous, 807 cpm (1 mm)" — which is also why culture_regime is
+      SHAKEN, machine-recorded rather than attested.
+constraints:
+  - Carries OD600 only — the round-2b set has no Nd data at all.
+provenance_note: >-
+  Model/serial/settings machine-recorded in the Gen5 header
+  (gap:missing_instrument_detail records their recovery;
+  docs/EXPERIMENTALIST_QS_RESOLVED.md); role owner-attested 2026-08-05
+  (docs/INSTRUMENT_ASSAY_MAP.md).

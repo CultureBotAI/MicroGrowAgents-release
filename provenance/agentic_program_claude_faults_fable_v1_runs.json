@@ -1,0 +1,48 @@
+{
+  "activation_receipts": [
+    {
+      "block_order": 4,
+      "path": "outputs/agentic_program_claude_faults_fable_v1/activation/block-4.json",
+      "sha256": "9f3dd8505db8ab5a583d70e5fda2c90f59e08fd6093a546dac37f1ca7d5139d0"
+    }
+  ],
+  "activities": {},
+  "all_required_comparisons_measured": false,
+  "cohort": "agentic-prereg-claude-faults-fable-v1",
+  "configuration": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+  "harness": "Claude Code CLI",
+  "models": {
+    "primary": "claude-fable-5-1"
+  },
+  "prereg_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526",
+  "program_manifest": "data/provenance/agentic_program_claude_faults_fable_v1_manifest.yaml",
+  "program_manifest_sha256": "2bfb20be2f9159360a503fd7fa512cd1f4e3fceacbc2adca48a175297a6aa6a0",
+  "provenance_namespace": "agentic_claude_faults_fable_v1",
+  "registered_phases": [
+    "fault"
+  ],
+  "report": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+  "report_sha256": "2e27d67fc47a21598a096d0206ea26f70695300c1ac422a960d8796113d64ca5",
+  "status": "UNRESOLVED",
+  "terminal_measurement_disposition": "INCONCLUSIVE_REQUIRED_COMPARISONS",
+  "unresolved_required_comparisons": [
+    {
+      "arm": "L2",
+      "model": "claude-fable-5-1",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "L3",
+      "model": "claude-fable-5-1",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "L0",
+      "model": "claude-fable-5-1",
+      "model_group": "primary",
+      "status": "INCOMPLETE"
+    }
+  ]
+}

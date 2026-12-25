@@ -1,0 +1,50 @@
+gap_id: gap:r2_retracted_frontier_still_live_in_artifacts
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-27'
+affected_activities:
+- act:r2_mc_pareto
+- act:r2_pareto
+- act:r2_v16_recommendation
+affected_entities:
+- ent:r2_mc_membership
+- ent:r2_pareto_3way
+description: 'RESOLVED 2026-07-29 - the blocking decision was made and the artifacts regenerated or retired;
+  see the remediation. The account below is the problem as it stood. The retracted 24 h-Biolog x 6 h-Nd
+  frontier is corrected in the provenance record but still materialised in artifacts a reader can pick
+  up. Found by an independent review on 2026-07-27, after the correction was believed complete. MARKED,
+  NOT YET REGENERATED: manuscript Figure 8 and Table 1 are still generated from outputs/round2_mc_pareto/
+  (REPRODUCIBILITY.md now carries a RETRACTED PAIRING warning and the corrected command); README.md presented
+  MPOB_058 as the t2 stable winner (now struck through with the corrected values); outputs/round2_3way_pareto/pareto_3way.tsv
+  is byte-identical to its PRE_GROWTHAXIS backup and still lists _058/_008/_019; v16_bo_seeds.md, nd_assay_alternatives_report.md
+  and the paired-biology report still allocate around the old winner set. Each affected output directory
+  now carries a RETRACTED_PAIRING.md; no output file was overwritten. FIXED IN CODE: scripts/figures/dbtl_summary_figure.py
+  hardcoded the retracted winner set AND read the superseded MC file, so panel B labelled MPOB_058/_008/_019
+  - it now derives its labels from the data and defaults to the same-well frontier, with --mc-source published
+  to reproduce the old version. Also fixed: scripts/mc_pareto_round2.py hardcoded its biomass axis label
+  as ''740 nm'', so the same-well run - which reads the arsenazo plate''s own 600 nm channel - described
+  its own x-axis as a measurement from the other plate in every figure and report; the label is now derived
+  from the input path.'
+consequence: Correcting the provenance record does not correct the figures. Until Figure 8, Table 1 and
+  the three-way Pareto are regenerated on the same-well axis, the manuscript would ship a frontier the
+  project has retracted, and the corrected record would make that harder to spot rather than easier -
+  a reader who checks the manifest finds the correction and may assume the display items followed.
+remediation: 'RESOLVED 2026-07-29, once the blocking decision was made. THE DECISION (authors, 2026-07-29):
+  report the ABSOLUTE OD600 at t2 endpoint, on which MPOB_020 is the sole MC-stable condition at 0.871.
+  Recorded as reporting_decision on claim:r2_mc_stability_samewell, which REMAINS CONTESTED - deciding
+  what to report does not settle the endpoint sensitivity, and Figure 8 and Table 1 must carry it in their
+  captions. WHAT WAS DONE: (1) Figure 8 and Table 1 now derive from outputs/round2_mc_pareto_samewell/
+  - biomass 600 nm and Nd 660 nm from the same source culture at the same timepoints, split into two preparations
+  (CORRECTED 2026-08-03: this said SAME WELLS, which act:r2_samewell_growth contradicts) - and REPRODUCIBILITY.md
+  carries the exact command plus the required caption note. (2) Table 1''s caption must also note that
+  ctrl_media itself appears at 0.145, i.e. the unoptimised baseline is on the frontier in 15% of draws.
+  (3) The THREE-WAY Pareto is RETIRED rather than regenerated - see outputs/round2_3way_pareto/RETIRED.md.
+  It cannot be corrected: Abs590 is a Biolog channel and the arsenazo plate has no 590 nm read, so every
+  possible three-way frontier joins a Biolog measurement to arsenazo Nd across two plates and two time
+  bases - the exact defect Figure 8 was retracted for. Substituting the same-well OD600 would fix one
+  cross-plate join and leave the other, producing something that LOOKS corrected and is not. The former
+  Table S1 is retired with it. (4) The former Figure S3 already regenerates from the same-well frontier by default. NOT EXTENDED,
+  deliberately: the --allow-mismatched-axes guard in three_way_pareto_round2.py does not cover --abs590,
+  and should not be. The right answer is not a better guard on a script whose output should not be published;
+  it is retiring the output. The script is retained so the historical artifact stays reproducible.'

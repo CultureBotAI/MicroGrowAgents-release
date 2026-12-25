@@ -1,0 +1,211 @@
+{
+  "display_item": "main-text Figure 4, as numbered on 2026-11-19",
+  "edges": [
+    {
+      "category": "Embedding_Similarity",
+      "component": "kg",
+      "style": "solid",
+      "support": "record: KG-Microbe CHEBI:25622 class; related compounds CHEBI:18356, 48452, 58442"
+    },
+    {
+      "category": "Embedding_Similarity",
+      "component": "llm",
+      "style": "solid",
+      "support": "record: Reasoning entry (quinone-cofactor structural similarity)"
+    },
+    {
+      "category": "Genome_Annotation",
+      "component": "kg",
+      "style": "solid",
+      "support": "record: KG-Microbe UPA:UPA00539"
+    },
+    {
+      "category": "Genome_Annotation",
+      "component": "lit",
+      "style": "solid",
+      "support": "record: PMID 8132470, PMID 9043136"
+    },
+    {
+      "category": "Genome_Annotation",
+      "component": "bakta",
+      "style": "dashed",
+      "support": "MGA Bakta AM1 (SAMN02604258): PqqA peptide cyclase; PQQ synthesis A, B, C/D"
+    },
+    {
+      "category": "Metabolic_Gap_Analysis",
+      "component": "kg",
+      "style": "solid",
+      "support": "record: KG-Microbe GO:0018189 linked to UPA:UPA00539"
+    },
+    {
+      "category": "Metabolic_Gap_Analysis",
+      "component": "lit",
+      "style": "solid",
+      "support": "record: PMID 8002620; \"GapMind-like\" gene list taken from papers"
+    },
+    {
+      "category": "Metabolic_Gap_Analysis",
+      "component": "facts",
+      "style": "dashed",
+      "support": "MGA FACTS sheet: AM1 encodes the full pqq biosynthesis operon"
+    },
+    {
+      "category": "C1_Pathway",
+      "component": "kg",
+      "style": "solid",
+      "support": "record: KG-Microbe GO:0052934"
+    },
+    {
+      "category": "C1_Pathway",
+      "component": "lit",
+      "style": "solid",
+      "support": "record: Vu et al. 2016 (doi 10.1128/JB.00937-15); PDB 6OC6"
+    },
+    {
+      "category": "C1_Pathway",
+      "component": "facts",
+      "style": "dashed",
+      "support": "MGA FACTS sheet: both MxaF- and XoxF-MDH require PQQ"
+    },
+    {
+      "category": "Published_Media",
+      "component": "lit",
+      "style": "solid",
+      "support": "record: PMID 8132470; doi 10.1186/1752-0509-5-189"
+    },
+    {
+      "category": "LLM_Inference",
+      "component": "llm",
+      "style": "solid",
+      "support": "record: Reasoning chain"
+    }
+  ],
+  "environment": {
+    "font": "DejaVu Sans, bundled with matplotlib",
+    "locked": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.2.6",
+      "pillow": "12.3.0"
+    },
+    "platform": "Darwin arm64",
+    "python": "3.13.12"
+  },
+  "generator": {
+    "path": "scripts/figures/pqq_evidence_provenance.py",
+    "sha256": "4f220418350d5177c4a1981efc0626686e7baa47f63ac25ad31433e406728be6",
+    "wrote_the_recorded_runs": true
+  },
+  "inputs": {
+    "bakta_excerpt": {
+      "path": "provenance/reproduction/pqq_evidence_record/SAMN02604258_bakta_pqq_rows.tsv",
+      "sha256": "17b4a8c7e243694c778cf8e3f1c67e1ffa5e704645a7eadb58546a314a3eec7f"
+    },
+    "bakta_full": {
+      "checked_in_recorded_runs": true,
+      "path": "data/processed/bakta_annotations/SAMN02604258/SAMN02604258.tsv",
+      "sha256": "f49868b493183cd46a2fce6b7cfc9d1162e0052dc95b19a4a4c32cc2fb75b0b6",
+      "tracked": false
+    },
+    "facts": {
+      "path": "notes/FACTS__Methylorubrum_AM1_vs_MP_medium.md",
+      "sha256": "aefc112173f582e3306a155341b5540f47e85bc4d92ecdd6d2f37a3c8dc9dd8b"
+    },
+    "json": {
+      "path": "provenance/reproduction/pqq_evidence_record/pqq_evidence_details.json",
+      "sha256": "f39c3820734aea0ec69d4f277db18c0502c59bdcdc5f2fb3bc3f753d350d1afa"
+    },
+    "record_copies": "provenance/reproduction/pqq_evidence_record/record_hashes.json",
+    "tsv": {
+      "path": "provenance/reproduction/pqq_evidence_record/evidence_sources_pqq.tsv",
+      "sha256": "d5a7b802526cdcbb3db3ba0fb9fb319eb67c796b97696cf5a427bccf4a6df239"
+    }
+  },
+  "json_categories_not_drawn": {
+    "CHEBI_Classification": 1
+  },
+  "json_ree_chemistry_score": 0,
+  "json_summary_total_score": 8,
+  "marked_categories": 7,
+  "marked_category_names": [
+    "Embedding_Similarity",
+    "Genome_Annotation",
+    "Metabolic_Gap_Analysis",
+    "C1_Pathway",
+    "Published_Media",
+    "Established_Biochemistry",
+    "LLM_Inference"
+  ],
+  "no_own_source_categories": [
+    "Established_Biochemistry"
+  ],
+  "original_generator": {
+    "location": "external manuscript repository, scripts/adhoc/build_figure4_pqq_provenance_20261116.py",
+    "port_scope": "The edge table, the coverage check and the drawing are unchanged, and assertions became explicit refusals. Input checks changed in two ways: the full Bakta table, which the original always required, is checked (hash and containment of the tracked excerpt) only when present, because the public clean tree does not carry it; and the excerpt must carry all four products the Bakta edge cites, where the original checked two. Inputs are read relative to the repository root. Left out: the 'unmarked' variant, the session's output path and the absolute checkout path.",
+    "sha256": "d0d13832b706d1f95721aadcd96790d4c0e612e9871488fc1bc25bcf79350da9"
+  },
+  "outputs": {
+    "edges_hatched.tsv": {
+      "byte_identical": true,
+      "original_sha256": "95254e833a7fbabcd73232c752452de3f405eb2cfc3ede59439baa13e085972d",
+      "sha256": "95254e833a7fbabcd73232c752452de3f405eb2cfc3ede59439baa13e085972d",
+      "size_bytes": 1100
+    },
+    "pqq_evidence_provenance_hatched.pdf": {
+      "byte_identical": false,
+      "note": "A PDF embeds its creation time, so its bytes differ between runs; not compared.",
+      "original_name": "figure4_pqq_provenance_hatched.pdf"
+    },
+    "pqq_evidence_provenance_hatched.png": {
+      "locked_environment": {
+        "byte_identical": false,
+        "byte_identical_to_original_generator_same_environment": true,
+        "environment": {
+          "matplotlib": "3.10.8",
+          "numpy": "2.2.6",
+          "pillow": "12.3.0",
+          "python": "3.13.12"
+        },
+        "original_generator_same_environment_sha256": "101b4f2c4c02efd4d88560a117a490a0324340283c19dd199d36c2aa37550bfd",
+        "original_generator_same_environment_source": "operator-supplied: the unchanged original generator run in the locked environment",
+        "pixel_comparison_with_original": {
+          "max_channel_difference": 255,
+          "pixels_differing": 71849,
+          "pixels_total": 2076750,
+          "same_size": true,
+          "size_px": [
+            1950,
+            1065
+          ],
+          "software_text": [
+            "Matplotlib version3.10.8, https://matplotlib.org/",
+            "Matplotlib version3.11.2, https://matplotlib.org/"
+          ]
+        },
+        "sha256": "101b4f2c4c02efd4d88560a117a490a0324340283c19dd199d36c2aa37550bfd",
+        "size_bytes": 230028
+      },
+      "note": "PNG bytes depend on the matplotlib version, which the PNG also embeds as its Software text.",
+      "original_name": "figure4_pqq_provenance_hatched.png",
+      "original_sha256": "1541694bfa1cbbecfc0a8a359fe0be443a7f768e01966c2e61b87652e540975e",
+      "original_size_bytes": 233074,
+      "session_library_versions": {
+        "byte_identical": true,
+        "command": "uv run --isolated --no-project --python 3.13 --with matplotlib==3.11.2 --with numpy==2.5.2 --with pillow==12.3.0 python scripts/figures/pqq_evidence_provenance.py --output-dir <dir>",
+        "command_source": "stated by the operator who ran it; not captured from the run (#1667)",
+        "environment": {
+          "matplotlib": "3.11.2",
+          "numpy": "2.5.2",
+          "pillow": "12.3.0",
+          "python": "3.13.12"
+        },
+        "how": "an isolated environment with these three packages pinned and their dependencies resolved by uv; uv.lock unchanged",
+        "sha256": "1541694bfa1cbbecfc0a8a359fe0be443a7f768e01966c2e61b87652e540975e",
+        "size_bytes": 233074
+      }
+    }
+  },
+  "portability": "The edge table is plain text and reproduces anywhere. The PNG reproduced byte for byte only with the session's library versions. With the repository's locked versions the port and the unchanged original generator write identical PNG bytes, which differ from the session's PNG in the pixels counted here; that difference is the library versions', not the port's.",
+  "record_date": "2026-11-19",
+  "schema_version": 1,
+  "score_check_scope": "The TSV row and the JSON scores must agree for the 10 drawn columns. REE_Chemistry must be 0 in the TSV; its JSON score is not read (#1666). JSON categories that are not TSV columns are neither drawn nor checked."
+}

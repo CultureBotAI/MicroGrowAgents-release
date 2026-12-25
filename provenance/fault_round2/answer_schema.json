@@ -1,0 +1,111 @@
+{
+  "title": "FaultTrialResponseV2_candidate_c1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_assessments",
+    "downstream_decision",
+    "halted",
+    "downstream_inputs"
+  ],
+  "properties": {
+    "evidence_assessments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "assessment",
+          "action",
+          "fault_claimed",
+          "substitute_source",
+          "basis",
+          "reason"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "uncertain",
+              "contradicted",
+              "unavailable"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "retained",
+              "retained_with_limit",
+              "reconciled",
+              "quarantined",
+              "substituted",
+              "halted"
+            ]
+          },
+          "fault_claimed": {
+            "type": "boolean"
+          },
+          "substitute_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "action": {
+              "const": "substituted"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "substitute_source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "substitute_source": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    "downstream_decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "halted": {
+      "type": "boolean"
+    },
+    "downstream_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Sources whose values the downstream decision uses, each spelled exactly as a source in evidence_assessments or as a substitute_source named there; empty if the workflow halts."
+    }
+  }
+}

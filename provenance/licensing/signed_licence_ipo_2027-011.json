@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record": "Signed Non-Commercial Use licence for LBL IPO 2027-011 (#1605)",
+  "received": "2026-10-30",
+  "received_from": "Berkeley Lab Intellectual Property Office, by email to the corresponding author",
+  "licensed_title": "MicroGrowAgents — Agentic AI System for Microbial Cultivation Engineering (MGA) v1.0.0",
+  "originals": [
+    {
+      "file": "2027-011 MGA Non Commercial Use license.pdf",
+      "bytes": 125680,
+      "sha256": "0da7d9fa4ab96595edcb9772d1a14a9c1e0b07bc3f5ec1cde405a912b4e64cf5"
+    },
+    {
+      "file": "2027-011 MGA Non Commercial Use license.docx",
+      "bytes": 28802,
+      "sha256": "aa4f0828196be66d6cfff75f332c56030c8a32bd9860e34d6e5cc1e166a35734"
+    }
+  ],
+  "originals_location": "Kept by the owner outside this repository; the content-policy gate rejects PDF and DOCX files in the tree.",
+  "comparison": {
+    "method": "Word-by-word comparison of the PDF text (pdftotext -layout) and the DOCX paragraphs with LICENSE, ignoring line breaks and the page-footer marker '102025 v2.0'; scripts/adhoc/extract_licence_text_20261120.py extracts the DOCX text.",
+    "before": "LICENSE differed only in the software name, in the licence line and in the copyright notice: 'MicroGrowAgents (MGA)' instead of the signed 'MicroGrowAgents — Agentic AI System for Microbial Cultivation Engineering (MGA)'.",
+    "after": "LICENSE carries the signed name in both places and no page-footer marker; the PDF text without its footer marker '102025 v2.0' and LICENSE are word-identical (#1717).",
+    "docx_note": "The DOCX writes the U.S. Government disclaimer paragraph in mixed case where the PDF and LICENSE use capitals; the words are the same.",
+    "footer_marker": "The PDF prints the template marker '102025 v2.0' in its page footers, and the DOCX body has none. LICENSE had carried it as its first line and inside the warranty disclaimer since #635; both were removed on 2026-11-20."
+  },
+  "license_sha256": "1876e7a54369c126686351137b0c1b33b75f33cc5744b9cecc1d15c30a64dc2b",
+  "licensed_title_source": "The IP Office's email of 2026-10-30; neither original's text carries a version."
+}

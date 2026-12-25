@@ -1,0 +1,37 @@
+gap_id: gap:r1_interpretation_input_versions
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MAJOR
+status: OPEN
+identified_at: '2026-09-13'
+affected_activities:
+- act:r1_interpretation
+- act:r1_interpretation_template
+description: >-
+  Native records recover the February 13 original model report and later
+  successful interpretation-skill runs. The exact source/input versions and
+  invocation that produced the retained 83-line template and its appendix are
+  not established. The original activity's v11 recommendation read is recovered
+  as exact tool-result text; the retained file matches after one final newline
+  is added, so raw historical file-byte identity is not asserted. The complete
+  analytical input set and prior context have not been reconstructed. Current analysis
+  paths may contain later reprocessed versions. The February 23 label-error
+  premise was refuted by the operator; current plate TSVs equal their dated
+  archives byte for byte. That date is not grounds to invalidate the original
+  report's plate inputs, and plate identity does not establish analysis-output
+  identity.
+consequence: >-
+  Native outputs, task requests and recorded model identity are auditable, but
+  neither full-input historical replay nor a precise date for the retained
+  template can be claimed. The preserved first #727 cohort used the retained
+  template as its target; its concordance cannot measure reproduction of the
+  original model report. The active Codex definition in
+  provenance/prereg/historical_activities_codex_v2.json instead selects the
+  recovered original model report. That corrected target does not establish
+  complete historical input versions or prior context.
+remediation: >-
+  Link the recovered native input reads, source revisions, tool results and
+  successful writes to specific artifact versions. Record partial observations
+  separately from verified full files. The active Codex registration freezes
+  the corrected target and discloses its remaining input substitutions;
+  preserve the earlier cohort and continue recovery of unresolved historical
+  inputs and context. Prospective repetitions do not close this gap.

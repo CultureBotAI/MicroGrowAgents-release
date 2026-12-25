@@ -1,0 +1,550 @@
+# Cofactor Hierarchy and Taxonomy
+#
+# PRIMARY DATA SOURCES:
+# 1. ChEBI (Chemical Entities of Biological Interest)
+#    - CHEBI IDs for all 44 cofactors
+#    - Citation: Hastings J, et al. (2016) Nucleic Acids Research. 44(D1):D1214-D1219
+#    - DOI: 10.1093/nar/gkv1031
+#    - URL: https://www.ebi.ac.uk/chebi/
+#
+# 2. KEGG (Kyoto Encyclopedia of Genes and Genomes)
+#    - Biosynthesis pathway IDs (ko00730, ko00760, etc.)
+#    - Citation: Kanehisa M, et al. (2023) Nucleic Acids Research. 51(D1):D587-D592
+#    - DOI: 10.1093/nar/gkac963
+#    - URL: https://www.genome.jp/kegg/
+#
+# 3. EC Nomenclature (Enzyme Commission)
+#    - EC number associations for enzymatic functions
+#    - Citation: McDonald AG, et al. (2009) Nucleic Acids Research. 37:D593-D597
+#    - DOI: 10.1093/nar/gkn582
+#    - URL: https://iubmb.qmul.ac.uk/enzyme/
+#
+# 4. BRENDA (BRaunschweig ENzyme DAtabase)
+#    - EC-to-cofactor relationship validation
+#    - Citation: Jeske L, et al. (2019) Nucleic Acids Research. 47(D1):D542-D549
+#    - DOI: 10.1093/nar/gky1048
+#    - URL: https://www.brenda-enzymes.org/
+#
+# SUPPORTING SOURCES:
+# - MetaCyc: Pathway-cofactor relationships (DOI: 10.1093/nar/gkz862)
+# - UniProt: Enzyme examples (DOI: 10.1093/nar/gkac1052)
+# - Reactome: Cofactor reaction roles (DOI: 10.1093/nar/gkab1028)
+#
+# SPECIALIZED COFACTOR SOURCES:
+# - Lanthanides: Good NM, et al. (2019) J Biol Chem. 294(21):8437-8446
+#   DOI: 10.1074/jbc.RA119.008197
+# - PQQ: Anthony C. (2001) Antioxid Redox Signal. 3(5):757-774
+#   DOI: 10.1089/15230860152664966
+# - Methanogen cofactors: Thauer RK, et al. (2008) Nat Rev Microbiol. 6(8):579-591
+#   DOI: 10.1038/nrmicro1931
+#
+# CURATION METHODOLOGY:
+# 1. Cross-referenced ChEBI ontology for chemical identifiers and synonyms
+# 2. Mined BRENDA database for EC-to-cofactor relationships
+# 3. Mapped KEGG pathways for biosynthesis routes
+# 4. Validated against literature for specialized cofactors
+# 5. Organized into 5 functional categories (vitamins, metals, nucleotides, energy, other)
+#
+# KG-MICROBE INTEGRATION:
+# - ChEBI IDs enable linking to KG-Microbe's 1.5M knowledge graph nodes
+# - EC associations support enzyme-substrate relationship queries
+# - KEGG pathways integrated for biosynthesis capability assessment
+# - KGReasoningAgent queries this hierarchy via cofactor_id and ec_associations fields
+#
+# COVERAGE:
+# - 60 distinct cofactors across 5 categories
+# - 30+ KEGG biosynthesis pathways referenced
+# - 100+ EC number associations
+# - 13/158 MP medium ingredients mapped to cofactor providers
+# - 5 individual lanthanide elements (La, Ce, Nd, Pr, Dy)
+#
+# LAST UPDATED: 2026-03-12
+# VERSION: 1.1
+# MAINTAINER: MicroGrowAgents Team
+
+cofactor_hierarchy:
+  vitamins:
+    name: "Vitamins and Vitamin-Derived Cofactors"
+    description: "Organic compounds essential for enzyme function, often serving as coenzymes"
+    cofactors:
+      thiamine_pyrophosphate:
+        id: "CHEBI:9532"
+        names: ["TPP", "ThDP", "Thiamine diphosphate", "Thiamine pyrophosphate"]
+        precursor: "thiamine"
+        precursor_id: "CHEBI:49105"
+        ec_associations: ["2.2.1.-", "4.1.1.-", "1.2.4.-", "2.7.1.2"]
+        kegg_pathways: ["ko00730"]
+        enzyme_examples: ["pyruvate dehydrogenase", "transketolase", "alpha-ketoglutarate dehydrogenase"]
+
+      biotin:
+        id: "CHEBI:15956"
+        names: ["vitamin B7", "vitamin H", "biotin"]
+        ec_associations: ["6.3.4.-", "6.4.1.-", "2.1.3.15"]
+        kegg_pathways: ["ko00780"]
+        enzyme_examples: ["acetyl-CoA carboxylase", "pyruvate carboxylase", "propionyl-CoA carboxylase"]
+
+      cobalamin:
+        id: "CHEBI:176843"
+        names: ["vitamin B12", "cobalamin", "cyanocobalamin", "adenosylcobalamin", "methylcobalamin"]
+        metal_requirement: "Co"
+        ec_associations: ["2.1.1.13", "5.4.99.-", "1.16.1.5"]
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["methionine synthase", "methylmalonyl-CoA mutase", "ribonucleotide reductase"]
+
+      pyridoxal_phosphate:
+        id: "CHEBI:18405"
+        names: ["PLP", "pyridoxal 5'-phosphate", "vitamin B6 cofactor"]
+        precursor: "pyridoxine"
+        precursor_id: "CHEBI:16709"
+        ec_associations: ["2.6.1.-", "4.1.1.-", "5.1.1.-", "2.3.1.37"]
+        kegg_pathways: ["ko00750"]
+        enzyme_examples: ["aminotransferases", "amino acid decarboxylases", "serine hydroxymethyltransferase"]
+
+      riboflavin:
+        id: "CHEBI:17015"
+        names: ["vitamin B2", "riboflavin", "7,8-dimethyl-10-ribityl-isoalloxazine"]
+        ec_associations: ["1.1.3.-", "1.3.99.-", "1.5.3.-"]
+        kegg_pathways: ["ko00740"]
+        enzyme_examples: ["FMN/FAD precursor"]
+
+      flavin_mononucleotide:
+        id: "CHEBI:17621"
+        names: ["FMN", "flavin mononucleotide", "riboflavin 5'-phosphate"]
+        precursor: "riboflavin"
+        precursor_id: "CHEBI:17015"
+        ec_associations: ["1.1.3.-", "1.5.99.-", "1.14.13.-"]
+        kegg_pathways: ["ko00740"]
+        enzyme_examples: ["NADH dehydrogenase", "nitric oxide reductase", "monooxygenases"]
+
+      flavin_adenine_dinucleotide:
+        id: "CHEBI:16238"
+        names: ["FAD", "flavin adenine dinucleotide", "FADH2"]
+        precursor: "riboflavin"
+        precursor_id: "CHEBI:17015"
+        ec_associations: ["1.1.3.-", "1.3.99.-", "1.5.3.-", "1.2.1.3"]
+        kegg_pathways: ["ko00740"]
+        enzyme_examples: ["succinate dehydrogenase", "acyl-CoA dehydrogenase", "glutathione reductase"]
+
+      niacin:
+        id: "CHEBI:15940"
+        names: ["nicotinic acid", "niacin", "vitamin B3", "pyridine-3-carboxylic acid"]
+        ec_associations: []
+        kegg_pathways: ["ko00760"]
+        enzyme_examples: ["NAD+ precursor"]
+
+      pantothenic_acid:
+        id: "CHEBI:7916"
+        names: ["pantothenate", "vitamin B5", "pantothenic acid"]
+        ec_associations: []
+        kegg_pathways: ["ko00770"]
+        enzyme_examples: ["CoA precursor"]
+
+      folate:
+        id: "CHEBI:27470"
+        names: ["folic acid", "folate", "vitamin B9", "pteroylglutamic acid"]
+        ec_associations: ["2.1.2.-", "3.5.4.9"]
+        kegg_pathways: ["ko00790"]
+        enzyme_examples: ["tetrahydrofolate precursor"]
+
+      tetrahydrofolate:
+        id: "CHEBI:15635"
+        names: ["THF", "tetrahydrofolate", "5,6,7,8-tetrahydrofolate"]
+        precursor: "folate"
+        precursor_id: "CHEBI:27470"
+        ec_associations: ["2.1.2.-", "1.5.1.3", "3.5.4.9"]
+        kegg_pathways: ["ko00790"]
+        enzyme_examples: ["serine hydroxymethyltransferase", "methylene-THF reductase", "dihydrofolate reductase"]
+
+      menaquinone:
+        id: "CHEBI:16374"
+        names: ["vitamin K2", "menaquinone", "MK"]
+        ec_associations: ["1.1.5.-", "1.6.5.-"]
+        kegg_pathways: ["ko00130"]
+        enzyme_examples: ["electron transport chain component"]
+
+      ubiquinone:
+        id: "CHEBI:16389"
+        names: ["coenzyme Q", "ubiquinone", "CoQ", "Q"]
+        ec_associations: ["1.1.5.-", "1.6.5.-", "1.10.2.-"]
+        kegg_pathways: ["ko00130"]
+        enzyme_examples: ["NADH dehydrogenase", "succinate dehydrogenase", "cytochrome bc1 complex"]
+
+      lipoic_acid:
+        id: "CHEBI:30314"
+        names: ["lipoate", "alpha-lipoic acid", "6,8-thioctic acid"]
+        ec_associations: ["1.2.4.-", "2.3.1.12"]
+        kegg_pathways: ["ko00785"]
+        enzyme_examples: ["pyruvate dehydrogenase", "alpha-ketoglutarate dehydrogenase", "branched-chain alpha-keto acid dehydrogenase"]
+
+  metals:
+    name: "Metal Cofactors and Metalloenzymes"
+    description: "Metal ions and metal-containing prosthetic groups essential for enzyme catalysis"
+    cofactors:
+      iron_sulfur_clusters:
+        id: "CHEBI:30408"
+        names: ["Fe-S cluster", "[4Fe-4S]", "[2Fe-2S]", "[3Fe-4S]", "iron-sulfur cluster"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.18.-.-", "1.97.-.-", "4.2.1.-"]
+        kegg_pathways: ["ko00195"]
+        enzyme_examples: ["ferredoxin", "aconitase", "NADH dehydrogenase", "nitrogenase"]
+
+      heme:
+        id: "CHEBI:30413"
+        names: ["heme b", "protoheme", "iron protoporphyrin IX", "haem"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.11.1.-", "1.14.-.-", "1.9.3.-"]
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["cytochrome c", "catalase", "peroxidase", "cytochrome P450"]
+
+      heme_a:
+        id: "CHEBI:60344"
+        names: ["heme A", "haem A"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.9.3.1"]
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["cytochrome c oxidase"]
+
+      heme_c:
+        id: "CHEBI:60052"
+        names: ["heme C", "haem C", "c-type heme"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.9.3.-"]
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["cytochrome c"]
+
+      iron_ion:
+        id: "CHEBI:18248"
+        names: ["Fe", "iron", "Fe2+", "Fe3+", "ferrous ion", "ferric ion"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.11.1.-", "1.13.11.-", "1.14.11.-"]
+        kegg_pathways: []
+        enzyme_examples: ["catalase", "lipoxygenase", "alpha-ketoglutarate-dependent dioxygenases"]
+
+      zinc_ion:
+        id: "CHEBI:27363"
+        names: ["Zn", "zinc", "Zn2+", "zinc ion"]
+        metal_requirement: "Zn"
+        ec_associations: ["3.4.24.-", "3.5.1.-", "4.2.1.1"]
+        kegg_pathways: []
+        enzyme_examples: ["carbonic anhydrase", "carboxypeptidase", "alcohol dehydrogenase", "DNA/RNA polymerases"]
+
+      copper_ion:
+        id: "CHEBI:28694"
+        names: ["Cu", "copper", "Cu+", "Cu2+", "cupric ion", "cuprous ion"]
+        metal_requirement: "Cu"
+        ec_associations: ["1.10.3.-", "1.16.3.1"]
+        kegg_pathways: []
+        enzyme_examples: ["cytochrome c oxidase", "laccase", "superoxide dismutase", "tyrosinase"]
+
+      magnesium_ion:
+        id: "CHEBI:18420"
+        names: ["Mg", "magnesium", "Mg2+", "magnesium ion"]
+        metal_requirement: "Mg"
+        ec_associations: ["2.7.1.-", "2.7.4.-", "3.6.1.-"]
+        kegg_pathways: []
+        enzyme_examples: ["kinases", "phosphatases", "DNA/RNA polymerases", "ribosome stabilization"]
+
+      calcium_ion:
+        id: "CHEBI:29108"
+        names: ["Ca", "calcium", "Ca2+", "calcium ion"]
+        metal_requirement: "Ca"
+        ec_associations: ["3.4.21.-", "3.4.23.-"]
+        kegg_pathways: []
+        enzyme_examples: ["proteases", "alpha-amylase", "phospholipase"]
+
+      manganese_ion:
+        id: "CHEBI:29035"
+        names: ["Mn", "manganese", "Mn2+", "manganese ion"]
+        metal_requirement: "Mn"
+        ec_associations: ["1.11.1.6", "1.13.11.-", "2.7.7.-"]
+        kegg_pathways: []
+        enzyme_examples: ["superoxide dismutase", "arginase", "DNA/RNA polymerases"]
+
+      molybdenum_cofactor:
+        id: "CHEBI:21437"
+        names: ["MoCo", "molybdopterin", "molybdenum cofactor"]
+        metal_requirement: "Mo"
+        ec_associations: ["1.2.1.-", "1.7.2.-", "1.8.3.-"]
+        kegg_pathways: ["ko00790"]
+        enzyme_examples: ["nitrate reductase", "sulfite oxidase", "xanthine dehydrogenase", "aldehyde oxidase"]
+
+      cobalt_ion:
+        id: "CHEBI:48828"
+        names: ["Co", "cobalt", "Co2+", "cobalt ion"]
+        metal_requirement: "Co"
+        ec_associations: []
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["cobalamin cofactor precursor"]
+
+      nickel_ion:
+        id: "CHEBI:49786"
+        names: ["Ni", "nickel", "Ni2+", "nickel ion"]
+        metal_requirement: "Ni"
+        ec_associations: ["3.5.1.5", "1.12.7.-"]
+        kegg_pathways: []
+        enzyme_examples: ["urease", "hydrogenase", "methyl-CoM reductase"]
+
+      tungsten_ion:
+        id: "CHEBI:27998"
+        names: ["W", "tungsten", "W6+", "tungstate"]
+        metal_requirement: "W"
+        ec_associations: ["1.2.7.-"]
+        kegg_pathways: []
+        enzyme_examples: ["formate dehydrogenase", "aldehyde ferredoxin oxidoreductase"]
+
+      lanthanum:
+        id: "CHEBI:33336"
+        names: ["La", "lanthanum", "La3+", "lanthanum(III)"]
+        metal_requirement: "La"
+        ec_associations: ["1.1.2.7", "1.1.2.8", "1.1.2.9"]
+        kegg_pathways: []
+        enzyme_examples: ["methanol dehydrogenase (XoxF-MDH)", "ethanol dehydrogenase"]
+
+      cerium:
+        id: "CHEBI:33369"
+        names: ["Ce", "cerium", "Ce3+", "cerium(III)"]
+        metal_requirement: "Ce"
+        ec_associations: ["1.1.2.7", "1.1.2.8", "1.1.2.9"]
+        kegg_pathways: []
+        enzyme_examples: ["methanol dehydrogenase (XoxF-MDH)", "ethanol dehydrogenase"]
+
+      neodymium:
+        id: "CHEBI:33372"
+        names: ["Nd", "neodymium", "Nd3+", "neodymium(III)"]
+        metal_requirement: "Nd"
+        ec_associations: ["1.1.2.7", "1.1.2.8", "1.1.2.9"]
+        kegg_pathways: []
+        enzyme_examples: ["methanol dehydrogenase (XoxF-MDH)", "ethanol dehydrogenase"]
+
+      praseodymium:
+        id: "CHEBI:49828"
+        names: ["Pr", "praseodymium", "Pr3+", "praseodymium(III)"]
+        metal_requirement: "Pr"
+        ec_associations: ["1.1.2.7", "1.1.2.8", "1.1.2.9"]
+        kegg_pathways: []
+        enzyme_examples: ["methanol dehydrogenase (XoxF-MDH)", "ethanol dehydrogenase"]
+
+      dysprosium:
+        id: "CHEBI:33377"
+        names: ["Dy", "dysprosium", "Dy3+", "dysprosium(III)"]
+        metal_requirement: "Dy"
+        ec_associations: ["1.1.2.7", "1.1.2.8", "1.1.2.9"]
+        kegg_pathways: []
+        enzyme_examples: ["methanol dehydrogenase (XoxF-MDH)", "ethanol dehydrogenase"]
+
+  nucleotides:
+    name: "Nucleotide-Based Cofactors"
+    description: "Nucleotide-derived cofactors involved in redox reactions and energy transfer"
+    cofactors:
+      nad:
+        id: "CHEBI:15846"
+        names: ["NAD+", "nicotinamide adenine dinucleotide", "DPN+", "NAD"]
+        precursor: "niacin"
+        precursor_id: "CHEBI:15940"
+        ec_associations: ["1.1.1.-", "1.2.1.-", "1.6.99.-", "1.17.1.-"]
+        kegg_pathways: ["ko00760"]
+        enzyme_examples: ["alcohol dehydrogenase", "lactate dehydrogenase", "malate dehydrogenase"]
+
+      nadh:
+        id: "CHEBI:16908"
+        names: ["NADH", "reduced NAD", "DPNH"]
+        precursor: "niacin"
+        precursor_id: "CHEBI:15940"
+        ec_associations: ["1.1.1.-", "1.6.5.-", "1.6.99.-"]
+        kegg_pathways: ["ko00760"]
+        enzyme_examples: ["NADH dehydrogenase", "lactate dehydrogenase"]
+
+      nadp:
+        id: "CHEBI:18009"
+        names: ["NADP+", "nicotinamide adenine dinucleotide phosphate", "TPN+", "NADP"]
+        precursor: "niacin"
+        precursor_id: "CHEBI:15940"
+        ec_associations: ["1.1.1.-", "1.6.1.-", "1.14.13.-"]
+        kegg_pathways: ["ko00760"]
+        enzyme_examples: ["glucose-6-phosphate dehydrogenase", "NADP-dependent isocitrate dehydrogenase"]
+
+      nadph:
+        id: "CHEBI:16474"
+        names: ["NADPH", "reduced NADP", "TPNH"]
+        precursor: "niacin"
+        precursor_id: "CHEBI:15940"
+        ec_associations: ["1.1.1.-", "1.6.1.-", "1.14.13.-"]
+        kegg_pathways: ["ko00760"]
+        enzyme_examples: ["glutathione reductase", "cytochrome P450 reductase", "fatty acid synthase"]
+
+      atp:
+        id: "CHEBI:15422"
+        names: ["ATP", "adenosine triphosphate", "adenosine 5'-triphosphate"]
+        ec_associations: ["2.7.-.-", "6.1.-.-", "6.3.-.-", "6.4.-.-"]
+        kegg_pathways: ["ko00230"]
+        enzyme_examples: ["kinases", "ligases", "synthetases", "ATPases"]
+
+      adp:
+        id: "CHEBI:16761"
+        names: ["ADP", "adenosine diphosphate", "adenosine 5'-diphosphate"]
+        ec_associations: ["2.7.-.-", "3.6.1.-"]
+        kegg_pathways: ["ko00230"]
+        enzyme_examples: ["kinases", "ATPases"]
+
+      gtp:
+        id: "CHEBI:15996"
+        names: ["GTP", "guanosine triphosphate", "guanosine 5'-triphosphate"]
+        ec_associations: ["2.7.7.-", "3.6.5.-"]
+        kegg_pathways: ["ko00230"]
+        enzyme_examples: ["GTPases", "guanylate cyclase", "RNA polymerase"]
+
+      ctp:
+        id: "CHEBI:17677"
+        names: ["CTP", "cytidine triphosphate", "cytidine 5'-triphosphate"]
+        ec_associations: ["2.7.7.-"]
+        kegg_pathways: ["ko00230"]
+        enzyme_examples: ["CTP synthetase", "phosphatidate cytidylyltransferase"]
+
+      utp:
+        id: "CHEBI:15713"
+        names: ["UTP", "uridine triphosphate", "uridine 5'-triphosphate"]
+        ec_associations: ["2.7.7.-"]
+        kegg_pathways: ["ko00230"]
+        enzyme_examples: ["UDP-glucose pyrophosphorylase", "RNA polymerase"]
+
+  energy_cofactors:
+    name: "Energy Transfer and Group Transfer Cofactors"
+    description: "Cofactors involved in energy metabolism and group transfer reactions"
+    cofactors:
+      coenzyme_a:
+        id: "CHEBI:15346"
+        names: ["CoA", "coenzyme A", "CoA-SH"]
+        precursor: "pantothenic acid"
+        precursor_id: "CHEBI:7916"
+        ec_associations: ["2.3.1.-", "6.2.1.-", "2.8.3.-"]
+        kegg_pathways: ["ko00770"]
+        enzyme_examples: ["acetyl-CoA synthetase", "fatty acid synthase", "citrate synthase"]
+
+      acetyl_coa:
+        id: "CHEBI:15351"
+        names: ["acetyl-CoA", "acetyl coenzyme A"]
+        precursor: "pantothenic acid"
+        precursor_id: "CHEBI:7916"
+        ec_associations: ["2.3.1.-", "2.3.3.-"]
+        kegg_pathways: ["ko00770"]
+        enzyme_examples: ["citrate synthase", "acetyl-CoA carboxylase"]
+
+      s_adenosylmethionine:
+        id: "CHEBI:15414"
+        names: ["SAM", "S-adenosylmethionine", "AdoMet", "S-adenosyl-L-methionine"]
+        precursor: "methionine"
+        precursor_id: "CHEBI:16811"
+        ec_associations: ["2.1.1.-", "4.4.1.5"]
+        kegg_pathways: ["ko00270"]
+        enzyme_examples: ["methyltransferases", "DNA/RNA methyltransferases", "protein methyltransferases"]
+
+      phosphoadenosine_phosphosulfate:
+        id: "CHEBI:17980"
+        names: ["PAPS", "3'-phosphoadenosine 5'-phosphosulfate"]
+        ec_associations: ["2.8.2.-"]
+        kegg_pathways: ["ko00920"]
+        enzyme_examples: ["sulfotransferases"]
+
+      cyclic_amp:
+        id: "CHEBI:17489"
+        names: ["cAMP", "cyclic AMP", "adenosine 3',5'-cyclic monophosphate"]
+        ec_associations: ["3.1.4.17", "4.6.1.1"]
+        kegg_pathways: []
+        enzyme_examples: ["adenylate cyclase", "phosphodiesterase", "signaling molecule"]
+
+      cyclic_gmp:
+        id: "CHEBI:16356"
+        names: ["cGMP", "cyclic GMP", "guanosine 3',5'-cyclic monophosphate"]
+        ec_associations: ["3.1.4.35", "4.6.1.2"]
+        kegg_pathways: []
+        enzyme_examples: ["guanylate cyclase", "phosphodiesterase", "signaling molecule"]
+
+  other:
+    name: "Other Specialized Cofactors"
+    description: "Specialized cofactors and prosthetic groups with unique functions"
+    cofactors:
+      pyrroloquinoline_quinone:
+        id: "CHEBI:18315"
+        names: ["PQQ", "pyrroloquinoline quinone", "methoxatin"]
+        ec_associations: ["1.1.5.-", "1.1.99.-"]
+        kegg_pathways: ["ko00750"]
+        enzyme_examples: ["glucose dehydrogenase", "methanol dehydrogenase (calcium-dependent)"]
+
+      methanofuran:
+        id: "CHEBI:17448"
+        names: ["MFR", "methanofuran"]
+        ec_associations: ["2.3.1.-"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["formyl-methanofuran dehydrogenase"]
+
+      tetrahydromethanopterin:
+        id: "CHEBI:17321"
+        names: ["H4MPT", "tetrahydromethanopterin"]
+        ec_associations: ["2.1.1.-", "2.3.1.-"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["formyltransferase", "methylene-H4MPT dehydrogenase"]
+
+      coenzyme_m:
+        id: "CHEBI:17905"
+        names: ["CoM", "coenzyme M", "2-mercaptoethanesulfonate"]
+        ec_associations: ["2.8.4.1"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["methyl-CoM reductase"]
+
+      coenzyme_b:
+        id: "CHEBI:28890"
+        names: ["CoB", "coenzyme B", "7-mercaptoheptanoylthreonine phosphate"]
+        ec_associations: ["2.8.4.1"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["methyl-CoM reductase"]
+
+      biotin_carboxyl_carrier_protein:
+        id: ""  # not in ChEBI's scope (a protein, not a small molecule); CHEBI:61202 (#685) is carteolol, unrelated
+        names: ["biotin carboxyl carrier protein", "BCCP"]
+        ec_associations: ["6.3.4.-", "6.4.1.-"]
+        kegg_pathways: ["ko00780"]
+        enzyme_examples: ["acetyl-CoA carboxylase"]
+
+      retinal:
+        id: "CHEBI:17898"
+        names: ["retinal", "vitamin A aldehyde", "retinaldehyde"]
+        ec_associations: ["1.2.1.-"]
+        kegg_pathways: ["ko00830"]
+        enzyme_examples: ["bacteriorhodopsin", "rhodopsin"]
+
+      heme_d1:
+        id: "CHEBI:60052"
+        names: ["heme d1", "dioxoisobacteriochlorin"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.7.2.1"]
+        kegg_pathways: []
+        enzyme_examples: ["nitrite reductase (cytochrome cd1)"]
+
+      siroheme:
+        id: "CHEBI:28599"
+        names: ["siroheme", "sirohaem", "siroheme"]
+        metal_requirement: "Fe"
+        ec_associations: ["1.8.7.-", "1.7.7.-"]
+        kegg_pathways: ["ko00860"]
+        enzyme_examples: ["sulfite reductase", "nitrite reductase"]
+
+      mycofactocin:
+        id: "CHEBI:167637"
+        names: ["mycofactocin", "MFT"]
+        ec_associations: ["1.1.99.-"]
+        kegg_pathways: []
+        enzyme_examples: ["alcohol dehydrogenase (in mycobacteria)"]
+
+      f420:
+        id: "CHEBI:16848"  # gamma-F420-2; ChEBI has no generic F420 term (#685)
+        names: ["F420", "coenzyme F420", "8-hydroxy-5-deazaflavin"]
+        ec_associations: ["1.5.99.-"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["F420-dependent reductases", "methylene-H4MPT reductase"]
+
+      methanophenazine:
+        id: "CHEBI:29118"
+        names: ["methanophenazine", "MPH"]
+        ec_associations: ["1.5.99.-"]
+        kegg_pathways: ["ko00680"]
+        enzyme_examples: ["F420H2 dehydrogenase"]

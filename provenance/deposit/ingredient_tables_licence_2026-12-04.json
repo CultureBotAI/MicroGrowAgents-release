@@ -1,0 +1,40 @@
+{
+  "applies_to": [
+    {
+      "deposit_member": "data/raw/mp_medium_ingredient_properties_original.csv",
+      "name": "the original ingredient sheet",
+      "sha256": "2f04e9e8014c1e7891e1344b147f35612aa3b3183a4194c66a6a335b2b223b3c"
+    },
+    {
+      "deposit_member": "data/processed/mp_medium_ingredient_properties_with_roles.csv",
+      "name": "the ingredient-roles table",
+      "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e"
+    },
+    {
+      "deposit_member": null,
+      "name": "the citation updates of the two tables",
+      "path": "provenance/deposit/ingredient_citation_updates_2026-12-04/"
+    }
+  ],
+  "decided_by": "owner",
+  "decided_on": "2026-12-04",
+  "decision": "The two ingredient tables can carry CC BY 4.0, the licence the project gives its own data (the #722 plan). Their citation updates carry it as well.",
+  "intellectual_property_office": "The label of 2026-12-04 said the licence waited for a check by Berkeley Lab's Intellectual Property Office. This record is the owner's decision; no decision by that office is on record here.",
+  "label": "provenance/deposit/ingredient_tables_label_2026-12-04.json",
+  "licence": "CC-BY-4.0",
+  "limits": "The label's first three statements still apply: the notes appear to have been drafted by an AI model, many citations do not support them, and the tables keep their bytes. Its fourth statement, that the licence is not decided, is replaced by this record; the label itself is not changed. Neither are the records of candidates made before this one. The next candidate gives both tables the terms of this record, not those of the notice named under overrides, and takes this record and the citation updates into its terms and members.",
+  "not_covered": [
+    {
+      "name": "the enriched ingredient table, which repeats the notes and adds evidence snippets (#1917)",
+      "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4",
+      "why": "The decision names the two tables only."
+    }
+  ],
+  "overrides": {
+    "notice": "provenance/curated_inputs/NOTICE.md",
+    "notice_sha256": "0e72dd94db937437b95fc76682fc3b76878bec6fa6bca0cbb2c4a7cd75c44ce9",
+    "why": "The 2026-12-04 candidate takes the original sheet's terms from the curated-input profile, which defers to this notice. The notice calls CC BY 4.0 the planned licence for project data and says it does not declare that licence. It is pinned by hash in provenance/input_availability.json and ships in the published curated-inputs bundle, so it is not changed. For the two tables, this record sets the terms in the next candidate; the notice's attribution lines still apply."
+  },
+  "record": "ingredient_tables_licence",
+  "schema_version": 1
+}

@@ -1,0 +1,21 @@
+gap_id: gap:frozen_checksums_not_durable
+gap_type: UNVERIFIED_REPLAY
+severity: MAJOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: 'RESOLVED 2026-07-27. frozen_baseline.json now records the SHA256 of all 42 frozen boundary
+  artifacts and is TRACKED IN GIT, so it cannot rotate silently the way the gitignored manifests can:
+  an overwrite shows up as a diff in a tracked file. `just verify-frozen-baseline` compares disk against
+  it and exits 1 on drift; verified to catch a deliberately tampered artifact. Re-baselining is a manual,
+  commit-with-a-reason step, because a silent re-baseline is indistinguishable from the corruption this
+  guards against. Originally raised by independent audit: the determinism model says boundary outputs
+  are frozen under SHA256 so everything downstream stays replayable. But both manifests live under gitignored
+  data/, and the builder computes each entity''s SHA256 from whatever file exists at build time. So if
+  a frozen artifact is overwritten, `just build-provenance-manifest` silently rotates the recorded baseline
+  to the replacement rather than detecting the change.'
+consequence: 'None remaining. A rebuild can no longer bless an overwrite: the tracked baseline disagrees
+  and git shows it. The failure this came from - the round-1 INTERPRETATION_* reports overwritten by a
+  test run, caught only because a checksum test happened to run BEFORE the next rebuild - would now be
+  caught either way.'
+remediation: Done. Run `just verify-frozen-baseline` before any release. Re-baseline only when an artifact
+  was legitimately regenerated, and say why in the commit.

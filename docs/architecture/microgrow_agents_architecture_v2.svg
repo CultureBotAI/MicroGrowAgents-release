@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1550" font-family="Arial, sans-serif">
+<rect width="1600" height="1550" fill="#f8f9fa"/>
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+</marker>
+<marker id="arrowhead-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="#6a1b9a"/>
+</marker>
+</defs>
+<text x="800" y="42" font-size="28" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MicroGrowAgents: Complete System Architecture v2</text>
+<text x="800" y="68" font-size="16" font-weight="normal" text-anchor="middle" fill="#555">All Agents - Skills - Analysis Tools - DBTL Cycle</text>
+<rect x="30" y="85" width="28" height="18" fill="#e3f2fd" stroke="#1976d2" stroke-width="3" rx="3" stroke-dasharray="4,2"/>
+<text x="64" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">External Data (dashed)</text>
+<rect x="200" y="85" width="28" height="18" fill="#e8eaf6" stroke="#3949ab" stroke-width="3" rx="3"/>
+<text x="234" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Agent (bold)</text>
+<rect x="370" y="85" width="28" height="18" fill="#fff3e0" stroke="#e65100" stroke-width="3" rx="3"/>
+<text x="404" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Modeling Agent</text>
+<rect x="540" y="85" width="28" height="18" fill="#e0f2f1" stroke="#00695c" stroke-width="3" rx="3"/>
+<text x="574" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Chemistry Agent</text>
+<rect x="710" y="85" width="28" height="18" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3" rx="3"/>
+<text x="744" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Design Agent</text>
+<rect x="880" y="85" width="28" height="18" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="3"/>
+<text x="914" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Analysis/Skill</text>
+<rect x="1050" y="85" width="28" height="18" fill="#fff9c4" stroke="#f57f17" stroke-width="2" rx="3"/>
+<text x="1084" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Workflow</text>
+<rect x="1220" y="85" width="28" height="18" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="3"/>
+<text x="1254" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Optimization Tool</text>
+<rect x="1390" y="85" width="28" height="18" fill="#fce4ec" stroke="#880e4f" stroke-width="2" rx="3"/>
+<text x="1424" y="98" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Output</text>
+<rect x="30" y="115" width="360" height="52" fill="#bbdefb" stroke="#1565c0" stroke-width="3" rx="8"/>
+<text x="210" y="135" font-size="16" font-weight="bold" text-anchor="middle" fill="#1565c0">DESIGN</text>
+<text x="210" y="150" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">Media Design</text>
+<text x="210" y="163" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">+ DoE</text>
+<rect x="430" y="115" width="360" height="52" fill="#d7ccc8" stroke="#4e342e" stroke-width="3" rx="8"/>
+<text x="610" y="135" font-size="16" font-weight="bold" text-anchor="middle" fill="#4e342e">BUILD</text>
+<text x="610" y="150" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">Wet Lab</text>
+<text x="610" y="163" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">(external)</text>
+<rect x="830" y="115" width="360" height="52" fill="#c8e6c9" stroke="#1b5e20" stroke-width="3" rx="8"/>
+<text x="1010" y="135" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b5e20">TEST</text>
+<text x="1010" y="150" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">Experimental</text>
+<text x="1010" y="163" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">Analysis</text>
+<rect x="1230" y="115" width="360" height="52" fill="#e1bee7" stroke="#4a148c" stroke-width="3" rx="8"/>
+<text x="1410" y="135" font-size="16" font-weight="bold" text-anchor="middle" fill="#4a148c">LEARN</text>
+<text x="1410" y="150" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">Optimization</text>
+<text x="1410" y="163" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">+ Recs</text>
+<polygon points="390,132 428,141 390,150" fill="#666"/>
+<polygon points="790,132 828,141 790,150" fill="#666"/>
+<polygon points="1190,132 1228,141 1190,150" fill="#666"/>
+<path d="M 1590,141 Q 1615,200 1615,1450 Q 1615,1520 800,1520 Q 30,1520 30,168" stroke="#9c27b0" stroke-width="2.5" fill="none" stroke-dasharray="8,4" marker-end="url(#arrowhead-purple)"/>
+<text x="1625" y="800" font-size="10" font-weight="normal" text-anchor="middle" fill="#9c27b0">LEARN to DESIGN</text>
+<rect x="30" y="185" width="1540" height="28" fill="#1565c0" stroke="#1565c0" stroke-width="1" rx="4"/>
+<text x="800" y="204" font-size="14" font-weight="bold" text-anchor="middle" fill="white">DATA SOURCES AND EXTERNAL TOOLS</text>
+<rect x="35" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="127" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">KG-Microbe</text>
+<text x="127" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Knowledge Graph</text>
+<text x="127" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">40K+ organisms</text>
+<text x="127" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">1800+ media</text>
+<text x="127" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">OAK / Neo4j</text>
+<rect x="225" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="317" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MediaDive</text>
+<text x="317" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Media Database</text>
+<text x="317" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Curated formulas</text>
+<text x="317" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">TF-IDF patterns</text>
+<text x="317" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Literature links</text>
+<rect x="415" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="507" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">PubMed / DOI</text>
+<text x="507" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Literature</text>
+<text x="507" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">PDF abstracts</text>
+<text x="507" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Evidence snippets</text>
+<text x="507" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Citation curation</text>
+<rect x="605" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="697" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Bakta / NCBI</text>
+<text x="697" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Genome Annotation</text>
+<text x="697" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Gene functions</text>
+<text x="697" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Protein families</text>
+<text x="697" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">GO terms</text>
+<rect x="795" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="887" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GAPMind</text>
+<text x="887" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Pathway Analysis</text>
+<text x="887" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Gap detection</text>
+<text x="887" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Auxotrophy pred.</text>
+<text x="887" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Web service</text>
+<rect x="985" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="1077" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GEMSembler</text>
+<text x="1077" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Metabolic Models</text>
+<text x="1077" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">CarveMe / COBRApy</text>
+<text x="1077" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">FBA simulation</text>
+<text x="1077" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Draft GEM</text>
+<rect x="1175" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="1267" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">TCDB / UniProt</text>
+<text x="1267" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Transporter DB</text>
+<text x="1267" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Transport families</text>
+<text x="1267" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">ABC / MFS</text>
+<text x="1267" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Substrate spec.</text>
+<rect x="1365" y="217" width="185" height="72" fill="#e3f2fd" stroke="#1976d2" stroke-width="5" rx="6" stroke-dasharray="8,4"/>
+<text x="1457" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Experimental Data</text>
+<text x="1457" y="245" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">Plate Reader CSV</text>
+<text x="1457" y="257" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">OD600 time series</text>
+<text x="1457" y="269" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">96-well layout</text>
+<text x="1457" y="281" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Replicate data</text>
+<rect x="30" y="300" width="755" height="28" fill="#3949ab" stroke="#3949ab" stroke-width="1" rx="4"/>
+<text x="407" y="319" font-size="14" font-weight="bold" text-anchor="middle" fill="white">KNOWLEDGE AND DATABASE AGENTS</text>
+<rect x="35" y="332" width="185" height="72" fill="#e8eaf6" stroke="#3949ab" stroke-width="4" rx="6"/>
+<text x="127" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">KGReasoningAgent</text>
+<text x="127" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">kg_reasoning_agent.py</text>
+<text x="127" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Query KG-Microbe</text>
+<text x="127" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Graph traversal</text>
+<text x="127" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Similar organisms</text>
+<rect x="225" y="332" width="185" height="72" fill="#e8eaf6" stroke="#3949ab" stroke-width="4" rx="6"/>
+<text x="317" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">LiteratureAgent</text>
+<text x="317" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">literature_agent.py</text>
+<text x="317" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">PubMed search</text>
+<text x="317" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Evidence extract</text>
+<text x="317" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Citation links</text>
+<rect x="415" y="332" width="185" height="72" fill="#e8eaf6" stroke="#3949ab" stroke-width="4" rx="6"/>
+<text x="507" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">SQLAgent</text>
+<text x="507" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">sql_agent.py</text>
+<text x="507" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">DuckDB queries</text>
+<text x="507" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Ingredient props</text>
+<text x="507" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Conc. ranges</text>
+<rect x="605" y="332" width="185" height="72" fill="#e8eaf6" stroke="#3949ab" stroke-width="4" rx="6"/>
+<text x="697" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">SheetQueryAgent</text>
+<text x="697" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">sheet_query_agent.py</text>
+<text x="697" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">CSV/TSV lookup</text>
+<text x="697" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">DOI mapping</text>
+<text x="697" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Property filter</text>
+<rect x="800" y="300" width="775" height="28" fill="#e65100" stroke="#e65100" stroke-width="1" rx="4"/>
+<text x="1187" y="319" font-size="14" font-weight="bold" text-anchor="middle" fill="white">GENOMICS AND MODELING AGENTS</text>
+<rect x="805" y="332" width="185" height="72" fill="#fff3e0" stroke="#e65100" stroke-width="4" rx="6"/>
+<text x="897" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GEMSemblerAgent</text>
+<text x="897" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">gemsembler_agent.py</text>
+<text x="897" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Draft GEM / FBA</text>
+<text x="897" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Gap-fill model</text>
+<text x="897" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Predict growth</text>
+<rect x="995" y="332" width="185" height="72" fill="#fff3e0" stroke="#e65100" stroke-width="4" rx="6"/>
+<text x="1087" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GAPMindAgent</text>
+<text x="1087" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">gapmind_agent.py</text>
+<text x="1087" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Pathway gaps</text>
+<text x="1087" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Auxotrophy pred.</text>
+<text x="1087" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Transport req.</text>
+<rect x="1185" y="332" width="185" height="72" fill="#fff3e0" stroke="#e65100" stroke-width="4" rx="6"/>
+<text x="1277" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GenomeFunctionAgent</text>
+<text x="1277" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">genome_function_agent.py</text>
+<text x="1277" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Functional annot.</text>
+<text x="1277" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Metabolism infer.</text>
+<text x="1277" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">GO analysis</text>
+<rect x="1375" y="332" width="185" height="72" fill="#fff3e0" stroke="#e65100" stroke-width="4" rx="6"/>
+<text x="1467" y="348" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">TransporterAgent</text>
+<text x="1467" y="360" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">transporter_agent.py</text>
+<text x="1467" y="372" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">TCDB classify</text>
+<text x="1467" y="384" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">ABC/MFS/TonB</text>
+<text x="1467" y="396" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Substrate match</text>
+<rect x="30" y="410" width="560" height="28" fill="#00695c" stroke="#00695c" stroke-width="1" rx="4"/>
+<text x="310" y="429" font-size="14" font-weight="bold" text-anchor="middle" fill="white">CHEMISTRY AND ANALYSIS AGENTS</text>
+<rect x="35" y="442" width="185" height="72" fill="#e0f2f1" stroke="#00695c" stroke-width="4" rx="6"/>
+<text x="127" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">ChemistryAgent</text>
+<text x="127" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">chemistry_agent.py</text>
+<text x="127" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Osmolarity calc.</text>
+<text x="127" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Ionic strength</text>
+<text x="127" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Precipitation</text>
+<rect x="225" y="442" width="185" height="72" fill="#e0f2f1" stroke="#00695c" stroke-width="4" rx="6"/>
+<text x="317" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">SensitivityAnalysisAgent</text>
+<text x="317" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">sensitivity_analysis_agent.py</text>
+<text x="317" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Sobol S1/ST</text>
+<text x="317" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Variance decomp.</text>
+<text x="317" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">SALib integration</text>
+<rect x="415" y="442" width="185" height="72" fill="#e0f2f1" stroke="#00695c" stroke-width="4" rx="6"/>
+<text x="507" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">EnsembleOptimizationAgent</text>
+<text x="507" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">ensemble_optimization_agent.py</text>
+<text x="507" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">GP + Poly + RF</text>
+<text x="507" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Weighted ensemble</text>
+<text x="507" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">BO acquisition</text>
+<rect x="610" y="410" width="965" height="28" fill="#6a1b9a" stroke="#6a1b9a" stroke-width="1" rx="4"/>
+<text x="1092" y="429" font-size="14" font-weight="bold" text-anchor="middle" fill="white">SPECIALIST AGENTS</text>
+<rect x="615" y="442" width="185" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4" rx="6"/>
+<text x="707" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">LanthanideGenesAgent</text>
+<text x="707" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">lanthanide_genes_agent.py</text>
+<text x="707" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">XoxF/MxaF detect.</text>
+<text x="707" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Methylotroph spec.</text>
+<text x="707" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Ln requirements</text>
+<rect x="805" y="442" width="185" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4" rx="6"/>
+<text x="897" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GrowthCodonAgent</text>
+<text x="897" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">growthcodon_agent.py</text>
+<text x="897" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Codon bias (CUB)</text>
+<text x="897" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Optimal conditions</text>
+<text x="897" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Growth predict</text>
+<rect x="995" y="442" width="185" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4" rx="6"/>
+<text x="1087" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">AnalogyReasoningAgent</text>
+<text x="1087" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">analogy_reasoning_agent.py</text>
+<text x="1087" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">FAISS embeddings</text>
+<text x="1087" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">KG similarity</text>
+<text x="1087" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Cross-org. inf.</text>
+<rect x="1185" y="442" width="185" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4" rx="6"/>
+<text x="1277" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">ReconcileAgent</text>
+<text x="1277" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">reconcile_agent.py</text>
+<text x="1277" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Multi-model merge</text>
+<text x="1277" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Conflict resolve</text>
+<text x="1277" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Confidence score</text>
+<rect x="1375" y="442" width="185" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4" rx="6"/>
+<text x="1467" y="458" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">IngredientCooccurrenceAgent</text>
+<text x="1467" y="470" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">ingredient_coocurrence_agent.py</text>
+<text x="1467" y="482" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">TF-IDF patterns</text>
+<text x="1467" y="494" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Ingredient pairs</text>
+<text x="1467" y="506" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">MediaDive stats</text>
+<rect x="30" y="520" width="1160" height="28" fill="#ad1457" stroke="#ad1457" stroke-width="1" rx="4"/>
+<text x="610" y="539" font-size="14" font-weight="bold" text-anchor="middle" fill="white">MEDIA DESIGN AGENTS</text>
+<rect x="35" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="127" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MediaFormulationAgent</text>
+<text x="127" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">media_formulation_agent.py</text>
+<text x="127" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Orchestrates 6+</text>
+<text x="127" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Full formulation</text>
+<text x="127" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Evidence-backed</text>
+<rect x="225" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="317" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">AlternateIngredientAgent</text>
+<text x="317" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">alternate_ingredient_agent.py</text>
+<text x="317" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Substitutions</text>
+<text x="317" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Chem. similarity</text>
+<text x="317" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Role validation</text>
+<rect x="415" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="507" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">GenMediaConcAgent</text>
+<text x="507" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">gen_media_conc_agent.py</text>
+<text x="507" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Conc. prediction</text>
+<text x="507" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Min/max ranges</text>
+<text x="507" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">MediaDive priors</text>
+<rect x="605" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="697" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MediaRoleAgent</text>
+<text x="697" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">media_role_agent.py</text>
+<text x="697" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Role classify</text>
+<text x="697" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">C/N/P/S/cofactor</text>
+<text x="697" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Completeness check</text>
+<rect x="795" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="887" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">CofactorMediaAgent</text>
+<text x="887" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">cofactor_media_agent.py</text>
+<text x="887" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Vitamin predict</text>
+<text x="887" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Cofactor req.</text>
+<text x="887" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Genome-derived</text>
+<rect x="985" y="552" width="185" height="72" fill="#fce4ec" stroke="#ad1457" stroke-width="4" rx="6"/>
+<text x="1077" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MediaMatchAgent</text>
+<text x="1077" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">mediamatch_agent.py</text>
+<text x="1077" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">MediaDive search</text>
+<text x="1077" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Organism match</text>
+<text x="1077" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Literature links</text>
+<rect x="1200" y="520" width="375" height="28" fill="#37474f" stroke="#37474f" stroke-width="1" rx="4"/>
+<text x="1387" y="539" font-size="14" font-weight="bold" text-anchor="middle" fill="white">ORCHESTRATION AGENTS</text>
+<rect x="1205" y="552" width="185" height="72" fill="#eceff1" stroke="#37474f" stroke-width="4" rx="6"/>
+<text x="1297" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">EvidenceExtractionOrchestrator</text>
+<text x="1297" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">evidence_extraction_orchestrator.py</text>
+<text x="1297" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">DOI to PDF to CSV</text>
+<text x="1297" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Organism extract.</text>
+<text x="1297" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Evidence snippets</text>
+<rect x="1395" y="552" width="185" height="72" fill="#eceff1" stroke="#37474f" stroke-width="4" rx="6"/>
+<text x="1487" y="568" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">DesignRecommendationAgent</text>
+<text x="1487" y="580" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">design_recommendation_agent.py</text>
+<text x="1487" y="592" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Interpret clusters</text>
+<text x="1487" y="604" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Factor ranges</text>
+<text x="1487" y="616" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Next version recs</text>
+<rect x="30" y="630" width="560" height="28" fill="#546e7a" stroke="#546e7a" stroke-width="1" rx="4"/>
+<text x="310" y="649" font-size="14" font-weight="bold" text-anchor="middle" fill="white">ADDITIONAL AGENTS</text>
+<rect x="35" y="662" width="185" height="72" fill="#e0e0e0" stroke="#546e7a" stroke-width="4" rx="6"/>
+<text x="127" y="678" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MediaPHCalculator</text>
+<text x="127" y="690" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">media_ph_calculator.py</text>
+<text x="127" y="702" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">pH from buffers</text>
+<text x="127" y="714" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Buffer adjustment</text>
+<text x="127" y="726" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Henderson-Hassel.</text>
+<rect x="225" y="662" width="185" height="72" fill="#e0e0e0" stroke="#546e7a" stroke-width="4" rx="6"/>
+<text x="317" y="678" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MetabolicSourceAgent</text>
+<text x="317" y="690" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">metabolic_source_agent.py</text>
+<text x="317" y="702" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">C/N/P/S sources</text>
+<text x="317" y="714" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Substrate compat.</text>
+<text x="317" y="726" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Utilization pred.</text>
+<rect x="415" y="662" width="185" height="72" fill="#e0e0e0" stroke="#546e7a" stroke-width="4" rx="6"/>
+<text x="507" y="678" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a1a1a">MaxProOptBlockAgent</text>
+<text x="507" y="690" font-size="9" font-weight="normal" text-anchor="middle" fill="#555">maxpro_optblock_agent.py</text>
+<text x="507" y="702" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">MaxPro criterion</text>
+<text x="507" y="714" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">Blocked designs</text>
+<text x="507" y="726" font-size="9" font-weight="normal" text-anchor="middle" fill="#333">DoE quality eval.</text>
+<rect x="30" y="740" width="1540" height="28" fill="#f57f17" stroke="#f57f17" stroke-width="1" rx="4"/>
+<text x="800" y="759" font-size="14" font-weight="bold" text-anchor="middle" fill="white">SKILLS LAYER (Reusable Capabilities)</text>
+<rect x="35" y="772" width="218" height="135" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="6"/>
+<text x="144" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#e65100">Core: Modeling</text>
+<text x="144" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- predict-growth</text>
+<text x="144" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- predict-growth-hybrid</text>
+<text x="144" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-gaps</text>
+<text x="144" y="833" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-carbon-sources</text>
+<text x="144" y="846" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-nitrogen-sources</text>
+<text x="144" y="859" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-cofactors</text>
+<text x="144" y="872" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- predict-transport-req.</text>
+<text x="144" y="885" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- reconstruct-model</text>
+<text x="144" y="898" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- compare-gap-fba</text>
+<rect x="258" y="772" width="218" height="83" fill="#e8eaf6" stroke="#3949ab" stroke-width="2" rx="6"/>
+<text x="367" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#3949ab">Core: Genome</text>
+<text x="367" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-genome</text>
+<text x="367" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-lanthanide-genes</text>
+<text x="367" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-transporters</text>
+<text x="367" y="833" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- annotate-transporters</text>
+<text x="367" y="846" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- compare-auxotrophy-methods</text>
+<rect x="481" y="772" width="218" height="57" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="6"/>
+<text x="590" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#00695c">Core: Chemistry</text>
+<text x="590" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- calculate-chemistry</text>
+<text x="590" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-electron-balance</text>
+<text x="590" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- predict-concentration</text>
+<rect x="704" y="772" width="218" height="83" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="6"/>
+<text x="813" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#1565c0">Core: Knowledge</text>
+<text x="813" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- query-knowledge-graph</text>
+<text x="813" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- query-database</text>
+<text x="813" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- search-literature</text>
+<text x="813" y="833" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- search-mediadive</text>
+<text x="813" y="846" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- sheet-query</text>
+<rect x="927" y="772" width="218" height="70" fill="#fce4ec" stroke="#880e4f" stroke-width="2" rx="6"/>
+<text x="1036" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#880e4f">Design: Media</text>
+<text x="1036" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- recommend-media</text>
+<text x="1036" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- recommend-media-quick</text>
+<text x="1036" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- find-alternates</text>
+<text x="1036" y="833" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- optimize-growth-conditions</text>
+<rect x="1150" y="772" width="218" height="31" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="6"/>
+<text x="1259" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#6a1b9a">Design: DoE</text>
+<text x="1259" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- design-maxpro-optblock</text>
+<rect x="1373" y="772" width="218" height="70" fill="#f1f8e9" stroke="#33691e" stroke-width="2" rx="6"/>
+<text x="1482" y="784" font-size="9" font-weight="bold" text-anchor="middle" fill="#33691e">Design: Validation</text>
+<text x="1482" y="794" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- validate-media</text>
+<text x="1482" y="807" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- classify-role</text>
+<text x="1482" y="820" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- check-carbon-sources</text>
+<text x="1482" y="833" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- validate-formulation-comprehensive</text>
+<rect x="35" y="915" width="218" height="57" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+<text x="144" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#2e7d32">Analysis: Statistical</text>
+<text x="144" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-sensitivity</text>
+<text x="144" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- analyze-cooccurrence</text>
+<text x="144" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- recommend-next-design</text>
+<rect x="258" y="915" width="218" height="57" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="6"/>
+<text x="367" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#f57f17">Analysis: Experimental</text>
+<text x="367" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- interpret-experimental-results</text>
+<text x="367" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- reconcile-growth-predictions</text>
+<text x="367" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- growth-prediction-dashboard</text>
+<rect x="481" y="915" width="218" height="57" fill="#fce4ec" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="590" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#c62828">Workflows</text>
+<text x="590" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- recommend-media-comprehensive</text>
+<text x="590" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- optimize-medium</text>
+<text x="590" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- ingredient-report</text>
+<rect x="704" y="915" width="218" height="83" fill="#eceff1" stroke="#37474f" stroke-width="2" rx="6"/>
+<text x="813" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#37474f">Meta Skills</text>
+<text x="813" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- create-skill</text>
+<text x="813" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- document-skill</text>
+<text x="813" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- test-skill</text>
+<text x="813" y="976" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- validate-skill</text>
+<text x="813" y="989" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- validate-linkml</text>
+<rect x="927" y="915" width="218" height="70" fill="#f3e5f5" stroke="#4a148c" stroke-width="2" rx="6"/>
+<text x="1036" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#4a148c">Development</text>
+<text x="1036" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- test-driven-development</text>
+<text x="1036" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- code-review</text>
+<text x="1036" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- systematic-debugging</text>
+<text x="1036" y="976" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- verification-before-completion</text>
+<rect x="1150" y="915" width="218" height="70" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2" rx="6"/>
+<text x="1259" y="927" font-size="9" font-weight="bold" text-anchor="middle" fill="#1b5e20">Utilities</text>
+<text x="1259" y="937" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- initialize-database</text>
+<text x="1259" y="950" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- export-results</text>
+<text x="1259" y="963" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- validate-ingredient</text>
+<text x="1259" y="976" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- parallel-executor</text>
+<rect x="30" y="1055" width="1540" height="28" fill="#283593" stroke="#283593" stroke-width="1" rx="4"/>
+<text x="800" y="1074" font-size="14" font-weight="bold" text-anchor="middle" fill="white">ANALYSIS PIPELINE (run_dual_analysis.py - Absolute + Relative Modes)</text>
+<rect x="35" y="1087" width="252" height="82" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="6"/>
+<circle cx="55" cy="1107" r="13" fill="#1565c0"/>
+<text x="55" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="171" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">analyze_plate_replicates.py</text>
+<text x="171" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Replicate stats</text>
+<text x="171" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">mean/std/CV/SEM</text>
+<text x="171" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Control baseline</text>
+<polygon points="288,1121 292,1128 288,1135" fill="#1565c0"/>
+<rect x="292" y="1087" width="252" height="82" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+<circle cx="312" cy="1107" r="13" fill="#2e7d32"/>
+<text x="312" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="428" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">cluster_heatmap_replicates.py</text>
+<text x="428" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Ward clustering of</text>
+<text x="428" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">condition means</text>
+<text x="428" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">(no well removal)</text>
+<polygon points="545,1121 549,1128 545,1135" fill="#2e7d32"/>
+<rect x="549" y="1087" width="252" height="82" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="6"/>
+<circle cx="569" cy="1107" r="13" fill="#e65100"/>
+<text x="569" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<text x="685" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">visualize_plate_data.py</text>
+<text x="685" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Growth curves</text>
+<text x="685" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Dose-response</text>
+<text x="685" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">PCA ingredient space</text>
+<polygon points="802,1121 806,1128 802,1135" fill="#e65100"/>
+<rect x="806" y="1087" width="252" height="82" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="6"/>
+<circle cx="826" cy="1107" r="13" fill="#6a1b9a"/>
+<text x="826" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<text x="942" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">analyze_response_surfaces.py</text>
+<text x="942" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">GP regression</text>
+<text x="942" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">3D surface plots</text>
+<text x="942" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Pareto (expt.)</text>
+<polygon points="1059,1121 1063,1128 1059,1135" fill="#6a1b9a"/>
+<rect x="1063" y="1087" width="252" height="82" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="6"/>
+<circle cx="1083" cy="1107" r="13" fill="#283593"/>
+<text x="1083" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">5</text>
+<text x="1199" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">generate_optimization_report.py</text>
+<text x="1199" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Pareto on GP surf.</text>
+<text x="1199" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Bayesian optim.</text>
+<text x="1199" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Sobol sensitivity</text>
+<polygon points="1316,1121 1320,1128 1316,1135" fill="#283593"/>
+<rect x="1320" y="1087" width="252" height="82" fill="#fce4ec" stroke="#880e4f" stroke-width="2" rx="6"/>
+<circle cx="1340" cy="1107" r="13" fill="#880e4f"/>
+<text x="1340" y="1112" font-size="12" font-weight="bold" text-anchor="middle" fill="white">6</text>
+<text x="1456" y="1105" font-size="9" font-weight="bold" text-anchor="middle" fill="#1a1a1a">recommend_v14_design.py</text>
+<text x="1456" y="1120" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Factor adj. logic</text>
+<text x="1456" y="1135" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Priority ranking</text>
+<text x="1456" y="1150" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">LinkML YAML</text>
+<rect x="30" y="1185" width="1540" height="28" fill="#4a148c" stroke="#4a148c" stroke-width="1" rx="4"/>
+<text x="800" y="1204" font-size="14" font-weight="bold" text-anchor="middle" fill="white">OPTIMIZATION STACK (Steps 5 and 6 Detail)</text>
+<rect x="35" y="1217" width="252" height="100" fill="#e8eaf6" stroke="#3949ab" stroke-width="2" rx="6"/>
+<text x="161" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#3949ab">Response Surface</text>
+<text x="161" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#3949ab">Modeling</text>
+<text x="161" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">analyze_response_surfaces.py</text>
+<text x="161" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Gaussian Process (RBF)</text>
+<text x="161" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Polynomial Regression</text>
+<text x="161" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Random Forest</text>
+<text x="161" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- 3D surface plots</text>
+<text x="161" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Pareto (experimental)</text>
+<rect x="292" y="1217" width="252" height="100" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="6"/>
+<text x="418" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#00695c">Sobol Sensitivity</text>
+<text x="418" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#00695c">Analysis</text>
+<text x="418" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">generate_optimization_report.py</text>
+<text x="418" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- SALib integration</text>
+<text x="418" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- First-order S1 indices</text>
+<text x="418" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Total-order ST indices</text>
+<text x="418" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Ingredient ranking</text>
+<text x="418" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Variance decomposition</text>
+<rect x="549" y="1217" width="252" height="100" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="6"/>
+<text x="675" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#e65100">Bayesian</text>
+<text x="675" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#e65100">Optimization</text>
+<text x="675" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">suggest_next_experiments.py</text>
+<text x="675" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Expected Improvement</text>
+<text x="675" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Local search (best cond.)</text>
+<text x="675" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Uncertainty sampling</text>
+<text x="675" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Hybrid strategy</text>
+<text x="675" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Top-20 suggestions</text>
+<rect x="806" y="1217" width="252" height="100" fill="#fce4ec" stroke="#880e4f" stroke-width="2" rx="6"/>
+<text x="932" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#880e4f">Pareto Frontier</text>
+<text x="932" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#880e4f">Analysis</text>
+<text x="932" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">generate_optimization_report.py</text>
+<text x="932" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- GP surface grid (10K)</text>
+<text x="932" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Non-dominated sort</text>
+<text x="932" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Novel optima discovery</text>
+<text x="932" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Pareto comparison plots</text>
+<text x="932" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Expt. vs predicted</text>
+<rect x="1063" y="1217" width="252" height="100" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="6"/>
+<text x="1189" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#6a1b9a">Boundary Effect</text>
+<text x="1189" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#6a1b9a">Detection</text>
+<text x="1189" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">generate_optimization_report.py</text>
+<text x="1189" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- +/-5% boundary margin</text>
+<text x="1189" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- EXPAND_UPPER/LOWER</text>
+<text x="1189" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Range adj. triggers</text>
+<text x="1189" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- boundary_effects.csv</text>
+<text x="1189" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Visualization heatmap</text>
+<rect x="1320" y="1217" width="252" height="100" fill="#fff9c4" stroke="#f57f17" stroke-width="2" rx="6"/>
+<text x="1446" y="1231" font-size="11" font-weight="bold" text-anchor="middle" fill="#f57f17">v14 Design</text>
+<text x="1446" y="1244" font-size="11" font-weight="bold" text-anchor="middle" fill="#f57f17">Recommendations</text>
+<text x="1446" y="1260" font-size="8" font-weight="normal" text-anchor="middle" fill="#666">recommend_v14_design.py</text>
+<text x="1446" y="1272" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- EXPAND/CONTRACT/SHIFT</text>
+<text x="1446" y="1282" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Priority scoring</text>
+<text x="1446" y="1292" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- LinkML validation</text>
+<text x="1446" y="1302" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- YAML + CSV + JSON</text>
+<text x="1446" y="1312" font-size="8" font-weight="normal" text-anchor="middle" fill="#333">- Full provenance track.</text>
+<rect x="30" y="1333" width="1540" height="28" fill="#b71c1c" stroke="#b71c1c" stroke-width="1" rx="4"/>
+<text x="800" y="1352" font-size="14" font-weight="bold" text-anchor="middle" fill="white">OUTPUTS</text>
+<rect x="35" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="129" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Media Recipe</text>
+<text x="129" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Ingredients + amounts</text>
+<text x="129" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">JSON / TSV / Markdown</text>
+<text x="129" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Evidence citations</text>
+<text x="129" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Confidence scores</text>
+<rect x="228" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="322" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Concentration Ranges</text>
+<text x="322" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Min / max / optimal</text>
+<text x="322" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Literature-backed</text>
+<text x="322" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Confidence intervals</text>
+<text x="322" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Stock solutions</text>
+<rect x="421" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="515" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Plate Design (DoE)</text>
+<text x="515" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">96/384-well layout</text>
+<text x="515" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">MaxPro blocking</text>
+<text x="515" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Hamilton protocol</text>
+<text x="515" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Design quality metrics</text>
+<rect x="614" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="708" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Experimental Stats</text>
+<text x="708" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Replicate statistics</text>
+<text x="708" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Cluster assignments</text>
+<text x="708" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Fold-change vs ctrl</text>
+<text x="708" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">CV distributions</text>
+<rect x="807" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="901" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Response Surfaces</text>
+<text x="901" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">GP surface plots (3D)</text>
+<text x="901" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Pareto frontier CSV</text>
+<text x="901" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Expt. vs predicted</text>
+<text x="901" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Surface predictions</text>
+<rect x="1000" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="1094" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Optimization Report</text>
+<text x="1094" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Sobol ST indices</text>
+<text x="1094" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">BO suggestions (top 20)</text>
+<text x="1094" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Boundary effects</text>
+<text x="1094" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Uncertainty heatmap</text>
+<rect x="1193" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="1287" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">v14 Recommendations</text>
+<text x="1287" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">YAML (LinkML valid.)</text>
+<text x="1287" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Factor adj. types</text>
+<text x="1287" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Priority rankings</text>
+<text x="1287" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Provenance JSON</text>
+<rect x="1386" y="1365" width="188" height="72" fill="#ffebee" stroke="#c62828" stroke-width="2" rx="6"/>
+<text x="1480" y="1379" font-size="10" font-weight="bold" text-anchor="middle" fill="#b71c1c">Interpretation Report</text>
+<text x="1480" y="1393" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Biological interp.</text>
+<text x="1480" y="1405" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Evidence file</text>
+<text x="1480" y="1417" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Inline citations</text>
+<text x="1480" y="1429" font-size="9" font-weight="normal" text-anchor="middle" fill="#444">Metadata JSON</text>
+<text x="800" y="1538" font-size="11" font-weight="normal" text-anchor="middle" fill="#666">MicroGrowAgents v2  |  29 Agents - 70+ Skills - 6-Step DBTL Pipeline  |  Evidence-Based Microbial Growth Medium Design</text>
+</svg>

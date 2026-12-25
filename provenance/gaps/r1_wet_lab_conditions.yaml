@@ -1,0 +1,33 @@
+gap_id: gap:r1_wet_lab_conditions
+gap_type: MISSING_PROTOCOL
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-24'
+affected_activities:
+- act:r1_wet_lab
+description: 'PARTIALLY RESOLVED 2026-07-27, reopened the same day on re-checking scope. The operator
+  answered three of the four sub-questions (Google Doc comments): plate incubation was a 30 C SHAKING
+  incubator, and the working volume is 600 uL - after dividing the plate, culture and remaining components
+  were added to bring each well to 600 uL. This CORRECTS the ~512.5 uL figure this record previously carried
+  from the protocol document. Originally raised as: PARTIALLY RESOLVED 2026-07-25. The protocol was transcribed
+  into act:r1_wet_lab: 96-deep-well plates on a Hamilton Vantage, 600 uL working volume (operator, superseding
+  the protocol''s 1 mL), timepoints at 17 / 30 / 46 h post-inoculation with OD600 + arsenazo III at each,
+  and a 30 C / 200 rpm overnight preculture. What remains genuinely absent is the PLATE incubation temperature
+  and shaking regime - the protocol never states them, and its own inline review asks for them (''Add
+  the growth temperature and shaking speed''). Inoculum OD is likewise unrecorded.'
+consequence: 'RESOLVED. Historical statement of the consequence while it was open: the plates WERE shaken
+  at 30 C, so the recorded cell clumping and settling (dev:r1_cell_clumping) needed an explanation other
+  than static incubation - a separate question, carried on its own record rather than here. Without the
+  shaking speed the round-1 cultivation could not be repeated from this record, and without the inoculum
+  OD the starting biomass was unknown, so round-1 growth values could not be normalised to a starting
+  point. All three are now recorded, so none of that applies any longer.'
+remediation: 'CLOSED 2026-08-03, with the values written into this manifest rather than merely cited.
+  All three conditions are now on act:r1_wet_lab''s WetLabExecution block: incubation_temperature_c 30.0
+  (operator, ''CATCH: 30C shaking incubator''), incubation_shaking_rpm 200.0 (answer A1, ''200 rpm shaking
+  of the plates''), and inoculation_od 0.1 (answer C1, ''starting inocculation OD is 0.1''). Verbatim
+  answers and provenance: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0 (A1) and SS0a (C1). The working volume
+  of 600 uL per well was already recorded. Nothing is left to do and nothing is left to ask: the round-1
+  cultivation can now be repeated from this manifest alone, and round-1 growth can be normalised to a
+  known starting biomass. Closing this on the answers alone, leaving the block empty, would have been
+  a closure on a promise - which is what audit_closed_gaps.py flags as a remediation that says done and
+  then instructs.'

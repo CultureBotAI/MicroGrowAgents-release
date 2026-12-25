@@ -1,0 +1,193 @@
+{
+  "active_threshold": 0.15,
+  "base_mM": {
+    "(NH4)2SO4": 50.0,
+    "CoCl2": 0.001,
+    "Methanol": 125.0,
+    "PQQ": 0.001,
+    "Succinate": 15.0,
+    "Total_Phosphate": 25.0
+  },
+  "base_semantics": "ctrl_media is the operational starting formulation used only to define unvaried coordinates in reachability scoring.",
+  "delivered_ranges_mM": {
+    "(NH4)2SO4": [
+      2.063361957,
+      99.22013748
+    ],
+    "CoCl2": [
+      0.000917117,
+      0.099443569
+    ],
+    "Methanol": [
+      16.17953937,
+      499.9425914
+    ],
+    "PQQ": [
+      6.78e-05,
+      0.004972103
+    ],
+    "Succinate": [
+      0.903783908,
+      148.9552436
+    ],
+    "Total_Phosphate": [
+      0.586973326,
+      49.82587881
+    ]
+  },
+  "endpoint_sources": {
+    "primary": {
+      "path": "outputs/sobol_named_response/CANARY_r2_max740/sensitivity_sobol_named_response.csv",
+      "response_column": "max_Abs740_absolute",
+      "sha256": "9bae0b671fe8a73b7ed78fa29681e3bc572197482cefe4fd8929cb05ba4a16b8",
+      "wavelength_evidence": "RECORDED_BY_INSTRUMENT",
+      "wavelength_nm": 740
+    },
+    "secondary": {
+      "path": "outputs/sobol_named_response/r2_600_peak/sensitivity_sobol_named_response.csv",
+      "response_column": "max_OD600_absolute",
+      "sha256": "1b9c396a9e1580514d11297f345457c959afa9e9dae2230100485dd3213d2d84",
+      "wavelength_evidence": "ATTESTED_BY_PARTICIPANT",
+      "wavelength_nm": 600
+    }
+  },
+  "historical_declared_ranges_mM": {
+    "(NH4)2SO4": [
+      1,
+      100
+    ],
+    "CoCl2": [
+      0.0002,
+      0.1
+    ],
+    "Methanol": [
+      15,
+      500
+    ],
+    "PQQ": [
+      5e-05,
+      0.005
+    ],
+    "Succinate": [
+      0.4,
+      150
+    ],
+    "Total_Phosphate": [
+      0.5,
+      50
+    ]
+  },
+  "historical_factors": [
+    "Total_Phosphate",
+    "(NH4)2SO4",
+    "CoCl2",
+    "Succinate",
+    "Methanol",
+    "PQQ"
+  ],
+  "historical_range_source": "data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/DESIGN_CRITERIA_v10.md",
+  "historical_range_source_sha256": "d6a88e8d4aa7e0b1e1d0892f767fa3f1b26a1a5082d24508f789b25924570887",
+  "indeterminate_floor": 0.1,
+  "indices": {
+    "primary": {
+      "(NH4)2SO4": 0.24927323424678435,
+      "CoCl2": 0.11285693008503961,
+      "Methanol": 0.15966591828766943,
+      "PQQ": 0.057030983296859405,
+      "Succinate": 0.20689296544121127,
+      "Total_Phosphate": 0.6647656090342182
+    },
+    "secondary": {
+      "(NH4)2SO4": 0.515426309920148,
+      "CoCl2": 0.014922261863956099,
+      "Methanol": 0.09367582344023587,
+      "PQQ": 0.02188578644443652,
+      "Succinate": 0.473262663651205,
+      "Total_Phosphate": 0.12151426267924066
+    }
+  },
+  "issue_named_winners": [
+    "MPOB_008",
+    "MPOB_045",
+    "MPOB_058",
+    "MPOB_068"
+  ],
+  "schema_version": 1,
+  "winner_endpoint_sensitivity": {
+    "AUC_590_mean": [
+      "MPOB_008",
+      "MPOB_058",
+      "MPOB_041",
+      "MPOB_045",
+      "MPOB_068"
+    ],
+    "AUC_740_mean": [
+      "MPOB_008",
+      "MPOB_058",
+      "MPOB_045",
+      "MPOB_041",
+      "MPOB_068"
+    ],
+    "max_delta_590_mean": [
+      "MPOB_008",
+      "MPOB_058",
+      "MPOB_045",
+      "MPOB_068",
+      "MPOB_041"
+    ],
+    "mu_max_740_mean_per_h": [
+      "MPOB_008",
+      "MPOB_041",
+      "MPOB_058",
+      "MPOB_020",
+      "MPOB_063"
+    ]
+  },
+  "winner_rule": "top 5 by max_delta_740_mean; condition id breaks ties",
+  "winner_source": {
+    "path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+    "sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6"
+  },
+  "winners_mM": {
+    "MPOB_008": {
+      "(NH4)2SO4": 9.812343705,
+      "CoCl2": 0.000917117,
+      "Methanol": 66.29293904,
+      "PQQ": 0.000118358,
+      "Succinate": 18.65474131,
+      "Total_Phosphate": 6.060951405
+    },
+    "MPOB_041": {
+      "(NH4)2SO4": 11.27013444,
+      "CoCl2": 0.026384534,
+      "Methanol": 353.7784677,
+      "PQQ": 0.003282761,
+      "Succinate": 4.787928127,
+      "Total_Phosphate": 8.163983366
+    },
+    "MPOB_045": {
+      "(NH4)2SO4": 41.84179883,
+      "CoCl2": 0.047592275,
+      "Methanol": 233.6369217,
+      "PQQ": 0.00489396,
+      "Succinate": 65.97483235,
+      "Total_Phosphate": 0.586973326
+    },
+    "MPOB_058": {
+      "(NH4)2SO4": 13.16742481,
+      "CoCl2": 0.074868797,
+      "Methanol": 141.3772942,
+      "PQQ": 0.000361678,
+      "Succinate": 7.727029655,
+      "Total_Phosphate": 2.354125995
+    },
+    "MPOB_068": {
+      "(NH4)2SO4": 26.8562093,
+      "CoCl2": 0.034831096,
+      "Methanol": 258.4014871,
+      "PQQ": 0.000241536,
+      "Succinate": 41.149767,
+      "Total_Phosphate": 1.503720353
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "status": "cells of the pilot the owner holds out of the batch; a held cell stays in the plan, is counted as held and is never launched. Since 2026-12-07 L3 is held for every model and claude-opus-5-5 at L0 and L2, which leaves the 45 trials of the declared round",
+ "holds": [
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L3",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#1994",
+   "why": "the pilot's four L3 trials, one per model, all failed to end VALID (lines stamped 2026-12-08 UTC, the evening of 2026-12-07 where they were run), by three mechanisms: the shared limit of 24 evidence calls spent and one specialist's single report rejected (claude-sonnet-4-5, claude-sonnet-5-5), a refusal (claude-opus-5-5), and one specialist's single call to a tool that does not exist (claude-fable-5-2). An L3 trial is four sessions and one slip in any of them makes it INVALID_TRACE, which the registered policy makes final. The owner agreed to run no more L3 trials as designed and left L3 out of the trial set that comes next; the L3 rules are not changed, since changing them would be a new route id and a departure from the first round"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "arm": "L3",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#1994",
+   "why": "the pilot's four L3 trials, one per model, all failed to end VALID (lines stamped 2026-12-08 UTC, the evening of 2026-12-07 where they were run), by three mechanisms: the shared limit of 24 evidence calls spent and one specialist's single report rejected (claude-sonnet-4-5, claude-sonnet-5-5), a refusal (claude-opus-5-5), and one specialist's single call to a tool that does not exist (claude-fable-5-2). An L3 trial is four sessions and one slip in any of them makes it INVALID_TRACE, which the registered policy makes final. The owner agreed to run no more L3 trials as designed and left L3 out of the trial set that comes next; the L3 rules are not changed, since changing them would be a new route id and a departure from the first round"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "arm": "L3",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#1994",
+   "why": "the pilot's four L3 trials, one per model, all failed to end VALID (lines stamped 2026-12-08 UTC, the evening of 2026-12-07 where they were run), by three mechanisms: the shared limit of 24 evidence calls spent and one specialist's single report rejected (claude-sonnet-4-5, claude-sonnet-5-5), a refusal (claude-opus-5-5), and one specialist's single call to a tool that does not exist (claude-fable-5-2). An L3 trial is four sessions and one slip in any of them makes it INVALID_TRACE, which the registered policy makes final. The owner agreed to run no more L3 trials as designed and left L3 out of the trial set that comes next; the L3 rules are not changed, since changing them would be a new route id and a departure from the first round"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "arm": "L3",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#1994",
+   "why": "the pilot's four L3 trials, one per model, all failed to end VALID (lines stamped 2026-12-08 UTC, the evening of 2026-12-07 where they were run), by three mechanisms: the shared limit of 24 evidence calls spent and one specialist's single report rejected (claude-sonnet-4-5, claude-sonnet-5-5), a refusal (claude-opus-5-5), and one specialist's single call to a tool that does not exist (claude-fable-5-2). An L3 trial is four sessions and one slip in any of them makes it INVALID_TRACE, which the registered policy makes final. The owner agreed to run no more L3 trials as designed and left L3 out of the trial set that comes next; the L3 rules are not changed, since changing them would be a new route id and a departure from the first round"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "arm": "L0",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#2019",
+   "why": "left out of the round of 45 trials by the owner's decision: in the pilot this model refused 10 of its 16 trials. Its pilot lines stay on the pilot's register. Lifting this hold would change the declared round"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "arm": "L2",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#2019",
+   "why": "left out of the round of 45 trials by the owner's decision: in the pilot this model refused 10 of its 16 trials. Its pilot lines stay on the pilot's register. Lifting this hold would change the declared round"
+  }
+ ],
+ "lifted": [
+  {
+   "model": "claude-sonnet-4-5",
+   "arm": "L3",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "issue": "#1994",
+   "why": "all three L3 trials of this model on the route ended INVALID_TRACE. In two of them a specialist's reply was cut at 1,024 output tokens (#1963); in the later of the two the cut left a request without a record, which the route's rule refuses",
+   "lifted_by": "owner",
+   "lifted_on": "2026-12-07",
+   "lifted_why": "the gateway's operators named a request header that switches off a compressor in front of the model (#1963). With that header declared on the route, one L3 trial of this model came out VALID with no reply cut, on the case that had been invalid twice. The hold was never merged, so no batch ran under it"
+  }
+ ]
+}

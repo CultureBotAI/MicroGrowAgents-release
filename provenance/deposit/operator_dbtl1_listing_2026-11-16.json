@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-11-16",
+  "what": "Read-only listing of the operator's shared folder named dbtl1, taken to check that it holds the paper's Round-2 data. Names, sizes and modified times only. No file was downloaded, so no hash was computed. No folder or file identifier and no account name is recorded.",
+  "method": "Folder listing through the owner's own read access, on 2026-11-16, twice with the same result.",
+  "folder": "dbtl1",
+  "top_level_entries_seen": [
+    {"name": "analysis", "kind": "folder"},
+    {"name": "biologOdin", "kind": "folder"},
+    {"name": "deep_well_plate", "kind": "folder"},
+    {"name": "design_concentrations.csv", "kind": "file", "size_bytes": 25245, "modified": "2026-04-24T17:38:45Z"},
+    {"name": "well_assignment.xlsx", "kind": "file", "size_bytes": 16746, "modified": "2026-05-04T23:27:36Z"}
+  ],
+  "top_level_listing_complete": false,
+  "raw_reads_folder": "dbtl1/biologOdin/SN1_RawReads",
+  "raw_reads": [
+    {"name": "SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv", "size_bytes": 635813, "modified": "2026-05-05T05:11:40Z"},
+    {"name": "SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv", "size_bytes": 635238, "modified": "2026-05-05T21:13:14Z"},
+    {"name": "SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv", "size_bytes": 636084, "modified": "2026-05-06T02:35:02Z"},
+    {"name": "SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv", "size_bytes": 635649, "modified": "2026-05-06T02:35:02Z"}
+  ],
+  "compared_with": {
+    "record": "round2_primary_data_manifest.json",
+    "directory": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/",
+    "result": "The four raw-read names and sizes, and the name and size of well_assignment.xlsx, equal the manifest's entries for that directory.",
+    "not_compared": [
+      "SHA-256 of any operator-folder file",
+      "the delivered folder plate_designs_v10_maxprooptblock_long__round2_results_asezuran/"
+    ]
+  },
+  "conclusion": "The operator's folder dbtl1 holds the Round-2 growth reads by name and size. Byte identity is inferred, not shown."
+}

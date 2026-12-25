@@ -1,0 +1,1615 @@
+{
+  "record": "account_index_check",
+  "schema_version": 1,
+  "issue": "#2338",
+  "made_by": "scripts/adhoc/check_account_index_paths_20261224.py",
+  "checked_on": "2026-12-24",
+  "decision": "The owner decided on 2026-12-23 (recorded on #2338) that a tracked record says where each path indexed by the execution accounts is: in the code release, in the deposit, or in neither, and which files in neither were found with the indexed hash. The record is of a mechanical check and says checked.",
+  "status": "Checked on 2026-12-24 for the deposit candidate of that date. Nothing has been uploaded. A later candidate or release commit needs the check again.",
+  "what_was_checked": "For each indexed path, three things were checked, in this order. Whether the public tree named under code_release holds a file with the indexed SHA-256, at the indexed path or at another one. Whether the deposit candidate holds it inside the archive named under deposit, as a file with the indexed SHA-256 or as a copy with a user name masked. And, for a path in neither release and for the original of a masked copy, whether the development machine had a file with the indexed SHA-256 at the indexed path. The check compares hashes and nothing else.",
+  "what_was_not_checked": [
+    "What the files hold. Nobody opened or read a file for this record.",
+    "The other files of a folder. A folder was checked by its MANIFEST.json, and by its summary.json where the account gives that hash; the record of the archive in the deposit gives every file of the folders that are in it.",
+    "Strings in the accounts that name a file with no hash beside them, such as a configuration, a session folder or a run log.",
+    "Whether a file in neither release stays on the development machine. Such a file can be checked against the account only by someone who has it."
+  ],
+  "how_to_read": "Each account lists its indexed paths once, with the hashes the account gives (indexed) and every place in the account that names the path (indexed_at). found is code_release, deposit, deposit_masked_copy or neither. A path in the code release has released_at, which differs from the path when the release holds the same bytes under another name. A path in the deposit has archive, and a masked copy also has copy, its name inside the archive. on_the_development_machine is given for a path in neither release and for the original of a masked copy, with found_in, one of the places listed under development_machine. released_with_other_bytes marks a path at which the code release holds a file with a hash other than the indexed one.",
+  "code_release": {
+    "built_by": "scripts/adhoc/build_public_clean_tree_20261116.py",
+    "tree_built_from_commit": "606501a2f0c42be57cd0eca92cf8521bee261657",
+    "tree_sha256": "c321d71e79a3f28134e56d29b7c6a2a6caa50c0070d0b4da4c02c66f25eefccd",
+    "files": 4076
+  },
+  "deposit": {
+    "candidate_id": "mga-deposit-2026-12-24",
+    "archive": {
+      "repository_path": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+      "sha256": "6008591d323cc9b484a0f99d5f9ecaf7a70482c484241feb6f50b1466398f7f8",
+      "size_bytes": 4097919
+    },
+    "archive_record": "provenance/deposit/evaluation_reports_archive_2026-12-24.json"
+  },
+  "development_machine": {
+    "searched": [
+      "the development checkout",
+      "the worktree in which the Claude cohorts ran"
+    ],
+    "note": "The places are named, not located: their paths hold a user name."
+  },
+  "accounts": [
+    {
+      "path": "provenance/agentic_program_execution_account.json",
+      "totals": {
+        "indexed_paths": 88,
+        "code_release": 2,
+        "deposit": 0,
+        "deposit_masked_copy": 0,
+        "neither": 86,
+        "neither_found_with_the_indexed_hash": 86,
+        "neither_found_with_another_hash": 0,
+        "neither_not_found": 0
+      },
+      "paths": [
+        {
+          "path": "outputs/731-controls-replay-final-20260914T222337Z.json",
+          "indexed": {
+            "sha256": "e008a4e7e08d6b52ab61375c5d21500cc2d88a9f400f88847df53a7e18a176c3"
+          },
+          "indexed_at": [
+            "deterministic_control_replay"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-execution-account-v228-20260914T221615Z.json",
+          "indexed": {
+            "sha256": "de7974f159ef5125d2124df3d94a31aa2ea83bf65fa24662f946684d7b125033"
+          },
+          "indexed_at": [
+            "audit_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-execution-preserved-v228-20260914T221737Z.json",
+          "indexed": {
+            "sha256": "0782c415ba9834a2eb3115576ba83ebdedf3dd24ade84ff3a5ca9e93fa188b55"
+          },
+          "indexed_at": [
+            "preservation_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T130015Z.json",
+          "indexed": {
+            "sha256": "66b6e1ca3fe584274168e08934f2bc46b8be66377241b5e5f8293bde949a78ed"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[0]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T130344Z.json",
+          "indexed": {
+            "sha256": "f0ee322c3a82362745a073c317df3be3ee3382dba074345d5abe6dc5e36cb501"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[1]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T130612Z.json",
+          "indexed": {
+            "sha256": "626159c30c487bc4c95afb95d27b34558546126454ddc164e3eb141c36166d50"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[2]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T130754Z.json",
+          "indexed": {
+            "sha256": "04bd6e69695f06c6e52aa48752db573a92e0fc6516d0107e9c0b882dfb196835"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[3]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T132152Z.json",
+          "indexed": {
+            "sha256": "a2c4e986035a36854d4deef6d294276d0b06bf75b8c0dd0bd93e0b1761e47640"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[4]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T132232Z.json",
+          "indexed": {
+            "sha256": "edc1765e165e94b15900b5c5847f2cddf5726f01df10faa50d8d4fd2621d3aa7"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[5]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T133027Z.json",
+          "indexed": {
+            "sha256": "2de075067f5df7c4afd2cea2fd1ed588609d429ecae26a276034e87afd161da3"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[6]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T134603Z.json",
+          "indexed": {
+            "sha256": "d8c4891710825ec1e917b6a86e31e15432e59d8a38eb44f1b3fcd4ac28f3be7f"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[7]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T134639Z.json",
+          "indexed": {
+            "sha256": "56b749d00e395d401448623c54c70ca4a29a8aa01fb86644e5c97133ae4c4c60"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[8]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T134656Z.json",
+          "indexed": {
+            "sha256": "9a9f639e2446d576a219094d1aac582912a0e0a5edf8cf39aa54cbde1337649e"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[9]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T141207Z.json",
+          "indexed": {
+            "sha256": "da79dd7b7435c1a1bce5fe04ea4bff0b7288a58db275e581842cbbbdb2b63801"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[10]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T141455Z.json",
+          "indexed": {
+            "sha256": "8bb7c0fa344c184c7f9b2767fa8673a68eca176e62186d861a7c01b5426dc0db"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[11]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T141759Z.json",
+          "indexed": {
+            "sha256": "86ac4843b04a5eab3a2ec1d3c848fe7c3613b508f63260dc41300bfbb74a21ba"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[12]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T141916Z.json",
+          "indexed": {
+            "sha256": "59c38513d39f13540b2f02f47d74d5b78078520368845e53b826ddf7e6050c42"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[13]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T150611Z.json",
+          "indexed": {
+            "sha256": "f37f9daa755b0b5919d12746d97fbebedea148f5c0274240b1b4eb547de6f47a"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[14]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T152227Z.json",
+          "indexed": {
+            "sha256": "3faac672c8c3bc00c5fd5f947cb82e431292de522bf9a02c7aba1eca42e0fb7c"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[15]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T153727Z.json",
+          "indexed": {
+            "sha256": "a100668e73320021a96015a9eba45829c9302fc83385b117f13b92be9e26851e"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[16]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T154713Z.json",
+          "indexed": {
+            "sha256": "b2645bffcc3d3859e9b8d72e6093cc2aba2efb4ad66fd9e971d54421d368ddc7"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[17]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T155111Z.json",
+          "indexed": {
+            "sha256": "fe5e0bbef694d3c7c9ddd47b89f585b84d3e5c7a7141ea25b96927d66f756b03"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[18]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T160400Z.json",
+          "indexed": {
+            "sha256": "6178c3f4e99ac39ee8029bfc87b0752b78ec1cecfb863b25309474a4df8c3cc8"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[19]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T161529Z.json",
+          "indexed": {
+            "sha256": "10dc79cb0b0dfa39d5fe14936bbed2a882be7236a2dc02b446f8f9acc1acd07b"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[20]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T162935Z.json",
+          "indexed": {
+            "sha256": "47b3a31c75c38b79851dccf216b18ebd1809fd5a8442b9234d4be7a342741d89"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[21]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T164128Z.json",
+          "indexed": {
+            "sha256": "b48167beb70d170356a7791d7af9b448b67372cc5ba2b9de7fc9a12ada1fa3f5"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[22]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T164217Z.json",
+          "indexed": {
+            "sha256": "cc2063c93eecad790c272a40dd9b76ca26aa8f855340bf1046f490635a704202"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[23]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T164833Z.json",
+          "indexed": {
+            "sha256": "27176b9fdb35d7842434fdb959c7749bbd25b0bb2c130c47720e7d905e4945da"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[24]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T165601Z.json",
+          "indexed": {
+            "sha256": "aa613ee489a437d77192504319b2ce8331fc1ea6c5681034f2daf4046fb669da"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[25]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T170018Z.json",
+          "indexed": {
+            "sha256": "1bd4af58ad20f96b8aee8a3d3ea0af609a448bb2faa2d18868ed72c688d050b3"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[26]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T170718Z.json",
+          "indexed": {
+            "sha256": "a23387ff3de1d9e4c07d89f70f979fa44b280544b02c4452650bbfc5d6091946"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[27]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T170917Z.json",
+          "indexed": {
+            "sha256": "22812ad96b166bc4d9f3572954a6f7122764621b338abc847245c51fae54c445"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[28]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T172603Z.json",
+          "indexed": {
+            "sha256": "f608d1ba6d45dbd1496cdf920775a42447c2e86daeb0113894061645b8cd9c94"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[29]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T172952Z.json",
+          "indexed": {
+            "sha256": "65e53f602a198bdbfff5558ae58836b77b870ac82218d38d975b95568f4e93a5"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[30]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173007Z.json",
+          "indexed": {
+            "sha256": "ef63c9d3f383c20891fa44271223f38c312e48f921d347780dccf04da405d1b0"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[31]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173019Z.json",
+          "indexed": {
+            "sha256": "b2e217f5b3c984c59f199b17ccfae195049698977806abef03e4958dbde60eee"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[32]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173059Z.json",
+          "indexed": {
+            "sha256": "7e2532aac5590100109d396ce613e20f6ffaca7bc562b797c8ed19c522f9e2ae"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[33]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173129Z.json",
+          "indexed": {
+            "sha256": "4b6718b171f4dd046a63383c48cc1daeea95da6649aea86de7de2272a62c57bf"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[34]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173349Z.json",
+          "indexed": {
+            "sha256": "174afd0ccfeb611c4b65cfa964f90ab8c0a57480e1821f07b1d86268fbb96b9c"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[35]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T173955Z.json",
+          "indexed": {
+            "sha256": "7ec654029c47449a56a05a3ed9c930ef93c7ca418f7504f350fa706afcfd5321"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[36]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T174007Z.json",
+          "indexed": {
+            "sha256": "8bd82d72367dea300a8a0903ced69d5eb872d4b524eada220aa7db9e26924ce9"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[37]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T174902Z.json",
+          "indexed": {
+            "sha256": "24bb48ef1bcbce915e082dbf9306759782373b47efb2887aae49cc62d454a7cc"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[38]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T175315Z.json",
+          "indexed": {
+            "sha256": "bddf0a7b7d13ab8d4da68288d1a56f90d7f835d65c55a96c04853477ee523c32"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[39]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T180438Z.json",
+          "indexed": {
+            "sha256": "eaf89b62a5d32c72269a6f9367c8fef29cbee8416d294d42108e3655be9200cf"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[40]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T180622Z.json",
+          "indexed": {
+            "sha256": "4deca8d0bcd1ee609bf675e60ae2d743a47fc144e759fd6a00bc8420b2195abd"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[41]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T180854Z.json",
+          "indexed": {
+            "sha256": "30782466cfbb28012bd48c9cc18160c49afed97debf0f47b32f3e3f821653fb7"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[42]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T181710Z.json",
+          "indexed": {
+            "sha256": "13f116cfe98aadee8d5864449777088f27f7ef23fda93a75d2273469707d6258"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[43]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T182037Z.json",
+          "indexed": {
+            "sha256": "f5882fb77496be2b397be05e56b6aa2b443663c8bbeb26e0f0a62c440d82fd5f"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[44]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T185503Z.json",
+          "indexed": {
+            "sha256": "0b97ca3e323f01e81285e40357dc8faa7ff6900e91b0e1884baf40748ef17951"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[45]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T185514Z.json",
+          "indexed": {
+            "sha256": "e3d8008eb45f39e4ca49d9634c59c509f73e19c956461bf516104268c36b55c1"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[46]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T185525Z.json",
+          "indexed": {
+            "sha256": "4dc31d9c1dbdccee008a29e0e20402dfaf9e536c0f01f7c03eeb569bce58942e"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[47]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T185543Z.json",
+          "indexed": {
+            "sha256": "ec86e38b67a10c029be261c9ff509070b84f9ca96e363c270ec402522f608645"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[48]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T185950Z.json",
+          "indexed": {
+            "sha256": "e1911f90e103bfda324ad87c07a514e79301b510c8f24c900efc95747788d8a1"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[49]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T190738Z.json",
+          "indexed": {
+            "sha256": "3bb71f3ee51e5d54e3b7635a612078459bd8adb012ee4dcb57f468cc7baed0a7"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[50]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T190803Z.json",
+          "indexed": {
+            "sha256": "25e523225500fdb23490f166a1f8b245150132d34eeaf6684683d2ceeee8161d"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[51]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T192249Z.json",
+          "indexed": {
+            "sha256": "8a82bf494c58d60f0c4ba1c83cb2aa50d6e0edfffbf4866e98569265681dc648"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[52]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T192443Z.json",
+          "indexed": {
+            "sha256": "11227decbea1c4ea4d792a08ef94dc45778fd49f4f4d57acb86efe9eab8b2399"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[53]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T192710Z.json",
+          "indexed": {
+            "sha256": "128d9a8e1219d3120786894f9237427758c3fd948e5cafe467e0eae350a111ea"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[54]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T192728Z.json",
+          "indexed": {
+            "sha256": "1c7c5d97b593757fd3c0e98a718ae91f706edbb9e2df459dc589c8ea4f4a9bd5"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[55]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T192828Z.json",
+          "indexed": {
+            "sha256": "a05895297cf31b9567582ea45313361354ebf0ecac940fa0817c922ad74e093a"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[56]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T195703Z.json",
+          "indexed": {
+            "sha256": "1d14bfcfef3c3aeeede2261b16fa8278e813726b80f53b2f45c30e373870f833"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[57]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T205735Z.json",
+          "indexed": {
+            "sha256": "bef9b58c07cd165956ab780ee957070a202a548a76bef3be76462962f9823bed"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[58]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T210035Z.json",
+          "indexed": {
+            "sha256": "f6775fa1c9a95ae9779cccc6906fcebf7cab64c7db1d056ac4251631f226a55f"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[59]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T210447Z.json",
+          "indexed": {
+            "sha256": "8215505bbc7091d9f814ddfe312231fc755a3b4c63f550ced27d5d07c23502f5"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[60]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T210602Z.json",
+          "indexed": {
+            "sha256": "3658186e444a33fb71e5b947307e7d3792917d7ed817fe7896715370be4f604c"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[61]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T211746Z.json",
+          "indexed": {
+            "sha256": "2c3d4855d97d65e9bb10d6240e6d3f158fef2b2c938dbcc2605dc52b38b29dc1"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[62]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T211802Z.json",
+          "indexed": {
+            "sha256": "e7ca184df0a2b4700290baa7751029e44d06076c72a894c83ae190ba73f90e1f"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[63]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T211857Z.json",
+          "indexed": {
+            "sha256": "ccc97e960eea589b53c18ac5155faa332dd724ce6b15604d3ca698ed6878cdb8"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[64]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T212130Z.json",
+          "indexed": {
+            "sha256": "f318c48d9c094eebdfef2a4a85d00bdf2045786993364ec8b04946d4a3aa6cab"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[65]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213224Z.json",
+          "indexed": {
+            "sha256": "3f631d1751834eab0b05cc5ae0da9856a41c422aeb4c1ec848de8ca1e6a231ca"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[66]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213238Z.json",
+          "indexed": {
+            "sha256": "b24da6eaa57770cb9055a3fb8d959db0112b66f279cdbe209a18b228e3740d07"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[67]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213455Z.json",
+          "indexed": {
+            "sha256": "3316d9db27ca85984e6070ac00e33e0b3f9413966d95b5ba267c666f85d35234"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[68]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213512Z.json",
+          "indexed": {
+            "sha256": "9d64c3f8254e6fc09de7f2f93ffab9bcfc08fb921f641aa700550a1ae270f752"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[69]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213822Z.json",
+          "indexed": {
+            "sha256": "dd061607a90b8d3ea1536cf66d5c0f9052ed4ffa42c6b8b7987042cb34d7a8cd"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[70]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T213922Z.json",
+          "indexed": {
+            "sha256": "f6dd0c56f210f8ee4499a999f3c5e3f9420779188996d13658c47ddf05af94d5"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[71]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T214356Z.json",
+          "indexed": {
+            "sha256": "b15cb9f96011d348e1d17cd129e57371357416b979054ba394e124f0bc4931cf"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[72]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T214408Z.json",
+          "indexed": {
+            "sha256": "c6280e8737ec54dd49092aaf26923cb1115e3478903a1d284dfff95cb8bf5959"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[73]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/incremental-20260914T215246Z.json",
+          "indexed": {
+            "sha256": "f2d6a5d5163180cd3c2fc582d057cb47872b5de44f7b072d91e14e8fd6b135ea"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[74]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/initial-configurations-20260914T114620Z.json",
+          "indexed": {
+            "sha256": "0b7580bb3be61c4073ceeebb90f4fae62250b6736fe01a31139f18e94fcda7be"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[75]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-fault-interpretation-review/later-repetitions-through-prefix64-20260914T114823Z.json",
+          "indexed": {
+            "sha256": "c2e8318c6d992d8fcc8e9d200c84b39c9657a6c2bd8fcc58a5b710dba6f6157c"
+          },
+          "indexed_at": [
+            "manual_fault_review.receipts[76]"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-historical-concordance-final-20260914T222218Z.json",
+          "indexed": {
+            "sha256": "baee647f5069e6968c71c4eb3331e39241875c3212ee12ea9d600d2abb27202e"
+          },
+          "indexed_at": [
+            "attached_historical_audit"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/731-strict-final-check-20260914T221549Z.json",
+          "indexed": {
+            "sha256": "cce7baa8e72dfe2fa3db72d50ba6a9a9015e74d47e6cce5ea59af042b690b4c4"
+          },
+          "indexed_at": [
+            "strict_acceptance_check"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z",
+          "indexed": {
+            "manifest_sha256": "a8b4565cad8784e1077c1c602550053052ff53838e793f0b7feed7656b7d5250",
+            "summary_sha256": "0c7644216773c621621cd219b695e127c652f42fca9bb5626d65ea70bb1bb904"
+          },
+          "indexed_at": [
+            "reports.report"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-fault-supplement",
+          "indexed": {
+            "manifest_sha256": "eeeac944ac5fdacca1c85066efb0ae8fdd38fbcb59ce5390518e979f8550846e",
+            "summary_sha256": "039ec152ecc0b288510c231b41c113a9fee0a447f98f3cfbbbba836a7e0e7555"
+          },
+          "indexed_at": [
+            "reports.fault_diagnostic"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-historical-supplement",
+          "indexed": {
+            "manifest_sha256": "c51e690c7a4db3d06a6658c5a3c9a8a8d2f7046e624431791a915e30cb505e12",
+            "summary_sha256": "5c8442cedb2b57c84e72868bfe16cb091a4151dcad3d9968df95fd8728604310"
+          },
+          "indexed_at": [
+            "reports.historical_diagnostic"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/agentic_program_codex_v2_2_1/reports/completed-execution-v2-2-8-20260914T221327Z-unit-supplement",
+          "indexed": {
+            "manifest_sha256": "237748c082e7fcaa5894c3ef920e2570b8efcefb3c5b9d7e799f8e9a989e78ef",
+            "summary_sha256": "7eab53dbbcc520216150d2d6e4417c0c6b1c9c0b746ea8bc3c18e4925bfba894"
+          },
+          "indexed_at": [
+            "reports.unit_diagnostic"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/agentic_program_codex_v2_2_1/run_register.jsonl",
+          "indexed": {
+            "sha256": "55159bfdc30f885557d57dba769dce020ff4c3e2dd2d9734f8ecd57a81deb8ba"
+          },
+          "indexed_at": [
+            "run_register"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_v2_2_1_run_register.jsonl"
+        },
+        {
+          "path": "provenance/agentic_program_runs.json",
+          "indexed": {
+            "sha256": "ef43c5e33cfaacd2957d455b3708e08b246897553c0bcf9367c3808ae748c2aa"
+          },
+          "indexed_at": [
+            "registration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_runs.json"
+        }
+      ]
+    },
+    {
+      "path": "provenance/agentic_program_units_v1_1_execution_account.json",
+      "totals": {
+        "indexed_paths": 11,
+        "code_release": 5,
+        "deposit": 5,
+        "deposit_masked_copy": 1,
+        "neither": 0,
+        "neither_found_with_the_indexed_hash": 0,
+        "neither_found_with_another_hash": 0,
+        "neither_not_found": 0
+      },
+      "paths": [
+        {
+          "path": "outputs/913-completed-ladder-audit-20260915T054308Z.json",
+          "indexed": {
+            "sha256": "ad94223f3a91b5a83afb5bd1667f3a2e68f54485581786507d7c6391e0d3521a"
+          },
+          "indexed_at": [
+            "audit_receipt"
+          ],
+          "found": "deposit",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip"
+        },
+        {
+          "path": "outputs/913-completed-ladder-preservation-20260915T0546Z.json",
+          "indexed": {
+            "sha256": "2b9f4ad020d62b7ac9f0cde7bfbcb5d6c89cd46d710639a42b25b281e6a19997"
+          },
+          "indexed_at": [
+            "preservation_receipt"
+          ],
+          "found": "deposit_masked_copy",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+          "copy": "outputs/913-completed-ladder-preservation-20260915T0546Z.masked.json",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the development checkout"
+        },
+        {
+          "path": "outputs/913-ladder-descriptives-20260915T0546Z",
+          "indexed": {
+            "manifest_sha256": "51c9e0b48e67a7af8c352e7d245998faa693923a17576527da3258100e9cfb0f"
+          },
+          "indexed_at": [
+            "reports.descriptives"
+          ],
+          "found": "deposit",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip"
+        },
+        {
+          "path": "outputs/913-ladder-plots-20260915T0546Z",
+          "indexed": {
+            "manifest_sha256": "cb56f0ad8f50f35a926639f872224bf94cc1f01cb170662a9f823d8a61a18eba"
+          },
+          "indexed_at": [
+            "reports.visualizations"
+          ],
+          "found": "deposit",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip"
+        },
+        {
+          "path": "outputs/913-unit-compatibility-20260915T054308Z",
+          "indexed": {
+            "manifest_sha256": "1d435e6781e3da70ec42539d056c16ebdbeab65fe106bce229531945f525b1e9"
+          },
+          "indexed_at": [
+            "reports.unit_diagnostic"
+          ],
+          "found": "deposit",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip"
+        },
+        {
+          "path": "outputs/agentic_program_codex_units_896_v1/run_register.jsonl",
+          "indexed": {
+            "sha256": "aac59dd9983bf462625f7985b3f7b4f953d697c13c9b5ce7cdcbac4720136f88"
+          },
+          "indexed_at": [
+            "stopped_source_account.ledger"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_units_896_v1_run_register.jsonl"
+        },
+        {
+          "path": "outputs/agentic_program_codex_units_896_v1_1/reports/completed-execution-20260915T054308Z",
+          "indexed": {
+            "manifest_sha256": "50611b6344e5fea023442d95306805732ab77d1b3c61c6ec7952f392107f158b"
+          },
+          "indexed_at": [
+            "reports.report"
+          ],
+          "found": "deposit",
+          "archive": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip"
+        },
+        {
+          "path": "outputs/agentic_program_codex_units_896_v1_1/run_register.jsonl",
+          "indexed": {
+            "sha256": "38c5ca21de027bcebcc31dfd9c5615e8a007c16f925ad8716ab27115d95becb4"
+          },
+          "indexed_at": [
+            "run_register"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_units_v1_1_run_register.jsonl"
+        },
+        {
+          "path": "provenance/agentic_program_execution_account.json",
+          "indexed": {
+            "sha256": "484a04a12d323ac8a9d8e1f82a98a8ac0116d3055c2145fd9231e99d0d969f75"
+          },
+          "indexed_at": [
+            "prior_account"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_execution_account.json"
+        },
+        {
+          "path": "provenance/agentic_program_units_896_v1_stopped_account.json",
+          "indexed": {
+            "sha256": "bc2b7a0eb91ec8e82a9673f6106915490423a1c5051e4e439a59790e4f105721"
+          },
+          "indexed_at": [
+            "stopped_source_account"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_units_896_v1_stopped_account.json"
+        },
+        {
+          "path": "provenance/agentic_program_units_v1_1_runs.json",
+          "indexed": {
+            "sha256": "53abad539995361f463af6c89e17f24fdea7ff085dbe2b956704a7dca3f11453"
+          },
+          "indexed_at": [
+            "registration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_units_v1_1_runs.json"
+        }
+      ]
+    },
+    {
+      "path": "provenance/agentic_program_claude_v1_execution_account.json",
+      "totals": {
+        "indexed_paths": 29,
+        "code_release": 18,
+        "deposit": 0,
+        "deposit_masked_copy": 0,
+        "neither": 11,
+        "neither_found_with_the_indexed_hash": 11,
+        "neither_found_with_another_hash": 0,
+        "neither_not_found": 0
+      },
+      "paths": [
+        {
+          "path": "data/provenance/agentic_program_claude_faults_fable_v1_manifest.yaml",
+          "indexed": {
+            "sha256": "2bfb20be2f9159360a503fd7fa512cd1f4e3fceacbc2adca48a175297a6aa6a0"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.program_manifest"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "data/provenance/agentic_program_claude_faults_opus_v1_manifest.yaml",
+          "indexed": {
+            "sha256": "08165ec6bd26a4200d22ecdc73e037fd5f26e029efdfa92ff7dd8360e0fffccc"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.program_manifest"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "data/provenance/agentic_program_claude_units_v1_manifest.yaml",
+          "indexed": {
+            "sha256": "9ff2d936cf1d09f820022a612c0183766aa367cb378b111ec1da4abfaac0d319"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.program_manifest"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_fable_v1/activation/block-4.json",
+          "indexed": {
+            "sha256": "9f3dd8505db8ab5a583d70e5fda2c90f59e08fd6093a546dac37f1ca7d5139d0"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.activation_receipts[0]",
+            "execution_sequence[3].activation_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+          "indexed": {
+            "manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609",
+            "summary_sha256": "2e27d67fc47a21598a096d0206ea26f70695300c1ac422a960d8796113d64ca5"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.report"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_fable_v1/run_register.jsonl",
+          "indexed": {
+            "sha256": "da9f9ec9ca1751a2682214e89cc38cdd9537c22853c068d0527eac98e6c06b0e"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.run_register"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_faults_fable_v1_run_register.jsonl"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_opus_v1/activation/block-2.json",
+          "indexed": {
+            "sha256": "00affdeb5bfeaf8246f1a862852563fa3ef5d3306111b51714a7c7179de58ca9"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.activation_receipts[0]",
+            "execution_sequence[1].activation_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_opus_v1/reports/final-20261012T2146Z",
+          "indexed": {
+            "manifest_sha256": "9d2895fa9c1012ca0fc6708e95e17bfe8d4dcceba05523f7e13b088ba4150321",
+            "summary_sha256": "b5df465daf68ba2d8b45f7a26c4dd736f744fcf7b2062cb6f4d4cfa88113bd12"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.report"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_faults_opus_v1/run_register.jsonl",
+          "indexed": {
+            "sha256": "d5cd8f65564e6cf124f9fbdf8a29a3fe37b67fa349156c7a352739c4d9265d7a"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.run_register"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_faults_opus_v1_run_register.jsonl"
+        },
+        {
+          "path": "outputs/agentic_program_claude_units_v1/activation/block-1.json",
+          "indexed": {
+            "sha256": "499ad3f2f18e49dfb4e045855e225fbb0a6c09266515b6f2ca08f9965f52024e"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.activation_receipts[0]",
+            "execution_sequence[0].activation_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_units_v1/activation/block-3.json",
+          "indexed": {
+            "sha256": "41820cb4c88a9e18440c9ff26f7b8f25718330d7defacb71531c68948e2c026f"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.activation_receipts[1]",
+            "execution_sequence[2].activation_receipt"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_units_v1/reports/final-20261012T2146Z",
+          "indexed": {
+            "manifest_sha256": "3419192983458efebdd80429f795d42f25d843ae9f7d7ec6b03e58d1e79526a7",
+            "summary_sha256": "7c75f74f9344bf2024b6a7de3a2514aeb8bf6b1c779364883a7e140fd3eaa97e"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.report"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "outputs/agentic_program_claude_units_v1/run_register.jsonl",
+          "indexed": {
+            "sha256": "6b478aa9c5eb9f39f7c68a72eac44fd4ee707c182a6c9971f5ff89440b3d5514"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.run_register"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_units_v1_run_register.jsonl"
+        },
+        {
+          "path": "outputs/claude_cohorts_operator_logs/run-logs/block2-continue.jsonl",
+          "indexed": {
+            "sha256": "c6e9470d914404c76ffe30de83bae904eb0b3008c616ffeeb97517828ccd6208"
+          },
+          "indexed_at": [
+            "stop_inspections.continuation_log"
+          ],
+          "found": "neither",
+          "on_the_development_machine": "found with the indexed hash",
+          "found_in": "the worktree in which the Claude cohorts ran"
+        },
+        {
+          "path": "provenance/agentic_program_claude_faults_fable_v1_runs.json",
+          "indexed": {
+            "sha256": "717dc7b99bfbd9182628939a8ff1f0e7b98946f19dd5873618d3e35b26988d77"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.registration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_faults_fable_v1_runs.json"
+        },
+        {
+          "path": "provenance/agentic_program_claude_faults_opus_v1_runs.json",
+          "indexed": {
+            "sha256": "099b6db3a525928e6fde9593c59bbe829c6b3d581eb41dc3e8f9f85e714077bd"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.registration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_faults_opus_v1_runs.json"
+        },
+        {
+          "path": "provenance/agentic_program_claude_units_v1_runs.json",
+          "indexed": {
+            "sha256": "fd2048fe12a664afdb9bbd34f45f5ae3fd6a97378ef0d4bda7fdca803dfa1caf"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.registration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_claude_units_v1_runs.json"
+        },
+        {
+          "path": "provenance/agentic_program_execution_account.json",
+          "indexed": {
+            "sha256": "484a04a12d323ac8a9d8e1f82a98a8ac0116d3055c2145fd9231e99d0d969f75"
+          },
+          "indexed_at": [
+            "codex_accounts[1]"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_execution_account.json"
+        },
+        {
+          "path": "provenance/agentic_program_units_v1_1_execution_account.json",
+          "indexed": {
+            "sha256": "cc4c5bd1629ec5cabeff1511268684923217eb981b6250123701a6e8f365d096"
+          },
+          "indexed_at": [
+            "codex_accounts[0]"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/agentic_program_units_v1_1_execution_account.json"
+        },
+        {
+          "path": "provenance/prereg/ANTHROPIC_PAYLOAD_APPROVAL_20261006.json",
+          "indexed": {
+            "sha256": "e66974d2cd23c53c532602279413e725da2bd9d8b162beecd1bbe1f2a2da5c62"
+          },
+          "indexed_at": [
+            "approvals[2]"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/ANTHROPIC_PAYLOAD_APPROVAL_20261006.json"
+        },
+        {
+          "path": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+          "indexed": {
+            "sha256": "f98c19035a5c82146980cf66460af9194730e7b2792539c1092e789fae8a7624"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.configuration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml"
+        },
+        {
+          "path": "provenance/prereg/agentic_prereg_claude_faults_opus_v1.yaml",
+          "indexed": {
+            "sha256": "d27de2bba6fdc958c11016f2181c1dfc0992a65f4089efd057294fc9820f83fc"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.configuration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/agentic_prereg_claude_faults_opus_v1.yaml"
+        },
+        {
+          "path": "provenance/prereg/agentic_prereg_claude_units_v1.yaml",
+          "indexed": {
+            "sha256": "4a056ce83bd408c8298d4e6f7b77f95ad4a88dbd94d24e3903de4b54707a81fe"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.configuration"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/agentic_prereg_claude_units_v1.yaml"
+        },
+        {
+          "path": "provenance/prereg/approval_claude_faults_v1.json",
+          "indexed": {
+            "sha256": "53dac69d56c9ced76b2ab6bb8ccd6579e77e1c4520e4e2d05d38bd4153496ddf"
+          },
+          "indexed_at": [
+            "approvals[1]"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/approval_claude_faults_v1.json"
+        },
+        {
+          "path": "provenance/prereg/approval_claude_units_v1.json",
+          "indexed": {
+            "sha256": "e448c9be76529cd498ed447ca982e16acc9aa444ac98b575dcc2ed8d0cb07360"
+          },
+          "indexed_at": [
+            "approvals[0]"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/approval_claude_units_v1.json"
+        },
+        {
+          "path": "provenance/prereg/claude_runtime_policy_v1.json",
+          "indexed": {
+            "sha256": "8f9071e84fa6724781ed92cc65b0ac75012b52eba7858ad14e8d76dd19df2707"
+          },
+          "indexed_at": [
+            "runtime_policy"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/claude_runtime_policy_v1.json"
+        },
+        {
+          "path": "provenance/prereg/protocol_manifest_claude_faults_fable_v1.json",
+          "indexed": {
+            "sha256": "7350b7db0da8ab4ad6134340494e2a61c05308d0eba7b65499334d78e6f8d242"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-fable-v1.protocol_inventory"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/protocol_manifest_claude_faults_fable_v1.json"
+        },
+        {
+          "path": "provenance/prereg/protocol_manifest_claude_faults_opus_v1.json",
+          "indexed": {
+            "sha256": "ccaf6119accc05711a73bb30ed6641bc112dd014391f8c2acb7a7eea0dfdc82d"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-faults-opus-v1.protocol_inventory"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/protocol_manifest_claude_faults_opus_v1.json"
+        },
+        {
+          "path": "provenance/prereg/protocol_manifest_claude_units_v1.json",
+          "indexed": {
+            "sha256": "c790a11d2ba79eb7abaa4e14668101179a3856931747a0a86a005f7e5f207a53"
+          },
+          "indexed_at": [
+            "cohorts.agentic-prereg-claude-units-v1.protocol_inventory"
+          ],
+          "found": "code_release",
+          "released_at": "provenance/prereg/protocol_manifest_claude_units_v1.json"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "indexed_paths": 128,
+    "code_release": 25,
+    "deposit": 5,
+    "deposit_masked_copy": 1,
+    "neither": 97,
+    "neither_found_with_the_indexed_hash": 97,
+    "neither_found_with_another_hash": 0,
+    "neither_not_found": 0
+  }
+}

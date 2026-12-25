@@ -1,0 +1,50 @@
+{
+  "attempt_statuses": {
+    "primary (claude-opus-5)": {
+      "BLOCKED_SERVICE": 1,
+      "INVALID_OUTPUT": 2,
+      "INVALID_TRACE": 8,
+      "MODEL_ERROR": 1,
+      "VALID": 71
+    },
+    "secondary (claude-fable-5-1)": {
+      "INVALID_TRACE": 9
+    }
+  },
+  "attempts": 92,
+  "attempts_by_phase": {
+    "fault": 50,
+    "historical": 16,
+    "ladder": 26
+  },
+  "attempts_by_tag": {
+    "agentic-prereg-v1.1": 22,
+    "agentic-prereg-v1.2": 56,
+    "agentic-prereg-v1.3": 14
+  },
+  "auxiliary_model_usage": "77 of the 83 claude-opus-5 attempts and 8 of the 9 claude-fable-5-1 attempts record claude-haiku-4-5-20251001 usage in model_usage; the others are the five claude-opus-5 ladder L1 attempts, the claude-fable-5-1 ladder L1 replicate-0 attempt and the zero-usage BLOCKED_SERVICE attempt. These cohorts reject any auxiliary model (auxiliary_models_allowed is empty).",
+  "blinded": false,
+  "carried_forward": 0,
+  "configuration": "provenance/prereg/agentic_prereg_v1.yaml",
+  "fault_attempts_model": "claude-opus-5 (all 50 fault attempts were registered to it; 49 record claude-opus-5 usage, and the one BLOCKED_SERVICE attempt, fault:L2:primary:pqq_catalog_absence::1, records no usage)",
+  "harness": "Claude Code CLI 2.1.269",
+  "known_before_registration": [
+    "all 9 claude-fable-5-1 attempts (four ladder replicate-0 slots and five historical slots) ended INVALID_TRACE with a missing or unpinned model identity; each records claude-opus-5 usage and six record no claude-fable-5-1 usage at all (ladder L1 and L0 replicate 0, historical r0_mp_plus_design, r1_interpretation, r2_interpretation and r1_v13_agentic); the cause was established only for the ladder L1 attempt, a bio-category refusal fallback that switched the session to claude-opus-5 (#829)",
+    "the claude-opus-5 slot fault:L2:primary:input_checksum_drift::0, not the first fault slot to run (fault:L2:primary:pqq_catalog_absence::0 ran first), ended MODEL_ERROR after refusal events and structured-output exhaustion (#831)"
+  ],
+  "models": {
+    "primary": "claude-opus-5",
+    "secondary": "claude-fable-5-1"
+  },
+  "pinned_by": "the three Claude cohorts (agentic-prereg-claude-units-v1, agentic-prereg-claude-faults-opus-v1, agentic-prereg-claude-faults-fable-v1)",
+  "pooling_permitted": false,
+  "prior_tag": "agentic-prereg-v1.3",
+  "prior_tags": [
+    "agentic-prereg-v1.1",
+    "agentic-prereg-v1.2",
+    "agentic-prereg-v1.3"
+  ],
+  "register": "outputs/agentic_program_v1/run_register.jsonl (retained locally, not tracked; the same register prior_cohort_codex_v2.json pins)",
+  "register_sha256": "f4a2b6520e7f50119de5f6905e45b587a773fb644341bc07ec6bdb7014806738",
+  "relevance": "the same provider, the same claude-fable-5-1 model id and slot keys the Claude cohorts partly share; its refusal outcomes informed the REFUSAL status and the no-fallback switches. Under the registered canary rule a refused canary with no harness violation in its trace opens its arm, so a refusal no longer empties an arm"
+}

@@ -1,0 +1,118 @@
+# Pre-specified plan: composite-variable follow-up to the exploratory ANOVA (post hoc).
+#
+# Committed BEFORE any composite model is fitted to a real response. It is a post hoc,
+# hypothesis-generating follow-up to provenance/exploratory/anova_factor_decomposition_v1.yaml
+# (PR #1217, report docs/exploratory/ANOVA_FACTOR_DECOMPOSITION_20261007.md), approved by the
+# repository owner on 2026-10-07 (issue #1227). It changes no frozen input, output, pin,
+# reported result or manuscript claim.
+schema_version: 1
+plan_id: exploratory-anova-composite-followup-v1
+status: EXPLORATORY_POST_HOC_FOLLOW_UP
+authored: '2026-10-07'
+requested_by: repository owner (decision 4 on the exploratory ANOVA, issue 1227)
+parent_plan:
+  path: provenance/exploratory/anova_factor_decomposition_v1.yaml
+  sha256: 30b4bf061811580a62502afaf28585c74f74be2480f85c0640723309e748062f
+  amendments_sha256: b2bb7a0e7cedeae168f2f6e1b4172d08cbbaaae0d4bc29eeea3624ac253c0b4e
+
+exposure:   # the composites were chosen with this knowledge
+  seen:
+    - every E1, E2 and E4 result of the parent analysis, including all coefficients and labels
+    - 'MPOB_009 (lowest E1 growth) sits at the design C:N lower bound (2.02); MPOB_004 at 2.01'
+    - the parent report's single-osmolarity-composite check (signs agree, magnitudes do not)
+    - design-only composite ranges and correlations (log C:N against log N:P about -0.6)
+  consequence: E1 results are hypothesis-generating only; E4 and E2 are the partial checks
+
+question: >-
+  Is the E1 non-additivity the footprint of a few shared composite quantities of the medium,
+  rather than of factor-specific two-factor interactions?
+
+composites:   # computed per cell from the executed factor levels in mM (as in the parent)
+  C1_osmolarity:
+    definition: S = 3*Phosphate + 3*NH4 + 3*Succinate + Methanol (the design constraint's left side)
+    terms: [S_z squared]   # S is linear in the factors, so its linear term is already in MQ
+    nested_in_M3: true
+  C2_carbon_to_nitrogen:
+    definition: CN = (Methanol + Succinate) / NH4 (the design constraint's ratio)
+    terms: [log10(CN)_z, log10(CN)_z squared]
+    nested_in_M3: false
+  C3_nitrogen_to_phosphate:
+    definition: NP = NH4 / Phosphate
+    terms: [log10(NP)_z, log10(NP)_z squared]
+    nested_in_M3: false
+  standardization: each composite term's base quantity z-scored over the 69 designed conditions
+    (ddof 1), squares formed after standardization and not re-centred
+
+endpoints:   # the parent's endpoints, inputs and hashes, unchanged
+  E1:
+    role: 'discovery (post hoc, hypothesis-generating)'
+    response: AUC_above_baseline
+  E4:
+    role: 'partial check (sibling culture, 6 h)'
+    response: OD600_net_t2
+  E2:
+    role: 'partial check (round 1, very imprecise)'
+    response: sparse_auc_above_17h
+
+models:   # cell means, plate fixed effect, as in the parent; MQ and M3 as defined there
+  MQ: baseline (additive linear + quadratic)
+  MQ_C1: MQ + C1 terms (1 df)
+  MQ_C2: MQ + C2 terms (2 df)
+  MQ_C3: MQ + C3 terms (2 df)
+  MQ_C123: MQ + all composite terms (5 df)
+  M3: reference (MQ + 15 two-factor interactions)
+
+tests:
+  composite_vs_MQ: nested F of each MQ_Cx against MQ, denominator from that MQ_Cx fit;
+    Holm over the four composite models within each endpoint
+  residual_beyond_C1: M3 against MQ_C1 (14 df; C1 is nested in M3), denominator from M3
+  captured_share: (RSS(MQ) - RSS(MQ_Cx)) / (RSS(MQ) - RSS(M3)), the share of the 15-df
+    interaction sum of squares the composite reproduces with 1, 2 or 5 df; reported as is
+    (for C2 and C3 it can exceed 1 because they are not nested in M3)
+  information_criteria: AIC and BIC of every model (Gaussian, cell means), for the non-nested
+    comparisons only; never used to label
+
+uncertainty:
+  coefficient_ci: t and HC2 intervals for composite terms
+  captured_share: point estimate only; a ratio of sums of squares from models that may all be
+    misspecified has no interval here, so it is never read on its own (decision rules below
+    combine it with a test and the out-of-sample comparison)
+
+design_only:   # run and recorded before any response is fitted (no response read)
+  - rank and residual df of every model in every round
+  - VIF of each composite term within its model; a VIF above 10 is reported as a limitation
+    of that composite's interpretability, never used to change the model
+  - share of each composite term's variance inside the 15-column interaction span (C1 is
+    inside by construction; C2 and C3 show how far they reach beyond it)
+predictive_comparison:   # the parent's grouped CV, unchanged: 10 folds x 50 repeats,
+  # plate-stratified, controls always train, seeds 20261007 + r
+  models: [MQ, MQ_C1, MQ_C2, MQ_C3, MQ_C123, M3]
+  paired: d = SE(MQ_Cx) - SE(M3) per condition averaged over repeats; condition bootstrap
+    interval (B = 9999, seed 20261007); also d against MQ
+
+sensitivity_fits:   # E1 and E4
+  - MPOB_009 excluded
+  - fit-gate wells excluded (E1)
+  - HC2 standard errors for the composite_vs_MQ tests
+
+decision_rules:   # per endpoint and composite
+  accounts_for_non_additivity_exploratory:   # all required
+    - composite_vs_MQ Holm p < 0.05
+    - captured_share >= 0.5
+    - grouped CV does not favour M3 over MQ_Cx (the paired interval for d includes or lies below 0)
+    - the composite_vs_MQ test keeps p < 0.05 with MPOB_009 excluded
+  partial: composite_vs_MQ Holm p < 0.05 but another criterion fails
+  not_supported: composite_vs_MQ Holm p >= 0.05 (not a claim that the composite has no effect)
+  checks: the E4 and E2 labels are reported beside E1's; agreement means the same label and
+    the same sign of the composite's linear term (C2, C3) or squared term (C1)
+  forbidden_language: ["no effect", "no interaction", "small, if any"]
+
+canary: >-
+  The full launcher runs once per endpoint path (E1, E2 and E4 designs) on a synthetic
+  response built from MQ plus a planted C2 effect, before any real response is fitted: the
+  planted composite must be labelled accounts_for_non_additivity_exploratory and every output
+  file must be written and non-empty.
+
+outputs:
+  directory: outputs/exploratory/anova_composite_followup_<run date>/
+  tracked_report: docs/exploratory/ANOVA_COMPOSITE_FOLLOWUP_<run date>.md

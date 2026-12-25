@@ -1,0 +1,39 @@
+gap_id: gap:provenance_doc_stale
+gap_type: CONFLICTING_RECORD
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-27'
+description: 'RESOLVED 2026-07-28 by removing the restatement rather than correcting it, and gating the
+  class - see the remediation for what was done and how it is now enforced. The account below is the problem
+  as it stood. SCOPE WIDENED 2026-07-28 by a second independent review: this is a CLASS of defect, not
+  one file. Every hand-maintained current-facing document here restates gap statuses and counts that the
+  manifests compute, and they drift. Found 2026-07-28: STATUS.md (then under docs/) still described the
+  48-well validation as an open provenance hole after that gap closed; repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md
+  still asserted - unlabelled, inside an ACTION LIST - that gap:r2_t2_paired_biology_stale was MAJOR/OPEN
+  (it is MINOR/CLOSED), that gap:r2_unverified_replay was OPEN (CLOSED, 24 of 24 VERIFIED as of 2026-07-28), and that Figure
+  7 was BLOCKING for want of raw data (supplied 2026-07-26). All four instances are corrected, but correcting
+  instances is not the fix - nothing stops the next one. AS RAISED 2026-07-27: docs/PROVENANCE_MANIFEST.md
+  carries hardcoded counts (activities, closure size, frozen entities, checksums, ''one blocking gap'',
+  and a statement that the 48-well raw data are absent) that no longer match what the verifier reports.
+  It is hand-maintained and has drifted, exactly as NEXT_TASKS.md did.'
+consequence: A reader trusting the narrative document gets stale figures and a gap status that was resolved.
+  docs/BENCH_GAPS.md cites it as a current related record.
+remediation: 'RESOLVED 2026-07-28, by removing the restatement rather than correcting it. docs/PROVENANCE_MANIFEST.md
+  no longer carries a hand-maintained table of open gaps: it points at `just gaps` and `just verify-provenance-manifest`
+  instead, and says why - restating a computed value in prose is how the document went stale in the first
+  place. The specific falsehoods are fixed too: round 1 has EIGHT boundary steps not seven (act:r1_v13_agentic
+  was omitted), the 48-well gap is no longer described as currently BLOCKING, the replay-denial sentence
+  is gone against 24 of 24 VERIFIED as of 2026-07-28 (25 of 25 VERIFIED as of 2026-07-29, after act:r2_metric_sensitivity
+  was registered as replayable for issue #91), and the ''two acknowledged UNFROZEN_BOUNDARY_OUTPUT errors''
+  paragraph
+  now reports the computed zero. THE CLASS IS GATED, not only the instances. check_narrative_doc() in
+  scripts/verify_provenance_manifest.py checks the document against facts computed from both manifests
+  - replay denials, N-of-M replay counts, and gap severities asserted in table rows - and `just verify-provenance-manifest`
+  now FAILS on a contradiction. Verified by injecting one and confirming exit 1, then removing it and
+  confirming pass. It deliberately skips lines that narrate superseded history (markers like ''used to'',
+  ''superseded'', ''previously''), because this document now explains its own past errors and a naive
+  scan would flag that explanation as the error it describes. One thing the gate improved beyond its remit:
+  the ''Resolved'' table''s severity column was historical but only legibly so from a distant header,
+  and the checker could not tell. Those rows now read ''was BLOCKING'' on the line itself - explicit to
+  a reader and to a machine at the same time. TO EXTEND: add the document to _NARRATIVE_DOCS and, if it
+  asserts a new kind of computed value, add that pattern family. Do not widen it to diff prose in general.'

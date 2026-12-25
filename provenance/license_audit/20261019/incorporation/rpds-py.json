@@ -1,0 +1,4279 @@
+{
+  "audit_status": "source-and-recipe-recovered-with-explicit-historical-build-gaps",
+  "canary": "rpds offline graph completed first, hashes unchanged and no cargo-target build directory; Pydantic followed the same metadata-only path. Runtime notice retrieval was canaried on Pydantic before rpds.",
+  "compiler_and_runtime": {
+    "additional_components": [
+      {
+        "archive_sha256": "9acbfca36652500c911ddb767ed433e3ed99b032b5d935be73c6923662db1d43",
+        "archive_url": "https://static.crates.io/crates/addr2line/addr2line-0.25.0.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+            "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+            "observed_references": [
+              {
+                "offset": 569268,
+                "text": "addr2line-0.25.0/src/line.rs"
+              },
+              {
+                "offset": 569308,
+                "text": "addr2line-0.25.0/src/unit.rs"
+              },
+              {
+                "offset": 569348,
+                "text": "addr2line-0.25.0/src/function.rs"
+              }
+            ],
+            "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+          },
+          {
+            "native_member": "rpds/rpds.cpython-313-darwin.so",
+            "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+            "observed_references": [
+              {
+                "offset": 573692,
+                "text": "addr2line-0.25.0/src/line.rs"
+              },
+              {
+                "offset": 573732,
+                "text": "addr2line-0.25.0/src/unit.rs"
+              },
+              {
+                "offset": 573772,
+                "text": "addr2line-0.25.0/src/function.rs"
+              }
+            ],
+            "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+          }
+        ],
+        "compiler_library_lock_checksum": "9acbfca36652500c911ddb767ed433e3ed99b032b5d935be73c6923662db1d43",
+        "license_expression": "Apache-2.0 OR MIT",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "addr2line",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "915a5053f0fe3a27a6e34a6f35e789ee09ac3bf3a7c4d07a62d68acd1d821104"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "fce3df826fb5d4229b290467e48252f8da5124213d5b8a5b1e7f0e953b01eef9"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "e99d88d232bf57d70f0fb87f6b496d44b6653f99f8a63d250a54c61ea4bcde40"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.25.0"
+      },
+      {
+        "archive_sha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+        "archive_url": "https://static.crates.io/crates/adler2/adler2-2.0.1.crate",
+        "binary_source_references": [],
+        "compiler_library_lock_checksum": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+        "license_expression": "0BSD OR MIT OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "adler2",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "8f30dbd092f3acc475b9d339736cd7b64c6489bc47cd234a7f2232fc52e2d490"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "077df9094ac86443a4d05305f74782bd237c1f15fa39640463e4c62e9e4a310a"
+          },
+          {
+            "member": "LICENSE-0BSD",
+            "sha256": "861399f8c21c042b110517e76dc6b63a2b334276c8cf17412fc3c8908ca8dc17"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          }
+        ],
+        "status": "correlated-compiler-library-dependency",
+        "version": "2.0.1"
+      },
+      {
+        "archive_sha256": "9555578bc9e57714c812a1f84e4fc5b4d21fcb063490c624de019f7464c91268",
+        "archive_url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.1.crate",
+        "binary_source_references": [],
+        "compiler_library_lock_checksum": "9555578bc9e57714c812a1f84e4fc5b4d21fcb063490c624de019f7464c91268",
+        "license_expression": "MIT OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "cfg-if",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "12cbe2bc73befa821815ffcd4b686f56f97e52ac919cb90ea47e70d43739c7c1"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "586990748062c9de6ff67fb64e2380e82e833ac27ce44c986216ae276e7eb1f5"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        ],
+        "status": "correlated-compiler-library-dependency",
+        "version": "1.0.1"
+      },
+      {
+        "archive_sha256": "93563d740bc9ef04104f9ed6f86f1e3275c2cdafb95664e26584b9ca807a8ffe",
+        "archive_url": "https://static.crates.io/crates/gimli/gimli-0.32.0.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+            "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+            "observed_references": [
+              {
+                "offset": 566460,
+                "text": "gimli-0.32.0/src/read/line.rs"
+              },
+              {
+                "offset": 568974,
+                "text": "gimli-0.32.0/src/read/index.rs"
+              },
+              {
+                "offset": 574748,
+                "text": "gimli-0.32.0/src/read/value.rs"
+              },
+              {
+                "offset": 574790,
+                "text": "gimli-0.32.0/src/read/abbrev.rs"
+              }
+            ],
+            "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+          },
+          {
+            "native_member": "rpds/rpds.cpython-313-darwin.so",
+            "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+            "observed_references": [
+              {
+                "offset": 572104,
+                "text": "gimli-0.32.0/src/read/line.rs"
+              },
+              {
+                "offset": 573897,
+                "text": "gimli-0.32.0/src/read/abbrev.rs"
+              }
+            ],
+            "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+          }
+        ],
+        "compiler_library_lock_checksum": "93563d740bc9ef04104f9ed6f86f1e3275c2cdafb95664e26584b9ca807a8ffe",
+        "license_expression": "MIT OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "gimli",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "097214138f308115724f5045afa0c41cda85085f83f7ebcf3b78e54887906819"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "cc391c4017aade1bfcf997b17771ace147cd63ecf544ba586c4c1d882be0e503"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.32.0"
+      },
+      {
+        "archive_sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1",
+        "archive_url": "https://static.crates.io/crates/hashbrown/hashbrown-0.15.5.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+            "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+            "observed_references": [
+              {
+                "offset": 576507,
+                "text": "hashbrown-0.15.5/src/raw/mod.rs"
+              }
+            ],
+            "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+          },
+          {
+            "native_member": "rpds/rpds.cpython-313-darwin.so",
+            "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+            "observed_references": [
+              {
+                "offset": 574074,
+                "text": "hashbrown-0.15.5/src/raw/mod.rs"
+              }
+            ],
+            "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+          }
+        ],
+        "compiler_library_lock_checksum": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1",
+        "license_expression": "MIT OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "hashbrown",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "32bc47a47ae4759fd559ca2cbb43a597f679ff4ebcfa67c850794cc4cd52aea5"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "734e730bbb3eb5446b8c8ea6f2e904faecdb9603bcbbf7e5b503e0603367ce33"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.15.5"
+      },
+      {
+        "archive_sha256": "6a82ae493e598baaea5209805c49bbf2ea7de956d50d7da0da1164f9c6d28543",
+        "archive_url": "https://static.crates.io/crates/libc/libc-0.2.175.crate",
+        "binary_source_references": [],
+        "compiler_library_lock_checksum": "6a82ae493e598baaea5209805c49bbf2ea7de956d50d7da0da1164f9c6d28543",
+        "license_expression": "MIT OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "libc",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "cbde0f2651f7eb4f99eaa0df0a19a219692222dffffa8c13e34047687555295f"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "e60611e5e74a89ee96a718a1e3f2af31d15a32feb35c5b7fa777b6d7b0024fea"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1"
+          },
+          {
+            "member": "build.rs",
+            "sha256": "decba344f2290f1c9c0e9e4587b9a45e32c41961ce174410cab3666758b177d4"
+          }
+        ],
+        "status": "correlated-compiler-library-dependency",
+        "version": "0.2.175"
+      },
+      {
+        "archive_sha256": "32a282da65faaf38286cf3be983213fcf1d2e2a58700e808f83f4ea9a4804bc0",
+        "archive_url": "https://static.crates.io/crates/memchr/memchr-2.7.5.crate",
+        "binary_source_references": [],
+        "compiler_library_lock_checksum": "32a282da65faaf38286cf3be983213fcf1d2e2a58700e808f83f4ea9a4804bc0",
+        "license_expression": "Unlicense OR MIT",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "memchr",
+        "source_records": [
+          {
+            "member": "COPYING",
+            "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+          },
+          {
+            "member": "Cargo.toml",
+            "sha256": "73fb56d3e51853020b355db722e35320467bc8aee57d457fae288e873b513411"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "04aed3e0189ea2999330840d88cb4797b497fb87f09d214daa16667e23581123"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+          }
+        ],
+        "status": "correlated-compiler-library-dependency",
+        "version": "2.7.5"
+      },
+      {
+        "archive_sha256": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
+        "archive_url": "https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.8.9.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+            "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+            "observed_references": [
+              {
+                "offset": 576601,
+                "text": "miniz_oxide-0.8.9/src/inflate/output_buffer.rs"
+              },
+              {
+                "offset": 576659,
+                "text": "miniz_oxide-0.8.9/src/inflate/core.rs"
+              }
+            ],
+            "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+          }
+        ],
+        "compiler_library_lock_checksum": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
+        "license_expression": "MIT OR Zlib OR Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "miniz_oxide",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "f0d2683434f1c0d3cd9b8080031e82aa5089c9be1779cc5101e065883258d77d"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "cd14ac8745b43145dab0cbbfa9e425f4778eb30d521a71d6c535fdcd9f00d3ca"
+          },
+          {
+            "member": "LICENSE",
+            "sha256": "4108245a1f2df9d4e94df8abed5b4ba0759bb2f9b40a6b939f1be141077ae50b"
+          },
+          {
+            "member": "LICENSE-APACHE.md",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "member": "LICENSE-MIT.md",
+            "sha256": "799e9ca9d179295ef372f25d3769cdda7d25bb2668add6a6a1e22d1e4c678b8d"
+          },
+          {
+            "member": "LICENSE-ZLIB.md",
+            "sha256": "0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.8.9"
+      },
+      {
+        "archive_sha256": "ff76201f031d8863c38aa7f905eca4f53abbfa15f609db4277d44cd8938f33fe",
+        "archive_url": "https://static.crates.io/crates/object/object-0.37.3.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-darwin.so",
+            "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+            "observed_references": [
+              {
+                "offset": 573499,
+                "text": "object-0.37.3/src/read/macho/symbol.rs"
+              },
+              {
+                "offset": 573549,
+                "text": "object-0.37.3/src/read/archive.rs"
+              }
+            ],
+            "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+          }
+        ],
+        "compiler_library_lock_checksum": "ff76201f031d8863c38aa7f905eca4f53abbfa15f609db4277d44cd8938f33fe",
+        "license_expression": "Apache-2.0 OR MIT",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "object",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "9373632c541767e8e6575ee1809ac4397a9e0bc6091691620ef7cefc11454a73"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "c74258a94919c8978e1d3e29a4d3b77256dfa35b4352d1b0eac9c10388e3d029"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "0b74dfa0bcee5c420c6b7f67b4b2658f9ab8388c97b8e733975f2cecbdd668a6"
+          },
+          {
+            "member": "build.rs",
+            "sha256": "ba7ab1735d3642c53562d1223a6eb54c2392e619ade3005e0deee3fc4229feea"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.37.3"
+      },
+      {
+        "archive_sha256": "56f7d92ca342cea22a06f2121d944b4fd82af56988c270852495420f961d4ace",
+        "archive_url": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.26.crate",
+        "binary_source_references": [
+          {
+            "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+            "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+            "observed_references": [
+              {
+                "offset": 575333,
+                "text": "rustc-demangle-0.1.26/src/v0.rs"
+              },
+              {
+                "offset": 575376,
+                "text": "rustc-demangle-0.1.26/src/legacy.rs"
+              },
+              {
+                "offset": 575423,
+                "text": "rustc-demangle-0.1.26/src/lib.rs"
+              }
+            ],
+            "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+          },
+          {
+            "native_member": "rpds/rpds.cpython-313-darwin.so",
+            "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+            "observed_references": [
+              {
+                "offset": 573940,
+                "text": "rustc-demangle-0.1.26/src/v0.rs"
+              },
+              {
+                "offset": 573983,
+                "text": "rustc-demangle-0.1.26/src/legacy.rs"
+              },
+              {
+                "offset": 574030,
+                "text": "rustc-demangle-0.1.26/src/lib.rs"
+              }
+            ],
+            "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+          }
+        ],
+        "compiler_library_lock_checksum": "56f7d92ca342cea22a06f2121d944b4fd82af56988c270852495420f961d4ace",
+        "license_expression": "MIT/Apache-2.0",
+        "limit": "Part of the compiler library dependency assessment, independent of the package Cargo.lock; not a complete linker map.",
+        "name": "rustc-demangle",
+        "source_records": [
+          {
+            "member": "Cargo.toml",
+            "sha256": "9340764f168e7c607145b0f22e1f916ec6336138c925faefd3730589b9480413"
+          },
+          {
+            "member": "Cargo.toml.orig",
+            "sha256": "8fc7671316a4fa3c7136cf01e222dabd3ab531d5ebaac2afab3b2c85eca6b33d"
+          },
+          {
+            "member": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "member": "LICENSE-MIT",
+            "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        ],
+        "status": "verified-binary-source-reference",
+        "version": "0.1.26"
+      }
+    ],
+    "runtime_linking_limit": "Rust's Linux GNU unwind source ordinarily selects gcc_s dynamically without crt-static; this source-level selection does not identify the historical GCC runtime/compiler-rt objects or all linker-added startup code. Apple system-library implementation versions are external to these wheels.",
+    "scope": "Both retained platform native members reference this exact Rust commit; Linux also includes the compiler version string.",
+    "source_revision": "ed61e7d7e242494fb7057f2657300d9e77bb4fcb",
+    "standard_library": {
+      "compiler_builtins": {
+        "license_expression": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+        "locator": "library/alloc/Cargo.toml [dependencies]; library/compiler-builtins/compiler-builtins/Cargo.toml [package]",
+        "status": "correlated-compiler-library-dependency",
+        "version": "0.1.160"
+      },
+      "core_alloc_std": "MIT OR Apache-2.0",
+      "generated_notice_report": {
+        "http_status": 404,
+        "url": "https://doc.rust-lang.org/1.91.1/COPYRIGHT-library.html"
+      },
+      "inlined_source_components": [
+        {
+          "licence": "MIT OR Apache-2.0",
+          "locator": "library/std/src/lib.rs lines 702-704 includes ../../backtrace/src/lib.rs; exact submodule source and notices retained.",
+          "name": "backtrace",
+          "revision": "b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c",
+          "status": "correlated-in-tree-source-inclusion",
+          "version": "0.3.75"
+        },
+        {
+          "licence": "MIT",
+          "locator": "library/compiler-builtins/compiler-builtins/src/math/mod.rs imports the in-tree libm math module; build.rs configure_libm configures it. Exact linked functions remain unresolved.",
+          "name": "libm",
+          "status": "correlated-in-tree-source-inclusion",
+          "version": "0.2.15"
+        }
+      ],
+      "notice_sources": "Pinned Rust COPYRIGHT, LICENSE-MIT, LICENSE-APACHE, REUSE.toml, license-metadata.json and compiler-builtins/LICENSE.txt are in source_records.",
+      "per_file_exceptions": [
+        {
+          "evidence": "Pinned REUSE.toml and generated table source; this overrides the blanket core licence for this file.",
+          "licence": "Unicode-3.0",
+          "path": "library/core/src/unicode/unicode_data.rs",
+          "status": "correlated-in-tree-generated-source"
+        }
+      ],
+      "status": "verified-binary-source-reference"
+    },
+    "version_in_linux_binary": "1.91.1"
+  },
+  "complete_incorporation_inventory": false,
+  "generated_source_review": {
+    "compiled_data": "rpds selects archery's triomphe implementation; optional rayon/serde are not selected by the retained non-dev graph.",
+    "extension_module_configuration": "Exact wheel-recorded Maturin source compile.rs sets PYO3_BUILD_EXTENSION_MODULE=1, then selects PYO3_PYTHON or creates a cross-target PYO3_CONFIG_FILE. That source explains Pydantic's lack of an explicit extension-module Cargo feature; it does not recover the executed configuration bytes.",
+    "proc_macros": "Selected proc-macro crates and their host dependencies are separately classified. Expanded target Rust source was not published in these records.",
+    "pyo3_build_configuration": "Version-specific PyO3 build.rs creates pyo3-build-config-file.txt and pyo3-build-config.txt in OUT_DIR and embeds them; exact generated configuration bytes were not retained in published wheels.",
+    "pyo3_generator_sources": [
+      {
+        "archive_member": "build.rs",
+        "archive_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.27.2.crate",
+        "retained_path": "tmp/incorporation-rust/rpds-offline/vendor/pyo3-build-config-0.27.2/build.rs",
+        "sha256": "ffcc7dcd075be5c5f157e98c6aeec86a1e22fcb40089c49a0d2ebc852da80387"
+      },
+      {
+        "archive_member": "src/impl_.rs",
+        "archive_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.27.2.crate",
+        "retained_path": "tmp/incorporation-rust/rpds-offline/vendor/pyo3-build-config-0.27.2/src/impl_.rs",
+        "sha256": "3b05134e9b2487263b4f2a9b5d4edb53f86ff34008cc2be6639587d4b637c564"
+      },
+      {
+        "archive_member": "src/import_lib.rs",
+        "archive_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.27.2.crate",
+        "retained_path": "tmp/incorporation-rust/rpds-offline/vendor/pyo3-build-config-0.27.2/src/import_lib.rs",
+        "sha256": "0bb8cd1ef0711a14e0ec133d2e93330e685241ca4c5ab1c2a9f164ac323f8a1d"
+      },
+      {
+        "archive_member": "src/lib.rs",
+        "archive_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.27.2.crate",
+        "retained_path": "tmp/incorporation-rust/rpds-offline/vendor/pyo3-build-config-0.27.2/src/lib.rs",
+        "sha256": "a644c16d216798032540a64caf9f8682489be0ff80c88126999309d0e47c1134"
+      }
+    ],
+    "root_build_script": "No root build.rs exists in the complete retained sdist member inventory.",
+    "windows_import_library": "generate-import-lib is selected as a host build dependency, but the generator's source gates creation on a Windows target. Linux/macOS do not acquire a Windows import library merely from that feature name."
+  },
+  "generated_utc": "2026-10-19T20:20:01.501988+00:00",
+  "generator": {
+    "path": "scripts/adhoc/build_rust_incorporation_ledger_20261019.py",
+    "sha256": "b7576a8259c7b680c4b548f3de948b668010bcc6d7cf31a0518ab3b783b46dd2"
+  },
+  "graph_resolution": {
+    "build_only_limit": "Exclusion from target-library roles does not exclude code emitted by macros or generators.",
+    "feature_source": "Cargo tree --edges normal,build; metadata includes dev feature unification and is used only for dependency edge kinds.",
+    "lock_sha256_unchanged": "8fb59015879aea2a3ca6e9c9e542ea949bf057b67b57d9e0fbbba4179a9acb61",
+    "method": "Concrete installed Cargo 1.91.1; offline, locked, checksum-verified vendored crates; target-filtered metadata plus normal/build Cargo tree. No build.rs or compilation.",
+    "selected_counts_including_root": {
+      "aarch64-apple-darwin": 23,
+      "aarch64-unknown-linux-gnu": 23
+    },
+    "target_scope": "Requested ARM64 targets on the current macOS audit host. Host-dependent build-tool target conditions are therefore not a reconstruction of the historical Linux host."
+  },
+  "issue": 1457,
+  "local_evidence_records": [
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/summary.json",
+      "sha256": "8c8c8fe90abd2366f5a06caf7b46882930148353a73ac1b6021b3af9153525e2"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/resolution.json",
+      "sha256": "4335d7bb00e03a1e514530bf5f930e4bb5cef78445b07e813509e228d8f92c3a"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/tree-aarch64-unknown-linux-gnu.json",
+      "sha256": "c653ff1f6449da4ae692a3d869d46b19118514f49d546d82e7b023584c86aa6d"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/metadata-aarch64-unknown-linux-gnu.json",
+      "sha256": "2c0b70591a0397a8d22eb13537a8a1d3ffab3f74a9634dc633eaf59c76a407af"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/features-aarch64-unknown-linux-gnu.json",
+      "sha256": "d56a5eed1e4fe8fdf88d915b72b72d1d95ddbb45d557a2186a5f20a508b24926"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/tree-aarch64-apple-darwin.json",
+      "sha256": "6cff33305c186732c37521d03d283e1bd4648cd0a8a19bcb4e478add29bf5eac"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/metadata-aarch64-apple-darwin.json",
+      "sha256": "d3583e4dc8a600f4f338744775d67940ab656bf3006485c6522453fab160b79a"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/features-aarch64-apple-darwin.json",
+      "sha256": "c90b22a430e3f9e83b37f66b641028160d707e4b40dc02a7b3e8c565b486f578"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/cargo-version.json",
+      "sha256": "615d61f371bfd0219c5fa468792821a0661ff9adb82fe9e0892ea1d2ab5dfebb"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-offline/rustc-version.json",
+      "sha256": "0c9170e619c7ce1aa37c449c0158c9f4299fde9b8089b433fc69ec20a03786e3"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/sources.json",
+      "sha256": "1223fcd3816d796c719425939758445d0bfe5ba903c5cda977ee216fb8ab8726"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/sources.json",
+      "sha256": "0ec1e3ede2fec1b8717aa8fa25efbe840832a15e415802cbb3e3e2cf84612059"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/sources.json",
+      "sha256": "a1ef035f8fc5dcda86cd174ca93a63463ff675ae2cbc624587ed0f930e7286b8"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/sources.json",
+      "sha256": "a51b2de83cc5c5f8c0ab6e5261bd7a8e75adf17536c5cdf13acfb62379c48852"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/publisher-run.json",
+      "sha256": "5b43c8905bd4133ec4731ef3dfc5d9a6a1d4d80fa65f3c89144efbd4bca2f779"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/publisher-jobs.json",
+      "sha256": "41c54cfe7405dde66f8923f52805960ab12d2971f5a0caa02261bdc027b1613f"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/run-logs-retrieval.json",
+      "sha256": "27e7ad6c77a16b4842bc25c3bcbcb67d10ed3943f33de10eb5e7ecfaaf5bf017"
+    }
+  ],
+  "notice_findings": [
+    "Package wheels' licence inventory must be assessed alongside statically incorporated dependency and compiler-library notices; the root package licence is not a complete component notice list.",
+    "Rust compiler-builtins has conjunctive MIT and Apache-2.0 WITH LLVM-exception terms; do not collapse that expression into the core/std MIT OR Apache-2.0 choice.",
+    "The Rust core Unicode table is Unicode-3.0 under its per-file REUSE annotation; the blanket core licence does not replace this exception. Inlined backtrace and libm source are also retained separately.",
+    "Host-only build libraries do not imply their entire implementation is linked, but procedural macros and generated source can contribute target code; retain their source and licences pending generated-output review.",
+    "For MIT-selected alternatives preserve copyright and permission text; for Apache-selected components preserve licence and applicable NOTICE/change notices; source-specific Unicode, BSD, Zlib and LLVM exceptions must remain attached. Exact distributor obligations require the selected delivery contract and legal review."
+  ],
+  "package": "rpds-py",
+  "package_components": [
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT",
+      "name": "archery",
+      "notice_sources": [
+        {
+          "member": "LICENSE.md",
+          "sha256": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "triomphe"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.2.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "triomphe"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.2.2"
+        }
+      },
+      "source_archive_sha256": "70e0a5f99dfebb87bb342d0f53bb92c81842e100bbb915223e38349580e5441d",
+      "source_archive_url": "https://static.crates.io/crates/archery/archery-1.2.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "5e6e627ca2ec11c6dec51620aac9e44c7b47906420f2c2e20c516dc04c78eaac"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "12e5e4007ed6db75175931dae860b60e4e1446632c4160f66dbff01618ab6745"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "5c5c4e24b3498604a69d57e5181aae950cb961a04620c94bc0564574cf34ef4e"
+        },
+        {
+          "member": "LICENSE.md",
+          "sha256": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.2.2"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [
+        {
+          "line": 4,
+          "member": "examples/integers.rs",
+          "text": "// Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 4,
+          "member": "examples/nightly.rs",
+          "text": "// Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 4,
+          "member": "examples/paths.rs",
+          "text": "// Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 4,
+          "member": "examples/traits.rs",
+          "text": "// Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 4,
+          "member": "examples/versions.rs",
+          "text": "// Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 22,
+          "member": "src/lib.rs",
+          "text": "//! #   // Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 24,
+          "member": "src/lib.rs",
+          "text": "//! #   std::env::set_var(\"OUT_DIR\", exe.parent().unwrap());"
+        },
+        {
+          "line": 170,
+          "member": "src/lib.rs",
+          "text": "/// - `OUT_DIR` is not set in the environment, or is not a writable directory."
+        },
+        {
+          "line": 173,
+          "member": "src/lib.rs",
+          "text": "match env::var_os(\"OUT_DIR\") {"
+        },
+        {
+          "line": 175,
+          "member": "src/lib.rs",
+          "text": "None => Err(error::from_str(\"no OUT_DIR specified!\")),"
+        },
+        {
+          "line": 373,
+          "member": "src/lib.rs",
+          "text": "/// # // Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 375,
+          "member": "src/lib.rs",
+          "text": "/// # std::env::set_var(\"OUT_DIR\", exe.parent().unwrap());"
+        },
+        {
+          "line": 389,
+          "member": "src/lib.rs",
+          "text": "/// # // Normally, cargo will set `OUT_DIR` for build scripts."
+        },
+        {
+          "line": 391,
+          "member": "src/lib.rs",
+          "text": "/// # std::env::set_var(\"OUT_DIR\", exe.parent().unwrap());"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "Apache-2.0 OR MIT",
+      "name": "autocfg",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-build-dependency"
+          ],
+          "version": "1.5.0"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-build-dependency"
+          ],
+          "version": "1.5.0"
+        }
+      },
+      "source_archive_sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8",
+      "source_archive_url": "https://static.crates.io/crates/autocfg/autocfg-1.5.0.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "bbdbd90be8e01b10f5516e44a9d4a09efc7e0c489eed3bb4e64adcde3b9d91a3"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "919934158a57ad16895ec2e937c5c14e3cef405b168c191d64dc81b69b9abe4a"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "958306c591cb50cd4b090194971e2eb213c641b304af82b2b36c31b60ffdc126"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.5.0"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [
+        {
+          "line": 126,
+          "member": "src/lib.rs",
+          "text": "//! build-script driver][cargo] that it has the `TARGET`, `OUT_DIR`, `OPT_LEVEL`,"
+        },
+        {
+          "line": 1201,
+          "member": "src/lib.rs",
+          "text": "/// This option is automatically scraped from the `OUT_DIR` environment"
+        },
+        {
+          "line": 1586,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-search=native={}\","
+        },
+        {
+          "line": 1594,
+          "member": "src/lib.rs",
+          "text": ".print_metadata(&format_args!(\"cargo:rustc-link-lib=static={lib_name}\"));"
+        },
+        {
+          "line": 1597,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-lib=static:{}={}\","
+        },
+        {
+          "line": 1606,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-search=native={}\","
+        },
+        {
+          "line": 1615,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-lib=static={}\","
+        },
+        {
+          "line": 1620,
+          "member": "src/lib.rs",
+          "text": ".print_metadata(&format_args!(\"cargo:rustc-link-lib={}\", stdlib.display()));"
+        },
+        {
+          "line": 1677,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-search=native={}\","
+        },
+        {
+          "line": 1689,
+          "member": "src/lib.rs",
+          "text": ".print_metadata(&format_args!(\"cargo:rustc-link-lib={lib}\"));"
+        },
+        {
+          "line": 3744,
+          "member": "src/lib.rs",
+          "text": ".getenv(\"OUT_DIR\")"
+        },
+        {
+          "line": 3751,
+          "member": "src/lib.rs",
+          "text": "\"Environment variable OUT_DIR not defined.\","
+        },
+        {
+          "line": 3768,
+          "member": "src/lib.rs",
+          "text": "\"HOST\" | \"TARGET\" | \"RUSTDOC\" | \"OUT_DIR\" | \"OPT_LEVEL\" | \"DEBUG\" | \"PROFILE\""
+        },
+        {
+          "line": 189,
+          "member": "src/tool.rs",
+          "text": "message: format!(\"failed to create OUT_DIR '{}': {}\", out_dir.display(), err)"
+        },
+        {
+          "line": 204,
+          "member": "src/tool.rs",
+          "text": "tmp_file.write_all(include_bytes!(\"detect_compiler_family.c\"))?;"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "cc",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "selected_for_targets": {},
+      "source_archive_sha256": "c481bdbf0ed3b892f6f806287d72acd515b352a4ec27a208489b8c1bc839633a",
+      "source_archive_url": "https://static.crates.io/crates/cc/cc-1.2.48.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "4228be9e2381073eb2a4ee272c40ec2a14f54641961c172b8a3e01b382a0a6dc"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "7888d9aea18850d2d72c8ad4ec7ce752ad29384b7797178f72362701c4b89b91"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "5bd1b998c3af8287862921e1dc2a2b4f3bc1c05cdcf42f2fc40a8cf8a579a484"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "status": "excluded-from-current-target-resolution",
+      "version": "1.2.48"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "find-msvc-tools",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "selected_for_targets": {},
+      "source_archive_sha256": "3a3076410a55c90011c298b04d0cfa770b00fa04e1e3c97d3f6c9de105a03844",
+      "source_archive_url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.5.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "7aaf6b3b6fdf1ae17545e235928f78d1ec88265888632611d48a5285fa08792c"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "463e7441e83c37172045b193ca630554e02fb8875ba1cffd2c13c9303b66cd17"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "2d89c6f1b83a35812cabc53b40f1384a3e4d2ba741ded47789fa9664c3cd95ec"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "status": "excluded-from-current-target-resolution",
+      "version": "0.1.5"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "heck",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "0.5.0"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "0.5.0"
+        }
+      },
+      "source_archive_sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "source_archive_url": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "9fe8de8b6d00ac74ff6fd3e25edbed562193b0441d891bb005bcb6e94b983019"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "db0e63b72de157a2f5194458b73b6542c3f4e17e33ab34a71d0260bfc035467e"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "f2ce51ef3c464f05e45c5ce01bbc40c90c8fd31885ed7b3b8bf831fd8cf4ad4f"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.5.0"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "indoc",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "2.0.7"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "2.0.7"
+        }
+      },
+      "source_archive_sha256": "79cf5c93f93228cf8efb3ba362535fb11199ac548a09ce117c9b1adc3030d706",
+      "source_archive_url": "https://static.crates.io/crates/indoc/indoc-2.0.7.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "ed3503c6dbc1fe873288e50cd14176e49e292ed2396bc2fb53b9cfcec6bd9dae"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "407a03f19cc6a83ec09e5b184c41ce1345b44e13d6865ea5f74046e8d0934916"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "53bef9400e8ecabbd281e7aef59a946e31bb215b7ff935296f32f19e51f57a30"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "2.0.7"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "libc",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.2.177"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.2.177"
+        }
+      },
+      "source_archive_sha256": "2874a2af47a2325c2001a6e6fad9b16a53b802102b528163885171cf92b15976",
+      "source_archive_url": "https://static.crates.io/crates/libc/libc-0.2.177.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "98fdce84ef32aa54b41de15fc9dbebbfe6fcdc8d3c03c17fed6f36f6bfc0843e"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "cbae2079ed7be2e12c340f4284e8987e7f532beb59aa6fcee2b7755b99c23fc7"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "1b4281b7d5468656703919278b880ed3a9f025a27fbadb7d9bd7d14940702b46"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "f01c77e53ffb343d5c8885e097183589bb91d1fbab78b14bc0a658694616f95c"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.2.177"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT",
+      "name": "memoffset",
+      "notice_sources": [
+        {
+          "member": "LICENSE",
+          "sha256": "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.9.1"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.9.1"
+        }
+      },
+      "source_archive_sha256": "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a",
+      "source_archive_url": "https://static.crates.io/crates/memoffset/memoffset-0.9.1.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "bbe9cfc2cbcfd2c989a1f770f4b57a4ecc81907c4d57ccdc9ff9bfdb776cbc69"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "772e523da630871e710cc229f36282205713bba853d4d3f78e5a5d099bb3a814"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "f9e8fc21d0d25f14bdd591082dbe4df4b1175da6fb61959f868bc8b372e22c53"
+        },
+        {
+          "member": "LICENSE",
+          "sha256": "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "0ddaae191a4091fe1318177d12244ff0dbabc17a18f25a54059f4badc9a20876"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.9.1"
+    },
+    {
+      "binary_source_references": [
+        {
+          "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+          "observed_references": [
+            {
+              "offset": 563501,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.3/src/imp_std.rs"
+            }
+          ],
+          "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+        },
+        {
+          "native_member": "rpds/rpds.cpython-313-darwin.so",
+          "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+          "observed_references": [
+            {
+              "offset": 571795,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.3/src/imp_std.rs"
+            }
+          ],
+          "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+        }
+      ],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "once_cell",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "alloc",
+            "default",
+            "race",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.21.3"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "alloc",
+            "default",
+            "race",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.21.3"
+        }
+      },
+      "source_archive_sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d",
+      "source_archive_url": "https://static.crates.io/crates/once_cell/once_cell-1.21.3.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "221c1d742628869ca8e6559d426f93842f17c70c42f0d138d61306cc1b095c79"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "596b44254327ebe6a182fc70132e544ec437630f8910024ac2bd86187de6fff9"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "8a175b415fe105a99a34a34337423625face66b549bb2aaafd35cc958bcd88fb"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "status": "verified-binary-source-reference",
+      "version": "1.21.3"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs",
+        "src/gen/build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 80,
+          "member": "src/imp/atomic128/aarch64.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 33,
+          "member": "src/imp/atomic128/intrinsics.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 37,
+          "member": "src/imp/atomic128/powerpc64.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 28,
+          "member": "src/imp/atomic128/riscv64.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 36,
+          "member": "src/imp/atomic128/s390x.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 24,
+          "member": "src/imp/atomic128/x86_64.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 21,
+          "member": "src/imp/atomic64/arm_linux.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 30,
+          "member": "src/imp/atomic64/riscv32.rs",
+          "text": "include!(\"macros.rs\");"
+        },
+        {
+          "line": 42,
+          "member": "src/imp/detect/aarch64_aa64reg.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 34,
+          "member": "src/imp/detect/aarch64_apple.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 14,
+          "member": "src/imp/detect/aarch64_fuchsia.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 13,
+          "member": "src/imp/detect/aarch64_illumos.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 12,
+          "member": "src/imp/detect/aarch64_windows.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 132,
+          "member": "src/imp/detect/auxv.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 16,
+          "member": "src/imp/detect/powerpc64_aix.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 12,
+          "member": "src/imp/detect/riscv_linux.rs",
+          "text": "include!(\"common.rs\");"
+        },
+        {
+          "line": 16,
+          "member": "src/imp/detect/x86_64.rs",
+          "text": "include!(\"common.rs\");"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "Apache-2.0 OR MIT",
+      "name": "portable-atomic",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {},
+      "source_archive_sha256": "f84267b20a16ea918e43c6a88433c2d54fa145c92a811b5b047ccbe153674483",
+      "source_archive_url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.11.1.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "7c2ac49e8c8902640437346212f3b891e4e617444e2b795695cf75c8e6cad08d"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "31920572c04b7c977f227a9061ecd9e91d7c723afe1ee0a0e159d0af630505cb"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "afb88f8438bd4f632865fb91d0e3da06dc04c7efe87c6fa9fa21128c79512ff4"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "973a909f49dd2a9dccac546ff1827f451d10ac392fc5c510f2ea26f089109968"
+        }
+      ],
+      "status": "excluded-from-current-target-resolution",
+      "version": "1.11.1"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 169,
+          "member": "build.rs",
+          "text": "let out_dir = cargo_env_var(\"OUT_DIR\");"
+        },
+        {
+          "line": 227,
+          "member": "build.rs",
+          "text": "// file in OUT_DIR, which causes nonreproducible builds in build systems"
+        },
+        {
+          "line": 228,
+          "member": "build.rs",
+          "text": "// that treat the entire OUT_DIR as an artifact."
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "proc-macro2",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "proc-macro"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.103"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "proc-macro"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.103"
+        }
+      },
+      "source_archive_sha256": "5ee95bc4ef87b8d5ba32e8b7714ccc834865276eab0aed5c9958d00ec45f49e8",
+      "source_archive_url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.103.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "0c0e9279875a3f985b09df73eefab42d9e6f5566f26485c9e3a057e887d219b7"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "8c059fba2000e51a2d88025b8ebdc7a0b0e26b3f67cb3baa96c222dafb9c31e4"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "42bf3a4709d2fcc1027a9c68f525054ea542683cedf626ef2c76b6b2ac63a5dc"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "baeb20b52f6b536be8657a566591a507bb2e34a45cf8baa42b135510a0c3c729"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.0.103"
+    },
+    {
+      "binary_source_references": [
+        {
+          "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+          "observed_references": [
+            {
+              "offset": 550518,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversion.rs"
+            },
+            {
+              "offset": 550607,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/instance.rs"
+            },
+            {
+              "offset": 550694,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/dict.rs"
+            },
+            {
+              "offset": 553341,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/extract_argument.rs"
+            },
+            {
+              "offset": 554272,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mapping.rs"
+            },
+            {
+              "offset": 555114,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 556360,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pycell/impl_.rs"
+            },
+            {
+              "offset": 556683,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/list.rs"
+            },
+            {
+              "offset": 556772,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/complex.rs"
+            },
+            {
+              "offset": 556864,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/anyref.rs"
+            },
+            {
+              "offset": 556977,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 557068,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/proxy.rs"
+            },
+            {
+              "offset": 557166,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/reference.rs"
+            },
+            {
+              "offset": 557413,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/mod.rs"
+            },
+            {
+              "offset": 557575,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/impls.rs"
+            },
+            {
+              "offset": 557663,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 558330,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/frozenset.rs"
+            },
+            {
+              "offset": 558424,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/marker.rs"
+            },
+            {
+              "offset": 558518,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/internal/state.rs"
+            },
+            {
+              "offset": 559129,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/sequence.rs"
+            },
+            {
+              "offset": 559502,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/osstr.rs"
+            },
+            {
+              "offset": 559615,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 560389,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/num.rs"
+            },
+            {
+              "offset": 560487,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/doc.rs"
+            },
+            {
+              "offset": 560583,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/freelist.rs"
+            },
+            {
+              "offset": 560757,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/interpreter_lifecycle.rs"
+            },
+            {
+              "offset": 560857,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/frompyobject.rs"
+            },
+            {
+              "offset": 560954,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/bytes.rs"
+            },
+            {
+              "offset": 561277,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/lazy_type_object.rs"
+            },
+            {
+              "offset": 561386,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/sync.rs"
+            },
+            {
+              "offset": 561469,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass.rs"
+            },
+            {
+              "offset": 561561,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/panic.rs"
+            },
+            {
+              "offset": 561645,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/panic.rs"
+            },
+            {
+              "offset": 562117,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/slice.rs"
+            },
+            {
+              "offset": 562207,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/bytearray.rs"
+            },
+            {
+              "offset": 562301,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pybacked.rs"
+            },
+            {
+              "offset": 562484,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/exceptions.rs"
+            },
+            {
+              "offset": 562843,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mappingproxy.rs"
+            },
+            {
+              "offset": 562940,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/set.rs"
+            },
+            {
+              "offset": 563152,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/module.rs"
+            },
+            {
+              "offset": 563243,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/float.rs"
+            },
+            {
+              "offset": 563333,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/datetime.rs"
+            }
+          ],
+          "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+        },
+        {
+          "native_member": "rpds/rpds.cpython-313-darwin.so",
+          "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+          "observed_references": [
+            {
+              "offset": 566110,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversion.rs"
+            },
+            {
+              "offset": 566207,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/instance.rs"
+            },
+            {
+              "offset": 566302,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/dict.rs"
+            },
+            {
+              "offset": 567429,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/extract_argument.rs"
+            },
+            {
+              "offset": 567965,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mapping.rs"
+            },
+            {
+              "offset": 568596,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pycell/impl_.rs"
+            },
+            {
+              "offset": 568695,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 569060,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 569178,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 569428,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 569528,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 569801,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 569943,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/internal/state.rs"
+            },
+            {
+              "offset": 570125,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/module.rs"
+            },
+            {
+              "offset": 570224,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 570464,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/interpreter_lifecycle.rs"
+            },
+            {
+              "offset": 570653,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/num.rs"
+            },
+            {
+              "offset": 570759,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 570858,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 570956,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/panic.rs"
+            },
+            {
+              "offset": 571134,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/lazy_type_object.rs"
+            },
+            {
+              "offset": 571251,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/sync.rs"
+            },
+            {
+              "offset": 571342,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/panic.rs"
+            },
+            {
+              "offset": 571698,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/list.rs"
+            }
+          ],
+          "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+        }
+      ],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 463,
+          "member": "src/lib.rs",
+          "text": "#[doc = include_str!(\"../guide/pyclass-parameters.md\")]"
+        },
+        {
+          "line": 489,
+          "member": "src/lib.rs",
+          "text": "#[doc = include_str!(concat!(\"../\", $path))]"
+        },
+        {
+          "line": 6,
+          "member": "src/test_utils.rs",
+          "text": "include!(\"../tests/test_utils/mod.rs\");"
+        },
+        {
+          "line": 125,
+          "member": "src/types/module.rs",
+          "text": "/// let code = c_str!(include_str!(\"../../assets/script.py\"));"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "pyo3",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "member": "pyo3-runtime/LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "pyo3-runtime/LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib",
+            "indoc",
+            "macros",
+            "pyo3-macros",
+            "unindent"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.27.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib",
+            "indoc",
+            "macros",
+            "pyo3-macros",
+            "unindent"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.27.2"
+        }
+      },
+      "source_archive_sha256": "ab53c047fcd1a1d2a8820fe84f05d6be69e9526be40cb03b73f86b6b03e6d87d",
+      "source_archive_url": "https://static.crates.io/crates/pyo3/pyo3-0.27.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "5ef067289dd581c1ae342ac751e190a9ee9eb62e89a4dece46ca690ab5e20b9f"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "14b7a73e8c30da6b4073e0a9a2044cb16fb346e9f5a4eeb26a4a2e8aefad8006"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "3b0cf1d0d643137bd50642417e9e2bb9eb46da460dedb02c6f3cb2c91134cac5"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "bc1e24239c1bc3ae77706ddfe418544131a0cd00cb8f3dac13d7a6389399511e"
+        },
+        {
+          "member": "pyo3-runtime/LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "pyo3-runtime/LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "status": "verified-binary-source-reference",
+      "version": "0.27.2"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 18,
+          "member": "build.rs",
+          "text": "let target = Path::new(&env::var_os(\"OUT_DIR\").unwrap()).join(name);"
+        },
+        {
+          "line": 113,
+          "member": "src/impl_.rs",
+          "text": "/// This effectively controls the `cargo:rustc-link-lib=<name>` value to"
+        },
+        {
+          "line": 122,
+          "member": "src/impl_.rs",
+          "text": "/// The effectively controls the `cargo:rustc-link-search=native=<path>` value"
+        },
+        {
+          "line": 147,
+          "member": "src/impl_.rs",
+          "text": "/// Whether to suppress emitting of `cargo:rustc-link-*` lines from the build script."
+        },
+        {
+          "line": 149,
+          "member": "src/impl_.rs",
+          "text": "/// Typically, `pyo3`'s build script will emit `cargo:rustc-link-lib=` and"
+        },
+        {
+          "line": 150,
+          "member": "src/impl_.rs",
+          "text": "/// `cargo:rustc-link-search=` lines derived from other fields in this struct. In"
+        },
+        {
+          "line": 29,
+          "member": "src/import_lib.rs",
+          "text": "env::var_os(\"OUT_DIR\").expect(\"generate_import_lib() must be called from a build script\");"
+        },
+        {
+          "line": 104,
+          "member": "src/lib.rs",
+          "text": "writeln!(writer, \"cargo:rustc-link-arg=-Wl,-rpath,{framework_prefix}\").unwrap();"
+        },
+        {
+          "line": 142,
+          "member": "src/lib.rs",
+          "text": "const CONFIG_FILE: &str = include_str!(concat!(env!(\"OUT_DIR\"), \"/pyo3-build-config-file.txt\"));"
+        },
+        {
+          "line": 160,
+          "member": "src/lib.rs",
+          "text": "const HOST_CONFIG: &str = include_str!(concat!(env!(\"OUT_DIR\"), \"/pyo3-build-config.txt\"));"
+        },
+        {
+          "line": 164,
+          "member": "src/lib.rs",
+          "text": "/// The config file will be named `$OUT_DIR/<triple>/pyo3-build-config.txt`."
+        },
+        {
+          "line": 171,
+          "member": "src/lib.rs",
+          "text": "let mut path = PathBuf::from(env!(\"OUT_DIR\"));"
+        },
+        {
+          "line": 447,
+          "member": "src/lib.rs",
+          "text": "\"cargo:rustc-link-arg=-Wl,-rpath,/Applications/Xcode.app/Contents/Developer/Library/Frameworks\\n\""
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "pyo3-build-config",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib",
+            "resolve-config"
+          ],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.27.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib",
+            "resolve-config"
+          ],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.27.2"
+        }
+      },
+      "source_archive_sha256": "b455933107de8642b4487ed26d912c2d899dec6114884214a0b3bb3be9261ea6",
+      "source_archive_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.27.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "53ff9b6ba578e5aa93ed76e4bafd155448575a021bea126f2e0ac22c7565a8d0"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "fe9c1604b9a8b350e073caa6d7a71345fbd6b1c3ea32da9f0f718d3c01dfe5a4"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "1212cc137c28382601eb5739f9ab92dbdc3252301470a07d1c8ef916e37938d3"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "ffcc7dcd075be5c5f157e98c6aeec86a1e22fcb40089c49a0d2ebc852da80387"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.27.2"
+    },
+    {
+      "binary_source_references": [
+        {
+          "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+          "observed_references": [
+            {
+              "offset": 554172,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/cpython/abstract_.rs"
+            },
+            {
+              "offset": 563592,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/lib.rs"
+            },
+            {
+              "offset": 563701,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/datetime.rs"
+            }
+          ],
+          "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+        },
+        {
+          "native_member": "rpds/rpds.cpython-313-darwin.so",
+          "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+          "observed_references": [
+            {
+              "offset": 567857,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/cpython/abstract_.rs"
+            },
+            {
+              "offset": 571894,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/lib.rs"
+            }
+          ],
+          "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+        }
+      ],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 153,
+          "member": "build.rs",
+          "text": "\"cargo:rustc-link-lib={link_model}{alias}{lib_name}\","
+        },
+        {
+          "line": 170,
+          "member": "build.rs",
+          "text": "println!(\"cargo:rustc-link-search=native={lib_dir}\");"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "pyo3-ffi",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.27.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "extension-module",
+            "generate-import-lib"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.27.2"
+        }
+      },
+      "source_archive_sha256": "1c85c9cbfaddf651b1221594209aed57e9e5cff63c4d11d1feead529b872a089",
+      "source_archive_url": "https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.27.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "cab86d639b57b1ab97597490eedcfc979aadc558ee8da9b34c0860c2739a77b0"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "7834ac5d27cb53263bdd2973398e0e3b071df3eccf05e3d6370a9143a0aa3cc5"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "59f7804b0df8f0c3145380d5c00205387ac3fde607bec75ebabb1043aac0023a"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "6414189ca4849d83e42d5678888d16bce26cabca7151b4d8cee5201f3434b096"
+        }
+      ],
+      "status": "verified-binary-source-reference",
+      "version": "0.27.2"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "pyo3-macros",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "0.27.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "0.27.2"
+        }
+      },
+      "source_archive_sha256": "0a5b10c9bf9888125d917fb4d2ca2d25c8df94c7ab5a52e13313a07e050a3b02",
+      "source_archive_url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.27.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "9dc2c385a22a33125775c4fd832466fe0f50f9e1822afcd2617bd0e8c8757b96"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "bf17716a0775cb00154a3771e3de5cb3dc7c2a54f72be1e915ac101b72b8b86c"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "3920eec45118dd838d515879b87f97cb10cc79f0034e2459909f72917e3728a8"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.27.2"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 169,
+          "member": "src/utils.rs",
+          "text": "// This is probably a macro doc from Rust 1.54, e.g. #[doc = include_str!(...)]"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "pyo3-macros-backend",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "0.27.2"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "0.27.2"
+        }
+      },
+      "source_archive_sha256": "03b51720d314836e53327f5871d4c0cfb4fb37cc2c4a11cc71907a86342c40f9",
+      "source_archive_url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.27.2.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "ac48bff2483f5d6649f2c7b0eb0021d01e23d8205e8c92b492cfba399cd581e9"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "c524ef1a4f5add25b53535d6d2a089b81db2837d2f550a96d0dd4a3425d89c05"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "d1a9dcf073944891830cf2c14db1d40c210e89193aaaafef15a2a035ca87bf2f"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "297616b244181f0f18db54be8cd5762d7fba19298b6221f4cff668a34abd24f2"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.27.2"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [
+        {
+          "line": 283,
+          "member": "src/lib.rs",
+          "text": "None => (\"python3.def\", include_str!(\"python3.def\")),"
+        },
+        {
+          "line": 284,
+          "member": "src/lib.rs",
+          "text": "Some((3, 7)) => (\"python37.def\", include_str!(\"python37.def\")),"
+        },
+        {
+          "line": 285,
+          "member": "src/lib.rs",
+          "text": "Some((3, 8)) => (\"python38.def\", include_str!(\"python38.def\")),"
+        },
+        {
+          "line": 286,
+          "member": "src/lib.rs",
+          "text": "Some((3, 9)) => (\"python39.def\", include_str!(\"python39.def\")),"
+        },
+        {
+          "line": 287,
+          "member": "src/lib.rs",
+          "text": "Some((3, 10)) => (\"python310.def\", include_str!(\"python310.def\")),"
+        },
+        {
+          "line": 288,
+          "member": "src/lib.rs",
+          "text": "Some((3, 11)) => (\"python311.def\", include_str!(\"python311.def\")),"
+        },
+        {
+          "line": 289,
+          "member": "src/lib.rs",
+          "text": "Some((3, 12)) => (\"python312.def\", include_str!(\"python312.def\")),"
+        },
+        {
+          "line": 291,
+          "member": "src/lib.rs",
+          "text": "Some(\"t\") => (\"python313t.def\", include_str!(\"python313t.def\")),"
+        },
+        {
+          "line": 292,
+          "member": "src/lib.rs",
+          "text": "None => (\"python313.def\", include_str!(\"python313.def\")),"
+        },
+        {
+          "line": 296,
+          "member": "src/lib.rs",
+          "text": "Some(\"t\") => (\"python314t.def\", include_str!(\"python314t.def\")),"
+        },
+        {
+          "line": 297,
+          "member": "src/lib.rs",
+          "text": "None => (\"python314.def\", include_str!(\"python314.def\")),"
+        },
+        {
+          "line": 303,
+          "member": "src/lib.rs",
+          "text": "Some((3, 7)) | Some((3, 8)) => (\"libpypy3-c.def\", include_str!(\"libpypy3-c.def\")),"
+        },
+        {
+          "line": 304,
+          "member": "src/lib.rs",
+          "text": "Some((3, 9)) => (\"libpypy3.9-c.def\", include_str!(\"libpypy3.9-c.def\")),"
+        },
+        {
+          "line": 305,
+          "member": "src/lib.rs",
+          "text": "Some((3, 10)) => (\"libpypy3.10-c.def\", include_str!(\"libpypy3.10-c.def\")),"
+        },
+        {
+          "line": 306,
+          "member": "src/lib.rs",
+          "text": "Some((3, 11)) => (\"libpypy3.11-c.def\", include_str!(\"libpypy3.11-c.def\")),"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT",
+      "name": "python3-dll-a",
+      "notice_sources": [
+        {
+          "member": "LICENSE",
+          "sha256": "c760d1f2e4614d58f2b91cd41b9826457989c09041be0219158b8f7f6d3f8763"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.2.14"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.2.14"
+        }
+      },
+      "source_archive_sha256": "d381ef313ae70b4da5f95f8a4de773c6aa5cd28f73adec4b4a31df70b66780d8",
+      "source_archive_url": "https://static.crates.io/crates/python3-dll-a/python3-dll-a-0.2.14.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "4b849dfb032b968f5ac20c50aea355a4b90efbd1cb83da9da56db222ab80a3da"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "d57d669c9444834c0cae0775eb912de684c554d25bfd6ef18f3fca72bca78a7a"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "8578632717c52ac7a2523e73d0526b2549f30b6f8bdd6a5e24b683b0f9635886"
+        },
+        {
+          "member": "LICENSE",
+          "sha256": "c760d1f2e4614d58f2b91cd41b9826457989c09041be0219158b8f7f6d3f8763"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.2.14"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "quote",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "proc-macro"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.42"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "proc-macro"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.42"
+        }
+      },
+      "source_archive_sha256": "a338cc41d27e6cc6dce6cefc13a0729dfbb81c262b1f519331575dd80ef3067f",
+      "source_archive_url": "https://static.crates.io/crates/quote/quote-1.0.42.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "31f077cccc677667ae9dbd3ca2a97807c645307199ec9dd6c2620fbf1b80015e"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "f98585795e8fb0a2798c24fd5bc39d6de078f96cbe1c4be6532dee2f10ade5ae"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "8e7c7edea1aa52e0854b58bc77d5da20fb01a76138675757b162f03d2243c1c3"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "cd6808c02e476b09a520105e2c6f6d325cccb1ecd542cbbcc836a0ae6f6fb0f1"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.0.42"
+    },
+    {
+      "binary_source_references": [
+        {
+          "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+          "observed_references": [
+            {
+              "offset": 553713,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 553812,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 555838,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/queue/mod.rs"
+            }
+          ],
+          "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+        },
+        {
+          "native_member": "rpds/rpds.cpython-313-darwin.so",
+          "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+          "observed_references": [
+            {
+              "offset": 567624,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 567731,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 568154,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 568408,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 568793,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/queue/mod.rs"
+            }
+          ],
+          "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+        }
+      ],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT",
+      "name": "rpds",
+      "notice_sources": [
+        {
+          "member": "LICENSE.md",
+          "sha256": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.2.0"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default",
+            "std"
+          ],
+          "roles": [
+            "target-library"
+          ],
+          "version": "1.2.0"
+        }
+      },
+      "source_archive_sha256": "9e75f485e819d4d3015e6c0d55d02a4fd3db47c1993d9e603e0361fba2bffb34",
+      "source_archive_url": "https://static.crates.io/crates/rpds/rpds-1.2.0.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "6f08ef954f0cb65ccdf79c52d677405a9ac4c403e23bebffea9af328e0e1ba7f"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "4eb724595dd976b58203d7073857da405a827ff2da2c8d782e1839b04201026d"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "cea6465b9547391962c006c40d5d7c4e7e5992175075c38ef8e9bf9659021ec1"
+        },
+        {
+          "member": "LICENSE.md",
+          "sha256": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f"
+        }
+      ],
+      "status": "verified-binary-source-reference",
+      "version": "1.2.0"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build/build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 96,
+          "member": "build/build.rs",
+          "text": "let out_dir = env::var_os(\"OUT_DIR\").expect(\"OUT_DIR not set\");"
+        },
+        {
+          "line": 217,
+          "member": "src/lib.rs",
+          "text": "const RUSTVERSION: Version = include!(concat!(env!(\"OUT_DIR\"), \"/version.expr\"));"
+        },
+        {
+          "line": 220,
+          "member": "src/lib.rs",
+          "text": "const RUSTVERSION: Version = include!(concat!(env!(\"OUT_DIR\"), \"\\\\version.expr\"));"
+        },
+        {
+          "line": 7,
+          "member": "tests/test_parse.rs",
+          "text": "include!(\"../build/rustc.rs\");"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "rustversion",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "1.0.22"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-proc-macro"
+          ],
+          "version": "1.0.22"
+        }
+      },
+      "source_archive_sha256": "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d",
+      "source_archive_url": "https://static.crates.io/crates/rustversion/rustversion-1.0.22.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "1291e2b2b7948f752220e5382d3dd1644fbf7cee3e58b78429403679c7a56f4d"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "ade3eabd64736b133a21383837d080194cd7369e32f3970e84c66fd1f035016e"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "e6353711cd7cc27b6ba42fc305dfef25e0ea9cf65ffbc3dd24d704d490858e2d"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.0.22"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "shlex",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+        }
+      ],
+      "selected_for_targets": {},
+      "source_archive_sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+      "source_archive_url": "https://static.crates.io/crates/shlex/shlex-1.3.0.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "5ba6bffcbe6628331b4b8ae50936c44d6260de2913c83f55e0c19fce366af72c"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "d7eb8c4bce681b4dd1dfc2c98c649754390775f38f4796d491948ddbb53aa2ef"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "aba3cfcd4981d79feac94eb673bcdd0754962edc0e2a0ce81a13d5285c5a3f3d"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+        }
+      ],
+      "status": "excluded-from-current-target-resolution",
+      "version": "1.3.0"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "syn",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "clone-impls",
+            "default",
+            "derive",
+            "extra-traits",
+            "full",
+            "parsing",
+            "printing",
+            "proc-macro",
+            "visit-mut"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "2.0.111"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "clone-impls",
+            "default",
+            "derive",
+            "extra-traits",
+            "full",
+            "parsing",
+            "printing",
+            "proc-macro",
+            "visit-mut"
+          ],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "2.0.111"
+        }
+      },
+      "source_archive_sha256": "390cc9a294ab71bdb1aa2e99d13be9c753cd2d7bd6560c77118597410c4d2e87",
+      "source_archive_url": "https://static.crates.io/crates/syn/syn-2.0.111.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "a292e51393a4de0e47290e8b89762dae18dd11abd22616373d1a94455a13dac0"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "a46aa45b686f88cb3e28c8f6ea0f6d71aff4fa051d7342274bb69fecadf114d1"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "ddfd969ce2c69912aa9a6bde81cc0142741a0c7682f070933c0008011e4f318f"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "2.0.111"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [
+        "build.rs"
+      ],
+      "generated_source_sites": [
+        {
+          "line": 21,
+          "member": "build.rs",
+          "text": "include!(\"src/data_model.rs\");"
+        },
+        {
+          "line": 24,
+          "member": "build.rs",
+          "text": "include!(\"src/triple.rs\");"
+        },
+        {
+          "line": 27,
+          "member": "build.rs",
+          "text": "include!(\"src/targets.rs\");"
+        },
+        {
+          "line": 48,
+          "member": "build.rs",
+          "text": "env::var_os(\"OUT_DIR\").expect(\"The OUT_DIR environment variable must be set\"),"
+        },
+        {
+          "line": 5,
+          "member": "src/host.rs",
+          "text": "include!(concat!(env!(\"OUT_DIR\"), \"/host.rs\"));"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "Apache-2.0 WITH LLVM-exception",
+      "name": "target-lexicon",
+      "notice_sources": [
+        {
+          "member": "LICENSE",
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [
+            "default"
+          ],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.13.3"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [
+            "default"
+          ],
+          "roles": [
+            "host-build-dependency",
+            "host-macro-dependency"
+          ],
+          "version": "0.13.3"
+        }
+      },
+      "source_archive_sha256": "df7f62577c25e07834649fc3b39fafdc597c0a3527dc1c60129201ccfcbaa50c",
+      "source_archive_url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.3.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "ec50feb028b963ae8f3faa3731989a5f6704fb47a428dadac5d39649865483e2"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "e7e1012c15a0a5aa135829f8977131eccc17abdf10fdee6e8861e66a61cc7080"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "25cb6f22f99125cb62c8daf25fd99893f7e79c023d5c160ea037c14034cf931e"
+        },
+        {
+          "member": "LICENSE",
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        },
+        {
+          "member": "build.rs",
+          "sha256": "678ba872ef2254e8901d6a00536f64d74d375d919f845113bd3ded709b6edb4a"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.13.3"
+    },
+    {
+      "binary_source_references": [
+        {
+          "native_member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "native_member_sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91",
+          "observed_references": [
+            {
+              "offset": 556502,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/lib.rs"
+            },
+            {
+              "offset": 556588,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/arc.rs"
+            }
+          ],
+          "wheel_sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4"
+        },
+        {
+          "native_member": "rpds/rpds.cpython-313-darwin.so",
+          "native_member_sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701",
+          "observed_references": [
+            {
+              "offset": 568966,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/lib.rs"
+            }
+          ],
+          "wheel_sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8"
+        }
+      ],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "triomphe",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a6b7260485462860838b76ad1846d21f1605e6d239141c3aa949a601d992676c"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.1.15"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.1.15"
+        }
+      },
+      "source_archive_sha256": "dd69c5aa8f924c7519d6372789a74eac5b94fb0f8fcf0d4a97eb0bfc3e785f39",
+      "source_archive_url": "https://static.crates.io/crates/triomphe/triomphe-0.1.15.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "50ee95a72b7742c13de9321e3dc7e494b0a99c9825e80d48b48d327098223b2e"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "5c092292a8fad8a21c0455c63796a78536bb8546306e700b6624ea9d00864e11"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "827e2f6b9383b61241dc1f57d072d576c97f70548ea4272e69b2399c62a176d4"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "a6b7260485462860838b76ad1846d21f1605e6d239141c3aa949a601d992676c"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c"
+        }
+      ],
+      "status": "verified-binary-source-reference",
+      "version": "0.1.15"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [
+        {
+          "line": 4,
+          "member": "tests/fst/mod.rs",
+          "text": "let data = include_bytes!(\"xid_start.fst\");"
+        },
+        {
+          "line": 9,
+          "member": "tests/fst/mod.rs",
+          "text": "let data = include_bytes!(\"xid_continue.fst\");"
+        },
+        {
+          "line": 80,
+          "member": "tests/static_size.rs",
+          "text": "let xid_start_fst = include_bytes!(\"fst/xid_start.fst\");"
+        },
+        {
+          "line": 81,
+          "member": "tests/static_size.rs",
+          "text": "let xid_continue_fst = include_bytes!(\"fst/xid_continue.fst\");"
+        }
+      ],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "name": "unicode-ident",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "LICENSE-UNICODE",
+          "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.22"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "host-macro-dependency"
+          ],
+          "version": "1.0.22"
+        }
+      },
+      "source_archive_sha256": "9312f7c4f6ff9069b165498234ce8be658059c6728633667c526e27dc2cf1df5",
+      "source_archive_url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.22.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "776471b17558966a9555dd89a2b08f260fe63b13f6da824632175db9f6522ae8"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "ed14e5fd17333842d830900782e2b4e38aaf3967f540b7635a45c09451fffa01"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "88664595aa541de6ba77d30d7d71b7f4a533c15c2bb9da5d4ab9bc5e46ef0d56"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "LICENSE-UNICODE",
+          "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "1.0.22"
+    },
+    {
+      "binary_source_references": [],
+      "build_script_candidates": [],
+      "generated_source_sites": [],
+      "incorporation_limit": "A retained source-path reference is positive evidence; exact surviving functions/object bytes remain unresolved without build/link records.",
+      "licence_choice": "Preserve the declared expression and notice texts; no distributor election or legal clearance is made by this audit.",
+      "license_expression": "MIT OR Apache-2.0",
+      "name": "unindent",
+      "notice_sources": [
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "selected_for_targets": {
+        "aarch64-apple-darwin": {
+          "features": [],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.2.4"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "features": [],
+          "roles": [
+            "target-library"
+          ],
+          "version": "0.2.4"
+        }
+      },
+      "source_archive_sha256": "7264e107f553ccae879d21fbea1d6724ac785e8c3bfc762137959b5802826ef3",
+      "source_archive_url": "https://static.crates.io/crates/unindent/unindent-0.2.4.crate",
+      "source_records": [
+        {
+          "member": ".cargo_vcs_info.json",
+          "sha256": "db057a2b672f3338f70efd82030d56d487087a563c0c224b95bca47cb58a58ca"
+        },
+        {
+          "member": "Cargo.toml",
+          "sha256": "907be49a72f86845b687e24d6dd81d3f5ea27907005fbb14b5383876d28420f2"
+        },
+        {
+          "member": "Cargo.toml.orig",
+          "sha256": "1462354149fac348de6b4d644c911e2b1a163ec3cdbffb007824bcd17f2db0d2"
+        },
+        {
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "status": "correlated-selected-source",
+      "version": "0.2.4"
+    }
+  ],
+  "profiles": [
+    "linux-arm64-cp313-candidate",
+    "macos-arm64-cp313-candidate"
+  ],
+  "release_build": {
+    "container_recipe": "On an x64 runner the pinned action maps aarch64/manylinux:auto to ghcr.io/rust-cross/manylinux2014-cross:aarch64; floating container digest remains unresolved.",
+    "limits": "Verified Linux publisher provenance binds subject wheel/source claim, not all materials. macOS signature was not independently verified in that receipt. Exact runner/container digest and executed build logs remain unresolved.",
+    "maturin_version_from_both_wheels": "1.10.2",
+    "recipe": "maturin release build, CPython 3.13 among the interpreter list, Linux manylinux:auto, macOS aarch64; publication receives built dist artifacts.",
+    "run_id": 19804221287,
+    "rust_selector": "Linux action resolves absent explicit toolchain to stable; native action can retain runner Rust. Binary source paths identify 1.91.1 commit on both platforms.",
+    "signature_receipt": "provenance/license_audit/20261019/records/publisher-signature-new-final-v2.json",
+    "status": "verified-publisher-source-claim-plus-correlated-release-recipe",
+    "workflow_locator": "manylinux and macos jobs; target aarch64; PyO3/maturin-action commit 86b9d133d34bc1b40018696f782949dac11bd380",
+    "workflow_url": "https://github.com/crate-py/rpds/blob/c38c9795cc6a1b4d95bd1863e7164f889a638adf/.github/workflows/CI.yml"
+  },
+  "remaining_evidence_needed": [
+    "Historical Cargo/rustc invocation and target feature/cfg output, with exact generated OUT_DIR/proc-macro source or a build SBOM covering emitted code.",
+    "Link map or equivalent object/source membership record, covering compiler-builtins, Rust std dependencies, C startup/runtime objects and link-time elimination.",
+    "Immutable Linux container and macOS SDK/runner identities and linker/CC versions; dynamic runtime requirements are distinct from bundled bytes.",
+    "A distributable third-party notice bundle scoped to confirmed and conservatively included components, with the selected licence alternatives reviewed."
+  ],
+  "schema_version": 1,
+  "scope": "Exact retained upstream wheels, unchanged in the chosen custom-variant profile; passive inspection only.",
+  "source": {
+    "archive_records": [
+      {
+        "member": "Cargo.toml",
+        "sha256": "789c4004477da78b812ac5493f1d14f5610e3d3a96a4796fcd8174ce22fd1513",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      },
+      {
+        "member": ".github/workflows/CI.yml",
+        "sha256": "71d5cb806e3cf41fea8aadfa4e9c4241f1e9516d0b2cc51ca25aba0aeb7096b5",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      },
+      {
+        "member": ".github/workflows/zizmor.yml",
+        "sha256": "28789df0dd4e86070a531b982bbe365f9c914bc499381a2ca18f010191f092ea",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      },
+      {
+        "member": "Cargo.lock",
+        "sha256": "8fb59015879aea2a3ca6e9c9e542ea949bf057b67b57d9e0fbbba4179a9acb61",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      },
+      {
+        "member": "LICENSE",
+        "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      },
+      {
+        "member": "pyproject.toml",
+        "sha256": "bba6f924880566e45c4e00d44dddbeb1360314d4cb9a1883fe957e2f7b60ecf2",
+        "url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz"
+      }
+    ],
+    "archive_sha256": "dd8ff7cf90014af0c0f787eea34794ebf6415242ee1d6fa91eaba725cc441e84",
+    "archive_url": "https://files.pythonhosted.org/packages/20/af/3f2f423103f1113b36230496629986e0ef7e199d2aa8392452b484b38ced/rpds_py-0.30.0.tar.gz",
+    "declared_root_license_expression": "MIT",
+    "release_revision": "c38c9795cc6a1b4d95bd1863e7164f889a638adf",
+    "release_sdist_comparison": [
+      {
+        "archive_member_sha256": "789c4004477da78b812ac5493f1d14f5610e3d3a96a4796fcd8174ce22fd1513",
+        "matches": true,
+        "member": "Cargo.toml",
+        "release_file_sha256": "789c4004477da78b812ac5493f1d14f5610e3d3a96a4796fcd8174ce22fd1513"
+      },
+      {
+        "archive_member_sha256": "71d5cb806e3cf41fea8aadfa4e9c4241f1e9516d0b2cc51ca25aba0aeb7096b5",
+        "matches": true,
+        "member": ".github/workflows/CI.yml",
+        "release_file_sha256": "71d5cb806e3cf41fea8aadfa4e9c4241f1e9516d0b2cc51ca25aba0aeb7096b5"
+      },
+      {
+        "archive_member_sha256": "28789df0dd4e86070a531b982bbe365f9c914bc499381a2ca18f010191f092ea",
+        "matches": true,
+        "member": ".github/workflows/zizmor.yml",
+        "release_file_sha256": "28789df0dd4e86070a531b982bbe365f9c914bc499381a2ca18f010191f092ea"
+      },
+      {
+        "archive_member_sha256": "8fb59015879aea2a3ca6e9c9e542ea949bf057b67b57d9e0fbbba4179a9acb61",
+        "matches": true,
+        "member": "Cargo.lock",
+        "release_file_sha256": "8fb59015879aea2a3ca6e9c9e542ea949bf057b67b57d9e0fbbba4179a9acb61"
+      },
+      {
+        "archive_member_sha256": "bba6f924880566e45c4e00d44dddbeb1360314d4cb9a1883fe957e2f7b60ecf2",
+        "matches": true,
+        "member": "pyproject.toml",
+        "release_file_sha256": "bba6f924880566e45c4e00d44dddbeb1360314d4cb9a1883fe957e2f7b60ecf2"
+      }
+    ],
+    "repository": "crate-py/rpds"
+  },
+  "source_records": [
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/source/.github/workflows/CI.yml",
+      "sha256": "71d5cb806e3cf41fea8aadfa4e9c4241f1e9516d0b2cc51ca25aba0aeb7096b5",
+      "url": "https://raw.githubusercontent.com/crate-py/rpds/c38c9795cc6a1b4d95bd1863e7164f889a638adf/.github/workflows/CI.yml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/source/.github/workflows/zizmor.yml",
+      "sha256": "28789df0dd4e86070a531b982bbe365f9c914bc499381a2ca18f010191f092ea",
+      "url": "https://raw.githubusercontent.com/crate-py/rpds/c38c9795cc6a1b4d95bd1863e7164f889a638adf/.github/workflows/zizmor.yml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/source/Cargo.lock",
+      "sha256": "8fb59015879aea2a3ca6e9c9e542ea949bf057b67b57d9e0fbbba4179a9acb61",
+      "url": "https://raw.githubusercontent.com/crate-py/rpds/c38c9795cc6a1b4d95bd1863e7164f889a638adf/Cargo.lock"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/source/Cargo.toml",
+      "sha256": "789c4004477da78b812ac5493f1d14f5610e3d3a96a4796fcd8174ce22fd1513",
+      "url": "https://raw.githubusercontent.com/crate-py/rpds/c38c9795cc6a1b4d95bd1863e7164f889a638adf/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-canary/upstream/source/pyproject.toml",
+      "sha256": "bba6f924880566e45c4e00d44dddbeb1360314d4cb9a1883fe957e2f7b60ecf2",
+      "url": "https://raw.githubusercontent.com/crate-py/rpds/c38c9795cc6a1b4d95bd1863e7164f889a638adf/pyproject.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/maturin-action/LICENSE",
+      "sha256": "f4a1e1b67d82997496952af1e970ebda93c5dfccfa41b4834f5bed8dbfb4b06f",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin-action/86b9d133d34bc1b40018696f782949dac11bd380/LICENSE"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/maturin-action/action.yml",
+      "sha256": "5db77e4ed0dcec54f2724668ee0228300385e7a7726fe2448d155d409dfe8918",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin-action/86b9d133d34bc1b40018696f782949dac11bd380/action.yml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/maturin-action/package.json",
+      "sha256": "33a0adefa9e08372af0960d17c3fd29d4050373a48bf5de5eb07c091a6825a78",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin-action/86b9d133d34bc1b40018696f782949dac11bd380/package.json"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/maturin-action/src/exec.ts",
+      "sha256": "6b39bb76d95fea9af68a938c7f0582cd40c5df654aaffdae11d4c17a2dec6ed6",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin-action/86b9d133d34bc1b40018696f782949dac11bd380/src/exec.ts"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/maturin-action/src/index.ts",
+      "sha256": "b38d4de4b6bb1c5e61e071774c3d05d7d52424e579aa9d45d8e7522773cab3df",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin-action/86b9d133d34bc1b40018696f782949dac11bd380/src/index.ts"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/.gitmodules",
+      "sha256": "9629c21b57e51a82b31ecbde99b7af4fb7c7f6105cc1a81cbc97c4684c441160",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/.gitmodules"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/COPYRIGHT",
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/COPYRIGHT"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/LICENSE-APACHE"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/LICENSE-MIT",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/LICENSE-MIT"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/Cargo.lock",
+      "sha256": "1ff935882a32eec06c7154d5b034fed19894ed56b73f25f046258474da902f35",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/Cargo.lock"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/Cargo.toml",
+      "sha256": "4edae29821d45751e44aa0f8a7a3e3b61fb9c71eaa3595965e7e57d03448a4dc",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/alloc/Cargo.toml",
+      "sha256": "ac6881ecf276cccd8be357aee1e3bc4300933dc4b60de0086885c7c38a85720d",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/compiler-builtins/Cargo.toml",
+      "sha256": "52df3e6f375d5befa5c95cbdd3360b611b1edf108af4057c02d0bb9021579888",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/core/Cargo.toml",
+      "sha256": "2d2c484df8a9bf9e32e33c05cca08987adf4f5a2698c707ee060a3edf6699b5d",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/panic_unwind/Cargo.toml",
+      "sha256": "b49ffdbbd5f894ac559c875af53354f30174c44d7cd7e0f25808262bb972590f",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/panic_unwind/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/std/Cargo.toml",
+      "sha256": "8039e2509a082251502fd014b3157e68250b488f84657af3c6bee05e2f1286e5",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/std/build.rs",
+      "sha256": "2267f36b250a8034c997e257da97d3759cfa1ac0c98b7e785de69dc6d13074ab",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/build.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-followup/rust/library/unwind/Cargo.toml",
+      "sha256": "cde3322f8dcdabd1bba87e0412073ded92a28d2e5b49b4a3eb62d79e137d2013",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/unwind/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/REUSE.toml",
+      "sha256": "854a41f615ff32a7402ad4b27326a5ed5896df2c7f048d87865068d2f69ccea1",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/REUSE.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/compiler-builtins/LICENSE.txt",
+      "sha256": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/LICENSE.txt"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/compiler-builtins/compiler-builtins/Cargo.toml",
+      "sha256": "c3d5d0ef92a59f20f351694550b75f68904df6e61111d09b0feebb516b1cbacc",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/compiler-builtins/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/compiler-builtins/compiler-builtins/build.rs",
+      "sha256": "a2eed1db1478f8c311ae6a2a37b1f50407e9b8f5c2fa2efc71e11363f4e7bb21",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/compiler-builtins/build.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/portable-simd/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/portable-simd/LICENSE-APACHE"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/portable-simd/LICENSE-MIT",
+      "sha256": "eb07d497d26e6d68fbc76e793f5e5c9cfa197df2a580e47383569c287a55edf9",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/portable-simd/LICENSE-MIT"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/std/src/sys/alloc/unix.rs",
+      "sha256": "b8faed6cbe28b9562f423978ee83b3a28fff64108334ae1d4dffb4e5e5f6db0b",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/sys/alloc/unix.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/std/src/sys/backtrace.rs",
+      "sha256": "28a563c4c1a19072995dc22c7637f578354b0954f105cbdb484e93af11636685",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/sys/backtrace.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/std_detect/Cargo.toml",
+      "sha256": "8f30bcb23278c9fa1493d9b4e31b9ae233a4d18a74897dc6e2b1b9e5c5889ad1",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std_detect/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/stdarch/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/stdarch/LICENSE-APACHE"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/stdarch/LICENSE-MIT",
+      "sha256": "29662666b44dff84977b46e05642cdef910bc3a93a17b5fd86e632bafa59cf21",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/stdarch/LICENSE-MIT"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/library/unwind/src/lib.rs",
+      "sha256": "5204d7c0054eac29942708dddc6cb5acdb4d3c4378b03af7965c06b6fd5e479a",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/unwind/src/lib.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/license-metadata.json",
+      "sha256": "7c693ea746d879a27c3db8ae26131090d0cd89c36f79550ea6674b97e2da9a03",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/license-metadata.json"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime/rust/src/bootstrap/src/core/build_steps/compile.rs",
+      "sha256": "9a81b738a8b3cf2688e3af07910dd0432faf6be41d93da9c8ce607a8ea9a9b9e",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/src/bootstrap/src/core/build_steps/compile.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/maturin/src/bridge.rs",
+      "sha256": "b25c22fc644d76b1c48d22c64e0f0584b36acfcea4deadf52a822748dff2b076",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin/39f1b16aa30756867d20a32342445fd122799932/src/bridge.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/maturin/src/build_context.rs",
+      "sha256": "f0356f67bb4a9548109c1b48cc457fb16bedc31367cf8c501a7ec171dafba74a",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin/39f1b16aa30756867d20a32342445fd122799932/src/build_context.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/maturin/src/compile.rs",
+      "sha256": "9ca2f2d7f473ad3560710d8ce0ac10cea157c8e3c55ec71c8653f3d2246ae21f",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin/39f1b16aa30756867d20a32342445fd122799932/src/compile.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/maturin/src/lib.rs",
+      "sha256": "230654ee4b21951738a8facf89ca8cfe58e3f4f1ba2d24ad3caa85345066f846",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin/39f1b16aa30756867d20a32342445fd122799932/src/lib.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-driver/maturin/src/project_layout.rs",
+      "sha256": "f0fa272c2ed56e31dc11aae089747782ae69278161994a70f6310d2c2848f7b2",
+      "url": "https://raw.githubusercontent.com/PyO3/maturin/39f1b16aa30756867d20a32342445fd122799932/src/project_layout.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/rust/library/std/src/lib.rs",
+      "sha256": "6be39c14a7fc918d75f419ea5da36338ab9cf40fa6428cc58d8b14de54fa1f31",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/lib.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/rust/library/core/src/unicode/unicode_data.rs",
+      "sha256": "3df88a35b36e30105b63f443cf6820190234f5fe2df21e66e51474171eccd12b",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/unicode/unicode_data.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/rust/library/compiler-builtins/compiler-builtins/src/lib.rs",
+      "sha256": "4acec2d4eb9ea7b6533ac7e8e0939557f5e9547d52b22ae54a13ccbe7e1ff0e1",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/compiler-builtins/src/lib.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/rust/library/compiler-builtins/compiler-builtins/src/math/mod.rs",
+      "sha256": "3d3b1d5ffaad89bb360993d7b93b50da9812e583b344d52be20dfcbd288c6d7d",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/compiler-builtins/src/math/mod.rs"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/rust/library/compiler-builtins/libm/Cargo.toml",
+      "sha256": "8bfecd25644619fc64accac858d3f6a844aa232f5825fa0d7bae49ca25e603ff",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/compiler-builtins/libm/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/backtrace/Cargo.toml",
+      "sha256": "1a26a7cc94d084a2928cc01d7708bfe17a237ce8a1e18e49e0ba63de95e97f21",
+      "url": "https://raw.githubusercontent.com/rust-lang/backtrace-rs/b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c/Cargo.toml"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/backtrace/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "url": "https://raw.githubusercontent.com/rust-lang/backtrace-rs/b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c/LICENSE-MIT"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/backtrace/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "url": "https://raw.githubusercontent.com/rust-lang/backtrace-rs/b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c/LICENSE-APACHE"
+    },
+    {
+      "retained_path": "tmp/incorporation-rust/rpds-runtime-extra-final/backtrace/src/lib.rs",
+      "sha256": "6d7f5afc9a30f106adfa21c9c0d7bde4afcd492e4de5011934127ad2f2a1a00d",
+      "url": "https://raw.githubusercontent.com/rust-lang/backtrace-rs/b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c/src/lib.rs"
+    }
+  ],
+  "status_definitions": {
+    "correlated-selected-source": "Checked archive is selected by an offline non-dev target graph and release recipe; exact linked portions remain unproved.",
+    "excluded-from-current-target-resolution": "Not selected by the stated target non-dev graph, rather than presumed absent because no string was found.",
+    "verified-binary-source-reference": "Hash-bound native member contains the recorded source path at the recorded byte offset; no execution claim."
+  },
+  "version": "0.30.0",
+  "wheels": [
+    {
+      "filename": "rpds_py-0.30.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "native_members": [
+        {
+          "compiler_source_commits": [
+            "ed61e7d7e242494fb7057f2657300d9e77bb4fcb"
+          ],
+          "interpretation": "Positive embedded strings identify referenced source paths; absence is not exclusion, and paths alone are not executed-command evidence.",
+          "member": "rpds/rpds.cpython-313-aarch64-linux-gnu.so",
+          "rust_source_references": [
+            {
+              "offset": 550416,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/iter/traits/iterator.rs"
+            },
+            {
+              "offset": 551661,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/slice.rs"
+            },
+            {
+              "offset": 555912,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/str.rs"
+            },
+            {
+              "offset": 556047,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/thread/local.rs"
+            },
+            {
+              "offset": 556127,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/raw_vec/mod.rs"
+            },
+            {
+              "offset": 557486,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/string.rs"
+            },
+            {
+              "offset": 558096,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/ops/function.rs"
+            },
+            {
+              "offset": 558177,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/sync/poison/once.rs"
+            },
+            {
+              "offset": 566098,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/boxed/convert.rs"
+            },
+            {
+              "offset": 566238,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/navigate.rs"
+            },
+            {
+              "offset": 566794,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/vec/mod.rs"
+            },
+            {
+              "offset": 567483,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/time.rs"
+            },
+            {
+              "offset": 568364,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/str/pattern.rs"
+            },
+            {
+              "offset": 568444,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/cell/once.rs"
+            },
+            {
+              "offset": 568522,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/slice/sort/stable/quicksort.rs"
+            },
+            {
+              "offset": 568618,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/map/entry.rs"
+            },
+            {
+              "offset": 568715,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/node.rs"
+            },
+            {
+              "offset": 568807,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/boxed.rs"
+            },
+            {
+              "offset": 568882,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/num/wrapping.rs"
+            },
+            {
+              "offset": 574661,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/num/mod.rs"
+            },
+            {
+              "offset": 577285,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/wtf8.rs"
+            },
+            {
+              "offset": 550518,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversion.rs"
+            },
+            {
+              "offset": 550607,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/instance.rs"
+            },
+            {
+              "offset": 550694,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/dict.rs"
+            },
+            {
+              "offset": 553341,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/extract_argument.rs"
+            },
+            {
+              "offset": 553713,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 553812,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 554172,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/cpython/abstract_.rs"
+            },
+            {
+              "offset": 554272,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mapping.rs"
+            },
+            {
+              "offset": 555114,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 555838,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/queue/mod.rs"
+            },
+            {
+              "offset": 556360,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pycell/impl_.rs"
+            },
+            {
+              "offset": 556502,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/lib.rs"
+            },
+            {
+              "offset": 556588,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/arc.rs"
+            },
+            {
+              "offset": 556683,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/list.rs"
+            },
+            {
+              "offset": 556772,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/complex.rs"
+            },
+            {
+              "offset": 556864,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/anyref.rs"
+            },
+            {
+              "offset": 556977,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 557068,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/proxy.rs"
+            },
+            {
+              "offset": 557166,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/weakref/reference.rs"
+            },
+            {
+              "offset": 557413,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/mod.rs"
+            },
+            {
+              "offset": 557575,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/impls.rs"
+            },
+            {
+              "offset": 557663,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 558330,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/frozenset.rs"
+            },
+            {
+              "offset": 558424,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/marker.rs"
+            },
+            {
+              "offset": 558518,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/internal/state.rs"
+            },
+            {
+              "offset": 559129,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/sequence.rs"
+            },
+            {
+              "offset": 559502,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/osstr.rs"
+            },
+            {
+              "offset": 559615,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 560389,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/num.rs"
+            },
+            {
+              "offset": 560487,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/doc.rs"
+            },
+            {
+              "offset": 560583,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/freelist.rs"
+            },
+            {
+              "offset": 560757,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/interpreter_lifecycle.rs"
+            },
+            {
+              "offset": 560857,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/frompyobject.rs"
+            },
+            {
+              "offset": 560954,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/bytes.rs"
+            },
+            {
+              "offset": 561277,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/lazy_type_object.rs"
+            },
+            {
+              "offset": 561386,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/sync.rs"
+            },
+            {
+              "offset": 561469,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass.rs"
+            },
+            {
+              "offset": 561561,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/panic.rs"
+            },
+            {
+              "offset": 561645,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/panic.rs"
+            },
+            {
+              "offset": 562117,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/slice.rs"
+            },
+            {
+              "offset": 562207,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/bytearray.rs"
+            },
+            {
+              "offset": 562301,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pybacked.rs"
+            },
+            {
+              "offset": 562484,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/exceptions.rs"
+            },
+            {
+              "offset": 562843,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mappingproxy.rs"
+            },
+            {
+              "offset": 562940,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/set.rs"
+            },
+            {
+              "offset": 563152,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/module.rs"
+            },
+            {
+              "offset": 563243,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/float.rs"
+            },
+            {
+              "offset": 563333,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/datetime.rs"
+            },
+            {
+              "offset": 563501,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.3/src/imp_std.rs"
+            },
+            {
+              "offset": 563592,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/lib.rs"
+            },
+            {
+              "offset": 563701,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/datetime.rs"
+            },
+            {
+              "offset": 566460,
+              "text": "gimli-0.32.0/src/read/line.rs"
+            },
+            {
+              "offset": 568974,
+              "text": "gimli-0.32.0/src/read/index.rs"
+            },
+            {
+              "offset": 569268,
+              "text": "addr2line-0.25.0/src/line.rs"
+            },
+            {
+              "offset": 569308,
+              "text": "addr2line-0.25.0/src/unit.rs"
+            },
+            {
+              "offset": 569348,
+              "text": "addr2line-0.25.0/src/function.rs"
+            },
+            {
+              "offset": 574748,
+              "text": "gimli-0.32.0/src/read/value.rs"
+            },
+            {
+              "offset": 574790,
+              "text": "gimli-0.32.0/src/read/abbrev.rs"
+            },
+            {
+              "offset": 575333,
+              "text": "rustc-demangle-0.1.26/src/v0.rs"
+            },
+            {
+              "offset": 575376,
+              "text": "rustc-demangle-0.1.26/src/legacy.rs"
+            },
+            {
+              "offset": 575423,
+              "text": "rustc-demangle-0.1.26/src/lib.rs"
+            },
+            {
+              "offset": 576507,
+              "text": "hashbrown-0.15.5/src/raw/mod.rs"
+            },
+            {
+              "offset": 576601,
+              "text": "miniz_oxide-0.8.9/src/inflate/output_buffer.rs"
+            },
+            {
+              "offset": 576659,
+              "text": "miniz_oxide-0.8.9/src/inflate/core.rs"
+            },
+            {
+              "offset": 733301,
+              "text": "rustc version 1.91.1 (ed61e7d7e 2025-11-07)"
+            }
+          ],
+          "sha256": "cbe9fa7eecabf91730edb6d77148fbf3305aa53027247d8ea962db583dcffd91"
+        }
+      ],
+      "sha256": "2771c6c15973347f50fece41fc447c054b7ac2ae0502388ce3b6738cd366e3d4",
+      "wheel_metadata": [
+        {
+          "member": "rpds_py-0.30.0.dist-info/METADATA",
+          "sha256": "cc01d097ddb9c7e07a29c9553ee8dd35cf920e85fb574f7b0c23d68138a716bf"
+        },
+        {
+          "member": "rpds_py-0.30.0.dist-info/WHEEL",
+          "sha256": "d880e5bfecf0add84da39c8884df59e8b15f5ccc0d63c67d37b6415f82600c09"
+        },
+        {
+          "member": "rpds_py-0.30.0.dist-info/licenses/LICENSE",
+          "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        }
+      ]
+    },
+    {
+      "filename": "rpds_py-0.30.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "native_members": [
+        {
+          "compiler_source_commits": [
+            "ed61e7d7e242494fb7057f2657300d9e77bb4fcb"
+          ],
+          "interpretation": "Positive embedded strings identify referenced source paths; absence is not exclusion, and paths alone are not executed-command evidence.",
+          "member": "rpds/rpds.cpython-313-darwin.so",
+          "rust_source_references": [
+            {
+              "offset": 566000,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/iter/traits/iterator.rs"
+            },
+            {
+              "offset": 567333,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/slice.rs"
+            },
+            {
+              "offset": 567517,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/slice.rs"
+            },
+            {
+              "offset": 568044,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/iter/traits/iterator.rs"
+            },
+            {
+              "offset": 568494,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/raw_vec/mod.rs"
+            },
+            {
+              "offset": 568867,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/str.rs"
+            },
+            {
+              "offset": 569256,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/slice.rs"
+            },
+            {
+              "offset": 569331,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/string.rs"
+            },
+            {
+              "offset": 569620,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/sync/poison/once.rs"
+            },
+            {
+              "offset": 569704,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/string.rs"
+            },
+            {
+              "offset": 570023,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/ops/function.rs"
+            },
+            {
+              "offset": 570359,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/sync/poison/once.rs"
+            },
+            {
+              "offset": 570551,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/raw_vec/mod.rs"
+            },
+            {
+              "offset": 571033,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/str/pattern.rs"
+            },
+            {
+              "offset": 571967,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/navigate.rs"
+            },
+            {
+              "offset": 572963,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/cell/once.rs"
+            },
+            {
+              "offset": 573041,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/slice/sort/stable/quicksort.rs"
+            },
+            {
+              "offset": 573137,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/map/entry.rs"
+            },
+            {
+              "offset": 573234,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/collections/btree/node.rs"
+            },
+            {
+              "offset": 573326,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/alloc/src/raw_vec/mod.rs"
+            },
+            {
+              "offset": 573407,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/num/wrapping.rs"
+            },
+            {
+              "offset": 573805,
+              "text": "/rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/char/methods.rs"
+            },
+            {
+              "offset": 566110,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversion.rs"
+            },
+            {
+              "offset": 566207,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/instance.rs"
+            },
+            {
+              "offset": 566302,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/dict.rs"
+            },
+            {
+              "offset": 567429,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/extract_argument.rs"
+            },
+            {
+              "offset": 567624,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 567731,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 567857,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/cpython/abstract_.rs"
+            },
+            {
+              "offset": 567965,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/mapping.rs"
+            },
+            {
+              "offset": 568154,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/sparse_array_usize/mod.rs"
+            },
+            {
+              "offset": 568408,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/map/hash_trie_map/mod.rs"
+            },
+            {
+              "offset": 568596,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pycell/impl_.rs"
+            },
+            {
+              "offset": 568695,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 568793,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/rpds-1.2.0/src/queue/mod.rs"
+            },
+            {
+              "offset": 568966,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/triomphe-0.1.15/src/lib.rs"
+            },
+            {
+              "offset": 569060,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 569178,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 569428,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 569528,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 569801,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/err/err_state.rs"
+            },
+            {
+              "offset": 569943,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/internal/state.rs"
+            },
+            {
+              "offset": 570125,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/module.rs"
+            },
+            {
+              "offset": 570224,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/pyclass/create_type_object.rs"
+            },
+            {
+              "offset": 570464,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/interpreter_lifecycle.rs"
+            },
+            {
+              "offset": 570653,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/conversions/std/num.rs"
+            },
+            {
+              "offset": 570759,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/string.rs"
+            },
+            {
+              "offset": 570858,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/tuple.rs"
+            },
+            {
+              "offset": 570956,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/panic.rs"
+            },
+            {
+              "offset": 571134,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/impl_/pyclass/lazy_type_object.rs"
+            },
+            {
+              "offset": 571251,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/sync.rs"
+            },
+            {
+              "offset": 571342,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/panic.rs"
+            },
+            {
+              "offset": 571698,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.27.2/src/types/list.rs"
+            },
+            {
+              "offset": 571795,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.3/src/imp_std.rs"
+            },
+            {
+              "offset": 571894,
+              "text": "registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.27.2/src/lib.rs"
+            },
+            {
+              "offset": 572104,
+              "text": "gimli-0.32.0/src/read/line.rs"
+            },
+            {
+              "offset": 573499,
+              "text": "object-0.37.3/src/read/macho/symbol.rs"
+            },
+            {
+              "offset": 573549,
+              "text": "object-0.37.3/src/read/archive.rs"
+            },
+            {
+              "offset": 573692,
+              "text": "addr2line-0.25.0/src/line.rs"
+            },
+            {
+              "offset": 573732,
+              "text": "addr2line-0.25.0/src/unit.rs"
+            },
+            {
+              "offset": 573772,
+              "text": "addr2line-0.25.0/src/function.rs"
+            },
+            {
+              "offset": 573897,
+              "text": "gimli-0.32.0/src/read/abbrev.rs"
+            },
+            {
+              "offset": 573940,
+              "text": "rustc-demangle-0.1.26/src/v0.rs"
+            },
+            {
+              "offset": 573983,
+              "text": "rustc-demangle-0.1.26/src/legacy.rs"
+            },
+            {
+              "offset": 574030,
+              "text": "rustc-demangle-0.1.26/src/lib.rs"
+            },
+            {
+              "offset": 574074,
+              "text": "hashbrown-0.15.5/src/raw/mod.rs"
+            }
+          ],
+          "sha256": "0c4713c526c874b093082854e57f82cebfce069d486407a77f06ed45fd811701"
+        }
+      ],
+      "sha256": "e7536cd91353c5273434b4e003cbda89034d67e7710eab8761fd918ec6c69cf8",
+      "wheel_metadata": [
+        {
+          "member": "rpds_py-0.30.0.dist-info/METADATA",
+          "sha256": "cc01d097ddb9c7e07a29c9553ee8dd35cf920e85fb574f7b0c23d68138a716bf"
+        },
+        {
+          "member": "rpds_py-0.30.0.dist-info/WHEEL",
+          "sha256": "5a3cc07efaaeb7f4395da7f5e0e0606fd66c9d81dd55177ba3418301ac952f42"
+        },
+        {
+          "member": "rpds_py-0.30.0.dist-info/licenses/LICENSE",
+          "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        }
+      ]
+    }
+  ]
+}

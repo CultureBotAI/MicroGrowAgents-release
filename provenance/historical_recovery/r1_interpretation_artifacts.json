@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source_receipt": "2026-09-13.json",
+  "artifacts": {
+    "request.txt": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/request.txt",
+      "sha256": "ddb136e344f7a62c250ceb3924abb9ed23100266a7f45855a502007b2be014d2",
+      "bytes": 188
+    },
+    "evidence_request.txt": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/evidence_request.txt",
+      "sha256": "93a25f09b87781c5fdf10f9d91442682ad9afcfb342dd24b6ee97bdd66805264",
+      "bytes": 372
+    },
+    "original_report.md": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/original_report.md",
+      "sha256": "a60c9fed13ed4f7089e0b0963f623b61422274408c2ee0fe21a725d32b2e835c",
+      "bytes": 15590
+    },
+    "original_evidence.md": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/original_evidence.md",
+      "sha256": "3c9ad1611eff36a1f6fcf3a5d5a0d470343fb09fbc11f729a15da228ad89d588",
+      "bytes": 16643
+    },
+    "v11_recommendation_observation.txt": {
+      "path": "data/provenance/historical_recovery/r1_interpretation_20260213/v11_recommendation_observation.txt",
+      "sha256": "47fd561e0dcc9253f63313f311b474ffa5dc74f1ba4663ed357d7e0098b9e523",
+      "bytes": 2011,
+      "scope": "Exact native tool-result text; the retained file matches after adding one final newline. This is an observation pin, not proof of historical file byte identity."
+    }
+  },
+  "delivery_evidence": {
+    "original_report.md": {
+      "receipt_event": "r1_report_written"
+    },
+    "original_evidence.md": {
+      "source": "r1_interpretation",
+      "line": 2519,
+      "record_sha256": "180511bc90b48f71422cde8f6983cccb2a7bdca689cdbfe0449f579ac57514c8",
+      "timestamp_utc": "2026-02-13T02:47:59.878Z",
+      "tool_use_id": "toolu_01DbCTBNZDsxXYcVs1gtXBEQ",
+      "is_error": false
+    }
+  },
+  "events": {
+    "r1_v11_recommendation_read": {
+      "source": "r1_interpretation",
+      "line": 2455,
+      "record_sha256": "54632d3660f95631dc4214c93a660c1b1838c36b3fbac12155019c5772864e64",
+      "timestamp_utc": "2026-02-13T01:15:08.051Z",
+      "tool_use_id": "toolu_015hLcBwFEAt2eZ1bV93UWJ4",
+      "is_error": false,
+      "request_line": 2454,
+      "request_record_sha256": "29241ec62049f5125af31db0f70683c0a02316e6813a6b2380f6a57bf64e5d5e"
+    }
+  }
+}

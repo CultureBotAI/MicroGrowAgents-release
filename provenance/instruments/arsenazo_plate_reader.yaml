@@ -1,0 +1,78 @@
+# Instrument record (#254). Schema: src/microgrowagents/schema/instrument_assay.yaml
+instrument_id: agent:arsenazo_plate_reader
+name: >-
+  BioTek Synergy H4 (reader of the round-2 arsenazo assay plates; operator,
+  2026-12-10 and 2026-12-11)
+identity_status: ATTESTED
+plate_format: assay plates prepared from samples of the 96 deep-well culture plate
+culture_regime: SHAKEN
+channels:
+  - wavelength_nm: 600
+    quantity: cell_density
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      "OD600 is for biomass (with no sample processing and dye)" (Q2d). The
+      same-source-culture pairing with the 660 nm Nd read is what makes this
+      the joint-axis biomass (#241): same culture, same timepoint, two
+      preparations. The device of this undyed read is named by the
+      operator's reply of 2026-12-14: "Yes, in Round 2, the OD600 biomass read
+      was done on the same Synergy H4 reader as the arsenazo read"
+      (docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h; #2234). Until then the
+      attestation of the device covered the 660 nm arsenazo reads alone
+      (#2105).
+  - wavelength_nm: 660
+    quantity: nd_remaining
+    evidence_class: ATTESTED_BY_PARTICIPANT
+    note: >-
+      "we use abs660nm for arsenazo (after sample processing and adding dye)"
+      (Q2d), confirmed for rounds 1 and 2 on 2026-12-11 by pointing to the data
+      files' labels (answer 2 of docs/EXPERIMENTALIST_QS_RESOLVED.md section
+      0h), after a 650 nm answer of 2026-12-10. Calibrated to uM against the 48
+      in-plate standards.
+constraints:
+  - >-
+    The device is named by the operator's answers, not by an export: the
+    arsenazo data arrived as a processed wide table, with no instrument
+    header. On 2026-12-10 the operator answered "SYNERGY-H4 BIOTEK , 650nm" to
+    a question that asked for round 1's readers and round 2's arsenazo reader;
+    on 2026-12-11, asked whether it was the Synergy H4 for both rounds'
+    arsenazo reads, the operator answered "yes". That the "yes" confirms the
+    reader, and not only the wavelength, is the record's reading of it. The
+    serial, firmware and read settings remain unrecorded
+    (gap:missing_instrument_detail).
+  - >-
+    Round 3 is NOT covered: both answers concern rounds 1 and 2. Round 3's
+    deep-well and 650 nm arsenazo reads, with their modalities
+    (mod:r3_deepwell_od600, mod:r3_nd_650) and plan objectives, moved to
+    their own record, agent:arsenazo_plate_reader_r3 (UNRESOLVED), on
+    2026-12-12 (#2095).
+  - >-
+    The arsenazo plates are a separate set from the Odin biomass plates
+    (sibling cultures, different machines), which is why
+    measurement_modalities.yaml's former attribution of these reads to
+    agent:biolog_reader was corrected with #254. Cultures behind these plates
+    are the SHAKEN sibling set (incubator), not the Odin's static set; only
+    the preculture is shared.
+  - >-
+    The device attestation covers both preparations since the operator's
+    reply of 2026-12-14, which puts round 2's undyed OD600 biomass read on the
+    same Synergy H4 reader as the arsenazo read (#2234). Before that reply it
+    covered the 660 nm arsenazo reads alone (#2105), and the undyed 600 nm
+    preparation sat on this record because the round-2 plan pairs the two
+    preparations as one source-culture split (#241) and
+    check_instrument_assay_records.py refuses a pairing across two
+    instruments. The same-reader statement covers round 2's two
+    preparations. Of round 1 the reply says only that growth was read at
+    600 nm on the Synergy H4 (agent:plate_reader_r1).
+  - >-
+    Whether this is the same physical Synergy H4 as the round-1 reader
+    (agent:plate_reader_r1) is not stated. Do not merge the two agents.
+provenance_note: >-
+  Wavelengths and preparations attested by the operator (answer to Q2d;
+  answer 2 of 2026-12-11); the separate plate set, sibling cultures and
+  sampling from the deep-well plate from the owner's answers of 2026-08-05
+  (docs/INSTRUMENT_ASSAY_MAP.md); device of the arsenazo reads from the
+  operator's answers of 2026-12-10 and 2026-12-11, and device of the undyed
+  600 nm read from the reply of 2026-12-14
+  (docs/EXPERIMENTALIST_QS_RESOLVED.md section 0h); device-level detail
+  tracked under gap:missing_instrument_detail.

@@ -1,0 +1,35 @@
+gap_id: gap:r2_nd_loss_not_apportioned
+gap_type: MISSING_PARAMETER
+severity: MAJOR
+status: OPEN
+identified_at: '2026-08-04'
+affected_activities:
+- act:r2_measurement_nd
+- act:r2_nd_within_plate
+- act:r2_abiotic_correction
+description: 'Nd leaves the medium by at least three routes - cellular uptake, precipitation, and adsorption
+  to the plate - and no quantitative split between them exists. Asked as D4 2026-08-03 20:12, harvested
+  2026-08-04; the operator answered with an explicit no-number: ''there is precipitation of Nd, and adsorption
+  to the plate is plausible. We dont have a number for how much.'' STRENGTHENED 2026-08-05 (C8): ~90%
+  of the Nd precipitates in the ABIOTIC control, and the microbe INCREASES Nd solubility. So the paired
+  biotic-minus-abiotic contrast is not just an unapportioned depletion - it is CONFOUNDED by solubilisation
+  and soluble-Nd retention (and a 660 nm cell-scattering offset), so its favourable DIRECTION is no longer
+  given (''less Nd remaining = better biology'' may have the wrong sign) and it cannot be read as clean
+  uptake. Verbatim: docs/EXPERIMENTALIST_QS_RESOLVED.md SS0-pre and SS0d.'
+consequence: The headline round-2 depletion figure cannot be apportioned between biological uptake and
+  surface loss, so any wording that calls it uptake asserts a split the bench has stated does not exist.
+  arsenazo III measures Nd REMAINING IN SOLUTION, which is depletion by any route. Given C8, a biotic-minus-abiotic
+  contrast measures relative solubilisation, and 'lower Nd remaining is favourable' cannot be assumed.
+  Every Pareto, clustering, STATUS, figure, table and manuscript claim whose DIRECTION assumes lower soluble
+  Nd is better biology inherits this - it is more than a wording fix.
+remediation: 'Replacing ''uptake'' with ''depletion'' everywhere is NECESSARY BUT NOT SUFFICIENT. Classify
+  each round-2 Nd quantity as (a) apparent depletion from the nominal 15 uM dose, (b) soluble Nd remaining,
+  or (c) a paired biotic-minus-abiotic difference - and label (c) ''relative solubilisation / soluble-Nd
+  retention'', not ''uptake'' or bare ''depletion''. Remove ''uptake'', ''consumption'', ''bioaccumulation''
+  and any ''lower is better'' framing unless backed by compartment-specific measurement. Recompute or
+  retire every artifact whose direction assumes lower soluble Nd is favourable biology. Methods must disclose
+  the ~90% abiotic precipitation and that arsenazo measures soluble Nd only. Mechanistic closure needs
+  a paired mass balance (soluble + cell/plate-associated Nd, e.g. ICP-MS), which an Nd dose-response alone
+  does not give - and even the round-3 Nd dose-response now planned (B3c reversed 2026-08-06: round 3
+  VARIES Nd) cannot give it on its own. No further bench answer is needed for the wording/classification
+  work.'

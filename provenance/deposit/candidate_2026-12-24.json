@@ -1,0 +1,1997 @@
+{
+  "art_references_kept": [
+    {
+      "decision": "#1741",
+      "expected_matches": {
+        "hashes": 2,
+        "paths": 2
+      },
+      "note": "The approved redaction-derivation record. It covers the other redacted views too, and its bytes still name ART's index files, which do not ship, by path and SHA-256. Kept as pinned (owner decision of 2026-11-22).",
+      "repository_path": "data/redacted/frozen/derivation.json"
+    }
+  ],
+  "candidate_extensions": {
+    "art_590_run": "The five tracked files of ART's 590 nm run (#1787, #1847).",
+    "art_artifacts": "ART's 590 nm run is ART's reported result in this release (#1787, #1805): the two tables it delivered are payload, under the terms the person who ran it stated.",
+    "cited_results": "Result files the paper cites that a public reader cannot otherwise get (#1778); provenance/deposit/successor_additions_2026-12-24.json gives each file's pin, scan result and open items.",
+    "curated_inputs": "The distributable curated inputs (#1779); provenance/deposit/successor_additions_2026-12-24.json gives each file's pin and open items. The database is not part of this release.",
+    "derivation_records": "How each copy in this candidate was made, with both identities.",
+    "evaluation_reports": "The four report folders and the two receipts that the execution account of the Codex units cohort v1.1 indexes, in one archive (#2338); provenance/deposit/evaluation_reports_archive_2026-12-24.json gives each file in it, and the preservation receipt is in it as a masked copy.",
+    "fault_review_surveys": "The two surveys of the fault-handling review as issued, the marks of the four returned copies (#2316), and the marks and replies of three model reviewers, an exploratory addition that is not human review (#2334), in one archive.",
+    "ingredient_roles": "The MP medium's ingredients with their roles and properties, which the paper calls available.",
+    "ingredient_terms": "The licence record, the label and the citation updates of the two ingredient tables, in one archive of tracked files.",
+    "kg_sources": "The 2026-02-01 embedding and the node and edge files of both KG snapshots, the edge files as cleaned copies (#1842); the v2 embedding is identified, not deposited.",
+    "provenance_manifests": "The Round-0, Round-1 and Round-2 manifests and the campaign index, as deposit copies (#1601, #1733, #1776); provenance/deposit/manifest_views_2026-12-24.json says how each copy was made from its manifest of record.",
+    "round1_data": "The Round-1 data (#1846): the two workbooks as copies without a person's name, the six plate tables and the Nd tables' marker file, which the five Round-1 results need.",
+    "round1_results": "The Round-1 surrogate-refit folder (#1778, owner decision of 2026-11-25), carried with an open terms item.",
+    "round3_collection": "Not part of this release (owner decision of 2026-11-16). The Round-3 cultivation data under data/experimental/dbtl2/ belongs to the follow-up paper and is neither payload nor checksum-listed here; see provenance/deposit/release_scope_2026-11-16.json.",
+    "trial_records": "One record for each of the 120 fault trials and the 40 factor-selection trials run with OpenAI's Codex CLI: what the model was given, its tool calls, its answer and the registered score."
+  },
+  "candidate_id": "mga-deposit-2026-12-24",
+  "derived_from": {
+    "candidate_id": "mga-deposit-2026-12-23",
+    "candidate_source_commit": "0cf885207860350b4d8103b44be5747a94a78adf",
+    "path": "provenance/deposit/candidate_2026-12-23.json",
+    "sha256": "1dc50d96999fd819c0d068a2c9f103c25779f6fbf619114af942355045d68dd5",
+    "size_bytes": 113144
+  },
+  "doi_gap_coverage": {
+    "gap:r2_embedding_not_distributable": {
+      "cache_scope": "Retained caches are separate candidate supplements, not required by this gap's five-file source scope.",
+      "identity_check": "The 2026-02-01 embedding and the two node files are deposited unchanged: `uv run python scripts/hash_kg_artifacts.py verify --paths <their three paths>` checks them against kg_artifacts_manifest.json. The two edge files are cleaned copies: each is checked against the size and SHA-256 that this candidate and its derivation record under provenance/deposit/kg_edges_cleaned_2026-12-01/ give. kg_artifacts_manifest.json pins the originals and the v2 embedding, which are not deposited, so its full verify does not pass on a deposit installation.",
+      "proposed_groups": [
+        "kg_sources"
+      ],
+      "remaining": [
+        "approved DOI deposit",
+        "DOI-backed fresh acquisition, each file checked against its recorded identity"
+      ],
+      "scope": "the 2026-02-01 embedding and the node and edge files of both KG snapshots, the edge files as cleaned copies (#1842); the v2 embedding is identified, not deposited (gap amended by #1858)",
+      "status": "not_satisfied"
+    },
+    "gap:r2_primary_data_no_recovery_path": {
+      "identity_limit": "The original collection fingerprint remains uncheckable when its private workbook is withheld.",
+      "proposed_groups": [
+        "round2_collection",
+        "redaction_records"
+      ],
+      "remaining": [
+        "approved DOI deposit",
+        "fresh acquisition of selected originals and approved view/record",
+        "integrity verification"
+      ],
+      "status": "not_satisfied"
+    }
+  },
+  "excluded_originals": [
+    {
+      "disposition": "withheld",
+      "reason": "Withheld (privacy); original remains private and unchanged.",
+      "repository_path": "MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz",
+      "sha256": "d7e681d372f6cd96b4b88a13b160160a32faa496c97f5bf3c8907fded0f12d8e",
+      "source_ref": "provenance/frozen_distribution/availability.json"
+    },
+    {
+      "disposition": "withheld",
+      "reason": "Withheld by this project (privacy); the original is unchanged and is not distributed here. An identical file is public in the collaborator's repository (found 2026-11-26, #1820).",
+      "repository_path": "data/experimental/round2_validation/48well/05222026_top5_media_dbtl1.xlsx",
+      "sha256": "91795c6a966e624131890990c13768186be71926bf6ac502ee352b94fd94e150",
+      "source_ref": "provenance/frozen_distribution/availability.json"
+    },
+    {
+      "disposition": "unavailable",
+      "reason": "Not distributed: KEGG-derived mapping; redistribution is restricted by the source licence.",
+      "repository_path": "data/references/ko_to_ec_map.tsv",
+      "sha256": "c4233eab082b2dea1909b53a5b09b7651c4094cd4f3b1477fc3ff21b49756121",
+      "source_ref": "provenance/input_availability.json"
+    },
+    {
+      "disposition": "unavailable",
+      "reason": "Not distributed: KEGG-derived mapping; redistribution is restricted by the source licence.",
+      "repository_path": "data/references/ko_to_ec_map.yaml",
+      "sha256": "50895994afe214b71aa8e63490b457b7f0026a44ec0ccf06489fc6b1a3b2189d",
+      "source_ref": "provenance/input_availability.json"
+    },
+    {
+      "disposition": "unavailable",
+      "reason": "Not distributed: KEGG-derived mapping; redistribution is restricted by the source licence.",
+      "repository_path": "data/references/ko_to_go_map_uniprot.tsv",
+      "sha256": "0f5ea366b3d0b082d70d3f898a9725c44598e29cc3e16d24f2b0f8a5534699e9",
+      "source_ref": "provenance/input_availability.json"
+    },
+    {
+      "disposition": "unavailable",
+      "reason": "Not distributed: KEGG-derived mapping; redistribution is restricted by the source licence.",
+      "repository_path": "data/references/ko_to_go_map_uniprot.yaml",
+      "sha256": "911f787e7b4bd9b99181bdca04643fd255c20d112215ed1622b299a0bd243f86",
+      "source_ref": "provenance/input_availability.json"
+    },
+    {
+      "disposition": "withheld",
+      "reason": "Withheld (privacy); the pinned original remains private and unchanged.",
+      "repository_path": "data/references/nd_pqq_precipitation_reference.yaml",
+      "sha256": "5736cfce04707a1b7b5dc31be5f4fce86f5ae8a8024cdc881e4348c7696c5779",
+      "source_ref": "provenance/input_availability.json"
+    },
+    {
+      "disposition": "replaced_by_a_cleaned_copy",
+      "reason": "KG-Microbe's bytes carry stray carriage returns (#1842); a copy without them ships, and kg_artifacts_manifest.json keeps pinning this original.",
+      "repository_path": "data/raw/kg_microbe_core/historical/merged-kg_edges.tsv",
+      "sha256": "22ba418c21809b67691eac3cf9d394f6c57a6cf336bd52ad3cc1a679b9ce8568",
+      "source_ref": "provenance/deposit/kg_edges_cleaned_2026-12-01/"
+    },
+    {
+      "disposition": "replaced_by_a_cleaned_copy",
+      "reason": "KG-Microbe's bytes carry stray carriage returns (#1842); a copy without them ships, and kg_artifacts_manifest.json keeps pinning this original.",
+      "repository_path": "data/raw/kg_microbe_core/merged-kg_edges.tsv",
+      "sha256": "d13812a436bd0b1c51cfe20c97076912a131f72b2b8e8ca3bb2db15095ab9ebb",
+      "source_ref": "provenance/deposit/kg_edges_cleaned_2026-12-01/"
+    },
+    {
+      "disposition": "withheld",
+      "reason": "Holds a person's name; a copy without it ships (owner decisions of 2026-12-01).",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.xlsx",
+      "sha256": "fdfa5c1fbc6729e0a2f8986e21d74095a53ff5f8d26aea9c54bd5bf8ba50f846",
+      "source_ref": "provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json"
+    },
+    {
+      "disposition": "withheld",
+      "reason": "Holds a person's name; a copy without it ships (owner decisions of 2026-12-01).",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.xlsx",
+      "sha256": "ca6111094cafc62d1deaa1e26216732a5457f4e6bee22b6a5780cac5cbc5a96c",
+      "source_ref": "provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json"
+    },
+    {
+      "disposition": "not_deposited",
+      "reason": "No single licence meets GTDB's and BactoTraits's share-alike terms (KG review decision 2); its identity stays recorded in provenance/reproduction/embedding_identity_2026-10-06.json.",
+      "repository_path": "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz",
+      "sha256": "0de03c4d059be0890cbb820459af36c15dc4c3be6f053aae4ed0948cffff48b2",
+      "source_ref": "provenance/deposit/kg_embeddings_terms_review_2026-11-29.json"
+    },
+    {
+      "disposition": "not_deposited",
+      "reason": "Left out by the owner's decision of 2026-12-22 (#1852), which reverses those of 2026-11-30 and 2026-12-01: the person who ran ART gave no terms for the three saved model objects and said that they may be left out, and ART's academic licence does not mention trained models (#1439).",
+      "repository_path": "data/art_590_run/art_output/art.cpkl",
+      "sha256": "9c52d42b93ea2138fde1911dd8fa62556e9515aba8249b2bfb61e2a662ba7058",
+      "source_ref": "provenance/deposit/art_590_model_objects_2026-12-01.json"
+    },
+    {
+      "disposition": "not_deposited",
+      "reason": "Left out by the owner's decision of 2026-12-22 (#1852), which reverses those of 2026-11-30 and 2026-12-01: the person who ran ART gave no terms for the three saved model objects and said that they may be left out, and ART's academic licence does not mention trained models (#1439).",
+      "repository_path": "data/art_590_run/art_output/art_exploitation.cpkl",
+      "sha256": "5b0b1d17913dc7ed0df17e8cbf04efc0bb32b347e4fdf4e56ec4fbb5d59beb34",
+      "source_ref": "provenance/deposit/art_590_model_objects_2026-12-01.json"
+    },
+    {
+      "disposition": "not_deposited",
+      "reason": "Left out by the owner's decision of 2026-12-22 (#1852), which reverses those of 2026-11-30 and 2026-12-01: the person who ran ART gave no terms for the three saved model objects and said that they may be left out, and ART's academic licence does not mention trained models (#1439).",
+      "repository_path": "data/art_590_run/art_output/art_exploration.cpkl",
+      "sha256": "e14447f8b4c9a0b25b4c8252270cffa0d68e39d58133eb23df4cd838ede32a65",
+      "source_ref": "provenance/deposit/art_590_model_objects_2026-12-01.json"
+    },
+    {
+      "disposition": "withheld",
+      "reason": "Holds a home path with a user name; a copy with the name masked ships (owner decision of 2026-12-23, #2338), and the execution account keeps pinning this original.",
+      "repository_path": "outputs/913-completed-ladder-preservation-20260915T0546Z.json",
+      "sha256": "2b9f4ad020d62b7ac9f0cde7bfbcb5d6c89cd46d710639a42b25b281e6a19997",
+      "source_ref": "provenance/deposit/evaluation_reports_archive_2026-12-24.json"
+    }
+  ],
+  "generator": "scripts/adhoc/prepare_deposit_candidate_20261224.py",
+  "known_limits": [
+    {
+      "about": "provenance/replay_inputs/matched_culture_pareto.json",
+      "decision": "Owner decision of 2026-12-20: that archive is not superseded, so the five sidecars stay as recorded and the clause stays in them.",
+      "issue": "#2235",
+      "limit": "Five recorded sidecars that describe Round-2 measurements carry a note with the clause that Round 1's 600 nm is inferred, not recorded. Since the attestation of 2026-12-14 that wavelength is attested (#2234), and the modality registry says so. Each sidecar's own fields, which describe its Round-2 measurement, are right. The sidecars are not members of this deposit. Redacted views of two of them are members of the separately distributed archive of replay inputs, which provenance/replay_inputs/matched_culture_pareto.json pins."
+    }
+  ],
+  "member_counts": {
+    "after": {
+      "art_590_run": 5,
+      "art_artifacts": 2,
+      "cited_results": 15,
+      "curated_inputs": 20,
+      "derivation_records": 4,
+      "evaluation_reports": 1,
+      "fault_review_surveys": 1,
+      "ingredient_roles": 1,
+      "ingredient_terms": 1,
+      "kg_caches": 2,
+      "kg_sources": 5,
+      "provenance_manifests": 5,
+      "redaction_records": 1,
+      "round1_data": 9,
+      "round1_results": 5,
+      "round2_collection": 19,
+      "trial_records": 1
+    },
+    "before": {
+      "art_590_run": 5,
+      "art_artifacts": 2,
+      "cited_results": 15,
+      "curated_inputs": 20,
+      "derivation_records": 4,
+      "fault_review_surveys": 1,
+      "ingredient_roles": 1,
+      "ingredient_terms": 1,
+      "kg_caches": 2,
+      "kg_sources": 5,
+      "provenance_manifests": 5,
+      "redaction_records": 1,
+      "round1_data": 9,
+      "round1_results": 5,
+      "round2_collection": 19,
+      "trial_records": 1
+    }
+  },
+  "outside_candidate_scope": [
+    "Other frozen outputs and broad existing archives are not implicitly selected.",
+    "The frozen database is outside this candidate (#1779); the distributable curated inputs are payload.",
+    "KEGG-derived maps, LPSN export and taxonomy edge source remain excluded from redistribution.",
+    "GTDB is upstream-fetched, not proposed as a redistributed payload.",
+    "Round-3 cultivation data (data/experimental/dbtl2/) belongs to the follow-up paper.",
+    "The 2026-04-25 v2 embedding is not deposited (KG review decision 2, 2026-11-29); its size and SHA-256 stay recorded in provenance/reproduction/embedding_identity_2026-10-06.json.",
+    "Of ART's 590 nm run, the local change to ART, the run's archive as it is, its checkpoints folder and its three saved model objects are left out (operator, 2026-11-30; owner, 2026-12-01 and 2026-12-22)."
+  ],
+  "payload_items": [
+    {
+      "acquisition_path": "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz",
+      "deposit_path": "repository_files/data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz",
+      "group": "kg_caches",
+      "identity_scope": "retained_cache_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/combined_ingredients.npz",
+      "sha256": "0ef4ab2216975a8bb1f9aa39fbd0d33b7840ec89c47d71119ac956ae37160855",
+      "size_bytes": 448526550,
+      "source_refs": [
+        "kg_artifacts_manifest.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/cache/embeddings/metadata.json",
+      "deposit_path": "repository_files/data/cache/embeddings/metadata.json",
+      "group": "kg_caches",
+      "identity_scope": "retained_cache_record",
+      "open_items": [
+        "describes the 2026-04-25 v2 embedding's cache build (its source_file and its node counts), not the 2026-02-01 build that the deposited combined_ingredients.npz was made from; it is kept as recorded (owner decision of 2026-12-01, #1843)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/cache/embeddings/metadata.json",
+      "sha256": "8b5a13f85c66b4eefce8022099cb59f165d8a5442d25749d9c3e208f7664b88f",
+      "size_bytes": 1080,
+      "source_refs": [
+        "kg_artifacts_manifest.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/cleaned/kg_microbe_core/historical/merged-kg_edges.cleaned.tsv",
+      "deposit_path": "repository_files/data/cleaned/kg_microbe_core/historical/merged-kg_edges.cleaned.tsv",
+      "derivation_record": "provenance/deposit/kg_edges_cleaned_2026-12-01/historical_merged-kg_edges.json",
+      "group": "kg_sources",
+      "identity_scope": "derived_copy_with_a_derivation_record",
+      "original_path": "data/raw/kg_microbe_core/historical/merged-kg_edges.tsv",
+      "original_sha256": "22ba418c21809b67691eac3cf9d394f6c57a6cf336bd52ad3cc1a679b9ce8568",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/cleaned/kg_microbe_core/historical/merged-kg_edges.cleaned.tsv",
+      "sha256": "79678892cf93b52b47e5f5f2f69873953bf21720f4f4dfe0d1aa873925f45aa9",
+      "size_bytes": 1076758999,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/kg_edges_cleaned_2026-12-01/historical_merged-kg_edges.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/cleaned/kg_microbe_core/merged-kg_edges.cleaned.tsv",
+      "deposit_path": "repository_files/data/cleaned/kg_microbe_core/merged-kg_edges.cleaned.tsv",
+      "derivation_record": "provenance/deposit/kg_edges_cleaned_2026-12-01/merged-kg_edges.json",
+      "group": "kg_sources",
+      "identity_scope": "derived_copy_with_a_derivation_record",
+      "original_path": "data/raw/kg_microbe_core/merged-kg_edges.tsv",
+      "original_sha256": "d13812a436bd0b1c51cfe20c97076912a131f72b2b8e8ca3bb2db15095ab9ebb",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/cleaned/kg_microbe_core/merged-kg_edges.cleaned.tsv",
+      "sha256": "9ca9f7317059797feec54cd120d0739502d5915983550c1d0b2c4e6ad671d2f4",
+      "size_bytes": 1034065585,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/kg_edges_cleaned_2026-12-01/merged-kg_edges.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/corrections/additional_corrections_found.yaml",
+      "deposit_path": "repository_files/data/corrections/additional_corrections_found.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/corrections/additional_corrections_found.yaml",
+      "sha256": "ced3699008e37dc89f568289d5863eaf2efeaa7ed5bc9fe8bf496786bf3bcc91",
+      "size_bytes": 4346,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/corrections/doi_correction_suggestions.json",
+      "deposit_path": "repository_files/data/corrections/doi_correction_suggestions.json",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/corrections/doi_correction_suggestions.json",
+      "sha256": "d04c249cde42f242441de9be0ff4e131512cc535c322da0126d10e7823fa244f",
+      "size_bytes": 1001,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/corrections/doi_corrections.yaml",
+      "deposit_path": "repository_files/data/corrections/doi_corrections.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/corrections/doi_corrections.yaml",
+      "sha256": "bc0a5124e548b76d930024638b88bde75eabfda2a80e9fd1ab2a5f29bb8c70e9",
+      "size_bytes": 5840,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/corrections/doi_corrections_17_invalid.yaml",
+      "deposit_path": "repository_files/data/corrections/doi_corrections_17_invalid.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/corrections/doi_corrections_17_invalid.yaml",
+      "sha256": "940e03bab667dbfb96d6a8b594a7c93df3d6c249949266afe2a386fd5a88246e",
+      "size_bytes": 6900,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/corrections/replacement_dois_researched.yaml",
+      "deposit_path": "repository_files/data/corrections/replacement_dois_researched.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/corrections/replacement_dois_researched.yaml",
+      "sha256": "dc7528c6023bb54d74d2c0079b842783a5240e2f585350616690bc40d38a2f62",
+      "size_bytes": 5651,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz",
+      "deposit_path": "repository_files/data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz",
+      "group": "kg_sources",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz",
+      "sha256": "f95729c1ce4d2b9c36344dc1c5226139dfbbf282522a77a9cdd10b72fe169493",
+      "size_bytes": 3481466528,
+      "source_refs": [
+        "kg_artifacts_manifest.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv",
+      "group": "round1_data",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate1.tsv",
+      "sha256": "50135e9ededf851e166a496940a685c2c3dbf79bbbd203759606810221a1dd04",
+      "size_bytes": 14584,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv",
+      "group": "round1_data",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate2.tsv",
+      "sha256": "cba55733328db41257b867ed43ae657427f0873d30cc5dfe0e11466b2643daf9",
+      "size_bytes": 14598,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv",
+      "group": "round1_data",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/plate3.tsv",
+      "sha256": "30605c2cdc5aa840be1d4feb442aa23c0cddfb4be1511edfe9a30e1d818c222d",
+      "size_bytes": 14624,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/.measurement_type",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/.measurement_type",
+      "group": "round1_data",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/.measurement_type",
+      "sha256": "adfef0a1da3319be895fa8df65f208a354e7a9b26fa0faf1f3023ea05913da66",
+      "size_bytes": 5,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate1.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate1.tsv",
+      "group": "round1_data",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate1.tsv",
+      "sha256": "b7f2af102db8611c648d9602441e72b4584eb64601eac412a17fd8bc2177e344",
+      "size_bytes": 16362,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate2.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate2.tsv",
+      "group": "round1_data",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate2.tsv",
+      "sha256": "f4015cb937155fc89040c59271e2d6bde9160be263acb60f713d997bf60d8364",
+      "size_bytes": 16418,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate3.tsv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate3.tsv",
+      "group": "round1_data",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate3.tsv",
+      "sha256": "cc82c2d303f8bdefb8da83b7cd6fdde863d207aa5aec030d256a766e4f4c20ec",
+      "size_bytes": 16322,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/README.md",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/README.md",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/README.md",
+      "sha256": "8c1e16451783ebec15dd5e2cbda866a526451587040ce3a21a853869af672b9e",
+      "size_bytes": 6311,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_1c_14a_5683f0c2-896e-414c-9a11-15a929454386_SN1_1c_RawReads.csv",
+      "sha256": "eebcd006a53336050373fa4ed1198b274a5877563145f154dd42a318aba7d2d2",
+      "size_bytes": 635813,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_2c_14b_131e4d8e-bb52-452c-9cd4-d0e2e3086622_SN1_2c_RawReads.csv",
+      "sha256": "da970e3eae004bbad6fd585bc785ad300c21fae73fe294a710d3bf7608647a60",
+      "size_bytes": 635238,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_3c_13a_0c8b3777-ff79-4df1-b7e9-d33d2141450a_Sn1_3c_RawReads.csv",
+      "sha256": "9ea77975e0b9cf6de5a6e4a043b1c4f42cfa5d1ecf8f144c64f8e48cdf8cf830",
+      "size_bytes": 636084,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/SN1_PM08_custom_SN1_4c_13b_e5bb1e78-a403-47c1-a23e-22a41c178978_SN1_4c_RawReads.csv",
+      "sha256": "c5ea356e224479a7b5c6525aff615c57dc50ff703eedc836b4d8e87d72aaaba1",
+      "size_bytes": 635649,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv",
+      "sha256": "0b89761201418874b88f469d7b919db0238be157b1155162af0760bc00d6b0b6",
+      "size_bytes": 12781,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx",
+      "sha256": "c0c8df64ba59acb382a45ea94489b242836904216da73107364b4c734f6a5b04",
+      "size_bytes": 16746,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/README.md",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/README.md",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/README.md",
+      "sha256": "965775835ce51ad2780811a96dbc972dd235573466ec6257fdec3806692a73d1",
+      "size_bytes": 6369,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_delivered_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/analysis_brief.md",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/analysis_brief.md",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/analysis_brief.md",
+      "sha256": "7c2a85ae2ae6a81b899fa74a65eabe781129648e6e6712098f3d2a9056210aba",
+      "size_bytes": 8973,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_delivered_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions.csv",
+      "sha256": "9427f356cd3ba132869bdbe4d648484c9c011b650d20623131058769119743e4",
+      "size_bytes": 68470,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_delivered_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions_with_abs660_abiotic.csv",
+      "deposit_path": "repository_files/data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions_with_abs660_abiotic.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/master_wide_with_nd_predictions_with_abs660_abiotic.csv",
+      "sha256": "64c02f9bc1402c1effe2db45c9a5b20bc0b5c9268df6f449cda4651b829237fa",
+      "size_bytes": 57138,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_delivered_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/.source_commit",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/.source_commit",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/.source_commit",
+      "sha256": "2c7fd0d2bf3c0640a8009a8990eb5a9730a9048d5546e87958eac2a95d61ef80",
+      "size_bytes": 41,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/README.md",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/README.md",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/README.md",
+      "sha256": "1e9ea7836184fc6639fb4e92e2d234aab8961a0cdcbf3a517529ddfb54b8360b",
+      "size_bytes": 6190,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/clean_omics.py",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/clean_omics.py",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/clean_omics.py",
+      "sha256": "3186728a6b292b1e72b745e1909f1f986d32794a07b73eab4983255852276b2e",
+      "size_bytes": 7739,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/omics_growth_by_condition.csv",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/omics_growth_by_condition.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/omics_growth_by_condition.csv",
+      "sha256": "bd148e2b255d50c7d6cefc57c22bce699bb4c30bd0a04befcb406c9845ef3e52",
+      "size_bytes": 32540,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/omics_growth_long.csv",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/omics_growth_long.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/omics_growth_long.csv",
+      "sha256": "52994ac404b04327bb5664696a5bc3fda52eb190005b2538cbc697806d94bfdc",
+      "size_bytes": 151869,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/omics_growth_summary_per_condition.csv",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/omics_growth_summary_per_condition.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/omics_growth_summary_per_condition.csv",
+      "sha256": "13ff2743165064df1da6d86f143ae68cb45862769a2cb7ca0ccba48a24915103",
+      "size_bytes": 571,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/experimental/round2_validation/48well/plate_map.csv",
+      "deposit_path": "repository_files/data/experimental/round2_validation/48well/plate_map.csv",
+      "group": "round2_collection",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/experimental/round2_validation/48well/plate_map.csv",
+      "sha256": "c894e05277ef22b0f031759a5afcda58aeae3fc8770d4b8ccc1179346928646f",
+      "size_bytes": 1371,
+      "source_refs": [
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/processed/mp_medium_ingredient_properties_with_roles.csv",
+      "deposit_path": "repository_files/data/processed/mp_medium_ingredient_properties_with_roles.csv",
+      "group": "ingredient_roles",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_prepare_deposit_candidate_20261204",
+      "repository_path": "data/processed/mp_medium_ingredient_properties_with_roles.csv",
+      "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+      "size_bytes": 34755,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "ingredient_tables"
+    },
+    {
+      "acquisition_path": "data/provenance/deposit_views/2026-12-24/ablation_det_md_RESULTS.json",
+      "deposit_path": "repository_files/data/provenance/deposit_views/2026-12-24/ablation_det_md_RESULTS.json",
+      "group": "cited_results",
+      "identity_scope": "masked_deposit_copy_of_a_result_file",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "data/provenance/deposit_views/2026-12-24/ablation_det_md_RESULTS.json",
+      "sha256": "c82f60c99c77efe92ac35152d88ccb79869b22b236980a0655fe571df26a9cc0",
+      "size_bytes": 6812,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json",
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "data/provenance/deposit_views/2026-12-24/campaign_index.yaml",
+      "deposit_path": "repository_files/data/provenance/deposit_views/2026-12-24/campaign_index.yaml",
+      "group": "provenance_manifests",
+      "identity_scope": "deposit_copy_of_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "data/provenance/deposit_views/2026-12-24/campaign_index.yaml",
+      "sha256": "80bc24469fad00222a5840805c502854a48734e23d856639997e1e821dd2636a",
+      "size_bytes": 5468,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json"
+      ],
+      "terms_profile": "provenance_manifests"
+    },
+    {
+      "acquisition_path": "data/provenance/deposit_views/2026-12-24/round0_manifest.yaml",
+      "deposit_path": "repository_files/data/provenance/deposit_views/2026-12-24/round0_manifest.yaml",
+      "group": "provenance_manifests",
+      "identity_scope": "deposit_copy_of_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "data/provenance/deposit_views/2026-12-24/round0_manifest.yaml",
+      "sha256": "8fe9e2705290469c366dc1b366701a2f20b96bfb895bb7dad6bc6d0626416d62",
+      "size_bytes": 22061,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json"
+      ],
+      "terms_profile": "provenance_manifests"
+    },
+    {
+      "acquisition_path": "data/provenance/deposit_views/2026-12-24/round1_manifest.yaml",
+      "deposit_path": "repository_files/data/provenance/deposit_views/2026-12-24/round1_manifest.yaml",
+      "group": "provenance_manifests",
+      "identity_scope": "deposit_copy_of_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "data/provenance/deposit_views/2026-12-24/round1_manifest.yaml",
+      "sha256": "1c37c3b744082a535c3d4cc67d6a200e7c4a29b9b349e674bb3d83a3e8a0e1de",
+      "size_bytes": 183114,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json"
+      ],
+      "terms_profile": "provenance_manifests"
+    },
+    {
+      "acquisition_path": "data/provenance/deposit_views/2026-12-24/round2_manifest.yaml",
+      "deposit_path": "repository_files/data/provenance/deposit_views/2026-12-24/round2_manifest.yaml",
+      "group": "provenance_manifests",
+      "identity_scope": "deposit_copy_of_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "data/provenance/deposit_views/2026-12-24/round2_manifest.yaml",
+      "sha256": "db4798905671fd5354b8931c31885ae767958f000f903e2250132dee571ef3bb",
+      "size_bytes": 387865,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json"
+      ],
+      "terms_profile": "provenance_manifests"
+    },
+    {
+      "acquisition_path": "data/raw/kg_microbe_core_2026-01-24/merged-kg_nodes.tsv",
+      "deposit_path": "repository_files/data/raw/kg_microbe_core/historical/merged-kg_nodes.tsv",
+      "group": "kg_sources",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/raw/kg_microbe_core/historical/merged-kg_nodes.tsv",
+      "sha256": "e7f82ff13d2aa6019208551716179ef8a81ff30a3e1ab83056f2bdde00eba78f",
+      "size_bytes": 209096591,
+      "source_refs": [
+        "kg_artifacts_manifest.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/raw/kg_microbe_core/merged-kg_nodes.tsv",
+      "deposit_path": "repository_files/data/raw/kg_microbe_core/merged-kg_nodes.tsv",
+      "group": "kg_sources",
+      "identity_scope": "recorded_original",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/raw/kg_microbe_core/merged-kg_nodes.tsv",
+      "sha256": "8b4cda73ca7e9d021a05277863446e13d065b8a1e8e22db58d42600923d595e5",
+      "size_bytes": 209545218,
+      "source_refs": [
+        "kg_artifacts_manifest.json"
+      ],
+      "terms_profile": "kg_and_embeddings"
+    },
+    {
+      "acquisition_path": "data/raw/mp_medium_ingredient_properties_original.csv",
+      "deposit_path": "repository_files/data/raw/mp_medium_ingredient_properties_original.csv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/raw/mp_medium_ingredient_properties_original.csv",
+      "sha256": "2f04e9e8014c1e7891e1344b147f35612aa3b3183a4194c66a6a335b2b223b3c",
+      "size_bytes": 30411,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "ingredient_tables"
+    },
+    {
+      "acquisition_path": "data/redacted/frozen/05222026_top5_media_dbtl1.redacted.xlsx",
+      "deposit_path": "repository_files/data/redacted/frozen/05222026_top5_media_dbtl1.redacted.xlsx",
+      "derivation_record": "data/redacted/frozen/derivation.json",
+      "group": "round2_collection",
+      "identity_scope": "approved_redacted_derivative",
+      "original_path": "data/experimental/round2_validation/48well/05222026_top5_media_dbtl1.xlsx",
+      "original_sha256": "91795c6a966e624131890990c13768186be71926bf6ac502ee352b94fd94e150",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/redacted/frozen/05222026_top5_media_dbtl1.redacted.xlsx",
+      "sha256": "f0cb1f7e1b475793ff27dba3bd218132a24d8d24f6d4a7f4d004922df1259b47",
+      "size_bytes": 212415,
+      "source_refs": [
+        "provenance/frozen_distribution/availability.json",
+        "provenance/frozen_distribution/redacted_manifest.json",
+        "round2_primary_data_manifest.json"
+      ],
+      "terms_profile": "round2_public_collection"
+    },
+    {
+      "acquisition_path": "data/redacted/frozen/derivation.json",
+      "deposit_path": "repository_files/data/redacted/frozen/derivation.json",
+      "group": "redaction_records",
+      "identity_scope": "approved_derivation_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_recorded_bytes_pending_acquisition_terms_and_content_review",
+      "repository_path": "data/redacted/frozen/derivation.json",
+      "sha256": "8616b52ec58c029ad221abf68b2442d47f0f091ea04e777642e745bbc832a72b",
+      "size_bytes": 2893,
+      "source_refs": [
+        "provenance/frozen_distribution/availability.json",
+        "provenance/frozen_distribution/redacted_manifest.json"
+      ],
+      "terms_profile": "redaction_provenance"
+    },
+    {
+      "acquisition_path": "data/redacted/round1/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.redacted.xlsx",
+      "deposit_path": "repository_files/data/redacted/round1/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.redacted.xlsx",
+      "derivation_record": "provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json",
+      "group": "round1_data",
+      "identity_scope": "derived_copy_with_a_derivation_record",
+      "original_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.xlsx",
+      "original_sha256": "fdfa5c1fbc6729e0a2f8986e21d74095a53ff5f8d26aea9c54bd5bf8ba50f846",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/redacted/round1/plate_designs_v10_maxprooptblock_long__results/BER_CMM_results_v1.redacted.xlsx",
+      "sha256": "dfc777b678aefff9342033e7d802f9f700a4298fea42336bbbe6dd7c96bfb057",
+      "size_bytes": 101434,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "data/redacted/round1/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.redacted.xlsx",
+      "deposit_path": "repository_files/data/redacted/round1/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.redacted.xlsx",
+      "derivation_record": "provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json",
+      "group": "round1_data",
+      "identity_scope": "derived_copy_with_a_derivation_record",
+      "original_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.xlsx",
+      "original_sha256": "ca6111094cafc62d1deaa1e26216732a5457f4e6bee22b6a5780cac5cbc5a96c",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/redacted/round1/plate_designs_v10_maxprooptblock_long__results_asezuran/plate_designs_v10_maxprooptblock_long__results_asezuran.redacted.xlsx",
+      "sha256": "30e62998adde0f0b8b5b875c09cd8e89e9b41ea7674a3973c51e02ac1c9bd01e",
+      "size_bytes": 74283,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json"
+      ],
+      "terms_profile": "round1_data"
+    },
+    {
+      "acquisition_path": "provenance/curated_inputs/ERRATA.json",
+      "deposit_path": "repository_files/data/references/ERRATA.json",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/ERRATA.json",
+      "sha256": "ab8f75183baab03a800b751035c2b74ff5892a745cee06838c66d5123bcffd9c",
+      "size_bytes": 22625,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "provenance/curated_inputs/NOTICE.md",
+      "deposit_path": "repository_files/data/references/NOTICE.md",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/NOTICE.md",
+      "sha256": "0e72dd94db937437b95fc76682fc3b76878bec6fa6bca0cbb2c4a7cd75c44ce9",
+      "size_bytes": 5454,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactor_cross_references_curated.yaml",
+      "deposit_path": "repository_files/data/references/cofactor_cross_references_curated.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "open_items": [
+        "CAS-derived fields are CC BY-NC 4.0, so the data record cannot be CC BY 4.0 as a whole (#1779)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactor_cross_references_curated.yaml",
+      "sha256": "4738f75108688d6794017a7fe8d7dc35d731247d7d1ed6b2b68567604c63b5d6",
+      "size_bytes": 19143,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_complete.tsv",
+      "deposit_path": "repository_files/data/references/cofactors_complete.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_complete.tsv",
+      "sha256": "f2c3d3b99ea7f34ee27c56ccc3990f4173fde74c6ef3779e3727f2b91b14aa97",
+      "size_bytes": 16945,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_complete_v3.tsv",
+      "deposit_path": "repository_files/data/references/cofactors_complete_v3.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "open_items": [
+        "CAS-derived fields are CC BY-NC 4.0, so the data record cannot be CC BY 4.0 as a whole (#1779)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_complete_v3.tsv",
+      "sha256": "eafabd67066deaf4a4e5812807bbcdd176daf35d93cc918e0e6b25d016cda7be",
+      "size_bytes": 22975,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_metals.tsv",
+      "deposit_path": "repository_files/data/references/cofactors_metals.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_metals.tsv",
+      "sha256": "5a30c4af1361ebf9f3191929925729df090fda36a1aa976a379ca7b2583d3e6c",
+      "size_bytes": 5444,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_metals_v1.txt",
+      "deposit_path": "repository_files/data/references/cofactors_metals_v1.txt",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_metals_v1.txt",
+      "sha256": "7c363668aa0e7b271ff7277d2a9c889a042d515c9c1f7c870dcf17f5213e5c4e",
+      "size_bytes": 1733,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_metals_v2.tsv",
+      "deposit_path": "repository_files/data/references/cofactors_metals_v2.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_metals_v2.tsv",
+      "sha256": "d2eeaaca31ad26d302aec6f8e09b5bf34f6546ed1eb2710b083c7459ddf7ce54",
+      "size_bytes": 3597,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/cofactors_metals_v3.tsv",
+      "deposit_path": "repository_files/data/references/cofactors_metals_v3.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "open_items": [
+        "CAS-derived fields are CC BY-NC 4.0, so the data record cannot be CC BY 4.0 as a whole (#1779)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/cofactors_metals_v3.tsv",
+      "sha256": "0c39c0f27211bd4358dcd70d6ecadf0661acbbc890e2d9714d7e7028978aafd1",
+      "size_bytes": 11125,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/ec_nomenclature.yaml",
+      "deposit_path": "repository_files/data/references/ec_nomenclature.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "open_items": [
+        "six IUBMB entries have no identified redistribution grant; the owner ruled on 2026-11-24 that the file ships as it is (#1779)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/ec_nomenclature.yaml",
+      "sha256": "44c90cef7d57373e7ccfdb21e6594d3111b4034f38ae8668be8a2ef3d5363c38",
+      "size_bytes": 13008,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/ko_to_go_map_bakta.tsv",
+      "deposit_path": "repository_files/data/references/ko_to_go_map_bakta.tsv",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/ko_to_go_map_bakta.tsv",
+      "sha256": "97ca15505f1e9a440bd0812bf5bbc9823a1330baa8f9e772ab85c5c82928d32d",
+      "size_bytes": 140,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/ko_to_go_map_bakta.yaml",
+      "deposit_path": "repository_files/data/references/ko_to_go_map_bakta.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/ko_to_go_map_bakta.yaml",
+      "sha256": "1b0ce37189b5f6ecee362e8cf1292ae939ce60a127428d4d5d810af03886a344",
+      "size_bytes": 800,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/redacted/nd_pqq_precipitation_reference.redacted.yaml",
+      "deposit_path": "repository_files/data/references/redacted/nd_pqq_precipitation_reference.redacted.yaml",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "open_items": [
+        "holds a quotation under CC BY-NC 4.0 (the notice gives its source)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/redacted/nd_pqq_precipitation_reference.redacted.yaml",
+      "sha256": "88369d5de8798668a277c3ab3e7bfc286ef9ea72e0871544ba6387bef138c8d9",
+      "size_bytes": 1984,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "data/references/redacted/redaction.json",
+      "deposit_path": "repository_files/data/references/redacted/redaction.json",
+      "group": "curated_inputs",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "data/references/redacted/redaction.json",
+      "sha256": "c13acbed0c3585642e7e5148cd4a29151ce3a3080c0bde6d3fc71c5c79170829",
+      "size_bytes": 525,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "curated_inputs"
+    },
+    {
+      "acquisition_path": "outputs/ablation_det_md/factor_Det_MD_A.json",
+      "deposit_path": "repository_files/outputs/ablation_det_md/factor_Det_MD_A.json",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/ablation_det_md/factor_Det_MD_A.json",
+      "sha256": "157c290a4d6c7ce5aa0c398f2cb9b67a5fdb1f653e95984fa2da5403d88ad471",
+      "size_bytes": 528,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/ablation_det_md/factor_Det_MD_B.json",
+      "deposit_path": "repository_files/outputs/ablation_det_md/factor_Det_MD_B.json",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/ablation_det_md/factor_Det_MD_B.json",
+      "sha256": "3ed9c963a8d16e30d15bc4244b76f18231aeab6368398ef81b4ad9e2ac86c201",
+      "size_bytes": 558,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/ablation_det_md/figure_s2_factor_selection.pdf",
+      "deposit_path": "repository_files/outputs/ablation_det_md/figure_s2_factor_selection.pdf",
+      "group": "cited_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/ablation_det_md/figure_s2_factor_selection.pdf",
+      "sha256": "80d3ffbc52db6ca573779a1434de8770bf4182bcc89cf5ae59419e879ae78c55",
+      "size_bytes": 16073,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/ablation_det_md/figure_s2_factor_selection.png",
+      "deposit_path": "repository_files/outputs/ablation_det_md/figure_s2_factor_selection.png",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/ablation_det_md/figure_s2_factor_selection.png",
+      "sha256": "7d081b5ba31c8872a96872bbab6e98b76f98e12368c91b6856d7aba3cf8cb820",
+      "size_bytes": 45229,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+      "deposit_path": "repository_files/outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+      "group": "evaluation_reports",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_prepare_deposit_candidate_20261224",
+      "repository_path": "outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip",
+      "sha256": "6008591d323cc9b484a0f99d5f9ecaf7a70482c484241feb6f50b1466398f7f8",
+      "size_bytes": 4097919,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/evaluation_reports_archive_2026-12-24.json"
+      ],
+      "terms_profile": "evaluation_reports"
+    },
+    {
+      "acquisition_path": "outputs/agentic_trial_records/codex_trial_records_2026-12-04.zip",
+      "deposit_path": "repository_files/outputs/agentic_trial_records/codex_trial_records_2026-12-04.zip",
+      "group": "trial_records",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_prepare_deposit_candidate_20261204",
+      "repository_path": "outputs/agentic_trial_records/codex_trial_records_2026-12-04.zip",
+      "sha256": "283364b87e1518d7a7d71ed75e0d3a2bee0850ed3c52ac2de005a7a2ce6d0839",
+      "size_bytes": 18494566,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "trial_records"
+    },
+    {
+      "acquisition_path": "outputs/deposit_terms/ingredient_tables_terms_2026-12-21.zip",
+      "deposit_path": "repository_files/outputs/deposit_terms/ingredient_tables_terms_2026-12-21.zip",
+      "group": "ingredient_terms",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_prepare_deposit_candidate_20261221",
+      "repository_path": "outputs/deposit_terms/ingredient_tables_terms_2026-12-21.zip",
+      "sha256": "5490e779a2f482e39e26733fe2638086e746babf5fb76dca0c2926e0110a6c87",
+      "size_bytes": 254736,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "ingredient_tables"
+    },
+    {
+      "acquisition_path": "outputs/fault_review/fault_review_surveys_2026-12-23.zip",
+      "deposit_path": "repository_files/outputs/fault_review/fault_review_surveys_2026-12-23.zip",
+      "group": "fault_review_surveys",
+      "identity_scope": "pinned_by_a_tracked_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_prepare_deposit_candidate_20261223",
+      "repository_path": "outputs/fault_review/fault_review_surveys_2026-12-23.zip",
+      "sha256": "84626cfaa2c4e5551507969e0bc0ddd8e981cba471223407be5060574f9493dd",
+      "size_bytes": 166142,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/fault_review_surveys_archive_2026-12-23.json"
+      ],
+      "terms_profile": "fault_review_surveys"
+    },
+    {
+      "acquisition_path": "outputs/round1_nd_surrogate_refit/RUN_METADATA.json",
+      "deposit_path": "repository_files/outputs/round1_nd_surrogate_refit/RUN_METADATA.json",
+      "group": "round1_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "open_items": [
+        "names an unreleased Round-1 statistics table whose file and directory names carry an operator handle (#1755)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round1_nd_surrogate_refit/RUN_METADATA.json",
+      "sha256": "455b4f5168529bb5aaf468cde394d785492b2cb75e53244a0e9e8192ef8fef2c",
+      "size_bytes": 508,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_results"
+    },
+    {
+      "acquisition_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor.csv",
+      "deposit_path": "repository_files/outputs/round1_nd_surrogate_refit/sobol_noise_floor.csv",
+      "group": "round1_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor.csv",
+      "sha256": "5d83e642c6935b49185f7fffff1019a4ef361d770fdb1a6e89e03c76c1fe8384",
+      "size_bytes": 372,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_results"
+    },
+    {
+      "acquisition_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor_ard.csv",
+      "deposit_path": "repository_files/outputs/round1_nd_surrogate_refit/sobol_noise_floor_ard.csv",
+      "group": "round1_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round1_nd_surrogate_refit/sobol_noise_floor_ard.csv",
+      "sha256": "4c20b9b87d095e30cc234e268cbadd7eb5c9edb699f00cbdb69c3e2072d7fe5c",
+      "size_bytes": 379,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_results"
+    },
+    {
+      "acquisition_path": "outputs/round1_nd_surrogate_refit/sobol_producer.csv",
+      "deposit_path": "repository_files/outputs/round1_nd_surrogate_refit/sobol_producer.csv",
+      "group": "round1_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round1_nd_surrogate_refit/sobol_producer.csv",
+      "sha256": "a5825e712d7f71c76b8b08a6b64bd8098111878e826f9ea149835b5b729f6833",
+      "size_bytes": 168,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_results"
+    },
+    {
+      "acquisition_path": "outputs/round1_nd_surrogate_refit/surrogate_comparison.csv",
+      "deposit_path": "repository_files/outputs/round1_nd_surrogate_refit/surrogate_comparison.csv",
+      "group": "round1_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round1_nd_surrogate_refit/surrogate_comparison.csv",
+      "sha256": "3eee251556fa28398ca7e6b65eee00b5762b4da8f10d2d7fd753f5087e5ce2ee",
+      "size_bytes": 774,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "round1_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_mc_pareto_corrected_resampling/SE_CORRECTED_REPORT_t2.md",
+      "deposit_path": "repository_files/outputs/round2_mc_pareto_corrected_resampling/SE_CORRECTED_REPORT_t2.md",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)",
+        "names two unreleased statistics tables under outputs/ whose file and directory names carry the operator handle of the delivered collection (#1755)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_mc_pareto_corrected_resampling/SE_CORRECTED_REPORT_t2.md",
+      "sha256": "dd73c77a60c2907ddcd5cd3f3b98f36db3f2efb137c21ed6986d9d52eb2ac213",
+      "size_bytes": 1570,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_mc_pareto_corrected_resampling/se_corrected_t2.tsv",
+      "deposit_path": "repository_files/outputs/round2_mc_pareto_corrected_resampling/se_corrected_t2.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_mc_pareto_corrected_resampling/se_corrected_t2.tsv",
+      "sha256": "81ddd45aa934fe4ef29470c37e5d396cc1e42c05d9d23c043a32a952811fcb78",
+      "size_bytes": 5699,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/condition_ranks_by_metric.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/condition_ranks_by_metric.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/condition_ranks_by_metric.tsv",
+      "sha256": "850458245c7fd90d4714777f39e7411ff751262379dfba5572d23152734630fd",
+      "size_bytes": 4600,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/kendall_concordance.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/kendall_concordance.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/kendall_concordance.tsv",
+      "sha256": "1a9885552b64ee140dc9a03672fe91ba37285b4a8785feb6b58bca1ea0137a2c",
+      "size_bytes": 3929,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/metric_definitions.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/metric_definitions.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)",
+        "names a file under ART's output directory as the source of three measures (#1780), and two rows mention the manuscript; the owner ruled on 2026-11-24 that it ships with the folder's other tables (#1778)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/metric_definitions.tsv",
+      "sha256": "2985424ba56516a3e09193fcf27dfb9b1c92b6430cedb193d94ec6186446adb8",
+      "size_bytes": 7484,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/metric_sensitivity.pdf",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/metric_sensitivity.pdf",
+      "group": "cited_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/metric_sensitivity.pdf",
+      "sha256": "039fb4338a5e7f02e089dbcd13a99a5696492ad7e33dbec4bbf0f1475a38e7ce",
+      "size_bytes": 44947,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/metric_sensitivity.png",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/metric_sensitivity.png",
+      "group": "cited_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/metric_sensitivity.png",
+      "sha256": "84ba426b41ff5fba91a76682ac24a3139a94d4799a376fa37ec94e4ded962282",
+      "size_bytes": 305095,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+      "sha256": "b9e9df7862890adc0c846034e1395845adb2039c3b6c7c07972e7a33c1da04c7",
+      "size_bytes": 7471,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/top5_jaccard.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/top5_jaccard.tsv",
+      "group": "cited_results",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/top5_jaccard.tsv",
+      "sha256": "a40fe69784e9458722d3996ce87745df785565c93959a65f7caddb52a4b46677",
+      "size_bytes": 2907,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "outputs/round2_metric_sensitivity/within_plate_contrasts.tsv",
+      "deposit_path": "repository_files/outputs/round2_metric_sensitivity/within_plate_contrasts.tsv",
+      "group": "cited_results",
+      "identity_scope": "fingerprint_of_an_earlier_selection_unchanged",
+      "open_items": [
+        "derives from the delivered Round-2 collection, whose CC BY 4.0 it carries by inference (the operator's terms of 2026-11-30); the attribution's wording is still open (#1411)"
+      ],
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "outputs/round2_metric_sensitivity/within_plate_contrasts.tsv",
+      "sha256": "2c13654e5a00f4004ea35e008a600d968e699285de03328c7b0c2c7d7f2735fb",
+      "size_bytes": 64289,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "cited_results"
+    },
+    {
+      "acquisition_path": "provenance/art_590_prediction_errors/inputs/art_cv_590.csv",
+      "deposit_path": "repository_files/provenance/art_590_prediction_errors/inputs/art_cv_590.csv",
+      "group": "art_artifacts",
+      "identity_scope": "delivered_table_tracked_in_this_repository",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_delivered_bytes_owner_decision_1787",
+      "repository_path": "provenance/art_590_prediction_errors/inputs/art_cv_590.csv",
+      "sha256": "f875826933295fda1b365fc258dbce7a3ad11bb84bf52986834e0d90481377ba",
+      "size_bytes": 56554,
+      "source_refs": [
+        "provenance/art_590_prediction_errors/sources.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "terms_profile": "art_artifacts"
+    },
+    {
+      "acquisition_path": "provenance/art_590_prediction_errors/inputs/art_training_590.csv",
+      "deposit_path": "repository_files/provenance/art_590_prediction_errors/inputs/art_training_590.csv",
+      "group": "art_artifacts",
+      "identity_scope": "delivered_table_tracked_in_this_repository",
+      "payload_verification": "not_performed",
+      "preparation_decision": "retain_delivered_bytes_owner_decision_1787",
+      "repository_path": "provenance/art_590_prediction_errors/inputs/art_training_590.csv",
+      "sha256": "79e155273627ba07b207d1f5a709600d032da5cf5bbfa21049c24c7693acc14e",
+      "size_bytes": 28746,
+      "source_refs": [
+        "provenance/art_590_prediction_errors/sources.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "terms_profile": "art_artifacts"
+    },
+    {
+      "acquisition_path": "provenance/art_590_run/DECISION_RECORD.md",
+      "deposit_path": "repository_files/provenance/art_590_run/DECISION_RECORD.md",
+      "group": "art_590_run",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/art_590_run/DECISION_RECORD.md",
+      "sha256": "b3eb1676e96ab089965dbd554d5eb5729e40fcb50b6efa773cb800000bc1c34d",
+      "size_bytes": 3233,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "art_590_run"
+    },
+    {
+      "acquisition_path": "provenance/art_590_run/config_used.json",
+      "deposit_path": "repository_files/provenance/art_590_run/config_used.json",
+      "group": "art_590_run",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/art_590_run/config_used.json",
+      "sha256": "8e41b6e5b6f898da4883b076344b719905c82aef03d1875b1e56440dd0ce5827",
+      "size_bytes": 931,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "art_590_run"
+    },
+    {
+      "acquisition_path": "provenance/art_590_run/environment_freeze.txt",
+      "deposit_path": "repository_files/provenance/art_590_run/environment_freeze.txt",
+      "group": "art_590_run",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/art_590_run/environment_freeze.txt",
+      "sha256": "719529722e77b8a49294805996e207d263b410c6f1c86701640e88a90d2b8210",
+      "size_bytes": 3465,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "art_590_run"
+    },
+    {
+      "acquisition_path": "provenance/art_590_run/excluded_wells.csv",
+      "deposit_path": "repository_files/provenance/art_590_run/excluded_wells.csv",
+      "group": "art_590_run",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/art_590_run/excluded_wells.csv",
+      "sha256": "1378db75367886c6fed4c174783d0b2830d2cc73348fb604ab925e00d5b3c67b",
+      "size_bytes": 530,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "art_590_run"
+    },
+    {
+      "acquisition_path": "provenance/art_590_run/state.json",
+      "deposit_path": "repository_files/provenance/art_590_run/state.json",
+      "group": "art_590_run",
+      "identity_scope": "pinned_by_a_manifest_of_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/art_590_run/state.json",
+      "sha256": "811cfd563c408703bb4f6c7fc2dbe28272471f6a70753eec43037eeb2d4f99b8",
+      "size_bytes": 1807,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "art_590_run"
+    },
+    {
+      "acquisition_path": "provenance/deposit/kg_edges_cleaned_2026-12-01/historical_merged-kg_edges.json",
+      "deposit_path": "repository_files/provenance/deposit/kg_edges_cleaned_2026-12-01/historical_merged-kg_edges.json",
+      "group": "derivation_records",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/deposit/kg_edges_cleaned_2026-12-01/historical_merged-kg_edges.json",
+      "sha256": "7283c8786a225386bab78f85264918beee178d316cf65e1c73f23c043114c99d",
+      "size_bytes": 1155,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "derivation_records"
+    },
+    {
+      "acquisition_path": "provenance/deposit/kg_edges_cleaned_2026-12-01/merged-kg_edges.json",
+      "deposit_path": "repository_files/provenance/deposit/kg_edges_cleaned_2026-12-01/merged-kg_edges.json",
+      "group": "derivation_records",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/deposit/kg_edges_cleaned_2026-12-01/merged-kg_edges.json",
+      "sha256": "f12b4057366b8b9e61f388e7c8245804470d87c199ab4c828dad8f5b10075870",
+      "size_bytes": 1133,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "derivation_records"
+    },
+    {
+      "acquisition_path": "provenance/deposit/manifest_views_2026-12-24.json",
+      "deposit_path": "repository_files/provenance/deposit/manifest_views_2026-12-24.json",
+      "group": "provenance_manifests",
+      "identity_scope": "views_record",
+      "payload_verification": "not_performed",
+      "preparation_decision": "deposit_copy_built_by_build_deposit_manifest_views_20261201",
+      "repository_path": "provenance/deposit/manifest_views_2026-12-24.json",
+      "sha256": "17f9bff191b4025726267eeca259eb3ff66a27894e8e6ea7818bf572a4c2a2ba",
+      "size_bytes": 28492,
+      "source_refs": [
+        "provenance/deposit/manifest_views_2026-12-24.json"
+      ],
+      "terms_profile": "provenance_manifests"
+    },
+    {
+      "acquisition_path": "provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json",
+      "deposit_path": "repository_files/provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json",
+      "group": "derivation_records",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/deposit/workbooks_redacted_2026-12-01/BER_CMM_results_v1.json",
+      "sha256": "ca47116d3850d0f3290c98336f65ea33434b84af5aec0253e076ab5c40cf8589",
+      "size_bytes": 1226,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "derivation_records"
+    },
+    {
+      "acquisition_path": "provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json",
+      "deposit_path": "repository_files/provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json",
+      "group": "derivation_records",
+      "identity_scope": "fingerprint_recorded_on_selection",
+      "payload_verification": "not_performed",
+      "preparation_decision": "selected_by_select_successor_additions_20261201",
+      "repository_path": "provenance/deposit/workbooks_redacted_2026-12-01/plate_designs_v10_maxprooptblock_long__results_asezuran.json",
+      "sha256": "934213a8434e8c2cf4f7b513e18cc6c9895ed29157bec8c3405a3229986069c3",
+      "size_bytes": 1356,
+      "source_refs": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "terms_profile": "derivation_records"
+    }
+  ],
+  "preparation_status": "specification_only",
+  "release_scope": {
+    "decision_date": "2026-11-16",
+    "payload_items": "the 2026-12-23 candidate's entries, with new deposit copies of the provenance manifests (#2337), and with the archive of the evaluation reports and receipts of the Codex units cohort v1.1 added (#2338). The 2026-12-23 candidate kept the 2026-12-22 candidate's entries, with the archive of the fault-review surveys and marks replaced by one that also holds the model reviewers' marks and replies (#2334). The 2026-12-22 candidate kept the 2026-12-21 candidate's entries, without the three saved model objects of ART's 590 nm run and the record that describes only them (#1852), with the archive of the fault-review surveys and marks added (#2316), and with a new record of the manifest copies, which are unchanged. The 2026-12-21 candidate kept the 2026-12-04 candidate's entries, with new deposit copies of the provenance manifests, with the metric-definitions table regenerated (#2161), and with the archive of the ingredient tables' terms and citation updates added. The 2026-12-04 candidate kept the 2026-12-02 candidate's entries, with new deposit copies of the provenance manifests (#1828), and with the ingredient-roles table and the Codex trial records added. The 2026-12-02 candidate kept the 2026-12-01 candidate's entries, unchanged. That candidate took the 2026-11-26 candidate's entries; left out the v2 embedding (KG review decision 2); replaced the two KG edge files with cleaned copies (#1842), and the deposit copies of the provenance manifests, their record and the masked copy of one result file with ones built for it (#1776, #1778); and added the Round-1 data (#1846), the 590 nm run's five tracked files (#1847) and three saved model objects (#1852), and the five derivation records of those copies and model objects. The 2026-11-26 candidate's entries were the 2026-11-22 candidate's without the two files of ART's earlier run (#1805), with new deposit copies of the provenance manifests (#1776), the two tables of ART's 590 nm run (#1787), the approved result files and curated inputs (#1778, #1779) and the masked copy of one result file",
+    "registry": "provenance/deposit/release_scope_2026-11-16.json",
+    "round3_cultivation_data": "outside_this_release_follow_up_paper"
+  },
+  "removed_from_previous": {
+    "cited_results": {
+      "decision": "the masked copy in the earlier copies' folder is replaced by the one built for this candidate, with the same bytes (#1778)",
+      "payload_items": 1
+    },
+    "provenance_manifests": {
+      "decision": "the deposit copies of the provenance manifests and their record are replaced by the ones built for this candidate, from manifests of record that hold the corrected gap text (#2337)",
+      "payload_items": 5
+    }
+  },
+  "renamed_from_previous": [],
+  "replaced_from_previous": [],
+  "schema_version": 2,
+  "source_commit": "606501a2f0c42be57cd0eca92cf8521bee261657",
+  "supersedes_candidate_id": "mga-deposit-2026-12-23",
+  "terms_profiles": {
+    "art_590_run": {
+      "attribution": "ART's 590 nm run, by the person who ran it; the wording is open (#1411).",
+      "notice_sources": [
+        "provenance/art_590_run/README.md",
+        "provenance/art_590_run/sources.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "recorded_terms": "CC BY 4.0, stated by the person who ran the experiments and ART's 590 nm run (agent:expert_naseem) on 2026-11-30; provenance/deposit/operator_terms_2026-11-30.json (group art_590_run): the run's configuration, state record, excluded wells, decision record and a package list written after the run. The local change to ART and the run's archive as it is are left out at the request of the person who ran it (gap:r2_art_590_run_not_held).",
+      "required_action": "Settle the attribution's wording (#1411)."
+    },
+    "art_artifacts": {
+      "attribution": "ART and the 590 nm run, by the person who ran it; the wording is open (#1411).",
+      "notice_sources": [
+        "provenance/art_590_prediction_errors/README.md",
+        "provenance/art_590_prediction_errors/sources.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "recorded_terms": "CC BY 4.0, stated by the person who ran the experiments and ART's 590 nm run (agent:expert_naseem) on 2026-11-30; provenance/deposit/operator_terms_2026-11-30.json (group art_590_tables). The two tables are ART's 590 nm run's training table and cross-validated metrics, carried as ART's reported result; nothing here claims that one model is better than another. ART's earlier run, its recommendations and index are not part of this release (#1670, #1805).",
+      "required_action": "Keep the attribution; settle its wording (#1411)."
+    },
+    "cited_results": {
+      "attribution": "MicroGrowAgents analysis outputs; cite the project as in CITATION.cff.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/manifest_views_2026-12-24.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "recorded_terms": "Project-authored result files (#1778). Those that derive from the delivered Round-2 collection carry its CC BY 4.0, by inference: the person who stated the collection's terms did not state them for these files (provenance/deposit/operator_terms_2026-11-30.json, inherited group cited_results). One file ships as a masked copy; the views record maps it to its original.",
+      "required_action": "None beyond the Round-2 collection's attribution (#1411)."
+    },
+    "curated_inputs": {
+      "attribution": "As the distribution's own notice gives it (data/references/NOTICE.md).",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/curated_inputs/NOTICE.md",
+        "provenance/input_availability.json"
+      ],
+      "recorded_terms": "The distributable curated inputs, as the curated-input policy lists them (#1779). Parts are CC BY-NC 4.0 (CAS-derived fields and one quotation), so the data record cannot be CC BY 4.0 as a whole; six IUBMB entries have no identified redistribution grant. Each such entry says so in open_items. The data record lists every licence that applies, not one licence for the whole (owner decision of 2026-11-29, #1779).",
+      "required_action": "None."
+    },
+    "derivation_records": {
+      "attribution": "MicroGrowAgents provenance records; cite the project as in CITATION.cff.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json"
+      ],
+      "recorded_terms": "Project-authored records of how each copy was made from its original, with the identity of both; they hold no name and no identity of the run's archive (#1677).",
+      "required_action": "None."
+    },
+    "evaluation_reports": {
+      "attribution": "MicroGrowAgents, for the reports, the plots and the receipts; cite the project as in CITATION.cff. AI models wrote the factor selections that the reports score.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/evaluation_reports_archive_2026-12-24.json",
+        "provenance/deposit/deposit_clearance_2026-12-20.json"
+      ],
+      "recorded_terms": "Reports, plots and receipts that the project's code wrote for the Codex units cohort v1.1: scores, summaries, audits and lists of files with their hashes. They carry the project's CC BY 4.0 data licence. The factor selections they score were written by AI models in the trials; like the trial records, those answers are not covered by that licence (owner decision of 2026-12-03). The owner decided on 2026-12-23 that the items ship (#2338); the terms here apply the earlier decisions to them. One receipt is in the archive as a copy with the user name of its home path masked.",
+      "required_action": "None."
+    },
+    "fault_review_surveys": {
+      "attribution": "MicroGrowAgents, for the surveys and the tables of marks of the returned copies; AI models wrote the answers that the surveys quote, and the model reviewers' tables and replies.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/fault_review_surveys_decisions_2026-12-23.json",
+        "provenance/deposit/fault_review_surveys_archive_2026-12-23.json"
+      ],
+      "recorded_terms": "The answers quoted in the two surveys were written by AI models. Like the trial records, they are not covered by the project's CC BY 4.0 data licence (owner decision of 2026-12-03). Some repeat the evidence the model was given, which keeps the terms of its sources. The model reviewers' six tables of marks and six replies were written by AI models too and have the same terms (owner decision of 2026-12-23). The surveys' own text and the four tables of marks of the returned copies carry CC BY 4.0 (provenance/deposit/fault_review_surveys_decisions_2026-12-23.json). The README in the archive says the same. No file in it names a reviewer.",
+      "required_action": "None."
+    },
+    "ingredient_tables": {
+      "attribution": "MicroGrowAgents; cite the project as in CITATION.cff. For the original sheet, the attribution lines of provenance/curated_inputs/NOTICE.md still apply.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/ingredient_tables_licence_2026-12-04.json",
+        "provenance/deposit/ingredient_tables_label_2026-12-04.json",
+        "provenance/curated_inputs/NOTICE.md"
+      ],
+      "recorded_terms": "The original ingredient sheet, the ingredient-roles table and their citation updates carry CC BY 4.0, by the owner's decision of 2026-12-04 (provenance/deposit/ingredient_tables_licence_2026-12-04.json), which the owner confirmed on 2026-12-20 (provenance/deposit/deposit_clearance_2026-12-20.json). No statement by Berkeley Lab's Intellectual Property Office is on record. Read the tables with their label (provenance/deposit/ingredient_tables_label_2026-12-04.json): the notes in them appear to have been drafted by an AI model, many of the papers cited beside the notes do not support them, and the tables are kept as they were. The citation updates, the licence record and the label ship in outputs/deposit_terms/ingredient_tables_terms_2026-12-21.zip.",
+      "required_action": "None."
+    },
+    "kg_and_embeddings": {
+      "attribution": "KG-Microbe and every upstream source of the graphs and of the 2026-02-01 embedding, credited as the attribution of each entry of sources in provenance/deposit/kg_embeddings_terms_review_2026-11-29.json gives it.",
+      "notice_sources": [
+        "provenance/deposit/kg_embeddings_terms_review_2026-11-29.json",
+        "docs/KG_EMBEDDINGS_TERMS_REVIEW.md",
+        "kg_artifacts_manifest.json"
+      ],
+      "recorded_terms": "CC BY-NC-SA 4.0, with every source's credit (owner decision 1 of 2026-11-29): BactoTraits is merged into both graph snapshots. CAS, KEGG and Reaxys-family identifiers appear as cross-references; they are kept, relying on the CC BY 4.0 data they come through, and CAS's policy is named in the review (decision 3). KG-Microbe states no data licence for its graph files (decision 4). The two edge files ship as copies without their stray carriage returns (#1842); provenance/deposit/kg_edges_cleaned_2026-12-01/ gives the identity of each original, which kg_artifacts_manifest.json pins, and of each copy. The v2 embedding is not deposited (decision 2); its identity stays recorded.",
+      "required_action": "Await a data licence from KG-Microbe (Knowledge-Graph-Hub/kg-microbe#1900) and the licences of two upstream repositories (decision 5)."
+    },
+    "provenance_manifests": {
+      "attribution": "MicroGrowAgents provenance records; cite the project as in CITATION.cff.",
+      "notice_sources": [
+        "provenance/deposit/manifest_views_2026-12-24.json",
+        "docs/PROVENANCE_MANIFEST.md"
+      ],
+      "recorded_terms": "Project-authored records. The deposit copies withhold private Drive IDs and user names, the Round-2 copy drops the records the release leaves out, and every copy marks a file that is in neither the public tree nor this deposit NOT_RELEASED (#1776); the views record maps each copy to its manifest of record and lists what was changed.",
+      "required_action": "Check each copy against the views record before staging (sha256 and size)."
+    },
+    "redaction_provenance": {
+      "attribution": "Original-file identity and separate derivative/derivation records remain distinct.",
+      "notice_sources": [
+        "provenance/frozen_distribution/availability.json",
+        "provenance/frozen_distribution/redacted_manifest.json"
+      ],
+      "recorded_terms": "Approved separate views preserve their source terms; redaction does not relicense content.",
+      "required_action": "Include and verify the approved derivation record; review metadata for the proposed deposit."
+    },
+    "round1_data": {
+      "attribution": "Round-1 (DBTL0) data, by the person who delivered it; the wording is open (#1411).",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/operator_terms_2026-11-30.json",
+        "provenance/deposit/workbooks_redacted_2026-12-01/"
+      ],
+      "recorded_terms": "The two workbooks: CC BY 4.0, stated by the person who ran the experiments and ART's 590 nm run (agent:expert_naseem) on 2026-11-30; provenance/deposit/operator_terms_2026-11-30.json (group round1_data). They ship as copies without a person's name: the arsenazo workbook's last editor is emptied and both workbooks' saved-folder user name is masked as <user> (owner decisions of 2026-12-01); the derivation records give the identity of each original and each copy. The six plate tables, which this project extracted from the workbooks, carry CC BY 4.0 by inference (inherited group round1_plate_tables). The marker file tells the Nd tables' reader what they measure; the five Round-1 results regenerate only with it (#1846).",
+      "required_action": "Settle the attribution's wording (#1411)."
+    },
+    "round1_results": {
+      "attribution": "MicroGrowAgents analysis outputs; cite the project as in CITATION.cff.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "recorded_terms": "Project-authored result files computed from the Round-1 data. CC BY 4.0, stated by the person who ran the experiments and ART's 590 nm run (agent:expert_naseem) on 2026-11-30; provenance/deposit/operator_terms_2026-11-30.json (group round1_results).",
+      "required_action": "Settle the attribution's wording (#1411)."
+    },
+    "round2_delivered_collection": {
+      "attribution": "Delivered experimental data, by the person who delivered it; the wording is open (#1411).",
+      "notice_sources": [
+        "round2_primary_data_manifest.json#recovery",
+        "provenance/deposit/operator_terms_2026-11-30.json"
+      ],
+      "recorded_terms": "CC BY 4.0, stated by the person who ran the experiments and ART's 590 nm run (agent:expert_naseem) on 2026-11-30; provenance/deposit/operator_terms_2026-11-30.json (group round2_delivered_collection).",
+      "required_action": "Settle the attribution's wording (#1411)."
+    },
+    "round2_public_collection": {
+      "attribution": "Preserve the source publication attribution and CITATION.cff identified by the recovery record.",
+      "notice_sources": [
+        "round2_primary_data_manifest.json#recovery",
+        "docs/ZENODO_DEPOSIT.md"
+      ],
+      "recorded_terms": "The guide records CC BY 4.0 for the published Biolog and 48-well groups.",
+      "required_action": "Verify the grant and attribution for each selected file, including scripts and documentation."
+    },
+    "trial_records": {
+      "attribution": "MicroGrowAgents, for the trials; each record names the AI model that wrote its answer.",
+      "notice_sources": [
+        "provenance/deposit/successor_additions_2026-12-24.json",
+        "provenance/deposit/deposit_clearance_2026-12-20.json"
+      ],
+      "recorded_terms": "The responses and the tool calls in these records were written by an AI model. The records are not covered by the project's CC BY 4.0 data licence (owner decision of 2026-12-03). Some repeat the evidence the model was given, which keeps the terms of its sources.",
+      "required_action": "None. The owner cleared the deposit with these records on 2026-12-20 (provenance/deposit/deposit_clearance_2026-12-20.json); no statement by Berkeley Lab's Intellectual Property Office is on record."
+    }
+  },
+  "totals": {
+    "file_count": 97,
+    "uncompressed_size_bytes": 6487338675
+  },
+  "unresolved_items": [
+    {
+      "decision": "Recover recorded bytes if included; do not rebuild to replace a historical pin.",
+      "missing": [
+        "current acquisition and identity verification for retained cache records"
+      ],
+      "repository_path": "data/cache/embeddings/"
+    },
+    {
+      "decision": "Owner decision of 2026-10-25 (#1411): these files require explicit operator terms and attribution before publication; see docs/ZENODO_DEPOSIT.md.",
+      "missing": [
+        "the attribution's wording (#1411)"
+      ],
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__round2_results_asezuran/"
+    },
+    {
+      "decision": "Owner decision of 2026-11-30 (#1846): the Round-1 data ships under the terms the person who delivered it stated.",
+      "missing": [
+        "the attribution's wording (#1411)"
+      ],
+      "repository_path": "data/experimental/plate_designs_v10_maxprooptblock_long__results/"
+    },
+    {
+      "decision": "Owner decisions of 2026-11-29 (#1831): the KG members ship under CC BY-NC-SA 4.0.",
+      "missing": [
+        "a data licence from KG-Microbe (Knowledge-Graph-Hub/kg-microbe#1900)",
+        "the licences of two upstream repositories (KG review decision 5)"
+      ],
+      "repository_path": "data/raw/kg_microbe_core/"
+    }
+  ],
+  "validation_disposition": {
+    "deposit_authorization": "content_cleared_by_the_owner_on_2026_12_20_upload_awaits_the_owners_go_ahead",
+    "issues_83_and_20": "remain_open",
+    "metadata_joins": "inherited_from_mga-deposit-2026-10-15_not_rerun",
+    "payload_bytes": "not_read_or_copied_by_this_specification",
+    "publication": "deferred_until_submission",
+    "scope_of_this_field": "This field describes the specification. A local stage made from it, and the checks run on that stage, are recorded on the candidate's page (docs/DEPOSIT_CANDIDATE_20261224.md).",
+    "sharing_checkpoint": "not_run",
+    "staging_and_archives": "not_created_by_this_specification",
+    "terms_and_content_review": "applied_decisions_through_2026_12_23_operator_terms_of_2026_11_30_kg_review_of_2026_11_29_pending_attribution_wording"
+  }
+}

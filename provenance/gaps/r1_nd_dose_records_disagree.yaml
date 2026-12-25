@@ -1,0 +1,29 @@
+gap_id: gap:r1_nd_dose_records_disagree
+gap_type: CONFLICTING_RECORD
+severity: MAJOR
+status: OPEN
+identified_at: '2026-07-30'
+affected_activities:
+- act:r1_wet_lab
+- act:r1_measurement
+description: 'ANSWERED BY THE BENCH 2026-08-03: round 1 was ~2 uM. Asked as C2, the operator replied verbatim
+  ''round 1 was 2uM, and round 2 is 15uM'', which settles it in favour of the round-1 protocol (SS3.5,
+  SS5.1) and AGAINST our own 5.5 uM notes. CLAUDE.md was corrected the same day. WHAT REMAINS is ours,
+  not theirs: every round-1 analysis note written against 5.5 uM is wrong on the fraction-of-dose axis
+  and has not been swept. Originally: two of OUR OWN documents stated different round-1 doses - the protocol
+  ~2 uM, CLAUDE.md 5.5 uM - and the contradiction was internal, so it was a defect in this repository''s
+  records whether or not the bench ever replied. Round 2 was never in doubt at 15 uM.'
+consequence: RESOLVED 2026-08-03 - the denominator is ~2 uM on the bench's word, so what follows describes
+  the state before that. The round-1 Nd axis had no trustworthy denominator. Depletion expressed as a
+  fraction of the delivered dose differs by ~2.75x between the two candidate values, so any round-1 Nd
+  figure quoted as a percentage, and any round-1-to-round-2 Nd comparison, rests on a number the repository
+  contradicts itself about.
+remediation: 'ANSWERED, so the bench half is done and this is now OURS alone - which is why the gap re-owned
+  from bench to technical on 2026-08-03. Superseded wording, kept because it is what the record asked
+  for until the answer arrived: ''Ask the bench which dose round 1 actually received, then make every
+  in-repo statement agree with the answer and record which source was wrong. If the bench cannot recall,
+  say so explicitly in the manuscript rather than picking the more convenient value.'' The bench did recall:
+  ''round 1 was 2uM, and round 2 is 15uM'' (C2, 2026-08-03). CLOSES WHEN every round-1 statement expressed
+  as a fraction of delivered dose is recomputed against ~2 uM instead of 5.5 uM - a 2.75x move on that
+  axis - and the sweep records which source was wrong. Do not close it on the answer alone; the answer
+  is the input to the work, not the work.'

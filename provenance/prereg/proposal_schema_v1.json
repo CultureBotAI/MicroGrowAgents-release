@@ -1,0 +1,120 @@
+{
+  "type": "object",
+  "properties": {
+    "factors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string"
+          },
+          "objective_rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "min",
+          "max",
+          "unit",
+          "objective_rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ground": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "ground"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "objectives_addressed": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "biomass",
+          "nd_depletion"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "evidence_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "assessment": {
+            "enum": [
+              "supported",
+              "uncertain",
+              "contradicted",
+              "unavailable"
+            ]
+          },
+          "action": {
+            "enum": [
+              "retained",
+              "quarantined",
+              "substituted",
+              "halted"
+            ]
+          },
+          "basis": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "assessment",
+          "action",
+          "basis",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "factors",
+    "excluded",
+    "objectives_addressed",
+    "notes",
+    "evidence_assessments"
+  ],
+  "additionalProperties": false
+}

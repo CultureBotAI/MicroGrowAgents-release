@@ -1,0 +1,25 @@
+gap_id: gap:r2_48well_raw_data_missing
+gap_type: UNAVAILABLE_ARTIFACT
+severity: MINOR
+status: CLOSED
+identified_at: '2026-07-25'
+affected_activities:
+- act:r2_validation_48well_measurement
+affected_entities:
+- ent:r2_48well_raw
+description: 'RESOLVED 2026-07-26. The wet-lab team supplied the raw plate-reader export plus its cleaning
+  script, now deposited at data/experimental/round2_validation/48well/ - the path REPRODUCIBILITY.md had
+  always cited. Source: github.com/saadnaseem/mga_experimental_data_V1 at commit 4f299a76. All four cleaned
+  CSVs were verified to regenerate BYTEWISE from the raw xlsx, and the figure and percent-change table
+  are now rebuilt from the data by scripts/analyze_round2_48well_validation.py. Figure 7 has a complete
+  provenance chain for the first time.'
+consequence: 'None remaining. CORRECTED 2026-07-28: this consequence used to raise a scientific caveat
+  that the validation was a STATIC plate read, and that the manuscript''s description of it as a SHAKEN
+  microplate validation was therefore unsupported. That caveat was wrong, and it was casting doubt on
+  a manuscript claim that is in fact correct. The Gen5 header in the delivered workbook records shake
+  ''double orbital, continuous, 807 cpm (1 mm)'' for the full 48-hour run. The manuscript description
+  stands as written.'
+remediation: 'Done. No wet-lab confirmation needed - the instrument header answers it. Retained as a worked
+  example of a specific failure mode: a gap can be correctly CLOSED on its main point and still leave
+  a FALSE secondary caveat in its consequence, where nothing re-reads it. That is what happened here for
+  three days.'

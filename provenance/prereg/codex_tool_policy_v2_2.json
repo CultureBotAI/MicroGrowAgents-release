@@ -1,0 +1,35 @@
+{
+  "cache_sha256": "f360d94f0cda8d7a041ef05b2b574dab864fd90d770000e95c20ded694ba911f",
+  "catalogs": {
+    "no_tools": {
+      "catalog_path": "outputs/agentic_program_codex_v2_2/runtime/no_tools_model_catalog.json",
+      "catalog_sha256": "7f8b18471966af6b9a3a89a83035bf435df1dc016fbe88001b22ba9abaa27718",
+      "catalog_size_bytes": 89913
+    },
+    "tools": {
+      "catalog_path": "outputs/agentic_program_codex_v2_2/runtime/tools_model_catalog.json",
+      "catalog_sha256": "d57b5759350aff955955fe127ce860fe720b7476dc68e883b81d8f821b8e6a70",
+      "catalog_size_bytes": 89937
+    }
+  },
+  "core_cli_version": "0.154.0",
+  "dispatch_recording": "CODEX_ROLLOUT_TRACE_ROOT per isolated root/child session",
+  "id": "codex-isolation-v2.2",
+  "outgoing_tool_policy": "L0/L1 declare no tools; L2/L3 declare only functions.exec (custom) and functions.wait (function). Incremental Responses requests inherit from an audited local response and must not add declarations.",
+  "overrides": {
+    "apply_patch_tool_type": null,
+    "experimental_supported_tools": [],
+    "multi_agent_version": null,
+    "shell_type": "disabled",
+    "tool_mode": {
+      "no_tools": null,
+      "tools": "code_mode_only"
+    }
+  },
+  "resource_policy": "Only the two global list helpers with empty results are admitted. Resource reads and nonempty results remain terminal trace failures.",
+  "source": "Same account model-cache rows pinned for v2.1; five listed capability fields selected by arm. All other selected-model metadata retained locally.",
+  "source_model_sha256": {
+    "gpt-5.6-sol": "2784e18f0ad07d0dcfa838fd6fdb7efa3f123272c7a1d15d1c4520e5ee00cac0",
+    "gpt-6-astra": "9e8f591df9a0e5ec2c619ce5e02a7c28a1655a930affed7dbd7497a0c86a694c"
+  }
+}

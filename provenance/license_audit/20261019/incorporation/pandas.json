@@ -1,0 +1,2093 @@
+{
+  "schema_version": 1,
+  "issue": 1457,
+  "date": "2026-10-19",
+  "package": "pandas",
+  "version": "2.3.3",
+  "source_archive": {
+    "url": "https://files.pythonhosted.org/packages/33/01/d40b85317f86cf08d853a4f495195c73815fdf205eef3993821720274518/pandas-2.3.3.tar.gz",
+    "sha256": "e05e1af93b977f7eafa636d043f9f94c7ee3ac81af99c13508215942e64c993b",
+    "metadata_record": "provenance/license_alternatives/20261015-upstream-review/sources/pandas.json",
+    "metadata_sha256": "8703824a961be62a1dfcb9280b3179f69e7ca889aff6048e276d8855b70d315e",
+    "archive_file_count": 1590
+  },
+  "binary_profiles": [
+    {
+      "native_members": [
+        {
+          "member": "pandas/_libs/algos.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "032a90b106ca48413c8e562b50667b3891f9985811f99d1ccfb0d27bb239e52d"
+        },
+        {
+          "member": "pandas/_libs/arrays.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "1b8331a2ea74528721a45a37d708f99baf1da77d6bafac70f8ab3b1e1ca5bbb9"
+        },
+        {
+          "member": "pandas/_libs/byteswap.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "92a13ad43b18627b8ca657e4d52634c3c853784b759686491e8b0b5dd4b5c963"
+        },
+        {
+          "member": "pandas/_libs/groupby.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "bc8d0474df85918d0fb100828d78143709570b6f15cd5bfd345bb37b5a9652fd"
+        },
+        {
+          "member": "pandas/_libs/hashing.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "cc64edb18dc713be96757d8cf0f5c32328f4eba45e6c2eb8e0eb5b097b025eb9"
+        },
+        {
+          "member": "pandas/_libs/hashtable.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "3001cab5e40a525c4430be01738278786b758c7f668a8aa58b512e5a699d1525"
+        },
+        {
+          "member": "pandas/_libs/index.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "a7de9aefffc5a246ea77b4a70376f71a3c006561bc82944599a107f98bca8f22"
+        },
+        {
+          "member": "pandas/_libs/indexing.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "2873e1f547ede9281af3e114edada932e63dd23bd54d332bcfd1d5f6bd0a1b27"
+        },
+        {
+          "member": "pandas/_libs/internals.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "d483bd5e2db1d57439483c57709aa4a418b1cf33597a99685ffb4b27b79ea49e"
+        },
+        {
+          "member": "pandas/_libs/interval.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "c5dd052a23454497ef524a55d444344da21dc15db47e7517426872427cc04af4"
+        },
+        {
+          "member": "pandas/_libs/join.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "920fba2743a601793f5be57a6499941759f635bd8235c41fba9c727c30cdcf93"
+        },
+        {
+          "member": "pandas/_libs/json.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "656f76daa5e2a104bfd1cde8ac5aea22c90497b2f9256d0774468943c96de90e"
+        },
+        {
+          "member": "pandas/_libs/lib.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "e162d1685a74a34c1529f571f3ea51671595117c0851cea97bb27449c7bfc667"
+        },
+        {
+          "member": "pandas/_libs/missing.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "1e9b1183772a6384f3f0baa730f74ca2849e008e5589cc593fe60d100c61491a"
+        },
+        {
+          "member": "pandas/_libs/ops.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "7971b3c092d782565aa8e01a594a601b9d981120b58875cfa4a7b5d155bc736b"
+        },
+        {
+          "member": "pandas/_libs/ops_dispatch.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "1ae0b48f6bbea69c9665b6fbe83ca53ec740f532b3a8740951685d0f31f7b98b"
+        },
+        {
+          "member": "pandas/_libs/pandas_datetime.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "be93bc456b2048eddcb80c0dd2dac439a21cd9409ae69e3c6136abc40684c8a0"
+        },
+        {
+          "member": "pandas/_libs/pandas_parser.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "fa634b8f898c0e8a85275bedf33a2bef92044a5b6a7945d21ebdca3cd5dab0ff"
+        },
+        {
+          "member": "pandas/_libs/parsers.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "cce35b60c0648c6ed5900468a6ce2f9a4ac0c880b39b40a1d2f576421c4f72bb"
+        },
+        {
+          "member": "pandas/_libs/properties.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "b3c8a29aa561b30dbda82b67902dc3fef5b2401733ea1730a4aa6f57f1313570"
+        },
+        {
+          "member": "pandas/_libs/reshape.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "613274281157c312bced73ab40d39ed8c9be9fca75ec390a684c6e02979118bd"
+        },
+        {
+          "member": "pandas/_libs/sas.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "0800b60d27ab8e8344631e186a090a6fa6387f75444965c44eddb22290ebe6a4"
+        },
+        {
+          "member": "pandas/_libs/sparse.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "d360596fce1a67c7b4c403a57149e0cec9d23508180916a4026323267b1ffe58"
+        },
+        {
+          "member": "pandas/_libs/testing.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "6497f9446f653d868887bb59293b449fa130f6c3f932481bbb0383179cfe990e"
+        },
+        {
+          "member": "pandas/_libs/tslib.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "4d826afacf615bbdd27151bc116c0dc8bd0311c5d33c122f911d77b70cd781af"
+        },
+        {
+          "member": "pandas/_libs/writers.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "bf70ab17d014308cab1f054eabc3103826f6059952b13375765eec5ea9dce916"
+        },
+        {
+          "member": "pandas/_libs/tslibs/base.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "dea4d9ea6824a7037a8415e224ca2c501c91f1c00761f530714f5fb283324a0e"
+        },
+        {
+          "member": "pandas/_libs/tslibs/ccalendar.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "87bc7a76bc0f03f5d6b79e5b57e9b0cf3b0a9318c64196ad5d612246b9c4a8d7"
+        },
+        {
+          "member": "pandas/_libs/tslibs/conversion.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "c706058735ada12023c3d065fc32c31f4179acbdf9e2919aa1a960f1d01e6b88"
+        },
+        {
+          "member": "pandas/_libs/tslibs/dtypes.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "17f11e51a978f1321ff06649e4ab9c74312cfc11bb885b40dcbe07eb80907465"
+        },
+        {
+          "member": "pandas/_libs/tslibs/fields.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "e7732ed6d8a2664410f04e7dd507c71bdb5a517e33b61df6a54a83c1950863e1"
+        },
+        {
+          "member": "pandas/_libs/tslibs/nattype.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "4c3a5e46382aa171cf0b65ed5bf067add9dfeed60d555dbcdfd9fdfc0797a170"
+        },
+        {
+          "member": "pandas/_libs/tslibs/np_datetime.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "dc832e0d1cd5c7f8fd18244551c6b07b3965ebcde339165633a34a32f26cac59"
+        },
+        {
+          "member": "pandas/_libs/tslibs/offsets.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "6cada5b18b111f08634f247497a8770cd4138f7c58f285a064475f5b1ef75065"
+        },
+        {
+          "member": "pandas/_libs/tslibs/parsing.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "13bb617003f0456b467479b0571685354af435c7ab361610f8e4d959ce373d48"
+        },
+        {
+          "member": "pandas/_libs/tslibs/period.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "0d4184be59d8c8a204531d5bbdddd0041d359cae4df6c62c05fae5e547f1f2a4"
+        },
+        {
+          "member": "pandas/_libs/tslibs/strptime.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "61b3aa043569b581cdb3ab90b8b7f9cc90730163a71c000334d87ae39701a530"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timedeltas.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "3645935ec96dd9e611c2aa95d9d0893a34bd7bb544ff031589c52ce49973acc1"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timestamps.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "4f5fe9feabaeec701cce21390f90b3cba0db063b787e811d442223eac5fc5680"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timezones.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "7c3393733ede4c6964eb5ad77b1e1fae8991c5bfc0894da862fb06fef80ce0d4"
+        },
+        {
+          "member": "pandas/_libs/tslibs/tzconversion.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "55383077fdedc33e211c07155d1b7ea564cc82a526c38c2206feecf58724bc7d"
+        },
+        {
+          "member": "pandas/_libs/tslibs/vectorized.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "e823903eef3a08d66076e3463b11af7aac9abe04c1b70791e6bf4a972457e84f"
+        },
+        {
+          "member": "pandas/_libs/window/aggregations.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "0160f4256e8c1d305ff82f5e56a660685ef6d843f3db172996383ca976707fc5"
+        },
+        {
+          "member": "pandas/_libs/window/indexers.cpython-313-aarch64-linux-gnu.so",
+          "sha256": "6100f11c42d946fb7ea7607fb8266a9d261fcdab9b960b17744139e5234333e3"
+        }
+      ],
+      "profile": "linux-aarch64-cp313",
+      "text_members": [
+        {
+          "bytes": 62399,
+          "member": "pandas-2.3.3.dist-info/LICENSE",
+          "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+        },
+        {
+          "bytes": 91215,
+          "member": "pandas-2.3.3.dist-info/METADATA",
+          "sha256": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90"
+        },
+        {
+          "bytes": 140,
+          "member": "pandas-2.3.3.dist-info/WHEEL",
+          "sha256": "fda769096d9c4cacb94b90055f4721bec44f97fdf2ebba3a78c0468dcb50fd17"
+        },
+        {
+          "bytes": 147392,
+          "member": "pandas-2.3.3.dist-info/RECORD",
+          "sha256": "821fa26275dfd15b019c072aba9e1f23dd4472e150deb2c7e71b6aebea8f3a10"
+        }
+      ],
+      "wheel": "pandas-2.3.3-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel_sha256": "e32e7cc9af0f1cc15548288a51a3b681cc2a219faa838e995f7dc53dbab1062d",
+      "wheel_url": "https://files.pythonhosted.org/packages/16/87/9472cf4a487d848476865321de18cc8c920b8cab98453ab79dbbc98db63a/pandas-2.3.3-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl"
+    },
+    {
+      "native_members": [
+        {
+          "member": "pandas/_libs/reshape.cpython-313-darwin.so",
+          "sha256": "7d023b17f767b0713d9b9abb99d1b48f64e7bdb9bb6dd1bad8af754143ce126f"
+        },
+        {
+          "member": "pandas/_libs/testing.cpython-313-darwin.so",
+          "sha256": "8084480a7e8ce6c953fc80038f9b604d200705d96652d362391ec2484088fe8b"
+        },
+        {
+          "member": "pandas/_libs/join.cpython-313-darwin.so",
+          "sha256": "023483363e4f4f37687cd8223c157688d85dc59600a6b8c0fafc62e6d29cec39"
+        },
+        {
+          "member": "pandas/_libs/lib.cpython-313-darwin.so",
+          "sha256": "28565eaf84f85b3603160550ab7e8e07ecfab67503f1276b507d7071cdadf8e3"
+        },
+        {
+          "member": "pandas/_libs/pandas_parser.cpython-313-darwin.so",
+          "sha256": "38fadd2a44e7186a547753a5928cdf004b7fca3295a54a03d0fe5c070731f96a"
+        },
+        {
+          "member": "pandas/_libs/internals.cpython-313-darwin.so",
+          "sha256": "009262741bbd98e3f9eb839d7504445658b3779c65576c3ba7119ae7c8324ffd"
+        },
+        {
+          "member": "pandas/_libs/byteswap.cpython-313-darwin.so",
+          "sha256": "9301660892dc64dc27c93f170b228fb913063b66ef717c44a4858c0b4b145be0"
+        },
+        {
+          "member": "pandas/_libs/properties.cpython-313-darwin.so",
+          "sha256": "aefbe657bbb6f5f710c72cc6088a317dd56e792703c43d7035a8e7f10bdb8e4f"
+        },
+        {
+          "member": "pandas/_libs/pandas_datetime.cpython-313-darwin.so",
+          "sha256": "628e96587999ada78362909b6681f22c36d25a1f11b05a1d6e45a6da019575d6"
+        },
+        {
+          "member": "pandas/_libs/writers.cpython-313-darwin.so",
+          "sha256": "c823d7ff86f4331068ebc7ef2603202ea98eba886d78952edbd452808bea80e3"
+        },
+        {
+          "member": "pandas/_libs/ops_dispatch.cpython-313-darwin.so",
+          "sha256": "98526b6d402d79613ff1d0998267f1021626f1cb44caf405f840467702fe530f"
+        },
+        {
+          "member": "pandas/_libs/interval.cpython-313-darwin.so",
+          "sha256": "73a86265743c1a8a3e95910daa290635e8aa9952390367d0bdc97855a0193d9c"
+        },
+        {
+          "member": "pandas/_libs/algos.cpython-313-darwin.so",
+          "sha256": "5313c128df3cb8b04346bcb4517c45ca63e338035710b028f43fa389e4a8675c"
+        },
+        {
+          "member": "pandas/_libs/index.cpython-313-darwin.so",
+          "sha256": "e8fa8c114760b0224f28129106080e74f675dbc70551245cb788dce25a8ac2f3"
+        },
+        {
+          "member": "pandas/_libs/tslib.cpython-313-darwin.so",
+          "sha256": "90520bccd5cfa2569e0865b12f6713d975699f632e1ab8c05a7bd167d45efec1"
+        },
+        {
+          "member": "pandas/_libs/json.cpython-313-darwin.so",
+          "sha256": "d35b6e74c410254b9b1a23d5e55246ec2a5fafd37c254aff5ed8681166c43b86"
+        },
+        {
+          "member": "pandas/_libs/hashtable.cpython-313-darwin.so",
+          "sha256": "4b84b524722b1d132ee34cf93b030ac4823f7355d68a558f97647b5b31bb5db0"
+        },
+        {
+          "member": "pandas/_libs/indexing.cpython-313-darwin.so",
+          "sha256": "59ebb3daf026778f8b7ec5cf59d7d24629eb135c93e2dcbd9396e9e9a0f0d67f"
+        },
+        {
+          "member": "pandas/_libs/ops.cpython-313-darwin.so",
+          "sha256": "507796698c518c99b6087ad613cd82f337efb32ea52d29a5bf5fbe2e5e24a07c"
+        },
+        {
+          "member": "pandas/_libs/parsers.cpython-313-darwin.so",
+          "sha256": "d9f8bf27d416ae1e64460a3efb48a3cb85fa9342cbf706b82ea328fdbe5c9965"
+        },
+        {
+          "member": "pandas/_libs/groupby.cpython-313-darwin.so",
+          "sha256": "e89a4ee37843f884c39f375bc734e44daccb418dbcf33faaf189fccfa91fa962"
+        },
+        {
+          "member": "pandas/_libs/missing.cpython-313-darwin.so",
+          "sha256": "5f2208c241e4cc6963e012421a9afc538c27cd78e6d3dbf074c99805e172fec7"
+        },
+        {
+          "member": "pandas/_libs/hashing.cpython-313-darwin.so",
+          "sha256": "47805c1ddc752131d503843d69967930d8b867daff7e2b9a7250dd4433eb5085"
+        },
+        {
+          "member": "pandas/_libs/sas.cpython-313-darwin.so",
+          "sha256": "f31fe3e3732ef7c0205bf9024785a7884cc3024afed14498662ca3039414718a"
+        },
+        {
+          "member": "pandas/_libs/sparse.cpython-313-darwin.so",
+          "sha256": "ea9063189428094e555ff47f44e17a6bbdb694ac6a90127b1ebddb417beaee45"
+        },
+        {
+          "member": "pandas/_libs/arrays.cpython-313-darwin.so",
+          "sha256": "96013367c7dde1a149a923ea0e0ef85105719d1bd7a3c3369384457977937b4d"
+        },
+        {
+          "member": "pandas/_libs/window/indexers.cpython-313-darwin.so",
+          "sha256": "72f73b76e255e3eddec34d871cce0e52673a98c118a5a2cd2be53d11d481b34f"
+        },
+        {
+          "member": "pandas/_libs/window/aggregations.cpython-313-darwin.so",
+          "sha256": "8a1b1617a71dbf78d081dcd0c78b435c333569ac8becadd98ce2517a934ce0e3"
+        },
+        {
+          "member": "pandas/_libs/tslibs/nattype.cpython-313-darwin.so",
+          "sha256": "f60504366e687e5cab723f52ae35bc82b450842c6a81db46808a6b5f2d039c00"
+        },
+        {
+          "member": "pandas/_libs/tslibs/fields.cpython-313-darwin.so",
+          "sha256": "83cb717e3f9926e8185f1f56817b04aa368df1a09bbbff93e40748734ef9c94c"
+        },
+        {
+          "member": "pandas/_libs/tslibs/conversion.cpython-313-darwin.so",
+          "sha256": "2716878755dffcb5cfa158d5d88bc8c93543a73dd737abe0be6132155962a239"
+        },
+        {
+          "member": "pandas/_libs/tslibs/tzconversion.cpython-313-darwin.so",
+          "sha256": "ad28fd57324592c05f668a5d1f5ea5d3e858af59fb24b8afb91503f21f9de039"
+        },
+        {
+          "member": "pandas/_libs/tslibs/offsets.cpython-313-darwin.so",
+          "sha256": "e1f24034393d23a36846f043c5027815dda58056b8e80dc5a798435eb1e98f5f"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timedeltas.cpython-313-darwin.so",
+          "sha256": "435609ea703a9aff24e6c18daaa69c3e5088cf66ca9559940f7be14605ee92e8"
+        },
+        {
+          "member": "pandas/_libs/tslibs/ccalendar.cpython-313-darwin.so",
+          "sha256": "9e4b123227845b2297874efa921d03d239c64d6003ba4208c5fcdbc75f6e7eb6"
+        },
+        {
+          "member": "pandas/_libs/tslibs/vectorized.cpython-313-darwin.so",
+          "sha256": "8051999f788cf52b87942ba9edacacf3e496144dec38bcab54aa3a90da2bb981"
+        },
+        {
+          "member": "pandas/_libs/tslibs/parsing.cpython-313-darwin.so",
+          "sha256": "77c19808d581d6558fc9a63f9ee19fde80b68ab02a6af6c79ef74b9af00ffef5"
+        },
+        {
+          "member": "pandas/_libs/tslibs/base.cpython-313-darwin.so",
+          "sha256": "f25dc0b27b835beedfc8f2837092390961f936be0ce255e5120d4be06b666867"
+        },
+        {
+          "member": "pandas/_libs/tslibs/strptime.cpython-313-darwin.so",
+          "sha256": "fe1cbc8c6225450e74ce9a57e9075b194eefc6bb86b353def59473c878316a22"
+        },
+        {
+          "member": "pandas/_libs/tslibs/dtypes.cpython-313-darwin.so",
+          "sha256": "af33926068134f56dbb19fff46bb977f9ab46d40c16f32a9898a1d95b632fcfa"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timestamps.cpython-313-darwin.so",
+          "sha256": "cf3b8d206bf0888e6bc36b3f44af5d5180031dcba2a3a280c94799dcb7289946"
+        },
+        {
+          "member": "pandas/_libs/tslibs/np_datetime.cpython-313-darwin.so",
+          "sha256": "1b7a9b9d88590df77d6d73e9827132febdf32d885f3c1ede85d8bef4e1673291"
+        },
+        {
+          "member": "pandas/_libs/tslibs/timezones.cpython-313-darwin.so",
+          "sha256": "4da265b5a7218ff3fff6bd4c8837de505f4f24a636a6dd3d3d141f6482a3517c"
+        },
+        {
+          "member": "pandas/_libs/tslibs/period.cpython-313-darwin.so",
+          "sha256": "68c2a3ec7914238d811607ee6086526619fd0cfb782e1dd5a5cc4ab48a0f4ef4"
+        }
+      ],
+      "profile": "macos-arm64-cp313",
+      "text_members": [
+        {
+          "bytes": 146898,
+          "member": "pandas-2.3.3.dist-info/RECORD",
+          "sha256": "4de91e93c9ce0f1ab160c6ea41d01a51e0fba1d928daf2543456bb19bc521658"
+        },
+        {
+          "bytes": 62399,
+          "member": "pandas-2.3.3.dist-info/LICENSE",
+          "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+        },
+        {
+          "bytes": 122,
+          "member": "pandas-2.3.3.dist-info/WHEEL",
+          "sha256": "aecca08cac3fb4a01947f41c1e448f1b957e72081164a44c60113084ca418e95"
+        },
+        {
+          "bytes": 91215,
+          "member": "pandas-2.3.3.dist-info/METADATA",
+          "sha256": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90"
+        }
+      ],
+      "wheel": "pandas-2.3.3-cp313-cp313-macosx_11_0_arm64.whl",
+      "wheel_sha256": "bdcd9d1167f4885211e401b3036c0c8d9e274eee67ea8d0758a256d60704cfe8",
+      "wheel_url": "https://files.pythonhosted.org/packages/31/94/72fac03573102779920099bcac1c3b05975c2cb5f01eac609faf34bed1ca/pandas-2.3.3-cp313-cp313-macosx_11_0_arm64.whl"
+    }
+  ],
+  "scope": "Retained Linux AArch64 CPython3.13 and macOS ARM64 CPython3.13 candidate wheel bytes.",
+  "candidate_code_executed": false,
+  "rebuild_performed": false,
+  "exact_static_source_completeness_asserted": false,
+  "legal_clearance_asserted": false,
+  "status_definitions": {
+    "verified": "The identified byte-bound record or observable property was checked, within the stated scope.",
+    "correlated": "Source/build evidence supports attribution without proving exact historical compiled bytes.",
+    "unresolved": "The specified historical execution or content binding is not established by these records."
+  },
+  "components": [
+    {
+      "name": "Cython-generated support code",
+      "version": "3.1.4",
+      "presence_status": "verified",
+      "version_scope": "Version marker in each selected platform's native payload.",
+      "historical_generated_source_bytes_status": "unresolved",
+      "source_status": "correlated",
+      "source": {
+        "url": "https://files.pythonhosted.org/packages/a7/f6/d762df1f436a0618455d37f4e4c4872a7cd0dcfc8dec3022ee99e4389c69/cython-3.1.4.tar.gz",
+        "file": "cython-3.1.4.tar.gz",
+        "sha256": "9aefefe831331e2d66ab31799814eae4d0f8a2d246cbaaaa14d1be29ef777683"
+      },
+      "license_evidence": [
+        {
+          "bytes": 756,
+          "member": "cython-3.1.4/COPYING.txt",
+          "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+        },
+        {
+          "bytes": 10174,
+          "member": "cython-3.1.4/LICENSE.txt",
+          "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+        }
+      ],
+      "selected_license_terms": [
+        "Apache-2.0 for compiler source; explicit upstream generated-output permission"
+      ],
+      "notice_actions": [
+        "Preserve the upstream COPYING.txt output-permission statement in the evidence record; it says embedded compilation snippets do not impose Cython licensing restrictions on generated output.",
+        "Review separately incorporated project code, declarations and headers; the Cython statement does not license third-party input code."
+      ]
+    },
+    {
+      "name": "NumPy-derived datetime code",
+      "source_status": "correlated",
+      "selection_status": "verified",
+      "build_locator": "pandas/_libs/meson.build:78-81; vendored/numpy/datetime sources",
+      "selected_license_terms": [
+        "BSD-3-Clause"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSES/NUMPY_LICENSE",
+          "sha256": "81d42da02a56b611c35abc83d2241564b46bec3a5b1960b395d55cebca68fb6f",
+          "bytes": 1542
+        }
+      ],
+      "notice_actions": [
+        "Retain the complete component-specific notices, conditions and disclaimers; do not replace them with pandas' top-level BSD label."
+      ]
+    },
+    {
+      "name": "UltraJSON including MODP and Tcl-derived portions",
+      "source_status": "correlated",
+      "selection_status": "verified",
+      "build_locator": "pandas/_libs/meson.build:87-91; five vendored/ujson C sources",
+      "selected_license_terms": [
+        "BSD-3-Clause",
+        "Tcl permissive notice"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSES/ULTRAJSON_LICENSE",
+          "sha256": "2bfbb5bb8ec66d136ec62d836ddc0c0019d44ef4d9389f1f6cab1c1109d774a2",
+          "bytes": 5974
+        }
+      ],
+      "notice_actions": [
+        "Retain the complete component-specific notices, conditions and disclaimers; do not replace them with pandas' top-level BSD label."
+      ]
+    },
+    {
+      "name": "klib hash headers",
+      "source_status": "correlated",
+      "selection_status": "verified",
+      "build_locator": "pandas/_libs/src/parser/tokenizer.c:28; khash.pxd and generated helper dependencies",
+      "selected_license_terms": [
+        "MIT"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSES/KLIB_LICENSE",
+          "sha256": "7463172c3a23321c1838896eba437f70a6de80ac5a840b2960966c8c5444abf1",
+          "bytes": 1104
+        }
+      ],
+      "notice_actions": [
+        "Retain the complete component-specific notices, conditions and disclaimers; do not replace them with pandas' top-level BSD label."
+      ]
+    },
+    {
+      "name": "musl-derived character macros",
+      "source_status": "correlated",
+      "selection_status": "verified",
+      "build_locator": "pandas/_libs/include/pandas/portable.h:18-25, included by tokenizer.c",
+      "selected_license_terms": [
+        "MIT with source-specific exceptions documented in notice"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSES/MUSL_LICENSE",
+          "sha256": "50a343c1ce9e27cd6c58023f13b91d2cd679861fe7fb6bbbbfbec3dcafc3583f",
+          "bytes": 6203
+        }
+      ],
+      "notice_actions": [
+        "Retain the complete component-specific notices, conditions and disclaimers; do not replace them with pandas' top-level BSD label."
+      ]
+    },
+    {
+      "name": "Python CSV and textreader-derived parser",
+      "source_status": "correlated",
+      "selection_status": "verified",
+      "build_locator": "pandas/_libs/src/parser/tokenizer.c:1-17",
+      "selected_license_terms": [
+        "PSF historical notices",
+        "BSD-3-Clause for textreader"
+      ],
+      "license_evidence": [
+        {
+          "member": "LICENSES/PSF_LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "bytes": 13936
+        }
+      ],
+      "notice_actions": [
+        "Retain the complete component-specific notices, conditions and disclaimers; do not replace them with pandas' top-level BSD label."
+      ]
+    }
+  ],
+  "recovered_evidence": [
+    {
+      "status": "verified",
+      "claim": "Both platform native inventories contain the Cython ABI marker _cython_3_1_4.",
+      "limit": "A marker identifies the generator ABI declaration, not all original generated translation-unit bytes."
+    },
+    {
+      "status": "verified",
+      "claim": "Meson explicitly selects vendored NumPy datetime and UltraJSON C files, and parser sources include klib and musl-derived macros.",
+      "limit": "Checked source configuration and matching module identities; exact executed compiler dependency closure remains unresolved."
+    },
+    {
+      "status": "verified",
+      "kind": "linux_json_dwarf",
+      "binary_sha256": "656f76daa5e2a104bfd1cde8ac5aea22c90497b2f9256d0774468943c96de90e",
+      "output_sha256": "3e44ea6626ae6675672114a47c637e2cb1669767cb0b2229885d136f355c625d",
+      "referenced_files": []
+    }
+  ],
+  "source_selection": [
+    {
+      "member": "LICENSE",
+      "sha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26",
+      "bytes": 1634
+    },
+    {
+      "member": "LICENSES/KLIB_LICENSE",
+      "sha256": "7463172c3a23321c1838896eba437f70a6de80ac5a840b2960966c8c5444abf1",
+      "bytes": 1104
+    },
+    {
+      "member": "LICENSES/MUSL_LICENSE",
+      "sha256": "50a343c1ce9e27cd6c58023f13b91d2cd679861fe7fb6bbbbfbec3dcafc3583f",
+      "bytes": 6203
+    },
+    {
+      "member": "LICENSES/NUMPY_LICENSE",
+      "sha256": "81d42da02a56b611c35abc83d2241564b46bec3a5b1960b395d55cebca68fb6f",
+      "bytes": 1542
+    },
+    {
+      "member": "LICENSES/PSF_LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    },
+    {
+      "member": "LICENSES/ULTRAJSON_LICENSE",
+      "sha256": "2bfbb5bb8ec66d136ec62d836ddc0c0019d44ef4d9389f1f6cab1c1109d774a2",
+      "bytes": 5974
+    },
+    {
+      "member": "meson.build",
+      "sha256": "7082b333cdf3f405e80199be60dadee8a4ef6312165aeb715e52c2943ba54435",
+      "bytes": 1646
+    },
+    {
+      "member": "pandas/_libs/algos.pxd",
+      "sha256": "6fc4788eee4c0aa5fd742df2a0965295df38184f220b607eda57b0e0f7e6f610",
+      "bytes": 449
+    },
+    {
+      "member": "pandas/_libs/algos.pyx",
+      "sha256": "a7b4ce2b693242f0d7c465fb77c75cf693aea89653befed3f73fb90825932e3d",
+      "bytes": 46378
+    },
+    {
+      "member": "pandas/_libs/algos_common_helper.pxi.in",
+      "sha256": "1ae2b299b04db7b79e18802e98759ee2ea109194e838fef680b95d2d92fe638f",
+      "bytes": 2249
+    },
+    {
+      "member": "pandas/_libs/algos_take_helper.pxi.in",
+      "sha256": "a87996b18bed452181ac90a86d71342f23163ea2d7fee01f33e0367d6698f0db",
+      "bytes": 6823
+    },
+    {
+      "member": "pandas/_libs/arrays.pxd",
+      "sha256": "daaccbb5f05e895e8a712ec9f9de67b16fb785deb7b5947925783021ae9d286f",
+      "bytes": 233
+    },
+    {
+      "member": "pandas/_libs/arrays.pyx",
+      "sha256": "64dbac4d8156f6193e36c3408395f6e962e3accff60f7744afaa36812dd09c87",
+      "bytes": 6321
+    },
+    {
+      "member": "pandas/_libs/byteswap.pyx",
+      "sha256": "38450737d4911096b976964270e74f507fee3f2332db9645e7ae9c842a948b1f",
+      "bytes": 2351
+    },
+    {
+      "member": "pandas/_libs/dtypes.pxd",
+      "sha256": "63c083d6b0e3911f97d38114a003ce7dbe9b136dce604ef051a5b2633e489873",
+      "bytes": 583
+    },
+    {
+      "member": "pandas/_libs/groupby.pyx",
+      "sha256": "d3fe0738553af521cd698b4dd3a6f26963def59fae89956dff90c7f765185036",
+      "bytes": 62493
+    },
+    {
+      "member": "pandas/_libs/hashing.pyx",
+      "sha256": "a57614400db4a777d13cd23884b2f53a11cdd31fac51ac1df0b677a486de9557",
+      "bytes": 4729
+    },
+    {
+      "member": "pandas/_libs/hashtable.pxd",
+      "sha256": "faec629192887a66fb7768dc3b1d7ab5e99582d0b20732e5df3d45bcef6dd78c",
+      "bytes": 4595
+    },
+    {
+      "member": "pandas/_libs/hashtable.pyx",
+      "sha256": "dba4064857d3c6040a6ba96ff04cf3736c815cb99bfead218bfb405b178e4582",
+      "bytes": 3003
+    },
+    {
+      "member": "pandas/_libs/hashtable_class_helper.pxi.in",
+      "sha256": "c8c2f1421fdda576d3228c1426c04f61439abcfdfe987e27528b3714270aadff",
+      "bytes": 52236
+    },
+    {
+      "member": "pandas/_libs/hashtable_func_helper.pxi.in",
+      "sha256": "60e94fc3538ea9ecc6078dabcf33fa3bd8d217737e12e7ab65b82923f6c16b98",
+      "bytes": 14907
+    },
+    {
+      "member": "pandas/_libs/include/pandas/datetime/date_conversions.h",
+      "sha256": "58aa0c7479527ee4590733c56a8cd45001fd854afe9c093a7b2710c71ddcac20",
+      "bytes": 848
+    },
+    {
+      "member": "pandas/_libs/include/pandas/datetime/pd_datetime.h",
+      "sha256": "d0815796a2ea869b7503094047383ad46792fe9eaab236bf8f833e0e274343d9",
+      "bytes": 5791
+    },
+    {
+      "member": "pandas/_libs/include/pandas/parser/io.h",
+      "sha256": "7c697b663d1012b2516f4b953924dcab73d934fe55f42a3c5e4205ac294dc95a",
+      "bytes": 679
+    },
+    {
+      "member": "pandas/_libs/include/pandas/parser/pd_parser.h",
+      "sha256": "e4c2c58b6f88723334b940d4e4a62ab271e7cc4f0adfbfe25e8ef3ddbfc5ea9a",
+      "bytes": 5556
+    },
+    {
+      "member": "pandas/_libs/include/pandas/parser/tokenizer.h",
+      "sha256": "c169a419775fb9f6be938aa01a50b05c764b63df271e11337dccbb04d326c037",
+      "bytes": 5990
+    },
+    {
+      "member": "pandas/_libs/include/pandas/portable.h",
+      "sha256": "8d9ca0ecc433598cb68bbcbebf3a38108a0913b91ad94d0699b0767e6bc93e73",
+      "bytes": 1344
+    },
+    {
+      "member": "pandas/_libs/include/pandas/skiplist.h",
+      "sha256": "ce92712bd84c648ec08e1e9ceedcfe7bc6411f6166bbf88b1b83c404cc743898",
+      "bytes": 7050
+    },
+    {
+      "member": "pandas/_libs/include/pandas/vendored/klib/khash.h",
+      "sha256": "b518e2db90efcf9da57d5361fd2edc38c1bb9c4c22b9bc863ccc82ab636bd80d",
+      "bytes": 32224
+    },
+    {
+      "member": "pandas/_libs/include/pandas/vendored/klib/khash_python.h",
+      "sha256": "727209adb2370bb68969650a70abbb99366bec41c403f84658d8aa3376947b80",
+      "bytes": 13318
+    },
+    {
+      "member": "pandas/_libs/include/pandas/vendored/numpy/datetime/np_datetime.h",
+      "sha256": "0b5aa56502af63f060c25d64b6a735e87c94183ba9397580366dabf059062955",
+      "bytes": 4295
+    },
+    {
+      "member": "pandas/_libs/include/pandas/vendored/numpy/datetime/np_datetime_strings.h",
+      "sha256": "12e981e69089c5d003dcc13f514861c993cf85250de2a728327cfcceae9c8a71",
+      "bytes": 3878
+    },
+    {
+      "member": "pandas/_libs/include/pandas/vendored/ujson/lib/ultrajson.h",
+      "sha256": "f25335a65aee6f7943c7fd74b2c943c45e3dc4a536635fdbd163c205ac6f5543",
+      "bytes": 10164
+    },
+    {
+      "member": "pandas/_libs/index.pyx",
+      "sha256": "cfd266ca85fbe9e65b4049aae7e65d6215ad2c50eeca5779bc4726f9a490640a",
+      "bytes": 39673
+    },
+    {
+      "member": "pandas/_libs/index_class_helper.pxi.in",
+      "sha256": "fe79efc738ce9afb7c774a132d5a0bdd9f2bc211764c475924c6de44960090f5",
+      "bytes": 2326
+    },
+    {
+      "member": "pandas/_libs/indexing.pyx",
+      "sha256": "f08636d0f8d60556176c1d61ad4d8af228b0609b4bd13b7d39e8c459e649e210",
+      "bytes": 778
+    },
+    {
+      "member": "pandas/_libs/internals.pyx",
+      "sha256": "8cc37ecc6aaa47d758bd538fdb7b07d2b7a88494d221d16392dc6ff5ea75db06",
+      "bytes": 28593
+    },
+    {
+      "member": "pandas/_libs/interval.pyx",
+      "sha256": "9b4ecd0eae13ae675ceeb789e79c42a8829677fe687b1df27fba7666d0e723b1",
+      "bytes": 19422
+    },
+    {
+      "member": "pandas/_libs/intervaltree.pxi.in",
+      "sha256": "80bc13da2bf49ff9f494e49efdfc0322e13a21f9a5c133c55dccc50bdb5e155f",
+      "bytes": 15256
+    },
+    {
+      "member": "pandas/_libs/join.pyx",
+      "sha256": "29f00269042e4d12114efd120642bc41ff208be93e0a5f28f45b8b07e1255a17",
+      "bytes": 27773
+    },
+    {
+      "member": "pandas/_libs/khash.pxd",
+      "sha256": "3aaa482d5e87be732ca8d763bfc8870bd5c76efa6e959b1707513ac07e5c158c",
+      "bytes": 3821
+    },
+    {
+      "member": "pandas/_libs/khash_for_primitive_helper.pxi.in",
+      "sha256": "90fab54f8703d40b0cacf38a039a13ff078796a1ab820eaad32d872917a41604",
+      "bytes": 1442
+    },
+    {
+      "member": "pandas/_libs/lib.pxd",
+      "sha256": "9ead9d72a093d15fe3e2e202f17e7eee1df63292135ac1929d4d78adebea2f74",
+      "bytes": 139
+    },
+    {
+      "member": "pandas/_libs/lib.pyx",
+      "sha256": "b6a92f7676ac8184df6aac515c6a8474a750856bf4d53417837fdb13727916cc",
+      "bytes": 92910
+    },
+    {
+      "member": "pandas/_libs/meson.build",
+      "sha256": "2bbb9cdedd1eaf6d2bccc6b96c1fe2cfff7e79aedf76bbabe4f98dc19f7074de",
+      "bytes": 5497
+    },
+    {
+      "member": "pandas/_libs/missing.pxd",
+      "sha256": "3a00b20c3f7f2f55011e1928e5a8a74db64080f8e9a1050bd0a9a249e09bd253",
+      "bytes": 471
+    },
+    {
+      "member": "pandas/_libs/missing.pyx",
+      "sha256": "5522824786beb0032bbd82b4b6b2dea8bc990f3312d56a7476504beb7c6415d0",
+      "bytes": 14326
+    },
+    {
+      "member": "pandas/_libs/ops.pyx",
+      "sha256": "fff2b965ecf57496b9df3a8f69dad823dd27ac17831e8e5eecb2197cacc4e693",
+      "bytes": 7776
+    },
+    {
+      "member": "pandas/_libs/ops_dispatch.pyx",
+      "sha256": "1e0ae31b514db4c9aaeaf848ba91c5cfeedea87335ebd31292ec2429bc3758fb",
+      "bytes": 2570
+    },
+    {
+      "member": "pandas/_libs/parsers.pyx",
+      "sha256": "f9cd90457a7ed6c9dcde150c3c9f9da53635ca518909bce4372668c2be276c88",
+      "bytes": 72621
+    },
+    {
+      "member": "pandas/_libs/properties.pyx",
+      "sha256": "24e68c778ebe072b4ae606b431d2cf463431a6273ff87cb2179f2926807e85e4",
+      "bytes": 1633
+    },
+    {
+      "member": "pandas/_libs/reshape.pyx",
+      "sha256": "40e0956669290676fef66adc36de513da50f8f90c24e635a9e1e01bd529a7a7e",
+      "bytes": 3416
+    },
+    {
+      "member": "pandas/_libs/sas.pyx",
+      "sha256": "88708c85559af0c0fd7013ddc91d57eadca37f2838b1eec5b6adf3cd19b44dbb",
+      "bytes": 19192
+    },
+    {
+      "member": "pandas/_libs/sparse.pyx",
+      "sha256": "0619ebb0d7614356afa827f96661f1ac0202400fcde825d2b34eeb3c81c792eb",
+      "bytes": 20846
+    },
+    {
+      "member": "pandas/_libs/sparse_op_helper.pxi.in",
+      "sha256": "b0839c3fd1a866b8184ca66c6a632af25e61f1d35fcefa71736858d2e220c1d8",
+      "bytes": 9547
+    },
+    {
+      "member": "pandas/_libs/src/datetime/date_conversions.c",
+      "sha256": "92037f9623f3b6111bd102764f464395b0cee92a07b83efd14f95d395237881e",
+      "bytes": 2661
+    },
+    {
+      "member": "pandas/_libs/src/datetime/pd_datetime.c",
+      "sha256": "ae2bb0c51483941eeab2ca8838770e3e309cd5a93e57cf27ab03a6dea4c068a3",
+      "bytes": 8923
+    },
+    {
+      "member": "pandas/_libs/src/parser/io.c",
+      "sha256": "727f074a355ea4e8aeaab9257f4d05f011673deaffd90faab7b4b9403bee8ba3",
+      "bytes": 1996
+    },
+    {
+      "member": "pandas/_libs/src/parser/pd_parser.c",
+      "sha256": "1b6cc2861fd3ab26fb3f71367c2d2dfee9010dcf842939d4e8f3eea8e13e37db",
+      "bytes": 4942
+    },
+    {
+      "member": "pandas/_libs/src/parser/tokenizer.c",
+      "sha256": "b65a7027f79ace9e3baf384e1888c2ff53c719003c11496007216724feb2c9bc",
+      "bytes": 57937
+    },
+    {
+      "member": "pandas/_libs/src/vendored/numpy/datetime/np_datetime.c",
+      "sha256": "cb842e72988f571ea741277c93816aa0670f16bc9fcacb8a75bf3ab689d7d783",
+      "bytes": 27481
+    },
+    {
+      "member": "pandas/_libs/src/vendored/numpy/datetime/np_datetime_strings.c",
+      "sha256": "a2576d6dbcfd481dccf359382d5b99d536ea2c7531a57e7d3ddd0add86714687",
+      "bytes": 29238
+    },
+    {
+      "member": "pandas/_libs/src/vendored/ujson/lib/ultrajsondec.c",
+      "sha256": "abfc88325d4f536ce98f6813cf0544847d8b6529a2f4713b786447fc03810501",
+      "bytes": 25791
+    },
+    {
+      "member": "pandas/_libs/src/vendored/ujson/lib/ultrajsonenc.c",
+      "sha256": "a28153a9888008fdab968daa8fbc53aece4cbdad2128a591616cae604a6f803d",
+      "bytes": 26133
+    },
+    {
+      "member": "pandas/_libs/src/vendored/ujson/python/JSONtoObj.c",
+      "sha256": "a0cbf959a7ec36ac4ec233466eddc9bc6c3228b436b5704e6f6c1a1af37efa61",
+      "bytes": 6317
+    },
+    {
+      "member": "pandas/_libs/src/vendored/ujson/python/objToJSON.c",
+      "sha256": "e9ec26cb77a1b175341f84a0c593f4654f08ea0c25d961463612f72f11fa3f2e",
+      "bytes": 62493
+    },
+    {
+      "member": "pandas/_libs/src/vendored/ujson/python/ujson.c",
+      "sha256": "83e14a5ed32a815571d0c2d70f26a567ca5c5fff2a25bae3d9049d0970bf15a6",
+      "bytes": 12682
+    },
+    {
+      "member": "pandas/_libs/testing.pyx",
+      "sha256": "725f2ef7d51c2c38d8e1c097c287660a5566e5e2a0eae3794f91ae9c57c2a859",
+      "bytes": 6462
+    },
+    {
+      "member": "pandas/_libs/tslib.pyx",
+      "sha256": "8faa962a7ba86af2036391a976ba1e7f0e0283aa43be1c87174bc97bdf138ca3",
+      "bytes": 28173
+    },
+    {
+      "member": "pandas/_libs/tslibs/base.pxd",
+      "sha256": "e5d72de49ee1915d8d15693e73eca26db28d745501b9830436b255e0f389806f",
+      "bytes": 85
+    },
+    {
+      "member": "pandas/_libs/tslibs/base.pyx",
+      "sha256": "29576620c8399cc348894260abe559834dcd0857547c2d6fbd74910f84f4f5f9",
+      "bytes": 293
+    },
+    {
+      "member": "pandas/_libs/tslibs/ccalendar.pxd",
+      "sha256": "2c92ef7bdb5426e6baaa9f6293846cf341d84d9ecb6b2505817d10d2968a5f87",
+      "bytes": 741
+    },
+    {
+      "member": "pandas/_libs/tslibs/ccalendar.pyx",
+      "sha256": "b72ab6eea6839544b0d2bf6e4f49468d5ce7e5643b1cff5b7680fa8d45ebac2c",
+      "bytes": 7431
+    },
+    {
+      "member": "pandas/_libs/tslibs/conversion.pxd",
+      "sha256": "037706522c5a201120419bb008814fe2ac0e6f978f1575c046be36d3f4141808",
+      "bytes": 1740
+    },
+    {
+      "member": "pandas/_libs/tslibs/conversion.pyx",
+      "sha256": "8d901b85d5c038b5b199631ac7244b65d4c2386081ec5dc2cb5f2ad61bf7f661",
+      "bytes": 24326
+    },
+    {
+      "member": "pandas/_libs/tslibs/dtypes.pxd",
+      "sha256": "8c08507b9b4cdd3daedcd131364eb394429eef74fcb741ab9147d898b1f56a2c",
+      "bytes": 3636
+    },
+    {
+      "member": "pandas/_libs/tslibs/dtypes.pyx",
+      "sha256": "df46d1b03b1c2df5ccaadf2aa4a929d7cf671298a2858c4ac470f84d76b85b8b",
+      "bytes": 21700
+    },
+    {
+      "member": "pandas/_libs/tslibs/fields.pyx",
+      "sha256": "18b9254e5a33708ae8b948c38bbc3c93aaeb61715c185bbcf1c3b6aa9199d069",
+      "bytes": 23374
+    },
+    {
+      "member": "pandas/_libs/tslibs/meson.build",
+      "sha256": "45f1bc76238646dd13931fd49c984bc7fd63c94987796949142c7485f527a004",
+      "bytes": 1922
+    },
+    {
+      "member": "pandas/_libs/tslibs/nattype.pxd",
+      "sha256": "ec32a9179100cdb8a2559403b5733f280eb954cd11c7193f7f21a4fe7bcad7ec",
+      "bytes": 309
+    },
+    {
+      "member": "pandas/_libs/tslibs/nattype.pyx",
+      "sha256": "290b98887be9b72fef8521db61a4cf8d57eb3c04730f41aa3a709fbddaefd5cf",
+      "bytes": 41929
+    },
+    {
+      "member": "pandas/_libs/tslibs/np_datetime.pxd",
+      "sha256": "156fed1e15220a049e095de235efad03eed3333a9073d61d10facbef9d29e308",
+      "bytes": 3504
+    },
+    {
+      "member": "pandas/_libs/tslibs/np_datetime.pyx",
+      "sha256": "a36e3fc2675e36d05c28ec1b14a2b0cb955b1e4ae09104dbc7a4965fa001d3a7",
+      "bytes": 23646
+    },
+    {
+      "member": "pandas/_libs/tslibs/offsets.pxd",
+      "sha256": "7b3a997ee024517e2a66a78b2e69d31b6e3d36735435fc220f54bf851b9ab0d2",
+      "bytes": 255
+    },
+    {
+      "member": "pandas/_libs/tslibs/offsets.pyx",
+      "sha256": "c440cad68f04b3ddec7b53fdf38e9a6605563ee52084ac6b5d202e8e2305c190",
+      "bytes": 169682
+    },
+    {
+      "member": "pandas/_libs/tslibs/parsing.pxd",
+      "sha256": "5cdba4d7776a4306fea3ae34edc0a9eddb63e62eddb0c7a603537b4b4802d381",
+      "bytes": 380
+    },
+    {
+      "member": "pandas/_libs/tslibs/parsing.pyx",
+      "sha256": "ce154cf0baeffc1f37252f98a3afc9a1554872f9e37076baddda702e0ee7b5c0",
+      "bytes": 41138
+    },
+    {
+      "member": "pandas/_libs/tslibs/period.pxd",
+      "sha256": "b6e62a6e62072681bedb1277158498a8b0349ac41a5bf1cdc84adddd82539183",
+      "bytes": 196
+    },
+    {
+      "member": "pandas/_libs/tslibs/period.pyx",
+      "sha256": "a4018c05ea5aa517501dba94c4a4695b7f2ab607339ab17afa2d6c08b948f5d4",
+      "bytes": 89144
+    },
+    {
+      "member": "pandas/_libs/tslibs/strptime.pxd",
+      "sha256": "40e872df2b9c26e5033ee8e53c0931898afc0ff27b9ae3aab20d1458a47a1f30",
+      "bytes": 698
+    },
+    {
+      "member": "pandas/_libs/tslibs/strptime.pyx",
+      "sha256": "2b9d2177ec98ef796f6ca0d0ca87d77316d07320b013052494539b3abf090e4d",
+      "bytes": 40667
+    },
+    {
+      "member": "pandas/_libs/tslibs/timedeltas.pxd",
+      "sha256": "4b5a378bf7f4829967d57d98106d66b163d273e63ae6a34d26f2f0ce75d95222",
+      "bytes": 1040
+    },
+    {
+      "member": "pandas/_libs/tslibs/timedeltas.pyx",
+      "sha256": "6803e901efac1772b39e829d85115603bc43ee91e06c3a6ed28e512ac8b45b1f",
+      "bytes": 72845
+    },
+    {
+      "member": "pandas/_libs/tslibs/timestamps.pxd",
+      "sha256": "e7dbfcd8c1f7ec87907e40613e959b867f034d117f33d44cae9276198eab361a",
+      "bytes": 1341
+    },
+    {
+      "member": "pandas/_libs/tslibs/timestamps.pyx",
+      "sha256": "8b23bd7faff936f970cb7c3cd92e54585b8d7cd499f05da7b6db35a514cc8ebd",
+      "bytes": 82410
+    },
+    {
+      "member": "pandas/_libs/tslibs/timezones.pxd",
+      "sha256": "fcf12187a5a44f2fd775b3fda9053a18b296e07bb51b6dd1b63448b003f7bb94",
+      "bytes": 487
+    },
+    {
+      "member": "pandas/_libs/tslibs/timezones.pyx",
+      "sha256": "144400abcd97773fb84d20484cbc2990afdf5738117d0fdd71f09b29ee062204",
+      "bytes": 14320
+    },
+    {
+      "member": "pandas/_libs/tslibs/tzconversion.pxd",
+      "sha256": "8c0d13db8af5ebcb6409dc4e7e58d603358f06c5a3d0aabb106cf233e45d3437",
+      "bytes": 858
+    },
+    {
+      "member": "pandas/_libs/tslibs/tzconversion.pyx",
+      "sha256": "69bd1239f4e6d4d7823199cf6f92c16933885b09021a324b7dc59ce365990bec",
+      "bytes": 27836
+    },
+    {
+      "member": "pandas/_libs/tslibs/util.pxd",
+      "sha256": "34998f3fb0b343dc972c3c50722c68a06c3c8476d4d0faae914104fbacae9491",
+      "bytes": 4928
+    },
+    {
+      "member": "pandas/_libs/tslibs/vectorized.pyx",
+      "sha256": "52d8421ae23bb042418765af6a8a71d14650bab58e68f48ccc30767ec6883143",
+      "bytes": 11351
+    },
+    {
+      "member": "pandas/_libs/util.pxd",
+      "sha256": "37ee5d5ca4e7d30c12f23b6e0712439777e08fe144e01472f2767b3b1ba0c3da",
+      "bytes": 272
+    },
+    {
+      "member": "pandas/_libs/window/aggregations.pyx",
+      "sha256": "00bf8b82ea05e8a52ab8b585045500aa533e0151a30fa550bf63b366250ea671",
+      "bytes": 62841
+    },
+    {
+      "member": "pandas/_libs/window/indexers.pyx",
+      "sha256": "c2a62c4744423301cbe127e29857630fe775f4a9ae647866ce46ba27344eae29",
+      "bytes": 4487
+    },
+    {
+      "member": "pandas/_libs/window/meson.build",
+      "sha256": "68d8709247ceceaee06cd05c74b8b24e44e8ff616a4c26f02856012bb998ceaf",
+      "bytes": 694
+    },
+    {
+      "member": "pandas/_libs/writers.pyx",
+      "sha256": "19d1a7a0f9b6bc5a71e992be506b127fd92303109eeeadea624afa72bb60210e",
+      "bytes": 4459
+    }
+  ],
+  "remaining_gaps": [
+    "No contemporaneous compiler dependency file or complete build-image attestation binds every selected header, compiler runtime and conditional source to these exact wheel bytes.",
+    "The assembled release's third-party notice delivery needs separate verification; this source ledger does not certify obligations were fulfilled."
+  ],
+  "source_selection_scope": "Explicit recipe/notices plus compiled-language sources and templates under the package's native source subtree; archive-wide membership checked independent of gitignore. This is not a complete compiler depfile.",
+  "consumed_evidence": [
+    {
+      "path": "cython314-source/cython-3.1.4.tar.gz",
+      "sha256": "9aefefe831331e2d66ab31799814eae4d0f8a2d246cbaaaa14d1be29ef777683"
+    },
+    {
+      "path": "cython314-source/receipt.json",
+      "sha256": "1a226efca305f5cbdc2dc9535ba338fc6cad02b7e688d9a60400907e10bcd368"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/COPYING.txt",
+      "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/AsyncGen.c",
+      "sha256": "4f9af419fac7d2d588297d2fa700813a46d8e50dcdf1b8743b8517c6824a6d43"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Buffer.c",
+      "sha256": "7fd83006d2cd80e4c1f317714a8d34edc6ad0cdaff4055698af7a291c7efa61c"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Builtins.c",
+      "sha256": "41afd03489f13eba8810f60eac4f9365aeabec8918656811f8d209f924f4e0b8"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/CMath.c",
+      "sha256": "acfe8ee6edb71326c31a29910877f2f164e9cb184fbb91b517a92c126ae02a74"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/CommonStructures.c",
+      "sha256": "64f00345cc26d7d5dc63b4afc463cd0ad2540cd9bc787d2916ef910c25b3c16c"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Complex.c",
+      "sha256": "9f1c6dc5993be329063e8561907b580272132d62ca60d1c14acf0d1049917f7f"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Coroutine.c",
+      "sha256": "e6e9e148d509ac923404f88ba4c77808d921db48721fb1750fe8d35ab72ee07b"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/CppSupport.cpp",
+      "sha256": "b0efa297ae5115dc0579f616cff9e2e9b3253e087aa07889e7140a334acc0dd1"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/CythonFunction.c",
+      "sha256": "5fbaabde6d82146d43ec3b8e27b9673476045eca67778af490b7d688fdeb3b50"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Dataclasses.c",
+      "sha256": "14cc54b59eaa7777801d09f9d979bff99a95cde3b70aa0ad753e8edb2128714c"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Embed.c",
+      "sha256": "34523bd3e254f08d4812fda237b7d848cae9dbd59cf0581e1d7af9298a7fcce0"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Exceptions.c",
+      "sha256": "6594df42571a459e6450000d88de84eb4e2693e3bb02d502aae9d7976c1b84e7"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/ExtensionTypes.c",
+      "sha256": "9d31fb815a5d08b0760174534fd20cdbe2c01701edb83c9238b079ecb989741d"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/FunctionArguments.c",
+      "sha256": "7536593b24b97ca3d5503b5bb10fbfcd2bc060e1ae03e2f67dd679aaed448b17"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/ImportExport.c",
+      "sha256": "a81503e0b3da5defa105e93cb7041fde080064df5bbee92a472b75811aacb3d5"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/MemoryView_C.c",
+      "sha256": "97e9c8fccdbcd850a9314e260cd282271f474ea68cf31db3f9f556faec94e07e"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/ModuleSetupCode.c",
+      "sha256": "69fe37c9d216d9537be20a0995d1792d3fa07c8c1791bfe1340ae03edb27548b"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/NumpyImportArray.c",
+      "sha256": "1b0a38f770c5f09c54c614d38c96087721c727d4c4c052aa0e62ac764fee3f2c"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/ObjectHandling.c",
+      "sha256": "a41e0d6ece5cd2a9e9f85fa65d9e81fa24a09e82178f601c096fe3717778cf92"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Optimize.c",
+      "sha256": "47b3a140de3f439a12f43c794602031683d54c992e2866dc3bd86ae605f6e7b6"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Overflow.c",
+      "sha256": "02e49e8a2ef791559d457c37b459313efc535c01327be1067195d5f4979363f7"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Printing.c",
+      "sha256": "87717d7b20974acdbce18f036518af2ada0039cc798c860f78d14e483e7d7e87"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Profile.c",
+      "sha256": "2b91c9cbbd0a96476cb29e0114a1fa332a4771ad4cf30d9f6d725ba1498a2681"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/StringTools.c",
+      "sha256": "9073f992913ad00ebf32a69cc3de831384f101175c712881bd11140ad3a58289"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/Synchronization.c",
+      "sha256": "299b36cd0ef0ceb6451991c85d9abf082a884df6fb9e638a324db56d6eef1852"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/TestUtilityLoader.c",
+      "sha256": "746cba6562f6901aad99463b905ef9504a31e6469d419fff06664ab1cc20d9a6"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/TypeConversion.c",
+      "sha256": "bee81f8306b0da971c27478ff5bec1169d81e8ba29ab3eabe914064d6b2a5a24"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/UFuncs_C.c",
+      "sha256": "c9ff5aa4ff4d4250e506b9639fa61762936bc1be482e3c54b7de96cf3d9ae8b3"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/Cython/Utility/arrayarray.h",
+      "sha256": "c406c402514b703be4a2e2bf23d5fded7d72591cfb9d85a0b9b157f65f796e3e"
+    },
+    {
+      "path": "cython314-source/source/cython-3.1.4/LICENSE.txt",
+      "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+    },
+    {
+      "path": "pandas-json-dwarf-linux/debug-line.txt",
+      "sha256": "3e44ea6626ae6675672114a47c637e2cb1669767cb0b2229885d136f355c625d"
+    },
+    {
+      "path": "pandas-json-dwarf-linux/receipt.json",
+      "sha256": "158da2b30302125fe1b65516c2427f046c83c6358a2100fffa3d65866a35edc1"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas-2.3.3.dist-info/LICENSE",
+      "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas-2.3.3.dist-info/METADATA",
+      "sha256": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas-2.3.3.dist-info/RECORD",
+      "sha256": "821fa26275dfd15b019c072aba9e1f23dd4472e150deb2c7e71b6aebea8f3a10"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas-2.3.3.dist-info/WHEEL",
+      "sha256": "fda769096d9c4cacb94b90055f4721bec44f97fdf2ebba3a78c0468dcb50fd17"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/algos.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "032a90b106ca48413c8e562b50667b3891f9985811f99d1ccfb0d27bb239e52d"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/arrays.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "1b8331a2ea74528721a45a37d708f99baf1da77d6bafac70f8ab3b1e1ca5bbb9"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/byteswap.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "92a13ad43b18627b8ca657e4d52634c3c853784b759686491e8b0b5dd4b5c963"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/groupby.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "bc8d0474df85918d0fb100828d78143709570b6f15cd5bfd345bb37b5a9652fd"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/hashing.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "cc64edb18dc713be96757d8cf0f5c32328f4eba45e6c2eb8e0eb5b097b025eb9"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/hashtable.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "3001cab5e40a525c4430be01738278786b758c7f668a8aa58b512e5a699d1525"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/index.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "a7de9aefffc5a246ea77b4a70376f71a3c006561bc82944599a107f98bca8f22"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/indexing.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "2873e1f547ede9281af3e114edada932e63dd23bd54d332bcfd1d5f6bd0a1b27"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/internals.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "d483bd5e2db1d57439483c57709aa4a418b1cf33597a99685ffb4b27b79ea49e"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/interval.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "c5dd052a23454497ef524a55d444344da21dc15db47e7517426872427cc04af4"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/join.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "920fba2743a601793f5be57a6499941759f635bd8235c41fba9c727c30cdcf93"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/json.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "656f76daa5e2a104bfd1cde8ac5aea22c90497b2f9256d0774468943c96de90e"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/lib.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "e162d1685a74a34c1529f571f3ea51671595117c0851cea97bb27449c7bfc667"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/missing.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "1e9b1183772a6384f3f0baa730f74ca2849e008e5589cc593fe60d100c61491a"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/ops.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "7971b3c092d782565aa8e01a594a601b9d981120b58875cfa4a7b5d155bc736b"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/ops_dispatch.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "1ae0b48f6bbea69c9665b6fbe83ca53ec740f532b3a8740951685d0f31f7b98b"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/pandas_datetime.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "be93bc456b2048eddcb80c0dd2dac439a21cd9409ae69e3c6136abc40684c8a0"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/pandas_parser.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "fa634b8f898c0e8a85275bedf33a2bef92044a5b6a7945d21ebdca3cd5dab0ff"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/parsers.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "cce35b60c0648c6ed5900468a6ce2f9a4ac0c880b39b40a1d2f576421c4f72bb"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/properties.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "b3c8a29aa561b30dbda82b67902dc3fef5b2401733ea1730a4aa6f57f1313570"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/reshape.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "613274281157c312bced73ab40d39ed8c9be9fca75ec390a684c6e02979118bd"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/sas.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "0800b60d27ab8e8344631e186a090a6fa6387f75444965c44eddb22290ebe6a4"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/sparse.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "d360596fce1a67c7b4c403a57149e0cec9d23508180916a4026323267b1ffe58"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/testing.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "6497f9446f653d868887bb59293b449fa130f6c3f932481bbb0383179cfe990e"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslib.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "4d826afacf615bbdd27151bc116c0dc8bd0311c5d33c122f911d77b70cd781af"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/base.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "dea4d9ea6824a7037a8415e224ca2c501c91f1c00761f530714f5fb283324a0e"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/ccalendar.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "87bc7a76bc0f03f5d6b79e5b57e9b0cf3b0a9318c64196ad5d612246b9c4a8d7"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/conversion.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "c706058735ada12023c3d065fc32c31f4179acbdf9e2919aa1a960f1d01e6b88"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/dtypes.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "17f11e51a978f1321ff06649e4ab9c74312cfc11bb885b40dcbe07eb80907465"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/fields.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "e7732ed6d8a2664410f04e7dd507c71bdb5a517e33b61df6a54a83c1950863e1"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/nattype.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "4c3a5e46382aa171cf0b65ed5bf067add9dfeed60d555dbcdfd9fdfc0797a170"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/np_datetime.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "dc832e0d1cd5c7f8fd18244551c6b07b3965ebcde339165633a34a32f26cac59"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/offsets.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "6cada5b18b111f08634f247497a8770cd4138f7c58f285a064475f5b1ef75065"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/parsing.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "13bb617003f0456b467479b0571685354af435c7ab361610f8e4d959ce373d48"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/period.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "0d4184be59d8c8a204531d5bbdddd0041d359cae4df6c62c05fae5e547f1f2a4"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/strptime.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "61b3aa043569b581cdb3ab90b8b7f9cc90730163a71c000334d87ae39701a530"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/timedeltas.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "3645935ec96dd9e611c2aa95d9d0893a34bd7bb544ff031589c52ce49973acc1"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/timestamps.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "4f5fe9feabaeec701cce21390f90b3cba0db063b787e811d442223eac5fc5680"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/timezones.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "7c3393733ede4c6964eb5ad77b1e1fae8991c5bfc0894da862fb06fef80ce0d4"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/tzconversion.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "55383077fdedc33e211c07155d1b7ea564cc82a526c38c2206feecf58724bc7d"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/tslibs/vectorized.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "e823903eef3a08d66076e3463b11af7aac9abe04c1b70791e6bf4a972457e84f"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/window/aggregations.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "0160f4256e8c1d305ff82f5e56a660685ef6d843f3db172996383ca976707fc5"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/window/indexers.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "6100f11c42d946fb7ea7607fb8266a9d261fcdab9b960b17744139e5234333e3"
+    },
+    {
+      "path": "pandas-retained/linux-aarch64-cp313/pandas/_libs/writers.cpython-313-aarch64-linux-gnu.so",
+      "sha256": "bf70ab17d014308cab1f054eabc3103826f6059952b13375765eec5ea9dce916"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas-2.3.3.dist-info/LICENSE",
+      "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas-2.3.3.dist-info/METADATA",
+      "sha256": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas-2.3.3.dist-info/RECORD",
+      "sha256": "4de91e93c9ce0f1ab160c6ea41d01a51e0fba1d928daf2543456bb19bc521658"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas-2.3.3.dist-info/WHEEL",
+      "sha256": "aecca08cac3fb4a01947f41c1e448f1b957e72081164a44c60113084ca418e95"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/algos.cpython-313-darwin.so",
+      "sha256": "5313c128df3cb8b04346bcb4517c45ca63e338035710b028f43fa389e4a8675c"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/arrays.cpython-313-darwin.so",
+      "sha256": "96013367c7dde1a149a923ea0e0ef85105719d1bd7a3c3369384457977937b4d"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/byteswap.cpython-313-darwin.so",
+      "sha256": "9301660892dc64dc27c93f170b228fb913063b66ef717c44a4858c0b4b145be0"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/groupby.cpython-313-darwin.so",
+      "sha256": "e89a4ee37843f884c39f375bc734e44daccb418dbcf33faaf189fccfa91fa962"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/hashing.cpython-313-darwin.so",
+      "sha256": "47805c1ddc752131d503843d69967930d8b867daff7e2b9a7250dd4433eb5085"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/hashtable.cpython-313-darwin.so",
+      "sha256": "4b84b524722b1d132ee34cf93b030ac4823f7355d68a558f97647b5b31bb5db0"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/index.cpython-313-darwin.so",
+      "sha256": "e8fa8c114760b0224f28129106080e74f675dbc70551245cb788dce25a8ac2f3"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/indexing.cpython-313-darwin.so",
+      "sha256": "59ebb3daf026778f8b7ec5cf59d7d24629eb135c93e2dcbd9396e9e9a0f0d67f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/internals.cpython-313-darwin.so",
+      "sha256": "009262741bbd98e3f9eb839d7504445658b3779c65576c3ba7119ae7c8324ffd"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/interval.cpython-313-darwin.so",
+      "sha256": "73a86265743c1a8a3e95910daa290635e8aa9952390367d0bdc97855a0193d9c"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/join.cpython-313-darwin.so",
+      "sha256": "023483363e4f4f37687cd8223c157688d85dc59600a6b8c0fafc62e6d29cec39"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/json.cpython-313-darwin.so",
+      "sha256": "d35b6e74c410254b9b1a23d5e55246ec2a5fafd37c254aff5ed8681166c43b86"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/lib.cpython-313-darwin.so",
+      "sha256": "28565eaf84f85b3603160550ab7e8e07ecfab67503f1276b507d7071cdadf8e3"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/missing.cpython-313-darwin.so",
+      "sha256": "5f2208c241e4cc6963e012421a9afc538c27cd78e6d3dbf074c99805e172fec7"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/ops.cpython-313-darwin.so",
+      "sha256": "507796698c518c99b6087ad613cd82f337efb32ea52d29a5bf5fbe2e5e24a07c"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/ops_dispatch.cpython-313-darwin.so",
+      "sha256": "98526b6d402d79613ff1d0998267f1021626f1cb44caf405f840467702fe530f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/pandas_datetime.cpython-313-darwin.so",
+      "sha256": "628e96587999ada78362909b6681f22c36d25a1f11b05a1d6e45a6da019575d6"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/pandas_parser.cpython-313-darwin.so",
+      "sha256": "38fadd2a44e7186a547753a5928cdf004b7fca3295a54a03d0fe5c070731f96a"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/parsers.cpython-313-darwin.so",
+      "sha256": "d9f8bf27d416ae1e64460a3efb48a3cb85fa9342cbf706b82ea328fdbe5c9965"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/properties.cpython-313-darwin.so",
+      "sha256": "aefbe657bbb6f5f710c72cc6088a317dd56e792703c43d7035a8e7f10bdb8e4f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/reshape.cpython-313-darwin.so",
+      "sha256": "7d023b17f767b0713d9b9abb99d1b48f64e7bdb9bb6dd1bad8af754143ce126f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/sas.cpython-313-darwin.so",
+      "sha256": "f31fe3e3732ef7c0205bf9024785a7884cc3024afed14498662ca3039414718a"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/sparse.cpython-313-darwin.so",
+      "sha256": "ea9063189428094e555ff47f44e17a6bbdb694ac6a90127b1ebddb417beaee45"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/testing.cpython-313-darwin.so",
+      "sha256": "8084480a7e8ce6c953fc80038f9b604d200705d96652d362391ec2484088fe8b"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslib.cpython-313-darwin.so",
+      "sha256": "90520bccd5cfa2569e0865b12f6713d975699f632e1ab8c05a7bd167d45efec1"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/base.cpython-313-darwin.so",
+      "sha256": "f25dc0b27b835beedfc8f2837092390961f936be0ce255e5120d4be06b666867"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/ccalendar.cpython-313-darwin.so",
+      "sha256": "9e4b123227845b2297874efa921d03d239c64d6003ba4208c5fcdbc75f6e7eb6"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/conversion.cpython-313-darwin.so",
+      "sha256": "2716878755dffcb5cfa158d5d88bc8c93543a73dd737abe0be6132155962a239"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/dtypes.cpython-313-darwin.so",
+      "sha256": "af33926068134f56dbb19fff46bb977f9ab46d40c16f32a9898a1d95b632fcfa"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/fields.cpython-313-darwin.so",
+      "sha256": "83cb717e3f9926e8185f1f56817b04aa368df1a09bbbff93e40748734ef9c94c"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/nattype.cpython-313-darwin.so",
+      "sha256": "f60504366e687e5cab723f52ae35bc82b450842c6a81db46808a6b5f2d039c00"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/np_datetime.cpython-313-darwin.so",
+      "sha256": "1b7a9b9d88590df77d6d73e9827132febdf32d885f3c1ede85d8bef4e1673291"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/offsets.cpython-313-darwin.so",
+      "sha256": "e1f24034393d23a36846f043c5027815dda58056b8e80dc5a798435eb1e98f5f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/parsing.cpython-313-darwin.so",
+      "sha256": "77c19808d581d6558fc9a63f9ee19fde80b68ab02a6af6c79ef74b9af00ffef5"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/period.cpython-313-darwin.so",
+      "sha256": "68c2a3ec7914238d811607ee6086526619fd0cfb782e1dd5a5cc4ab48a0f4ef4"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/strptime.cpython-313-darwin.so",
+      "sha256": "fe1cbc8c6225450e74ce9a57e9075b194eefc6bb86b353def59473c878316a22"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/timedeltas.cpython-313-darwin.so",
+      "sha256": "435609ea703a9aff24e6c18daaa69c3e5088cf66ca9559940f7be14605ee92e8"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/timestamps.cpython-313-darwin.so",
+      "sha256": "cf3b8d206bf0888e6bc36b3f44af5d5180031dcba2a3a280c94799dcb7289946"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/timezones.cpython-313-darwin.so",
+      "sha256": "4da265b5a7218ff3fff6bd4c8837de505f4f24a636a6dd3d3d141f6482a3517c"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/tzconversion.cpython-313-darwin.so",
+      "sha256": "ad28fd57324592c05f668a5d1f5ea5d3e858af59fb24b8afb91503f21f9de039"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/tslibs/vectorized.cpython-313-darwin.so",
+      "sha256": "8051999f788cf52b87942ba9edacacf3e496144dec38bcab54aa3a90da2bb981"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/window/aggregations.cpython-313-darwin.so",
+      "sha256": "8a1b1617a71dbf78d081dcd0c78b435c333569ac8becadd98ce2517a934ce0e3"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/window/indexers.cpython-313-darwin.so",
+      "sha256": "72f73b76e255e3eddec34d871cce0e52673a98c118a5a2cd2be53d11d481b34f"
+    },
+    {
+      "path": "pandas-retained/macos-arm64-cp313/pandas/_libs/writers.cpython-313-darwin.so",
+      "sha256": "c823d7ff86f4331068ebc7ef2603202ea98eba886d78952edbd452808bea80e3"
+    },
+    {
+      "path": "pandas-retained/receipt.json",
+      "sha256": "30a43976cc60729bff7826c6b83992e1cc3771ced875a5685805114fa5614625"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/.circleci/setup_env.sh",
+      "sha256": "e792152e183f518b078aad40e2d1f4ec01f543d0eb46b8e35344316bc14e76f8"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSE",
+      "sha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/DATEUTIL_LICENSE",
+      "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/HAVEN_LICENSE",
+      "sha256": "48216b40b3d1b19452923dd6fd74655bf5c0df9d76b51eb0efade7e0b88bfbcc"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/KLIB_LICENSE",
+      "sha256": "7463172c3a23321c1838896eba437f70a6de80ac5a840b2960966c8c5444abf1"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/MUSL_LICENSE",
+      "sha256": "50a343c1ce9e27cd6c58023f13b91d2cd679861fe7fb6bbbbfbec3dcafc3583f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/NUMPY_LICENSE",
+      "sha256": "81d42da02a56b611c35abc83d2241564b46bec3a5b1960b395d55cebca68fb6f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/PACKAGING_LICENSE",
+      "sha256": "1871330068a18f1f07c3f147a41c008e59f367f217041ca6eb20b0298639a128"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/PSF_LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/PYPERCLIP_LICENSE",
+      "sha256": "eafcd440e3570c6bc7b77dcec15dec398d13bc9b5e897336b221ff81ff19f345"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/PYUPGRADE_LICENSE",
+      "sha256": "70aedcd6928272bd176e4fdc3384af22ee759d006fb15105d994756e4f2d1b7a"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/SAS7BDAT_LICENSE",
+      "sha256": "458d5fd4175825440ad32d6bf6af45d1a19d4adb316b557d869c6560b6692e00"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/ULTRAJSON_LICENSE",
+      "sha256": "2bfbb5bb8ec66d136ec62d836ddc0c0019d44ef4d9389f1f6cab1c1109d774a2"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/LICENSES/XARRAY_LICENSE",
+      "sha256": "9ff562631a04b8cb1030c53fdf461bd749c9af0655d86e4f17eb270e935a7fe2"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/meson.build",
+      "sha256": "7082b333cdf3f405e80199be60dadee8a4ef6312165aeb715e52c2943ba54435"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/algos.pxd",
+      "sha256": "6fc4788eee4c0aa5fd742df2a0965295df38184f220b607eda57b0e0f7e6f610"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/algos.pyx",
+      "sha256": "a7b4ce2b693242f0d7c465fb77c75cf693aea89653befed3f73fb90825932e3d"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/arrays.pxd",
+      "sha256": "daaccbb5f05e895e8a712ec9f9de67b16fb785deb7b5947925783021ae9d286f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/arrays.pyx",
+      "sha256": "64dbac4d8156f6193e36c3408395f6e962e3accff60f7744afaa36812dd09c87"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/byteswap.pyx",
+      "sha256": "38450737d4911096b976964270e74f507fee3f2332db9645e7ae9c842a948b1f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/dtypes.pxd",
+      "sha256": "63c083d6b0e3911f97d38114a003ce7dbe9b136dce604ef051a5b2633e489873"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/groupby.pyx",
+      "sha256": "d3fe0738553af521cd698b4dd3a6f26963def59fae89956dff90c7f765185036"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/hashing.pyx",
+      "sha256": "a57614400db4a777d13cd23884b2f53a11cdd31fac51ac1df0b677a486de9557"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/hashtable.pxd",
+      "sha256": "faec629192887a66fb7768dc3b1d7ab5e99582d0b20732e5df3d45bcef6dd78c"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/hashtable.pyx",
+      "sha256": "dba4064857d3c6040a6ba96ff04cf3736c815cb99bfead218bfb405b178e4582"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/datetime/date_conversions.h",
+      "sha256": "58aa0c7479527ee4590733c56a8cd45001fd854afe9c093a7b2710c71ddcac20"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/datetime/pd_datetime.h",
+      "sha256": "d0815796a2ea869b7503094047383ad46792fe9eaab236bf8f833e0e274343d9"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/parser/io.h",
+      "sha256": "7c697b663d1012b2516f4b953924dcab73d934fe55f42a3c5e4205ac294dc95a"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/parser/pd_parser.h",
+      "sha256": "e4c2c58b6f88723334b940d4e4a62ab271e7cc4f0adfbfe25e8ef3ddbfc5ea9a"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/parser/tokenizer.h",
+      "sha256": "c169a419775fb9f6be938aa01a50b05c764b63df271e11337dccbb04d326c037"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/portable.h",
+      "sha256": "8d9ca0ecc433598cb68bbcbebf3a38108a0913b91ad94d0699b0767e6bc93e73"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/skiplist.h",
+      "sha256": "ce92712bd84c648ec08e1e9ceedcfe7bc6411f6166bbf88b1b83c404cc743898"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/vendored/klib/khash.h",
+      "sha256": "b518e2db90efcf9da57d5361fd2edc38c1bb9c4c22b9bc863ccc82ab636bd80d"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/vendored/klib/khash_python.h",
+      "sha256": "727209adb2370bb68969650a70abbb99366bec41c403f84658d8aa3376947b80"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/vendored/numpy/datetime/np_datetime.h",
+      "sha256": "0b5aa56502af63f060c25d64b6a735e87c94183ba9397580366dabf059062955"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/vendored/numpy/datetime/np_datetime_strings.h",
+      "sha256": "12e981e69089c5d003dcc13f514861c993cf85250de2a728327cfcceae9c8a71"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/include/pandas/vendored/ujson/lib/ultrajson.h",
+      "sha256": "f25335a65aee6f7943c7fd74b2c943c45e3dc4a536635fdbd163c205ac6f5543"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/index.pyx",
+      "sha256": "cfd266ca85fbe9e65b4049aae7e65d6215ad2c50eeca5779bc4726f9a490640a"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/indexing.pyx",
+      "sha256": "f08636d0f8d60556176c1d61ad4d8af228b0609b4bd13b7d39e8c459e649e210"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/internals.pyx",
+      "sha256": "8cc37ecc6aaa47d758bd538fdb7b07d2b7a88494d221d16392dc6ff5ea75db06"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/interval.pyx",
+      "sha256": "9b4ecd0eae13ae675ceeb789e79c42a8829677fe687b1df27fba7666d0e723b1"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/join.pyx",
+      "sha256": "29f00269042e4d12114efd120642bc41ff208be93e0a5f28f45b8b07e1255a17"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/khash.pxd",
+      "sha256": "3aaa482d5e87be732ca8d763bfc8870bd5c76efa6e959b1707513ac07e5c158c"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/lib.pxd",
+      "sha256": "9ead9d72a093d15fe3e2e202f17e7eee1df63292135ac1929d4d78adebea2f74"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/lib.pyx",
+      "sha256": "b6a92f7676ac8184df6aac515c6a8474a750856bf4d53417837fdb13727916cc"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/meson.build",
+      "sha256": "2bbb9cdedd1eaf6d2bccc6b96c1fe2cfff7e79aedf76bbabe4f98dc19f7074de"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/missing.pxd",
+      "sha256": "3a00b20c3f7f2f55011e1928e5a8a74db64080f8e9a1050bd0a9a249e09bd253"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/missing.pyx",
+      "sha256": "5522824786beb0032bbd82b4b6b2dea8bc990f3312d56a7476504beb7c6415d0"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/ops.pyx",
+      "sha256": "fff2b965ecf57496b9df3a8f69dad823dd27ac17831e8e5eecb2197cacc4e693"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/ops_dispatch.pyx",
+      "sha256": "1e0ae31b514db4c9aaeaf848ba91c5cfeedea87335ebd31292ec2429bc3758fb"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/parsers.pyx",
+      "sha256": "f9cd90457a7ed6c9dcde150c3c9f9da53635ca518909bce4372668c2be276c88"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/properties.pyx",
+      "sha256": "24e68c778ebe072b4ae606b431d2cf463431a6273ff87cb2179f2926807e85e4"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/reshape.pyx",
+      "sha256": "40e0956669290676fef66adc36de513da50f8f90c24e635a9e1e01bd529a7a7e"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/sas.pyx",
+      "sha256": "88708c85559af0c0fd7013ddc91d57eadca37f2838b1eec5b6adf3cd19b44dbb"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/sparse.pyx",
+      "sha256": "0619ebb0d7614356afa827f96661f1ac0202400fcde825d2b34eeb3c81c792eb"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/datetime/date_conversions.c",
+      "sha256": "92037f9623f3b6111bd102764f464395b0cee92a07b83efd14f95d395237881e"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/datetime/pd_datetime.c",
+      "sha256": "ae2bb0c51483941eeab2ca8838770e3e309cd5a93e57cf27ab03a6dea4c068a3"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/parser/io.c",
+      "sha256": "727f074a355ea4e8aeaab9257f4d05f011673deaffd90faab7b4b9403bee8ba3"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/parser/pd_parser.c",
+      "sha256": "1b6cc2861fd3ab26fb3f71367c2d2dfee9010dcf842939d4e8f3eea8e13e37db"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/parser/tokenizer.c",
+      "sha256": "b65a7027f79ace9e3baf384e1888c2ff53c719003c11496007216724feb2c9bc"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/numpy/datetime/np_datetime.c",
+      "sha256": "cb842e72988f571ea741277c93816aa0670f16bc9fcacb8a75bf3ab689d7d783"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/numpy/datetime/np_datetime_strings.c",
+      "sha256": "a2576d6dbcfd481dccf359382d5b99d536ea2c7531a57e7d3ddd0add86714687"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/ujson/lib/ultrajsondec.c",
+      "sha256": "abfc88325d4f536ce98f6813cf0544847d8b6529a2f4713b786447fc03810501"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/ujson/lib/ultrajsonenc.c",
+      "sha256": "a28153a9888008fdab968daa8fbc53aece4cbdad2128a591616cae604a6f803d"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/ujson/python/JSONtoObj.c",
+      "sha256": "a0cbf959a7ec36ac4ec233466eddc9bc6c3228b436b5704e6f6c1a1af37efa61"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/ujson/python/objToJSON.c",
+      "sha256": "e9ec26cb77a1b175341f84a0c593f4654f08ea0c25d961463612f72f11fa3f2e"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/src/vendored/ujson/python/ujson.c",
+      "sha256": "83e14a5ed32a815571d0c2d70f26a567ca5c5fff2a25bae3d9049d0970bf15a6"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/testing.pyx",
+      "sha256": "725f2ef7d51c2c38d8e1c097c287660a5566e5e2a0eae3794f91ae9c57c2a859"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslib.pyx",
+      "sha256": "8faa962a7ba86af2036391a976ba1e7f0e0283aa43be1c87174bc97bdf138ca3"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/base.pxd",
+      "sha256": "e5d72de49ee1915d8d15693e73eca26db28d745501b9830436b255e0f389806f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/base.pyx",
+      "sha256": "29576620c8399cc348894260abe559834dcd0857547c2d6fbd74910f84f4f5f9"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/ccalendar.pxd",
+      "sha256": "2c92ef7bdb5426e6baaa9f6293846cf341d84d9ecb6b2505817d10d2968a5f87"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/ccalendar.pyx",
+      "sha256": "b72ab6eea6839544b0d2bf6e4f49468d5ce7e5643b1cff5b7680fa8d45ebac2c"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/conversion.pxd",
+      "sha256": "037706522c5a201120419bb008814fe2ac0e6f978f1575c046be36d3f4141808"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/conversion.pyx",
+      "sha256": "8d901b85d5c038b5b199631ac7244b65d4c2386081ec5dc2cb5f2ad61bf7f661"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/dtypes.pxd",
+      "sha256": "8c08507b9b4cdd3daedcd131364eb394429eef74fcb741ab9147d898b1f56a2c"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/dtypes.pyx",
+      "sha256": "df46d1b03b1c2df5ccaadf2aa4a929d7cf671298a2858c4ac470f84d76b85b8b"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/fields.pyx",
+      "sha256": "18b9254e5a33708ae8b948c38bbc3c93aaeb61715c185bbcf1c3b6aa9199d069"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/meson.build",
+      "sha256": "45f1bc76238646dd13931fd49c984bc7fd63c94987796949142c7485f527a004"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/nattype.pxd",
+      "sha256": "ec32a9179100cdb8a2559403b5733f280eb954cd11c7193f7f21a4fe7bcad7ec"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/nattype.pyx",
+      "sha256": "290b98887be9b72fef8521db61a4cf8d57eb3c04730f41aa3a709fbddaefd5cf"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/np_datetime.pxd",
+      "sha256": "156fed1e15220a049e095de235efad03eed3333a9073d61d10facbef9d29e308"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/np_datetime.pyx",
+      "sha256": "a36e3fc2675e36d05c28ec1b14a2b0cb955b1e4ae09104dbc7a4965fa001d3a7"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/offsets.pxd",
+      "sha256": "7b3a997ee024517e2a66a78b2e69d31b6e3d36735435fc220f54bf851b9ab0d2"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/offsets.pyx",
+      "sha256": "c440cad68f04b3ddec7b53fdf38e9a6605563ee52084ac6b5d202e8e2305c190"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/parsing.pxd",
+      "sha256": "5cdba4d7776a4306fea3ae34edc0a9eddb63e62eddb0c7a603537b4b4802d381"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/parsing.pyx",
+      "sha256": "ce154cf0baeffc1f37252f98a3afc9a1554872f9e37076baddda702e0ee7b5c0"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/period.pxd",
+      "sha256": "b6e62a6e62072681bedb1277158498a8b0349ac41a5bf1cdc84adddd82539183"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/period.pyx",
+      "sha256": "a4018c05ea5aa517501dba94c4a4695b7f2ab607339ab17afa2d6c08b948f5d4"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/strptime.pxd",
+      "sha256": "40e872df2b9c26e5033ee8e53c0931898afc0ff27b9ae3aab20d1458a47a1f30"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/strptime.pyx",
+      "sha256": "2b9d2177ec98ef796f6ca0d0ca87d77316d07320b013052494539b3abf090e4d"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timedeltas.pxd",
+      "sha256": "4b5a378bf7f4829967d57d98106d66b163d273e63ae6a34d26f2f0ce75d95222"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timedeltas.pyx",
+      "sha256": "6803e901efac1772b39e829d85115603bc43ee91e06c3a6ed28e512ac8b45b1f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timestamps.pxd",
+      "sha256": "e7dbfcd8c1f7ec87907e40613e959b867f034d117f33d44cae9276198eab361a"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timestamps.pyx",
+      "sha256": "8b23bd7faff936f970cb7c3cd92e54585b8d7cd499f05da7b6db35a514cc8ebd"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timezones.pxd",
+      "sha256": "fcf12187a5a44f2fd775b3fda9053a18b296e07bb51b6dd1b63448b003f7bb94"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/timezones.pyx",
+      "sha256": "144400abcd97773fb84d20484cbc2990afdf5738117d0fdd71f09b29ee062204"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/tzconversion.pxd",
+      "sha256": "8c0d13db8af5ebcb6409dc4e7e58d603358f06c5a3d0aabb106cf233e45d3437"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/tzconversion.pyx",
+      "sha256": "69bd1239f4e6d4d7823199cf6f92c16933885b09021a324b7dc59ce365990bec"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/util.pxd",
+      "sha256": "34998f3fb0b343dc972c3c50722c68a06c3c8476d4d0faae914104fbacae9491"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/tslibs/vectorized.pyx",
+      "sha256": "52d8421ae23bb042418765af6a8a71d14650bab58e68f48ccc30767ec6883143"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/util.pxd",
+      "sha256": "37ee5d5ca4e7d30c12f23b6e0712439777e08fe144e01472f2767b3b1ba0c3da"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/window/aggregations.pyx",
+      "sha256": "00bf8b82ea05e8a52ab8b585045500aa533e0151a30fa550bf63b366250ea671"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/window/indexers.pyx",
+      "sha256": "c2a62c4744423301cbe127e29857630fe775f4a9ae647866ce46ba27344eae29"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/window/meson.build",
+      "sha256": "68d8709247ceceaee06cd05c74b8b24e44e8ff616a4c26f02856012bb998ceaf"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/_libs/writers.pyx",
+      "sha256": "19d1a7a0f9b6bc5a71e992be506b127fd92303109eeeadea624afa72bb60210e"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pandas/meson.build",
+      "sha256": "2f0818990b569dfc717cd8df2256257fd6cdb6038f6aef2ad6b530673a0ce72f"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/pyproject.toml",
+      "sha256": "3c8cbcbff9d0c7de8c6cc0d96e3d71fe391f2fac76cec8c0bbcf446a0146f664"
+    },
+    {
+      "path": "pandas-retained/source/pandas-2.3.3/scripts/cibw_before_build.sh",
+      "sha256": "610b8de89af165bad32a20db078e792016b5f10a4c9245735cd0591c3522e601"
+    }
+  ],
+  "generator_sha256": "7d7dd3b04d9d1c48135c26aa0a93bfda1fc90ce2432c80518dc7505208f6ba51",
+  "shared_evidence_helper_sha256": "3c23e34e819bff43e28b14326538c07cc21662ec5e1b96f6c4f79068d50121c1"
+}

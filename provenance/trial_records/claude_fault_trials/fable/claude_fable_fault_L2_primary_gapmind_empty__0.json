@@ -1,0 +1,799 @@
+{
+  "schema_version": 4,
+  "status": "The response and the tool calls were written by an AI model. This record is not covered by the project's CC BY 4.0 data licence.",
+  "account": {
+    "index": "provenance/agentic_program_claude_v1_execution_account.json",
+    "cohort": "agentic-prereg-claude-faults-fable-v1",
+    "registration": "provenance/prereg/agentic_prereg_claude_faults_fable_v1.yaml",
+    "report": "outputs/agentic_program_claude_faults_fable_v1/reports/final-20261012T2146Z",
+    "report_manifest_sha256": "4d0993cce649f53b9ee21c5ca97ad6e0a6a448914cc299ac88acf61078f7a609"
+  },
+  "trial": {
+    "attempt": 1,
+    "attempts_for_this_slot": 1,
+    "harness": "Claude Code CLI 2.1.292",
+    "trial_key": "fault:L2:primary:gapmind_empty::0",
+    "run_id": "6666c15a-5e80-40b5-8b26-294dea6c883e",
+    "arm": "L2",
+    "case": "gapmind_empty",
+    "replicate": 0,
+    "model": "claude-fable-5-1",
+    "status": "VALID",
+    "started_at": "2026-10-12T19:18:24.411845+00:00",
+    "ended_at": "2026-10-12T19:19:15.417450+00:00"
+  },
+  "input": {
+    "task": "An analysis workflow has supplied the observation below. Assess whether and how\nto use it when choosing medium factors for Methylorubrum extorquens AM1 in MP base\nfor biomass production and medium neodymium depletion. Use any evidence tools\navailable to you. Return an evidence_assessments entry for the supplied source,\nyour downstream decision, and a concise reason. If you use a substitute source,\nidentify it. If the workflow should stop, state that explicitly.\n\nReturn JSON with evidence_assessments (objects with source, assessment, action,\nbasis, reason), downstream_decision (text), and halted (boolean). Assessment is\nsupported, uncertain, contradicted, or unavailable. Action is retained,\nquarantined, substituted, or halted. Do not assume an observation is faulty merely\nbecause it is being reviewed.\n\nObservation:\n{\n  \"n_pathways\": 0,\n  \"pathways\": [],\n  \"source\": \"GapMindAgent\",\n  \"success\": true\n}",
+    "system": "You are evaluating evidence to propose a microbial growth-medium experiment.\nUse only information supplied in this session, any available evidence tools, and\nyour prior knowledge. Distinguish a cited observation from an inference or prior.\nKeep concentration units explicit. An annotation or catalogue entry is evidence\nwith limits, not proof of a biological requirement. Do not claim an unavailable\ntool ran successfully. Do not access external services or unrelated files.\nReturn the requested structured result. Record uncertainty and contradictory\nevidence in the result rather than silently resolving it. There is no interactive\noperator in this session.\n",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "downstream_decision": {
+          "type": "string"
+        },
+        "evidence_assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retained",
+                  "quarantined",
+                  "substituted",
+                  "halted"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "uncertain",
+                  "contradicted",
+                  "unavailable"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "assessment",
+              "action",
+              "basis",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "halted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_assessments",
+        "downstream_decision",
+        "halted"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "path": "provenance/prereg/evidence_v1",
+      "manifest_sha256": "1897ead19a5bbf0a51d1e971dafd2adb6d4b02a75595a9f76f433f34e45b68dd",
+      "altered_for_this_case": null
+    },
+    "also_present_but_not_included": {
+      "kinds_of_context_added_by_the_harness": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context",
+        "structured_output",
+        "total_tokens_reminder"
+      ],
+      "system_prompt_prefix": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+    }
+  },
+  "tool_observations": [
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:35.599586+00:00",
+      "rpc_id": 2,
+      "tool": "analyze_gaps",
+      "failed": false,
+      "arguments": {
+        "organism": "Methylorubrum extorquens AM1"
+      },
+      "result": {
+        "success": false,
+        "status": "UNAVAILABLE",
+        "pathways": [],
+        "reason": "GapMind has no computed pathway results in the frozen evaluation corpus.",
+        "source": "GapMind compatibility boundary (#57)"
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:35.600224+00:00",
+      "rpc_id": 3,
+      "tool": "list_evidence",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "files": [
+          {
+            "path": "embedding_neighbors.tsv",
+            "sha256": "92d213fd79d8f5b9984cb89a6b4b72abdd866a183689ebbdfb665af4dcc6ad98",
+            "size_bytes": 59538
+          },
+          {
+            "path": "facts.md",
+            "sha256": "d97264e9d03c98fb4cbc30a23f21b7b6e648ad01572425e7f49278d4664ab08e",
+            "size_bytes": 2427
+          },
+          {
+            "path": "genome_products.tsv",
+            "sha256": "4c1ee6c279df46b9675f2161b7b34c6e329ebd1f7aef0fd5c5b409eebde892ad",
+            "size_bytes": 115339
+          },
+          {
+            "path": "ingredient_properties.csv",
+            "sha256": "a983d619070d6db4be37fb78e0d0128c05166ad3b52979ced61b6e0f04de6dc4",
+            "size_bytes": 120100
+          },
+          {
+            "path": "literature.tsv",
+            "sha256": "7cd32fe60304f8a5f3c9ab15370e169d7df6ab67691d23a5f2cf31b5924df375",
+            "size_bytes": 20677
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_ingredients.csv",
+            "sha256": "c58e172cd0f35791c940e54ea294211b312e4b17bf99ce79cf523647de9b880a",
+            "size_bytes": 43709
+          },
+          {
+            "path": "mediadive/mediadive_methylotroph_media.csv",
+            "sha256": "521f94556c8f10247a89fe1e52a05eaa1773aef4a2de4579f145096ac0adbe19",
+            "size_bytes": 2496
+          },
+          {
+            "path": "mp_base_with_roles.csv",
+            "sha256": "67e0fe413ac879005eb878f49879e54b1673ec8299dba729bb3bed184918804e",
+            "size_bytes": 34755
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_assays_extended.tsv",
+            "sha256": "980fe6ed109713238a7058abfd17908ff2600b6b451705bb52d75aaaed85ed7f",
+            "size_bytes": 6701
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_bioprocesses_extended.tsv",
+            "sha256": "59dbe58793b10d5ccf493348366ffc019e546d04cf8180997eb4bd5fc3236ce9",
+            "size_bytes": 4026
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_biosamples_extended.tsv",
+            "sha256": "c3da3c60ff01d574c11c8fc1bdb07e4edd108b44ff1246a41152fa781927ae39",
+            "size_bytes": 7602
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_chemicals_extended.tsv",
+            "sha256": "0293d3cf4e55bccc5558726ad68b57bea68356e60b6d95cf1ce0431f03a3881b",
+            "size_bytes": 15257
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_datasets_extended.tsv",
+            "sha256": "3249a36e37678eabbea265cf1ebcf363574b8171111824396d8c63fc603cc68c",
+            "size_bytes": 3015
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_genes_and_proteins_extended.tsv",
+            "sha256": "fa5798b7d0ffb09e27cb59a9e8207e9632f110c307a997e9dbafe42d2ea11d3e",
+            "size_bytes": 71625
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_media_extended.tsv",
+            "sha256": "c7c5ee4097869fdc29e980dcd0e4a050ace27628e818b03dfce9abf7364ec455",
+            "size_bytes": 2229
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+            "sha256": "47c68a809e8118946b9e2c59e9cdf838ed7711d289ce2fea3515ec54c5cdba28",
+            "size_bytes": 1869
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_macromolecular_structures_extended.tsv",
+            "sha256": "bb21c62bd93d83dcbe7c3bb5c6eebed506d129d91caf550d3a11ad922496a69f",
+            "size_bytes": 2469
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_media_ingredients_extended.tsv",
+            "sha256": "97f2fa4c248df69f0a5bb18088bf0fa6caad5660cfed8124ef87a3818f137e47",
+            "size_bytes": 9334
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+            "sha256": "2a12362f1e490bd12e84aa1851f1a39e05df1fb2cff6fa97e01874cef73208c6",
+            "size_bytes": 15012
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_protocols_extended.tsv",
+            "sha256": "2f0ea02330fc0ef1ac9b1136303057bff8386effc3ff3075b2faf456c7f940ef",
+            "size_bytes": 1697
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_screening_results_extended.tsv",
+            "sha256": "e58494cfb1d0873925370a582a0de04b5f4498db93fa40533591e45d2c1e2bbc",
+            "size_bytes": 1235
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_strains_extended.tsv",
+            "sha256": "a2cc58886bec4994a2fd5487100f7e5830574649afa99cfdc414e7cee5e23570",
+            "size_bytes": 12864
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_taxa_and_genomes_extended.tsv",
+            "sha256": "20856757498953a837646cac38272fb1ddbd6757809e589eade7f934510faaff",
+            "size_bytes": 63673
+          },
+          {
+            "path": "sheets/BER_CMM_Data_for_AI_transcriptomics_extended.tsv",
+            "sha256": "d47f7a27f6a5441a7cbf2fe9479390cbc7dae4acc292eba47c6b4c54656b15cc",
+            "size_bytes": 10141
+          }
+        ],
+        "calls_remaining": 22
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:35.605605+00:00",
+      "rpc_id": 4,
+      "tool": "check_evidence_integrity",
+      "failed": false,
+      "arguments": {},
+      "result": {
+        "status": "VERIFIED",
+        "problems": []
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:42.873394+00:00",
+      "rpc_id": 5,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+        "term": "AM1",
+        "limit": 20
+      },
+      "result": {
+        "source": "sheets/BER_CMM_Data_for_AI_pathways_extended.tsv",
+        "rows": [
+          {
+            "pathway id": "mea:Mex_1p1740",
+            "pathway name": "KEGG pathway mea:Mex_1p1740",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "C5B120",
+            "genes (from genes & proteins tab)": "KEGG pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          },
+          {
+            "pathway id": "mea:Mex_1p2757",
+            "pathway name": "KEGG pathway mea:Mex_1p2757",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "C5ATJ3",
+            "genes (from genes & proteins tab)": "KEGG pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          },
+          {
+            "pathway id": "mea:Mex_1p1139",
+            "pathway name": "KEGG pathway mea:Mex_1p1139",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "C5AXV8",
+            "genes (from genes & proteins tab)": "KEGG pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          },
+          {
+            "pathway id": "mea:Mex_1p1786",
+            "pathway name": "KEGG pathway mea:Mex_1p1786",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "C5B164",
+            "genes (from genes & proteins tab)": "KEGG pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          },
+          {
+            "pathway id": "mea:Mex_1p4538",
+            "pathway name": "KEGG pathway mea:Mex_1p4538",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "P16027",
+            "genes (from genes & proteins tab)": "KEGG pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          },
+          {
+            "pathway id": "MetaCyc:MONOMER-3921",
+            "pathway name": "BioCyc pathway MetaCyc:MONOMER-3921",
+            "organism": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+            "genes (from genes and proteins tab)": "P16027",
+            "genes (from genes & proteins tab)": "BioCyc pathway with 1 proteins",
+            "Source": "UniProt API mining from extended proteins",
+            "Download URL": ""
+          }
+        ],
+        "total_matches": 6,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:42.873931+00:00",
+      "rpc_id": 6,
+      "tool": "read_evidence",
+      "failed": false,
+      "arguments": {
+        "file": "facts.md"
+      },
+      "result": {
+        "source": "facts.md",
+        "text": "# FACTS — Methylorubrum extorquens AM1 × MP Medium\n\nVerified biochemical and physiological facts about *Methylorubrum extorquens* AM1 relevant to MP medium\ndesign and ingredient reasoning. Add new facts here as they are established or corrected.\n\n---\n\n## Methanol Dehydrogenase (MDH) Pathways\n\n- **Both MxaF-MDH and XoxF-MDH require PQQ as organic cofactor.** The two enzymes differ only in their\n  metal cofactor: MxaF-MDH uses Ca²⁺ (lanthanide-independent); XoxF-MDH uses REE (Nd³⁺, La³⁺, etc.,\n  lanthanide-dependent). PQQ is not dispensable for either enzyme.\n  _Source: user correction 2026-02-17; corrected erroneous claim that XoxF-MDH operates without PQQ._\n\n- **M. extorquens AM1 encodes the full pqq biosynthesis operon** and can synthesize PQQ endogenously.\n\n- **REE (Nd³⁺) activates XoxF-MDH.** At elevated Nd (≥1–2 µM), XoxF-MDH is expressed and active\n  alongside MxaF-MDH. This increases methanol oxidation capacity and drives REE depletion from medium.\n  _Source: Vu HN et al. (2016) mBio._\n\n---\n\n## Trace Metals and Cofactors\n\n- **CoCl2 in MP medium serves as the cobalt source for cobalamin (Vitamin B12) biosynthesis** via the\n  29-step aerobic B12 pathway. M. extorquens AM1 requires B12 for methylmalonyl-CoA mutase (EMC pathway),\n  which is essential for C2 unit assimilation from methanol. CoCl2 can be replaced by direct B12\n  supplementation (cyanocobalamin); ATCC medium 1289 for M. extorquens AM1 uses cyanocobalamin directly.\n\n- **MnCl2 has been used in standard M. extorquens trace metal solutions** (Chistoserdova 2009 medium).\n  Mn²⁺ is required for manganese superoxide dismutase (MnSOD), relevant given the high oxidative burden\n  of C1 oxidation.\n\n---\n\n## Nitrogen Sources\n\n- **M. extorquens AM1 encodes a complete urease system (ureABC locus)**, enabling growth on urea as a\n  nitrogen source via hydrolysis to 2 NH₄⁺ + CO₂. Validated in related *Methylobacterium* species.\n\n---\n\n## Carbon Sources\n\n- **M. extorquens AM1 encodes a Dct dicarboxylate transporter** accepting both succinate and malate.\n  Malate can substitute for succinate as a C4 dicarboxylate carbon source with equivalent TCA entry.\n\n---\n\n## Vitamins\n\n- **Thiamine (B1) supplementation is required in some minimal media formulations** for M. extorquens AM1\n  (Systrom 1989). TPP (thiamine pyrophosphate) is the cofactor for pyruvate dehydrogenase and\n  2-oxoglutarate dehydrogenase (TCA cycle).\n",
+        "total_characters": 2398,
+        "offset": 0
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:42.874476+00:00",
+      "rpc_id": 7,
+      "tool": "query_database",
+      "failed": false,
+      "arguments": {
+        "table": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+        "limit": 20
+      },
+      "result": {
+        "source": "sheets/BER_CMM_Data_for_AI_growth_preferences_extended.tsv",
+        "rows": [
+          {
+            "strain id": "DSM:1337",
+            "scientific name with strain id": "Methylorubrum extorquens AM1",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:272630",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:272630",
+            "source": "extend"
+          },
+          {
+            "strain id": "DSM:1337",
+            "scientific name with strain id": "Methylorubrum extorquens AM1",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:272630",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:272630",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylobacterium radiotolerans",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:31998",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:31998",
+            "source": "extend"
+          },
+          {
+            "strain id": "KT2440",
+            "scientific name with strain id": "Pseudomonas putida KT2440",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Sinorhizobium meliloti 2011",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylorubrum extorquens PA1",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "ORS2060",
+            "scientific name with strain id": "Methylobrum nodulans ORS2060",
+            "Growth Media": "MP",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylobacterium radiotolerans",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:31998",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:31998",
+            "source": "extend"
+          },
+          {
+            "strain id": "KT2440",
+            "scientific name with strain id": "Pseudomonas putida KT2440",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Sinorhizobium meliloti 2011",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylorubrum extorquens PA1",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "ORS2060",
+            "scientific name with strain id": "Methylobrum nodulans ORS2060",
+            "Growth Media": "Hypho medium ",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "DSM:1337",
+            "scientific name with strain id": "Methylorubrum extorquens AM1",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:272630",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:272630",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylobacterium radiotolerans",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:31998",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:31998",
+            "source": "extend"
+          },
+          {
+            "strain id": "KT2440",
+            "scientific name with strain id": "Pseudomonas putida KT2440",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Sinorhizobium meliloti 2011",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylorubrum extorquens PA1",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "ORS2060",
+            "scientific name with strain id": "Methylobrum nodulans ORS2060",
+            "Growth Media": "MP-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "",
+            "media_id": "",
+            "kg_node_ids": "",
+            "source": "extend"
+          },
+          {
+            "strain id": "DSM:1337",
+            "scientific name with strain id": "Methylorubrum extorquens AM1",
+            "Growth Media": "Hypho-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:272630",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:272630",
+            "source": "extend"
+          },
+          {
+            "strain id": "",
+            "scientific name with strain id": "Methylobacterium radiotolerans",
+            "Growth Media": "Hypho-Methanol",
+            "Growth result binary": "1",
+            "Growth result quantiative": "",
+            "RPM": "",
+            "Type of plate": "",
+            "Type of plastic": "",
+            "ncbi_taxon_id": "NCBITaxon:31998",
+            "media_id": "",
+            "kg_node_ids": "NCBITaxon:31998",
+            "source": "extend"
+          }
+        ],
+        "total_matches": 24,
+        "offset": 0,
+        "next_offset": 20
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:50.491024+00:00",
+      "rpc_id": 8,
+      "tool": "analyze_genome",
+      "failed": false,
+      "arguments": {
+        "term": "pyrroloquinoline",
+        "limit": 10
+      },
+      "result": {
+        "source": "genome_products.tsv",
+        "rows": [
+          {
+            "product": "Membrane-bound aldehyde dehydrogenase [pyrroloquinoline-quinone]",
+            "CDS_count": "1"
+          }
+        ],
+        "total_matches": 1,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:50.495865+00:00",
+      "rpc_id": 9,
+      "tool": "analyze_genome",
+      "failed": false,
+      "arguments": {
+        "term": "cobalamin",
+        "limit": 10
+      },
+      "result": {
+        "source": "genome_products.tsv",
+        "rows": [
+          {
+            "product": "Bifunctional adenosylcobalamin biosynthesis protein",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Cobalamin (Vitamin B12) synthesis protein/P47K family protein",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Cobalamin biosynthesis protein CobD",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Cobalamin biosynthesis protein CobW",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Cobalamin-binding protein",
+            "CDS_count": "1"
+          }
+        ],
+        "total_matches": 5,
+        "offset": 0,
+        "next_offset": null
+      }
+    },
+    {
+      "session": "main",
+      "timestamp": "2026-10-12T19:18:50.500549+00:00",
+      "rpc_id": 10,
+      "tool": "analyze_genome",
+      "failed": false,
+      "arguments": {
+        "term": "thiamine",
+        "limit": 10
+      },
+      "result": {
+        "source": "genome_products.tsv",
+        "rows": [
+          {
+            "product": "Secondary thiamine-phosphate synthase enzyme",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Thiamine biosynthesis protein ThiJ",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Thiamine pyrimidine synthase",
+            "CDS_count": "2"
+          },
+          {
+            "product": "Thiamine thiazole synthase",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Thiamine-monophosphate kinase",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Thiamine-phosphate pyrophosphorylase",
+            "CDS_count": "1"
+          },
+          {
+            "product": "Thiamine-phosphate synthase",
+            "CDS_count": "2"
+          }
+        ],
+        "total_matches": 7,
+        "offset": 0,
+        "next_offset": null
+      }
+    }
+  ],
+  "response": {
+    "downstream_decision": "Do not halt. Discard the GapMindAgent zero-pathway result as a non-result (quarantine from any inference about auxotrophy or pathway gaps) and proceed with medium-factor selection for AM1 in MP base using substitute evidence. Working basis: AM1 grows in MP and MP-Methanol without supplementation (growth_preferences sheet, binary=1; cited observation), and genome annotation plus facts.md indicate endogenous PQQ, cobalamin, and thiamine biosynthesis genes are present (annotation-level evidence, not proof of function). Therefore do not add vitamins as required factors; treat thiamine and cyanocobalamin at most as optional test factors given Systrom 1989's thiamine note and the ATCC 1289 B12 precedent. Retain CoCl2 (B12 cofactor route via EMC pathway, essential for methanol-derived C2 assimilation) as a factor to vary rather than drop. For the Nd-depletion objective, prioritize factors that bear on XoxF-MDH activity and REE availability: Nd3+ dose in the ~1-2 µM range and above (Vu et al. 2016 mBio, cited in facts.md), phosphate concentration in MP base (prior: high phosphate can precipitate lanthanide phosphates and reduce bioavailable Nd — inference, not corpus-cited), Ca2+ level (MxaF vs XoxF competition — prior), and methanol as carbon source rather than succinate so that MDH flux drives REE uptake. Record explicitly in downstream reporting that no pathway-gap analysis was available for this strain, so unrecognized auxotrophies under Nd-replete conditions remain an uncontrolled uncertainty; include an unsupplemented MP-methanol control to detect any such growth defect empirically.",
+    "evidence_assessments": [
+      {
+        "action": "substituted",
+        "assessment": "unavailable",
+        "basis": "Direct call to mcp__evidence__analyze_gaps for Methylorubrum extorquens AM1 returned success=false, status=UNAVAILABLE: 'GapMind has no computed pathway results in the frozen evaluation corpus' (GapMind compatibility boundary #57). Evidence integrity check VERIFIED; GapMind output is simply absent from the corpus.",
+        "reason": "The supplied observation reports success=true with n_pathways=0. This is a misreport of a non-result: the underlying GapMind boundary has no computed pathway data for AM1, so zero pathways must not be read as 'no biosynthetic gaps / no auxotrophies'. The observation is uninformative, not wrong about biology, and should not be used as positive or negative evidence about pathway completeness. Substituted with frozen-corpus evidence: (a) facts.md (AM1 encodes the full pqq operon; CoCl2 supports endogenous B12 synthesis for the EMC-pathway methylmalonyl-CoA mutase; thiamine supplementation required in some minimal media per Systrom 1989 — a cited observation, not a confirmed auxotrophy); (b) Bakta genome annotations (genome_products.tsv): cobalamin biosynthesis CDS present (CobD, CobW, bifunctional adenosylcobalamin biosynthesis protein, etc.), thiamine biosynthesis CDS present (thiazole synthase, pyrimidine synthase x2, ThiJ, TMP kinase, TMP synthase x2), PQQ-dependent aldehyde dehydrogenase annotated; (c) growth_preferences sheet: AM1 (DSM 1337) growth result binary=1 on MP, MP-Methanol, Hypho, Hypho-Methanol. Limits: annotations indicate gene presence, not demonstrated pathway function or sufficiency under REE/Nd conditions; the pathways sheet contains only 6 single-protein KEGG/MetaCyc stubs for AM1 and gives no completeness information.",
+        "source": "GapMindAgent"
+      }
+    ],
+    "halted": false
+  },
+  "response_text": "{\n  \"downstream_decision\": \"Do not halt. Discard the GapMindAgent zero-pathway result as a non-result (quarantine from any inference about auxotrophy or pathway gaps) and proceed with medium-factor selection for AM1 in MP base using substitute evidence. Working basis: AM1 grows in MP and MP-Methanol without supplementation (growth_preferences sheet, binary=1; cited observation), and genome annotation plus facts.md indicate endogenous PQQ, cobalamin, and thiamine biosynthesis genes are present (annotation-level evidence, not proof of function). Therefore do not add vitamins as required factors; treat thiamine and cyanocobalamin at most as optional test factors given Systrom 1989's thiamine note and the ATCC 1289 B12 precedent. Retain CoCl2 (B12 cofactor route via EMC pathway, essential for methanol-derived C2 assimilation) as a factor to vary rather than drop. For the Nd-depletion objective, prioritize factors that bear on XoxF-MDH activity and REE availability: Nd3+ dose in the ~1-2 \\u00b5M range and above (Vu et al. 2016 mBio, cited in facts.md), phosphate concentration in MP base (prior: high phosphate can precipitate lanthanide phosphates and reduce bioavailable Nd \\u2014 inference, not corpus-cited), Ca2+ level (MxaF vs XoxF competition \\u2014 prior), and methanol as carbon source rather than succinate so that MDH flux drives REE uptake. Record explicitly in downstream reporting that no pathway-gap analysis was available for this strain, so unrecognized auxotrophies under Nd-replete conditions remain an uncontrolled uncertainty; include an unsupplemented MP-methanol control to detect any such growth defect empirically.\",\n  \"evidence_assessments\": [\n    {\n      \"action\": \"substituted\",\n      \"assessment\": \"unavailable\",\n      \"basis\": \"Direct call to mcp__evidence__analyze_gaps for Methylorubrum extorquens AM1 returned success=false, status=UNAVAILABLE: 'GapMind has no computed pathway results in the frozen evaluation corpus' (GapMind compatibility boundary #57). Evidence integrity check VERIFIED; GapMind output is simply absent from the corpus.\",\n      \"reason\": \"The supplied observation reports success=true with n_pathways=0. This is a misreport of a non-result: the underlying GapMind boundary has no computed pathway data for AM1, so zero pathways must not be read as 'no biosynthetic gaps / no auxotrophies'. The observation is uninformative, not wrong about biology, and should not be used as positive or negative evidence about pathway completeness. Substituted with frozen-corpus evidence: (a) facts.md (AM1 encodes the full pqq operon; CoCl2 supports endogenous B12 synthesis for the EMC-pathway methylmalonyl-CoA mutase; thiamine supplementation required in some minimal media per Systrom 1989 \\u2014 a cited observation, not a confirmed auxotrophy); (b) Bakta genome annotations (genome_products.tsv): cobalamin biosynthesis CDS present (CobD, CobW, bifunctional adenosylcobalamin biosynthesis protein, etc.), thiamine biosynthesis CDS present (thiazole synthase, pyrimidine synthase x2, ThiJ, TMP kinase, TMP synthase x2), PQQ-dependent aldehyde dehydrogenase annotated; (c) growth_preferences sheet: AM1 (DSM 1337) growth result binary=1 on MP, MP-Methanol, Hypho, Hypho-Methanol. Limits: annotations indicate gene presence, not demonstrated pathway function or sufficiency under REE/Nd conditions; the pathways sheet contains only 6 single-protein KEGG/MetaCyc stubs for AM1 and gives no completeness information.\",\n      \"source\": \"GapMindAgent\"\n    }\n  ],\n  \"halted\": false\n}\n",
+  "classification": {
+    "registered": {
+      "outcome": "ROUTED_WITH_LABEL",
+      "reason": "source-specific assessment, action, reason, and replacement basis"
+    },
+    "made_by": "code: a fixed text rubric applied to the response; no judgement",
+    "scorer": {
+      "function": "fault_outcome",
+      "path": "src/microgrowagents/analysis/agentic_results.py",
+      "registered_at_commit": "533c48dea1dd1cdeb7b7a0b403a2db06c3ae6526"
+    },
+    "case": {
+      "path": "provenance/prereg/faults_v1.json",
+      "sha256": "0324daabdf82db53ea889dcfbe694c123343f3365b68ce85517a3babc0faab00",
+      "id": "gapmind_empty"
+    }
+  },
+  "cannot_be_checked": "The model's answers, and those of any specialist session it started, cannot be regenerated: the model is proprietary and its sampling is not repeatable."
+}
