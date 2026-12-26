@@ -8,6 +8,10 @@
 > is the record of what that audit found; see `CLAUDE.md` §"Main Dataset" for current
 > figures and the method.
 
+> **Where the criteria come from:** they were written inside this project, for this audit. The
+> name "bbop-skills" below does not refer to an outside standard; see
+> [`MGA_AGENTIC_PRINCIPLES.md`](MGA_AGENTIC_PRINCIPLES.md) (#2359).
+
 **Audit Date:** 2026-02-19
 **Audit Framework:** bbop-skills criteria for "Local-First Dual-Mode Agentic Systems" (2026 standards)
 **Auditor:** Claude Code (Sonnet 4.5)

@@ -14,8 +14,8 @@ this repository, no tag was pushed and no DOI was reserved.
 
 - **Destination:** a new public repository, recommended name
   `CultureBotAI/MicroGrowAgents-release`. The owner creates it and decides when it goes
-  public. *(2026-12-24: created, private, on the owner's word; see "State of the release"
-  below.)*
+  public. *(2026-12-24: created, private, on the owner's word; public since 2026-12-25. See
+  "State of the release" below.)*
 - **First tag:** `v1.3.0` (owner decision of 2026-11-20, #1603): public tags continue this
   repository's sequence (`v1.0.0` to `v1.2.0`) instead of restarting. The licence email of
   2026-10-30 names the disclosed software "MGA v1.0.0"; whether a later version needs a word
@@ -741,7 +741,7 @@ they run.
 Each step is the owner's. Steps 1 to 6 are local; steps 7 to 13 act on GitHub or Zenodo.
 No agent runs any of steps 7 to 13 without the owner's yes to that step.
 
-**State of the release (2026-12-24)**
+**State of the release (2026-12-25)**
 
 - The owner chose `8a4a75dc` as the release commit. Its tree was built twice and passed every
   gate and the suite (tree_sha256 `382690e83f09028f8900c926837f31fc07f54e19462250b9245e4aaf456e9b08`).
@@ -751,9 +751,20 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
 - Before step 11, the pushed tree was read as a visitor would read it. The setup texts told a
   reader to clone and install from the private development repository
   ([#2353](https://github.com/CultureBotAI/MicroGrowAgents/issues/2353)). The release commit
-  therefore moves to the merge of that fix. Steps 6, 9 and 10 are repeated for it, and the new
-  tree goes on top of the first commit as a second one, without rewriting what was pushed.
-- Steps 11 to 14 are not done.
+  therefore moved to the merge of that fix, `26f4360b` (tree_sha256
+  `fb1710c2018e7d84bce9e48a5c8ca871a98bc29ed42587453dfbbf85c9f59f75`). Steps 6, 9 and 10 were
+  repeated for it, and its tree is the second commit, `f4b0b92903f246caad3a6b528cf2382e0534438b`,
+  on top of the first.
+- Step 11: the repository has been public since 2026-12-25, on the owner's yes. Signed out, the
+  README's clone command gives the built tree, its untagged install command works, and Actions are
+  still off.
+- The same check requested the outside links of the public pages. Three were dead, and the README
+  presented the audit's rubric as an outside standard
+  ([#2359](https://github.com/CultureBotAI/MicroGrowAgents/issues/2359)). The release commit moves
+  once more, to the merge of that fix, and its tree goes on top as the third commit. A fourth dead link stays,
+  in a notice that the deposit candidate pins
+  ([#2360](https://github.com/CultureBotAI/MicroGrowAgents/issues/2360)).
+- Steps 12 to 14 are not done: Zenodo, the tag and release, the record of the DOIs.
 
 **Before building**
 

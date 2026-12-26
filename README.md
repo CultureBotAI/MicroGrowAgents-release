@@ -771,9 +771,9 @@ fails and retains any complete file it already published for inspection.
 
 ### ResearchAuditor
 
-End-to-end auditing of the analysis pipeline, scored against the
-[bbop-skills](https://github.com/biolink/bbop-skills) criteria for
-local-first agentic systems. Components:
+End-to-end auditing of the analysis pipeline, scored against the project's own
+[nine principles for local-first agentic systems](docs/MGA_AGENTIC_PRINCIPLES.md). Older texts
+call them "bbop-skills criteria"; they are not an outside standard (#2359). Components:
 
 - **Agent:** [`src/microgrowagents/agents/analysis/research_auditor.py`](src/microgrowagents/agents/analysis/research_auditor.py) — orchestrator.
 - **Provenance auditor:** [`src/microgrowagents/provenance/auditor.py`](src/microgrowagents/provenance/auditor.py) — replays a session's action log against actual file/directory state.
@@ -806,7 +806,7 @@ Steady-state ~185 MB (with cleanup) vs ~4 GB/year unmanaged (96% reduction).
 
 ### Audit Compliance
 
-**Overall:** 78% (7/9 PASS) — full breakdown in [`docs/AUDIT_REPORT_BBOP_SKILLS.md`](docs/AUDIT_REPORT_BBOP_SKILLS.md):
+**Overall, against the project's own rubric:** 78% (7/9 PASS) — full breakdown in [`docs/AUDIT_REPORT_BBOP_SKILLS.md`](docs/AUDIT_REPORT_BBOP_SKILLS.md):
 
 ✅ **PASS (7):** provenance tracking, model tracking, reasoning/code separation, validation (LinkML schemas + validators), error-correction (DOI validation + corrections), RAG (KG-Microbe + literature + genomes), artifact cleanup.
 ⚠️ **PARTIAL (1):** documentation/automation.
@@ -1060,7 +1060,7 @@ External tools, APIs, and datasets integrated with MicroGrowAgents.
 
 ### External Software
 
-**Metabolic modelling:** [GapMind](http://papers.genomics.lbl.gov/gaps/), [GEMsembler](https://github.com/lmquestion/GEMsembler), COBRApy.
+**Metabolic modelling:** [GapMind](http://papers.genomics.lbl.gov/gaps/), [GEMsembler](https://github.com/zimmermann-kogadeeva-group/GEMsembler), COBRApy.
 **Genome annotation:** [Bakta](https://github.com/oschwengers/bakta), NCBI BLAST.
 **Experimental design:** MaxPro+OptBlock (custom), Latin Hypercube Sampling.
 **Recommendation:** [ART](https://github.com/JBEI/ART) (Automated Recommendation Tool; Radivojević et al. 2020), run outside this repository in the `jbei/art` Docker container (the runs recorded no tag or digest). The 590 nm run, the one this release reports, imported ART at commit `ac26b2a` from a mounted source checkout with one uncommitted local change; ART's public repository held no commit with that hash when checked on 2026-11-29 (#1787, `gap:r2_art_590_run_not_held`).
