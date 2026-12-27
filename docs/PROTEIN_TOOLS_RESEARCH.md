@@ -300,12 +300,12 @@ Their value to MGA is indirect: finding the right proteins, such as lanthanide-d
 ## Follow-up issues
 
 The code defects found while preparing this report are filed as issues. Each is for the post-submission release unless the owner decides otherwise, because fixing it changes agent outputs or database content:
-- [#1207](https://github.com/CultureBotAI/MicroGrowAgents/issues/1207): curated AM1 model gene rules point to the wrong genes (8 of 10, including the PQQ operon and mxaF). Verified against RefSeq and fixed in `scripts/build_am1_curated_v1.py` (without regenerating local ignored SBML outputs during the freeze).
-- [#1208](https://github.com/CultureBotAI/MicroGrowAgents/issues/1208): `LanthanideGenesAgent` uses wrong EC/GO patterns and a colliding `lanM` symbol, and misses lanmodulin, ExaF and MxaF. #1215 corrects its XoxF statement: the collapse is in the curated table, not in the agent.
-- [#1209](https://github.com/CultureBotAI/MicroGrowAgents/issues/1209): the EC→cofactor map gives lanthanides to EC 1.1.2.7 and lacks EC 1.1.2.10.
-- [#1210](https://github.com/CultureBotAI/MicroGrowAgents/issues/1210): GO lookups never match, because of the `GO:` prefix mismatch.
-- [#1211](https://github.com/CultureBotAI/MicroGrowAgents/issues/1211): `GenomeFunctionAgent` misroutes queries containing "ec" and over-matches EC numbers.
-- [#1212](https://github.com/CultureBotAI/MicroGrowAgents/issues/1212): `TransporterAgent` ORs the substrate instead of requiring it.
-- [#1213](https://github.com/CultureBotAI/MicroGrowAgents/issues/1213): the AM1 Bakta import drops Pfam and UniRef cross-references.
-- [#1215](https://github.com/CultureBotAI/MicroGrowAgents/issues/1215): review findings for this report, all addressed here.
+- [#1207](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1207): curated AM1 model gene rules point to the wrong genes (8 of 10, including the PQQ operon and mxaF). Verified against RefSeq and fixed in `scripts/build_am1_curated_v1.py` (without regenerating local ignored SBML outputs during the freeze).
+- [#1208](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1208): `LanthanideGenesAgent` uses wrong EC/GO patterns and a colliding `lanM` symbol, and misses lanmodulin, ExaF and MxaF. #1215 corrects its XoxF statement: the collapse is in the curated table, not in the agent.
+- [#1209](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1209): the EC→cofactor map gives lanthanides to EC 1.1.2.7 and lacks EC 1.1.2.10.
+- [#1210](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1210): GO lookups never match, because of the `GO:` prefix mismatch.
+- [#1211](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1211): `GenomeFunctionAgent` misroutes queries containing "ec" and over-matches EC numbers.
+- [#1212](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1212): `TransporterAgent` ORs the substrate instead of requiring it.
+- [#1213](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1213): the AM1 Bakta import drops Pfam and UniRef cross-references.
+- [#1215](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1215): review findings for this report, all addressed here.
 - Related existing issues: #57 (GapMind), #680 (read-write connections), #1043 (AM1 lowercase `cds`).

@@ -6,11 +6,16 @@
 Part of the [CultureBotAI](https://github.com/CultureBotAI) initiative led by Dr. Marcin Joachimiak at Lawrence Berkeley National Laboratory.
 
 > **References to the development repository.** Issue and pull-request numbers (`#NNN`)
-> and links to `github.com/CultureBotAI/MicroGrowAgents` refer to the private repository in
+> and links to `github.com/CultureBotAI/MicroGrowAgents-dev` refer to the private repository in
 > which this code was developed. They are kept as provenance; a reader of a public copy may
 > not be able to open them. Version tags of a public release continue that repository's own
 > sequence: it was tagged `v1.0.0` to `v1.2.0`, and the first public release is `v1.3.0`
 > (decisions of 2026-11-17 and 2026-11-20, #1602 and #1603).
+>
+> The development repository had the name `CultureBotAI/MicroGrowAgents` until 2026-12-26, when
+> the public repository took it (#2362). A few records whose bytes are fixed by recorded hashes,
+> among them preregistration amendments and licence-audit records, still give a development issue
+> under the old address: add `-dev` to the repository name to get the address it means.
 
 **Last updated:** 2026-05-23
 
@@ -296,8 +301,8 @@ before installing anything; `just test` needs one. See
 
 ```bash
 # Clone the repository
-git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
-cd MicroGrowAgents-release
+git clone https://github.com/CultureBotAI/MicroGrowAgents.git
+cd MicroGrowAgents
 
 # Install every capability plus contributor tooling
 uv sync --all-extras --group dev
@@ -315,7 +320,7 @@ just verify-db
 just test
 ```
 
-Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents`,
+Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents-dev`,
 clone that one instead.
 
 In the public release the private downloads carry placeholders (#1602) and the frozen
@@ -328,7 +333,7 @@ compiled analysis, GRAPE, metabolic, R, Google, and document-processing stacks.
 MicroGrowAgents is **not published on PyPI**, so install it from GitHub:
 
 ```bash
-uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git"
+uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents.git"
 ```
 
 That installs the newest commit; add `@v1.3.0` after `.git` for that release. The public
@@ -336,7 +341,7 @@ repository's releases start at `v1.3.0`: earlier version numbers are tags of the
 repository (#1603).
 
 Install only the capabilities you need by adding extras, for example
-`uv pip install "microgrowagents[analysis,kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git"`:
+`uv pip install "microgrowagents[analysis,kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git"`:
 
 | Extra | Capability |
 |---|---|
@@ -1168,5 +1173,5 @@ If you use MicroGrowAgents in your research, please cite the preprint named in
 - **GitHub:** [CultureBotAI](https://github.com/CultureBotAI)
 
 **For questions or issues:**
-- Open an issue on [GitHub Issues](https://github.com/CultureBotAI/MicroGrowAgents-release/issues)
+- Open an issue on [GitHub Issues](https://github.com/CultureBotAI/MicroGrowAgents/issues)
 - See [CLAUDE.md](CLAUDE.md) for development guidance

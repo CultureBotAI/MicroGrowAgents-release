@@ -155,6 +155,11 @@ and nothing to rewrite. No `git filter-repo` operation was run against this repo
 force-push occurred; every ref listed in the pre-decision backup (`git bundle`, all 283 refs,
 taken 2026-08-29 before this decision was reached) is untouched.
 
+**Names, 2026-12-26 (#2362).** The decision stands: this repository stays private and its
+history is never published. Only the names change. This repository is now
+`CultureBotAI/MicroGrowAgents-dev`, and the fresh public repository, created as
+`CultureBotAI/MicroGrowAgents-release`, takes the name `CultureBotAI/MicroGrowAgents`.
+
 Public release remains blocked on nothing tracked by this document — the fresh-repository
 step happens once, at the time of actual release, and is out of scope for this audit until
 that time.

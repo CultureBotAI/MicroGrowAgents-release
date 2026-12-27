@@ -11,7 +11,7 @@ model. These capabilities do not establish growth or infer an optimum from annot
 
 Use the [runbook](APPLY_MGA_TO_NEW_ORGANISM.md) and [input contract](ORGANISM_PROJECT_FORMAT.md).
 Evaluate each new-organism workflow within its own case. The original July
-assessment remains in [PR #67](https://github.com/CultureBotAI/MicroGrowAgents/pull/67).
+assessment remains in [PR #67](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/67).
 
 The [organism/program namespaces](ORGANISM_WORKSPACES.md) add
 explicit protected legacy roots and case ownership checks. Each non-AM1 program owns its

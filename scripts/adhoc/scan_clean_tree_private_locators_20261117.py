@@ -21,6 +21,9 @@ from pathlib import Path
 import re
 import sys
 
+#: Tags of the public repository; its first is v1.3.0 (#1603). The release steps add later ones here,
+#: in scripts/adhoc/check_outside_links_20261225.py and in tests/test_repository_addresses_2362.py.
+PUBLIC_TAGS = ("v1.3.0",)
 CLASSES = {
     # Also the dash-encoded form of Claude project directories, -Users-<name>- (#1737).
     "home_path": re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+(?![A-Za-z0-9._-])|-(?:Users|home)-[A-Za-z0-9._]+(?=[-/\"'\s]|$)"),
@@ -36,7 +39,14 @@ CLASSES = {
         r"(?=[A-Za-z0-9_-]*[0-9])(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*[a-z])1[A-Za-z0-9_-]{24,49}(?![\w-])(?!\.\w)|"
         r"(?<![\w-])0A[A-Za-z0-9_-]{17}(?![\w-])"
     ),
-    "private_repo_link": re.compile(r"github\.com/CultureBotAI/MicroGrowAgents(?![-\w])"),
+    # The development repository is `MicroGrowAgents-dev` since the name swap (#2362). A file whose
+    # bytes are recorded keeps the old form of an issue, pull-request or commit link; it counts too.
+    # A release tag of the public repository, PUBLIC_TAGS, is a public address and does not (#2367).
+    "private_repo_link": re.compile(
+        r"github\.com/CultureBotAI/MicroGrowAgents-dev(?![-\w])"
+        r"|github\.com/CultureBotAI/MicroGrowAgents/(?:(?:issues|pull)/\d|commit/|compare/|actions/"
+        rf"|releases/tag/(?!(?:{'|'.join(map(re.escape, PUBLIC_TAGS))})(?![\w.-])))"
+    ),
 }
 # Addresses that are placeholders, not people.
 PLACEHOLDER_EMAIL = re.compile(r"@(?:example\.(?:com|org|invalid)|users\.noreply\.github\.com|localhost)\b")

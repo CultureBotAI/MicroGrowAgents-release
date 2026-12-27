@@ -24,16 +24,16 @@ The [2026-10-05 replay receipt](provenance/reproduction/producer_replays_2026-10
 records producer-specific comparisons, source revisions, retained evidence hashes
 and limits. These runs used isolated source trees and copied inputs, with separate
 output directories. They complement the installed-data acceptance recorded in
-[#985](https://github.com/CultureBotAI/MicroGrowAgents/issues/985).
+[#985](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/985).
 
 The [2026-10-21 dependency rerun](provenance/reproduction/dependency_rerun_2026-10-21.json)
-([#1500](https://github.com/CultureBotAI/MicroGrowAgents/issues/1500)) repeats code paths
+([#1500](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1500)) repeats code paths
 affected by the COBRApy 0.32.1/optlang 1.9.1 and rapidfuzz changes against retained outputs
 from the earlier stack. The archived-model FBA scenarios, the consensus-model FBA validation
 report, the curated-model FBA summary and the 590 nm held-out benchmark reproduce exactly;
 the ChEBI fuzzy matcher did not
-([#1501](https://github.com/CultureBotAI/MicroGrowAgents/issues/1501)) until
-[PR #1506](https://github.com/CultureBotAI/MicroGrowAgents/pull/1506) restored
+([#1501](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1501)) until
+[PR #1506](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1506) restored
 fuzzywuzzy-equivalent matching with thefuzz. The record lists
 what was not rerun, including GEMsemblerAgent, the gene-deletion skill and the 740 nm
 benchmark's FBA baseline.
@@ -66,7 +66,7 @@ current-only. These checks do not establish unrecorded model calls or AM1/cofact
 
 The adoption date records this decision, not a new execution of the producers. Frozen
 originals, comparison references, pins, tolerances and the original replay receipt remain
-unchanged. [#20](https://github.com/CultureBotAI/MicroGrowAgents/issues/20) retains its
+unchanged. [#20](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/20) retains its
 remaining acquisition, release and unverified-producer requirements. Local evidence files
 named by the receipt are gitignored maintainer records; their hashes identify reviewed
 evidence without making those files available to a fresh clone.
@@ -99,8 +99,8 @@ files and derived index retain separate hashes and provenance roles.
 | held-out-benchmark-590 | Delivered condition rollup, optional channel-matched ART leaderboard and local consensus metabolic model, as declared by the producer. `AUC_590_mean` is the target; the naive predictor uses training-fold means. Outputs `benchmark_results.{tsv,md}` and `RUN_METADATA.json`. | `uv run python scripts/benchmark/run_dry_benchmark.py --target AUC_590_mean --naive fold --output-dir outputs/reproduction/held-out-benchmark-590` |
 | held-out-benchmark-590-uncertainty | Same seeded leave-one-condition-out benchmark as `held-out-benchmark-590` (same inputs, models and seeds), keeping per-condition predictions and the Gaussian-process predictive SD; first verifies the archived `benchmark_results.tsv` R² values reproduce within ±0.003. Reports paired bootstrap intervals for R² and pairwise differences, GP held-out NLPD, interval coverage and a largest-residual sensitivity. Outputs `predictions.tsv`, `uncertainty_results.{json,md}` and `RUN_METADATA.json`; never writes the archived directory. | `uv run python scripts/benchmark/benchmark_uncertainty.py --merged data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv --archived provenance/reproduction/references/benchmark_results_590.tsv --output-dir outputs/reproduction/held-out-benchmark-590-uncertainty` |
 | art-590-prediction-errors | Unchanged delivered files of ART's 590 nm run: its cross-validated metrics and training table, in [their own folder](provenance/art_590_prediction_errors/README.md). Checks them, the six factor columns against the 590 nm condition table (an input of the row below), then computes pooled RMSE/MAE with intervals from resampled designs, by the method of the row below. Also scores ART's ensemble beside the 590 nm benchmark's saved predictions (an input of the row below) on the 69 condition means both have, with paired differences in error. No model is fitted. | `uv run python scripts/summarize_art_590_prediction_errors.py --output-dir outputs/reproduction/art-590-prediction-errors --iterations 2000 --seed 0` |
-| retained-prediction-error-supplement | Unchanged retained 590 nm benchmark and surface predictions, five populations and no ART population ([#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805)); verified source copies, precision and score definitions are in [the supplementary account](provenance/prediction_error_supplement/README.md). Computes pooled RMSE/MAE and conditional paired intervals without fitting models. | `uv run python scripts/summarize_retained_prediction_errors.py --output-dir outputs/reproduction/retained-prediction-errors --iterations 2000 --seed 0` |
-| gp-calibration | The tracked copy of the retained 590 nm benchmark predictions in `provenance/prediction_error_supplement/inputs/benchmark_predictions_590.tsv`, verified against its recorded hash. Reports GP and naive interval coverage at 48 nominal levels, GP and naive NLPD, the NLPD-minimizing SD scale, mean absolute calibration errors and a 10-bin PIT histogram, without fitting models ([#1493](https://github.com/CultureBotAI/MicroGrowAgents/issues/1493)); GP coverage, the best scale and the GP calibration error are also reported without MPOB_009, the largest standardized residual. Reproduces the 2026-09-25 retained numbers; at 200 dpi with the locked matplotlib 3.10.8 and Pillow 12.3.0 on macOS its PNG was byte-identical to the retained image. Outputs `gp_calibration.{json,png,pdf}` and `RUN_METADATA.json`. | `uv run python scripts/plot_gp_calibration.py --output-dir outputs/reproduction/gp-calibration` |
+| retained-prediction-error-supplement | Unchanged retained 590 nm benchmark and surface predictions, five populations and no ART population ([#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805)); verified source copies, precision and score definitions are in [the supplementary account](provenance/prediction_error_supplement/README.md). Computes pooled RMSE/MAE and conditional paired intervals without fitting models. | `uv run python scripts/summarize_retained_prediction_errors.py --output-dir outputs/reproduction/retained-prediction-errors --iterations 2000 --seed 0` |
+| gp-calibration | The tracked copy of the retained 590 nm benchmark predictions in `provenance/prediction_error_supplement/inputs/benchmark_predictions_590.tsv`, verified against its recorded hash. Reports GP and naive interval coverage at 48 nominal levels, GP and naive NLPD, the NLPD-minimizing SD scale, mean absolute calibration errors and a 10-bin PIT histogram, without fitting models ([#1493](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1493)); GP coverage, the best scale and the GP calibration error are also reported without MPOB_009, the largest standardized residual. Reproduces the 2026-09-25 retained numbers; at 200 dpi with the locked matplotlib 3.10.8 and Pillow 12.3.0 on macOS its PNG was byte-identical to the retained image. Outputs `gp_calibration.{json,png,pdf}` and `RUN_METADATA.json`. | `uv run python scripts/plot_gp_calibration.py --output-dir outputs/reproduction/gp-calibration` |
 | det-md-chemical-identity | Local DuckDB, ingredient corpus, configured factor inventory and retained response artifacts declared by the producer. Outputs `RESULTS.json`, `METRICS.json` and `figure_s2_factor_selection.{png,pdf}`. Chemical-identity overlap is distinct from the archived functional-bucket overlap. | `uv run python scripts/ablation/det_md_baseline.py --output-dir outputs/reproduction/det-md-chemical-identity` |
 
 Run `screen-kinetics-590` before `response-surfaces-590`; the explicit `--fits`

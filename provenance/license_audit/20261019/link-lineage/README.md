@@ -1,8 +1,8 @@
 # Retained Linux build and wheel lineage
 
-This supplementary inspection serves [#1457](https://github.com/CultureBotAI/MicroGrowAgents/issues/1457)
+This supplementary inspection serves [#1457](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457)
 and the argument-classification correction in
-[#1463](https://github.com/CultureBotAI/MicroGrowAgents/issues/1463).
+[#1463](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1463).
 It passively joins the retained Linux ARM64 build records to the scientifically
 tested candidate wheels. It does not rebuild, install or execute those candidates.
 

@@ -25,11 +25,11 @@ left out of the public release (#1713). The specification of 2026-11-22 (`docs/D
 (`provenance/deposit/candidate_2026-11-22.json`) keeps the two ART files behind ART's held-out
 score (#1745), drops ART's recommendations, training-fit metrics and index (#1670), and adds
 deposit copies of the provenance manifests with their record (#1601, #1733).
-*(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805): that
+*(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805): that
 specification is superseded. ART's 590 nm run replaces the earlier run, so the two files of
 the earlier run leave the deposit and the two 590 nm files enter it. The successor is not
 recorded yet; the 2026-11-22 records are history here and left out of the public release.)*
-*(2026-11-26, [#1755](https://github.com/CultureBotAI/MicroGrowAgents/issues/1755): the successor is the specification of 2026-11-26,
+*(2026-11-26, [#1755](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1755): the successor is the specification of 2026-11-26,
 `provenance/deposit/candidate_2026-11-26.json`, described in
 `docs/DEPOSIT_CANDIDATE_20261126.md`. It was the current candidate until 2026-12-01; its
 records are history here and left out of the public release.)*
@@ -74,7 +74,7 @@ specification. The stage of the current specification is the local one recorded 
 its page, re-hashed clear against the record. None is an
 approved deposit.
 
-The [recorded licensing plan](https://github.com/CultureBotAI/MicroGrowAgents/issues/722#issuecomment-5945003208)
+The [recorded licensing plan](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/722#issuecomment-5945003208)
 retains the existing Berkeley Lab software licence and plans CC BY 4.0 for
 project data after submission, subject to third-party terms. This document does
 not assign a new licence or reopen that choice. Source-specific terms and
@@ -103,11 +103,11 @@ original withheld, with the required derivative and record present and valid.
 
 The KG manifest also distinguishes two absent-but-regenerable cache entries
 from the six KG/embedding files it pins. *(2026-12-01,
-[#1859](https://github.com/CultureBotAI/MicroGrowAgents/issues/1859): the current candidate
+[#1859](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1859): the current candidate
 deposits five of those files, as the embedding gap amended by
-[#1858](https://github.com/CultureBotAI/MicroGrowAgents/pull/1858) requires: the 2026-02-01
+[#1858](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1858) requires: the 2026-02-01
 embedding and the two node files unchanged, and the two edge files as cleaned copies
-([#1842](https://github.com/CultureBotAI/MicroGrowAgents/issues/1842)). The v2 embedding is
+([#1842](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1842)). The v2 embedding is
 identified by size and SHA-256 only. `just verify-kg-artifacts` therefore does not pass on
 an installation from the deposit, which lacks the v2 embedding and the original edge files.
 Check the three unchanged files with
@@ -354,7 +354,7 @@ current payload boundary above takes precedence when preparing a deposit.
 > 3. KG-Microbe snapshots and DeepWalk embeddings: review redistribution and
 >    derivative terms separately for the sources actually included. A
 >    project-level data licence cannot replace third-party terms. *(Reviewed on
->    2026-11-29, [#1831](https://github.com/CultureBotAI/MicroGrowAgents/issues/1831):
+>    2026-11-29, [#1831](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1831):
 >    [KG_EMBEDDINGS_TERMS_REVIEW.md](KG_EMBEDDINGS_TERMS_REVIEW.md). The graph files,
 >    the 2026-02-01 embedding and its cache go under CC BY-NC-SA 4.0, because BactoTraits
 >    is merged in; the 2026-04-25 embedding leaves the next dated candidate.)*
@@ -400,11 +400,11 @@ current payload boundary above takes precedence when preparing a deposit.
    operator's terms for them are not needed for this deposit. The round-3 bullets below are
    kept as the record of 2026-10-14. Still needed: the operator's terms and attribution for
    the four delivered round-2 files (decision of 2026-10-25, below). *(2026-11-30,
-   [#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787): the operator gave
+   [#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787): the operator gave
    CC BY 4.0 for these four files, for the five Round-1 result files, and for the two 590 nm
    ART tables and five of that run's files, but not for the local change to ART it ran with.
    In a second reply the same day (US Pacific), the operator also gave CC BY 4.0 for the two
-   Round-1 workbooks ([#1846](https://github.com/CultureBotAI/MicroGrowAgents/issues/1846)).
+   Round-1 workbooks ([#1846](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846)).
    Attribution text is still needed. See
    [the terms record](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/operator_terms_2026-11-30.json).)*
 
@@ -425,7 +425,7 @@ current payload boundary above takes precedence when preparing a deposit.
      ART it ran with, and the run's archive as it is, since it holds a copy of that change,
      stay out at their request. The owner decided the same day to deposit the run's three saved
      model objects under CC BY 4.0, without its checkpoints folder
-     ([#1852](https://github.com/CultureBotAI/MicroGrowAgents/issues/1852)). 2026-12-22, #1852:
+     ([#1852](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852)). 2026-12-22, #1852:
      the owner took that decision back, so the candidate of that day leaves the three model
      objects out.)* As written on
      2026-10-14: the CSV outputs
@@ -436,16 +436,16 @@ current payload boundary above takes precedence when preparing a deposit.
      supporting-artifacts archive (`provenance/frozen_distribution/manifest.json`), which is
      shared by link. The project downloader fetches that archive anonymously, so restricting
      the link would break `just download-project`. The owner decided to keep the sharing
-     until after submission ([#1439](https://github.com/CultureBotAI/MicroGrowAgents/issues/1439)).
+     until after submission ([#1439](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439)).
      *(2026-11-30: the operator said the saved ART model objects may also be left out, and
      gave no reason for them. The owner decided the same day that `art.cpkl` stays shared
      until submission; a removal plan,
-     [#1850](https://github.com/CultureBotAI/MicroGrowAgents/issues/1850), was closed.)*
+     [#1850](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1850), was closed.)*
    - **MGA-produced items:** the #722 plan applies, the Berkeley Lab software licence for code
      and CC BY 4.0 for MGA-generated data. It does not relicense third-party files.
    - **Round names:** the README's round-name table is §0e of
      [the resolved bench questions](EXPERIMENTALIST_QS_RESOLVED.md), which includes the
-     manuscript's labels ([#1302](https://github.com/CultureBotAI/MicroGrowAgents/issues/1302)).
+     manuscript's labels ([#1302](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1302)).
      Re-check that column against the manuscript before the archive is built.
      §0e owns the map. The wording derived from it for the deposit README, with the release
      scope of 2026-11-16 applied, is in
@@ -453,9 +453,9 @@ current payload boundary above takes precedence when preparing a deposit.
      paste, Part B is notes for the README's author.
    - **Still open:** whether the bench operator is named as data creator is an author
      input. The author list with ORCID iDs is the preprint's, recorded in `CITATION.cff`
-     ([#1604](https://github.com/CultureBotAI/MicroGrowAgents/issues/1604)); all five
+     ([#1604](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1604)); all five
      authors have an iD since the owner confirmed the last one on 2026-11-22
-     ([#1726](https://github.com/CultureBotAI/MicroGrowAgents/issues/1726)). Publication stays at
+     ([#1726](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1726)). Publication stays at
      submission.
 
    **Review refinements (#1438, #1443).** These apply the decisions above to the candidate.
@@ -496,7 +496,7 @@ current payload boundary above takes precedence when preparing a deposit.
      Round 3 derivative (`provenance/deposit/round3_primary_data_checksums_only.json`),
      excluding `art.cpkl` (`withheld_pending_licence`), moving the 42 round-3 files into
      `listed_checksum_only`, and assigning `round2_public_collection` to
-     `art_training_dbtl12.csv` ([#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440)).
+     `art_training_dbtl12.csv` ([#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440)).
      Restaging the final archive awaits the operator's terms and attribution for both the
      round-3 delivery and the four delivered round-2 files. *(2026-11-16: only the four
      delivered round-2 files; the round-3 delivery is outside this release. 2026-11-30,

@@ -142,7 +142,7 @@ def test_the_tracked_files_hold_no_link_address_or_home_path(name: str) -> None:
     assert not re.findall(r"[\w.+-]+@[\w-]+\.\w+", text), "an address"
     assert "/Users/" not in text and "/home/" not in text, "a home path"
     links = re.findall(r"https?://[^\s)\"]+", text)
-    assert all(link.startswith("https://github.com/CultureBotAI/MicroGrowAgents/issues/")
+    assert all(link.startswith("https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/")
                for link in links), links
 
 

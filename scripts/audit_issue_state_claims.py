@@ -25,8 +25,11 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
-GITHUB_REPOSITORY = "CultureBotAI/MicroGrowAgents"
+#: The development repository, where the issues are (#2362).
+GITHUB_REPOSITORY = "CultureBotAI/MicroGrowAgents-dev"
 GITHUB_TARGET = f"github.com/{GITHUB_REPOSITORY}"
+#: The name it had until 2026-12-26. Files whose bytes are recorded keep that form of an issue link (#2365).
+FORMER_GITHUB_REPOSITORY = "CultureBotAI/MicroGrowAgents"
 DEFAULT_DOCUMENTS = (
     "docs/PQQ_STORY.md",
     "docs/SOBOL_NAMED_RESPONSE.md",
@@ -58,7 +61,9 @@ class Claim:
 def _link_text(match: re.Match[str]) -> str:
     label, target = match.groups()
     issue = re.fullmatch(ISSUE, label)
-    if issue and target == f"https://github.com/{GITHUB_REPOSITORY}/issues/{label[1:]}":
+    if issue and target in {
+        f"https://github.com/{name}/issues/{label[1:]}" for name in (GITHUB_REPOSITORY, FORMER_GITHUB_REPOSITORY)
+    }:
         return label
     return " LINK "
 

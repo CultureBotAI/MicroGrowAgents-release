@@ -146,6 +146,10 @@ CURATED: dict[str, str] = {
     "tests/test_scripts/test_clean_tree_round2_builder_view_1756.py": (
         "builds the public tree's Round-2 view from the real tracked files (#1756)"
     ),
+    "tests/test_repository_addresses_2362.py": (
+        "checks the repository address in every tracked file: issue, pull-request and commit "
+        "links name the development repository, links to shipped files the public one (#2362)"
+    ),
 }
 
 

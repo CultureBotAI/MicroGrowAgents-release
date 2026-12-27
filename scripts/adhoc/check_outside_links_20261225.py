@@ -6,7 +6,7 @@ Outputs: the TSV (status, address, up to four pages that carry it) and a summary
     usually a site that refuses automated requests, and 000 means no answer in time: open those by hand.
 Not requested: DOI links, and links into the private development repository, which answer 404 to a
     reader by design (#1602); the summary counts the latter.
-Issue: #2359. Date: 2026-12-25.
+Issue: #2359; the private address since the name swap, #2362. Date: 2026-12-25.
 """
 
 from __future__ import annotations
@@ -19,7 +19,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 LINK = re.compile(r"\]\((https?://[^\s)]+)\)|<(https?://[^\s>]+)>")
-PRIVATE = re.compile(r"CultureBotAI/MicroGrowAgents(?!-release)")
+#: Tags of the public repository; its first is v1.3.0 (#1603). The release steps add later ones here,
+#: in scripts/adhoc/scan_clean_tree_private_locators_20261117.py and in tests/test_repository_addresses_2362.py.
+PUBLIC_TAGS = ("v1.3.0",)
+#: The development repository (#2362), and the old form of its issue, pull-request and commit links.
+#: A release tag of the public repository is a public address (#2367).
+PRIVATE = re.compile(
+    r"CultureBotAI/MicroGrowAgents-dev(?![-\w])"
+    r"|CultureBotAI/MicroGrowAgents/(?:(?:issues|pull)/\d|commit/|compare/|actions/"
+    rf"|releases/tag/(?!(?:{'|'.join(map(re.escape, PUBLIC_TAGS))})(?![\w.-])))"
+)
 NOT_OURS = {".git", ".venv", "site", "tmp"}  # a checkout holds these, a built tree does not
 
 

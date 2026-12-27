@@ -132,15 +132,17 @@ def test_zenodo_links_back_to_the_public_repository(zenodo: dict) -> None:
     """#1724: `related_identifiers` replaces Zenodo's own link to the source, so the file must give one.
 
     Zenodo reads the file from the release archive, so the address has to be in the release commit.
-    It must be the repository that the release page tells the owner to create.
+    It must be the repository that the release page tells the owner to create, under the name
+    that step gives it now: since the name swap (#2362) the step also says what it is renamed to.
     """
     page = (REPO / "docs/PUBLIC_RELEASE_CLEAN_TREE.md").read_text(encoding="utf-8")
-    created = re.search(r"\*\*Create the empty repository\*\* `([^`]+)`", page)
-    assert created
+    step = re.search(r"\*\*Create the empty repository\*\* `([^`]+)`(.*?)\n8\. ", page, re.S)
+    assert step
+    renamed = re.search(r"renamed\s+`([^`]+)`", step.group(2))
+    name = renamed.group(1) if renamed else step.group(1)
+    assert name == "CultureBotAI/MicroGrowAgents"
     sources = [r for r in zenodo["related_identifiers"] if r["relation"] == "isSupplementTo"]
-    assert [(r["identifier"], r["scheme"]) for r in sources] == [
-        (f"https://github.com/{created.group(1)}", "url")
-    ]
+    assert [(r["identifier"], r["scheme"]) for r in sources] == [(f"https://github.com/{name}", "url")]
 
 
 @pytest.mark.parametrize("path", [CFF, ZENODO], ids=lambda p: p.name)

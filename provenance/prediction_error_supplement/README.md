@@ -1,7 +1,7 @@
 # Retained prediction error supplement
 
 This directory owns the supplementary metric inputs and account for
-[#1358](https://github.com/CultureBotAI/MicroGrowAgents/issues/1358).
+[#1358](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1358).
 It preserves the retained targets and predictions; no model fitting, curve fitting,
 endpoint substitution or change to the historical R² >= 0.9 fitted-parameter
 inclusion rule is part of this activity.
@@ -11,7 +11,7 @@ response-surface targets. It holds no ART population. ART's held-out error is
 summarized from the delivered 590 nm run in
 [the sibling folder](../art_590_prediction_errors/README.md), which reads two of
 this folder's inputs
-([#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805)).
+([#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805)).
 
 Recorded outputs: [technical report](results/REPORT.md),
 [metric table](results/metrics.tsv), [paired differences](results/paired_differences.tsv),
@@ -88,7 +88,7 @@ These populations are not combined into a model leaderboard.
 Intervals are paired, pointwise percentile summaries over retained predictions.
 Condition rows are resampled, the same rows for every model of a population. The
 intervals do not include retraining variability, recover new-plate replication or
-model shared plate effects. [The existing percentile-interval limitation](https://github.com/CultureBotAI/MicroGrowAgents/issues/945)
+model shared plate effects. [The existing percentile-interval limitation](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/945)
 remains separate; this supplement does not replace the recorded R² intervals.
 
 Top-five recovery is undefined when ties cross its cutoff. The fold-mean baseline

@@ -18,7 +18,7 @@ one, `outputs/ablation_det_md`, holds the archived result and would be overwritt
 with. It is a byte-identical copy of `data/designs/MP_latinhypercube/factors_v15_maxpro.json`
 (3,742 bytes, SHA-256 `5ccb0083e382b5ece7381e115e5b979c8c96456c3b7935f09b5fc4ad174614d4`), the file
 that both versions of the script read by default. The release holds no `data/` folder, so the copy
-is kept here ([#2338](https://github.com/CultureBotAI/MicroGrowAgents/issues/2338), 2026-12-23).
+is kept here ([#2338](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338), 2026-12-23).
 Both versions read only each factor's `name`. The `notes` in the file were written with the design
 (the file is dated 2026-04-24) and are not maintained: later corrections are in
 [the design lineage errata](../../docs/DESIGN_LINEAGE_ERRATA.md).

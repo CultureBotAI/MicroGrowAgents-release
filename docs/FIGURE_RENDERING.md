@@ -50,5 +50,5 @@ Regression coverage lives in
 `tests/test_scripts/test_regenerate_v10_scatterplot_matrix.py` and
 `tests/test_scripts/test_regenerate_response_surface_grid.py`.
 
-Tracked code fixes: [#821](https://github.com/CultureBotAI/MicroGrowAgents/issues/821)
-and [#822](https://github.com/CultureBotAI/MicroGrowAgents/issues/822).
+Tracked code fixes: [#821](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/821)
+and [#822](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/822).

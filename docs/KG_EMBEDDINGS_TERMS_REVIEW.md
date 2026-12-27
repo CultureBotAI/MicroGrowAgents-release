@@ -1,6 +1,6 @@
 # Terms of the deposit's KG and embedding members
 
-Review of 2026-11-29 ([#1831](https://github.com/CultureBotAI/MicroGrowAgents/issues/1831), corrected after its own review [#1845](https://github.com/CultureBotAI/MicroGrowAgents/issues/1845)). The record, with every count, statement, address and member identity, is [`provenance/deposit/kg_embeddings_terms_review_2026-11-29.json`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/kg_embeddings_terms_review_2026-11-29.json).
+Review of 2026-11-29 ([#1831](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1831), corrected after its own review [#1845](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1845)). The record, with every count, statement, address and member identity, is [`provenance/deposit/kg_embeddings_terms_review_2026-11-29.json`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/kg_embeddings_terms_review_2026-11-29.json).
 
 It covers the eight members of terms profile `kg_and_embeddings` of the 2026-11-26 candidate:
 - the current and historical KG-Microbe node and edge files;
@@ -24,7 +24,7 @@ All eight match the candidate's sizes and SHA-256 hashes.
   - 24,519 KEGG identifiers: 22,786 on ChEBI nodes and 1,733 on GO nodes;
   - 27,196 Reaxys, Beilstein and Gmelin numbers, all on ChEBI nodes;
   - 12 nodes whose ids are CAS numbers, from MicroMediaParam's mappings.
-- **The 2026-02-01 embedding** fits the current snapshot. **The cache** was built from it; its `metadata.json` describes a later build ([#1843](https://github.com/CultureBotAI/MicroGrowAgents/issues/1843)).
+- **The 2026-02-01 embedding** fits the current snapshot. **The cache** was built from it; its `metadata.json` describes a later build ([#1843](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1843)).
 - **The 2026-04-25 (v2) embedding** was trained on a larger graph. That graph adds GTDB identifiers and the GenBank nodes that KG-Microbe's GTDB transform creates.
 
 ## The terms each source states
@@ -60,7 +60,7 @@ All eight match the candidate's sizes and SHA-256 hashes.
    Merging each is the owner's call.
 6. **Madin et al.'s `environments.csv`** is recorded under the project's CC BY 4.0 data, credited with Madin et al. 2020. Its repository states no licence.
 
-These change the next dated candidate, not the 2026-11-26 one. The data record's licence list ([#1779](https://github.com/CultureBotAI/MicroGrowAgents/issues/1779)) gains CC BY-NC-SA 4.0.
+These change the next dated candidate, not the 2026-11-26 one. The data record's licence list ([#1779](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779)) gains CC BY-NC-SA 4.0.
 
 ## Credits to carry with the files
 
@@ -82,4 +82,4 @@ These change the next dated candidate, not the 2026-11-26 one. The data record's
 
 ## Also found
 
-The edge files carry a carriage return inside every Rhea edge row, which many readers mistake for a line end ([#1842](https://github.com/CultureBotAI/MicroGrowAgents/issues/1842)).
+The edge files carry a carriage return inside every Rhea edge row, which many readers mistake for a line end ([#1842](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1842)).

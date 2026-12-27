@@ -4,6 +4,9 @@ The code is developed in a private repository and released from a public one. A 
 message that names the private one ends in "not found" for a public reader, so every install
 command in the shipped texts and in the package's own messages names the public repository.
 Issue and pull-request links to the development repository are provenance and stay (#1602).
+
+Since the name swap of 2026-12-26 (#2362) the public repository is `CultureBotAI/MicroGrowAgents`
+and the private one `CultureBotAI/MicroGrowAgents-dev`.
 """
 
 from __future__ import annotations
@@ -17,15 +20,15 @@ import pytest
 from microgrowagents._optional import OptionalDependencyError, import_optional
 
 REPO = Path(__file__).resolve().parents[1]
-PUBLIC = "https://github.com/CultureBotAI/MicroGrowAgents-release"
+PUBLIC = "https://github.com/CultureBotAI/MicroGrowAgents"
 #: The development repository's name, not followed by the rest of a longer name.
-_PRIVATE = r"CultureBotAI/MicroGrowAgents(?:\.git)?(?![\w.-]*\w)"
+_PRIVATE = r"CultureBotAI/MicroGrowAgents-dev(?:\.git)?(?![\w.-]*\w)"
 #: Commands that fetch code: clone, install from Git, download a release file.
 FETCHES_FROM_PRIVATE = re.compile(
     rf"git clone\b[^\n]*{_PRIVATE}"
     rf"|git\+(?:https|ssh)://[^\s\"']*{_PRIVATE}"
     rf"|gh (?:release download|repo clone)\b[^\n]*{_PRIVATE}"
-    r"|(?:curl|wget)\b[^\n]*CultureBotAI/MicroGrowAgents/(?:releases|archive)/"
+    r"|(?:curl|wget)\b[^\n]*CultureBotAI/MicroGrowAgents-dev/(?:releases|archive)/"
 )
 SETUP_PAGES = ("README.md", "docs/GETTING_STARTED.md", "docs/NEW_PROJECT_SETUP.md")
 
@@ -41,11 +44,11 @@ def _shipped_texts() -> list[Path]:
 @pytest.mark.parametrize(
     "line",
     [
-        "git clone https://github.com/CultureBotAI/MicroGrowAgents.git",
-        "git clone --depth 1 https://github.com/CultureBotAI/MicroGrowAgents",
-        'uv pip install "microgrowagents[kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git"',
-        "gh release download v1.0.0 -R CultureBotAI/MicroGrowAgents -p '*.whl'",
-        "curl -L -O https://github.com/CultureBotAI/MicroGrowAgents/releases/download/v1.0.0/a.tar.gz",
+        "git clone https://github.com/CultureBotAI/MicroGrowAgents-dev.git",
+        "git clone --depth 1 https://github.com/CultureBotAI/MicroGrowAgents-dev",
+        'uv pip install "microgrowagents[kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents-dev.git"',
+        "gh release download v1.0.0 -R CultureBotAI/MicroGrowAgents-dev -p '*.whl'",
+        "curl -L -O https://github.com/CultureBotAI/MicroGrowAgents-dev/releases/download/v1.0.0/a.tar.gz",
     ],
 )
 def test_a_command_that_fetches_from_the_private_repository_is_found(line: str) -> None:
@@ -58,8 +61,8 @@ def test_a_command_that_fetches_from_the_private_repository_is_found(line: str) 
         f"git clone {PUBLIC}.git",
         f'uv pip install "microgrowagents @ git+{PUBLIC}.git"',
         f"curl -L -O {PUBLIC}/archive/refs/tags/v1.3.0.tar.gz",
-        "see https://github.com/CultureBotAI/MicroGrowAgents/issues/1602",
-        "Collaborators clone `CultureBotAI/MicroGrowAgents`, the development repository.",
+        "see https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1602",
+        "Collaborators clone `CultureBotAI/MicroGrowAgents-dev`, the development repository.",
     ],
 )
 def test_a_public_command_or_a_provenance_link_is_not(line: str) -> None:
@@ -84,7 +87,7 @@ def test_the_address_is_the_one_zenodo_is_given() -> None:
 @pytest.mark.parametrize("page", SETUP_PAGES)
 def test_each_setup_page_says_how_to_clone_the_public_repository(page: str) -> None:
     text = (REPO / page).read_text(encoding="utf-8")
-    assert f"git clone {PUBLIC}.git\ncd MicroGrowAgents-release\n" in text
+    assert f"git clone {PUBLIC}.git\ncd MicroGrowAgents\n" in text
 
 
 def test_the_missing_extra_message_names_the_public_repository() -> None:

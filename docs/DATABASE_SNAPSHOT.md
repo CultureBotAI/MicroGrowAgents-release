@@ -9,7 +9,7 @@ the publication commands refuse any other source bytes. Use the locked DuckDB
 ## Not part of the public release
 
 The frozen database is not distributed with the public release of this repository
-(owner decision of 2026-11-24, [#1779](https://github.com/CultureBotAI/MicroGrowAgents/issues/1779)). It is not a file of the data
+(owner decision of 2026-11-24, [#1779](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779)). It is not a file of the data
 deposit, and the public copy of this repository carries a placeholder in place of its
 download location (#1602). There, `just download` cannot fetch it, and `just verify-db`
 fails while no database file exists. The rest of this page describes the snapshot and
@@ -72,7 +72,7 @@ The frozen graph retains 1,509,463 nodes and 5,173,205 edges. Its documented
 partial-load lineage is `ent:kg_microbe_0124`, with internal additions and
 unresolved residual rows; it is not an exact copy of either raw archive. The
 [load-loss record](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/gaps/kg_edges_production_load_loss.yaml) and
-[the final #435 resolution](https://github.com/CultureBotAI/MicroGrowAgents/issues/435#issuecomment-5520395259)
+[the final #435 resolution](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/435#issuecomment-5520395259)
 own that attribution. What the partial load changes in the Det-MD baseline's outputs is in
 [the comparison of 2026-12-23](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/reproduction/det_md_on_complete_kg_load_2026-12-23.json):
 one arm's entry counts are lower than a complete load gives, and its selected factors are the same.
@@ -83,7 +83,7 @@ No file from the current KG-Microbe checkout supplies this snapshot.
 
 The snapshot also copies the `sheet_tables` and `sheet_data` rows for seventeen
 BER-CMM "Data for AI" sheet tabs. Sixteen are the tracked TSVs under
-[the preregistration evidence directory](https://github.com/CultureBotAI/MicroGrowAgents/tree/a3b18b2/provenance/prereg/evidence_v1/sheets).
+[the preregistration evidence directory](https://github.com/CultureBotAI/MicroGrowAgents-dev/tree/a3b18b2/provenance/prereg/evidence_v1/sheets).
 The seventeenth is the publications tab: 93 rows of bibliographic metadata
 (URL, title, journal, year, authors, download link and source note). Most rows link to a
 public page: 61 doi.org, 22 PubMed, 4 PMC, 2 arXiv, 2 bioRxiv and 1 nature.com address.

@@ -15,13 +15,13 @@ The genome function system provides organism-specific media formulation by:
 
 The [published frozen snapshot](DATABASE_SNAPSHOT.md) contains 340,353 annotation
 rows across 58 genomes: 333,751 rows for the 57 CMM genomes and 6,602 for AM1.
-Its [snapshot verifier](https://github.com/CultureBotAI/MicroGrowAgents/blob/7e63428e7749583055701255af3a91957f6e7531/scripts/verify_database_snapshot.py) checks the total,
+Its [snapshot verifier](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/7e63428e7749583055701255af3a91957f6e7531/scripts/verify_database_snapshot.py) checks the total,
 genome metadata count, and absence of duplicate feature content.
 
 The older 667,502-row count described a historical double load of the 57 CMM
 genomes: two copies of the same 333,751 feature records. It excluded AM1 and was
 not a count of unique features. The doubled 623,586 CDS count described that
-same historical subset. [Issue #445](https://github.com/CultureBotAI/MicroGrowAgents/issues/445)
+same historical subset. [Issue #445](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/445)
 records the diagnosis and repair; the
 [implementation summary](GENOME_IMPLEMENTATION_SUMMARY.md) retains those
 historical measurements. They must not be substituted for the published
@@ -29,11 +29,11 @@ snapshot inventory or treated as the input state of every earlier analysis.
 
 The snapshot retains AM1's lowercase `cds` labels. Exact-uppercase queries in
 `GenomeFunctionAgent` currently miss those records
-([#1043](https://github.com/CultureBotAI/MicroGrowAgents/issues/1043)); the inventory
+([#1043](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1043)); the inventory
 above does not imply that each query path consumes every annotation. This
 documentation does not authorize changes to the frozen annotations or results.
 
-The [native annotation/import audit](https://github.com/CultureBotAI/MicroGrowAgents/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md#am1-states-and-query-scope)
+The [native annotation/import audit](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md#am1-states-and-query-scope)
 now supplies direct evidence for the February AM1 annotation and subsequent
 lanthanide-generator calls, including the tool/database versions. That evidence
 is scoped to the recorded execution; it does not assign the same input state

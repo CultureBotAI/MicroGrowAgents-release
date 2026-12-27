@@ -39,7 +39,7 @@ except ImportError as e:
                 "GRAPE requires Rust compilation and may not have pre-built wheels for your platform.\n"
                 "Installation options:\n"
                 "1. Install the capability: uv pip install "
-                "\"microgrowagents[kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git\"\n"
+                "\"microgrowagents[kg] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git\"\n"
                 "2. Repository checkout: uv sync --extra kg\n"
                 "3. Build from source: pip install --no-binary grape grape\n"
                 "4. Use Conda: conda install -c conda-forge grape\n\n"

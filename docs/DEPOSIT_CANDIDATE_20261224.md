@@ -4,7 +4,7 @@ This page records the deposit candidate of 2026-12-24 (`mga-deposit-2026-12-24`)
 current specification and the only candidate the public clean tree carries. It holds 97
 payload entries, 6,487,338,675 bytes. It is the 2026-12-23 candidate with two changes, both by
 the owner's decisions of 2026-12-23
-([#2338](https://github.com/CultureBotAI/MicroGrowAgents/issues/2338)):
+([#2338](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338)):
 
 - **One archive is added: the evaluation reports of one registered cohort of trials.**
   `outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip`
@@ -30,7 +30,7 @@ the owner's decisions of 2026-12-23
   terms apply the owner's earlier decisions to the new files; the owner made no separate decision
   about them.
 - **The deposit copies of the provenance manifests were built again**
-  ([#2337](https://github.com/CultureBotAI/MicroGrowAgents/issues/2337)). The Round-1 and Round-2
+  ([#2337](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2337)). The Round-1 and Round-2
   manifests describe one gap, about the knowledge-graph edges that the production database lost
   on loading, with a corrected text. The four copies, the masked result file beside them and
   their record have this candidate's date: `data/provenance/deposit_views/2026-12-24/` and
@@ -50,7 +50,7 @@ candidate. They are in the repository, in
 
 At least 55 of the Codex trial records repeat short excerpts copied from papers, which were part of the evidence
 the model was given. The owner decided on 2026-12-04 that the excerpts can be published as they are
-([#1917](https://github.com/CultureBotAI/MicroGrowAgents/issues/1917)).
+([#1917](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1917)).
 
 The 2026-12-23 candidate and its records are history in the development repository. This page
 repeats what a reader needs from that candidate's page, since the public tree does not carry it.
@@ -59,7 +59,7 @@ repeats what a reader needs from that candidate's page, since the public tree do
 2026-12-23:
 
 - **The archive of the fault-review surveys**
-  ([#2334](https://github.com/CultureBotAI/MicroGrowAgents/issues/2334);
+  ([#2334](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2334);
   `outputs/fault_review/fault_review_surveys_2026-12-23.zip`). It holds the two blank surveys of
   the fault-handling review as they were issued, and one table for each of the four returned
   copies with the marks in it. Under `model_reviewers/` it holds twelve more files: for each of
@@ -82,7 +82,7 @@ repeats what a reader needs from that candidate's page, since the public tree do
   written comments, the keys the copies were compared with, the model reviewers' filled Word copies
   and the tools' raw output.
 - **The three saved model objects of ART's 590 nm run are left out**
-  ([#1852](https://github.com/CultureBotAI/MicroGrowAgents/issues/1852)), by the owner's
+  ([#1852](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852)), by the owner's
   decision of 2026-12-22. The candidates of 2026-12-01 to 2026-12-21 carried them. The person who
   ran ART gave no terms for them and said that they may be left out, and ART's academic licence
   does not mention trained models. The record that describes only these three files is not a
@@ -118,8 +118,8 @@ repeats what a reader needs from that candidate's page, since the public tree do
   the 590 nm run's five files and the two Round-1 workbooks. Two groups carry those terms by
   inference, as the record says: the cited result files that derive from the Round-2
   collection, and the six Round-1 plate tables extracted from the workbooks. The wording of
-  the attribution is still open ([#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)).
-- **The Round-1 data** ([#1846](https://github.com/CultureBotAI/MicroGrowAgents/issues/1846)):
+  the attribution is still open ([#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)).
+- **The Round-1 data** ([#1846](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846)):
   the two workbooks, the six plate tables and the marker file that tells the Nd tables'
   reader what they measure. The five Round-1 results regenerate from these files only with
   that marker.
@@ -127,26 +127,26 @@ repeats what a reader needs from that candidate's page, since the public tree do
   2026-12-01): the arsenazo workbook's last editor is emptied, and both workbooks' record of
   the folder they were saved in has its user name masked as `<user>`.
 - **ART's 590 nm run**: its five tracked files
-  ([#1847](https://github.com/CultureBotAI/MicroGrowAgents/issues/1847)). The run's saved model
+  ([#1847](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1847)). The run's saved model
   objects, its local change to ART, its archive as it is and its checkpoints folder stay out.
-- **The KG members** ([#1831](https://github.com/CultureBotAI/MicroGrowAgents/issues/1831)):
+- **The KG members** ([#1831](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1831)):
   CC BY-NC-SA 4.0 with the credit of every source the
   [KG review](KG_EMBEDDINGS_TERMS_REVIEW.md) lists. The 2026-04-25 v2 embedding is not
   deposited. The two edge files ship as copies without their stray carriage returns
-  ([#1842](https://github.com/CultureBotAI/MicroGrowAgents/issues/1842)). The cache record's
+  ([#1842](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1842)). The cache record's
   `metadata.json` is kept and said to describe a later build
-  ([#1843](https://github.com/CultureBotAI/MicroGrowAgents/issues/1843)).
+  ([#1843](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1843)).
 - **The curated inputs' licence item** cites #1779's decision that the data record lists
   every licence that applies
-  ([#1835](https://github.com/CultureBotAI/MicroGrowAgents/issues/1835)), and the embedding
+  ([#1835](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1835)), and the embedding
   gap's coverage follows its amendment
-  ([#1858](https://github.com/CultureBotAI/MicroGrowAgents/pull/1858),
-  [#1859](https://github.com/CultureBotAI/MicroGrowAgents/issues/1859)).
+  ([#1858](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1858),
+  [#1859](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1859)).
 
 Round 3 (the ART-guided round, operator folder `dbtl2/`) and ART's recommendations are not
 part of this release (owner decisions of 2026-11-16 and 2026-11-19). The owner cleared the
 deposit's content on 2026-12-20; the upload waits for the owner's go-ahead
-([#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83)). Nothing here uploads,
+([#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83)). Nothing here uploads,
 reserves a DOI or publishes; the owner does those steps.
 
 ## Records
@@ -216,7 +216,7 @@ Zenodo takes at most 100 files in one record.
 
 Three execution accounts index files and report folders of the evaluation cohorts by SHA-256:
 128 paths in all. By the owner's decision of 2026-12-23
-([#2338](https://github.com/CultureBotAI/MicroGrowAgents/issues/2338)),
+([#2338](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338)),
 [`account_index_check_2026-12-24.json`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/account_index_check_2026-12-24.json)
 records a mechanical check of where each of them is.
 
@@ -262,7 +262,7 @@ made for the 2026-12-01 candidate and are unchanged.
   written `&lt;user&gt;` as XML requires. Every other member keeps its content. The first
   copies of 2026-12-01 held the placeholder unescaped, so no reader could open them; they
   were made again after the review of the 2026-12-01 candidate
-  ([#1862](https://github.com/CultureBotAI/MicroGrowAgents/issues/1862)). Every part of each
+  ([#1862](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1862)). Every part of each
   copy parses, and openpyxl, pandas and LibreOffice read the same values from each copy as
   from its original (`scripts/adhoc/check_workbook_copies_open_1862.py`).
 
@@ -294,7 +294,7 @@ They replace the manifests of record of the candidates of 2026-12-21 to 2026-12-
 built at `c5861fd1`. The two sets differ in 19 fields: the build stamps (the build time, and the
 commit and version in each round), the two texts of one gap in Rounds 1 and 2 that say what
 follows from it and what was decided (`gap:kg_edges_production_load_loss`, corrected for
-[#2337](https://github.com/CultureBotAI/MicroGrowAgents/issues/2337)), and the five digests that
+[#2337](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2337)), and the five digests that
 follow from those.
 
 **A rebuild does not reproduce their bytes.** Every build stamps `generated_at`, and a build at a
@@ -312,12 +312,12 @@ is its manifest of record with four kinds of change, made in this order:
    records of its four files and of ART's recommendations, the closed gap about those files,
    and the three claims about ART's recommendations. The 9 references to them from kept
    records are pruned and listed. A kept record that would lose every reference in a list
-   is refused ([#1754](https://github.com/CultureBotAI/MicroGrowAgents/issues/1754)); none
+   is refused ([#1754](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1754)); none
    was. The derived keys of the stored reproducibility summary are recomputed.
 2. **Availability.** The manifests of record mark every file that was on the build machine
    `IN_REPO`. A copy marks such a file `NOT_RELEASED` unless its path is in the public tree
    or is a deposit member
-   ([#1776](https://github.com/CultureBotAI/MicroGrowAgents/issues/1776)). Hash, size and
+   ([#1776](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1776)). Hash, size and
    path stay, so the copy still says which file an activity used.
 
    | Copy | Marked `NOT_RELEASED` | Left checked: deposit member | Left checked: public tree |
@@ -343,7 +343,7 @@ is its manifest of record with four kinds of change, made in this order:
   manifest of record and refuses any difference beyond the four kinds above, and checks the
   availability step with the functions of `scripts/adhoc/deposit_copy_availability_1776.py`.
 - **One held result file ships as a masked copy**
-  ([#1778](https://github.com/CultureBotAI/MicroGrowAgents/issues/1778)):
+  ([#1778](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1778)):
   `ablation_det_md_RESULTS.json` in the views folder, whose one home path has its user name
   masked.
 
@@ -460,7 +460,7 @@ preparation, not a deposit. Its checks are in the `checks-` folder there.
 
 Five recorded sidecar files that describe Round-2 measurements carry a note with the clause that
 Round 1's 600 nm is inferred, not recorded. Since the attestation of 2026-12-14 that wavelength is
-attested ([#2234](https://github.com/CultureBotAI/MicroGrowAgents/issues/2234)), and the modality registry says so. Each sidecar's own fields,
+attested ([#2234](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2234)), and the modality registry says so. Each sidecar's own fields,
 which describe its Round-2 measurement, are right.
 
 - **The sidecars are not members of this deposit.** Redacted views of two of them are members of the
@@ -472,9 +472,9 @@ which describe its Round-2 measurement, are right.
 ## What this page does not settle
 
 - The wording of the attribution for the operator's data
-  ([#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)).
+  ([#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)).
 - A data licence from KG-Microbe (Knowledge-Graph-Hub/kg-microbe#1900) and the licences of two
   upstream repositories (KG review decision 5).
 - Current acquisition and identity verification for the retained cache records.
 - The upload itself. The owner cleared the content on 2026-12-20; uploading, reserving a DOI and
-  publishing are the owner's steps ([#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83)).
+  publishing are the owner's steps ([#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83)).

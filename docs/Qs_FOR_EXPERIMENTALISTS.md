@@ -170,7 +170,7 @@ guarantee.
 - **Attribution and ORCID** (`gap:missing_operator_attribution`) — an author-level courtesy
   question, better asked directly than buried in a technical list. *(Closed 2026-11-29 on the
   owner's sign-off: the operator is a named agent with the ORCID that `CITATION.cff` records
-  ([#1832](https://github.com/CultureBotAI/MicroGrowAgents/issues/1832)).)*
+  ([#1832](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1832)).)*
 - **Anything already answered.** Nine questions were answered on 2026-07-27 and more since;
   all of it, with the verbatim wording, is in
   [`docs/EXPERIMENTALIST_QS_RESOLVED.md`](EXPERIMENTALIST_QS_RESOLVED.md). Four of

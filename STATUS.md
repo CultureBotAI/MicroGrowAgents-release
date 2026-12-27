@@ -3,13 +3,13 @@
 **Last Updated:** 2026-11-16
 
 **Upstream binary/source licensing review:**
-[#1457](https://github.com/CultureBotAI/MicroGrowAgents/issues/1457) remains open
+[#1457](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457) remains open
 for exact source-incorporation evidence and licensing review of the separate
 publication dependency candidate. The
 [audit record](docs/UPSTREAM_BINARY_SOURCE_AUDIT.md) distinguishes verified artifact
 identity from unresolved build inputs and the owner's user-downloaded-dependency
 delivery preference. Component-specific notice aggregation is tracked under
-[#1462](https://github.com/CultureBotAI/MicroGrowAgents/issues/1462). The audit does
+[#1462](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1462). The audit does
 not grant closed-source clearance or change dependencies. Its draft acquisition
 inventory and component/material matrix make the remaining artifact selections,
 evidence limits and licensing decisions reviewable; the audit record links both.
@@ -23,7 +23,7 @@ package records and notices. This narrows runtime attribution without establishi
 the final tested files or satisfaction of the unmodified-library condition.
 
 **Completed computational evaluation:** The amended format ladder under
-[#913](https://github.com/CultureBotAI/MicroGrowAgents/issues/913) now has 40 valid
+[#913](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/913) now has 40 valid
 slots and 41 retained attempts. Its
 [account index](provenance/agentic_program_units_v1_1_execution_account.json)
 pins the separate registration, sealed scores, native audit, unit diagnostic,
@@ -50,20 +50,20 @@ comparison is measured, because every ladder slot ended as a provider safety ref
 The figures are in the
 [execution notes](docs/AGENTIC_EXECUTION_NOTES.md#registered-claude-code-cohorts) and the
 [account index](provenance/agentic_program_claude_v1_execution_account.json). Follow-up:
-- [#1370](https://github.com/CultureBotAI/MicroGrowAgents/issues/1370): fixed for future
+- [#1370](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1370): fixed for future
   registrations in [run_claude_program.py](scripts/prereg/run_claude_program.py)
   (`_session_cost`) so zero-cost error results (`is_error=true`, `value == 0`) with model
   usage or turns return `None` (uncosted); the sealed v1 cohort account remains unchanged
   and already separates `error_results_reporting_zero_cost` (`3`) from `uncosted_sessions`.
 
 **Scoring report preparation:**
-[#1371](https://github.com/CultureBotAI/MicroGrowAgents/issues/1371) is fixed in
-[PR #1397](https://github.com/CultureBotAI/MicroGrowAgents/pull/1397). Later scorer runs
+[#1371](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1371) is fixed in
+[PR #1397](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1397). Later scorer runs
 prepare, seal and verify a private report before publishing it. Existing cohort reports
 remain unchanged.
 
 **Codex host context disclosure:**
-[#1206](https://github.com/CultureBotAI/MicroGrowAgents/issues/1206) records that Codex
+[#1206](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1206) records that Codex
 CLI `0.154.0` prepended the operator's `~/.codex/AGENTS.md` (710-byte `response_item`,
 653-byte `world_state.state.agents_md.text`) and `~/.codex/skills` listing in all 259
 retained root sessions and 184 L3 child sessions across the Codex cohorts even when
@@ -77,7 +77,7 @@ and `scripts/prereg/codex_runtime.py` now provides `inspect_injected_context()`,
 while leaving sealed cohort accounts unchanged.
 
 **Revised deposit candidate and local staging:**
-[#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440) (closed) prepares
+[#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440) (closed) prepares
 `provenance/deposit/candidate_2026-10-15.json` (left out of the public release, #1709; 33 payload
 files, 12,156,963,979 bytes, plus 42 checksum-only Round-3 entries via
 `provenance/deposit/round3_primary_data_checksums_only.json` (left out of the public release, #1670)
@@ -87,7 +87,7 @@ and `art.cpkl` moved to `excluded_originals`) and stages and independently verif
 2026-12-09; the page records the checks and where the surviving copies are.
 
 **Release scope decided 2026-11-16 (owner,
-[#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)):** Round 3 is not part
+[#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)):** Round 3 is not part
 of this release. The candidate of 2026-11-22 was
 `provenance/deposit/candidate_2026-11-22.json`: the 2026-11-19
 candidate without ART's recommendations, training-fit metrics and index (#1670; the two files
@@ -96,11 +96,11 @@ provenance manifests (#1601, #1733); see
 `docs/DEPOSIT_CANDIDATE_20261122.md`. The 2026-10-15,
 2026-11-16 and 2026-11-19 records are kept as history in this repository and left out of the
 public release (#1709, #1713).
-*(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805): the
+*(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805): the
 2026-11-22 candidate is superseded, because ART's 590 nm run replaces the earlier run whose
 two files it lists. Its dated records are kept here as history and left out of the public
 release.)*
-*(2026-11-26, [#1755](https://github.com/CultureBotAI/MicroGrowAgents/issues/1755): the successor is recorded. Until 2026-12-01 the current candidate was
+*(2026-11-26, [#1755](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1755): the successor is recorded. Until 2026-12-01 the current candidate was
 `provenance/deposit/candidate_2026-11-26.json`, the only one the public tree carried: the
 2026-11-22 candidate without the two files of ART's earlier run, with the two tables of
 ART's 590 nm run (#1787), the approved result files and curated inputs (#1778, #1779), and
@@ -109,7 +109,7 @@ have `NOT_RELEASED` (#1776); see `docs/DEPOSIT_CANDIDATE_20261126.md`.)*
 *(2026-12-01, owner decision of that day: until 2026-12-02 the current candidate was
 `provenance/deposit/candidate_2026-12-01.json`, the only one the public tree carried; the
 2026-11-26 records are history here. It applies the operator's terms of 2026-11-30 and adds
-the Round-1 data ([#1846](https://github.com/CultureBotAI/MicroGrowAgents/issues/1846)), the
+the Round-1 data ([#1846](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846)), the
 590 nm run's five files and three model objects (#1847, #1852) and the KG members under
 their terms, with cleaned copies of the two edge files (#1831, #1842); 96 members, about
 6.5 GB; see `docs/DEPOSIT_CANDIDATE_20261201.md`.)*
@@ -119,37 +119,37 @@ their terms, with cleaned copies of the two edge files (#1831, #1842); 96 member
 here. Its payload is the 2026-12-01 candidate's, byte for
 byte. It corrects two of that candidate's records: the IUBMB confirmation the owner gave on
 2026-11-24 is no longer listed as open
-([#1866](https://github.com/CultureBotAI/MicroGrowAgents/issues/1866)), and the records name
+([#1866](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1866)), and the records name
 records the public tree carries
-([#1869](https://github.com/CultureBotAI/MicroGrowAgents/issues/1869)). See
+([#1869](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1869)). See
 `docs/DEPOSIT_CANDIDATE_20261202.md`.)*
 *(2026-12-04, #1411: until 2026-12-21 the current candidate was
 `provenance/deposit/candidate_2026-12-04.json`, the only one the public tree carried. It adds
 the ingredient-roles table and the records of the 160 Codex trials (owner decision of
 2026-12-03), and has new deposit copies of the provenance manifests (#1828); 98 members, about
 6.5 GB. See `docs/DEPOSIT_CANDIDATE_20261204.md`.)*
-*(2026-12-21, [#2054](https://github.com/CultureBotAI/MicroGrowAgents/issues/2054): until
+*(2026-12-21, [#2054](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2054): until
 2026-12-22 the current candidate was `provenance/deposit/candidate_2026-12-21.json`, the only one
 the public tree carried. It adds one archive with the terms and citation updates of the two ingredient tables,
 records their licence and the owner's clearance of 2026-12-20
 (`provenance/deposit/deposit_clearance_2026-12-20.json`), carries the metric-definitions table
 as regenerated for #2161, and has new deposit copies of the provenance manifests, built at
 commit `c5861fd1`; 99 members, about 6.5 GB. See `docs/DEPOSIT_CANDIDATE_20261221.md`.)*
-*(2026-12-22, [#2316](https://github.com/CultureBotAI/MicroGrowAgents/issues/2316),
-[#1852](https://github.com/CultureBotAI/MicroGrowAgents/issues/1852): until 2026-12-23 the current
+*(2026-12-22, [#2316](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2316),
+[#1852](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852): until 2026-12-23 the current
 candidate was `provenance/deposit/candidate_2026-12-22.json`, the only one the public tree carried.
 It adds the archive of the two fault-review surveys and the marks of the four returned copies, and
 leaves out the 590 nm run's three saved model objects with the record that describes only them
 (owner decision of 2026-12-22); 96 members, about 6.5 GB. See
 `docs/DEPOSIT_CANDIDATE_20261222.md`.)*
-*(2026-12-23, [#2334](https://github.com/CultureBotAI/MicroGrowAgents/issues/2334): until
+*(2026-12-23, [#2334](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2334): until
 2026-12-24 the current candidate was `provenance/deposit/candidate_2026-12-23.json`, the only one
 the public tree carried. Its surveys archive also holds the six tables of marks and the six replies
 of three model reviewers (owner decision of 2026-12-23) and replaces the archive of 2026-12-21;
 every other entry was the 2026-12-22 candidate's; 96 members, about 6.5 GB. See
 `docs/DEPOSIT_CANDIDATE_20261223.md`.)*
-*(2026-12-24, [#2338](https://github.com/CultureBotAI/MicroGrowAgents/issues/2338),
-[#2337](https://github.com/CultureBotAI/MicroGrowAgents/issues/2337): the current candidate is
+*(2026-12-24, [#2338](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338),
+[#2337](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2337): the current candidate is
 `provenance/deposit/candidate_2026-12-24.json`, the only one the public tree carries. It adds one
 archive with the four report folders and the two receipts that the execution account of the Codex
 units cohort v1.1 indexes, one receipt as a masked copy (owner decision of 2026-12-23), and its
@@ -164,17 +164,17 @@ The following entries retain the sequence of preparation, failures and amendment
 Their pending-state language describes those earlier accounts; the current
 measured account is linked above.
 
-**Authorized continuation:** [#913](https://github.com/CultureBotAI/MicroGrowAgents/issues/913)
+**Authorized continuation:** [#913](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/913)
 prepares the owner's request to complete the stopped format ladder. Its
 [amendment](provenance/prereg/amendment_codex_units_v1_1.md) retains the 34 valid
 observations and failed attempt, permits one same-input/same-budget replacement
 for the pinned timeout, and runs the five unlaunched slots. It requires a new
 reviewed immutable tag before execution. Self-review
-[#914](https://github.com/CultureBotAI/MicroGrowAgents/issues/914) adds a complete
+[#914](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/914) adds a complete
 source-ledger pin for the separate continuation namespace. The stopped account
 below remains the measured state until the amended slots produce audited results.
 
-**Current evaluation work:** [#731](https://github.com/CultureBotAI/MicroGrowAgents/issues/731)
+**Current evaluation work:** [#731](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/731)
 remains open because required comparisons are incomplete. The separately registered
 format follow-up stopped at its fixed deadline with 34 valid trials, one timeout
 and five unlaunched slots. Its [stopped account](provenance/agentic_program_units_896_v1_stopped_account.json)
@@ -185,7 +185,7 @@ checks for #727–#729 are in [docs/AGENTIC_PREREG_v1.md](docs/AGENTIC_PREREG_v1
 including the pre-experiment completion-validation amendment from #825.
 The owner has corrected the execution interface to **Codex only**. The scheduled
 Claude continuation was cancelled before any new call; its original attempts
-remain preserved. [#851](https://github.com/CultureBotAI/MicroGrowAgents/issues/851)
+remain preserved. [#851](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/851)
 implemented the separate Codex cohort through PR #853. The owner's explicit
 OpenAI/Codex payload approval is recorded. Four v2 attempts produced three valid
 ladder trials and one terminal trace failure.
@@ -194,73 +194,73 @@ dispatch bundles, joined executed source to the native call, and made malformed
 completions trace failures. Final provenance registration now uses the selected
 cohort and actual model interface.
 The v2.1 cohort then stopped after two L1 attempts under
-[#859](https://github.com/CultureBotAI/MicroGrowAgents/issues/859): account metadata
+[#859](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/859): account metadata
 still advertised Code Mode and native collaboration in the no-tool arm.
 The [v2.2 amendment](provenance/prereg/amendment_codex_v2_2.md) selects catalogs by
 arm and audits outgoing declarations, including incremental requests. It preserves
 all earlier attempts and starts 210 separate slots with zero carry-forward after
 the new immutable tag. Current run state belongs in
 [the execution notes](docs/AGENTIC_EXECUTION_NOTES.md#current-execution-state).
-[#861](https://github.com/CultureBotAI/MicroGrowAgents/issues/861) corrects the
+[#861](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/861) corrects the
 default configuration's policy-file binding. The published v2.2 tag produced no
 research attempts; the [v2.2.1 patch registration](provenance/prereg/amendment_codex_v2_2_1.md)
 selects and verifies the intended v2.2 policy before further execution.
-[#864](https://github.com/CultureBotAI/MicroGrowAgents/issues/864) corrects a trace
+[#864](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/864) corrects a trace
 false negative for a proved equivalent retry after a pre-send connection close.
 The [v2.2.2 audit amendment](provenance/prereg/amendment_codex_v2_2_2.md) preserves
 the original ledger and permits only its pinned re-certification after the full
 retained-trace audit passes. Scientific rules and runtime treatment are unchanged.
 Its adversarial review finding
-[#865](https://github.com/CultureBotAI/MicroGrowAgents/issues/865) requires exact
+[#865](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/865) requires exact
 coverage of retained files by the artifact inventory.
-[#869](https://github.com/CultureBotAI/MicroGrowAgents/issues/869) distinguishes a
+[#869](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/869) distinguishes a
 fully reported terminal JavaScript error from an incomplete trace. Its
 [v2.2.3 audit amendment](provenance/prereg/amendment_codex_v2_2_3.md) pins the stopped
 ledger, preserves original failures, and separately verifies the affected
 historical decision projection. Continue only after the immutable tag and actual
 configuration audit; current coverage remains owned by the execution artifacts.
-[#872](https://github.com/CultureBotAI/MicroGrowAgents/issues/872) repairs wall
+[#872](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/872) repairs wall
 deadline enforcement after host sleep. Adversarial finding
-[#873](https://github.com/CultureBotAI/MicroGrowAgents/issues/873) extends cleanup
+[#873](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/873) extends cleanup
 to separately grouped MCP descendants in the owned root session. The
 [v2.2.4 amendment](provenance/prereg/amendment_codex_v2_2_4.md) preserves the
 interrupted attempt as excluded and registers one fresh replacement with unchanged
 inputs. Use the new immutable tag only after its actual configuration audit.
-[#875](https://github.com/CultureBotAI/MicroGrowAgents/issues/875) adds a distinct
+[#875](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/875) adds a distinct
 audit for a completed continuation from exactly retained encrypted reasoning.
-Review [#876](https://github.com/CultureBotAI/MicroGrowAgents/issues/876) makes
+Review [#876](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/876) makes
 missing usage joins explicit and labels coordinator scope. The
 [v2.2.5 amendment](provenance/prereg/amendment_codex_v2_2_5.md) pins the expanded
 original account and a separate historical projection. Its immutable tag and all
 original failures stay preserved.
-[#882](https://github.com/CultureBotAI/MicroGrowAgents/issues/882) records a later
+[#882](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/882) records a later
 L3 host audit-gate interruption. The
 [v2.2.6 amendment](provenance/prereg/amendment_codex_v2_2_6.md) proves unchanged
 receive recovery, keeps the incomplete parent excluded and permits one separately
 pinned replacement after native verification. Adversarial finding
-[#883](https://github.com/CultureBotAI/MicroGrowAgents/issues/883) requires one
+[#883](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/883) requires one
 native turn and rejects context events. Activate only the reviewed immutable tag;
 the earlier used infrastructure exception remains used.
-Review [#886](https://github.com/CultureBotAI/MicroGrowAgents/issues/886) stops
+Review [#886](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/886) stops
 restarts and final registration if any session directory lacks its ledger account.
-[#887](https://github.com/CultureBotAI/MicroGrowAgents/issues/887) separates a
+[#887](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/887) separates a
 proved pre-launch task rejection from completed specialists. The
 [v2.2.7 audit amendment](provenance/prereg/amendment_codex_v2_2_7.md) preserves the
 stopped account and narrowly re-certifies its named unchanged L3 attempt after
-native verification. Self-review [#888](https://github.com/CultureBotAI/MicroGrowAgents/issues/888)
+native verification. Self-review [#888](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/888)
 requires consistent transport status, unique receipts and child completion timing.
 No replacement is added, and both earlier infrastructure exceptions remain used.
-[#904](https://github.com/CultureBotAI/MicroGrowAgents/issues/904) composes proved
+[#904](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/904) composes proved
 receive recoveries ending in one completed native turn and preserves their CLI
 diagnostics. The [v2.2.8 amendment](provenance/prereg/amendment_codex_v2_2_8.md)
 pins the original account and the named historical decision projection.
-Self-review [#905](https://github.com/CultureBotAI/MicroGrowAgents/issues/905)
+Self-review [#905](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/905)
 requires accepted reconnect notices to precede the unique final CLI answer.
-[#907](https://github.com/CultureBotAI/MicroGrowAgents/issues/907) binds the
+[#907](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/907) binds the
 launcher default to that same audit registration.
 Activate only after the reviewed immutable tag and actual-configuration audit;
 no replacement or additional retry allowance is introduced.
-Review [#879](https://github.com/CultureBotAI/MicroGrowAgents/issues/879) requires
+Review [#879](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/879) requires
 a separate post-hoc fault interpretation audit alongside the frozen rubric;
 lexical classifications must not be treated as observed downstream behavior.
 The [execution notes](docs/AGENTIC_EXECUTION_NOTES.md#post-hoc-fault-interpretation-audit-879)
@@ -268,38 +268,38 @@ own its scope and command. It does not alter the active experimental registratio
 The [historical recovery audit](docs/HISTORICAL_ACTIVITY_RECOVERY.md) recovers
 January/February native prompts and traces plus May user instructions, and
 identifies remaining input, output-attribution, and conversation gaps for #727.
-[#847](https://github.com/CultureBotAI/MicroGrowAgents/issues/847) separates the
+[#847](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/847) separates the
 original round-1 model report from the retained templates and records native
 model/date evidence. Full historical analysis-input versions and the exact
 template-producing invocation remain in `gap:r1_interpretation_input_versions`;
 the original frozen comparison target is preserved.
-Self-review [#890](https://github.com/CultureBotAI/MicroGrowAgents/issues/890)
+Self-review [#890](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/890)
 scopes that gap's target description to the preserved earlier cohort and the
 active Codex definition; correcting the target does not close the input gap.
-Review [#891](https://github.com/CultureBotAI/MicroGrowAgents/issues/891) verifies
+Review [#891](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/891) verifies
 relocated references in the v10 validation report using the expected schema path
 and matching schema bytes, while retaining substantive replay failures.
-[#893](https://github.com/CultureBotAI/MicroGrowAgents/issues/893) records the
+[#893](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/893) records the
 corresponding semantic-golden update after verifying the exact two-field gap diff;
 the complete semantic assertion and the other manifest expectations are retained.
 The initial primary L1 and L2 canaries passed their native trace and artifact
-checks. [#829](https://github.com/CultureBotAI/MicroGrowAgents/issues/829) tracks
+checks. [#829](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/829) tracks
 secondary canaries rejected after Claude Code substituted a different model.
-[#831](https://github.com/CultureBotAI/MicroGrowAgents/issues/831) tracks a primary
+[#831](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/831) tracks a primary
 fault trial that ended on a refusal without a schema-valid response.
-The v1.2 audit amendment from [#833](https://github.com/CultureBotAI/MicroGrowAgents/issues/833)
+The v1.2 audit amendment from [#833](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/833)
 certifies completed L3 specialists using retained completion evidence, preserves
 all original attempts, and leaves those model failures excluded.
-[#838](https://github.com/CultureBotAI/MicroGrowAgents/issues/838) tracks L3
+[#838](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/838) tracks L3
 attempts that omitted the required audit specialist. These actual treatment
 omissions remain excluded under the unchanged three-role requirement.
-[#842](https://github.com/CultureBotAI/MicroGrowAgents/issues/842) tracks an L3
+[#842](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/842) tracks an L3
 fault attempt that launched a fourth specialist. This treatment change also
 remains excluded; completed children cannot be selected after execution to
 reconstruct the registered three-role treatment.
 The canceled-route issues #829, #831, #838 and #842 are closed as not planned;
 their original failures remain preserved and excluded from the Codex cohort.
-The v1.3 audit correction for [#845](https://github.com/CultureBotAI/MicroGrowAgents/issues/845)
+The v1.3 audit correction for [#845](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/845)
 recognizes delivered native completion attachments and pins the affected prior
 attempt for re-certification. It preserves original records and does not change
 the registered treatment or retry rules.
@@ -308,27 +308,27 @@ The [execution notes](docs/AGENTIC_EXECUTION_NOTES.md) link the authoritative
 account index, sealed scores and separate diagnostics. The historical and
 fault accounts retain their interpretation limits; complete execution alone
 does not close #728 or #731. Adversarial self-review
-[#908](https://github.com/CultureBotAI/MicroGrowAgents/issues/908) corrects
+[#908](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/908) corrects
 the tracing guides to match the scoped historical recovery record.
-Self-review [#909](https://github.com/CultureBotAI/MicroGrowAgents/issues/909)
+Self-review [#909](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/909)
 corrects the corresponding round-0 and round-2 generated notes while retaining
 historical classifications, input/context gaps and original frozen records.
-Review [#896](https://github.com/CultureBotAI/MicroGrowAgents/issues/896)
+Review [#896](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/896)
 also identifies accepted annotated unit strings that the frozen converter cannot
 map. A required admissibility metric can therefore remain `UNSCORABLE` even after
 all trial slots finish. The separate compatibility diagnostic preserves those
 missing measurements; the [proposed follow-up](provenance/prereg/proposed_unit_followup_896.md)
 distinguishes a new format-constrained ladder from retrospective interpretation.
 Neither the diagnostic nor complete execution alone resolves that comparison.
-Merged PR [#901](https://github.com/CultureBotAI/MicroGrowAgents/pull/901) closes
-[#899](https://github.com/CultureBotAI/MicroGrowAgents/issues/899) and
-[#902](https://github.com/CultureBotAI/MicroGrowAgents/issues/902). Final accounting
+Merged PR [#901](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/901) closes
+[#899](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/899) and
+[#902](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/902). Final accounting
 requires the separate historical fidelity supplement and exact joins to the
 native-audited activity registers, including original and effective failures.
-PR [#900](https://github.com/CultureBotAI/MicroGrowAgents/pull/900) merged
+PR [#900](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/900) merged
 the owner-approved separate concentration-format ladder. Review findings
-[#898](https://github.com/CultureBotAI/MicroGrowAgents/issues/898) and
-[#903](https://github.com/CultureBotAI/MicroGrowAgents/issues/903) are closed;
+[#898](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/898) and
+[#903](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/903) are closed;
 the preparation branch is deleted. The owner selected the separate computational follow-up on
 2026-09-14; no additional scope or OpenAI payload approval is pending. The
 [amendment](provenance/prereg/amendment_codex_units_896_v1.md) owns its exact
@@ -704,10 +704,10 @@ uptake controls, flag for ICP-MS).
 
 ### Round-3 (v16) planning artifacts
 
-> ⛔ **Superseded 2026-10-08 (owner, [#1282](https://github.com/CultureBotAI/MicroGrowAgents/issues/1282)): v16 is not part of the
+> ⛔ **Superseded 2026-10-08 (owner, [#1282](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1282)): v16 is not part of the
 > manuscript.** That covers the v16 round-3 design, the v16 historical-agreement result of
 > the agentic evaluation (`act:r2_v16_recommendation`) and panel C of Figure S3
-> ([#1288](https://github.com/CultureBotAI/MicroGrowAgents/issues/1288)). The statements below that call the v16 design reportable, or the
+> ([#1288](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1288)). The statements below that call the v16 design reportable, or the
 > reported MGA round-3 design, are kept as the 2026-08-06 record and no longer hold. The
 > rest of the 2026-08-06 scope decision stands: ART is not in the manuscript, and v16 is
 > not regenerated now.
@@ -823,7 +823,7 @@ previously said "in-repo" — #388/N3).
   training table (tracked in `provenance/art_590_prediction_errors/inputs/`, so in the public
   tree; the successor deposit candidate adds them as members). For the 740 nm run, nothing
   (owner decisions of 2026-11-24 and 2026-11-25,
-  [#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805)): the public tree
+  [#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805)): the public tree
   leaves out its two tracked files, the public copy of the Round-2 builder is stripped of
   the run and of its metrics record, and the error supplement no longer has its rows. This
   repository keeps the run's record and files. The SHA-256 of its metrics file stays in
@@ -831,7 +831,7 @@ previously said "in-repo" — #388/N3).
   The bundle's index, its interpretation memo, the 70 designs (35 exploit α=0.0, 35 explore
   α=0.9), the training-fit metrics file and the model are not in the release (#1670); the
   bundle's index lists each file's role.
-- **ART's reported held-out score is the 590 nm run's** (owner decision of 2026-11-24, [#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787)): a separate fit made in November 2026 without design `MPOB_001`. The score, its intervals and the condition-level comparison with the 590 nm benchmark are in [`provenance/art_590_prediction_errors/`](provenance/art_590_prediction_errors/README.md) and are not repeated here. The bundle described in this section is the 740 nm run that produced the round-3 designs; its scores are no longer the reported ones.
+- **ART's reported held-out score is the 590 nm run's** (owner decision of 2026-11-24, [#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787)): a separate fit made in November 2026 without design `MPOB_001`. The score, its intervals and the condition-level comparison with the 590 nm benchmark are in [`provenance/art_590_prediction_errors/`](provenance/art_590_prediction_errors/README.md) and are not repeated here. The bundle described in this section is the 740 nm run that produced the round-3 designs; its scores are no longer the reported ones.
 - **What ART recommended** is not repeated here (#1679). The round-2 manifest of record
   holds it in the claims `claim:r2_no_gain_over_record` and `claim:r2_art_narrowing`; the
   deposited round-2 copy drops both. The first is a
@@ -1275,7 +1275,7 @@ hand-maintained backlogs that did not reference each other, which is the same du
 that made the provenance-gap list drift from the manifests three times. If an item here is
 closed, mark it DONE or delete it; if an item in `NEXT_TASKS.md` gets an issue, move it here.
 
-*Re-prioritised 2026-08-01, refreshed 2026-08-02, **reconciled against the live GitHub queue 2026-10-25** (2 open PRs: [#75](https://github.com/CultureBotAI/MicroGrowAgents/pull/75), [#73](https://github.com/CultureBotAI/MicroGrowAgents/pull/73); [PR #998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998) and [PR #999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999) merged 2026-10-17; [PR #1494](https://github.com/CultureBotAI/MicroGrowAgents/pull/1494), [PR #1506](https://github.com/CultureBotAI/MicroGrowAgents/pull/1506), [PR #1509](https://github.com/CultureBotAI/MicroGrowAgents/pull/1509), and [PR #1488](https://github.com/CultureBotAI/MicroGrowAgents/pull/1488) merged through 2026-10-25). Since the 2026-08-02 pass, all of Tier B ([#109](https://github.com/CultureBotAI/MicroGrowAgents/issues/109)–[#112](https://github.com/CultureBotAI/MicroGrowAgents/issues/112)), Tier E ([#101](https://github.com/CultureBotAI/MicroGrowAgents/issues/101), [#92](https://github.com/CultureBotAI/MicroGrowAgents/issues/92)), Tier A PRs [#127](https://github.com/CultureBotAI/MicroGrowAgents/pull/127)/[#115](https://github.com/CultureBotAI/MicroGrowAgents/pull/115)/[#116](https://github.com/CultureBotAI/MicroGrowAgents/pull/116)/[#998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998)/[#999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999), Tier D items [#19](https://github.com/CultureBotAI/MicroGrowAgents/issues/19)/[#20](https://github.com/CultureBotAI/MicroGrowAgents/issues/20)/[#22](https://github.com/CultureBotAI/MicroGrowAgents/issues/22), Tier F items [#62](https://github.com/CultureBotAI/MicroGrowAgents/issues/62)/[#14](https://github.com/CultureBotAI/MicroGrowAgents/issues/14), Tier G item [#12](https://github.com/CultureBotAI/MicroGrowAgents/issues/12), and [#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440)/[#1370](https://github.com/CultureBotAI/MicroGrowAgents/issues/1370)/[#1207](https://github.com/CultureBotAI/MicroGrowAgents/issues/1207)/[#1302](https://github.com/CultureBotAI/MicroGrowAgents/issues/1302)/[#1453](https://github.com/CultureBotAI/MicroGrowAgents/issues/1453)/[#1493](https://github.com/CultureBotAI/MicroGrowAgents/issues/1493)–[#1506](https://github.com/CultureBotAI/MicroGrowAgents/issues/1506)/[#1510](https://github.com/CultureBotAI/MicroGrowAgents/issues/1510)–[#1513](https://github.com/CultureBotAI/MicroGrowAgents/issues/1513) have closed on GitHub.*
+*Re-prioritised 2026-08-01, refreshed 2026-08-02, **reconciled against the live GitHub queue 2026-10-25** (2 open PRs: [#75](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/75), [#73](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/73); [PR #998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998) and [PR #999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999) merged 2026-10-17; [PR #1494](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1494), [PR #1506](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1506), [PR #1509](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1509), and [PR #1488](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1488) merged through 2026-10-25). Since the 2026-08-02 pass, all of Tier B ([#109](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/109)–[#112](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/112)), Tier E ([#101](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/101), [#92](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/92)), Tier A PRs [#127](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/127)/[#115](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/115)/[#116](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/116)/[#998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998)/[#999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999), Tier D items [#19](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/19)/[#20](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/20)/[#22](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/22), Tier F items [#62](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/62)/[#14](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/14), Tier G item [#12](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/12), and [#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440)/[#1370](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1370)/[#1207](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1207)/[#1302](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1302)/[#1453](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1453)/[#1493](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1493)–[#1506](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1506)/[#1510](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1510)–[#1513](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1513) have closed on GitHub.*
 
 **The organising question is no longer "what is broken" but "what does submission need".**
 Everything below is ranked by that, and the ranking has one non-obvious consequence: the
@@ -1331,35 +1331,35 @@ time is days and nobody else can start them.
 
 *Added without re-prioritising the 2026-08-02 queue around it.*
 
-- **Decision record:** [#1282](https://github.com/CultureBotAI/MicroGrowAgents/issues/1282), v16 is not part of the manuscript. Its
+- **Decision record:** [#1282](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1282), v16 is not part of the manuscript. Its
   follow-ups are listed in the issue.
 - **Author checks for the external manuscript task register:**
-  [#1284](https://github.com/CultureBotAI/MicroGrowAgents/issues/1284), the historical concordance of the two interpretation activities;
-  ~~[#1286](https://github.com/CultureBotAI/MicroGrowAgents/issues/1286)~~ (**closed 2026-10-15**; `notes/V10_UPDATES_COMPLETE_2026-01-30.md` annotated with a dated correction explaining that lower MaxPro values are better and raw unnormalized values across 500 mM vs 150 mM bounds are not comparable).
+  [#1284](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1284), the historical concordance of the two interpretation activities;
+  ~~[#1286](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1286)~~ (**closed 2026-10-15**; `notes/V10_UPDATES_COMPLETE_2026-01-30.md` annotated with a dated correction explaining that lower MaxPro values are better and raw unnormalized values across 500 mM vs 150 mM bounds are not comparable).
 - **After submission (each issue gives its reason):**
-  [#1272](https://github.com/CultureBotAI/MicroGrowAgents/issues/1272), the records that call the generated v16 protocol deployed: two
+  [#1272](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1272), the records that call the generated v16 protocol deployed: two
   golden-pinned, plus a figure title and a report string (the template's well assignment is
   corrected in PR #1303);
-  [#1283](https://github.com/CultureBotAI/MicroGrowAgents/issues/1283), the interpretation skill's hard-coded findings;
-  [#1285](https://github.com/CultureBotAI/MicroGrowAgents/issues/1285), DesignRecommendationAgent's column filter and single-row optimum;
-  [#1287](https://github.com/CultureBotAI/MicroGrowAgents/issues/1287), the v10 generator's hard-coded constraint figure;
-  [#1289](https://github.com/CultureBotAI/MicroGrowAgents/issues/1289), the round-1 builder's OptBlock labels;
-  [#1288](https://github.com/CultureBotAI/MicroGrowAgents/issues/1288), the DBTL-summary figure script's labels and v16 panel
+  [#1283](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1283), the interpretation skill's hard-coded findings;
+  [#1285](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1285), DesignRecommendationAgent's column filter and single-row optimum;
+  [#1287](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1287), the v10 generator's hard-coded constraint figure;
+  [#1289](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1289), the round-1 builder's OptBlock labels;
+  [#1288](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1288), the DBTL-summary figure script's labels and v16 panel
   (moved here from the author checks on 2026-10-09: the figure is not in the SI; pending the
   main-text author check under "Added 2026-10-09");
-  [#1315](https://github.com/CultureBotAI/MicroGrowAgents/issues/1315), the round-2 provenance builder's note strings in round2.py
+  [#1315](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1315), the round-2 provenance builder's note strings in round2.py
   (deferred to avoid moving the golden hash pinned by test_provenance_builder_modules.py);
-  [#1355](https://github.com/CultureBotAI/MicroGrowAgents/issues/1355), round 1's bench adding citrate to the metal stock against the
+  [#1355](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1355), round 1's bench adding citrate to the metal stock against the
   reviewed design (resolved 2026-10-14 as a bench deviation; the deviation entry on
   `act:r1_wet_lab` waits because `round1.py` is frozen);
-  [#1439](https://github.com/CultureBotAI/MicroGrowAgents/issues/1439), whether ART's model pickle stays in the link-shared frozen archive
+  [#1439](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439), whether ART's model pickle stays in the link-shared frozen archive
   (sharing kept until then, owner, 2026-10-14).
 - **Done:** the v10 design-only evaluation, pre-specified in
   `provenance/exploratory/v10_design_evaluation_v1.yaml` (pre-freeze review
-  [#1291](https://github.com/CultureBotAI/MicroGrowAgents/issues/1291)). Its report is
+  [#1291](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1291)). Its report is
   `docs/exploratory/V10_DESIGN_EVALUATION_20261009.md` (PR #1299). It also checks the constraints
   that #1287 reports as unchecked. Its follow-up,
-  [#1305](https://github.com/CultureBotAI/MicroGrowAgents/issues/1305) (summarize now records its
+  [#1305](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1305) (summarize now records its
   checks' observed values and HEAD), is fixed for later runs. No outcome phase follows (see
   "Added 2026-10-09" below).
 
@@ -1370,27 +1370,27 @@ time is days and nobody else can start them.
 - **Owner decision, 2026-10-09: ART is in the paper.** It supersedes the 2026-08-06 decision
   (#258/#259). This repository's hand-maintained records that said otherwise are corrected or
   marked; golden-pinned and generated ones wait for after submission
-  ([#1316](https://github.com/CultureBotAI/MicroGrowAgents/issues/1316)). What this repository records about what the paper reports is in
+  ([#1316](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1316)). What this repository records about what the paper reports is in
   §DBTL Campaign Status.
 - **Done:** the ART-guided round's registration and provenance work under
-  [#1314](https://github.com/CultureBotAI/MicroGrowAgents/issues/1314), recorded in its
-  [completion receipt](https://github.com/CultureBotAI/MicroGrowAgents/issues/1314#issuecomment-6137891462)
-  and merged in [PR #1381](https://github.com/CultureBotAI/MicroGrowAgents/pull/1381).
+  [#1314](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1314), recorded in its
+  [completion receipt](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1314#issuecomment-6137891462)
+  and merged in [PR #1381](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1381).
   Public deposit remains deferred until submission under
-  [#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83#issuecomment-6137889233).
+  [#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83#issuecomment-6137889233).
 - **Owner decision settled 2026-10-14:**
-  [#1317](https://github.com/CultureBotAI/MicroGrowAgents/issues/1317), the contribution map's attribution of ART's ensemble (see "Designs generated vs designs run").
-- **Deposit terms decided 2026-10-14 and 2026-10-25 (owner, [#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)):** recorded in `docs/ZENODO_DEPOSIT.md` ("Terms decisions") and applied in the revised candidate `provenance/deposit/candidate_2026-10-15.json` (`docs/DEPOSIT_CANDIDATE_20261015.md`; both left out of the public release, #1709) and privacy-reviewed checksum manifest `provenance/deposit/round3_primary_data_checksums_only.json` ([#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440), **closed 2026-10-16**). On 2026-10-25 the owner confirmed that the four operator-delivered round-2 files (`round2_delivered_collection`, `plate_designs_v10_maxprooptblock_long__round2_results_asezuran/`) also require explicit operator terms and attribution before publication, matching the round-3 delivery policy ([#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)).
+  [#1317](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1317), the contribution map's attribution of ART's ensemble (see "Designs generated vs designs run").
+- **Deposit terms decided 2026-10-14 and 2026-10-25 (owner, [#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)):** recorded in `docs/ZENODO_DEPOSIT.md` ("Terms decisions") and applied in the revised candidate `provenance/deposit/candidate_2026-10-15.json` (`docs/DEPOSIT_CANDIDATE_20261015.md`; both left out of the public release, #1709) and privacy-reviewed checksum manifest `provenance/deposit/round3_primary_data_checksums_only.json` ([#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440), **closed 2026-10-16**). On 2026-10-25 the owner confirmed that the four operator-delivered round-2 files (`round2_delivered_collection`, `plate_designs_v10_maxprooptblock_long__round2_results_asezuran/`) also require explicit operator terms and attribution before publication, matching the round-3 delivery policy ([#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)).
 - **Author decision settled 2026-10-11:**
-  [#1315](https://github.com/CultureBotAI/MicroGrowAgents/issues/1315), how ART's 740 nm numbers are reported alongside the 590 nm growth axis
+  [#1315](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1315), how ART's 740 nm numbers are reported alongside the 590 nm growth axis
   (report on their own AUC_740 basis with disclosure; do not refit on 590 nm; no cross-wavelength ranking; 590 nm remains standalone round-2 growth axis. A note of 2026-10-12 relays that the operator would run ART with 590 nm and report back; that is outside the paper's analysis, not a change to this decision, #1422). **Reversed in part (owner; confirmed 2026-11-24, #1785):** the "do not refit on 590 nm" part no longer holds. Current state: open item 1 of [the instrument map](docs/INSTRUMENT_ASSAY_MAP.md).
 - **From the manuscript session (relayed by the owner, 2026-10-09):**
   - **The DBTL-summary figure is not in the SI.** So, pending the main-text author check
-    below, [#1288](https://github.com/CultureBotAI/MicroGrowAgents/issues/1288) becomes an after-submission code fix, and
-    ~~[#964](https://github.com/CultureBotAI/MicroGrowAgents/issues/964)~~ is **CLOSED 2026-10-15** (`feat/figure-s3-sobol-source` deleted on `origin` and verified absent locally).
+    below, [#1288](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1288) becomes an after-submission code fix, and
+    ~~[#964](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/964)~~ is **CLOSED 2026-10-15** (`feat/figure-s3-sobol-source` deleted on `origin` and verified absent locally).
   - **"Phase 3" is not needed.** That was the proposed outcome test of the round-1
     nutrient-limited and expand-ranges conclusions (`claim:r1_nutrient_limited`,
-    `claim:r1_expand_ranges`), which [#1283](https://github.com/CultureBotAI/MicroGrowAgents/issues/1283) raises. It will not be run.
+    `claim:r1_expand_ranges`), which [#1283](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1283) raises. It will not be run.
 - **Author checks for the external manuscript task register:**
   - whether any panel of the DBTL-summary figure appears in the main text;
   - where the #502 PQQ rate-vs-endpoint reconciliation now sits, since the caption that
@@ -1400,41 +1400,41 @@ time is days and nobody else can start them.
 
 ### Added 2026-10-16: Queue reconciliation, PR #998/#999 adversarial review & merge, future-release fixes, round-3 dates and fresh-clone reproduction
 
-- **Queue reconciliation (`#1440`):** ~~[#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440)~~ (**CLOSED 2026-10-16**; revised deposit candidate `provenance/deposit/candidate_2026-10-15.json` (left out of the public release, #1709), privacy-reviewed checksum manifest `provenance/deposit/round3_primary_data_checksums_only.json`, `docs/DEPOSIT_CANDIDATE_20261015.md`, `stage_deposit_candidate_1411.py` / `verify_full_stage_1411.py` updates, and 27 unit tests in `tests/test_deposit_staging_1411.py` verified on `main` in `6d8ac9e` / `beeb7a2`; operator round-3/round-2 redistribution terms remain tracked on [#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411) and [#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83)).
-- **Existing code changes ([PR #998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998), [PR #999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999)) — MERGED 2026-10-17:** Refreshed both branches against `main`, conducted adversarial review, addressed all 5 adversarial findings with regression tests, merged into `main`, and deleted the local branches:
-  - ~~[PR #998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998)~~ (**MERGED 2026-10-17**, `fix/literature-consumers-and-failure-propagation`): preserves flattened `LiteratureAgent` articles across `SearchLiteratureSkill`, `MediaFormulationAgent`, and `IngredientReportWorkflow` ([#977](https://github.com/CultureBotAI/MicroGrowAgents/issues/977)); filters HTTP-200 NCBI body-level `ERROR` payloads out of `CachedSession` on both `esearch.fcgi` and `esummary.fcgi` and removes unused `_fetch_abstracts` round-trips ([#978](https://github.com/CultureBotAI/MicroGrowAgents/issues/978), [#980](https://github.com/CultureBotAI/MicroGrowAgents/issues/980)); ensures `search_for_kd_values` falls back to Semantic Scholar when abstractless PubMed summaries yield zero `Kd` values; propagates child degraded operations and re-raises `DegradedOperationError` across `BaseSkill.run` and `MediaFormulationAgent` under `MGA_STRICT_FAILURES=1` ([#976](https://github.com/CultureBotAI/MicroGrowAgents/issues/976)); preserves partial chemistry sections when `MW` fails but `pKa` succeeds in `IngredientReportWorkflow`; and isolates evidence-validation HTTP transport ([#979](https://github.com/CultureBotAI/MicroGrowAgents/issues/979)). Verified manuscript-neutral (`0 DRIFTED` on `verify_frozen_baseline.py`).
-  - ~~[PR #999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999)~~ (**MERGED 2026-10-17**, `deps/981-cobra-032-and-inventory`): upgrades `cobra` to `>=0.32.1,<0.33` (`optlang 1.9.1`), removes `diskcache 5.6.3` from `uv.lock` (resolving the remaining moderate Dependabot advisory tracked under [#981](https://github.com/CultureBotAI/MicroGrowAgents/issues/981) / [#960](https://github.com/CultureBotAI/MicroGrowAgents/issues/960)), synchronizes `mga_third_party_dependencies.tsv` with `pyproject.toml` (including verified `gemsembler` MIT license and EMBL repository URL), guards `GEMsemblerAgent` and `scripts/build_am1_curated_v1.py` against `NaN` FBA objective values under `cobra 0.32.1`, and enforces these contracts in `tests/test_cobra_solver_regression.py`. Verified manuscript-neutral (`0 DRIFTED` on `verify_frozen_baseline.py`).
-- **Round-3 (`DBTL3`) execution dates (`#1433`):** `src/microgrowagents/provenance/builder/round3.py` updated from `executed_start="2026-07-12"` / `executed_end="2026-07-16"` to `executed_start="2026-07-10"` / `executed_end="2026-07-14"` (`tests/test_provenance_builder_modules.py::test_round3_builds_valid_manifest`), established from the raw Biolog Odin read window (`2026-07-10T22:21:33Z` to `2026-07-14T22:02:21Z`, 288 cycles over ~95.67 h across all 4 `*_RawReads.csv` files) and the Arsenazo workbook creation timestamp (`2026-07-14T21:04:45Z` in `07142026 DBTL3_Arsenazo_650nm.xlsx` `docProps/core.xml`). Because `build_round3()` is not yet wired into `build_all()`, this fix does not alter `SEMANTIC_GOLDEN` or any manuscript result. Integrating `build_round3()` into `build_all()` and reconciling `round2.py` claim/falsifier text remain deferred to post-submission under [#1433](https://github.com/CultureBotAI/MicroGrowAgents/issues/1433).
+- **Queue reconciliation (`#1440`):** ~~[#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440)~~ (**CLOSED 2026-10-16**; revised deposit candidate `provenance/deposit/candidate_2026-10-15.json` (left out of the public release, #1709), privacy-reviewed checksum manifest `provenance/deposit/round3_primary_data_checksums_only.json`, `docs/DEPOSIT_CANDIDATE_20261015.md`, `stage_deposit_candidate_1411.py` / `verify_full_stage_1411.py` updates, and 27 unit tests in `tests/test_deposit_staging_1411.py` verified on `main` in `6d8ac9e` / `beeb7a2`; operator round-3/round-2 redistribution terms remain tracked on [#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411) and [#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83)).
+- **Existing code changes ([PR #998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998), [PR #999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999)) — MERGED 2026-10-17:** Refreshed both branches against `main`, conducted adversarial review, addressed all 5 adversarial findings with regression tests, merged into `main`, and deleted the local branches:
+  - ~~[PR #998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998)~~ (**MERGED 2026-10-17**, `fix/literature-consumers-and-failure-propagation`): preserves flattened `LiteratureAgent` articles across `SearchLiteratureSkill`, `MediaFormulationAgent`, and `IngredientReportWorkflow` ([#977](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/977)); filters HTTP-200 NCBI body-level `ERROR` payloads out of `CachedSession` on both `esearch.fcgi` and `esummary.fcgi` and removes unused `_fetch_abstracts` round-trips ([#978](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/978), [#980](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/980)); ensures `search_for_kd_values` falls back to Semantic Scholar when abstractless PubMed summaries yield zero `Kd` values; propagates child degraded operations and re-raises `DegradedOperationError` across `BaseSkill.run` and `MediaFormulationAgent` under `MGA_STRICT_FAILURES=1` ([#976](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/976)); preserves partial chemistry sections when `MW` fails but `pKa` succeeds in `IngredientReportWorkflow`; and isolates evidence-validation HTTP transport ([#979](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/979)). Verified manuscript-neutral (`0 DRIFTED` on `verify_frozen_baseline.py`).
+  - ~~[PR #999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999)~~ (**MERGED 2026-10-17**, `deps/981-cobra-032-and-inventory`): upgrades `cobra` to `>=0.32.1,<0.33` (`optlang 1.9.1`), removes `diskcache 5.6.3` from `uv.lock` (resolving the remaining moderate Dependabot advisory tracked under [#981](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/981) / [#960](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/960)), synchronizes `mga_third_party_dependencies.tsv` with `pyproject.toml` (including verified `gemsembler` MIT license and EMBL repository URL), guards `GEMsemblerAgent` and `scripts/build_am1_curated_v1.py` against `NaN` FBA objective values under `cobra 0.32.1`, and enforces these contracts in `tests/test_cobra_solver_regression.py`. Verified manuscript-neutral (`0 DRIFTED` on `verify_frozen_baseline.py`).
+- **Round-3 (`DBTL3`) execution dates (`#1433`):** `src/microgrowagents/provenance/builder/round3.py` updated from `executed_start="2026-07-12"` / `executed_end="2026-07-16"` to `executed_start="2026-07-10"` / `executed_end="2026-07-14"` (`tests/test_provenance_builder_modules.py::test_round3_builds_valid_manifest`), established from the raw Biolog Odin read window (`2026-07-10T22:21:33Z` to `2026-07-14T22:02:21Z`, 288 cycles over ~95.67 h across all 4 `*_RawReads.csv` files) and the Arsenazo workbook creation timestamp (`2026-07-14T21:04:45Z` in `07142026 DBTL3_Arsenazo_650nm.xlsx` `docProps/core.xml`). Because `build_round3()` is not yet wired into `build_all()`, this fix does not alter `SEMANTIC_GOLDEN` or any manuscript result. Integrating `build_round3()` into `build_all()` and reconciling `round2.py` claim/falsifier text remain deferred to post-submission under [#1433](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1433).
 - **Future-release defects safe under manuscript freeze (`#1370`, `#1207`):**
-  - ~~[#1370](https://github.com/CultureBotAI/MicroGrowAgents/issues/1370)~~ (**CLOSED 2026-10-16**): `_session_cost` in `scripts/prereg/run_claude_program.py` now classifies `type=="result"` events with `is_error: true` and `total_cost_usd == 0` when model turns/usage occurred as `None` (uncosted) rather than `$0.00`, with regression tests in `tests/test_claude_launcher.py` and `tests/test_claude_cohort_results.py`, while preserving the sealed `v1` execution account (`provenance/agentic_program_claude_v1_execution_account.json`) and preregistration manifests unchanged.
-  - ~~[#1207](https://github.com/CultureBotAI/MicroGrowAgents/issues/1207)~~ (**CLOSED 2026-10-16**): `scripts/build_am1_curated_v1.py` updated to assign the 8 corrected `META1_` locus tags from RefSeq `GCF_000022685.1` (`NC_012808.1`) / `iRP911_v1.1.xml` (`AM1_CCR`→`META1_0178`, `AM1_EMC_EPI`→`META1_2520`, `AM1_MCD`→`META1_4847`, `AM1_MCH`→`META1_3384`, `AM1_MCL`→`META1_1733`, `AM1_PQQ_BIOSYNTH`→`META1_1752 and META1_1750 and META1_1749 and META1_1748 and META1_1747 and META1_2956`, `AM1_MxaF_MDH`→`META1_4538`, `AM1_ND3tpp`→`META1_1745`), verified in `tests/test_build_am1_curated_v1.py` without regenerating any frozen model artifact.
-  - Related annotation/auxotrophy/transporter issues ([#1208](https://github.com/CultureBotAI/MicroGrowAgents/issues/1208)–[#1213](https://github.com/CultureBotAI/MicroGrowAgents/issues/1213)) remain deferred to post-submission because they alter live agent outputs or `microgrow.duckdb` content.
-- **Fresh-clone acquisition & reproduction (`#20`):** ~~[#20](https://github.com/CultureBotAI/MicroGrowAgents/issues/20)~~ (**CLOSED 2026-10-16**; re-verified end-to-end in an isolated `/tmp` clone at `fe1c03f` / `614b4e1`, which lock COBRApy 0.30.0, before [PR #998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998) and [PR #999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999) merged ([#1500](https://github.com/CultureBotAI/MicroGrowAgents/issues/1500)), across `scripts/setup_collaborator.py --extract-only`, `hash_input_data.py --verify`, `verify_frozen_baseline.py`, `verify_db_tables.py`, `hash_kg_artifacts.py verify`, `check_figure_commands.py`, and all 19 maintained and historical `REPRODUCIBILITY.md` producer commands into isolated `outputs/reproduction/` directories). The dependency changes merged afterwards (COBRApy 0.32.1/optlang 1.9.1 and rapidfuzz, with the #1453 code fix) were rerun against retained earlier-stack outputs on 2026-10-21 UTC ([record](provenance/reproduction/dependency_rerun_2026-10-21.json)): the archived-model FBA scenarios, the consensus-model FBA validation report, the curated-model FBA summary and the 590 nm held-out benchmark reproduce exactly, within the limits the record lists; the ChEBI matcher did not ([#1501](https://github.com/CultureBotAI/MicroGrowAgents/issues/1501)) until [PR #1506](https://github.com/CultureBotAI/MicroGrowAgents/pull/1506) restored fuzzywuzzy-equivalent matching with MIT thefuzz (876/876 accepted matches equal).
+  - ~~[#1370](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1370)~~ (**CLOSED 2026-10-16**): `_session_cost` in `scripts/prereg/run_claude_program.py` now classifies `type=="result"` events with `is_error: true` and `total_cost_usd == 0` when model turns/usage occurred as `None` (uncosted) rather than `$0.00`, with regression tests in `tests/test_claude_launcher.py` and `tests/test_claude_cohort_results.py`, while preserving the sealed `v1` execution account (`provenance/agentic_program_claude_v1_execution_account.json`) and preregistration manifests unchanged.
+  - ~~[#1207](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1207)~~ (**CLOSED 2026-10-16**): `scripts/build_am1_curated_v1.py` updated to assign the 8 corrected `META1_` locus tags from RefSeq `GCF_000022685.1` (`NC_012808.1`) / `iRP911_v1.1.xml` (`AM1_CCR`→`META1_0178`, `AM1_EMC_EPI`→`META1_2520`, `AM1_MCD`→`META1_4847`, `AM1_MCH`→`META1_3384`, `AM1_MCL`→`META1_1733`, `AM1_PQQ_BIOSYNTH`→`META1_1752 and META1_1750 and META1_1749 and META1_1748 and META1_1747 and META1_2956`, `AM1_MxaF_MDH`→`META1_4538`, `AM1_ND3tpp`→`META1_1745`), verified in `tests/test_build_am1_curated_v1.py` without regenerating any frozen model artifact.
+  - Related annotation/auxotrophy/transporter issues ([#1208](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1208)–[#1213](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1213)) remain deferred to post-submission because they alter live agent outputs or `microgrow.duckdb` content.
+- **Fresh-clone acquisition & reproduction (`#20`):** ~~[#20](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/20)~~ (**CLOSED 2026-10-16**; re-verified end-to-end in an isolated `/tmp` clone at `fe1c03f` / `614b4e1`, which lock COBRApy 0.30.0, before [PR #998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998) and [PR #999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999) merged ([#1500](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1500)), across `scripts/setup_collaborator.py --extract-only`, `hash_input_data.py --verify`, `verify_frozen_baseline.py`, `verify_db_tables.py`, `hash_kg_artifacts.py verify`, `check_figure_commands.py`, and all 19 maintained and historical `REPRODUCIBILITY.md` producer commands into isolated `outputs/reproduction/` directories). The dependency changes merged afterwards (COBRApy 0.32.1/optlang 1.9.1 and rapidfuzz, with the #1453 code fix) were rerun against retained earlier-stack outputs on 2026-10-21 UTC ([record](provenance/reproduction/dependency_rerun_2026-10-21.json)): the archived-model FBA scenarios, the consensus-model FBA validation report, the curated-model FBA summary and the 590 nm held-out benchmark reproduce exactly, within the limits the record lists; the ChEBI matcher did not ([#1501](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1501)) until [PR #1506](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1506) restored fuzzywuzzy-equivalent matching with MIT thefuzz (876/876 accepted matches equal).
 - **Added 2026-10-25 (`#107`, `#637`, `#680`, `#700`, `#704`, `#1302`, `#1411`, `#1488`, `#1494`, `#1499`, `#1506`, `#1509`–`#1513`):**
-  - ~~[PR #1509](https://github.com/CultureBotAI/MicroGrowAgents/pull/1509)~~ (**MERGED 2026-10-25**): closed [#1302](https://github.com/CultureBotAI/MicroGrowAgents/issues/1302), [#1510](https://github.com/CultureBotAI/MicroGrowAgents/issues/1510), and [#1511](https://github.com/CultureBotAI/MicroGrowAgents/issues/1511), recording the manuscript's round-naming conventions (`DBTL1`, `DBTL2`, `DBTL3` vs `Round 0`–`Round 3`) and cleaning up pre-2026-10-12 round-3 notes; follow-ups ~~[#1513](https://github.com/CultureBotAI/MicroGrowAgents/issues/1513)~~ and ~~[#1512](https://github.com/CultureBotAI/MicroGrowAgents/issues/1512)~~ merged and closed 2026-10-25 (`2673188e`, `8a90da56`).
-  - ~~[PR #1488](https://github.com/CultureBotAI/MicroGrowAgents/pull/1488)~~ (**MERGED 2026-10-25**, `8ff354da`): bound Ubuntu 24.04 base runtime members (`libstdc++.so.6.0.33`, `libgcc_s.so.1`) to retained image evidence for [#1457](https://github.com/CultureBotAI/MicroGrowAgents/issues/1457) and [#1462](https://github.com/CultureBotAI/MicroGrowAgents/issues/1462).
-  - ~~[#1499](https://github.com/CultureBotAI/MicroGrowAgents/issues/1499)~~ (**CLOSED 2026-10-25**, `5b2c37b3`): switched `scripts/plot_gp_calibration.py` from bare sibling import to package-qualified `scripts.summarize_retained_prediction_errors` through `ROOT` so pytest loads the module under a single name without leaving `scripts/` on `sys.path`.
-  - ~~[#704](https://github.com/CultureBotAI/MicroGrowAgents/issues/704)~~ (**CLOSED 2026-10-25**, `ed01d5b3`): put complete one-line summary comments immediately above `justfile` recipes so `just --list` displays the summary instead of the trailing line of a multi-line header.
-  - ~~[#700](https://github.com/CultureBotAI/MicroGrowAgents/issues/700)~~ (**CLOSED 2026-10-25**, `8b37c392`): guarded `MediaPhCalculator._convert_to_mM` and `MediaFormulationAgent._calculate_properties` against non-numeric concentration placeholders (`"N/A"`, `""`, `None`) and removed the broad `except Exception` in `_calculate_properties`.
-  - ~~[#680](https://github.com/CultureBotAI/MicroGrowAgents/issues/680)~~ (**CLOSED 2026-10-25**, `5b3bdc61`): switched read-only agents and KG helpers (`LanthanideGenesAgent`, `GenomeFunctionAgent`, `AlternateIngredientAgent`, `SQLAgent`, `KGReasoningAgent`, `GraphBuilder`, `QueryPatterns`) from `read_only=False` to `read_only=True` and documented the `INSERT` tables on the three write-capable agents (`GrowthCodonAgent`, `GapMindAgent`, `MediaMatchAgent`).
-  - ~~[#637](https://github.com/CultureBotAI/MicroGrowAgents/issues/637)~~ (**CLOSED 2026-10-25**): aligned all 6 unpinned LinkML schemas under `src/microgrowagents/schema/` to `license: LicenseRef-LBNL-NonCommercial-2.0` and updated `scripts/check_license_consistency.py` so schemas matching `pyproject.toml` pass directly (leaving only `mp_medium_schema.yaml` in `EXEMPT` while its SHA-256 is frozen in `input_data_manifest.json`).
-  - ~~[#107](https://github.com/CultureBotAI/MicroGrowAgents/issues/107)~~ (**CLOSED 2026-10-25**): pointed `CODE_OF_CONDUCT.md` to `mailto:mjoachimiak@lbl.gov` and removed the final entry from `docs/known_broken_links.txt`.
-  - [#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411): recorded the owner's 2026-10-25 decision in `docs/ZENODO_DEPOSIT.md` and `NEXT_TASKS.md` that the four operator-delivered round-2 files (`round2_delivered_collection`) also require explicit operator terms and attribution before publication.
+  - ~~[PR #1509](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1509)~~ (**MERGED 2026-10-25**): closed [#1302](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1302), [#1510](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1510), and [#1511](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1511), recording the manuscript's round-naming conventions (`DBTL1`, `DBTL2`, `DBTL3` vs `Round 0`–`Round 3`) and cleaning up pre-2026-10-12 round-3 notes; follow-ups ~~[#1513](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1513)~~ and ~~[#1512](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1512)~~ merged and closed 2026-10-25 (`2673188e`, `8a90da56`).
+  - ~~[PR #1488](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1488)~~ (**MERGED 2026-10-25**, `8ff354da`): bound Ubuntu 24.04 base runtime members (`libstdc++.so.6.0.33`, `libgcc_s.so.1`) to retained image evidence for [#1457](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457) and [#1462](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1462).
+  - ~~[#1499](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1499)~~ (**CLOSED 2026-10-25**, `5b2c37b3`): switched `scripts/plot_gp_calibration.py` from bare sibling import to package-qualified `scripts.summarize_retained_prediction_errors` through `ROOT` so pytest loads the module under a single name without leaving `scripts/` on `sys.path`.
+  - ~~[#704](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/704)~~ (**CLOSED 2026-10-25**, `ed01d5b3`): put complete one-line summary comments immediately above `justfile` recipes so `just --list` displays the summary instead of the trailing line of a multi-line header.
+  - ~~[#700](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/700)~~ (**CLOSED 2026-10-25**, `8b37c392`): guarded `MediaPhCalculator._convert_to_mM` and `MediaFormulationAgent._calculate_properties` against non-numeric concentration placeholders (`"N/A"`, `""`, `None`) and removed the broad `except Exception` in `_calculate_properties`.
+  - ~~[#680](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/680)~~ (**CLOSED 2026-10-25**, `5b3bdc61`): switched read-only agents and KG helpers (`LanthanideGenesAgent`, `GenomeFunctionAgent`, `AlternateIngredientAgent`, `SQLAgent`, `KGReasoningAgent`, `GraphBuilder`, `QueryPatterns`) from `read_only=False` to `read_only=True` and documented the `INSERT` tables on the three write-capable agents (`GrowthCodonAgent`, `GapMindAgent`, `MediaMatchAgent`).
+  - ~~[#637](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/637)~~ (**CLOSED 2026-10-25**): aligned all 6 unpinned LinkML schemas under `src/microgrowagents/schema/` to `license: LicenseRef-LBNL-NonCommercial-2.0` and updated `scripts/check_license_consistency.py` so schemas matching `pyproject.toml` pass directly (leaving only `mp_medium_schema.yaml` in `EXEMPT` while its SHA-256 is frozen in `input_data_manifest.json`).
+  - ~~[#107](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/107)~~ (**CLOSED 2026-10-25**): pointed `CODE_OF_CONDUCT.md` to `mailto:mjoachimiak@lbl.gov` and removed the final entry from `docs/known_broken_links.txt`.
+  - [#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411): recorded the owner's 2026-10-25 decision in `docs/ZENODO_DEPOSIT.md` and `NEXT_TASKS.md` that the four operator-delivered round-2 files (`round2_delivered_collection`) also require explicit operator terms and attribution before publication.
 
 ### Added 2026-11-24: the 590 nm ART analysis and what a public reader can check
 
 - **Owner request, 2026-11-24:**
-  [#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787), analyse the new
+  [#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787), analyse the new
   590 nm ART results and update the results. It follows the reversal of the "no 590 nm ART
   reanalysis" part of #1315
-  ([#1785](https://github.com/CultureBotAI/MicroGrowAgents/issues/1785)). The owner
+  ([#1785](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1785)). The owner
   decided the same day that the 590 nm run replaces the 740 nm run as ART's reported
   result. The decision, its conditions and the state are in #1787 and in open item 1 of
   [the instrument map](docs/INSTRUMENT_ASSAY_MAP.md); none is repeated here. The
   successor deposit candidate completes the replacement.
 - **Decided by the owner on 2026-11-25**
-  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805),
-  [#1778](https://github.com/CultureBotAI/MicroGrowAgents/issues/1778)): this repository
+  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805),
+  [#1778](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1778)): this repository
   keeps the 740 nm run and the release drops it; the dated records of the 2026-11-22
   candidate leave the public tree; the error supplement is regenerated without the 740 nm
   ART rows; the author-facing section of the metric-sensitivity report leaves the public
@@ -1443,55 +1443,55 @@ time is days and nobody else can start them.
   hold of the 590 nm run is an open gap, `gap:r2_art_590_run_not_held` (#1807). Still open
   with the owner: `outputs/round1_nd_surrogate_refit/` (#1778).
 - **Terms from the operator, 2026-11-30**
-  ([#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787)): CC BY 4.0 for
+  ([#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787)): CC BY 4.0 for
   the four delivered Round-2 files, the five Round-1 result tables, the two 590 nm ART
   tables and five of the run's files, now tracked under `provenance/art_590_run/`. In a
   second reply the same day (US Pacific): CC BY 4.0 for the two Round-1 workbooks. The
   owner decided to deposit them with the six plate tables extracted from them, whose
   licence is inferred from the workbooks'
-  ([#1846](https://github.com/CultureBotAI/MicroGrowAgents/issues/1846)). The local change to
+  ([#1846](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846)). The local change to
   ART, and the run's archive as it is, since it holds a copy of that change, stay out at
   their request; the saved ART model objects may also be left out. The owner decided to
   keep the 740 nm model shared until submission
-  ([#1439](https://github.com/CultureBotAI/MicroGrowAgents/issues/1439)) and to deposit the
+  ([#1439](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439)) and to deposit the
   590 nm run's three model objects under CC BY 4.0, without its checkpoints folder
-  ([#1852](https://github.com/CultureBotAI/MicroGrowAgents/issues/1852)). *(2026-12-22: the owner
+  ([#1852](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852)). *(2026-12-22: the owner
   took the second decision back; the deposit leaves those three objects out.)* Still open:
-  attribution text ([#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411)).
+  attribution text ([#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411)).
   The record is `provenance/deposit/operator_terms_2026-11-30.json`.
 - **For the next deposit candidate** (a successor of the 2026-11-22 candidate is expected,
-  [#1755](https://github.com/CultureBotAI/MicroGrowAgents/issues/1755)). Approved by the
+  [#1755](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1755)). Approved by the
   owner on 2026-11-24:
-  [#1776](https://github.com/CultureBotAI/MicroGrowAgents/issues/1776), the deposit copies
+  [#1776](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1776), the deposit copies
   mark files a public reader does not have as tracked in the repository;
-  [#1778](https://github.com/CultureBotAI/MicroGrowAgents/issues/1778) and
-  [#1779](https://github.com/CultureBotAI/MicroGrowAgents/issues/1779), result files and
+  [#1778](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1778) and
+  [#1779](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779), result files and
   curated inputs to add, each with owner points still open in its issue. Also for that
-  candidate: [#1777](https://github.com/CultureBotAI/MicroGrowAgents/issues/1777), the
+  candidate: [#1777](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1777), the
   verifier fails on the current copies outside the development checkout;
-  [#1794](https://github.com/CultureBotAI/MicroGrowAgents/issues/1794), the verifier hashes an
+  [#1794](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1794), the verifier hashes an
   unreleased file a reader has regenerated (decided by the owner on 2026-11-24); and
-  [#1754](https://github.com/CultureBotAI/MicroGrowAgents/issues/1754) and #1755, carried
+  [#1754](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1754) and #1755, carried
   over from the review of the current candidate.
 - **Release readability, found or reported on 2026-11-24:**
-  [#1780](https://github.com/CultureBotAI/MicroGrowAgents/issues/1780) (a generator reads a
+  [#1780](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1780) (a generator reads a
   file that is neither tracked nor deposited; the owner ruled on 2026-11-27 that the key
   `auc_740_art`, which two image members of the metric-sensitivity folder print, ships as
   it is),
-  [#1783](https://github.com/CultureBotAI/MicroGrowAgents/issues/1783) (two records still
+  [#1783](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1783) (two records still
   name a supplementary table by number),
-  [#1784](https://github.com/CultureBotAI/MicroGrowAgents/issues/1784) (a replay that needs
+  [#1784](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1784) (a replay that needs
   the development repository's history).
 
 ### A. Land what is already finished
 
 | # | Item | State |
 |---|---|---|
-| ~~**A1**~~ | [PR #117](https://github.com/CultureBotAI/MicroGrowAgents/pull/117) gate enforcement + speed | **MERGED 2026-08-02** as `0be2d6d`. Closed ten issues: #108, #113, #118–#121, #123–#126. |
-| ~~**A4**~~ | [#7](https://github.com/CultureBotAI/MicroGrowAgents/issues/7) broken GapMind submodule | **CLOSED 2026-08-01 as already fixed.** |
-| ~~**A2**~~ | [PR #127](https://github.com/CultureBotAI/MicroGrowAgents/pull/127) gap-document corrections | **MERGED 2026-08-02.** |
-| ~~**A3**~~ | [#115](https://github.com/CultureBotAI/MicroGrowAgents/pull/115), [#116](https://github.com/CultureBotAI/MicroGrowAgents/pull/116) dependabot action bumps | **MERGED / CLOSED.** |
-| ~~**A5**~~ | [#73](https://github.com/CultureBotAI/MicroGrowAgents/pull/73), [#75](https://github.com/CultureBotAI/MicroGrowAgents/pull/75) research docs; ~~[PR #998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998)~~ & ~~[PR #999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999)~~ | ~~[#998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998)~~ and ~~[#999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999)~~ **MERGED 2026-10-17** (with adversarial review fixes; local branches deleted). [#73](https://github.com/CultureBotAI/MicroGrowAgents/pull/73), [#75](https://github.com/CultureBotAI/MicroGrowAgents/pull/75) **KEPT OPEN BY OWNER DECISION (2026-08-04)** as informational research references cited by open post-release issues `#74, #76–#80`. |
+| ~~**A1**~~ | [PR #117](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/117) gate enforcement + speed | **MERGED 2026-08-02** as `0be2d6d`. Closed ten issues: #108, #113, #118–#121, #123–#126. |
+| ~~**A4**~~ | [#7](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/7) broken GapMind submodule | **CLOSED 2026-08-01 as already fixed.** |
+| ~~**A2**~~ | [PR #127](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/127) gap-document corrections | **MERGED 2026-08-02.** |
+| ~~**A3**~~ | [#115](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/115), [#116](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/116) dependabot action bumps | **MERGED / CLOSED.** |
+| ~~**A5**~~ | [#73](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/73), [#75](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/75) research docs; ~~[PR #998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998)~~ & ~~[PR #999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999)~~ | ~~[#998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998)~~ and ~~[#999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999)~~ **MERGED 2026-10-17** (with adversarial review fixes; local branches deleted). [#73](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/73), [#75](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/75) **KEPT OPEN BY OWNER DECISION (2026-08-04)** as informational research references cited by open post-release issues `#74, #76–#80`. |
 
 ### B. Gates that report clean without checking — completed
 
@@ -1499,48 +1499,48 @@ All four Tier B gate-integrity issues are **CLOSED**:
 
 | # | Item | State |
 |---|---|---|
-| ~~**B1**~~ | [#109](https://github.com/CultureBotAI/MicroGrowAgents/issues/109) Pinned-figure gate silently passes wherever `outputs/` is absent | **CLOSED 2026-08-03.** |
-| ~~**B2**~~ | [#111](https://github.com/CultureBotAI/MicroGrowAgents/issues/111) Provenance verifier passes when a checksummed artifact disappears | **CLOSED 2026-08-03.** |
-| ~~**B3**~~ | [#112](https://github.com/CultureBotAI/MicroGrowAgents/issues/112) Generated gap registers have no staleness gate | **CLOSED 2026-08-03.** |
-| ~~**B4**~~ | [#110](https://github.com/CultureBotAI/MicroGrowAgents/issues/110) pytest cannot catch a NEW broken link | **CLOSED 2026-08-03.** |
+| ~~**B1**~~ | [#109](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/109) Pinned-figure gate silently passes wherever `outputs/` is absent | **CLOSED 2026-08-03.** |
+| ~~**B2**~~ | [#111](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/111) Provenance verifier passes when a checksummed artifact disappears | **CLOSED 2026-08-03.** |
+| ~~**B3**~~ | [#112](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/112) Generated gap registers have no staleness gate | **CLOSED 2026-08-03.** |
+| ~~**B4**~~ | [#110](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/110) pytest cannot catch a NEW broken link | **CLOSED 2026-08-03.** |
 
 ### C. Submission blockers that need you — start now, days of lead time
 
 | # | Item | Why it cannot wait for the tiers above |
 |---|---|---|
-| **C1** | [#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83) Deposit artifacts under a citable DOI | Needs a Zenodo account/token and hours of upload (about 6.5 GB for the current candidate, of 2026-12-23). Closes two MAJOR provenance gaps and is **submission-blocking by deadline**. Staging and verification tooling ([#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411), [#1440](https://github.com/CultureBotAI/MicroGrowAgents/issues/1440)) are complete on `main`; public deposit is deferred until submission per owner decision (2026-10-12, #1314). |
-| **C2** | [#18](https://github.com/CultureBotAI/MicroGrowAgents/issues/18) Confirm the `MicroGrowAgents-data` Drive folder is shared | Open on GitHub. External collaborator verification of anonymous Google Drive access remains open under #18; local Drive snapshot and bundle parity verified 2026-10-07. |
-| **C3** | [#1520](https://github.com/CultureBotAI/MicroGrowAgents/issues/1520) Decide whether round-2 and round-3 arsenazo Nd values need a disclosure | The operator said the arsenazo results are "not so reliable" (2026-11-02). Round 2's standard curve is not linear; what was seen in round 3 is recorded in #1520. Only the decision is pre-submission; record changes wait for the post-submission release. |
+| **C1** | [#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83) Deposit artifacts under a citable DOI | Needs a Zenodo account/token and hours of upload (about 6.5 GB for the current candidate, of 2026-12-23). Closes two MAJOR provenance gaps and is **submission-blocking by deadline**. Staging and verification tooling ([#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411), [#1440](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440)) are complete on `main`; public deposit is deferred until submission per owner decision (2026-10-12, #1314). |
+| **C2** | [#18](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/18) Confirm the `MicroGrowAgents-data` Drive folder is shared | Open on GitHub. External collaborator verification of anonymous Google Drive access remains open under #18; local Drive snapshot and bundle parity verified 2026-10-07. |
+| **C3** | [#1520](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1520) Decide whether round-2 and round-3 arsenazo Nd values need a disclosure | The operator said the arsenazo results are "not so reliable" (2026-11-02). Round 2's standard curve is not linear; what was seen in round 3 is recorded in #1520. Only the decision is pre-submission; record changes wait for the post-submission release. |
 
 ### D. What a reviewer needs to reproduce this — after C is unblocked
 
 | # | Item | Effort | Note |
 |---|---|---|---|
-| **D1** | [#21](https://github.com/CultureBotAI/MicroGrowAgents/issues/21) Complete the Key Resources Table | ~2–3 h | Open on GitHub. The table is maintained in the external manuscript repository, `repo-research-writer/manuscript/MicroGrowAgents_v8`; [PR #612](https://github.com/CultureBotAI/MicroGrowAgents/pull/612) removed `docs/KEY_RESOURCES_TABLE.md` from this repository on 2026-08-26. The final submission-time DOI/accession check remains open and is done there. |
-| ~~**D2**~~ | [#19](https://github.com/CultureBotAI/MicroGrowAgents/issues/19) Document external tool prerequisites | — | **CLOSED 2026-08-03.** |
-| ~~**D3**~~ | [#20](https://github.com/CultureBotAI/MicroGrowAgents/issues/20) Verify end-to-end reproduction from a fresh clone | — | **CLOSED 2026-10-16.** Re-verified at `fe1c03f` / `614b4e1` (COBRApy 0.30.0), before [#998](https://github.com/CultureBotAI/MicroGrowAgents/pull/998) and [#999](https://github.com/CultureBotAI/MicroGrowAgents/pull/999) merged, in an isolated `/tmp` fresh clone across all 29 download items (`download.yaml` + `download_ber_cmm_am1.yaml`), all 5 verification gates (`setup_collaborator.py --extract-only`, `hash_input_data.py --verify`, `verify_frozen_baseline.py`, `verify_db_tables.py`, `hash_kg_artifacts.py verify`), and all 19 `REPRODUCIBILITY.md` producer commands into isolated `outputs/reproduction/` directories without modifying any frozen baseline. The later dependency changes were rerun on 2026-10-21 ([record](provenance/reproduction/dependency_rerun_2026-10-21.json), [#1500](https://github.com/CultureBotAI/MicroGrowAgents/issues/1500)). |
-| ~~**D4**~~ | [#22](https://github.com/CultureBotAI/MicroGrowAgents/issues/22) Dockerfile / devcontainer | — | **CLOSED 2026-08-04.** |
+| **D1** | [#21](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/21) Complete the Key Resources Table | ~2–3 h | Open on GitHub. The table is maintained in the external manuscript repository, `repo-research-writer/manuscript/MicroGrowAgents_v8`; [PR #612](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/612) removed `docs/KEY_RESOURCES_TABLE.md` from this repository on 2026-08-26. The final submission-time DOI/accession check remains open and is done there. |
+| ~~**D2**~~ | [#19](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/19) Document external tool prerequisites | — | **CLOSED 2026-08-03.** |
+| ~~**D3**~~ | [#20](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/20) Verify end-to-end reproduction from a fresh clone | — | **CLOSED 2026-10-16.** Re-verified at `fe1c03f` / `614b4e1` (COBRApy 0.30.0), before [#998](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/998) and [#999](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/999) merged, in an isolated `/tmp` fresh clone across all 29 download items (`download.yaml` + `download_ber_cmm_am1.yaml`), all 5 verification gates (`setup_collaborator.py --extract-only`, `hash_input_data.py --verify`, `verify_frozen_baseline.py`, `verify_db_tables.py`, `hash_kg_artifacts.py verify`), and all 19 `REPRODUCIBILITY.md` producer commands into isolated `outputs/reproduction/` directories without modifying any frozen baseline. The later dependency changes were rerun on 2026-10-21 ([record](provenance/reproduction/dependency_rerun_2026-10-21.json), [#1500](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1500)). |
+| ~~**D4**~~ | [#22](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/22) Dockerfile / devcontainer | — | **CLOSED 2026-08-04.** |
 
 ### E. Provenance completeness — completed
 
 | # | Item | State |
 |---|---|---|
-| ~~**E1**~~ | [#101](https://github.com/CultureBotAI/MicroGrowAgents/issues/101) Two adapter output dirs have no recorded activity | **CLOSED 2026-08-03.** |
-| ~~**E2**~~ | [#92](https://github.com/CultureBotAI/MicroGrowAgents/issues/92) Environment capture: collisions, no linking, silent failure | **CLOSED 2026-08-03.** |
+| ~~**E1**~~ | [#101](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/101) Two adapter output dirs have no recorded activity | **CLOSED 2026-08-03.** |
+| ~~**E2**~~ | [#92](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/92) Environment capture: collisions, no linking, silent failure | **CLOSED 2026-08-03.** |
 
 ### F. Hygiene — real, not urgent
 
-~~[#107](https://github.com/CultureBotAI/MicroGrowAgents/issues/107)~~ (**CLOSED 2026-10-25**) ·
-[#86](https://github.com/CultureBotAI/MicroGrowAgents/issues/86) PR #81 should-fix follow-ups (open) ·
-~~[#62](https://github.com/CultureBotAI/MicroGrowAgents/issues/62)~~ (**CLOSED**) ·
-~~[#14](https://github.com/CultureBotAI/MicroGrowAgents/issues/14)~~ (**CLOSED**)
+~~[#107](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/107)~~ (**CLOSED 2026-10-25**) ·
+[#86](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/86) PR #81 should-fix follow-ups (open) ·
+~~[#62](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/62)~~ (**CLOSED**) ·
+~~[#14](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/14)~~ (**CLOSED**)
 
 ### G. Post-release and phase-scale — not now, deliberately
 
-**This is also where anything that would recompute a reported result goes.** Re-enabling held-back functionality ([#57](https://github.com/CultureBotAI/MicroGrowAgents/issues/57)–[#61](https://github.com/CultureBotAI/MicroGrowAgents/issues/61)),
-the memory / task-manager phases ([#74](https://github.com/CultureBotAI/MicroGrowAgents/issues/74), [#76](https://github.com/CultureBotAI/MicroGrowAgents/issues/76)–[#80](https://github.com/CultureBotAI/MicroGrowAgents/issues/80)),
-the tooling wish-list ([#9](https://github.com/CultureBotAI/MicroGrowAgents/issues/9)–[#11](https://github.com/CultureBotAI/MicroGrowAgents/issues/11), [#13](https://github.com/CultureBotAI/MicroGrowAgents/issues/13); ~~[#12](https://github.com/CultureBotAI/MicroGrowAgents/issues/12)~~ is **CLOSED**),
-and the post-submission scientific/provenance follow-ups ([#1208](https://github.com/CultureBotAI/MicroGrowAgents/issues/1208)–[#1213](https://github.com/CultureBotAI/MicroGrowAgents/issues/1213), [#1272](https://github.com/CultureBotAI/MicroGrowAgents/issues/1272), [#1283](https://github.com/CultureBotAI/MicroGrowAgents/issues/1283), [#1285](https://github.com/CultureBotAI/MicroGrowAgents/issues/1285), [#1287](https://github.com/CultureBotAI/MicroGrowAgents/issues/1287)–[#1289](https://github.com/CultureBotAI/MicroGrowAgents/issues/1289), [#1315](https://github.com/CultureBotAI/MicroGrowAgents/issues/1315), [#1316](https://github.com/CultureBotAI/MicroGrowAgents/issues/1316), [#1355](https://github.com/CultureBotAI/MicroGrowAgents/issues/1355), [#1433](https://github.com/CultureBotAI/MicroGrowAgents/issues/1433), [#1439](https://github.com/CultureBotAI/MicroGrowAgents/issues/1439)).
+**This is also where anything that would recompute a reported result goes.** Re-enabling held-back functionality ([#57](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/57)–[#61](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/61)),
+the memory / task-manager phases ([#74](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/74), [#76](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/76)–[#80](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/80)),
+the tooling wish-list ([#9](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/9)–[#11](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/11), [#13](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/13); ~~[#12](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/12)~~ is **CLOSED**),
+and the post-submission scientific/provenance follow-ups ([#1208](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1208)–[#1213](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1213), [#1272](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1272), [#1283](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1283), [#1285](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1285), [#1287](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1287)–[#1289](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1289), [#1315](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1315), [#1316](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1316), [#1355](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1355), [#1433](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1433), [#1439](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439)).
 See `docs/MANUSCRIPT_RELEASE_FUNCTIONALITY_AUDIT.md` for what is held back and why.
 
 **Two items deliberately live in `NEXT_TASKS.md` instead, with no issue filed** — the
@@ -1555,7 +1555,7 @@ boundary exists to prevent.
 
 1. ~~**A1–A5, B1–B4, D2–D4, E1–E2, #964, #1286**~~ — **done and closed on GitHub (or kept open by owner decision in the case of informational PRs #73/#75).**
 2. ~~**#1440, #1370, #1207, #998, #999, #20, #107, #637, #680, #700, #704, #1302, #1453, #1488, #1493–#1506, #1509–#1513**~~ — **adversarially reviewed, implemented, verified, and merged/closed on GitHub (through 2026-10-25).**
-3. **External / submission-time actions remaining:** **C1** ([#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83) / [#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411), Zenodo upload and the operator's attribution wording; *2026-11-16: round-3 terms are no longer needed, because Round 3 is outside this release; 2026-11-30: the operator gave CC BY 4.0 for the round-2 files ([#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787)), so of the terms only the attribution wording remains*), **C2** ([#18](https://github.com/CultureBotAI/MicroGrowAgents/issues/18), external Drive sharing check), **C3** ([#1520](https://github.com/CultureBotAI/MicroGrowAgents/issues/1520), the arsenazo disclosure decision), and **D1** ([#21](https://github.com/CultureBotAI/MicroGrowAgents/issues/21), final submission-time DOI/accession pass on the Key Resources Table in `repo-research-writer/manuscript/MicroGrowAgents_v8`).
+3. **External / submission-time actions remaining:** **C1** ([#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83) / [#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411), Zenodo upload and the operator's attribution wording; *2026-11-16: round-3 terms are no longer needed, because Round 3 is outside this release; 2026-11-30: the operator gave CC BY 4.0 for the round-2 files ([#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787)), so of the terms only the attribution wording remains*), **C2** ([#18](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/18), external Drive sharing check), **C3** ([#1520](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1520), the arsenazo disclosure decision), and **D1** ([#21](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/21), final submission-time DOI/accession pass on the Key Resources Table in `repo-research-writer/manuscript/MicroGrowAgents_v8`).
 4. **After submission:** Tier F and Tier G items stay deferred so nothing alters a manuscript-reported result.
 
 **One caution on B, learned from #117.** That PR fixed the gate set and its two review
@@ -1573,13 +1573,13 @@ would clobber in-progress comments. See `repo-research-writer/manuscript/MicroGr
 
 ### Completed in this cycle
 
-**2026-07-30/31:** [#94](https://github.com/CultureBotAI/MicroGrowAgents/issues/94) provenance test collection ·
-[#93](https://github.com/CultureBotAI/MicroGrowAgents/issues/93) adapter file in the primary-data manifest (exposed a latent `verify_paths_checksums` re-glob bug) ·
-[#85](https://github.com/CultureBotAI/MicroGrowAgents/issues/85) permanently-red `check-mention` ·
-[#90](https://github.com/CultureBotAI/MicroGrowAgents/issues/90) multiplicity control — `od600_t2` named primary, and the confirmatory result is itself reportable: **33 of 69 differ from their own plate's control, only 4 upward**, and 2 of the 8 published Pareto winners are significantly WORSE, so the frontier must not be described as media that grow better.
-**2026-08-01:** [#103](https://github.com/CultureBotAI/MicroGrowAgents/issues/103)–[#106](https://github.com/CultureBotAI/MicroGrowAgents/issues/106) doc-move review findings ·
-[#7](https://github.com/CultureBotAI/MicroGrowAgents/issues/7) closed as already-fixed.
-**2026-08-02:** [#108](https://github.com/CultureBotAI/MicroGrowAgents/issues/108), [#113](https://github.com/CultureBotAI/MicroGrowAgents/issues/113), [#118](https://github.com/CultureBotAI/MicroGrowAgents/issues/118)–[#121](https://github.com/CultureBotAI/MicroGrowAgents/issues/121), [#123](https://github.com/CultureBotAI/MicroGrowAgents/issues/123)–[#126](https://github.com/CultureBotAI/MicroGrowAgents/issues/126) on the #117 merge.
+**2026-07-30/31:** [#94](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/94) provenance test collection ·
+[#93](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/93) adapter file in the primary-data manifest (exposed a latent `verify_paths_checksums` re-glob bug) ·
+[#85](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/85) permanently-red `check-mention` ·
+[#90](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/90) multiplicity control — `od600_t2` named primary, and the confirmatory result is itself reportable: **33 of 69 differ from their own plate's control, only 4 upward**, and 2 of the 8 published Pareto winners are significantly WORSE, so the frontier must not be described as media that grow better.
+**2026-08-01:** [#103](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/103)–[#106](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/106) doc-move review findings ·
+[#7](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/7) closed as already-fixed.
+**2026-08-02:** [#108](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/108), [#113](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/113), [#118](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/118)–[#121](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/121), [#123](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/123)–[#126](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/126) on the #117 merge.
 
 **The #117 cluster is worth one line of record.** `just test` had been failing at `mypy`
 before reaching `format`, `check-phrasings` or `check-links` — so the two gates added in

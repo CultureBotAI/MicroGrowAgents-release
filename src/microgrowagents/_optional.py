@@ -28,6 +28,6 @@ def import_optional(module: str, extra: str) -> ModuleType:
     except ModuleNotFoundError as error:
         raise OptionalDependencyError(
             f"The '{extra}' capability requires optional dependency '{module}'. "
-            f"Install it with: uv pip install \"microgrowagents[{extra}] @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git\" "
+            f"Install it with: uv pip install \"microgrowagents[{extra}] @ git+https://github.com/CultureBotAI/MicroGrowAgents.git\" "
             f"(repository checkout: uv sync --extra {extra})."
         ) from error

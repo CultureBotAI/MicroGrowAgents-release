@@ -2,7 +2,7 @@
 
 This folder holds the two delivered files behind ART's held-out score at 590 nm, and a
 summary of their prediction errors
-([#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787)). It sits beside
+([#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787)). It sits beside
 [the benchmark supplement](../prediction_error_supplement/README.md), which holds the 590 nm
 benchmark and surface predictions. This summary reads two of that supplement's inputs.
 
@@ -12,7 +12,7 @@ and [execution receipt](results/RUN_METADATA.json). They were regenerated on 202
 the factor check changed its reference (#1805): the two tables and the structured summary are
 byte-identical to the ones before, and the report and the receipt describe the new check.
 They were regenerated again on 2026-12-01 (UTC) for
-[#1836](https://github.com/CultureBotAI/MicroGrowAgents/issues/1836): the report now gives
+[#1836](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1836): the report now gives
 the answer about how ART chose its models, and `sources.json` records the terms; again only
 the report and the receipt changed.
 
@@ -35,7 +35,7 @@ kept with the downloaded archive, outside the repository (#1677).
 
 **Terms.** The source repository states no licence. Tracking these two files puts them in
 the public tree; that they ship is the owner's decision, made by merging them
-([#1787](https://github.com/CultureBotAI/MicroGrowAgents/issues/1787)). *(2026-11-30: the
+([#1787](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787)). *(2026-11-30: the
 person who ran the run gave CC BY 4.0 for both files, and released five more of the run's
 files, tracked in [`../art_590_run/`](../art_590_run/README.md); see
 [the terms record](../deposit/operator_terms_2026-11-30.json). `sources.json` records these
@@ -56,7 +56,7 @@ replicates diverge, so the table has 288 wells of 69 designs.
   prediction array; and that every replicate of a design carries one held-out prediction,
   which ties the grouping of wells into designs to the rows that were scored.
 - **The factor check and its reference**
-  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805)). The reference is
+  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805)). The reference is
   `surface_raw_conditions_590.tsv` of the benchmark supplement, used only if its bytes and
   size are the ones that supplement's `sources.json` records. It has one row per condition:
   70 conditions, of which this run has 69. The one absent here is `MPOB_001`, and the script

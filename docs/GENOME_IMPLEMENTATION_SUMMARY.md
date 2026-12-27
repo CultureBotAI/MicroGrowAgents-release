@@ -2,7 +2,7 @@
 
 This is a historical January 2026 implementation record. Its feature and row
 counts below describe the double-loaded 57-genome state diagnosed in
-[#445](https://github.com/CultureBotAI/MicroGrowAgents/issues/445), not unique
+[#445](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/445), not unique
 features or the current published database. See the
 [genome inventory](GENOME_FUNCTION.md#data-source) for the published snapshot's
 scope. Historical measurements are retained here; no frozen artifact is changed.

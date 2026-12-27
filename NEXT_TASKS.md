@@ -69,13 +69,13 @@ it yet.
       `provenance/deposit/fault_review_surveys_archive_2026-12-21.json`; both records are in the
       development repository and are left out of the public release since 2026-12-23.
       2026-12-22: the deposit candidate of that day carries the archive,
-      [#2316](https://github.com/CultureBotAI/MicroGrowAgents/issues/2316).
+      [#2316](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2316).
       2026-12-23: the owner decided that the model reviewers' six tables of marks and six replies
       go into the archive too. The candidate of that day carries the new archive,
       [`fault_review_surveys_archive_2026-12-23.json`](provenance/deposit/fault_review_surveys_archive_2026-12-23.json),
       in place of the earlier one; its decisions are in
       [`fault_review_surveys_decisions_2026-12-23.json`](provenance/deposit/fault_review_surveys_decisions_2026-12-23.json)
-      ([#2334](https://github.com/CultureBotAI/MicroGrowAgents/issues/2334)).)*
+      ([#2334](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2334)).)*
 - **Fault-handling results for the manuscript session. Hold lifted 2026-12-09.** The owner
   lifted the hold for the three copies scored that day; the fourth copy's counts followed on
   2026-12-18. The operator's answers of 2026-12-08 on execution details were never part of
@@ -85,7 +85,7 @@ it yet.
 
 **Open after the 2026-12-24 deposit candidate.** Listed here at the owner's request
 (2026-12-01), after the candidate `mga-deposit-2026-12-01` became the current one
-([#1861](https://github.com/CultureBotAI/MicroGrowAgents/pull/1861)). The current one is
+([#1861](https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1861)). The current one is
 `mga-deposit-2026-12-24`
 ([`docs/DEPOSIT_CANDIDATE_20261224.md`](docs/DEPOSIT_CANDIDATE_20261224.md)). Where an item
 links an issue, the issue is authoritative; where it links none, the record its line names
@@ -97,11 +97,11 @@ attribution text and the author list are in the next block (#1411).
   ([record](provenance/deposit/deposit_clearance_2026-12-20.json)). The candidates since the one of
   2026-12-21 give both tables their terms and carry the licence record, the label and the citation
   updates. Nothing is uploaded until the owner says so
-  ([#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83)).
+  ([#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83)).
 - **ART's licence and trained models**
-  ([#1439](https://github.com/CultureBotAI/MicroGrowAgents/issues/1439)): whether ART's
+  ([#1439](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439)): whether ART's
   academic licence allows sharing trained models. The deposit carries none since the candidate of
-  2026-12-22 ([#1852](https://github.com/CultureBotAI/MicroGrowAgents/issues/1852)); the question
+  2026-12-22 ([#1852](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852)); the question
   stays for the 740 nm run's model in the frozen archive that is shared by link.
 - **A data licence for KG-Microbe's releases** (KG review, decision 4). It was requested
   upstream as `Knowledge-Graph-Hub/kg-microbe#1900`. The deposit's KG members carry
@@ -119,7 +119,7 @@ attribution text and the author list are in the next block (#1411).
 
 **Owner inputs the deposit still needs.** Listed here at the owner's request (2026-10-14;
 updated 2026-10-25). The remaining items are tracked in
-[#1411](https://github.com/CultureBotAI/MicroGrowAgents/issues/1411). The authoritative
+[#1411](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411). The authoritative
 record is [`docs/ZENODO_DEPOSIT.md`](docs/ZENODO_DEPOSIT.md), Part B step 2 (its terms
 decisions and review refinements). When one is settled, record the answer there and in
 #1411, update `STATUS.md`'s #1411 bullet if it names the item, then delete its line here.
@@ -138,13 +138,13 @@ The owner routes the round-2 terms request to the operator; this repository cont
 one.
 
 The citable data deposit and applicable licensing remain under
-[#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83). The future public code
+[#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83). The future public code
 repository needs its destination and release reviewer selected under
-[#972](https://github.com/CultureBotAI/MicroGrowAgents/issues/972).
+[#972](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/972).
 
 **740, completed Drive sharing, and optional cleanup do not block submission.**
 *(2026-10-09: ART is in the paper on AUC_740. Decided 2026-10-11,
-[#1315](https://github.com/CultureBotAI/MicroGrowAgents/issues/1315): report ART's
+[#1315](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1315): report ART's
 numbers on their own AUC_740 basis with disclosure; do not ask for a 590 nm ART reanalysis;
 no cross-wavelength ranking; 590 nm remains standalone round-2 growth axis.)*
 *(Owner, confirmed 2026-11-24, #1785: the "do not ask for a 590 nm ART reanalysis" part is

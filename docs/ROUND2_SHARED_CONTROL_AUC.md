@@ -1,6 +1,6 @@
 # Round-2 shared MP_plus controls: primary-AUC sensitivity
 
-This new supplementary analysis addresses [issue 1253](https://github.com/CultureBotAI/MicroGrowAgents/issues/1253).
+This new supplementary analysis addresses [issue 1253](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1253).
 It is a retrospective activity, separate from the original campaign. It changes no frozen
 endpoint, result, input, output or source pin. The machine-readable source and result binding is
 [the analysis receipt](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/sensitivity/round2_shared_control_auc_2026-10-07.json).

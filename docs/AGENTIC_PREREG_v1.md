@@ -7,14 +7,14 @@ the active configuration, immutable tag and continuation rules. The
 [historical recovery audit](HISTORICAL_ACTIVITY_RECOVERY.md) records the recovered
 inputs and remaining fidelity limitations. No frozen registration is changed here.
 
-This is the technical execution record for [#727](https://github.com/CultureBotAI/MicroGrowAgents/issues/727),
-[#728](https://github.com/CultureBotAI/MicroGrowAgents/issues/728), and
-[#729](https://github.com/CultureBotAI/MicroGrowAgents/issues/729), coordinated by
-[#731](https://github.com/CultureBotAI/MicroGrowAgents/issues/731).
+This is the technical execution record for [#727](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/727),
+[#728](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/728), and
+[#729](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/729), coordinated by
+[#731](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/731).
 Preparing a protocol does not complete any of those evaluations.
 
 The original executable specification is
-[agentic_prereg_v1.yaml](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.3/provenance/prereg/agentic_prereg_v1.yaml).
+[agentic_prereg_v1.yaml](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.3/provenance/prereg/agentic_prereg_v1.yaml).
 The preserved cohort used the immutable tag `agentic-prereg-v1.3`.
 Its launcher compares the inventory, member hashes, and tagged Git blobs before
 each batch. Any later change to the experimental logic needs an explicit amendment;
@@ -23,55 +23,55 @@ developing this protocol; this freezes prospective comparisons, not a blinded
 analysis of previously unseen experimental data.
 
 The original `agentic-prereg-v1` tag remains immutable. Before any experimental
-model response, [#825](https://github.com/CultureBotAI/MicroGrowAgents/issues/825)
+model response, [#825](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/825)
 identified that aggregate run counts and an unchecked completion label were
 insufficient registration gates. Amendment `agentic-prereg-v1.1` requires exact
 coverage of the registered trials and pins each scored snapshot to its source
 register and report-file checksums. It changes completion validation; the tasks,
 models, sampling plan, evidence, and scientific decision rules remain the same.
 
-After partial execution, [#833](https://github.com/CultureBotAI/MicroGrowAgents/issues/833)
+After partial execution, [#833](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/833)
 identified an L3 completion-audit defect. Amendment `agentic-prereg-v1.2` checks
 actual completion and joined child results instead of rejecting the optional
-background scheduling flag. Its [amendment record](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.2/provenance/prereg/amendment_v1_2.md)
+background scheduling flag. Its [amendment record](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.2/provenance/prereg/amendment_v1_2.md)
 describes the timing, exact carry-forward inventory, and re-certification limits.
 Original records and both earlier tags remain unchanged. This audit correction
 does not alter models, prompts, sampling, budgets, retries, or scientific scoring.
 
-The later [#845](https://github.com/CultureBotAI/MicroGrowAgents/issues/845) correction
+The later [#845](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/845) correction
 also recognizes a completed specialist's rendered native notification attachment.
 Amendment `agentic-prereg-v1.3` pins every earlier attempt with its original commit
 and narrowly allowlists the affected receipt false negative. Its
-[amendment record](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.3/provenance/prereg/amendment_v1_3.md) specifies the delivery
+[amendment record](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.3/provenance/prereg/amendment_v1_3.md) specifies the delivery
 checks and unchanged treatment requirements. Actual omissions and extra specialists
 remain excluded; this correction does not rerun or rewrite any attempt.
 
 ## What is frozen
 
-- [E](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/evidence_v1/MANIFEST.json): exported MediaDive records,
+- [E](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/evidence_v1/MANIFEST.json): exported MediaDive records,
   curated knowledge, all AM1 Bakta CDS product strings and multiplicities,
   ingredient properties and roles, CMM tables, and precomputed MGA embedding
-  neighbors. The separate [source record](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/evidence_sources_v1.json)
+  neighbors. The separate [source record](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/evidence_sources_v1.json)
   pins the original inputs and identifies two excluded outcome-bearing lines.
   Supplied CMM exports include rows with placeholder `example.org` source URLs;
   their scientific claims remain unverified by this export process.
-- [D1 rules](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/d1_rules_v1.yaml): candidate universe, fixed
+- [D1 rules](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/d1_rules_v1.yaml): candidate universe, fixed
   ingredients, annotation patterns, citation-support fields, ranking, unit
   conversions, and the treatment of missing or constant ranges. D0 calls the
   existing Det-MD ranker on the exported MediaDive rows.
-- [Evaluator reference](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/reference_v1.json): historical factor
+- [Evaluator reference](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/reference_v1.json): historical factor
   identity and envelopes, Sobol active sets, delivered winner recipes, and the
   operational base used for unvaried coordinates. This file is never given to an arm.
-- [Response-surface sensitivity](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/response_surface_reference_v1.json):
+- [Response-surface sensitivity](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/response_surface_reference_v1.json):
   normalized drop-factor R² contributions from a full quadratic fit, with the
   control retained, and leave-one-out diagnostics. It is a sensitivity reading,
   not a Sobol estimate. Absolute 740 and baseline-subtracted 590 responses remain
   distinct. The primary Sobol reference does not change the assay's reporting preference.
-- [Historical task register](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/historical_activities_v1.json):
+- [Historical task register](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/historical_activities_v1.json):
   two recovered prompts and three proposed reconstructions, input hashes, and
   known input substitutions. The three reconstructed prompts require author
   acceptance before execution. Their results cannot recover the missing historical traces.
-- [Fault cases](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.1/provenance/prereg/faults_v1.json), prompts, response schemas,
+- [Fault cases](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.1/provenance/prereg/faults_v1.json), prompts, response schemas,
   role definitions, model IDs, run counts, budgets, scoring code, and decision rules.
 
 Historical comparison keys stay outside the model-facing response schemas.
@@ -108,7 +108,7 @@ Claude Code runs with explicit restricted tools, explicit settings and MCP
 configuration, fresh sessions, disabled automatic memory, and no configured
 fallback model. The registration permits no model substitution, but omitting
 `--fallback-model` does not prevent the CLI's distinct refusal-fallback path;
-[#829](https://github.com/CultureBotAI/MicroGrowAgents/issues/829) records observed
+[#829](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/829) records observed
 substitutions. Such runs are invalid even when their output passes the schema.
 The [CLI reference](https://code.claude.com/docs/en/cli-reference) and
 [memory controls](https://code.claude.com/docs/en/memory) document these controls.
@@ -188,7 +188,7 @@ Every scored snapshot includes a checksum inventory. Registration rejects a
 modified report, a changed source register, a different protocol commit, or
 incomplete trial coverage. New attempts require a new scored snapshot.
 
-The bench experiment in [#730](https://github.com/CultureBotAI/MicroGrowAgents/issues/730)
+The bench experiment in [#730](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/730)
 requires its own complete registered design and physical execution. The
 [precision and slot preparation](BENCH_POWER_PREPARATION.md) is one input to that
 design; software results do not execute the bench experiment. Current authorization

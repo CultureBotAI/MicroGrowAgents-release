@@ -6,7 +6,7 @@ unchanged for now, and how to close it. The gap record is
 [`provenance/gaps/metric_heterogeneity_across_layers.yaml`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/gaps/metric_heterogeneity_across_layers.yaml);
 while the gap is open, its rendered form is in [TECHNICAL_GAPS.md](TECHNICAL_GAPS.md). The
 closure is tracked in
-[#1595](https://github.com/CultureBotAI/MicroGrowAgents/issues/1595).
+[#1595](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1595).
 
 ## The decision
 

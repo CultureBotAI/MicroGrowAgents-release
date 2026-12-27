@@ -19,11 +19,11 @@ first, as [described after option 1b](#after-unpacking-an-archive-make-a-git-che
 ### Option 1a: Clone the repo (recommended for development)
 
 ```bash
-git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
-cd MicroGrowAgents-release
+git clone https://github.com/CultureBotAI/MicroGrowAgents.git
+cd MicroGrowAgents
 ```
 
-Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents`,
+Collaborators with access to the private development repository, `CultureBotAI/MicroGrowAgents-dev`,
 clone that one instead.
 
 > **Optional external tool — GapMind / PaperBLAST.** Not a Python package (Perl +
@@ -80,9 +80,9 @@ note above).
 **Recommended: full project tree (gives you `just` recipes + scripts):**
 
 ```bash
-curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents-release/archive/refs/tags/v1.3.0.tar.gz
+curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents/archive/refs/tags/v1.3.0.tar.gz
 tar -xzf microgrowagents-1.3.0.tar.gz
-cd MicroGrowAgents-release-1.3.0
+cd MicroGrowAgents-1.3.0
 ```
 
 Then make the tree a Git checkout, as [below](#after-unpacking-an-archive-make-a-git-checkout),
@@ -92,7 +92,7 @@ and continue with step 2. The contributor install enables the dependencies neede
 **Library / CLI only (no project tree, no `just` recipes):**
 
 ```bash
-uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents-release.git@v1.3.0"
+uv pip install "microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents.git@v1.3.0"
 MicroGrowAgents --help
 ```
 

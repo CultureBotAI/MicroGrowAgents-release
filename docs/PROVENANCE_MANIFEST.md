@@ -88,7 +88,7 @@ location, the new reference resolves inside the active checkout, and both schema
 files have identical SHA-256 hashes. The comparison records that hash. Missing or
 changed schema files remain unverified, and all other substantive report values
 must still match. This scoped relocation check preserves both report files
-([#891](https://github.com/CultureBotAI/MicroGrowAgents/issues/891)); it does not
+([#891](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/891)); it does not
 recover unavailable historical schema bytes.
 
 ---
@@ -526,28 +526,28 @@ also follows where the package is installed, not the checkout being replayed (#2
 the script is left unchanged because its bytes are part of the round-1 receipts' code binding.
 
 The portability and fail-closed corrections are tracked in
-[#1266](https://github.com/CultureBotAI/MicroGrowAgents/issues/1266),
-[#1385](https://github.com/CultureBotAI/MicroGrowAgents/issues/1385), and
-[#1386](https://github.com/CultureBotAI/MicroGrowAgents/issues/1386). A recognized `cd`
+[#1266](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1266),
+[#1385](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1385), and
+[#1386](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1386). A recognized `cd`
 changes the script's lookup directory; a same-named file at the repository root cannot
 stand in for a missing file in that directory.
 
 Legacy verification also requires its historical candidate set to cover every current
-resolved command script ([#1387](https://github.com/CultureBotAI/MicroGrowAgents/issues/1387)).
+resolved command script ([#1387](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1387)).
 Recipe lookup is restricted to simple direct-script bodies. Directory changes and shell
 control flow inside a recipe yield an unverifiable binding instead of guessing which
 same-named script ran. This is distinct from the supported explicit `cd` command chain.
 Native quiet and ignore-error recipe-line modifiers are removed before portable command
-classification ([#1388](https://github.com/CultureBotAI/MicroGrowAgents/issues/1388));
+classification ([#1388](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1388));
 legacy token discovery retains its original behavior.
 The explicit command parser recognizes `cd` only at the start of a command or immediately
 after `&&`. A `cd` token in an argument position is not interpreted as a directory change
-and leaves the binding unverifiable ([#1390](https://github.com/CultureBotAI/MicroGrowAgents/issues/1390)).
+and leaves the binding unverifiable ([#1390](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1390)).
 
 ## Declared key exclusions and bound source files
 
 Two optional `ReplaySpec` fields were added within schema version 1.9.0 on 2026-12-13
-([#2198](https://github.com/CultureBotAI/MicroGrowAgents/issues/2198)). A manifest that
+([#2198](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2198)). A manifest that
 carries them needs the schema at or after that change.
 
 `key_exclusions` names one expected YAML or JSON output, a list of dotted keys and the
@@ -602,7 +602,7 @@ or a changed list makes the receipt STALE, removing the declaration included, an
 outcome recorded without the digest is an unverifiable binding. The check also runs on
 a receipt that carries a digest without its list (#2224). A file changed during
 the replay and restored before the build is not detected
-([#2212](https://github.com/CultureBotAI/MicroGrowAgents/issues/2212)). This is separate from the script binding above, whose scheme and
+([#2212](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2212)). This is separate from the script binding above, whose scheme and
 digests are unchanged, so activities that declare no bound files behave as before. The
 five round-2 adapters bind the modality registry
 (`src/microgrowagents/schema/measurement_modalities.yaml`) they render their sidecars

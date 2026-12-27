@@ -1,7 +1,7 @@
 # Upstream binary/source audit
 
 Technical scope, source-incorporation evidence and remaining work for
-[#1457](https://github.com/CultureBotAI/MicroGrowAgents/issues/1457), assessed
+[#1457](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457), assessed
 2026-10-19. This is a reconciliation of the retained October 14 publication
 dependency candidate and October 15 source review, extended with passive source,
 compiler-record and native-symbol inspections. Exhaustive source closure and
@@ -73,7 +73,7 @@ object or archive suffixes. It preserves the previous inventory and reports
 unexpected members. The earlier native inventory omitted NumPy's
 `numpy/_core/lib/libnpymath.a` and `numpy/random/lib/libnpyrandom.a` on both
 platforms; this is tracked in
-[#1458](https://github.com/CultureBotAI/MicroGrowAgents/issues/1458). Both comparison
+[#1458](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1458). Both comparison
 runs correctly remain nonzero for that omission, even where every previously
 recorded hash matches.
 
@@ -238,7 +238,7 @@ bytes and their literal notices. The crosswalk keeps its original unresolved-lin
 states; this supplementary package correlation does not establish historical
 installed bytes or final code survival.
 
-The separate review under [#1468](https://github.com/CultureBotAI/MicroGrowAgents/issues/1468)
+The separate review under [#1468](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1468)
 checks duplicate-input handling, literal comment extraction and the offline
 binding to independently reviewed source extractions. Failed probes and their
 corrected outcomes remain in retained evidence.
@@ -251,7 +251,7 @@ intervening functional changes exist. This clarification does not change the
 terms of an actual GNU FriBiDi library if one is separately incorporated.
 
 All-member scans of the inspected Matplotlib and DuckDB wheels identify notice
-aggregation questions under [#1462](https://github.com/CultureBotAI/MicroGrowAgents/issues/1462)
+aggregation questions under [#1462](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1462)
 for the release reviewer. Those observations describe the
 contents of the inspected archives; external documentation may supply notices,
 and applicable obligations depend on the selected grants and delivery model.
@@ -289,13 +289,13 @@ binds retained Pillow, HiGHS, Pydantic Core and rpds-py wheel notices and supple
 source texts to their platform and component scopes. It keeps Cargo target, host
 build and proc-macro roles distinct, preserves unelected alternatives and records
 unavailable historical evidence. The HiGHS pdqsort grant correction is tracked in
-[#1471](https://github.com/CultureBotAI/MicroGrowAgents/issues/1471); binding checks
+[#1471](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1471); binding checks
 and their review findings are tracked in
-[#1472](https://github.com/CultureBotAI/MicroGrowAgents/issues/1472). Exact notice
+[#1472](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1472). Exact notice
 bytes and source correspondence do not establish historical source selection or
 approve the collection for a release.
 
-The follow-up review under [#1463](https://github.com/CultureBotAI/MicroGrowAgents/issues/1463)
+The follow-up review under [#1463](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1463)
 separately tests link-argument classification, source-descriptor identity/checksums
 and metadata filename containment. Original receipts and failed probes are retained.
 
@@ -355,7 +355,7 @@ records the pinned build-tool requirement and its image defaults. The current
 artifact inventory yielded no cache recovery. Mutable job/tag metadata and
 source-recipe defaults do not establish historical consumed inputs.
 
-The separate review under [#1465](https://github.com/CultureBotAI/MicroGrowAgents/issues/1465)
+The separate review under [#1465](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1465)
 checks those supplements' receipt, package-identity and redirect bindings. The
 complete original notices control the source descriptions where abbreviated
 registry labels are insufficient; final grant and delivery decisions remain open.
@@ -365,7 +365,7 @@ hash labelling, generated-source/object conflation, a wrong libsvm notice locato
 native-inventory validation gaps, a missing zlib-ng map entry, unbound derived
 string evidence and licence expressions that omitted source-notice distinctions.
 Findings and dispositions are tracked in
-[#1461](https://github.com/CultureBotAI/MicroGrowAgents/issues/1461). Corrected
+[#1461](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1461). Corrected
 receipts are new artifacts; failed canaries and earlier records remain retained.
 
 ## Work still required
@@ -423,7 +423,7 @@ production database, frozen output or source pin is touched.
 Separate adversarial review found fail-closed input/classification defects and a
 misleading aggregate count in the new helpers. They were reproduced with failing
 tests and fixed under
-[#1459](https://github.com/CultureBotAI/MicroGrowAgents/issues/1459). The original
+[#1459](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1459). The original
 nonzero inventory outcomes remain preserved. DuckDB, contourpy and publisher
 canaries preceded their respective batches; input hashes and output paths were
 checked before expanding each run. A retention canary produced only its JSON

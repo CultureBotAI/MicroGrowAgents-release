@@ -22,16 +22,16 @@ For the full collaborator setup (entire AM1/CMM dataset), see
 
 **Option A — clone (for development):**
 ```bash
-git clone https://github.com/CultureBotAI/MicroGrowAgents-release.git
-cd MicroGrowAgents-release
+git clone https://github.com/CultureBotAI/MicroGrowAgents.git
+cd MicroGrowAgents
 uv sync --all-extras --group dev
 ```
 
 **Option B — release artifact (code only, no data):**
 ```bash
 # source archive of the v1.3.0 release = full project tree, no data
-curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents-release/archive/refs/tags/v1.3.0.tar.gz
-tar -xzf microgrowagents-1.3.0.tar.gz && cd MicroGrowAgents-release-1.3.0
+curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents/archive/refs/tags/v1.3.0.tar.gz
+tar -xzf microgrowagents-1.3.0.tar.gz && cd MicroGrowAgents-1.3.0
 uv sync --all-extras --group dev
 ```
 (See [`GETTING_STARTED.md`](GETTING_STARTED.md) §1 for the wheel / version notes.)

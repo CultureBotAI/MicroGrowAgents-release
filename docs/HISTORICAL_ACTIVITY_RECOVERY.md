@@ -1,16 +1,16 @@
 # Historical activity recovery audit
 
-Audit date: 2026-09-13 UTC. Tracking: [#727](https://github.com/CultureBotAI/MicroGrowAgents/issues/727).
+Audit date: 2026-09-13 UTC. Tracking: [#727](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/727).
 
 Local archives recover more historical evidence than the v1 registration records.
 The statement that the three reconstructed activities' prompts and historical
 traces were unavailable is too broad. This audit records the correction; it does
 not alter the original registration, prompts, comparison targets, or trial statuses.
-The [evidence receipt](https://github.com/CultureBotAI/MicroGrowAgents/blob/66cfb9705a9d7a88ab58d2edd5e6c10307cf4eb8/provenance/historical_recovery/2026-09-13.json) identifies
+The [evidence receipt](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/66cfb9705a9d7a88ab58d2edd5e6c10307cf4eb8/provenance/historical_recovery/2026-09-13.json) identifies
 source files, individual record hashes, timestamps, native child joins, and output
 comparisons. Raw sessions and extracted content remain local.
 
-The [October technical attribution follow-up](https://github.com/CultureBotAI/MicroGrowAgents/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md)
+The [October technical attribution follow-up](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md)
 adds paired v13 tool outcomes, AM1 annotation/import execution and upstream
 embedding process observations. It uses the already cataloged February backup;
 it does not change this audit's original registration or comparison targets.
@@ -32,7 +32,7 @@ provider state. A recovered task instruction is not automatically a complete
 record of every instruction, file version, tool response, or prior turn seen by
 the original model.
 
-The [#847](https://github.com/CultureBotAI/MicroGrowAgents/issues/847) repair gives
+The [#847](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/847) repair gives
 the original model report and appendix separate entities under
 `data/provenance/historical_recovery/r1_interpretation_20260213/`. The tracked
 `provenance/historical_recovery/r1_interpretation_artifacts.json` catalog pins

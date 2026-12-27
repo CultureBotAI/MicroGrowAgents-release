@@ -68,7 +68,7 @@ this page owns only the README wording derived from it.
   (`provenance/deposit/candidate_2026-12-01.json`, `docs/DEPOSIT_CANDIDATE_20261201.md`), whose
   Round-1 files the current candidate, of 2026-12-24
   ([`DEPOSIT_CANDIDATE_20261224.md`](DEPOSIT_CANDIDATE_20261224.md)), keeps, answers #1584
-  for Round 1 ([#1846](https://github.com/CultureBotAI/MicroGrowAgents/issues/1846)): its
+  for Round 1 ([#1846](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846)): its
   payload holds the two Round-1 workbooks, as copies without a person's name, the six plate
   tables extracted from them and the marker file that tells the reader of the Nd tables what
   they measure. For that candidate the Round-1 line below no longer holds, and Part A can
@@ -85,11 +85,11 @@ this page owns only the README wording derived from it.
 
   Part A therefore says what each round was, and not that its data are in the deposit.
   Whether Round-1 data belong in this deposit is the owner's question
-  ([#1584](https://github.com/CultureBotAI/MicroGrowAgents/issues/1584)).
+  ([#1584](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1584)).
 - **The 48-well workbook is withheld.** The deposit carries the redacted view
   `data/redacted/frozen/05222026_top5_media_dbtl1.redacted.xlsx`; Part A therefore names the
   workbook without its extension. *(2026-11-26,
-  [#1820](https://github.com/CultureBotAI/MicroGrowAgents/issues/1820): an identical file is
+  [#1820](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1820): an identical file is
   public in the collaborator's repository. This project still does not distribute the
   original; the deposit does not call it private.)*
 

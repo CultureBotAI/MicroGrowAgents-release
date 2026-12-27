@@ -29,7 +29,7 @@ The same session changed the full/core lanthanide generators from
 `LOWER(feature_type) = 'cds'` and executed the generators successfully.
 Those recorded source versions match Git revisions identified in the receipt.
 This does not fix or retire the separate exact-uppercase predicates in
-`GenomeFunctionAgent` tracked by [#1043](https://github.com/CultureBotAI/MicroGrowAgents/issues/1043).
+`GenomeFunctionAgent` tracked by [#1043](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1043).
 The accepted snapshot inventory remains owned by
 [GENOME_FUNCTION.md](../../../docs/GENOME_FUNCTION.md#data-source).
 
@@ -56,7 +56,7 @@ retained bytes. Preserve that original and disclose the attribution mismatch;
 do not use the score as evidence for the citrate-to-EDTA pair. Other observed
 pairs are recorded by their query and neighbor IDs in the receipt.
 The additive erratum is tracked by
-[#1198](https://github.com/CultureBotAI/MicroGrowAgents/issues/1198).
+[#1198](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1198).
 
 The GapMind call returned a placeholder with zero pathways. The literature
 call returned zero results after a rate-limit response. Neither is a successful

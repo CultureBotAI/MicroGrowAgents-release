@@ -22,14 +22,14 @@ scientific software or results.
   no version. The "v2.0" that this page used to give is the template marker "102025 v2.0"
   that the signed PDF prints in its page footers; `LICENSE` carried that marker until
   2026-11-20 and no longer does
-  ([#1717](https://github.com/CultureBotAI/MicroGrowAgents/issues/1717)).
+  ([#1717](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1717)).
   [Package metadata](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/pyproject.toml) identifies the licence as
   `LicenseRef-LBNL-NonCommercial-2.0`, a local identifier it has carried since
-  [#635](https://github.com/CultureBotAI/MicroGrowAgents/issues/635); the schemas and the
+  [#635](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/635); the schemas and the
   licence-consistency gate took it in
-  [#637](https://github.com/CultureBotAI/MicroGrowAgents/issues/637). The owner kept the
+  [#637](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/637). The owner kept the
   identifier and dropped the label on 2026-11-29
-  ([#1782](https://github.com/CultureBotAI/MicroGrowAgents/issues/1782)). The curated-inputs
+  ([#1782](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1782)). The curated-inputs
   notice, whose bytes are pinned, still says "v2.0". The existing licence directs
   commercial-use enquiries to Berkeley Lab; this document does not supply a commercial
   contract.
@@ -96,11 +96,11 @@ inside the selected binaries, including static, generated, header-derived and
 compiler/runtime contributions. Published-wheel identity and a package-level
 licence list alone do not establish that incorporation inventory.
 
-- [#1457](https://github.com/CultureBotAI/MicroGrowAgents/issues/1457) owns the
+- [#1457](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457) owns the
   source-incorporation audit. Its acceptance condition requires reviewed
   source/build/licence mappings or explicit unresolved dispositions accepted by
   the licensing reviewer for every shipped native component.
-- [#1462](https://github.com/CultureBotAI/MicroGrowAgents/issues/1462) owns
+- [#1462](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1462) owns
   component-specific notices and release accompaniment.
 - The technical review handoff, `provenance/license_audit/20261019/REVIEW_HANDOFF.md`, indexes
   the retained evidence and unresolved historical inputs. It is not tracked:
@@ -127,16 +127,16 @@ KG, reference input or quoted source can be relicensed.
 
 One part of that direction is decided: on 2026-11-27 the owner set CC BY 4.0 for the
 seventeen tracked sheet TSVs
-([#1779](https://github.com/CultureBotAI/MicroGrowAgents/issues/1779)). The record is
+([#1779](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779)). The record is
 the `terms` entry of
 [`provenance/sheets_cmm/MANIFEST.json`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/sheets_cmm/MANIFEST.json);
 it covers those files only, and it keeps the qualifier above: names and identifiers that
 some rows take from third-party sources keep their source terms (the owner's second answer
-of that day, [#1822](https://github.com/CultureBotAI/MicroGrowAgents/issues/1822)).
+of that day, [#1822](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1822)).
 
 Publication/deposit and applicable data-licensing arrangements remain under
-[#83](https://github.com/CultureBotAI/MicroGrowAgents/issues/83); public code
+[#83](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83); public code
 release arrangements remain under
-[#972](https://github.com/CultureBotAI/MicroGrowAgents/issues/972). Apart from the
+[#972](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/972). Apart from the
 sheet-file decision above, this record neither resolves those decisions nor changes frozen
 inputs, outputs, pins or previously accepted scientific comparisons.

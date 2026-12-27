@@ -10,7 +10,7 @@ calculated baseline.
 - SHA256: `5b747f7b81dbd55b392a89a0fd9254838afe9c6dc46353090413c58b4fe18ad0`.
 - Existing replay evidence: the `held-out-benchmark-590-uncertainty` record in
   [the producer replay receipt](../producer_replays_2026-10-05.json).
-- Distribution follow-up: [issue #1152](https://github.com/CultureBotAI/MicroGrowAgents/issues/1152).
+- Distribution follow-up: [issue #1152](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1152).
 
 Pass this tracked file explicitly with `--archived`. Write replay outputs to a
 new directory; retain this reference unchanged when a replay disagrees. The
@@ -29,4 +29,4 @@ the original analysis-output path. This distributes an existing table without
 fitting a new sensitivity model, changing the response definition, or altering
 the global frozen/input manifests. The retained response choice is documented in
 [the named-response audit, section 6](../../../docs/SOBOL_NAMED_RESPONSE.md);
-the acquisition follow-up is [issue #1161](https://github.com/CultureBotAI/MicroGrowAgents/issues/1161).
+the acquisition follow-up is [issue #1161](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1161).

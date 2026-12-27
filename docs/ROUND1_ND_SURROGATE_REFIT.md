@@ -20,7 +20,7 @@ record their production and diagnostic history (#638, #643, #754, #770, #803).
 | Later six-factor surrogate refit | `outputs/round1_nd_surrogate_refit/sobol_producer.csv` is the all-zero diagnostic discussed below. The comparison is registered as `ent:r1_nd_surrogate_comparison`; it does not replace the frozen Nd table. |
 | Separate frozen growth table, `ent:r1_sobol` | SHA256 `864b4731…`; six designed factors, `OD600` response, nonzero indices. Its February growth-sensitivity dependency remains valid and must not be attributed to either Nd generation. |
 
-The [native activity follow-up](https://github.com/CultureBotAI/MicroGrowAgents/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md#earlier-growth-run-and-later-nd-activity)
+The [native activity follow-up](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/58482ff59ff73d481793275f37061da50a53cf88/provenance/historical_recovery/2026-10-06/README.md#earlier-growth-run-and-later-nd-activity)
 adds evidence for an earlier growth run and the February 23 Nd pipeline. It does
 not recover the original Nd CSV or replace any identity above.
 

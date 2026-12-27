@@ -15,7 +15,9 @@ this repository, no tag was pushed and no DOI was reserved.
 - **Destination:** a new public repository, recommended name
   `CultureBotAI/MicroGrowAgents-release`. The owner creates it and decides when it goes
   public. *(2026-12-24: created, private, on the owner's word; public since 2026-12-25. See
-  "State of the release" below.)*
+  "State of the release" below.)* *(2026-12-26, #2362: the two repositories swap names. This
+  repository is now `CultureBotAI/MicroGrowAgents-dev`, and the public one is to take the name
+  `CultureBotAI/MicroGrowAgents`.)*
 - **First tag:** `v1.3.0` (owner decision of 2026-11-20, #1603): public tags continue this
   repository's sequence (`v1.0.0` to `v1.2.0`) instead of restarting. The licence email of
   2026-10-30 names the disclosed software "MGA v1.0.0"; whether a later version needs a word
@@ -30,7 +32,7 @@ Recorded as rules under `clean_tree.publication_exclusions` in the registry, eac
 issue and reason. The files stay in this repository; only the public tree leaves them out.
 
 - **Internal material**
-  ([#1620](https://github.com/CultureBotAI/MicroGrowAgents/issues/1620)): left out are
+  ([#1620](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1620)): left out are
   `.claude/settings.json`, the AI-session records (`.claude/provenance/sessions/`, its
   index `SESSIONS_INDEX.md` and one session manifest that records a machine name),
   `notes/`, `outreach/` and a stray `.md.tmp` file among the prompts. One note ships:
@@ -42,26 +44,29 @@ issue and reason. The files stay in this repository; only the public tree leaves
   files it does not carry. Organism-programme
   content is separate work: pull request #1549 removed it from this repository (2026-11-20)
   instead of a rule here, and `check-manuscript-content` now rejects organism-workspace content.
-- **Round-3 material** ([#1574](https://github.com/CultureBotAI/MicroGrowAgents/issues/1574)):
+- **Round-3 material** ([#1574](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1574)):
   left out are the Round-3 catalog `round3_primary_data_manifest.json`, the Round-3 result
   records, and the scripts that compute or acquire them, with the tests that import them.
   The Round-3 design code, the Round-3 manifest builder (the package imports it), its gap
   and plan records, and the checksum-only history record stay. *(Superseded 2026-11-19 by
   #1670: the design code, the manifest builder and the checksum-only record are left out
   too; the gap and plan records stay. See the registry.)*
-- **CI workflows** ([#1607](https://github.com/CultureBotAI/MicroGrowAgents/issues/1607)):
+- **CI workflows** ([#1607](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1607)):
   `.github/` is left out. v1.3.0 ships without CI; a workflow written for the public
   repository can be added after release.
 - **Links into this repository and version tags**
-  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents/issues/1602),
-  [#1603](https://github.com/CultureBotAI/MicroGrowAgents/issues/1603)): links are kept, and
+  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1602),
+  [#1603](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1603)): links are kept, and
   the README says that `#NNN` references and repository links point to the private
   development repository and that public tags continue its sequence. *(2026-11-20, #1603: the
   first public tag is `v1.3.0`, after this repository's `v1.0.0` to `v1.2.0`, replacing the
   2026-11-17 choice to restart at `v1.0.0`.)* No `microgrowagents` package is on PyPI or
-  TestPyPI (checked 2026-11-17).
+  TestPyPI (checked 2026-11-17). *(2026-12-26, #2362: since the name swap, links to issues, pull
+  requests, tags and commits carry this repository's new name, `MicroGrowAgents-dev`. A file
+  link to `main` keeps the public name when its target is in the public tree. Files whose
+  bytes are fixed by a recorded hash keep the old form, and the README says how to read it.)*
 - **Home-directory paths, Drive locators and email addresses**
-  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents/issues/1602)): redacted in this
+  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1602)): redacted in this
   repository by pull request #1636 (merged 2026-11-18): home paths in unpinned files, the
   collaborator's Drive locators, and the literature-API contact address, which now comes
   from `MGA_CONTACT_EMAIL`. Pinned and hash-bound records, working Drive configuration and
@@ -86,7 +91,7 @@ issue and reason. The files stay in this repository; only the public tree leaves
     records keep their bytes in this repository, where the freeze pins them; in the public
     tree one is masked (below).
   - **User names in home paths are masked by the builder**
-    ([#1732](https://github.com/CultureBotAI/MicroGrowAgents/issues/1732), 2026-11-22;
+    ([#1732](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1732), 2026-11-22;
     `clean_tree.home_path_masking`): in `round2_primary_data_manifest.json`, one gap record and
     four 2026-10-06 historical-recovery records, which nothing in the public tree pins,
     `/Users/<name>` becomes `/Users/<user>` (and `-Users-<name>-` in Claude project paths,
@@ -98,8 +103,8 @@ issue and reason. The files stay in this repository; only the public tree leaves
 ## Owner decision of 2026-11-19
 
 ART and Round 3 move to the follow-up paper
-([#1670](https://github.com/CultureBotAI/MicroGrowAgents/issues/1670), extending #1574).
-*(2026-11-22, [#1745](https://github.com/CultureBotAI/MicroGrowAgents/issues/1745): ART's
+([#1670](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1670), extending #1574).
+*(2026-11-22, [#1745](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1745): ART's
 held-out score stays in this release as an external comparison. Its cross-validated metrics
 and Round-2 training table stay deposit entries, and the prediction-error supplement and the
 ART score statements stay in the tree. ART's recommendations and Round 3 stay out.)*
@@ -128,7 +133,7 @@ Recorded as `#1670` rules under `clean_tree.publication_exclusions` and as
 ## Owner decision of 2026-11-20
 
 No Round-3 file identity ships
-([#1709](https://github.com/CultureBotAI/MicroGrowAgents/issues/1709)). Recorded as `#1709`
+([#1709](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1709)). Recorded as `#1709`
 rules under `clean_tree.publication_exclusions`, with their test modules under
 `dependent_exclusions`.
 
@@ -148,7 +153,7 @@ rules under `clean_tree.publication_exclusions`, with their test modules under
 ## Owner decisions of 2026-11-23
 
 These settle four findings from the reviews of the #1670 change
-([#1677](https://github.com/CultureBotAI/MicroGrowAgents/issues/1677), [#1672](https://github.com/CultureBotAI/MicroGrowAgents/issues/1672), [#1679](https://github.com/CultureBotAI/MicroGrowAgents/issues/1679), [#1680](https://github.com/CultureBotAI/MicroGrowAgents/issues/1680)).
+([#1677](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1677), [#1672](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1672), [#1679](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1679), [#1680](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1680)).
 
 **SHA-256 values of the ART files that are not in the release** (the recommendations, the
 training-fit metrics, the artifact index and the model; the redacted index's value is
@@ -160,7 +165,7 @@ searched for too, and is in no file of the public tree):
     the run record of the prediction-error supplement, which is part of the held-out score
     material, and the round-2 shared-control sensitivity record. A public copy without the
     four entries would make both recorded digests stale.
-    *(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805): the
+    *(2026-11-25, [#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805): the
     prediction-error supplement was regenerated without its ART rows. Its script no longer
     reads `frozen_baseline.json` and its run record no longer holds this file's SHA-256.
     Since that day the file carries five: the fifth is the SHA-256 of the earlier ART run's
@@ -190,7 +195,7 @@ searched for too, and is in no file of the public tree):
 
 **Round-3 statements** (owner instruction of 2026-11-23 to address #1672, #1679 and #1680):
 
-- **`provenance/plans/round3.yaml` holds the plan only** (#1680, [#1761](https://github.com/CultureBotAI/MicroGrowAgents/issues/1761)). It keeps
+- **`provenance/plans/round3.yaml` holds the plan only** (#1680, [#1761](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1761)). It keeps
   the planned integration window, the first 144 reads, and gives no read time; nor do the
   round-3 modality records in `src/microgrowagents/schema/measurement_modalities.yaml`. The
   read times, their offset from round 2's and the outcome of the inclusion gate are in the
@@ -203,7 +208,7 @@ searched for too, and is in no file of the public tree):
 - **What ART recommended** (#1679). `STATUS.md` no longer repeats it: the top prediction,
   the count of recommendations predicted to gain, how the ranges narrow, and the
   near-duplicate designs.
-- **Round-3 arsenazo observations** ([#1760](https://github.com/CultureBotAI/MicroGrowAgents/issues/1760)).
+- **Round-3 arsenazo observations** ([#1760](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1760)).
   `docs/EXPERIMENTALIST_QS_RESOLVED.md` and the C3 row of `STATUS.md` point to #1520 instead
   of repeating them.
 - **ART's model-performance figures stay in `STATUS.md`** (owner, 2026-11-23): the held-out
@@ -223,14 +228,14 @@ searched for too, and is in no file of the public tree):
 - **The operator's remark on the arsenazo reads**, quoted verbatim in
   `docs/EXPERIMENTALIST_QS_RESOLVED.md` and the C3 row. It names both rounds.
 - **ART's feature importance for one factor**, once, in `docs/PQQ_STORY.md`.
-  *(2026-11-25, [#1813](https://github.com/CultureBotAI/MicroGrowAgents/issues/1813): no
+  *(2026-11-25, [#1813](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1813): no
   longer. It was a figure of ART's earlier run and stood in two documents, this one and
   `docs/MANUSCRIPT_ISSUES_TRIAGE_2026-08-29.md`. The owner decided it goes, now that the
   590 nm run replaces that run; both documents keep the sentence without the number.)*
 
 ## The Round-2 manifest builder ships as the release view (#1756)
 
-Found while addressing #1677 ([#1756](https://github.com/CultureBotAI/MicroGrowAgents/issues/1756)). Owner decision of 2026-11-23: the
+Found while addressing #1677 ([#1756](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1756)). Owner decision of 2026-11-23: the
 public copy is stripped by the tree builder, and the stale pins named below are
 accepted. The
 alternatives put to the owner were to split the private source, to record an exception, or
@@ -280,7 +285,7 @@ to wait for the successor candidate. The registry records the decision under
   record in a list, and a bare identifier in a list. In a YAML file there is one: a list
   item that holds the identifier and nothing else on its line (`- <id>`, quoted or not).
   The activity statement and the YAML item were added on 2026-11-25
-  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents/issues/1805)). The current rule
+  ([#1805](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805)). The current rule
   used neither when they were added. Since the same day it uses both: see the next section.
 - **A kept record that points at a removed one is refused.** A removed identifier may not
   remain as a value of its own. So if a kept entity names a removed activity as its
@@ -341,7 +346,7 @@ development repository keeps the earlier run's record and files. The release dro
   from the list. The activity's description says, in both builds, which table the run read
   and that the release carries no file of that run. The benchmark's result file is not in
   the release. *(Corrected on 2026-11-25,
-  [#1812](https://github.com/CultureBotAI/MicroGrowAgents/issues/1812): the script read that
+  [#1812](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1812): the script read that
   run's training-fit table and printed it in its report under a heading that calls it
   cross-validation; the development record listed the cross-validated record instead. The
   record now lists the table that was read, and the description states the wrong heading.
@@ -453,7 +458,7 @@ development repository keeps the earlier run's record and files. The release dro
 
 ## Other identities of the ART files (#1759)
 
-Found in the review of pull request #1757 ([#1759](https://github.com/CultureBotAI/MicroGrowAgents/issues/1759)). The owner asked for it to be
+Found in the review of pull request #1757 ([#1759](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1759)). The owner asked for it to be
 addressed, and ruled on 2026-11-23 that the redacted index's entry is removed. That ruling
 is the only owner decision here: the removal of the byte sizes and the confinement of the
 archive hashes are the handling chosen in #1757. The registry records all of it under
@@ -549,18 +554,18 @@ machine `IN_REPO`, tracked or not. A public reader has the public tree and the d
 
 ## Licence scheme
 
-Recorded in [#722](https://github.com/CultureBotAI/MicroGrowAgents/issues/722) and
+Recorded in [#722](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/722) and
 [the deposit guide](ZENODO_DEPOSIT.md):
 
 - **Code:** Berkeley Lab Non-Commercial Use Only License. `LICENSE` names no version; the
   curated-inputs notice still calls it "v2.0", and [the licensing page](LICENSING_MODEL.md)
   says where that label comes from
-  ([#1782](https://github.com/CultureBotAI/MicroGrowAgents/issues/1782)). A separate
+  ([#1782](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1782)). A separate
   commercial licence is available from Berkeley Lab.
 - **Project data:** CC BY 4.0 is planned, subject to source-specific terms. The clean tree
   declares no data licence beyond what its files already state. One such statement exists:
   the owner set CC BY 4.0, with source terms kept, for the seventeen sheet TSVs on
-  2026-11-27 ([#1779](https://github.com/CultureBotAI/MicroGrowAgents/issues/1779)); the
+  2026-11-27 ([#1779](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779)); the
   `terms` entry of
   [`provenance/sheets_cmm/MANIFEST.json`](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/sheets_cmm/MANIFEST.json)
   is the record.
@@ -596,7 +601,7 @@ SHA.
   - it leaves out the test modules that cannot run without those paths, each with its
     reason in the registry. `tests/test_round3_lineage.py` also checks the Round-3 manifest
     builder, which the public tree no longer carries (#1670); those checks are not in the public tree
-    ([#1619](https://github.com/CultureBotAI/MicroGrowAgents/issues/1619));
+    ([#1619](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1619));
   - it removes the left-out paths from the list files named in the registry. Each filter
     must remove at least one line, and no left-out path may remain in a filtered file;
   - it adds the gitignored files named in `kept_in_scope`, after checking their bytes
@@ -612,7 +617,7 @@ SHA.
   and mode, what was left out, filtered and added, and a `tree_sha256` over the sorted
   listing of mode, content hash (or symlink target) and path.
 - **It says which pinned files of the plan manifests the tree carries**
-  ([#2338](https://github.com/CultureBotAI/MicroGrowAgents/issues/2338), 2026-12-23;
+  ([#2338](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338), 2026-12-23;
   `clean_tree.plan_manifest_pins`). Each `provenance/prereg/protocol_manifest_*.json` pins
   files by SHA-256 as they were when its plan was frozen. The tree is built from a later
   commit, leaves some files out and rewrites a few, so not every pin matches a file of the
@@ -628,7 +633,7 @@ SHA.
   matches no kept file and a matched file that is not a plan manifest. It also refuses to
   write a manifest whose lists of rewritten files (the filtered, masked, withheld and
   stripped files, and a replaced licence) are not exactly the files whose bytes it changed
-  ([#2340](https://github.com/CultureBotAI/MicroGrowAgents/issues/2340)).
+  ([#2340](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2340)).
 
 ~~~bash
 uv run python scripts/adhoc/build_public_clean_tree_20261116.py build \
@@ -672,7 +677,7 @@ path that the tree leaves out.
 
 The rehearsal began at `5ec0e836`. There the tree failed its own type check, because a shipped
 script imported scripts that the tree leaves out
-([#2346](https://github.com/CultureBotAI/MicroGrowAgents/issues/2346)). It also practised the
+([#2346](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2346)). It also practised the
 later steps of the checklist below, on one machine:
 
 - **Steps 9 and 10:** the tree was committed, pushed to a local folder in place of GitHub, cloned
@@ -710,7 +715,7 @@ rebase merge gives the content a new commit identity, and later merges change th
 that commit is the one to cite.
 
 The gates are those of the fresh-clone check recorded on
-[#20](https://github.com/CultureBotAI/MicroGrowAgents/issues/20) for an unpopulated clone,
+[#20](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/20) for an unpopulated clone,
 plus the repository's own gates and the default test suite. They ran in a copy of the tree,
 committed to a throwaway local repository (with `core.autocrlf` off) and installed into its
 own environment, so the built tree stayed pristine.
@@ -741,7 +746,7 @@ they run.
 Each step is the owner's. Steps 1 to 6 are local; steps 7 to 13 act on GitHub or Zenodo.
 No agent runs any of steps 7 to 13 without the owner's yes to that step.
 
-**State of the release (2026-12-25)**
+**State of the release (2026-12-26)**
 
 - The owner chose `8a4a75dc` as the release commit. Its tree was built twice and passed every
   gate and the suite (tree_sha256 `382690e83f09028f8900c926837f31fc07f54e19462250b9245e4aaf456e9b08`).
@@ -750,7 +755,7 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
   equals the built tree.
 - Before step 11, the pushed tree was read as a visitor would read it. The setup texts told a
   reader to clone and install from the private development repository
-  ([#2353](https://github.com/CultureBotAI/MicroGrowAgents/issues/2353)). The release commit
+  ([#2353](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2353)). The release commit
   therefore moved to the merge of that fix, `26f4360b` (tree_sha256
   `fb1710c2018e7d84bce9e48a5c8ca871a98bc29ed42587453dfbbf85c9f59f75`). Steps 6, 9 and 10 were
   repeated for it, and its tree is the second commit, `f4b0b92903f246caad3a6b528cf2382e0534438b`,
@@ -760,10 +765,23 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
   still off.
 - The same check requested the outside links of the public pages. Three were dead, and the README
   presented the audit's rubric as an outside standard
-  ([#2359](https://github.com/CultureBotAI/MicroGrowAgents/issues/2359)). The release commit moves
-  once more, to the merge of that fix, and its tree goes on top as the third commit. A fourth dead link stays,
+  ([#2359](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2359)). The release commit moved
+  to the merge of that fix, `8306f352` (tree_sha256
+  `04f4f3aa0e9b948e30cf207953a756a89928a25fc1e944e1c3fa2fc09d58a0ef`), and its tree is the third
+  commit, `bd31c091257f97928508b86d9c916542d05088be`. A fourth dead link stays,
   in a notice that the deposit candidate pins
-  ([#2360](https://github.com/CultureBotAI/MicroGrowAgents/issues/2360)).
+  ([#2360](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2360)).
+- **The names swap** (owner decision of 2026-12-26,
+  [#2362](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2362)). The package metadata and
+  the manifest copies of the data deposit give `CultureBotAI/MicroGrowAgents` as the repository, and
+  their bytes are fixed; with the swap that address is the public one. This repository was renamed
+  `CultureBotAI/MicroGrowAgents-dev` on 2026-12-26 and stays private. The public repository's
+  rename to `CultureBotAI/MicroGrowAgents` is not done and needs the owner's yes. GitHub redirects
+  an old name only until it is used again, so from that rename on, a push or an issue sent to the
+  old address reaches the public repository. Before it, every clone and script that uses the old
+  address is updated, and the public repository is set to refuse new branches. The release commit
+  moves to the merge of #2362's changes, and its tree goes on top as the fourth commit right
+  after the rename.
 - Steps 12 to 14 are not done: Zenodo, the tag and release, the record of the DOIs.
 
 **Before building**
@@ -771,13 +789,14 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
 1. Merge the release pull requests into `main` (pull request #1549, which removed
    organism-programme content, merged on 2026-11-20). Confirm the public repository's name;
    then choose the release commit. `.zenodo.json` carries the repository's address,
-   `https://github.com/CultureBotAI/MicroGrowAgents-release`
-   ([#1724](https://github.com/CultureBotAI/MicroGrowAgents/issues/1724)), and Zenodo reads that
+   `https://github.com/CultureBotAI/MicroGrowAgents` (until the name swap of 2026-12-26, #2362:
+   `https://github.com/CultureBotAI/MicroGrowAgents-release`)
+   ([#1724](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1724)), and Zenodo reads that
    file from the release archive. Another name has to be written there, here and in step 7, and
    merged, before the release commit is chosen.
 2. Put the signed licence for LBL IPO 2027-011 at a local path. Decide how it becomes the
    tree's `LICENSE`
-   ([#1605](https://github.com/CultureBotAI/MicroGrowAgents/issues/1605)):
+   ([#1605](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1605)):
    - the content-policy gate rejects PDF and DOCX files in the tree, so the signed PDF and
      DOCX cannot be added as they are without changing that gate;
    - if the licence text equals the tracked `LICENSE`, the tracked file already is the
@@ -786,7 +805,7 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
 3. Settle what is still open under "Open before publication" below; the redaction of #1602
    changes what is in the tree, so it lands before building.
 4. Check the version source for archives
-   ([#1617](https://github.com/CultureBotAI/MicroGrowAgents/issues/1617), pull request
+   ([#1617](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1617), pull request
    #1624). The package version comes from Git tags, and Zenodo's and GitHub's source
    archives contain no `.git`. `.git_archival.json`, marked `export-subst`, lets an install
    from such an archive report the tag; in a local rehearsal it built `1.0.0` from a
@@ -809,9 +828,10 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
 **Publish**
 
 7. **Create the empty repository** `CultureBotAI/MicroGrowAgents-release`, private at
-   first, with no README, licence or other initial file.
+   first, with no README, licence or other initial file. *(2026-12-26, #2362: it is to be
+   renamed `CultureBotAI/MicroGrowAgents`; see "State of the release".)*
 8. **Turn GitHub Actions off for the new repository** before the first push
-   ([#1607](https://github.com/CultureBotAI/MicroGrowAgents/issues/1607)). Since
+   ([#1607](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1607)). Since
    2026-11-17 the tree carries no `.github/` directory, so no workflow ships; keeping
    Actions off is the guard against one being added by mistake. This repository's workflows
    were left out because they include:
@@ -824,7 +844,7 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
    Turn Actions on only after a workflow written for the new repository has been added and
    reviewed.
 9. **Commit in the built tree and check before pushing**
-   ([#1609](https://github.com/CultureBotAI/MicroGrowAgents/issues/1609)):
+   ([#1609](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1609)):
    - make sure the directory holds only the built tree: no `.DS_Store`, virtual
      environment or cache has appeared since the build (`verify --tree <tree>` reports
      unlisted files and empty directories);
@@ -837,7 +857,7 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
    - push `main`.
 
    **For a later tree,** once the repository has a commit
-   ([#2356](https://github.com/CultureBotAI/MicroGrowAgents/issues/2356)): do not run
+   ([#2356](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2356)): do not run
    `git init`, which makes an unrelated history that could only be force-pushed. Clone the
    repository into a new directory, run `git rm -rq .` there so that files the new tree no
    longer has go away, copy the new tree in (`cp -R <tree>/. <clone>/`), then add, commit,
@@ -856,9 +876,9 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
     picked up
     ([Zenodo: enable a repository](https://help.zenodo.org/docs/vcs/enable-repository/)).
     - The citation metadata is in the tree: `CITATION.cff` and `.zenodo.json`
-      ([#1604](https://github.com/CultureBotAI/MicroGrowAgents/issues/1604)). Before the
+      ([#1604](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1604)). Before the
       real release, check on the Zenodo sandbox that the record shows the non-commercial
-      licence (`other-nc`, [#1720](https://github.com/CultureBotAI/MicroGrowAgents/issues/1720))
+      licence (`other-nc`, [#1720](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1720))
       and both related identifiers: the preprint and the public repository.
 13. **Tag `v1.3.0`** on that commit and create the GitHub release from the tag. The commit
     must carry exactly one `v*` tag: `git describe` reports the newest one, so a second tag
@@ -868,7 +888,11 @@ No agent runs any of steps 7 to 13 without the owner's yes to that step.
     `.git_archival.json`, and exits 1: Git writes the commit and the tag into that file when it
     makes an archive. Any other difference is a real one. Last, run the commands of
     `docs/GETTING_STARTED.md` and `docs/NEW_PROJECT_SETUP.md` that name `v1.3.0`, signed out: the
-    archive download and the tagged install (#2355).
+    archive download and the tagged install (#2355). A later public tag has to be added to
+    `PUBLIC_TAGS` in `tests/test_repository_addresses_2362.py`,
+    `scripts/adhoc/scan_clean_tree_private_locators_20261117.py` and
+    `scripts/adhoc/check_outside_links_20261225.py` before a page links to it: the checks take a
+    link to any other release tag for one into the development repository (#2367).
 
 **After publication**
 
@@ -882,16 +906,16 @@ These were found while building and reviewing. Each is filed as an issue. The de
 should not be made public before the owner decisions listed in #1636 are taken.
 
 - **Home-directory paths, Drive locators and email addresses** in tracked files
-  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents/issues/1602)): redacted by pull
+  ([#1602](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1602)): redacted by pull
   request #1636; the rest was settled on 2026-11-20 (see the decisions above). The builder
   leaves out whole paths and rewrites text in only one way: it replaces withheld Drive IDs.
   Some kept files also still name left-out paths
-  ([#1621](https://github.com/CultureBotAI/MicroGrowAgents/issues/1621)).
+  ([#1621](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1621)).
 - ~~**The signed licence**~~ — settled 2026-11-20
-  ([#1605](https://github.com/CultureBotAI/MicroGrowAgents/issues/1605)): `LICENSE` carries the
+  ([#1605](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1605)): `LICENSE` carries the
   signed text.
 - **Provenance manifests without the history**
-  ([#1601](https://github.com/CultureBotAI/MicroGrowAgents/issues/1601)). The builder of the
+  ([#1601](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1601)). The builder of the
   round manifests reads earlier commits of this repository. In a tree without history the
   manifests rebuild with different text; the five tests that check them skip there (pull
   request #1623). *(2026-11-22: addressed.)* The deposit candidate of 2026-11-22 carries
@@ -916,11 +940,11 @@ should not be made public before the owner decisions listed in #1636 are taken.
   [`DEPOSIT_CANDIDATE_20261224.md`](DEPOSIT_CANDIDATE_20261224.md).)* Before the release,
   regenerate the copies at the release commit with `--check`.
 - **Version of an archive install**
-  ([#1617](https://github.com/CultureBotAI/MicroGrowAgents/issues/1617)): addressed by the
+  ([#1617](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1617)): addressed by the
   Git archival file of pull request #1624, checked locally; the real download is checked at
   step 13, with a static version as the fallback.
 - **Citation metadata**
-  ([#1604](https://github.com/CultureBotAI/MicroGrowAgents/issues/1604)): addressed.
+  ([#1604](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1604)): addressed.
   `CITATION.cff` and `.zenodo.json` carry the licensed title and the preprint's authors with
   their ORCID iDs. The preprint record gives no iD for one author; hers was confirmed by the
-  owner on 2026-11-22 ([#1726](https://github.com/CultureBotAI/MicroGrowAgents/issues/1726)).
+  owner on 2026-11-22 ([#1726](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1726)).

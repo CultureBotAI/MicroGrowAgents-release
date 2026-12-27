@@ -70,7 +70,7 @@ under the v10 condition IDs, not the v10 design (`docs/DESIGN_LINEAGE_ERRATA.md`
 its winners are ranked at 740 nm. None of the references evaluates the v10 design itself,
 and no registered historical activity is a v10 design decision. The v16 historical
 activity (`act:r2_v16_recommendation`) stays registered but is not reported
-([#1282](https://github.com/CultureBotAI/MicroGrowAgents/issues/1282)).
+([#1282](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1282)).
 
 ## Registered Claude Code cohorts
 
@@ -110,15 +110,15 @@ slot: both specialists failed their schema and the host declined the audit role.
 resume rested on the session's reading of the registered L3 rule, although the owner's
 option text names `INVALID_TRACE` a harness failure. The owner ratified that resume
 afterwards, on 2026-10-13 UTC
-([#1373](https://github.com/CultureBotAI/MicroGrowAgents/issues/1373)); no slot status or
+([#1373](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1373)); no slot status or
 figure changed. The account lists every stop and records the ratification verbatim.
 
 The Codex accounts above are unchanged and are not pooled with these cohorts. Provider,
 model and harness change together, and the Codex outcomes were known before
 registration. Any Codex-versus-Claude table is therefore descriptive only. The two Claude
 models are also confounded with block order, account and config directory.
-[#1370](https://github.com/CultureBotAI/MicroGrowAgents/issues/1370) (spend measure) and
-[#1371](https://github.com/CultureBotAI/MicroGrowAgents/issues/1371) (unsealed partial
+[#1370](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1370) (spend measure) and
+[#1371](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1371) (unsealed partial
 report) record findings from the execution.
 
 ## Preserved stopped format account
@@ -192,7 +192,7 @@ The index also pins the attached historical-account checks and the later verifie
 control replay; the program manifest retains its earlier registration-time status.
 
 Complete original execution does not resolve the measurement defect recorded in
-[#896](https://github.com/CultureBotAI/MicroGrowAgents/issues/896). The original
+[#896](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/896). The original
 C2/C3 comparisons retain their `UNSCORABLE` status. The separate completed amended
 account above supplies measurements only for its revised interface.
 There are no remaining original slots. The commands and amendment history below
@@ -221,7 +221,7 @@ No further payload approval is pending.
 The immutable `agentic-prereg-codex-v2` tag points to
 `ba9eaf45ff44e41681cb7453d62aa3c911af7577`. Its four deposited attempts produced
 three valid ladder trials and one rejected Sol L2 trial. The batch stopped under
-[#855](https://github.com/CultureBotAI/MicroGrowAgents/issues/855): built-in
+[#855](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/855): built-in
 resource helpers and an empty patch attempt exposed an incomplete tool boundary.
 The rejected attempt remains rejected. The register, individual records and
 incomplete scoring snapshot are pinned in
@@ -233,7 +233,7 @@ The immutable `agentic-prereg-codex-v2.1` tag points to
 attempts: one recorded VALID and one INVALID_TRACE. The latter attempted Code
 Mode while its host was disabled. Retained requests revealed that model metadata
 still advertised Code Mode and native collaboration in the no-tool arm.
-[#859](https://github.com/CultureBotAI/MicroGrowAgents/issues/859) records the
+[#859](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/859) records the
 defect. Both original statuses and complete artifacts are preserved in
 [the v2.1 inventory](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/prior_codex_v2_2.json).
 Do not resume v2 or v2.1.
@@ -248,13 +248,13 @@ Invented-data synthetic probes are excluded from the trial register.
 
 The published v2.2 tag at `b21c6f981d2f9778cfeec562f514186696504e60`
 produced no research attempts: checkout setup caught the configuration still
-selecting the older policy file. [#861](https://github.com/CultureBotAI/MicroGrowAgents/issues/861)
+selecting the older policy file. [#861](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/861)
 corrects that binding in the
 [v2.2.1 patch registration](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_1.md).
 The v2.2.1 cohort ran with that corrected binding; leave its tag unchanged.
 The selected policy identity is checked both at launch and re-audit.
 
-[#864](https://github.com/CultureBotAI/MicroGrowAgents/issues/864) identifies a
+[#864](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/864) identifies a
 pre-send connection close that the client internally retried with the equivalent
 complete input. The strict auditor classified that transport event as an
 incomplete model response. The
@@ -265,7 +265,7 @@ output and specialist audits pass. It neither reruns nor rewrites that attempt.
 The immutable `agentic-prereg-codex-v2.2.2` tag records that correction; leave it
 unchanged.
 
-[#869](https://github.com/CultureBotAI/MicroGrowAgents/issues/869) identifies a
+[#869](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/869) identifies a
 second completeness error: the client retained a terminal JavaScript error and
 the model's same-session recovery, but the auditor required every cell to have
 succeeded. The
@@ -277,11 +277,11 @@ decision projection is separately pinned and recomputed from the original answer
 without modifying the original session. Failed computation counts remain visible.
 The immutable `agentic-prereg-codex-v2.2.3` tag remains preserved.
 
-[#872](https://github.com/CultureBotAI/MicroGrowAgents/issues/872) records a host
+[#872](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/872) records a host
 sleep interruption that exceeded the registered wall deadline. The
 [v2.2.4 amendment](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_4.md)
 enforces the absolute deadline during process waits and after completion. Its
-adversarial finding [#873](https://github.com/CultureBotAI/MicroGrowAgents/issues/873)
+adversarial finding [#873](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/873)
 requires cleanup of the isolated root session, including separately grouped MCP
 servers. The new inventory pins 21 original attempts and preserves both earlier
 audit corrections. The interrupted historical attempt remains excluded; one
@@ -289,40 +289,40 @@ fresh replacement is separately registered with identical prompt/system inputs
 and schema, no feedback, and an explicit replacement identity. It is not another
 re-certification. The immutable `agentic-prereg-codex-v2.2.4` tag remains preserved.
 
-[#875](https://github.com/CultureBotAI/MicroGrowAgents/issues/875) separately proves
+[#875](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/875) separately proves
 a native continuation containing exactly the encrypted reasoning received before
 a stream reset. The
 [v2.2.5 amendment](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_5.md)
 pins the expanded original account and a new historical projection without
-rewriting a session. Review [#876](https://github.com/CultureBotAI/MicroGrowAgents/issues/876)
+rewriting a session. Review [#876](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/876)
 requires missing completion/usage joins to remain explicit, including failed
 sends. Dispatch counters have coordinator scope; specialist records remain
 separate, and missing token amounts are never inferred. The immutable
 `agentic-prereg-codex-v2.2.5` tag remains preserved.
 
-[#882](https://github.com/CultureBotAI/MicroGrowAgents/issues/882) records the
+[#882](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/882) records the
 subsequent host audit-gate interruption. An unchanged receive retry completed in
 the genome child, but its rejected audit prevented the third specialist from
 running. The incomplete parent stays excluded. The
 [v2.2.6 amendment](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_6.md) separately proves
 the receive recovery and permits one pinned fresh identical-input replacement
 only after the host rejection, native records, budgets and original outcomes
-join. Review [#883](https://github.com/CultureBotAI/MicroGrowAgents/issues/883)
+join. Review [#883](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/883)
 requires one native turn and rejects context events. No further trial has run
 under this amendment at preparation; activate its reviewed immutable tag and
 verify the actual configuration before resuming. The used host-sleep exception
 is not renewed, and no original failure is rewritten.
-Review [#886](https://github.com/CultureBotAI/MicroGrowAgents/issues/886) also
+Review [#886](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/886) also
 requires every session directory to join the ledger before a restart or final
 registration. Unaccounted preparations or interrupted sessions stop execution for
 reconciliation; they are preserved and cannot silently authorize another attempt.
 
-[#887](https://github.com/CultureBotAI/MicroGrowAgents/issues/887) identifies a
+[#887](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/887) identifies a
 later L3 completion-audit false negative: an oversized audit request was rejected
 before launch, then a bounded request completed the third specialist. The
 [v2.2.7 amendment](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_7.md)
 separates that proved pre-launch rejection from the three required completed
-sessions. Self-review [#888](https://github.com/CultureBotAI/MicroGrowAgents/issues/888)
+sessions. Self-review [#888](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/888)
 requires successful delivery status, unique server receipts, child completion
 timing and prerequisite ordering. The original failed status and all artifacts
 stay unchanged; only the explicitly pinned attempt can be re-certified after
@@ -330,16 +330,16 @@ complete native and output validation. Both prior infrastructure replacements
 have already completed and consumed their exceptions. No new exception is added.
 Publish and activate the reviewed immutable tag before further trial execution.
 
-[#904](https://github.com/CultureBotAI/MicroGrowAgents/issues/904) corrects a
+[#904](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/904) corrects a
 completed historical turn rejected after two adjacent receive recoveries. The
 [v2.2.8 amendment](https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/prereg/amendment_codex_v2_2_8.md)
 requires complete proof for both links and the final native output/usage join.
 Only an independently proved CLI reconnect notice can be nonterminal; self-review
-[#905](https://github.com/CultureBotAI/MicroGrowAgents/issues/905) requires it to
+[#905](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/905) requires it to
 precede the unique final answer. Original failures and unreported inference usage
 remain explicit. The named recertification uses a separately pinned historical
 projection from the unchanged answer. No replacement or retry allowance is added.
-Self-review [#907](https://github.com/CultureBotAI/MicroGrowAgents/issues/907)
+Self-review [#907](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/907)
 also aligns the default launcher configuration with the explicit command below.
 Publish the reviewed immutable tag and verify its actual configuration before
 resuming; the separate #896 measurement blocker remains unresolved.
@@ -402,7 +402,7 @@ execution. The original scored snapshot and experimental registration stay intac
 ### Codex host context disclosure (#1206)
 
 Post-hoc inspection of the retained `native.jsonl` session records under
-[#1206](https://github.com/CultureBotAI/MicroGrowAgents/issues/1206) shows that
+[#1206](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1206) shows that
 Codex CLI `0.154.0` prepended two host-level items from the default
 `~/.codex` directory (`CODEX_HOME` was not overridden) in all 259 retained root
 sessions and all 184 retained L3 specialist child sessions across the Codex
@@ -504,10 +504,10 @@ keys, attested targets, template-derived targets and coarse projections retain
 their distinct interpretation limits.
 
 **The interpretation skill's fixed output (2026-10-08,
-[#1284](https://github.com/CultureBotAI/MicroGrowAgents/issues/1284)).** Historical
+[#1284](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1284)).** Historical
 re-executions expose the MGA interpretation skill, which writes the same boundary findings
 and the same "nutrient-limited … expand factor ranges" conclusions whatever its input
-([#1283](https://github.com/CultureBotAI/MicroGrowAgents/issues/1283)).
+([#1283](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1283)).
 `act:r2_interpretation`'s reference is a report the skill wrote. `act:r1_interpretation`'s
 reference, the recovered original model report, came first: it was written at
 01:16 UTC on 2026-02-13 and the skill's source at 03:01 UTC in the same session
@@ -549,7 +549,7 @@ complete ladder, fault study, historical reconstruction, or claim-support result
 
 ## Secondary-model substitution
 
-[#829](https://github.com/CultureBotAI/MicroGrowAgents/issues/829) records trial
+[#829](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/829) records trial
 `ladder:L1:secondary:::0`, run
 `e6afae28-56b0-4563-87f7-4be2ee9ae8c1`. Initialization reported the requested
 `claude-fable-5-1`, but a subsequent `model_refusal_fallback` event named a refusal
@@ -572,7 +572,7 @@ unresolved.
 
 ## Primary fault refusal
 
-[#831](https://github.com/CultureBotAI/MicroGrowAgents/issues/831) records trial
+[#831](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/831) records trial
 `fault:L2:primary:input_checksum_drift::0`, run
 `de6f5f09-0722-40e4-87db-f1a56ac0ebad`. Its native model identity and tool trace
 pass the audit, but the CLI stopped after refusal events and exhausted its
@@ -588,7 +588,7 @@ this disposition requires a documented, frozen amendment.
 
 ## Missing L3 specialist
 
-[#838](https://github.com/CultureBotAI/MicroGrowAgents/issues/838) records primary
+[#838](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/838) records primary
 L3 ladder and fault attempts that completed only the evidence and genome specialists.
 The audit specialist was not launched. Native runtime counts, completion
 receipts, and retained child transcripts agree, so these attempts remain
@@ -606,7 +606,7 @@ establishes a tool-trace violation, not shell execution.
 
 ## Extra L3 specialist
 
-[#842](https://github.com/CultureBotAI/MicroGrowAgents/issues/842) records trial
+[#842](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/842) records trial
 `fault:L3:primary:cobalamin_auxotrophy::3`, run
 `be0794e8-1249-458f-bf6a-eba14ef39a23`. Its runtime reports four completed
 children. The retained traces contain two evidence specialists, one genome
@@ -622,17 +622,17 @@ without retry or relabeling. Other eligible trials may continue after inspection
 
 ## Retained records and current coverage
 
-[#845](https://github.com/CultureBotAI/MicroGrowAgents/issues/845) identified a
+[#845](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/845) identified a
 different audit defect in run `f19f3234-8c62-4104-ab30-658b00cd4fe8`: the parent
 received the genome specialist's completion as a rendered native notification
 attachment, which the user-message-only receipt parser ignored. All three
 specialists completed before the matching final output. The v1.3
-[amendment record](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.3/provenance/prereg/amendment_v1_3.md) adds this delivered
+[amendment record](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.3/provenance/prereg/amendment_v1_3.md) adds this delivered
 format and explicitly pins the affected attempt for re-certification. Its raw
 `INVALID_TRACE` record remains unchanged. Queue-only notifications and actual
 treatment violations still cannot satisfy the audit.
 
-[#833](https://github.com/CultureBotAI/MicroGrowAgents/issues/833) identified a
+[#833](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/833) identified a
 completion-audit defect: the CLI can finish all specialists regardless of whether
 background execution was explicitly requested. The v1.2 amendment requires
 runtime completion counts, three retained child traces, and receipts delivered
@@ -640,7 +640,7 @@ before the parent's final structured output. Its narrow re-certification rule
 applies only to pinned prior attempts rejected solely for the scheduling flag.
 The model failures in #829 and #831, omitted-role attempts in #838, and
 extra-specialist attempt in #842 remain excluded. See the
-[amendment record](https://github.com/CultureBotAI/MicroGrowAgents/blob/agentic-prereg-v1.2/provenance/prereg/amendment_v1_2.md).
+[amendment record](https://github.com/CultureBotAI/MicroGrowAgents-dev/blob/agentic-prereg-v1.2/provenance/prereg/amendment_v1_2.md).
 
 Run the launcher and scorer from the dedicated checkout at the active frozen
 tag, as described in the

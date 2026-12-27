@@ -30,6 +30,10 @@ Please carefully read our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Guidelines for Contributions and Requests
 
+The issue tracker and the pull requests linked below are those of the public repository,
+`CultureBotAI/MicroGrowAgents`. Collaborators with access to the private development repository,
+`CultureBotAI/MicroGrowAgents-dev`, file development issues and pull requests there instead.
+
 <a id="reporting-issues"></a>
 
 ### Reporting problems and suggesting changes to with the data model

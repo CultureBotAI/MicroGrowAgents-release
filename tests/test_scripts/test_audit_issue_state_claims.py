@@ -48,11 +48,23 @@ def test_links_and_comments_do_not_change_repository_or_line_attribution(tmp_pat
     path = tmp_path / "claims.md"
     path.write_text(
         "<!-- #111 OPEN\n#222 CLOSED -->\n"
-        "[#333](https://github.com/CultureBotAI/MicroGrowAgents/issues/333) OPEN\n"
+        "[#333](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/333) OPEN\n"
         "[#444 CLOSED](https://github.com/other/repository/issues/444)\n"
         "#555 `example` OPEN\n"
     )
     assert [(item.issue, item.line) for item in audit.scan_document(path)] == [(333, 3)]
+
+
+def test_an_issue_link_in_the_old_form_of_the_address_is_still_read(tmp_path):
+    """#2365: files whose bytes are recorded keep the address the repository had before #2362."""
+    path = tmp_path / "claims.md"
+    former = f"https://github.com/{audit.FORMER_GITHUB_REPOSITORY}/issues"
+    path.write_text(
+        f"[#333]({former}/333) OPEN\n"
+        f"[#444](https://github.com/{audit.FORMER_GITHUB_REPOSITORY}-other/issues/444) OPEN\n"  # another repository
+        f"[#555]({former}/556) CLOSED\n"  # the label and the target disagree
+    )
+    assert [(item.issue, item.line) for item in audit.scan_document(path)] == [(333, 1)]
 
 
 @pytest.fixture
@@ -69,7 +81,7 @@ def gh_boundary(monkeypatch):
                 raise response
             return subprocess.CompletedProcess(command, response, "", "authentication unavailable")
         assert command[:3] == ["gh", "issue", "view"]
-        assert command[4:] == ["--repo", "github.com/CultureBotAI/MicroGrowAgents", "--json", "number,state"]
+        assert command[4:] == ["--repo", "github.com/CultureBotAI/MicroGrowAgents-dev", "--json", "number,state"]
         number = int(command[3])
         response = state["responses"][number]
         if isinstance(response, Exception):
@@ -214,7 +226,7 @@ def test_foreign_host_cannot_redirect_issue_lookup(tmp_path, monkeypatch, capsys
             assert command == ["gh", "auth", "status", "--hostname", "github.com", "--active"]
             return subprocess.CompletedProcess(command, 0, "", "")
         assert command == ["gh", "issue", "view", "501", "--repo",
-                           "github.com/CultureBotAI/MicroGrowAgents", "--json", "number,state"]
+                           "github.com/CultureBotAI/MicroGrowAgents-dev", "--json", "number,state"]
         return subprocess.CompletedProcess(command, 0, json.dumps({"number": 501, "state": "CLOSED"}), "")
 
     monkeypatch.setattr(audit.subprocess, "run", run)

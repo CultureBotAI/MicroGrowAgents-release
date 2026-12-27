@@ -1,7 +1,7 @@
 # Within-plate precision and slot preparation
 
 Operator documentation for the preparation portion of
-[#730](https://github.com/CultureBotAI/MicroGrowAgents/issues/730).
+[#730](https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/730).
 This tool produces numerical planning scenarios and unbound well slots. It does
 not select recipes, preregister a complete bench experiment, or record execution.
 The issue remains open until its design and actual result requirements are met.
