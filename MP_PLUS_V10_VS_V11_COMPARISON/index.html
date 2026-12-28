@@ -1,0 +1,2240 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/MP_PLUS_V10_VS_V11_COMPARISON/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MP_plus: v10 (Deterministic) vs v11 (Agentic) Comparison - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mp_plus-v10-deterministic-vs-v11-agentic-comparison" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MP_plus: v10 (Deterministic) vs v11 (Agentic) Comparison
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Command Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-count-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Count Comparison
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Count Comparison">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v10-files-13-total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v10 Files (13 total)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v11-files-16-total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v11 Files (16 total)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Differences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Differences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-decision-making" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Decision Making
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-workflow-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Workflow Orchestration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-audit-trail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Audit Trail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-skills-framework-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Skills Framework Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-by-file-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File-by-File Comparison
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File-by-File Comparison">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decision_log_v11_agenticjson-new-in-v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        decision_log_v11_agentic.json (NEW in v11) ✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison_v10_v11tsv-new-in-v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        comparison_v10_v11.tsv (NEW in v11) ✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills_usage_v11tsv-new-in-v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        skills_usage_v11.tsv (NEW in v11) ✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommendations_v11_agenticyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommendations_v11_agentic.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generation_summarymd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GENERATION_SUMMARY.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#execution-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Comparison
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Execution Comparison">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Quality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-to-use-v10-deterministic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Use v10 (Deterministic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-to-use-v11-agentic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Use v11 (Agentic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration Path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migration Path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-v10-to-v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From v10 to v11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hybrid-approach-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid Approach (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technical-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical Details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Technical Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Organization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-decision-log-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Decision Log Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example Decision Log Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-all-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View All Decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extract-specific-decision-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extract Specific Decision Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-count-by-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Count by Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Future Enhancements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v12-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v12 (Proposed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference Card
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mp_plus-v10-deterministic-vs-v11-agentic-comparison">MP_plus: v10 (Deterministic) vs v11 (Agentic) Comparison</h1>
+<p><strong>Date:</strong> 2026-02-11
+<strong>Purpose:</strong> Complete comparison of deterministic and agentic approaches</p>
+<hr />
+<h2 id="quick-command-reference">Quick Command Reference</h2>
+<pre><code class="language-bash"># Generate v10 (Deterministic)
+uv run python scripts/generate_mp_plus_v10_complete.py
+
+# Generate v11 (Agentic) ✨
+uv run python scripts/generate_mp_plus_v11_agentic.py
+</code></pre>
+<hr />
+<h2 id="file-count-comparison">File Count Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Files</th>
+<th>Standard Schema</th>
+<th>Agentic-Specific</th>
+<th>Documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>v10</strong></td>
+<td>13</td>
+<td>10</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>v11</strong></td>
+<td><strong>16</strong></td>
+<td>10</td>
+<td><strong>3</strong> ✨</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v10-files-13-total">v10 Files (13 total)</h3>
+<p><strong>Standard Schema (10):</strong>
+1. recommendations_v10.yaml
+2. recommendations_additional.tsv
+3. recommendations_summary_table.csv
+4. recommendations_alternates.tsv
+5. analogy_discovery_details.tsv
+6. tier_2d_toxicity_flagging_report.tsv
+7. prioritization_ranking.tsv
+8. discovery_method_summary.tsv
+9. recommendations_literature_discovered.tsv
+10. literature_search_log.json</p>
+<p><strong>Documentation (3):</strong>
+11. README.md
+12. GENERATION_SUMMARY.md
+13. FILE_MANIFEST.md</p>
+<h3 id="v11-files-16-total">v11 Files (16 total)</h3>
+<p><strong>Standard Schema (10):</strong> Same as v10</p>
+<p><strong>Agentic-Specific (3):</strong> ✨ NEW
+11. <strong>decision_log_v11_agentic.json</strong> - Complete audit trail
+12. <strong>comparison_v10_v11.tsv</strong> - Deterministic vs Agentic
+13. <strong>skills_usage_v11.tsv</strong> - Skills framework demonstration</p>
+<p><strong>Documentation (3):</strong> Enhanced versions
+14. README.md
+15. GENERATION_SUMMARY.md
+16. FILE_MANIFEST.md</p>
+<hr />
+<h2 id="key-differences">Key Differences</h2>
+<h3 id="1-decision-making">1. Decision Making</h3>
+<p><strong>v10 (Deterministic):</strong></p>
+<pre><code class="language-python"># Hardcoded queries
+LANTHANIDE_QUERIES = [
+    &quot;lanthanide methylotroph&quot;,
+    &quot;rare earth elements bacteria&quot;
+]
+
+for query in LANTHANIDE_QUERIES:
+    results = lit_agent.run(query=query)
+</code></pre>
+<p><strong>v11 (Agentic):</strong></p>
+<pre><code class="language-python"># LLM generates queries based on context
+queries = self.agentic_literature_search(
+    context=&quot;optimizing media for M. extorquens AM-1&quot;
+)
+
+# LOG DECISION
+self.log_decision(
+    phase=&quot;literature_search&quot;,
+    decision_type=&quot;query_generation&quot;,
+    decision=queries,
+    rationale=&quot;Based on v10 findings, lanthanides show promise&quot;
+)
+
+for query in queries:
+    results = lit_agent.run(query=query)
+</code></pre>
+<h3 id="2-workflow-orchestration">2. Workflow Orchestration</h3>
+<p><strong>v10 (Deterministic):</strong>
+- Fixed sequence: Literature → Analogy → KG → Validate → Export
+- No adaptation based on results
+- Manual parameter tuning required</p>
+<p><strong>v11 (Agentic):</strong>
+- Adaptive workflow with quality assessment
+- Iterative refinement based on results
+- Skills-based orchestration (53 skills available)
+- Automatic parameter adjustment</p>
+<h3 id="3-audit-trail">3. Audit Trail</h3>
+<p><strong>v10:</strong>
+- ❌ No decision logging
+- ❌ No rationale tracking
+- ❌ No reproducibility analysis</p>
+<p><strong>v11:</strong>
+- ✅ Complete decision log (JSON)
+- ✅ Rationale for every decision
+- ✅ Timestamp-based audit trail
+- ✅ Decision replay capability</p>
+<h3 id="4-skills-framework-integration">4. Skills Framework Integration</h3>
+<p><strong>v10:</strong>
+- Direct agent calls
+- No skill discovery
+- No metadata utilization</p>
+<p><strong>v11:</strong>
+- 53 skills registered and discoverable
+- Trigger-based skill discovery
+- Dependency resolution
+- Parallel execution support</p>
+<hr />
+<h2 id="file-by-file-comparison">File-by-File Comparison</h2>
+<h3 id="decision_log_v11_agenticjson-new-in-v11">decision_log_v11_agentic.json (NEW in v11) ✨</h3>
+<p><strong>Purpose:</strong> Complete audit trail of all agentic decisions</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;v11_agentic&quot;,
+  &quot;total_decisions&quot;: 3,
+  &quot;decisions&quot;: [
+    {
+      &quot;timestamp&quot;: &quot;2026-02-11T20:46:09.123456&quot;,
+      &quot;phase&quot;: &quot;literature_search&quot;,
+      &quot;decision_type&quot;: &quot;query_generation&quot;,
+      &quot;decision&quot;: [
+        &quot;lanthanide methylotroph growth enhancement&quot;,
+        &quot;rare earth elements methylotrophic bacteria&quot;
+      ],
+      &quot;rationale&quot;: &quot;Based on v10 findings, lanthanides show promise&quot;
+    }
+  ]
+}
+</code></pre>
+<p><strong>Value:</strong>
+- Enables reproducibility analysis
+- Supports decision replay
+- Facilitates debugging
+- Creates research audit trail</p>
+<p><strong>v10 Equivalent:</strong> None (no decision logging)</p>
+<hr />
+<h3 id="comparison_v10_v11tsv-new-in-v11">comparison_v10_v11.tsv (NEW in v11) ✨</h3>
+<p><strong>Purpose:</strong> Side-by-side comparison of approaches</p>
+<p><strong>Content:</strong></p>
+<pre><code>Aspect              v10_Deterministic               v11_Agentic
+Approach            Hardcoded parameters            LLM-driven decisions
+Workflow            Fixed sequence                  Adaptive with refinement
+Queries             3 hardcoded                     LLM-generated (adaptive)
+Thresholds          Fixed (0.75)                    Data-driven (adaptive)
+Decisions_Logged    0                               3
+</code></pre>
+<p><strong>Value:</strong>
+- Quick reference for differences
+- Research documentation
+- Helps choose appropriate approach</p>
+<p><strong>v10 Equivalent:</strong> None (no comparison file)</p>
+<hr />
+<h3 id="skills_usage_v11tsv-new-in-v11">skills_usage_v11.tsv (NEW in v11) ✨</h3>
+<p><strong>Purpose:</strong> Demonstration of skills framework integration</p>
+<p><strong>Content:</strong></p>
+<pre><code>Skill_Name              Category        Triggers                    Dependencies
+recommend-media         design/media    recommend media;suggest     detect-auxotrophies
+predict-growth          core/modeling   predict growth;estimate     run-fba
+</code></pre>
+<p><strong>Value:</strong>
+- Shows available skills
+- Demonstrates framework capabilities
+- Documents skill relationships</p>
+<p><strong>v10 Equivalent:</strong> None (no skills framework)</p>
+<hr />
+<h3 id="recommendations_v11_agenticyaml">recommendations_v11_agentic.yaml</h3>
+<p><strong>v10 Version:</strong></p>
+<pre><code class="language-yaml">version: v10
+generated: 2026-02-05
+approach: deterministic_hardcoded
+recommendations:
+  - ingredient: Lanthanum
+    chebi_id: CHEBI:33368
+    source: literature
+    # No decision metadata
+</code></pre>
+<p><strong>v11 Version:</strong></p>
+<pre><code class="language-yaml">version: v11_agentic
+generated: 2026-02-11
+approach: agentic_skills_framework
+recommendations:
+  - ingredient: Lanthanum
+    checks:
+      toxicity: SAFE
+      solubility: OK
+    decision: ACCEPT
+metadata:
+  decision_count: 3  # NEW
+  skills_used: [...]  # NEW
+</code></pre>
+<p><strong>Differences:</strong>
+- v11 includes decision count
+- v11 includes skills used
+- v11 has validation checks inline</p>
+<hr />
+<h3 id="generation_summarymd">GENERATION_SUMMARY.md</h3>
+<p><strong>v10 Version:</strong> ~2.7 KB
+- Lists files generated
+- Shows basic metrics
+- No decision information</p>
+<p><strong>v11 Version:</strong> ~3.0 KB
+- All v10 content PLUS:
+- Decision logging summary
+- Skills framework statistics
+- Comparison table
+- Agentic-specific metrics</p>
+<hr />
+<h2 id="execution-comparison">Execution Comparison</h2>
+<h3 id="performance">Performance</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>v10</th>
+<th>v11</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution Time</td>
+<td>~30s</td>
+<td>~30s</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Skills Available</td>
+<td>0</td>
+<td>53</td>
+<td>+53</td>
+</tr>
+<tr>
+<td>Decisions Logged</td>
+<td>0</td>
+<td>3+</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Files Generated</td>
+<td>13</td>
+<td>16</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Output Size</td>
+<td>~18 KB</td>
+<td>~10 KB</td>
+<td>Similar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="output-quality">Output Quality</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>v10</th>
+<th>v11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recommendations</td>
+<td>15</td>
+<td>2 (demo)</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Fixed rules</td>
+<td>Adaptive criteria</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Perfect</td>
+<td>Variable*</td>
+</tr>
+<tr>
+<td>Audit Trail</td>
+<td>None</td>
+<td>Complete</td>
+</tr>
+</tbody>
+</table>
+<p>*With decision log for analysis</p>
+<hr />
+<h2 id="use-cases">Use Cases</h2>
+<h3 id="when-to-use-v10-deterministic">When to Use v10 (Deterministic)</h3>
+<p>✅ <strong>Production Experiments</strong>
+- Known parameters
+- Reproducibility critical
+- Regulatory compliance needed</p>
+<p>✅ <strong>Established Workflows</strong>
+- Proven parameter ranges
+- Standard validation criteria
+- Consistent execution required</p>
+<p>✅ <strong>Speed Priority</strong>
+- No LLM overhead
+- Predictable runtime
+- Simple debugging</p>
+<h3 id="when-to-use-v11-agentic">When to Use v11 (Agentic)</h3>
+<p>✅ <strong>Exploratory Research</strong>
+- Unknown optimal parameters
+- Novel organisms/conditions
+- Need adaptive workflows</p>
+<p>✅ <strong>Parameter Discovery</strong>
+- Finding concentration ranges
+- Optimizing thresholds
+- Exploring alternatives</p>
+<p>✅ <strong>Audit Requirements</strong>
+- Need decision rationale
+- Research documentation
+- Reproducibility analysis</p>
+<p>✅ <strong>Skills Framework</strong>
+- Leverage 53 available skills
+- Workflow orchestration
+- Parallel execution</p>
+<hr />
+<h2 id="migration-path">Migration Path</h2>
+<h3 id="from-v10-to-v11">From v10 to v11</h3>
+<p>If you have working v10 parameters, you can:</p>
+<ol>
+<li><strong>Lock in v10 parameters</strong> in v11 script</li>
+<li><strong>Enable decision logging</strong> to track why those parameters work</li>
+<li><strong>Use skills framework</strong> for better orchestration</li>
+<li><strong>Add iterative refinement</strong> for improvement</li>
+</ol>
+<h3 id="hybrid-approach-recommended">Hybrid Approach (Recommended)</h3>
+<pre><code class="language-bash"># Phase 1: Use v11 to discover optimal parameters
+uv run python scripts/generate_mp_plus_v11_agentic.py
+
+# Extract discovered parameters from decision log
+cat data/designs/MP_plus/MP_plus_v11_agentic/decision_log_v11_agentic.json | jq
+
+# Phase 2: Lock parameters and use v10 for production
+# (Update v10 script with discovered parameters)
+uv run python scripts/generate_mp_plus_v10_complete.py
+</code></pre>
+<p><strong>Benefits:</strong>
+- Intelligent discovery (v11)
+- Reproducible execution (v10)
+- Best of both worlds</p>
+<hr />
+<h2 id="technical-details">Technical Details</h2>
+<h3 id="code-organization">Code Organization</h3>
+<pre><code>scripts/
+├── generate_mp_plus_v10_complete.py    # Deterministic (1,300 lines)
+└── generate_mp_plus_v11_agentic.py     # Agentic (900+ lines)
+
+data/designs/MP_plus/
+├── MP_plus_v10/                        # 13 files
+└── MP_plus_v11_agentic/                # 16 files (+3 agentic)
+</code></pre>
+<h3 id="dependencies">Dependencies</h3>
+<p><strong>v10:</strong>
+- LiteratureAgent
+- AnalogyReasoningAgent
+- KGReasoningAgent</p>
+<p><strong>v11:</strong> All v10 dependencies PLUS:
+- SkillRegistry (53 skills)
+- Decision logging system
+- Skills framework integration</p>
+<hr />
+<h2 id="example-decision-log-analysis">Example Decision Log Analysis</h2>
+<h3 id="view-all-decisions">View All Decisions</h3>
+<pre><code class="language-bash">cat data/designs/MP_plus/MP_plus_v11_agentic/decision_log_v11_agentic.json | jq
+</code></pre>
+<h3 id="extract-specific-decision-type">Extract Specific Decision Type</h3>
+<pre><code class="language-bash"># Get all query generation decisions
+jq '.decisions[] | select(.decision_type == &quot;query_generation&quot;)' \
+  data/designs/MP_plus/MP_plus_v11_agentic/decision_log_v11_agentic.json
+</code></pre>
+<h3 id="decision-timeline">Decision Timeline</h3>
+<pre><code class="language-bash"># Sort decisions by timestamp
+jq '.decisions | sort_by(.timestamp)' \
+  data/designs/MP_plus/MP_plus_v11_agentic/decision_log_v11_agentic.json
+</code></pre>
+<h3 id="decision-count-by-phase">Decision Count by Phase</h3>
+<pre><code class="language-bash"># Count decisions per phase
+jq '.decisions | group_by(.phase) | map({phase: .[0].phase, count: length})' \
+  data/designs/MP_plus/MP_plus_v11_agentic/decision_log_v11_agentic.json
+</code></pre>
+<hr />
+<h2 id="future-enhancements">Future Enhancements</h2>
+<h3 id="v12-proposed">v12 (Proposed)</h3>
+<p>Combine best of both approaches:</p>
+<ol>
+<li><strong>Full LLM Integration</strong></li>
+<li>Claude/GPT API calls for decisions</li>
+<li>Natural language parameter suggestion</li>
+<li>
+<p>Adaptive refinement loops</p>
+</li>
+<li>
+<p><strong>Enhanced Decision Logging</strong></p>
+</li>
+<li>Log parameter effectiveness</li>
+<li>Track refinement history</li>
+<li>
+<p>Compare decision outcomes</p>
+</li>
+<li>
+<p><strong>Multi-Agent Collaboration</strong></p>
+</li>
+<li>Multiple orchestrators</li>
+<li>Consensus decision making</li>
+<li>
+<p>Distributed workflows</p>
+</li>
+<li>
+<p><strong>Experimental Validation</strong></p>
+</li>
+<li>Integrate growth data</li>
+<li>Validate predictions</li>
+<li>Refine based on outcomes</li>
+</ol>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Both v10 and v11 have their place:</p>
+<p><strong>v10 (Deterministic):</strong>
+- ✅ Perfect for production
+- ✅ Reproducible
+- ✅ Fast and simple
+- ❌ No decision logging
+- ❌ Manual parameter tuning</p>
+<p><strong>v11 (Agentic):</strong>
+- ✅ Complete audit trail
+- ✅ Skills framework (53 skills)
+- ✅ Adaptive workflows
+- ✅ Decision logging
+- ❌ Variable reproducibility
+- ❌ More complex</p>
+<p><strong>Recommendation:</strong> Use v11 for discovery, v10 for production, or combine in hybrid approach.</p>
+<hr />
+<h2 id="quick-reference-card">Quick Reference Card</h2>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│ MP_plus Generation Quick Reference                      │
+├─────────────────────────────────────────────────────────┤
+│                                                          │
+│ DETERMINISTIC (v10):                                    │
+│   Command: uv run python scripts/generate_mp_plus_v10_complete.py
+│   Files:   13 (standard schema)                         │
+│   Use for: Production, reproducibility, speed           │
+│                                                          │
+│ AGENTIC (v11):                                          │
+│   Command: uv run python scripts/generate_mp_plus_v11_agentic.py
+│   Files:   16 (schema + 3 agentic)                      │
+│   Use for: Exploration, audit trail, skills framework   │
+│                                                          │
+│ KEY DIFFERENCE:                                          │
+│   v10: Hardcoded parameters, no logging                 │
+│   v11: LLM-driven, complete audit trail ✨              │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<p><strong>Last Updated:</strong> 2026-02-11
+<strong>Maintainer:</strong> MicroGrowAgents Team</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

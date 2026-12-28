@@ -1,0 +1,6746 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/AGENTS_SKILLS_TOOLS/">
+      
+      
+        <link rel="prev" href="../architecture/overview/">
+      
+      
+        <link rel="next" href="../MGA_AGENTIC_PRINCIPLES/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Agents, skills, and tools - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#microgrowagents-complete-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Agents, skills, and tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knowledge-database-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge &amp; Database Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knowledge &amp; Database Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sqlagent-sql_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SQLAgent (sql_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sheetqueryagent-sheet_query_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SheetQueryAgent (sheet_query_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modeling-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modeling Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-gemsembleragent-gemsembler_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GEMsemblerAgent (gemsembler_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-genomefunctionagent-genome_function_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GenomeFunctionAgent (genome_function_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-transporteragent-transporter_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. TransporterAgent (transporter_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-lanthanidegenesagent-lanthanide_genes_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. LanthanideGenesAgent (lanthanide_genes_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chemistry-analysis-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chemistry &amp; Analysis Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chemistry &amp; Analysis Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7-chemistryagent-chemistry_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ChemistryAgent (chemistry_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-sensitivityanalysisagent-sensitivity_analysis_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SensitivityAnalysisAgent (sensitivity_analysis_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-ensembleoptimizationagent-ensemble_optimization_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. EnsembleOptimizationAgent (ensemble_optimization_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-mediaphcalculator-media_ph_calculatorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MediaPhCalculator (media_ph_calculator.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-design-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Design Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Media Design Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-mediaformulationagent-media_formulation_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MediaFormulationAgent (media_formulation_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-alternateingredientagent-alternate_ingredient_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. AlternateIngredientAgent (alternate_ingredient_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-genmediaconcagent-gen_media_conc_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. GenMediaConcAgent (gen_media_conc_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-mediaroleagent-media_role_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. MediaRoleAgent (media_role_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-cofactormediaagent-cofactor_media_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. CofactorMediaAgent (cofactor_media_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-mediamatchagent-mediamatch_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. MediaMatchAgent (mediamatch_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimental-design-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimental Design Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experimental Design Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#17-maxprooptblockagent-maxpro_optblock_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. MaxProOptBlockAgent (maxpro_optblock_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-ingredientcooccurrenceagent-ingredient_cooccurrence_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. IngredientCooccurrenceAgent (ingredient_cooccurrence_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidence-enrichment-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence &amp; Enrichment Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence &amp; Enrichment Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#19-pdfevidenceextractor-pdf_evidence_extractorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. PDFEvidenceExtractor (pdf_evidence_extractor.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-evidenceextractionorchestrator-evidence_extraction_orchestratorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. EvidenceExtractionOrchestrator (evidence_extraction_orchestrator.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-ingredienteffectsenrichmentagent-ingredient_effects_enrichment_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. IngredientEffectsEnrichmentAgent (ingredient_effects_enrichment_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-csvalldoisenrichmentagent-csv_all_dois_enrichment_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. CSVAllDOIsEnrichmentAgent (csv_all_dois_enrichment_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-interpretation-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis &amp; Interpretation Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis &amp; Interpretation Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#23-analogyreasoningagent-analogy_reasoning_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. AnalogyReasoningAgent (analogy_reasoning_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-metabolicsourceagent-metabolic_source_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. MetabolicSourceAgent (metabolic_source_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skills-by-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills by Category
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Skills by Category">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Modeling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Modeling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predict-growth-predict_growthpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-growth (predict_growth.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-cofactors-analyze_cofactorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-cofactors (analyze_cofactors.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict-transport-requirements-predict_transport_requirementspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-transport-requirements (predict_transport_requirements.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstruct-model-reconstruct_modelpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reconstruct-model (reconstruct_model.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-genome-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Genome Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Genome Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyze-genome-analyze_genomepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-genome (analyze_genome.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-lanthanide-genes-analyze_lanthanide_genespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-lanthanide-genes (analyze_lanthanide_genes.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-transporters-analyze_transporterspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-transporters (analyze_transporters.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#annotate-transporters-annotate_transporterspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        annotate-transporters (annotate_transporters.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-chemistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Chemistry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Chemistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculate-chemistry-calculate_chemistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate-chemistry (calculate_chemistry.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-electron-balance-analyze_electron_balancepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-electron-balance (analyze_electron_balance.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict-concentration-predict_concentrationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-concentration (predict_concentration.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Knowledge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Knowledge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query-knowledge-graph-query_knowledge_graphpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query-knowledge-graph (query_knowledge_graph.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-database-query_databasepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query-database (query_database.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-mediadive-search_mediadivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        search-mediadive (search_mediadive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sheet-query-sheet_querypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sheet-query (sheet_query.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: Media
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: Media">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-recommend_mediapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media (recommend_media.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-quick-recommend_media_quickpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-quick (recommend_media_quick.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-comprehensive-see-workflows-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-comprehensive (see Workflows section)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#find-alternates-find_alternatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find-alternates (find_alternates.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize_growth_conditions-a-helper-function-not-a-registered-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optimize_growth_conditions() — a helper function, not a registered skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-doe-design-of-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: DoE (Design of Experiments)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: DoE (Design of Experiments)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-maxpro-optblock-design_maxpro_optblockpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design-maxpro-optblock (design_maxpro_optblock.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: Validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: Validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validate-media-validate_mediapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-media (validate_media.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#classify-role-classify_rolepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        classify-role (classify_role.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-formulation-comprehensive-validate_formulation_comprehensivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-formulation-comprehensive (validate_formulation_comprehensive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-statistical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Statistical
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Statistical">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyze-sensitivity-analyze_sensitivitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-sensitivity (analyze_sensitivity.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-ingredient-cooccurrence-analyze_cooccurrencepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-ingredient-cooccurrence (analyze_cooccurrence.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-next-design-recommend_next_designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-next-design (recommend_next_design.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-metabolic-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Metabolic Modeling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Metabolic Modeling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fba-gene-knockout-lanthanophore-fba_gene_deletion_lanthanophorepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fba-gene-knockout-lanthanophore (fba_gene_deletion_lanthanophore.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Experimental
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Experimental">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpret-experimental-results-interpret_experimental_resultspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interpret-experimental-results (interpret_experimental_results.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Visualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Visualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plot-a-claude-code-skill-not-a-registry-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot — a Claude Code skill, not a registry skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#development-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-driven-development-test_driven_developmentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test-driven-development (test_driven_development.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review-code_reviewpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        code-review (code_review.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systematic-debugging-systematic_debuggingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systematic-debugging (systematic_debugging.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-before-completion-verification_before_completionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verification-before-completion (verification_before_completion.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meta-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meta Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Meta Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-skill-create_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create-skill (create_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#document-skill-document_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document-skill (document_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-skill-test_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test-skill (test_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-skill-validate_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-skill (validate_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-linkml-validate_linkmlpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-linkml (validate_linkml.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#review-schema-review_schemapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        review-schema (review_schema.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-comprehensive-recommend_media_comprehensivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-comprehensive (recommend_media_comprehensive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize-medium-optimize_mediumpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optimize-medium (optimize_medium.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingredient-report-ingredient_reportpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ingredient-report (ingredient_report.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utility Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initialize-database-initialize_databasepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        initialize-database (initialize_database.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-results-export_resultspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        export-results (export_results.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-ingredient-validate_ingredientpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-ingredient (validate_ingredient.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#executor-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executor Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Executor Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parallelskillexecutor-an-executor-class-not-a-registry-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParallelSkillExecutor — an executor class, not a registry skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-scripts-and-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Scripts and Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Scripts and Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimental-analysis-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimental Analysis Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experimental Analysis Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run_dual_analysispy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_dual_analysis.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_plate_replicatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_plate_replicates.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cluster_heatmap_replicatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cluster_heatmap_replicates.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualize_plate_datapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        visualize_plate_data.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_response_surfacespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_response_surfaces.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate_optimization_reportpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_optimization_report.py ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend_v14_designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_v14_design.py ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate_analysis_outputspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_analysis_outputs.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response-surface-optimization-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Surface &amp; Optimization Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Response Surface &amp; Optimization Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model_growth_responsepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_growth_response.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suggest_next_experimentspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        suggest_next_experiments.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_response_surfacespy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_response_surfaces.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doi-citation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOI &amp; Citation Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DOI &amp; Citation Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Scripts:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-enrichment-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema &amp; Enrichment Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation &amp; Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequential-agent-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Agent Interactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sequential Agent Interactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#type-1-linear-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 1: Linear Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-2-branching-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 2: Branching Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-3-iterative-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 3: Iterative Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-4-ensemble-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 4: Ensemble Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-5-validation-cascades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 5: Validation Cascades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipelines-and-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelines and Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipelines and Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-pipeline-experimental-analysis-dual-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Pipeline: Experimental Analysis (Dual-Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-media-design-comprehensive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow: Media Design (Comprehensive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-doe-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow: DoE Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-complete-experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Complete Experimental Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-interpret-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: Interpret Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-use-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3: Use v14 Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-4-design-media-for-new-organism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 4: Design Media for New Organism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-5-predict-growth-with-ensemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 5: Predict Growth with Ensemble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-6-sequential-agent-workflow-evidence-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 6: Sequential Agent Workflow - Evidence Extraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference Tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference Tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-by-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents by Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills-by-workflow-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills by Workflow Stage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripts-by-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts by Category
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation Index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cofactor-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cofactor Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-enabled-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit-Enabled Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit-Enabled Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#researchauditor-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResearchAuditor Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResearchAuditor Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-workflows-just-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Workflows (Just Recipes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-output-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Output Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-scales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Scales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-based-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint-Based Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-verdicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Verdicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knowledge-database-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge &amp; Database Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knowledge &amp; Database Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sqlagent-sql_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SQLAgent (sql_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sheetqueryagent-sheet_query_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SheetQueryAgent (sheet_query_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modeling-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modeling Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-gemsembleragent-gemsembler_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GEMsemblerAgent (gemsembler_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-genomefunctionagent-genome_function_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GenomeFunctionAgent (genome_function_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-transporteragent-transporter_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. TransporterAgent (transporter_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-lanthanidegenesagent-lanthanide_genes_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. LanthanideGenesAgent (lanthanide_genes_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chemistry-analysis-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chemistry &amp; Analysis Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chemistry &amp; Analysis Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7-chemistryagent-chemistry_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ChemistryAgent (chemistry_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-sensitivityanalysisagent-sensitivity_analysis_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SensitivityAnalysisAgent (sensitivity_analysis_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-ensembleoptimizationagent-ensemble_optimization_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. EnsembleOptimizationAgent (ensemble_optimization_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-mediaphcalculator-media_ph_calculatorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MediaPhCalculator (media_ph_calculator.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-design-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Design Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Media Design Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-mediaformulationagent-media_formulation_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MediaFormulationAgent (media_formulation_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-alternateingredientagent-alternate_ingredient_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. AlternateIngredientAgent (alternate_ingredient_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-genmediaconcagent-gen_media_conc_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. GenMediaConcAgent (gen_media_conc_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-mediaroleagent-media_role_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. MediaRoleAgent (media_role_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-cofactormediaagent-cofactor_media_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. CofactorMediaAgent (cofactor_media_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-mediamatchagent-mediamatch_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. MediaMatchAgent (mediamatch_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimental-design-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimental Design Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experimental Design Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#17-maxprooptblockagent-maxpro_optblock_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. MaxProOptBlockAgent (maxpro_optblock_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-ingredientcooccurrenceagent-ingredient_cooccurrence_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. IngredientCooccurrenceAgent (ingredient_cooccurrence_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidence-enrichment-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence &amp; Enrichment Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence &amp; Enrichment Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#19-pdfevidenceextractor-pdf_evidence_extractorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. PDFEvidenceExtractor (pdf_evidence_extractor.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-evidenceextractionorchestrator-evidence_extraction_orchestratorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. EvidenceExtractionOrchestrator (evidence_extraction_orchestrator.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-ingredienteffectsenrichmentagent-ingredient_effects_enrichment_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. IngredientEffectsEnrichmentAgent (ingredient_effects_enrichment_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-csvalldoisenrichmentagent-csv_all_dois_enrichment_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. CSVAllDOIsEnrichmentAgent (csv_all_dois_enrichment_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-interpretation-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis &amp; Interpretation Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis &amp; Interpretation Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#23-analogyreasoningagent-analogy_reasoning_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. AnalogyReasoningAgent (analogy_reasoning_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-metabolicsourceagent-metabolic_source_agentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. MetabolicSourceAgent (metabolic_source_agent.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skills-by-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills by Category
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Skills by Category">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Modeling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Modeling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predict-growth-predict_growthpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-growth (predict_growth.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-cofactors-analyze_cofactorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-cofactors (analyze_cofactors.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict-transport-requirements-predict_transport_requirementspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-transport-requirements (predict_transport_requirements.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstruct-model-reconstruct_modelpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reconstruct-model (reconstruct_model.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-genome-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Genome Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Genome Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyze-genome-analyze_genomepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-genome (analyze_genome.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-lanthanide-genes-analyze_lanthanide_genespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-lanthanide-genes (analyze_lanthanide_genes.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-transporters-analyze_transporterspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-transporters (analyze_transporters.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#annotate-transporters-annotate_transporterspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        annotate-transporters (annotate_transporters.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-chemistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Chemistry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Chemistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculate-chemistry-calculate_chemistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate-chemistry (calculate_chemistry.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-electron-balance-analyze_electron_balancepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-electron-balance (analyze_electron_balance.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict-concentration-predict_concentrationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict-concentration (predict_concentration.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills: Knowledge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Skills: Knowledge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query-knowledge-graph-query_knowledge_graphpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query-knowledge-graph (query_knowledge_graph.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-database-query_databasepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query-database (query_database.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-mediadive-search_mediadivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        search-mediadive (search_mediadive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sheet-query-sheet_querypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sheet-query (sheet_query.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: Media
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: Media">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-recommend_mediapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media (recommend_media.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-quick-recommend_media_quickpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-quick (recommend_media_quick.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-comprehensive-see-workflows-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-comprehensive (see Workflows section)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#find-alternates-find_alternatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find-alternates (find_alternates.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize_growth_conditions-a-helper-function-not-a-registered-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optimize_growth_conditions() — a helper function, not a registered skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-doe-design-of-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: DoE (Design of Experiments)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: DoE (Design of Experiments)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-maxpro-optblock-design_maxpro_optblockpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design-maxpro-optblock (design_maxpro_optblock.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-skills-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Skills: Validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Skills: Validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validate-media-validate_mediapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-media (validate_media.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#classify-role-classify_rolepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        classify-role (classify_role.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-formulation-comprehensive-validate_formulation_comprehensivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-formulation-comprehensive (validate_formulation_comprehensive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-statistical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Statistical
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Statistical">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyze-sensitivity-analyze_sensitivitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-sensitivity (analyze_sensitivity.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze-ingredient-cooccurrence-analyze_cooccurrencepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze-ingredient-cooccurrence (analyze_cooccurrence.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend-next-design-recommend_next_designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-next-design (recommend_next_design.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-metabolic-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Metabolic Modeling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Metabolic Modeling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fba-gene-knockout-lanthanophore-fba_gene_deletion_lanthanophorepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fba-gene-knockout-lanthanophore (fba_gene_deletion_lanthanophore.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Experimental
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Experimental">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpret-experimental-results-interpret_experimental_resultspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interpret-experimental-results (interpret_experimental_results.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-skills-visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Skills: Visualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Skills: Visualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plot-a-claude-code-skill-not-a-registry-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot — a Claude Code skill, not a registry skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#development-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-driven-development-test_driven_developmentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test-driven-development (test_driven_development.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review-code_reviewpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        code-review (code_review.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systematic-debugging-systematic_debuggingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systematic-debugging (systematic_debugging.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-before-completion-verification_before_completionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verification-before-completion (verification_before_completion.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meta-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meta Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Meta Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-skill-create_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create-skill (create_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#document-skill-document_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document-skill (document_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-skill-test_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test-skill (test_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-skill-validate_skillpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-skill (validate_skill.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-linkml-validate_linkmlpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-linkml (validate_linkml.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#review-schema-review_schemapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        review-schema (review_schema.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommend-media-comprehensive-recommend_media_comprehensivepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend-media-comprehensive (recommend_media_comprehensive.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize-medium-optimize_mediumpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optimize-medium (optimize_medium.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingredient-report-ingredient_reportpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ingredient-report (ingredient_report.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utility Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initialize-database-initialize_databasepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        initialize-database (initialize_database.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-results-export_resultspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        export-results (export_results.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate-ingredient-validate_ingredientpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate-ingredient (validate_ingredient.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#executor-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executor Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Executor Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parallelskillexecutor-an-executor-class-not-a-registry-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParallelSkillExecutor — an executor class, not a registry skill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-scripts-and-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Scripts and Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis Scripts and Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimental-analysis-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimental Analysis Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experimental Analysis Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run_dual_analysispy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_dual_analysis.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_plate_replicatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_plate_replicates.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cluster_heatmap_replicatespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cluster_heatmap_replicates.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualize_plate_datapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        visualize_plate_data.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_response_surfacespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_response_surfaces.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate_optimization_reportpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_optimization_report.py ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommend_v14_designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_v14_design.py ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate_analysis_outputspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_analysis_outputs.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response-surface-optimization-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Surface &amp; Optimization Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Response Surface &amp; Optimization Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model_growth_responsepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        model_growth_response.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suggest_next_experimentspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        suggest_next_experiments.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze_response_surfacespy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze_response_surfaces.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doi-citation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOI &amp; Citation Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DOI &amp; Citation Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Scripts:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-enrichment-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema &amp; Enrichment Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation &amp; Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequential-agent-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Agent Interactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sequential Agent Interactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#type-1-linear-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 1: Linear Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-2-branching-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 2: Branching Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-3-iterative-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 3: Iterative Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-4-ensemble-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 4: Ensemble Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-5-validation-cascades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type 5: Validation Cascades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipelines-and-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelines and Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipelines and Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-pipeline-experimental-analysis-dual-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Pipeline: Experimental Analysis (Dual-Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-media-design-comprehensive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow: Media Design (Comprehensive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-doe-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow: DoE Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-complete-experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Complete Experimental Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-interpret-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: Interpret Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-use-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3: Use v14 Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-4-design-media-for-new-organism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 4: Design Media for New Organism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-5-predict-growth-with-ensemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 5: Predict Growth with Ensemble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-6-sequential-agent-workflow-evidence-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 6: Sequential Agent Workflow - Evidence Extraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference Tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference Tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-by-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents by Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills-by-workflow-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills by Workflow Stage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripts-by-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts by Category
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation Index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cofactor-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cofactor Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-enabled-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit-Enabled Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit-Enabled Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#researchauditor-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResearchAuditor Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResearchAuditor Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-workflows-just-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Workflows (Just Recipes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-output-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Output Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-scales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Scales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-based-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint-Based Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-verdicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Verdicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="microgrowagents-complete-reference">MicroGrowAgents: Complete Reference</h1>
+<p>Comprehensive guide to all agents, skills, tools, and sequential interactions in the MicroGrowAgents system.</p>
+<p><strong>Last Updated:</strong> 2026-03-18
+<strong>Version:</strong> 1.6</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#core-agents">Core Agents</a></li>
+<li><a href="#skills-by-category">Skills by Category</a></li>
+<li><a href="#analysis-scripts-and-tools">Analysis Scripts and Tools</a></li>
+<li><a href="#sequential-agent-interactions">Sequential Agent Interactions</a></li>
+<li><a href="#pipelines-and-workflows">Pipelines and Workflows</a></li>
+<li><a href="#usage-examples">Usage Examples</a></li>
+</ol>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>The MicroGrowAgents system provides a comprehensive framework for microbial growth medium design, optimization, and analysis. The system is organized into three main layers:</p>
+<ol>
+<li><strong>Agents</strong> - Specialized components that interact with external tools, databases, and models</li>
+<li><strong>Skills</strong> - Reusable capabilities that wrap agents or implement specific functionality</li>
+<li><strong>Scripts</strong> - Analysis pipelines, validation tools, and utility scripts</li>
+</ol>
+<blockquote>
+<p><strong>Manuscript-release counts (code-grounded, authoritative):</strong> <strong>24 agents</strong> and
+<strong>43 skills</strong> — the capabilities exercised to produce documented results for the
+v1.0.0 release. The 43 is <strong>generated</strong> from the code registry by
+<code>scripts/validate_architecture_taxonomy.py</code> and splits into <strong>30 scientific
+capabilities + 3 infrastructure utilities + 10 development/meta skills</strong> that act on
+this repository's own source (#721); the headline capability count is the 30. The
+catalog below enumerates exactly the registry's release set (the validator fails on
+any difference); it shows 44 entries because one skill is deliberately cross-listed.
+The agent side has a generated counterpart too: <code>docs/architecture/agent_inventory.md</code>
+(<code>just agent-inventory</code>, #726) — one row per class under <code>agents/</code> with role class, release
+status, model-call check and campaign use derived from code and the provenance record. The full code registry defines <strong>29 agents</strong> and <strong>60 skills</strong>
+(<code>SkillRegistry.discover_skills()</code>, collision-free — verified in
+<code>tests/test_skill_count.py</code>); the difference is <strong>5 agents + 15 skills held back
+as experimental</strong> (GapMind, GrowthCodon, KGReasoning, Reconcile, Literature — all
+future work) plus two post-release tooling/analysis skills
+(<code>manuscript-contribution-review</code> and <code>analyze-reasoning-trace</code>, added 2026-08-12).
+See <code>docs/MANUSCRIPT_RELEASE_FUNCTIONALITY_AUDIT.md</code> §8 and
+<code>docs/MANUSCRIPT_CONTRIBUTION_MAP.md</code>. This reference enumerates the release
+entries; the audit report's 32/63 is a deliberately broader inventory.</p>
+</blockquote>
+<h3 id="system-architecture">System Architecture</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    Claude Code Skills                        │
+│  (User-facing interface for natural language interaction)   │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────────────┐
+│                      Skills Layer                            │
+│  • Core Skills (modeling, genome, chemistry, knowledge)      │
+│  • Design Skills (media, DoE, validation)                   │
+│  • Analysis Skills (statistical, experimental, viz)          │
+│  • Workflow Skills (orchestrations, multi-agent)            │
+│  • Meta Skills (create, document, validate skills)          │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────────────┐
+│                     Agents Layer                             │
+│  • Knowledge Agents (KG, literature, databases)             │
+│  • Modeling Agents (GEM-Sembler, GAPMind, growth models)   │
+│  • Analysis Agents (chemistry, sensitivity, optimization)   │
+│  • Design Agents (media formulation, DoE, MaxPro)          │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────────────┐
+│              External Tools &amp; Data Sources                   │
+│  • KG-Microbe (knowledge graph)                             │
+│  • GEM-Sembler (genome-scale models)                        │
+│  • GAPMind (metabolic pathway analysis)                     │
+│  • PubMed/DOI (literature)                                  │
+│  • DuckDB (ingredient database)                             │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="core-agents">Core Agents</h2>
+<h3 id="knowledge-database-agents">Knowledge &amp; Database Agents</h3>
+<h4 id="1-sqlagent-sql_agentpy">1. <strong>SQLAgent</strong> (<code>sql_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Query ingredient properties database</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>query_ingredients()</code> - Search ingredient properties</li>
+<li><code>get_concentration_ranges()</code> - Retrieve concentration data</li>
+<li><strong>Data Source:</strong> DuckDB (<code>microgrow.duckdb</code>)</li>
+<li><strong>Use Cases:</strong> Ingredient lookup, concentration prediction</li>
+</ul>
+<h4 id="2-sheetqueryagent-sheet_query_agentpy">2. <strong>SheetQueryAgent</strong> (<code>sheet_query_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Query structured data from CSV/TSV files</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>query_by_ingredient()</code> - Look up ingredient by name</li>
+<li><code>filter_by_property()</code> - Filter by chemical/biological properties</li>
+<li><strong>Data Source:</strong> MP medium ingredient properties CSV</li>
+<li><strong>Use Cases:</strong> Quick ingredient lookups, property validation</li>
+</ul>
+<h3 id="modeling-agents">Modeling Agents</h3>
+<h4 id="3-gemsembleragent-gemsembler_agentpy">3. <strong>GEMsemblerAgent</strong> (<code>gemsembler_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Generate genome-scale metabolic models (GEMs)</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>reconstruct_model()</code> - Build draft GEM from genome</li>
+<li><code>gap_fill_model()</code> - Identify and fill metabolic gaps</li>
+<li><code>predict_growth()</code> - Simulate growth on media</li>
+<li><strong>External Tool:</strong> GEM-Sembler (CarveMe, Memote, COBRApy)</li>
+<li><strong>Use Cases:</strong> De novo model reconstruction, auxotrophy prediction</li>
+</ul>
+<h4 id="4-genomefunctionagent-genome_function_agentpy">4. <strong>GenomeFunctionAgent</strong> (<code>genome_function_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Analyze genome functional capabilities</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>annotate_genome()</code> - Functional annotation</li>
+<li><code>predict_metabolism()</code> - Infer metabolic capabilities</li>
+<li><strong>Data Source:</strong> NCBI GenBank, UniProt</li>
+<li><strong>Use Cases:</strong> Functional genomics, metabolism prediction</li>
+</ul>
+<h4 id="5-transporteragent-transporter_agentpy">5. <strong>TransporterAgent</strong> (<code>transporter_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Identify and analyze nutrient transporters</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>predict_transporters()</code> - Predict transport systems</li>
+<li><code>check_uptake_capability()</code> - Verify nutrient uptake</li>
+<li><strong>Data Source:</strong> TCDB (Transporter Classification Database)</li>
+<li><strong>Use Cases:</strong> Transport requirement analysis, uptake validation</li>
+</ul>
+<h4 id="6-lanthanidegenesagent-lanthanide_genes_agentpy">6. <strong>LanthanideGenesAgent</strong> (<code>lanthanide_genes_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Analyze lanthanide-dependent growth pathways</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>check_xoxf_pathway()</code> - Check for XoxF-MDH (lanthanide-dependent)</li>
+<li><code>check_mxaf_pathway()</code> - Check for MxaF-MDH (lanthanide-independent)</li>
+<li><strong>Use Cases:</strong> Methylotroph-specific media design, lanthanide optimization</li>
+</ul>
+<h3 id="chemistry-analysis-agents">Chemistry &amp; Analysis Agents</h3>
+<h4 id="7-chemistryagent-chemistry_agentpy">7. <strong>ChemistryAgent</strong> (<code>chemistry_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Chemical compatibility and property calculations</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>calculate_osmolarity()</code> - Compute osmotic pressure</li>
+<li><code>calculate_ionic_strength()</code> - Compute ionic strength</li>
+<li><code>check_precipitation()</code> - Predict precipitation reactions</li>
+<li><code>estimate_ph()</code> - Estimate solution pH</li>
+<li><strong>Use Cases:</strong> Media validation, chemical compatibility checks</li>
+</ul>
+<h4 id="8-sensitivityanalysisagent-sensitivity_analysis_agentpy">8. <strong>SensitivityAnalysisAgent</strong> (<code>sensitivity_analysis_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Sobol sensitivity analysis for ingredient importance</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>compute_sobol_indices()</code> - Variance decomposition</li>
+<li><code>rank_ingredients()</code> - Rank by impact on growth</li>
+<li><strong>Use Cases:</strong> Ingredient prioritization, design space reduction</li>
+</ul>
+<h4 id="9-ensembleoptimizationagent-ensemble_optimization_agentpy">9. <strong>EnsembleOptimizationAgent</strong> (<code>ensemble_optimization_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Multi-model optimization for next experiments</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>fit_ensemble()</code> - Train GP + Polynomial + RF models</li>
+<li><code>predict_with_uncertainty()</code> - Ensemble predictions with variance</li>
+<li><code>suggest_next_experiments()</code> - Bayesian optimization (EI acquisition)</li>
+<li><strong>Use Cases:</strong> Response surface modeling, adaptive DoE</li>
+</ul>
+<h4 id="10-mediaphcalculator-media_ph_calculatorpy">10. <strong>MediaPhCalculator</strong> (<code>media_ph_calculator.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Calculate media pH from ingredient composition</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>calculate_ph()</code> - Estimate pH from buffer composition</li>
+<li><code>suggest_buffer_adjustment()</code> - Recommend pH adjustment</li>
+<li><strong>Use Cases:</strong> pH optimization, buffer design</li>
+</ul>
+<h3 id="media-design-agents">Media Design Agents</h3>
+<h4 id="11-mediaformulationagent-media_formulation_agentpy">11. <strong>MediaFormulationAgent</strong> (<code>media_formulation_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Orchestrate comprehensive media design</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>design_medium()</code> - Generate complete formulation</li>
+<li><code>validate_formulation()</code> - Check chemical/biological constraints</li>
+<li><strong>Orchestrates:</strong> KGReasoningAgent + MediaRoleAgent + GenMediaConcAgent + ChemistryAgent + LiteratureAgent + AlternateIngredientAgent</li>
+<li><strong>Use Cases:</strong> De novo media design, formulation optimization</li>
+</ul>
+<h4 id="12-alternateingredientagent-alternate_ingredient_agentpy">12. <strong>AlternateIngredientAgent</strong> (<code>alternate_ingredient_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Find alternative ingredients for substitution</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>find_alternatives()</code> - Search by chemical/functional similarity</li>
+<li><code>rank_alternatives()</code> - Score by compatibility and availability</li>
+<li><strong>Use Cases:</strong> Ingredient substitution, cost reduction</li>
+</ul>
+<h4 id="13-genmediaconcagent-gen_media_conc_agentpy">13. <strong>GenMediaConcAgent</strong> (<code>gen_media_conc_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Predict ingredient concentration ranges</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>predict_concentration()</code> - ML-based concentration prediction</li>
+<li><code>suggest_range()</code> - Recommend min/max bounds</li>
+<li><strong>Data Source:</strong> MP medium database (158 ingredients)</li>
+<li><strong>Use Cases:</strong> Concentration optimization, range setting</li>
+</ul>
+<h4 id="14-mediaroleagent-media_role_agentpy">14. <strong>MediaRoleAgent</strong> (<code>media_role_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Ensure all essential metabolic roles are covered</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>classify_role()</code> - Classify ingredient function (C, N, P, S, cofactor, trace)</li>
+<li><code>check_completeness()</code> - Verify all roles present</li>
+<li><strong>Use Cases:</strong> Formulation validation, role-based filtering</li>
+</ul>
+<h4 id="15-cofactormediaagent-cofactor_media_agentpy">15. <strong>CofactorMediaAgent</strong> (<code>cofactor_media_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Design cofactor/vitamin supplementation</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>predict_cofactor_requirements()</code> - Infer cofactor needs from genome</li>
+<li><code>suggest_vitamins()</code> - Recommend vitamin mix</li>
+<li><strong>Use Cases:</strong> Cofactor optimization, vitamin design</li>
+</ul>
+<h4 id="16-mediamatchagent-mediamatch_agentpy">16. <strong>MediaMatchAgent</strong> (<code>mediamatch_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Find existing media matching requirements</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>search_media()</code> - Search media database by organism/conditions</li>
+<li><code>rank_media()</code> - Score by match quality</li>
+<li><strong>Use Cases:</strong> Quick media selection, literature-based design</li>
+</ul>
+<h3 id="experimental-design-agents">Experimental Design Agents</h3>
+<h4 id="17-maxprooptblockagent-maxpro_optblock_agentpy">17. <strong>MaxProOptBlockAgent</strong> (<code>maxpro_optblock_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Generate optimal blocked experimental designs</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>generate_design()</code> - Create MaxPro space-filling design</li>
+<li><code>optimize_blocking()</code> - Minimize plate blocking effects</li>
+<li><code>evaluate_design()</code> - Compute quality metrics (MaxPro, D-optimality)</li>
+<li><strong>Use Cases:</strong> Multi-plate DoE, optimal sampling</li>
+</ul>
+<h4 id="18-ingredientcooccurrenceagent-ingredient_cooccurrence_agentpy">18. <strong>IngredientCooccurrenceAgent</strong> (<code>ingredient_cooccurrence_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Analyze ingredient co-occurrence patterns in media</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>compute_cooccurrence()</code> - Calculate pairwise frequencies</li>
+<li><code>suggest_combinations()</code> - Recommend ingredient pairs</li>
+<li><strong>Use Cases:</strong> Ingredient synergy analysis, formulation priors</li>
+</ul>
+<h3 id="evidence-enrichment-agents">Evidence &amp; Enrichment Agents</h3>
+<h4 id="19-pdfevidenceextractor-pdf_evidence_extractorpy">19. <strong>PDFEvidenceExtractor</strong> (<code>pdf_evidence_extractor.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Extract evidence snippets from PDF papers</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>extract_from_pdf()</code> - Parse PDF markdown, extract relevant text</li>
+<li><code>link_to_property()</code> - Match snippets to ingredient properties</li>
+<li><strong>Use Cases:</strong> Evidence curation, citation verification</li>
+</ul>
+<h4 id="20-evidenceextractionorchestrator-evidence_extraction_orchestratorpy">20. <strong>EvidenceExtractionOrchestrator</strong> (<code>evidence_extraction_orchestrator.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Orchestrate evidence extraction pipeline</li>
+<li><strong>Sequential Flow:</strong></li>
+<li>DOIMappingService - Map DOIs to markdown files</li>
+<li>OrganismExtractor - Extract organism context (21 columns)</li>
+<li>EvidenceSnippetExtractor - Extract property evidence (25 columns)</li>
+<li>CSV update - Populate ingredient properties CSV</li>
+<li><strong>Features:</strong> Dry-run mode, incremental saves, resume capability</li>
+<li><strong>Use Cases:</strong> Database enrichment, property validation</li>
+</ul>
+<h4 id="21-ingredienteffectsenrichmentagent-ingredient_effects_enrichment_agentpy">21. <strong>IngredientEffectsEnrichmentAgent</strong> (<code>ingredient_effects_enrichment_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Enrich ingredient effects from literature</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>enrich_metabolic_role()</code> - Infer metabolic function</li>
+<li><code>enrich_regulatory_effects()</code> - Extract regulatory relationships</li>
+<li><strong>Use Cases:</strong> Property enrichment, knowledge graph construction</li>
+</ul>
+<h4 id="22-csvalldoisenrichmentagent-csv_all_dois_enrichment_agentpy">22. <strong>CSVAllDOIsEnrichmentAgent</strong> (<code>csv_all_dois_enrichment_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Batch enrich all DOI citations in CSV</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>validate_all_dois()</code> - Check HTTP resolution</li>
+<li><code>download_missing_pdfs()</code> - Retrieve papers</li>
+<li><strong>Use Cases:</strong> Citation curation, evidence collection</li>
+</ul>
+<h3 id="analysis-interpretation-agents">Analysis &amp; Interpretation Agents</h3>
+<h4 id="23-analogyreasoningagent-analogy_reasoning_agentpy">23. <strong>AnalogyReasoningAgent</strong> (<code>analogy_reasoning_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Transfer knowledge from related organisms</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>find_analogs()</code> - Identify similar organisms by phylogeny/metabolism</li>
+<li><code>transfer_knowledge()</code> - Apply known media to new organism</li>
+<li><strong>Use Cases:</strong> Cross-organism inference, rapid prototyping</li>
+</ul>
+<h4 id="24-metabolicsourceagent-metabolic_source_agentpy">24. <strong>MetabolicSourceAgent</strong> (<code>metabolic_source_agent.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Analyze C/N/P/S source utilization</li>
+<li><strong>Key Methods:</strong></li>
+<li><code>predict_carbon_utilization()</code> - Check C source compatibility</li>
+<li><code>predict_nitrogen_utilization()</code> - Check N source compatibility</li>
+<li><strong>Use Cases:</strong> Source validation, substrate optimization</li>
+</ul>
+<hr />
+<h2 id="skills-by-category">Skills by Category</h2>
+<h3 id="core-skills-modeling">Core Skills: Modeling</h3>
+<p>Located in <code>src/microgrowagents/skills/core/modeling/</code></p>
+<h4 id="predict-growth-predict_growthpy"><strong>predict-growth</strong> (<code>predict_growth.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> GEMsemblerAgent</li>
+<li><strong>Purpose:</strong> Predict growth using genome-scale metabolic model (FBA)</li>
+<li><strong>Parameters:</strong> <code>organism</code> (str), <code>media_composition</code> (dict)</li>
+<li><strong>Returns:</strong> Growth rate, biomass yield, limiting nutrients</li>
+<li><strong>Example:</strong>
+  <code>python
+  skill = PredictGrowthSkill()
+  result = skill.run(organism="Methylorubrum AM1", media_composition={...})</code></li>
+</ul>
+<h4 id="analyze-cofactors-analyze_cofactorspy"><strong>analyze-cofactors</strong> (<code>analyze_cofactors.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> CofactorMediaAgent</li>
+<li><strong>Purpose:</strong> Predict cofactor/vitamin requirements from genome</li>
+<li><strong>Returns:</strong> Required cofactors, recommended concentrations</li>
+</ul>
+<h4 id="predict-transport-requirements-predict_transport_requirementspy"><strong>predict-transport-requirements</strong> (<code>predict_transport_requirements.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> TransporterAgent</li>
+<li><strong>Purpose:</strong> Identify required nutrient transporters</li>
+<li><strong>Returns:</strong> Transport systems, uptake predictions</li>
+</ul>
+<h4 id="reconstruct-model-reconstruct_modelpy"><strong>reconstruct-model</strong> (<code>reconstruct_model.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> GEMsemblerAgent</li>
+<li><strong>Purpose:</strong> Reconstruct genome-scale metabolic model from genome</li>
+<li><strong>Returns:</strong> Draft GEM (SBML format), quality metrics</li>
+</ul>
+<h3 id="core-skills-genome-analysis">Core Skills: Genome Analysis</h3>
+<p>Located in <code>src/microgrowagents/skills/core/genome/</code></p>
+<h4 id="analyze-genome-analyze_genomepy"><strong>analyze-genome</strong> (<code>analyze_genome.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> GenomeFunctionAgent</li>
+<li><strong>Purpose:</strong> Comprehensive genome functional analysis</li>
+<li><strong>Returns:</strong> Metabolic capabilities, transporters, auxotrophies</li>
+</ul>
+<h4 id="analyze-lanthanide-genes-analyze_lanthanide_genespy"><strong>analyze-lanthanide-genes</strong> (<code>analyze_lanthanide_genes.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> LanthanideGenesAgent</li>
+<li><strong>Purpose:</strong> Detect lanthanide-dependent methanol dehydrogenase pathways</li>
+<li><strong>Returns:</strong> XoxF/MxaF presence, lanthanide requirements</li>
+<li><strong>Organism-Specific:</strong> Methylotrophs (e.g., <em>Methylorubrum extorquens</em> AM1)</li>
+</ul>
+<h4 id="analyze-transporters-analyze_transporterspy"><strong>analyze-transporters</strong> (<code>analyze_transporters.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> TransporterAgent</li>
+<li><strong>Purpose:</strong> Identify nutrient transport systems</li>
+<li><strong>Returns:</strong> Transporter families (ABC, MFS, etc.), substrates</li>
+</ul>
+<h4 id="annotate-transporters-annotate_transporterspy"><strong>annotate-transporters</strong> (<code>annotate_transporters.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> TransporterAgent</li>
+<li><strong>Purpose:</strong> Annotate transporters with TCDB classifications</li>
+<li><strong>Returns:</strong> TCDB IDs, substrate specificity</li>
+</ul>
+<h3 id="core-skills-chemistry">Core Skills: Chemistry</h3>
+<p>Located in <code>src/microgrowagents/skills/core/chemistry/</code></p>
+<h4 id="calculate-chemistry-calculate_chemistrypy"><strong>calculate-chemistry</strong> (<code>calculate_chemistry.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> ChemistryAgent</li>
+<li><strong>Purpose:</strong> Calculate media chemical properties</li>
+<li><strong>Returns:</strong> Osmolarity, ionic strength, pH estimate, precipitation warnings</li>
+</ul>
+<h4 id="analyze-electron-balance-analyze_electron_balancepy"><strong>analyze-electron-balance</strong> (<code>analyze_electron_balance.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> ChemistryAgent</li>
+<li><strong>Purpose:</strong> Check electron donor/acceptor balance</li>
+<li><strong>Returns:</strong> Redox balance, electron equivalents</li>
+</ul>
+<h4 id="predict-concentration-predict_concentrationpy"><strong>predict-concentration</strong> (<code>predict_concentration.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> GenMediaConcAgent</li>
+<li><strong>Purpose:</strong> Predict optimal ingredient concentrations</li>
+<li><strong>Returns:</strong> Concentration ranges (min, max, optimal)</li>
+</ul>
+<h3 id="core-skills-knowledge">Core Skills: Knowledge</h3>
+<p>Located in <code>src/microgrowagents/skills/core/knowledge/</code></p>
+<h4 id="query-knowledge-graph-query_knowledge_graphpy"><strong>query-knowledge-graph</strong> (<code>query_knowledge_graph.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> KGReasoningAgent</li>
+<li><strong>Purpose:</strong> Query KG-Microbe for organism/media relationships</li>
+<li><strong>Returns:</strong> Organism requirements, media recommendations, literature links</li>
+</ul>
+<h4 id="query-database-query_databasepy"><strong>query-database</strong> (<code>query_database.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> SQLAgent</li>
+<li><strong>Purpose:</strong> Query DuckDB ingredient database</li>
+<li><strong>Returns:</strong> Ingredient properties, concentration ranges</li>
+</ul>
+<h4 id="search-mediadive-search_mediadivepy"><strong>search-mediadive</strong> (<code>search_mediadive.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> MediaMatchAgent</li>
+<li><strong>Purpose:</strong> Search MediaDive for existing media</li>
+<li><strong>Returns:</strong> Matching media formulations, literature citations</li>
+</ul>
+<h4 id="sheet-query-sheet_querypy"><strong>sheet-query</strong> (<code>sheet_query.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> SheetQueryAgent</li>
+<li><strong>Purpose:</strong> Query MP medium ingredient CSV</li>
+<li><strong>Returns:</strong> Ingredient properties, DOI citations</li>
+</ul>
+<h3 id="design-skills-media">Design Skills: Media</h3>
+<p>Located in <code>src/microgrowagents/skills/design/media/</code></p>
+<h4 id="recommend-media-recommend_mediapy"><strong>recommend-media</strong> (<code>recommend_media.py</code>)</h4>
+<ul>
+<li><strong>Workflow:</strong> Quick media recommendation from database</li>
+<li><strong>Agents:</strong> MediaMatchAgent + GenMediaConcAgent</li>
+<li><strong>Purpose:</strong> Fast media selection for known organisms</li>
+<li><strong>Returns:</strong> Top 3-5 media formulations with evidence</li>
+</ul>
+<h4 id="recommend-media-quick-recommend_media_quickpy"><strong>recommend-media-quick</strong> (<code>recommend_media_quick.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Simplified quick recommendation (single-agent)</li>
+<li><strong>Agent:</strong> MediaMatchAgent only</li>
+<li><strong>Returns:</strong> Existing media matches</li>
+</ul>
+<h4 id="recommend-media-comprehensive-see-workflows-section"><strong>recommend-media-comprehensive</strong> (see Workflows section)</h4>
+<h4 id="find-alternates-find_alternatespy"><strong>find-alternates</strong> (<code>find_alternates.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> AlternateIngredientAgent</li>
+<li><strong>Purpose:</strong> Find ingredient substitutions</li>
+<li><strong>Returns:</strong> Alternative ingredients ranked by similarity/compatibility</li>
+</ul>
+<h4 id="optimize_growth_conditions-a-helper-function-not-a-registered-skill"><code>optimize_growth_conditions()</code> — a helper function, not a registered skill</h4>
+<ul>
+<li><strong>File:</strong> <code>optimize_growth_conditions.py</code> (a plain function; no <code>BaseSkill</code> subclass, so it
+  is not in the registry and not in the 43)</li>
+<li><strong>Agent:</strong> EnsembleOptimizationAgent</li>
+<li><strong>Purpose:</strong> Optimize media composition for maximum growth</li>
+<li><strong>Returns:</strong> Optimized formulation, predicted OD600</li>
+</ul>
+<h3 id="design-skills-doe-design-of-experiments">Design Skills: DoE (Design of Experiments)</h3>
+<p>Located in <code>src/microgrowagents/skills/design/doe/</code></p>
+<h4 id="design-maxpro-optblock-design_maxpro_optblockpy"><strong>design-maxpro-optblock</strong> (<code>design_maxpro_optblock.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> MaxProOptBlockAgent</li>
+<li><strong>Purpose:</strong> Generate optimal experimental designs</li>
+<li><strong>Parameters:</strong> <code>n_samples</code>, <code>factors_json</code>, <code>n_blocks</code> (plates)</li>
+<li><strong>Returns:</strong> Design matrix (CSV), quality metrics (MaxPro, D-optimality)</li>
+<li><strong>Superior to:</strong> Traditional Latin Hypercube Sampling</li>
+<li><strong>Example:</strong>
+  <code>python
+  skill = DesignMaxProOptBlockSkill()
+  result = skill.run(
+      n_samples=96,
+      factors_json='[{"name":"pH","min":6,"max":8}, ...]',
+      n_blocks=4
+  )</code></li>
+</ul>
+<h3 id="design-skills-validation">Design Skills: Validation</h3>
+<p>Located in <code>src/microgrowagents/skills/design/validation/</code></p>
+<h4 id="validate-media-validate_mediapy"><strong>validate-media</strong> (<code>validate_media.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> ChemistryAgent</li>
+<li><strong>Purpose:</strong> Validate media formulation constraints</li>
+<li><strong>Checks:</strong> Osmolarity (&lt;900 mM), pH range (5-9), precipitation, C:N ratio (1.5-120)</li>
+<li><strong>Returns:</strong> Validation report, warnings, suggestions</li>
+</ul>
+<h4 id="classify-role-classify_rolepy"><strong>classify-role</strong> (<code>classify_role.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> MediaRoleAgent</li>
+<li><strong>Purpose:</strong> Classify ingredient metabolic role</li>
+<li><strong>Returns:</strong> Role category (carbon, nitrogen, phosphate, sulfur, cofactor, trace, buffer)</li>
+</ul>
+<h4 id="validate-formulation-comprehensive-validate_formulation_comprehensivepy"><strong>validate-formulation-comprehensive</strong> (<code>validate_formulation_comprehensive.py</code>)</h4>
+<ul>
+<li><strong>Agents:</strong> MediaRoleAgent + ChemistryAgent + MetabolicSourceAgent</li>
+<li><strong>Purpose:</strong> Comprehensive formulation validation</li>
+<li><strong>Checks:</strong> All roles covered, chemistry valid, sources compatible</li>
+<li><strong>Returns:</strong> Detailed validation report</li>
+</ul>
+<h3 id="analysis-skills-statistical">Analysis Skills: Statistical</h3>
+<p>Located in <code>src/microgrowagents/skills/analysis/statistical/</code></p>
+<h4 id="analyze-sensitivity-analyze_sensitivitypy"><strong>analyze-sensitivity</strong> (<code>analyze_sensitivity.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> SensitivityAnalysisAgent</li>
+<li><strong>Purpose:</strong> Sobol sensitivity analysis on experimental data</li>
+<li><strong>Returns:</strong> Sobol indices (ST, S1), ingredient rankings, tornado plot</li>
+</ul>
+<h4 id="analyze-ingredient-cooccurrence-analyze_cooccurrencepy"><strong>analyze-ingredient-cooccurrence</strong> (<code>analyze_cooccurrence.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> IngredientCooccurrenceAgent</li>
+<li><strong>Purpose:</strong> Analyze ingredient co-occurrence in media database</li>
+<li><strong>Returns:</strong> Cooccurrence matrix, frequent pairs, network visualization</li>
+</ul>
+<h4 id="recommend-next-design-recommend_next_designpy"><strong>recommend-next-design</strong> (<code>recommend_next_design.py</code>)</h4>
+<ul>
+<li><strong>Agent:</strong> EnsembleOptimizationAgent</li>
+<li><strong>Purpose:</strong> Suggest next experimental design based on current data</li>
+<li><strong>Method:</strong> Bayesian optimization with Expected Improvement</li>
+<li><strong>Returns:</strong> Top 20 suggested conditions, EI scores, predicted responses</li>
+</ul>
+<h3 id="analysis-skills-metabolic-modeling">Analysis Skills: Metabolic Modeling</h3>
+<p>Located in <code>src/microgrowagents/skills/analysis/</code></p>
+<h4 id="fba-gene-knockout-lanthanophore-fba_gene_deletion_lanthanophorepy"><strong>fba-gene-knockout-lanthanophore</strong> (<code>fba_gene_deletion_lanthanophore.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> FBA single-gene deletion screen for knockouts that raise carbon flux toward
+  lanthanophore (methylolanthanin) biosynthesis in <em>M. extorquens</em> AM1</li>
+<li><strong>Returns:</strong> Ranked knockout candidates with flux deltas</li>
+<li><em>Registered skill that this catalog had never listed (#721).</em></li>
+</ul>
+<h3 id="analysis-skills-experimental">Analysis Skills: Experimental</h3>
+<p>Located in <code>src/microgrowagents/skills/analysis/experimental/</code></p>
+<h4 id="interpret-experimental-results-interpret_experimental_resultspy"><strong>interpret-experimental-results</strong> (<code>interpret_experimental_results.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Generate evidence-based interpretation of experimental data</li>
+<li><strong>Inputs:</strong> Replicate statistics TSV, cluster assignments, clustering plots</li>
+<li><strong>Outputs:</strong></li>
+<li><code>INTERPRETATION_REPORT.md</code> - Comprehensive biological interpretation</li>
+<li><code>INTERPRETATION_EVIDENCE.md</code> - Data snippets and citations</li>
+<li><code>INTERPRETATION_REPORT_evidence.md</code> - Report with inline citations</li>
+<li><code>interpretation_metadata.json</code> - Provenance tracking</li>
+<li><strong>Use Cases:</strong> Experimental analysis, biological interpretation, publication</li>
+</ul>
+<h3 id="analysis-skills-visualization">Analysis Skills: Visualization</h3>
+<h4 id="plot-a-claude-code-skill-not-a-registry-skill">plot — a Claude Code skill, not a registry skill</h4>
+<ul>
+<li><strong>Population:</strong> a Markdown skill under <code>.claude/skills/</code>, a different population from
+  the Python <code>BaseSkill</code> registry this catalog counts (#721); not in the 43</li>
+<li><strong>Purpose:</strong> Generate publication-quality plots from data files using natural language</li>
+<li><strong>Location:</strong> <code>.claude/skills/plot/SKILL.md</code></li>
+<li><strong>Script:</strong> <code>scripts/microgrow-plot.py</code></li>
+<li><strong>Usage:</strong> <code>/plot data.csv "scatter plot of x vs y"</code></li>
+<li><strong>Features:</strong></li>
+<li>Natural language plot descriptions</li>
+<li>11 plot types: bar, scatter, line, box, violin, heatmap, histogram, KDE, count, strip, swarm</li>
+<li>Journal style presets: nature, science, minimal, dark</li>
+<li>Multiple output formats: PNG, PDF, SVG</li>
+<li>Publication quality: 300 DPI default (configurable to 600)</li>
+<li>Automatic parameter inference from data</li>
+<li><strong>Examples:</strong>
+  <code>bash
+  /plot outputs/replicate_statistics_absolute.tsv "scatter plot of OD600 vs Neodymium"
+  /plot outputs/processed_data.csv "heatmap showing correlation between all ingredients"
+  /plot data.tsv "box plot" --x category --y growth --style nature --dpi 600</code></li>
+<li><strong>Dependencies:</strong> matplotlib, seaborn, pandas, numpy</li>
+</ul>
+<p>Additional visualization functions are in analysis scripts (see Scripts section).</p>
+<h3 id="development-skills">Development Skills</h3>
+<p>Located in <code>src/microgrowagents/skills/development/</code></p>
+<p>These skills support development workflows:</p>
+<h4 id="test-driven-development-test_driven_developmentpy"><strong>test-driven-development</strong> (<code>test_driven_development.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> TDD workflow guidance</li>
+<li><strong>Phases:</strong> Write test → Run test (expect fail) → Write code → Run test (expect pass)</li>
+</ul>
+<h4 id="code-review-code_reviewpy"><strong>code-review</strong> (<code>code_review.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Code review checklist</li>
+<li><strong>Checks:</strong> Tests, docstrings, type hints, error handling</li>
+</ul>
+<h4 id="systematic-debugging-systematic_debuggingpy"><strong>systematic-debugging</strong> (<code>systematic_debugging.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Debugging workflow</li>
+<li><strong>Steps:</strong> Reproduce → Isolate → Hypothesize → Test → Fix → Verify</li>
+</ul>
+<h4 id="verification-before-completion-verification_before_completionpy"><strong>verification-before-completion</strong> (<code>verification_before_completion.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Final verification checklist</li>
+<li><strong>Checks:</strong> Tests pass, docs updated, no regressions</li>
+</ul>
+<h3 id="meta-skills">Meta Skills</h3>
+<p>Located in <code>src/microgrowagents/skills/meta/</code></p>
+<p>Skills for managing skills:</p>
+<h4 id="create-skill-create_skillpy"><strong>create-skill</strong> (<code>create_skill.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Generate new skill scaffold</li>
+<li><strong>Outputs:</strong> Skill file, test file, documentation</li>
+</ul>
+<h4 id="document-skill-document_skillpy"><strong>document-skill</strong> (<code>document_skill.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Generate skill documentation</li>
+<li><strong>Outputs:</strong> Markdown docs with examples</li>
+</ul>
+<h4 id="test-skill-test_skillpy"><strong>test-skill</strong> (<code>test_skill.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Run skill tests</li>
+<li><strong>Outputs:</strong> Test results, coverage report</li>
+</ul>
+<h4 id="validate-skill-validate_skillpy"><strong>validate-skill</strong> (<code>validate_skill.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Validate skill structure and metadata</li>
+<li><strong>Checks:</strong> Required methods, parameter types, docstrings</li>
+</ul>
+<h4 id="validate-linkml-validate_linkmlpy"><strong>validate-linkml</strong> (<code>validate_linkml.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Validate YAML against LinkML schema</li>
+<li><strong>Schemas:</strong> <code>mp_plus_schema.yaml</code>, <code>experimental_analysis_outputs_schema.yaml</code></li>
+<li><strong>Use Cases:</strong> Schema validation, v14 recommendations validation</li>
+</ul>
+<h4 id="review-schema-review_schemapy"><strong>review-schema</strong> (<code>review_schema.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Audit LinkML schemas for usage gaps and manual reimplementations</li>
+<li><strong>Outputs:</strong> Schema-usage report</li>
+<li><em>Registered skill that this catalog had never listed (#721).</em></li>
+</ul>
+<h3 id="workflow-skills">Workflow Skills</h3>
+<p>Located in <code>src/microgrowagents/skills/workflows/</code></p>
+<p>Multi-agent orchestrations:</p>
+<h4 id="recommend-media-comprehensive-recommend_media_comprehensivepy"><strong>recommend-media-comprehensive</strong> (<code>recommend_media_comprehensive.py</code>)</h4>
+<ul>
+<li><strong>Orchestrates:</strong> 6 agents in sequence</li>
+<li>KGReasoningAgent - Query organism requirements</li>
+<li>MediaRoleAgent - Ensure essential roles covered</li>
+<li>GenMediaConcAgent - Predict concentrations</li>
+<li>ChemistryAgent - Validate compatibility</li>
+<li>LiteratureAgent - Find evidence</li>
+<li>AlternateIngredientAgent - Suggest alternatives</li>
+<li><strong>Purpose:</strong> Comprehensive de novo media design</li>
+<li><strong>Returns:</strong> Complete formulation with evidence, chemistry notes, alternatives</li>
+<li><strong>vs recommend-media:</strong> Comprehensive = full orchestration, Quick = database lookup</li>
+</ul>
+<h4 id="optimize-medium-optimize_mediumpy"><strong>optimize-medium</strong> (<code>optimize_medium.py</code>)</h4>
+<ul>
+<li><strong>Orchestrates:</strong> MediaFormulationAgent + EnsembleOptimizationAgent</li>
+<li><strong>Purpose:</strong> Design + optimize media in one workflow</li>
+<li><strong>Returns:</strong> Optimized formulation, predicted performance</li>
+</ul>
+<h4 id="ingredient-report-ingredient_reportpy"><strong>ingredient-report</strong> (<code>ingredient_report.py</code>)</h4>
+<ul>
+<li><strong>Orchestrates:</strong> Multiple agents for ingredient deep dive</li>
+<li><strong>Purpose:</strong> Generate comprehensive ingredient report</li>
+<li><strong>Returns:</strong> Markdown report with properties, evidence, usage patterns</li>
+</ul>
+<h3 id="utility-skills">Utility Skills</h3>
+<p>Located in <code>src/microgrowagents/skills/utilities/</code></p>
+<h4 id="initialize-database-initialize_databasepy"><strong>initialize-database</strong> (<code>initialize_database.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Initialize DuckDB from CSV</li>
+<li><strong>Creates:</strong> Tables for ingredients, media, organisms, literature</li>
+</ul>
+<h4 id="export-results-export_resultspy"><strong>export-results</strong> (<code>export_results.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Export analysis results to various formats</li>
+<li><strong>Formats:</strong> CSV, TSV, JSON, YAML, Excel</li>
+</ul>
+<h4 id="validate-ingredient-validate_ingredientpy"><strong>validate-ingredient</strong> (<code>validate_ingredient.py</code>)</h4>
+<ul>
+<li><strong>Purpose:</strong> Validate ingredient data quality</li>
+<li><strong>Checks:</strong> Required fields, DOI validity, concentration ranges</li>
+</ul>
+<h3 id="executor-skills">Executor Skills</h3>
+<p>Located in <code>src/microgrowagents/skills/executors/</code></p>
+<h4 id="parallelskillexecutor-an-executor-class-not-a-registry-skill"><code>ParallelSkillExecutor</code> — an executor class, not a registry skill</h4>
+<ul>
+<li><strong>File:</strong> <code>parallel_executor.py</code> (runs registered skills; is not one, so not in the 43)</li>
+<li><strong>Purpose:</strong> Execute multiple skills in parallel</li>
+<li><strong>Use Cases:</strong> Batch analysis, multi-organism predictions</li>
+</ul>
+<hr />
+<h2 id="analysis-scripts-and-tools">Analysis Scripts and Tools</h2>
+<p>Located in <code>scripts/</code></p>
+<h3 id="experimental-analysis-pipeline">Experimental Analysis Pipeline</h3>
+<h4 id="run_dual_analysispy"><strong>run_dual_analysis.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Orchestrate complete experimental analysis pipeline</li>
+<li><strong>Modes:</strong> Absolute (raw OD600) + Relative (fold-change vs baseline)</li>
+<li><strong>Steps:</strong></li>
+<li><code>analyze_plate_replicates.py</code> - Replicate statistics</li>
+<li><code>cluster_heatmap_replicates.py</code> - Hierarchical clustering</li>
+<li><code>visualize_plate_data.py</code> - Plots (growth curves, PCA, heatmaps)</li>
+<li><code>analyze_response_surfaces.py</code> - GP response surfaces, Pareto frontier</li>
+<li><code>generate_optimization_report.py</code> - Bayesian optimization, Sobol sensitivity</li>
+<li><code>recommend_v14_design.py</code> - Auto-generate v14 recommendations</li>
+<li><strong>Command:</strong> <code>just analyze-experimental &lt;DATA_DIR&gt;</code></li>
+<li><strong>Outputs:</strong> 16 files (absolute) + 16 files (relative) + clustering + optimization + v14 YAML</li>
+</ul>
+<h4 id="analyze_plate_replicatespy"><strong>analyze_plate_replicates.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Compute replicate statistics (mean, std, CV, SEM)</li>
+<li><strong>Inputs:</strong> Plate reader data (CSV/TSV with OD600 columns)</li>
+<li><strong>Outputs:</strong></li>
+<li><code>control_statistics.tsv</code> - Baseline control stats</li>
+<li><code>processed_data_{mode}.tsv</code> - Per-well processed data</li>
+<li><code>replicate_statistics_{mode}.tsv</code> - Per-condition summary stats</li>
+<li><strong>Handles:</strong> Missing data, technical replicates; a z-score outlier <em>flag</em> (3 SD from the
+  replicate mean) whose removal switch defaults off and is never enabled in the pipeline (#719)</li>
+</ul>
+<h4 id="cluster_heatmap_replicatespy"><strong>cluster_heatmap_replicates.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Hierarchical clustering of experimental conditions</li>
+<li><strong>Method:</strong> Ward linkage on Euclidean distances</li>
+<li><strong>Outputs:</strong></li>
+<li><code>clustered_heatmap_{measurement}.pdf/png</code> - Clustered heatmap</li>
+<li><code>cluster_assignments_{measurement}.csv</code> - Cluster IDs per condition</li>
+<li><code>cluster_descriptions_{measurement}.txt</code> - Cluster summaries</li>
+<li><code>cluster_summary_{measurement}.pdf</code> - Cluster profiles</li>
+<li><strong>Use Cases:</strong> Pattern identification, condition grouping</li>
+</ul>
+<h4 id="visualize_plate_datapy"><strong>visualize_plate_data.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Generate publication-quality plots</li>
+<li><strong>Plots:</strong></li>
+<li>Growth curves (time series)</li>
+<li>Dose-response curves (ingredient vs OD600)</li>
+<li>Heatmaps (conditions × measurements)</li>
+<li>PCA ingredient space (2D/3D projections)</li>
+<li>Replicate variability (CV distributions)</li>
+<li>Summary statistics (bar charts)</li>
+<li><strong>Formats:</strong> PDF (vector) + PNG (raster) at 300 DPI</li>
+</ul>
+<h4 id="analyze_response_surfacespy"><strong>analyze_response_surfaces.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Fit Gaussian Process response surfaces</li>
+<li><strong>Models:</strong> GP with RBF kernel + StandardScaler</li>
+<li><strong>Features:</strong></li>
+<li>Single-measurement surfaces (e.g., OD600)</li>
+<li>Joint multi-objective analysis (OD600 + Nd_uM)</li>
+<li>Pareto frontier (experimental data only - predicted Pareto in optimization report)</li>
+<li><strong>Outputs:</strong></li>
+<li><code>surface_predictions_{measurement}_{mode}.csv</code> - Predictions over grid</li>
+<li><code>surface_3d_{measurement}_{mode}.pdf/png</code> - 3D surface plots</li>
+<li><code>pareto_frontier_{mode}.csv</code> - Pareto-optimal conditions</li>
+<li><code>pareto_frontier_{mode}.pdf/png</code> - Pareto plot</li>
+<li><code>optimization_report_{mode}.txt</code> - Model parameters</li>
+</ul>
+<h4 id="generate_optimization_reportpy"><strong>generate_optimization_report.py</strong> ⭐</h4>
+<ul>
+<li><strong>Purpose:</strong> Comprehensive optimization inference for v14 design</li>
+<li><strong>Methods:</strong></li>
+<li><strong>Pareto Frontier on GP Surface</strong> - 10,000-point grid predictions, non-dominated sorting</li>
+<li><strong>Bayesian Optimization</strong> - Expected Improvement, top 20 suggestions</li>
+<li><strong>Sobol Sensitivity Analysis</strong> - Variance decomposition, ingredient ranking</li>
+<li><strong>Boundary Effect Detection</strong> - Identify ingredients at design space limits</li>
+<li><strong>Uncertainty Quantification</strong> - GP std, high-uncertainty regions</li>
+<li><strong>Outputs:</strong></li>
+<li><code>OPTIMIZATION_REPORT_{mode}.md</code> - 6-section report</li>
+<li><code>pareto_experimental_{mode}.csv</code> - Experimental Pareto</li>
+<li><code>pareto_predicted_{mode}.csv</code> - GP surface Pareto (NOVEL OPTIMA)</li>
+<li><code>next_experiments_bayesian_{mode}.csv</code> - BO suggestions</li>
+<li><code>sensitivity_sobol_{mode}.csv</code> - Sobol indices</li>
+<li><code>boundary_effects_{mode}.csv</code> - Boundary flags</li>
+<li>4 plot types (PDF + PNG): pareto_comparison, acquisition_surface, sensitivity_tornado, uncertainty_heatmap</li>
+<li><strong>See:</strong> <code>docs/OPTIMIZATION_GUIDE.md</code> for detailed usage</li>
+</ul>
+<h4 id="recommend_v14_designpy"><strong>recommend_v14_design.py</strong> ⭐</h4>
+<ul>
+<li><strong>Purpose:</strong> Auto-generate v14 design recommendations from optimization report</li>
+<li><strong>Inputs:</strong> Optimization report CSVs</li>
+<li><strong>Logic:</strong></li>
+<li><strong>EXPAND_UPPER/LOWER:</strong> 50% increase/decrease if Pareto at boundary</li>
+<li><strong>CONTRACT:</strong> Narrow to ±20% median if Sobol &lt; 0.05</li>
+<li><strong>SHIFT:</strong> Recenter on Pareto median if interior optimum</li>
+<li><strong>MAINTAIN:</strong> Otherwise</li>
+<li><strong>Priority Scoring:</strong> 0.5×Sobol_ST + 0.3×(1-EI_rank/20) + 0.2×boundary_flag</li>
+<li><strong>Outputs:</strong></li>
+<li><code>recommendations_v14.yaml</code> - LinkML-validated recommendations</li>
+<li><code>v14_factor_recommendations.csv</code> - Tabular summary</li>
+<li><code>v14_generation_provenance.json</code> - Decision log</li>
+<li><strong>Validation:</strong> Automatic LinkML validation against <code>mp_plus_schema.yaml</code> v1.4</li>
+</ul>
+<h4 id="validate_analysis_outputspy"><strong>validate_analysis_outputs.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Validate experimental analysis outputs against schema</li>
+<li><strong>Schema:</strong> <code>src/microgrowagents/schema/experimental_analysis_outputs_schema.yaml</code></li>
+<li><strong>Checks:</strong> All expected files present (analysis + clustering + optimization)</li>
+<li><strong>Command:</strong> <code>just validate-experimental &lt;SOURCE_DATA_ID&gt;</code></li>
+</ul>
+<h3 id="response-surface-optimization-tools">Response Surface &amp; Optimization Tools</h3>
+<h4 id="model_growth_responsepy"><strong>model_growth_response.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Fit response surface models (GP, Polynomial, RF)</li>
+<li><strong>Methods:</strong> Cross-validation, hyperparameter tuning</li>
+<li><strong>Outputs:</strong> Pickled models, performance metrics</li>
+</ul>
+<h4 id="suggest_next_experimentspy"><strong>suggest_next_experiments.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Bayesian optimization for next experiments</li>
+<li><strong>Acquisition:</strong> Expected Improvement (EI)</li>
+<li><strong>Constraints:</strong> Osmolarity (&lt;900), C:N ratio (1.5-120)</li>
+<li><strong>Outputs:</strong> Top N suggestions with EI scores</li>
+</ul>
+<h4 id="analyze_response_surfacespy_1"><strong>analyze_response_surfaces.py</strong></h4>
+<ul>
+<li><strong>Purpose:</strong> Response surface analysis (see above in Experimental Pipeline)</li>
+</ul>
+<h3 id="doi-citation-tools">DOI &amp; Citation Tools</h3>
+<p>Located in <code>scripts/doi_validation/</code>, <code>scripts/doi_corrections/</code>, <code>scripts/pdf_downloads/</code></p>
+<p>See <code>STATUS.md</code> for complete DOI workflow documentation.</p>
+<h4 id="key-scripts">Key Scripts:</h4>
+<ul>
+<li><code>validate_failed_dois.py</code> - Check DOI HTTP resolution</li>
+<li><code>find_correct_dois.py</code> - Research correct DOIs</li>
+<li><code>apply_doi_corrections.py</code> - Apply validated corrections</li>
+<li><code>download_all_pdfs_automated.py</code> - Batch PDF download</li>
+<li><code>retry_failed_dois_with_fallbackpdf.py</code> - Use fallback services</li>
+</ul>
+<h3 id="schema-enrichment-tools">Schema &amp; Enrichment Tools</h3>
+<p>Located in <code>scripts/enrichment/</code>, <code>scripts/schema/</code></p>
+<ul>
+<li><code>enrich_ingredient_effects.py</code> - Enrich metabolic role, regulatory effects</li>
+<li><code>add_role_columns.py</code> - Add organism context columns</li>
+<li><code>migrate_schema.py</code> - Schema version migrations</li>
+</ul>
+<h3 id="validation-testing">Validation &amp; Testing</h3>
+<ul>
+<li><code>validate_linkml_cli.py</code> - CLI for LinkML validation</li>
+<li><code>validate_analysis_outputs.py</code> - Pipeline output validation</li>
+<li>Test files in <code>tests/</code> (unit tests, integration tests)</li>
+</ul>
+<hr />
+<h2 id="sequential-agent-interactions">Sequential Agent Interactions</h2>
+<h3 id="type-1-linear-pipelines">Type 1: Linear Pipelines</h3>
+<p><strong>Example 1: Evidence Extraction Pipeline</strong></p>
+<pre><code>EvidenceExtractionOrchestrator
+    ↓
+1. DOIMappingService.map_doi_to_markdown()
+    ↓ (DOI → markdown file path)
+2. OrganismExtractor.extract_organisms()
+    ↓ (markdown → organism names)
+3. EvidenceSnippetExtractor.extract_snippets()
+    ↓ (markdown → property evidence)
+4. CSV update (populate columns)
+    ↓
+RESULT: Enriched ingredient properties CSV
+</code></pre>
+<p><strong>Example 2: Experimental Analysis Pipeline</strong></p>
+<pre><code>run_dual_analysis.py (orchestrator)
+    ↓
+Step 1: analyze_plate_replicates.py
+    ↓ (raw data → statistics)
+Step 2: cluster_heatmap_replicates.py
+    ↓ (statistics → clusters)
+Step 3: visualize_plate_data.py
+    ↓ (statistics + clusters → plots)
+Step 4: analyze_response_surfaces.py
+    ↓ (statistics → GP models + Pareto)
+Step 5: generate_optimization_report.py
+    ↓ (GP models → Sobol + BO + boundaries)
+Step 6: recommend_v14_design.py
+    ↓ (optimization report → v14 YAML)
+RESULT: Complete experimental analysis + v14 recommendations
+</code></pre>
+<h3 id="type-2-branching-workflows">Type 2: Branching Workflows</h3>
+<p><strong>Example: Comprehensive Media Recommendation</strong></p>
+<pre><code>RecommendMediaComprehensiveWorkflow
+    ↓
+MediaFormulationAgent.design_medium()
+    ├─→ KGReasoningAgent.query_organism()
+    │       ↓ (organism → requirements)
+    ├─→ MediaRoleAgent.classify_roles()
+    │       ↓ (ingredients → role coverage)
+    ├─→ GenMediaConcAgent.predict_concentrations()
+    │       ↓ (ingredients → ranges)
+    ├─→ ChemistryAgent.validate_compatibility()
+    │       ↓ (formulation → chemistry check)
+    ├─→ LiteratureAgent.find_evidence()
+    │       ↓ (ingredients → citations)
+    └─→ AlternateIngredientAgent.find_alternatives()
+            ↓ (ingredients → substitutes)
+            ↓
+    MERGE results → comprehensive formulation
+</code></pre>
+<h3 id="type-3-iterative-loops">Type 3: Iterative Loops</h3>
+<p><strong>Example: Optimization Loop</strong></p>
+<pre><code>INITIAL: v10 experimental data
+    ↓
+1. analyze_response_surfaces.py → GP models
+    ↓
+2. generate_optimization_report.py → Sobol + BO
+    ↓
+3. recommend_v14_design.py → v14 factor ranges
+    ↓
+4. design_maxpro_optblock.py → v14 experimental design
+    ↓
+5. Run v14 experiments → NEW DATA
+    ↓
+6. REPEAT: fit new GP models with v14 data
+    ↓
+    → v15 recommendations
+</code></pre>
+<h3 id="type-4-ensemble-aggregation">Type 4: Ensemble Aggregation</h3>
+<p><strong>Example: Growth Prediction Ensemble</strong></p>
+<pre><code>PredictGrowthHybridSkill
+    ├─→ GEMsemblerAgent.predict_growth() → FBA prediction
+    ├─→ GrowthCodonAgent.predict_from_cub() → Codon bias prediction
+    └─→ GapMindAgent.check_auxotrophy() → Pathway completeness
+            ↓
+    ReconcileAgent.reconcile_predictions()
+            ↓ (weighted average by confidence)
+    RESULT: Ensemble growth prediction
+</code></pre>
+<p><strong>Example: Response Surface Ensemble</strong></p>
+<pre><code>EnsembleOptimizationAgent
+    ├─→ GaussianProcessRegressor (GP)
+    ├─→ PolynomialRegressor (Poly)
+    └─→ RandomForestRegressor (RF)
+            ↓
+    fit_ensemble() → weighted predictions
+            ↓ (weights by cross-validation R²)
+    suggest_next_experiments() → Bayesian optimization on ensemble mean
+            ↓
+    RESULT: Top 20 suggestions with uncertainty
+</code></pre>
+<h3 id="type-5-validation-cascades">Type 5: Validation Cascades</h3>
+<p><strong>Example: Formulation Validation</strong></p>
+<pre><code>ValidateFormulationComprehensiveSkill
+    ↓
+1. MediaRoleAgent.check_completeness()
+    ├─ Carbon source? ✓/✗
+    ├─ Nitrogen source? ✓/✗
+    ├─ Phosphate source? ✓/✗
+    └─ All essential roles? ✓/✗
+        ↓ (if ✗, FAIL with suggestions)
+2. ChemistryAgent.validate_compatibility()
+    ├─ Osmolarity &lt; 900? ✓/✗
+    ├─ pH in range 5-9? ✓/✗
+    ├─ Precipitation risk? ✓/✗
+    └─ C:N ratio 1.5-120? ✓/✗
+        ↓ (if ✗, FAIL with warnings)
+3. MetabolicSourceAgent.check_utilization()
+    ├─ Organism can use C source? ✓/✗
+    └─ Organism can use N source? ✓/✗
+        ↓
+    RESULT: Validation report (PASS/FAIL with details)
+</code></pre>
+<hr />
+<h2 id="pipelines-and-workflows">Pipelines and Workflows</h2>
+<h3 id="main-pipeline-experimental-analysis-dual-mode">Main Pipeline: Experimental Analysis (Dual-Mode)</h3>
+<p><strong>Command:</strong> <code>just analyze-experimental &lt;DATA_DIR&gt;</code></p>
+<p><strong>Directory Convention:</strong></p>
+<pre><code>Input:  data/experimental/plate_designs_v10_maxprooptblock_long__results/
+Output: outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_{absolute,relative}/
+</code></pre>
+<p><strong>Workflow:</strong></p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│  Step 1: Replicate Statistics (analyze_plate_replicates.py)   │
+│  - Compute mean, std, CV, SEM per condition                    │
+│  - Handle missing data, outliers                               │
+│  - Separate control baseline from variations                   │
+├─────────────────────────────────────────────────────────────────┤
+│  Step 2: Clustering (cluster_heatmap_replicates.py)            │
+│  - Hierarchical clustering (Ward linkage)                      │
+│  - Assign cluster IDs                                          │
+│  - Generate cluster descriptions                               │
+├─────────────────────────────────────────────────────────────────┤
+│  Step 3: Visualization (visualize_plate_data.py)               │
+│  - Growth curves, dose-response, heatmaps                      │
+│  - PCA ingredient space                                        │
+│  - Replicate variability plots                                 │
+├─────────────────────────────────────────────────────────────────┤
+│  Step 4: Response Surfaces (analyze_response_surfaces.py)      │
+│  - Fit GP models to OD600, Nd_uM                               │
+│  - Predict over design space                                   │
+│  - Pareto frontier (experimental data)                         │
+│  - 3D surface plots, contour maps                              │
+├─────────────────────────────────────────────────────────────────┤
+│  Step 5: Optimization Report (generate_optimization_report.py) │
+│  - Pareto frontier on GP surface (NOVEL OPTIMA)                │
+│  - Bayesian optimization (EI acquisition)                      │
+│  - Sobol sensitivity analysis                                  │
+│  - Boundary effect detection                                   │
+│  - Uncertainty quantification                                  │
+├─────────────────────────────────────────────────────────────────┤
+│  Step 6: v14 Recommendations (recommend_v14_design.py)         │
+│  - Auto-generate factor range adjustments                      │
+│  - Priority ranking (Sobol + EI + boundary)                    │
+│  - LinkML validation                                           │
+│  - Export YAML + CSV + provenance JSON                         │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Outputs:</strong> 38 files total
+- 16 files (absolute mode): 3 TSV + 10 plots + 3 response surface files
+- 16 files (relative mode): 3 TSV + 10 plots + 3 response surface files
+- 5 files (clustering): 2 plots + 2 data files + 1 description
+- 8 files (optimization absolute): 1 report + 6 CSVs + 8 plots
+- 3 files (v14 recommendations): 1 YAML + 1 CSV + 1 JSON</p>
+<h3 id="workflow-media-design-comprehensive">Workflow: Media Design (Comprehensive)</h3>
+<p><strong>Command:</strong> Use <code>recommend-media-comprehensive</code> skill</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│  Input: Organism name, growth conditions                       │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 1: Knowledge Gathering                                  │
+│  - KGReasoningAgent → Query KG-Microbe                         │
+│  - LiteratureAgent → Search PubMed                             │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 2: Initial Formulation                                  │
+│  - MediaRoleAgent → Identify required roles                    │
+│  - GenMediaConcAgent → Predict concentrations                  │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 3: Validation &amp; Refinement                              │
+│  - ChemistryAgent → Check compatibility                        │
+│  - MediaRoleAgent → Verify completeness                        │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 4: Enhancement                                          │
+│  - AlternateIngredientAgent → Suggest alternatives             │
+│  - CofactorMediaAgent → Optimize cofactors                     │
+├─────────────────────────────────────────────────────────────────┤
+│  Output: Markdown report with formulation + evidence           │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="workflow-doe-generation">Workflow: DoE Generation</h3>
+<p><strong>Command:</strong> <code>just design-maxpro &lt;FACTORS_CSV&gt; &lt;N_SAMPLES&gt; &lt;N_PLATES&gt;</code></p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│  Input: Factor definitions (name, min, max, type)             │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 1: MaxPro Optimal Design                                │
+│  - MaxProOptBlockAgent.generate_design()                       │
+│  - Latin Hypercube initialization                              │
+│  - MaxPro optimization (1000 iterations)                       │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 2: Blocking Optimization                                │
+│  - Assign samples to plates (blocks)                           │
+│  - Minimize blocking effects                                   │
+├─────────────────────────────────────────────────────────────────┤
+│  Stage 3: Quality Evaluation                                   │
+│  - Compute MaxPro criterion                                    │
+│  - Compute D-optimality                                        │
+│  - Check space-filling properties                              │
+├─────────────────────────────────────────────────────────────────┤
+│  Output: Design CSV + quality report                           │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="usage-examples">Usage Examples</h2>
+<h3 id="example-1-complete-experimental-analysis">Example 1: Complete Experimental Analysis</h3>
+<pre><code class="language-bash"># Run full dual-mode pipeline (absolute + relative)
+just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results
+
+# Results in:
+# - outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/
+#   - control_statistics.tsv
+#   - processed_data_absolute.tsv
+#   - replicate_statistics_absolute.tsv
+#   - 10 plots (growth curves, PCA, heatmaps, etc.)
+#   - response_surfaces/ (GP models, Pareto frontier)
+#   - optimization/ (OPTIMIZATION_REPORT, Sobol, BO, plots)
+# - outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_relative/
+#   - [same structure for relative mode]
+# - outputs/recommendations/
+#   - recommendations_v14.yaml (LinkML-validated)
+#   - v14_factor_recommendations.csv
+#   - v14_generation_provenance.json
+</code></pre>
+<h3 id="example-2-interpret-optimization-report">Example 2: Interpret Optimization Report</h3>
+<pre><code class="language-bash"># Read optimization report
+cat outputs/.../optimization/OPTIMIZATION_REPORT_absolute.md
+
+# Section 1: Executive Summary
+# - Best experimental condition: OD600=1.234
+# - Best predicted condition (GP surface): OD600=1.456 (NOVEL)
+
+# Section 2: Pareto Frontier
+# - 12 experimental Pareto points
+# - 23 predicted Pareto points (not in experimental data)
+
+# Section 3: Bayesian Optimization
+# - Top 20 next experiments ranked by Expected Improvement
+# - EI scores: 0.0076, 0.0059, 0.0053, ...
+
+# Section 4: Sensitivity Analysis (Sobol) — round-1 v10 values (#501;
+#   round-2 differs in kind: Phosphate ST=0.653, PQQ ST=0.060)
+# - (NH4)2SO4_mM: ST=0.521 (HIGH IMPACT)
+# - Succinate_mM: ST=0.380 (HIGH IMPACT)
+# - Total_Phosphate_mM: ST=0.326 (HIGH IMPACT)
+# - PQQ: ST=0.244 (LOW IMPACT)
+
+# Section 5: Boundary Effects
+# - Succinate_mM at UPPER boundary → EXPAND_UPPER recommended
+# - Total_Phosphate_mM at LOWER boundary → EXPAND_LOWER recommended
+
+# Section 6: Uncertainty
+# - Mean GP std: 0.179
+# - High-uncertainty regions: 99.9% (explore more!)
+</code></pre>
+<h3 id="example-3-use-v14-recommendations">Example 3: Use v14 Recommendations</h3>
+<pre><code class="language-bash"># Review v14 recommendations
+cat outputs/recommendations/recommendations_v14.yaml
+
+# Example recommendation:
+# - ingredient: (NH4)2SO4_mM_first
+#   current_range: [1.90, 28.45]
+#   recommended_range: [1.90, 42.67]  # 50% increase
+#   adjustment_type: EXPAND_UPPER
+#   sobol_index: 0.520
+#   boundary_effect: UPPER
+#   priority: HIGH
+#   rationale: &quot;High impact (ST=0.52) + at upper boundary&quot;
+
+# Use recommendations to generate v14 MaxPro design
+python scripts/design_maxpro_optblock.py \
+    --factors-from-yaml outputs/recommendations/recommendations_v14.yaml \
+    --n-samples 96 \
+    --n-blocks 4 \
+    --output-dir data/designs/v14/
+</code></pre>
+<h3 id="example-4-design-media-for-new-organism">Example 4: Design Media for New Organism</h3>
+<pre><code class="language-python">from microgrowagents.skills.workflows import RecommendMediaComprehensiveWorkflow
+
+# Initialize workflow
+workflow = RecommendMediaComprehensiveWorkflow(
+    db_path=&quot;data/processed/microgrow.duckdb&quot;
+)
+
+# Design media
+result = workflow.run(
+    query=&quot;Design growth medium for Methylococcus capsulatus&quot;,
+    organism=&quot;Methylococcus capsulatus&quot;,
+    temperature=37.0,
+    pH=7.0,
+    output_format=&quot;markdown&quot;
+)
+
+# Result includes:
+# - Complete ingredient list with concentrations
+# - Evidence from KG-Microbe and literature
+# - Chemistry validation (osmolarity, pH, precipitation)
+# - Alternative ingredients
+# - Confidence scores
+
+print(result[&quot;formulation&quot;])
+</code></pre>
+<h3 id="example-5-predict-growth-with-ensemble">Example 5: Predict Growth with Ensemble</h3>
+<pre><code class="language-python">from microgrowagents.skills.core.modeling import PredictGrowthHybridSkill
+
+# Initialize hybrid prediction skill
+skill = PredictGrowthHybridSkill(db_path=&quot;data/processed/microgrow.duckdb&quot;)
+
+# Predict growth
+result = skill.run(
+    organism=&quot;Methylorubrum extorquens AM1&quot;,
+    media_composition={
+        &quot;Methanol_mM&quot;: 50.0,
+        &quot;NH4_2SO4_mM&quot;: 10.0,
+        &quot;Total_Phosphate_mM&quot;: 40.0,
+        &quot;Succinate_mM&quot;: 20.0,
+        &quot;PQQ_uM&quot;: 3.0,
+        &quot;CoCl2_uM&quot;: 20.0,
+        # ... other ingredients
+    }
+)
+
+# Result includes:
+# - Ensemble growth prediction (FBA + Codon + GAPMind)
+# - Individual model predictions
+# - Confidence scores
+# - Limiting nutrients
+# - Auxotrophy warnings
+
+print(f&quot;Predicted OD600: {result['predicted_od600']:.3f}&quot;)
+print(f&quot;Confidence: {result['confidence']:.1%}&quot;)
+print(f&quot;Limiting: {result['limiting_nutrients']}&quot;)
+</code></pre>
+<h3 id="example-6-sequential-agent-workflow-evidence-extraction">Example 6: Sequential Agent Workflow - Evidence Extraction</h3>
+<pre><code class="language-python">from microgrowagents.agents.evidence_extraction_orchestrator import EvidenceExtractionOrchestrator
+from pathlib import Path
+
+# Initialize orchestrator
+orchestrator = EvidenceExtractionOrchestrator(
+    csv_path=Path(&quot;data/raw/mp_medium_ingredient_properties.csv&quot;),
+    pdf_dir=Path(&quot;data/pdfs&quot;),
+    abstract_dir=Path(&quot;data/abstracts&quot;)
+)
+
+# Run extraction (dry-run first to validate)
+result = orchestrator.run(
+    dry_run=True,  # Don't modify CSV
+    sample_size=5  # Test on 5 ingredients
+)
+
+print(f&quot;Organisms extracted: {result['organisms_extracted']}&quot;)
+print(f&quot;Evidence snippets: {result['evidence_snippets_extracted']}&quot;)
+print(f&quot;Validation errors: {len(result['validation_errors'])}&quot;)
+
+# If validation passes, run actual extraction
+if len(result['validation_errors']) == 0:
+    result = orchestrator.run(
+        dry_run=False,
+        sample_size=None  # Process all ingredients
+    )
+</code></pre>
+<hr />
+<h2 id="quick-reference-tables">Quick Reference Tables</h2>
+<h3 id="agents-by-function">Agents by Function</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Agents</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Knowledge</strong></td>
+<td>KGReasoningAgent, LiteratureAgent, SQLAgent, SheetQueryAgent</td>
+<td>Organism requirements, evidence gathering, database queries</td>
+</tr>
+<tr>
+<td><strong>Modeling</strong></td>
+<td>GEMsemblerAgent, GapMindAgent, GenomeFunctionAgent, TransporterAgent</td>
+<td>Growth prediction, auxotrophy detection, pathway analysis</td>
+</tr>
+<tr>
+<td><strong>Chemistry</strong></td>
+<td>ChemistryAgent, MediaPhCalculator</td>
+<td>Osmolarity, pH, precipitation, compatibility</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>SensitivityAnalysisAgent, EnsembleOptimizationAgent</td>
+<td>Sobol sensitivity, Bayesian optimization, ensemble predictions</td>
+</tr>
+<tr>
+<td><strong>Media Design</strong></td>
+<td>MediaFormulationAgent, AlternateIngredientAgent, GenMediaConcAgent, MediaRoleAgent</td>
+<td>Formulation, concentration prediction, alternative ingredients</td>
+</tr>
+<tr>
+<td><strong>DoE</strong></td>
+<td>MaxProOptBlockAgent</td>
+<td>Optimal experimental designs, blocked designs</td>
+</tr>
+<tr>
+<td><strong>Evidence</strong></td>
+<td>PDFEvidenceExtractor, EvidenceExtractionOrchestrator, IngredientEffectsEnrichmentAgent</td>
+<td>Evidence extraction, database enrichment</td>
+</tr>
+<tr>
+<td><strong>Organism-Specific</strong></td>
+<td>LanthanideGenesAgent, GrowthCodonAgent, AnalogyReasoningAgent</td>
+<td>Methylotrophs, codon bias, cross-organism inference</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skills-by-workflow-stage">Skills by Workflow Stage</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Skills</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Design</strong></td>
+<td>recommend-media, recommend-media-comprehensive, find-alternates, design-maxpro-optblock</td>
+<td>Media formulations, DoE matrices</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>validate-media, validate-formulation-comprehensive, classify-role, check-carbon-sources</td>
+<td>Validation reports, warnings</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>analyze-sensitivity, recommend-next-design, interpret-experimental-results</td>
+<td>Sobol indices, BO suggestions, biological interpretation</td>
+</tr>
+<tr>
+<td><strong>Modeling</strong></td>
+<td>predict-growth, predict-growth-hybrid, analyze-gaps, analyze-cofactors</td>
+<td>Growth predictions, auxotrophies, cofactor requirements</td>
+</tr>
+<tr>
+<td><strong>Optimization</strong></td>
+<td>optimize-growth-conditions, generate-optimization-report, recommend-v14-design</td>
+<td>Optimized formulations, v14 recommendations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scripts-by-category">Scripts by Category</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Scripts</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>run_dual_analysis.py</td>
+<td>Orchestrate experimental analysis</td>
+</tr>
+<tr>
+<td><strong>Statistics</strong></td>
+<td>analyze_plate_replicates.py, cluster_heatmap_replicates.py</td>
+<td>Replicate stats, clustering</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong></td>
+<td>visualize_plate_data.py</td>
+<td>Publication plots</td>
+</tr>
+<tr>
+<td><strong>Response Surfaces</strong></td>
+<td>analyze_response_surfaces.py, model_growth_response.py</td>
+<td>GP fitting, surface plots</td>
+</tr>
+<tr>
+<td><strong>Optimization</strong></td>
+<td>generate_optimization_report.py, suggest_next_experiments.py</td>
+<td>Sobol, BO, Pareto</td>
+</tr>
+<tr>
+<td><strong>Recommendations</strong></td>
+<td>recommend_v14_design.py</td>
+<td>Auto-generate v14 YAML</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>validate_analysis_outputs.py, validate_linkml_cli.py</td>
+<td>Output schema validation</td>
+</tr>
+<tr>
+<td><strong>DOI/Citations</strong></td>
+<td>validate_failed_dois.py, download_all_pdfs_automated.py</td>
+<td>DOI validation, PDF download</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="documentation-index">Documentation Index</h2>
+<ul>
+<li><strong>This File:</strong> Complete agent/skill/tool reference</li>
+<li><strong>CLAUDE.md:</strong> Project instructions, quick start commands</li>
+<li><strong>STATUS.md:</strong> Current project status, metrics, DOI coverage</li>
+<li><strong>COFACTOR_REFERENCE.md:</strong> Complete cofactor reference with TSV files</li>
+<li><strong>OPTIMIZATION_GUIDE.md:</strong> Detailed optimization system guide</li>
+<li><strong>OPTIMIZATION_QUICK_REFERENCE.md:</strong> Quick command reference for optimization</li>
+<li><strong>notes/:</strong> Research notes, DOI corrections, session summaries</li>
+<li><strong>tests/:</strong> Test files with usage examples (doctest format)</li>
+</ul>
+<h2 id="cofactor-reference">Cofactor Reference</h2>
+<p>Complete cofactor information available in TSV format:
+- <code>data/references/cofactors_complete.tsv</code> - All 60 cofactors with CHEBI IDs, EC associations, usage tracking
+- <code>data/references/cofactors_metals.tsv</code> - Metal and rare earth element subset (19 cofactors including 5 lanthanides)</p>
+<p><strong>Generate:</strong> <code>just generate-cofactor-reference</code></p>
+<p><strong>See:</strong> <a href="../COFACTOR_REFERENCE/">COFACTOR_REFERENCE.md</a> for complete documentation including:
+- Cofactor categories (vitamins, metals, nucleotides, energy, other)
+- Ontology mappings (CHEBI, CAS-RN, PubChem)
+- Usage tracking (which agents/skills use each cofactor)
+- MP medium providers
+- Individual lanthanide elements (La, Ce, Nd, Pr, Dy) for XoxF-MDH pathway</p>
+<hr />
+<h2 id="version-history">Version History</h2>
+<ul>
+<li><strong>v1.5</strong> (2026-03-12): Added cofactor reference TSV files, complete cofactor documentation</li>
+<li><strong>v1.4</strong> (2026-02-16): Added optimization report, v14 recommendations, sequential workflows</li>
+<li><strong>v1.3</strong> (2026-02-15): Added response surface analysis, ensemble optimization</li>
+<li><strong>v1.2</strong> (2026-02-14): Added experimental analysis pipeline, clustering</li>
+<li><strong>v1.1</strong> (2026-02-10): Added evidence extraction, DOI validation</li>
+<li><strong>v1.0</strong> (2026-01-10): Initial agents and skills framework</li>
+</ul>
+<hr />
+<p><strong>For Questions or Issues:</strong> See <code>CLAUDE.md</code> or open an issue on GitHub.</p>
+<hr />
+<h2 id="audit-enabled-workflows">Audit-Enabled Workflows</h2>
+<h3 id="researchauditor-integration">ResearchAuditor Integration</h3>
+<p><strong>Purpose:</strong> Continuous workflow monitoring, multi-scale auditing, and checkpoint-based validation for scientific reproducibility.</p>
+<p>All agents and skills can be audit-enabled for real-time monitoring and validation:</p>
+<h4 id="agent-level-audit">Agent-Level Audit</h4>
+<pre><code class="language-python"># Enable audit for any agent
+agent = KGReasoningAgent(enable_audit=True, enable_provenance=True)
+
+# Execute with expected outputs
+result = agent.execute(
+    query=&quot;What are Methylorubrum AM1 nutrient requirements?&quot;,
+    organism=&quot;Methylorubrum extorquens AM1&quot;,
+    _expected_outputs=[&quot;requirements.yaml&quot;]  # Optional validation
+)
+
+# Check audit results
+if &quot;_audit&quot; in result:
+    print(f&quot;Audit verdict: {result['_audit']['verdict']}&quot;)
+    print(f&quot;Session ID: {result['_audit']['session_id']}&quot;)
+</code></pre>
+<p><strong>Supported Agents:</strong>
+- All agents inheriting from <code>BaseAgent</code> support <code>enable_audit=True</code> parameter
+- Audit runs automatically after successful execution
+- Verdict: PASS / WARNING / FAIL</p>
+<h4 id="skill-level-audit">Skill-Level Audit</h4>
+<pre><code class="language-python"># Enable audit for any skill
+skill = QueryKGMicrobeSkill(enable_audit=True)
+
+# Execute with validation
+result_json = skill.run(
+    output_format=&quot;json&quot;,
+    query=&quot;organism requirements&quot;
+)
+
+result = json.loads(result_json)
+
+# Audit results included if validate_outputs=True in skill metadata
+if &quot;_audit&quot; in result:
+    print(f&quot;Audit verdict: {result['_audit']['verdict']}&quot;)
+</code></pre>
+<p><strong>Skill Metadata for Audit:</strong></p>
+<pre><code class="language-python">class MyAuditedSkill(BaseSkill):
+    def get_metadata(self) -&gt; SkillMetadata:
+        return SkillMetadata(
+            name=&quot;my-skill&quot;,
+            description=&quot;Skill with audit support&quot;,
+            category=&quot;core&quot;,
+            validate_outputs=True,  # Enable audit validation
+            expected_outputs=[&quot;col1&quot;, &quot;col2&quot;],  # Expected schema
+            output_schema=&quot;my_schema&quot;  # Optional LinkML schema
+        )
+</code></pre>
+<h4 id="workflow-level-audit">Workflow-Level Audit</h4>
+<p>Multi-step workflows with checkpoints:</p>
+<pre><code class="language-python">from microgrowagents.agents.analysis.research_auditor import ResearchAuditor
+
+workflow_id = str(uuid.uuid4())
+auditor = ResearchAuditor(enable_provenance=True)
+
+# Register workflow
+auditor.workflow_monitor.register_workflow(
+    workflow_id=workflow_id,
+    config={
+        &quot;pipeline&quot;: &quot;mp_plus_generation&quot;,
+        &quot;steps&quot;: 5,
+        &quot;workflow_type&quot;: &quot;design_generation&quot;
+    }
+)
+
+# Step 1: Execute agent
+kg_result = kg_agent.execute(query=&quot;...&quot;)
+
+# Create checkpoint
+checkpoint_1 = auditor.create_checkpoint(
+    workflow_id=workflow_id,
+    step_number=1,
+    session_id=kg_result.get(&quot;session_id&quot;)
+)
+
+# Save checkpoint
+auditor.checkpoint_manager.save_checkpoint(
+    checkpoint_1,
+    output_dir / &quot;audits&quot; / workflow_id
+)
+
+# Assess whether to proceed (pause/assess/apply pattern)
+proceed, reason = auditor.checkpoint_manager.assess_proceed(
+    checkpoint_1,
+    rules={&quot;halt_on_fail&quot;: True}
+)
+
+if not proceed:
+    raise WorkflowHaltedError(f&quot;Step 1 failed: {reason}&quot;)
+</code></pre>
+<h4 id="pipeline-level-audit">Pipeline-Level Audit</h4>
+<p>End-to-end pipeline validation:</p>
+<pre><code class="language-python"># Final pipeline audit with input validation
+final_audit = auditor.run(
+    query=&quot;Audit complete pipeline&quot;,
+    scope=&quot;pipeline&quot;,
+    pipeline_id=f&quot;my_pipeline_{workflow_id}&quot;,
+    input_dir=data_dir,
+    input_checksums=checksums  # SHA256 checksums
+)
+
+# Generate reports
+auditor.report_generator.generate_markdown_report(
+    final_audit,
+    output_dir / &quot;AUDIT_REPORT.md&quot;
+)
+</code></pre>
+<h3 id="audit-workflows-just-recipes">Audit Workflows (Just Recipes)</h3>
+<p><strong>MP_plus v10 Generation with Audit:</strong></p>
+<pre><code class="language-bash">just generate-mp-plus-v10-audited
+</code></pre>
+<p><strong>Experimental Analysis with Audit:</strong></p>
+<pre><code class="language-bash">just analyze-experimental-audited data/experimental/v10_results
+</code></pre>
+<p><strong>Minimal Audit (faster, essential checks only):</strong></p>
+<pre><code class="language-bash">just analyze-experimental-audited-minimal data/experimental/v10_results
+</code></pre>
+<h3 id="audit-output-structure">Audit Output Structure</h3>
+<pre><code>output_dir/
+├── audits/
+│   └── {workflow_id}/
+│       ├── audit_report.json         # Machine-readable report
+│       ├── AUDIT_REPORT.md          # Human-readable report
+│       ├── input_checksums.json     # Input data validation
+│       └── checkpoints/             # Per-step checkpoints
+│           ├── checkpoint_001.json
+│           ├── checkpoint_002.json
+│           └── ...
+└── {pipeline_outputs}/              # Pipeline-specific outputs
+</code></pre>
+<h3 id="audit-scales">Audit Scales</h3>
+<table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Scope</th>
+<th>When to Use</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tool</strong></td>
+<td>Single skill output</td>
+<td>Validate file schema</td>
+<td>Skill with <code>validate_outputs=True</code></td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>Single agent execution</td>
+<td>Track agent session</td>
+<td>Agent with <code>enable_audit=True</code></td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>Multi-agent sequence</td>
+<td>Monitor complex workflows</td>
+<td>MP_plus generation pipeline</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>End-to-end process</td>
+<td>Full reproducibility audit</td>
+<td>Experimental analysis pipeline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checkpoint-based-validation">Checkpoint-Based Validation</h3>
+<p><strong>Pause/Assess/Apply Pattern:</strong></p>
+<ol>
+<li><strong>Pause:</strong> Create checkpoint after each major step</li>
+<li><strong>Assess:</strong> Evaluate checkpoint verdict (PASS/WARNING/FAIL)</li>
+<li><strong>Apply:</strong> Proceed only if assessment passes</li>
+</ol>
+<pre><code class="language-python"># Checkpoint rules
+rules = {
+    &quot;halt_on_fail&quot;: True,      # Stop on FAIL verdict
+    &quot;halt_on_warning&quot;: False,  # Continue on WARNING
+    &quot;require_human_approval&quot;: False  # Auto-proceed or manual
+}
+
+proceed, reason = auditor.checkpoint_manager.assess_proceed(
+    checkpoint,
+    rules=rules
+)
+</code></pre>
+<h3 id="audit-verdicts">Audit Verdicts</h3>
+<ul>
+<li><strong>PASS</strong>: All validations successful</li>
+<li><strong>WARNING</strong>: Minor issues detected (e.g., missing optional files)</li>
+<li><strong>FAIL</strong>: Critical issues detected (e.g., missing required files, schema mismatch)</li>
+<li><strong>SKIP</strong>: Audit disabled or not applicable</li>
+</ul>
+<h3 id="benefits">Benefits</h3>
+<ol>
+<li><strong>Scientific Reproducibility:</strong> Complete audit trails for all workflows</li>
+<li><strong>Error Detection:</strong> Catch issues early with checkpoint validation</li>
+<li><strong>Transparency:</strong> Human-readable reports for scientific documentation</li>
+<li><strong>Compliance:</strong> bbop-skills framework alignment for local-first AI systems</li>
+<li><strong>Quality Assurance:</strong> Automated validation of outputs and schemas</li>
+</ol>
+<h3 id="see-also">See Also</h3>
+<ul>
+<li><strong>ResearchAuditor Implementation:</strong> <code>src/microgrowagents/agents/analysis/research_auditor.py</code></li>
+<li><strong>Audit Tests:</strong> <code>tests/agents/test_research_auditor.py</code> (26 tests)</li>
+<li><strong>Base Infrastructure:</strong> <code>tests/skills/test_base_skill_audit.py</code>, <code>tests/agents/test_base_agent_audit.py</code></li>
+<li><strong>Audit Report Template:</strong> <code>.claude/provenance/README.md</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

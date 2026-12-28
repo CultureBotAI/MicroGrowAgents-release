@@ -1,0 +1,2142 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/EXPERIMENTAL_ANALYSIS_SCHEMA/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Experimental Analysis Schema and Output Validation - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#experimental-analysis-schema-and-output-validation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Experimental Analysis Schema and Output Validation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-data-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Data Traceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-file-prefixing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output File Prefixing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schema Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#top-level-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top-Level Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Top-Level Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimentalanalysisdataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExperimentalAnalysisDataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysismetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AnalysisMetadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-file-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output File Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output File Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#outputfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OutputFile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualizationoutput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VisualizationOutput
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validation System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validator-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validator Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validator Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimentalanalysisvalidator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExperimentalAnalysisValidator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validation Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analysisoutputvalidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AnalysisOutputValidation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-validation-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export Validation Reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-with-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration with Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integration with Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#just-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Just Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#script-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected Output Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expected Output Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistical-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustering-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustering Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Enumerations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schema Enumerations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#normalization-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normalization Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustering-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustering Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linkage-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linkage Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distance-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distance Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustering-feature-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustering Feature Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimization Strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualization-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualization Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Best Practices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-script-developers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For Script Developers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For Users
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="experimental-analysis-schema-and-output-validation">Experimental Analysis Schema and Output Validation</h1>
+<h2 id="overview">Overview</h2>
+<p>The experimental analysis schema (<code>experimental_analysis_schema.yaml</code>) defines the structure and validation requirements for all outputs generated by the MicroGrowAgents analysis pipeline, including:</p>
+<ul>
+<li><strong>Statistical Processing</strong>: Replicate statistics, normalized data, control wells</li>
+<li><strong>Hierarchical Clustering</strong>: Clustered heatmaps, cluster assignments, summaries</li>
+<li><strong>Response Surface Modeling</strong>: Gaussian Process, polynomial, and random forest models</li>
+<li><strong>Optimization</strong>: Next experiment suggestions, ANOVA, sensitivity analysis</li>
+</ul>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="source-data-traceability">Source Data Traceability</h3>
+<p>All analysis outputs are labeled with a <strong>source data ID</strong> extracted from the experimental data directory:</p>
+<pre><code>data/experimental/plate_designs_v10_maxprooptblock_long__results
+                   └─────────────────┬──────────────────────────┘
+                            Source Data ID
+</code></pre>
+<p>This ID is used to:
+1. Track which experimental dataset produced which outputs
+2. Prefix output files for easy identification
+3. Enable cross-referencing between raw data and analysis results</p>
+<h3 id="output-file-prefixing">Output File Prefixing</h3>
+<p>Output files are automatically prefixed with a shortened version of the source data ID:</p>
+<pre><code>Source Data ID:  plate_designs_v10_maxprooptblock_long__results
+Output Prefix:   v10_maxprooptblock_long__results_
+
+Example files:
+  ✅ v10_maxprooptblock_long__results_clustered_heatmap_growth.pdf
+  ✅ v10_maxprooptblock_long__results_cluster_assignments_growth.csv
+  ❌ clustered_heatmap_growth.pdf  (missing prefix - fails validation)
+</code></pre>
+<h2 id="schema-structure">Schema Structure</h2>
+<h3 id="top-level-classes">Top-Level Classes</h3>
+<h4 id="experimentalanalysisdataset"><code>ExperimentalAnalysisDataset</code></h4>
+<p>Complete analysis results container with:
+- <code>analysis_metadata</code>: Analysis run metadata (dates, paths, source data ID)
+- <code>statistical_results</code>: Statistical processing outputs
+- <code>clustering_results</code>: Hierarchical clustering outputs
+- <code>optimization_results</code>: Optimization and modeling outputs</p>
+<h4 id="analysismetadata"><code>AnalysisMetadata</code></h4>
+<p>Metadata about the analysis run:
+- <code>source_data_id</code>: Identifier from experimental data directory
+- <code>output_prefix</code>: Prefix applied to all output files
+- <code>input_data_path</code>: Path to source experimental data
+- <code>n_conditions</code>: Number of unique conditions analyzed
+- <code>n_replicates_per_condition</code>: Replicates per condition</p>
+<h3 id="output-file-tracking">Output File Tracking</h3>
+<h4 id="outputfile"><code>OutputFile</code></h4>
+<p>Tracks individual output files with validation metadata:
+- <code>file_path</code>: Path to file
+- <code>file_type</code>: Type (TSV, CSV, PDF, PNG, etc.)
+- <code>file_exists</code>: Whether file exists
+- <code>file_size_bytes</code>: Size in bytes
+- <code>n_rows</code>, <code>n_columns</code>: Dimensions for tabular files
+- <code>checksum_md5</code>: MD5 checksum for integrity verification</p>
+<h4 id="visualizationoutput"><code>VisualizationOutput</code></h4>
+<p>Specialized tracking for visualization files:
+- <code>visualization_type</code>: Type of plot (heatmap, PCA, response surface, etc.)
+- <code>format</code>: File format (PDF, PNG, SVG)
+- <code>description</code>: Human-readable description</p>
+<h2 id="validation-system">Validation System</h2>
+<h3 id="validator-classes">Validator Classes</h3>
+<h4 id="experimentalanalysisvalidator"><code>ExperimentalAnalysisValidator</code></h4>
+<p>Main validator class in <code>src/microgrowagents/utils/analysis_output_validator.py</code></p>
+<p><strong>Key Methods:</strong></p>
+<pre><code class="language-python"># Extract source data ID from path
+source_id = validator.extract_source_data_id(
+    Path(&quot;data/experimental/plate_designs_v10_...&quot;)
+)
+# Returns: &quot;plate_designs_v10_maxprooptblock_long__results&quot;
+
+# Generate output file prefix
+prefix = validator.generate_output_prefix(source_id)
+# Returns: &quot;v10_maxprooptblock_long__results_&quot;
+
+# Validate statistical outputs
+result = validator.validate_statistical_outputs(
+    output_dir=Path(&quot;outputs/experimental_analysis&quot;),
+    source_data_id=source_id
+)
+
+# Validate clustering outputs
+result = validator.validate_clustering_outputs(
+    output_dir=Path(&quot;outputs/clustering&quot;),
+    source_data_id=source_id,
+    feature_type=&quot;growth&quot;
+)
+
+# Validate all analysis outputs at once
+results = validator.validate_all_analysis_outputs(
+    base_output_dir=Path(&quot;outputs&quot;),
+    source_data_id=source_id
+)
+</code></pre>
+<h3 id="validation-results">Validation Results</h3>
+<h4 id="analysisoutputvalidation"><code>AnalysisOutputValidation</code></h4>
+<p>Validation results with:
+- <code>analysis_id</code>: Identifier for this validation run
+- <code>files_validated</code>: List of individual file validations
+- <code>n_expected</code>: Number of required files
+- <code>n_found</code>: Number of files found
+- <code>n_missing</code>: Number of missing required files
+- <code>overall_passed</code>: Boolean indicating success/failure
+- <code>validation_summary</code>: Human-readable summary</p>
+<p><strong>Example Output:</strong></p>
+<pre><code>Analysis Output Validation: clustering_growth_v10_maxprooptblock_long__results
+Output Directory: outputs/clustering
+Timestamp: 2026-02-10T23:00:00
+
+Files Summary:
+  Expected: 4
+  Found: 4
+  Missing: 0
+
+✅ Validation PASSED - All required files present
+</code></pre>
+<h3 id="export-validation-reports">Export Validation Reports</h3>
+<p>Export validation results for auditing:</p>
+<pre><code class="language-python"># Export as JSON
+validator.export_validation_report(
+    result,
+    Path(&quot;validation_report.json&quot;),
+    format=&quot;json&quot;
+)
+
+# Export as Markdown
+validator.export_validation_report(
+    result,
+    Path(&quot;validation_report.md&quot;),
+    format=&quot;markdown&quot;
+)
+</code></pre>
+<h2 id="integration-with-pipeline">Integration with Pipeline</h2>
+<h3 id="just-commands">Just Commands</h3>
+<p>The <code>analyze-experimental</code> command automatically validates outputs:</p>
+<pre><code class="language-bash">just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results
+</code></pre>
+<p><strong>Pipeline Steps:</strong>
+1. <strong>Statistical Processing</strong> → generates replicate statistics
+2. <strong>Exploratory Visualization</strong> → creates plots
+3. <strong>Hierarchical Clustering</strong> → produces clustered heatmaps
+4. <strong>Output Validation</strong> → verifies all files exist and are properly prefixed</p>
+<h3 id="script-integration">Script Integration</h3>
+<p>Scripts accept <code>--source-data-id</code> parameter:</p>
+<pre><code class="language-bash"># Clustering with source data ID
+uv run python scripts/cluster_heatmap_replicates.py \
+    outputs/experimental_analysis/replicate_statistics.tsv \
+    --output-dir outputs/clustering \
+    --source-data-id &quot;plate_designs_v10_maxprooptblock_long__results&quot; \
+    --feature-type growth
+</code></pre>
+<p>If not provided, the script attempts to auto-detect from the data file path.</p>
+<h2 id="expected-output-files">Expected Output Files</h2>
+<h3 id="statistical-processing">Statistical Processing</h3>
+<p>Required:
+- <code>processed_data_raw.tsv</code>
+- <code>replicate_statistics.tsv</code>
+- <code>processed_data_normalized.tsv</code> (if normalization enabled)
+- <code>control_statistics.tsv</code> (if controls present)</p>
+<p>Optional:
+- <code>growth_curves.pdf</code>, <code>growth_curves.png</code>
+- <code>dose_response_curves.pdf</code>, <code>dose_response_curves.png</code>
+- <code>heatmaps.pdf</code>, <code>heatmaps.png</code>
+- <code>replicate_variability.pdf</code>, <code>replicate_variability.png</code>
+- <code>pca_ingredient_space.pdf</code>, <code>pca_ingredient_space.png</code>
+- <code>summary_statistics.pdf</code>, <code>summary_statistics.png</code></p>
+<h3 id="clustering-analysis">Clustering Analysis</h3>
+<p>Required (with prefix):
+- <code>{prefix}_clustered_heatmap_{feature_type}.pdf</code>
+- <code>{prefix}_clustered_heatmap_{feature_type}.png</code>
+- <code>{prefix}_cluster_assignments_{feature_type}.csv</code>
+- <code>CLUSTERING_ANALYSIS_SUMMARY.md</code> (for growth feature type)</p>
+<p>Optional (with prefix):
+- <code>{prefix}_cluster_summary_{feature_type}.pdf</code>
+- <code>{prefix}_cluster_descriptions_{feature_type}.txt</code></p>
+<h3 id="optimization">Optimization</h3>
+<p>Required:
+- <code>models/gp_growth_model.pkl</code>
+- <code>models/polynomial_growth_model.pkl</code>
+- <code>models/rf_growth_model.pkl</code>
+- <code>models/model_comparison.tsv</code>
+- <code>next_round/next_experiments_v12.csv</code>
+- <code>next_round/design_rationale.md</code></p>
+<p>Optional:
+- <code>effects/main_effects.pdf</code>
+- <code>effects/anova_results.tsv</code>
+- <code>effects/sensitivity_indices.tsv</code>
+- <code>next_round/acquisition_scores.tsv</code>
+- <code>next_round/pareto_solutions.tsv</code>
+- <code>figures/predicted_vs_actual.pdf</code>
+- <code>figures/response_surfaces/</code> (directory)
+- <code>figures/acquisition_landscape.pdf</code>
+- <code>figures/pareto_front_analysis.pdf</code></p>
+<h2 id="schema-enumerations">Schema Enumerations</h2>
+<h3 id="file-types">File Types</h3>
+<ul>
+<li><code>TSV</code>, <code>CSV</code>, <code>JSON</code>, <code>YAML</code>, <code>MARKDOWN</code>, <code>TXT</code>, <code>PKL</code>, <code>PDF</code>, <code>PNG</code>, <code>SVG</code></li>
+</ul>
+<h3 id="normalization-methods">Normalization Methods</h3>
+<ul>
+<li><code>NONE</code>, <code>SUBTRACT_MEAN</code>, <code>Z_SCORE</code>, <code>MIN_MAX</code>, <code>LOG_TRANSFORM</code></li>
+</ul>
+<h3 id="clustering-methods">Clustering Methods</h3>
+<ul>
+<li><code>HIERARCHICAL</code>, <code>K_MEANS</code>, <code>DBSCAN</code></li>
+</ul>
+<h3 id="linkage-methods">Linkage Methods</h3>
+<ul>
+<li><code>WARD</code>, <code>SINGLE</code>, <code>COMPLETE</code>, <code>AVERAGE</code></li>
+</ul>
+<h3 id="distance-metrics">Distance Metrics</h3>
+<ul>
+<li><code>EUCLIDEAN</code>, <code>MANHATTAN</code>, <code>COSINE</code>, <code>CORRELATION</code></li>
+</ul>
+<h3 id="clustering-feature-types">Clustering Feature Types</h3>
+<ul>
+<li><code>GROWTH</code>: OD600 trajectory features</li>
+<li><code>INGREDIENTS</code>: Ingredient concentration features</li>
+<li><code>COMBINED</code>: Both growth and ingredient features</li>
+</ul>
+<h3 id="model-types">Model Types</h3>
+<ul>
+<li><code>GAUSSIAN_PROCESS</code>: GP Regression</li>
+<li><code>POLYNOMIAL</code>: Polynomial Response Surface (degree 2)</li>
+<li><code>RANDOM_FOREST</code>: Random Forest Regression</li>
+<li><code>GRADIENT_BOOSTING</code>: Gradient Boosting Regression</li>
+<li><code>NEURAL_NETWORK</code>: Neural Network (MLP)</li>
+</ul>
+<h3 id="optimization-strategies">Optimization Strategies</h3>
+<ul>
+<li><code>BAYESIAN_OPTIMIZATION</code>: Bayesian optimization with Expected Improvement</li>
+<li><code>LOCAL_SEARCH</code>: Local search around best conditions</li>
+<li><code>UNCERTAINTY_SAMPLING</code>: Sample high-uncertainty regions</li>
+<li><code>SPACE_FILLING</code>: Space-filling designs (MaxPro, LHS)</li>
+<li><code>HYBRID</code>: Hybrid multi-strategy approach</li>
+<li><code>ENSEMBLE</code>: Ensemble of multiple models</li>
+</ul>
+<h3 id="visualization-types">Visualization Types</h3>
+<ul>
+<li><code>GROWTH_CURVES</code>, <code>DOSE_RESPONSE</code>, <code>HEATMAP</code>, <code>CLUSTERED_HEATMAP</code></li>
+<li><code>PCA_PLOT</code>, <code>SCATTER_PLOT</code>, <code>RESPONSE_SURFACE</code></li>
+<li><code>MAIN_EFFECTS</code>, <code>INTERACTION_PLOT</code>, <code>PARETO_FRONT</code></li>
+<li><code>ACQUISITION_LANDSCAPE</code>, <code>BAR_CHART</code>, <code>BOX_PLOT</code></li>
+<li><code>REPLICATE_VARIABILITY</code></li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>Comprehensive test suite in <code>tests/test_analysis_output_validator.py</code>:</p>
+<pre><code class="language-bash"># Run all validator tests
+uv run pytest tests/test_analysis_output_validator.py -v
+
+# Run specific test
+uv run pytest tests/test_analysis_output_validator.py::TestExperimentalAnalysisValidator::test_validate_clustering_outputs_with_prefix -v
+</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="for-script-developers">For Script Developers</h3>
+<ol>
+<li>
+<p><strong>Always accept <code>source_data_id</code> parameter</strong>:
+   <code>python
+   def main(
+       data_file: str,
+       output_dir: str,
+       source_data_id: str = None,  # Add this
+       ...
+   ):</code></p>
+</li>
+<li>
+<p><strong>Generate output prefix and use it</strong>:
+   ```python
+   from microgrowagents.utils.analysis_output_validator import ExperimentalAnalysisValidator</p>
+</li>
+</ol>
+<p>validator = ExperimentalAnalysisValidator()
+   prefix = validator.generate_output_prefix(source_data_id)</p>
+<p># Use prefix for all output files
+   heatmap_file = output_dir / f"{prefix}clustered_heatmap.pdf"
+   ```</p>
+<ol>
+<li><strong>Add validation at end of script</strong>:
+   ```python
+   # Validate outputs
+   result = validator.validate_clustering_outputs(
+       output_dir=output_dir,
+       source_data_id=source_data_id
+   )</li>
+</ol>
+<p>if not result.overall_passed:
+       print(f"⚠️  Warning: {result.n_missing} required files missing")
+   ```</p>
+<h3 id="for-users">For Users</h3>
+<ol>
+<li>
+<p><strong>Always provide source data directory to justfile commands</strong>:
+   <code>bash
+   just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results</code></p>
+</li>
+<li>
+<p><strong>Check validation output</strong> at end of pipeline:
+   <code>✅ Validation PASSED - All required files present</code></p>
+</li>
+<li>
+<p><strong>Export validation reports</strong> for documentation:
+   <code>python
+   validator.export_validation_report(result, "validation_report.json", format="json")</code></p>
+</li>
+</ol>
+<h2 id="future-enhancements">Future Enhancements</h2>
+<ul>
+<li>[ ] Add schema validation using LinkML validators</li>
+<li>[ ] Implement automatic schema versioning</li>
+<li>[ ] Add provenance tracking to output files (who, when, how)</li>
+<li>[ ] Create validation dashboard/viewer</li>
+<li>[ ] Add file content validation (not just existence)</li>
+<li>[ ] Implement checksum verification for reproducibility</li>
+<li>[ ] Add output file metadata extraction (plot titles, data dimensions, etc.)</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><code>src/microgrowagents/schema/experimental_analysis_schema.yaml</code> - Full schema definition</li>
+<li><code>src/microgrowagents/utils/analysis_output_validator.py</code> - Validator implementation</li>
+<li><code>tests/test_analysis_output_validator.py</code> - Test suite</li>
+<li><code>project.justfile</code> - Analysis pipeline integration</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

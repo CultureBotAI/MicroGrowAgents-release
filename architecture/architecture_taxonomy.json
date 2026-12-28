@@ -1,0 +1,316 @@
+{
+  "categories": [
+    {
+      "name": "Knowledge & Database",
+      "agents": [
+        {
+          "name": "SQLAgent",
+          "file": "sql_agent.py"
+        },
+        {
+          "name": "SheetQueryAgent",
+          "file": "sheet_query_agent.py"
+        }
+      ]
+    },
+    {
+      "name": "Modeling",
+      "agents": [
+        {
+          "name": "GEMsemblerAgent",
+          "file": "gemsembler_agent.py"
+        },
+        {
+          "name": "GenomeFunctionAgent",
+          "file": "genome_function_agent.py"
+        },
+        {
+          "name": "TransporterAgent",
+          "file": "transporter_agent.py"
+        },
+        {
+          "name": "LanthanideGenesAgent",
+          "file": "lanthanide_genes_agent.py"
+        }
+      ]
+    },
+    {
+      "name": "Chemistry & Analysis",
+      "agents": [
+        {
+          "name": "ChemistryAgent",
+          "file": "chemistry_agent.py"
+        },
+        {
+          "name": "SensitivityAnalysisAgent",
+          "file": "sensitivity_analysis_agent.py"
+        },
+        {
+          "name": "EnsembleOptimizationAgent",
+          "file": "ensemble_optimization_agent.py"
+        },
+        {
+          "name": "MediaPhCalculator",
+          "file": "media_ph_calculator.py"
+        }
+      ]
+    },
+    {
+      "name": "Media Design",
+      "agents": [
+        {
+          "name": "MediaFormulationAgent",
+          "file": "media_formulation_agent.py"
+        },
+        {
+          "name": "AlternateIngredientAgent",
+          "file": "alternate_ingredient_agent.py"
+        },
+        {
+          "name": "GenMediaConcAgent",
+          "file": "gen_media_conc_agent.py"
+        },
+        {
+          "name": "MediaRoleAgent",
+          "file": "media_role_agent.py"
+        },
+        {
+          "name": "CofactorMediaAgent",
+          "file": "cofactor_media_agent.py"
+        },
+        {
+          "name": "MediaMatchAgent",
+          "file": "mediamatch_agent.py"
+        }
+      ]
+    },
+    {
+      "name": "Experimental Design",
+      "agents": [
+        {
+          "name": "MaxProOptBlockAgent",
+          "file": "maxpro_optblock_agent.py"
+        },
+        {
+          "name": "IngredientCooccurrenceAgent",
+          "file": "ingredient_cooccurrence_agent.py"
+        }
+      ]
+    },
+    {
+      "name": "Evidence & Enrichment",
+      "agents": [
+        {
+          "name": "PDFEvidenceExtractor",
+          "file": "pdf_evidence_extractor.py"
+        },
+        {
+          "name": "EvidenceExtractionOrchestrator",
+          "file": "evidence_extraction_orchestrator.py"
+        },
+        {
+          "name": "IngredientEffectsEnrichmentAgent",
+          "file": "ingredient_effects_enrichment_agent.py"
+        },
+        {
+          "name": "CSVAllDOIsEnrichmentAgent",
+          "file": "csv_all_dois_enrichment_agent.py"
+        }
+      ]
+    },
+    {
+      "name": "Analysis & Interpretation",
+      "agents": [
+        {
+          "name": "AnalogyReasoningAgent",
+          "file": "analogy_reasoning_agent.py"
+        },
+        {
+          "name": "MetabolicSourceAgent",
+          "file": "metabolic_source_agent.py"
+        }
+      ]
+    }
+  ],
+  "skill_groups": [
+    {
+      "name": "Core Skills: Modeling",
+      "skills": [
+        "predict-growth",
+        "analyze-cofactors",
+        "predict-transport-requirements",
+        "reconstruct-model"
+      ]
+    },
+    {
+      "name": "Core Skills: Genome Analysis",
+      "skills": [
+        "analyze-genome",
+        "analyze-lanthanide-genes",
+        "analyze-transporters",
+        "annotate-transporters"
+      ]
+    },
+    {
+      "name": "Core Skills: Chemistry",
+      "skills": [
+        "calculate-chemistry",
+        "analyze-electron-balance",
+        "predict-concentration"
+      ]
+    },
+    {
+      "name": "Core Skills: Knowledge",
+      "skills": [
+        "query-knowledge-graph",
+        "query-database",
+        "search-mediadive",
+        "sheet-query"
+      ]
+    },
+    {
+      "name": "Design Skills: Media",
+      "skills": [
+        "recommend-media",
+        "recommend-media-quick",
+        "recommend-media-comprehensive",
+        "find-alternates"
+      ]
+    },
+    {
+      "name": "Design Skills: DoE (Design of Experiments)",
+      "skills": [
+        "design-maxpro-optblock"
+      ]
+    },
+    {
+      "name": "Design Skills: Validation",
+      "skills": [
+        "validate-media",
+        "classify-role",
+        "validate-formulation-comprehensive"
+      ]
+    },
+    {
+      "name": "Analysis Skills: Statistical",
+      "skills": [
+        "analyze-sensitivity",
+        "analyze-ingredient-cooccurrence",
+        "recommend-next-design"
+      ]
+    },
+    {
+      "name": "Analysis Skills: Metabolic Modeling",
+      "skills": [
+        "fba-gene-knockout-lanthanophore"
+      ]
+    },
+    {
+      "name": "Analysis Skills: Experimental",
+      "skills": [
+        "interpret-experimental-results"
+      ]
+    },
+    {
+      "name": "Development Skills",
+      "skills": [
+        "test-driven-development",
+        "code-review",
+        "systematic-debugging",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "name": "Meta Skills",
+      "skills": [
+        "create-skill",
+        "document-skill",
+        "test-skill",
+        "validate-skill",
+        "validate-linkml",
+        "review-schema"
+      ]
+    },
+    {
+      "name": "Workflow Skills",
+      "skills": [
+        "recommend-media-comprehensive",
+        "optimize-medium",
+        "ingredient-report"
+      ]
+    },
+    {
+      "name": "Utility Skills",
+      "skills": [
+        "initialize-database",
+        "export-results",
+        "validate-ingredient"
+      ]
+    }
+  ],
+  "counts": {
+    "categories": 7,
+    "agents": 24,
+    "skills": 43,
+    "skills_scientific": 30,
+    "skills_infrastructure": 3,
+    "skills_development_meta": 10,
+    "doc_catalog_unique": 43,
+    "doc_catalog_listed": 44
+  },
+  "counts_note": "skills is generated from SkillRegistry.discover_skills(include_experimental=False) and equals skills_scientific + skills_infrastructure + skills_development_meta; the scientific bucket is the headline capability count, the other two are utilities and skills that act on this repository's own source. doc_catalog_* describe docs/AGENTS_SKILLS_TOOLS.md's enumeration of the same set.",
+  "skill_buckets": {
+    "scientific": [
+      "analyze-cofactors",
+      "analyze-electron-balance",
+      "analyze-genome",
+      "analyze-ingredient-cooccurrence",
+      "analyze-lanthanide-genes",
+      "analyze-sensitivity",
+      "analyze-transporters",
+      "annotate-transporters",
+      "calculate-chemistry",
+      "classify-role",
+      "design-maxpro-optblock",
+      "fba-gene-knockout-lanthanophore",
+      "find-alternates",
+      "ingredient-report",
+      "interpret-experimental-results",
+      "optimize-medium",
+      "predict-concentration",
+      "predict-growth",
+      "predict-transport-requirements",
+      "query-database",
+      "query-knowledge-graph",
+      "recommend-media",
+      "recommend-media-comprehensive",
+      "recommend-media-quick",
+      "recommend-next-design",
+      "reconstruct-model",
+      "search-mediadive",
+      "sheet-query",
+      "validate-formulation-comprehensive",
+      "validate-media"
+    ],
+    "infrastructure": [
+      "export-results",
+      "initialize-database",
+      "validate-ingredient"
+    ],
+    "development_meta": [
+      "code-review",
+      "create-skill",
+      "document-skill",
+      "review-schema",
+      "systematic-debugging",
+      "test-driven-development",
+      "test-skill",
+      "validate-linkml",
+      "validate-skill",
+      "verification-before-completion"
+    ]
+  },
+  "duplicate_skills": [
+    "recommend-media-comprehensive"
+  ]
+}

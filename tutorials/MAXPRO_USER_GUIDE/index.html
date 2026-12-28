@@ -1,0 +1,3015 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/tutorials/MAXPRO_USER_GUIDE/">
+      
+      
+        <link rel="prev" href="../../COFACTOR_REFERENCE/">
+      
+      
+        <link rel="next" href="../../architecture/overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MaxPro tutorial - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#maxpro-optimal-design-user-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MaxPro tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-maxpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is MaxPro?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-to-use-maxpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Use MaxPro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-first-design-5-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your First Design (5 minutes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-defining-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Defining Factors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-choosing-sample-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Choosing Sample Size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generating-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating Designs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Generating Designs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-understanding-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Understanding Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Understanding Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design_matrixcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design_matrix.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plate_n_layoutcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plate_N_layout.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quality_metricsjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        quality_metrics.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-blocked-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Blocked Designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-constraint-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Constraint Handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Constraint Handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-mp-medium-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in MP Medium Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lab-ready-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lab-Ready Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Best Practices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-verifying-design-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verifying Design Quality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-handling-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Handling Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-choosing-candidate-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Choosing Candidate Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-blocking-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Blocking Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-insufficient-valid-candidates-after-constraint-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: "Insufficient valid candidates after constraint filtering"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-slow-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Slow optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-design-quality-not-improving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Design quality not improving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-block-sizes-dont-match-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Block sizes don't match samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples Gallery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples Gallery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-simple-2-factor-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Simple 2-Factor Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-m-extorquens-6-factor-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: M. extorquens 6-Factor Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-design-augmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3: Design Augmentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-4-comparing-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 4: Comparing Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-maxpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is MaxPro?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-to-use-maxpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Use MaxPro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-first-design-5-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your First Design (5 minutes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-defining-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Defining Factors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-choosing-sample-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Choosing Sample Size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generating-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating Designs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Generating Designs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-understanding-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Understanding Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Understanding Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design_matrixcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design_matrix.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plate_n_layoutcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plate_N_layout.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quality_metricsjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        quality_metrics.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-blocked-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Blocked Designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-constraint-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Constraint Handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Constraint Handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-mp-medium-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in MP Medium Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lab-ready-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lab-Ready Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Best Practices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-verifying-design-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verifying Design Quality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-handling-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Handling Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-choosing-candidate-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Choosing Candidate Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-blocking-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Blocking Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-insufficient-valid-candidates-after-constraint-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: "Insufficient valid candidates after constraint filtering"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-slow-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Slow optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-design-quality-not-improving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Design quality not improving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-block-sizes-dont-match-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem: Block sizes don't match samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples Gallery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples Gallery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-simple-2-factor-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Simple 2-Factor Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-m-extorquens-6-factor-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: M. extorquens 6-Factor Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-design-augmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3: Design Augmentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-4-comparing-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 4: Comparing Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="maxpro-optimal-design-user-guide">MaxPro Optimal Design: User Guide</h1>
+<p><strong>A comprehensive guide to generating superior experimental designs with the MaxProOptBlockAgent</strong></p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#basic-usage">Basic Usage</a></li>
+<li><a href="#advanced-features">Advanced Features</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#examples-gallery">Examples Gallery</a></li>
+</ol>
+<hr />
+<h2 id="introduction">Introduction</h2>
+<h3 id="what-is-maxpro">What is MaxPro?</h3>
+<p>Maximum Projection (MaxPro) is a space-filling criterion for experimental design that produces designs with superior coverage of the experimental space compared to traditional Latin Hypercube Sampling (LHS).</p>
+<p><strong>Key Advantages:</strong>
+- <strong>20-30% better space-filling</strong> - Lower MaxPro criterion = better coverage
+- <strong>Optimal projection properties</strong> - Better behavior when subsetting to fewer factors
+- <strong>Flexible blocking</strong> - Support for multi-plate/multi-batch experiments
+- <strong>Constraint handling</strong> - Ensures 100% experimentally valid designs</p>
+<h3 id="when-to-use-maxpro">When to Use MaxPro</h3>
+<p>Use MaxPro designs when you need:
+- ✅ Comprehensive exploration of factor space
+- ✅ Multi-factor optimization experiments
+- ✅ Designs that work well when analyzed with subsets
+- ✅ Blocked experiments (multiple plates/batches)
+- ✅ Constraint satisfaction (osmolarity, ratios, etc.)</p>
+<p><strong>Not ideal for:</strong>
+- ❌ Simple one-factor-at-a-time experiments
+- ❌ Designs with very few samples (&lt;10)
+- ❌ Situations where speed is critical (MaxPro is ~2× slower than LHS)</p>
+<hr />
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="installation">Installation</h3>
+<p>The MaxProOptBlockAgent is part of MicroGrowAgents. No additional dependencies needed beyond the base installation.</p>
+<h3 id="your-first-design-5-minutes">Your First Design (5 minutes)</h3>
+<p><strong>Step 1:</strong> Create a factors file</p>
+<pre><code class="language-json">{
+  &quot;factors&quot;: [
+    {&quot;name&quot;: &quot;Temperature&quot;, &quot;min&quot;: 20, &quot;max&quot;: 40, &quot;unit&quot;: &quot;°C&quot;},
+    {&quot;name&quot;: &quot;pH&quot;, &quot;min&quot;: 6, &quot;max&quot;: 8}
+  ]
+}
+</code></pre>
+<p><strong>Step 2:</strong> Generate design</p>
+<p><code>design-maxpro-optblock</code> is a skill, not a packaged CLI subcommand — the packaged
+<code>microgrowagents skill</code> command does not accept skill-specific flags like <code>--seed</code> or
+<code>--output_dir</code> (it only takes <code>--target</code>/<code>--schema-path</code>/<code>--target-class</code> for LinkML
+validation). Call <code>MaxProOptBlockAgent</code> directly instead, the way
+<a href="../../AGENTS_SKILLS_TOOLS/">AGENTS_SKILLS_TOOLS.md</a> documents every other skill:</p>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+
+agent = MaxProOptBlockAgent()
+factors = [
+    {&quot;name&quot;: &quot;Temperature&quot;, &quot;min&quot;: 20, &quot;max&quot;: 40},
+    {&quot;name&quot;: &quot;pH&quot;, &quot;min&quot;: 6, &quot;max&quot;: 8},
+]
+result = agent.run(&quot;generate design&quot;, n_samples=24, factors=factors, seed=42)
+assert result[&quot;success&quot;]
+design = result[&quot;data&quot;][&quot;design&quot;]  # pandas DataFrame
+design.to_csv(&quot;my_first_design/design_matrix.csv&quot;, index=False)
+</code></pre>
+<p>⚠️ The <code>design-maxpro-optblock</code> <em>skill</em> wrapper (<code>DesignMaxProOptBlockSkill</code>, reached via
+<code>microgrowagents.skills...</code>) currently raises <code>TypeError: Object of type DataFrame is not
+JSON serializable</code> when invoked with these same arguments — tracked in #627. Calling
+<code>MaxProOptBlockAgent</code> directly, as above, avoids that bug.</p>
+<p><strong>Step 3:</strong> Check outputs</p>
+<pre><code class="language-bash">ls my_first_design/
+# design_matrix.csv
+</code></pre>
+<p>🎉 <strong>That's it!</strong> You now have a MaxPro-optimal design matrix. To turn it into plate
+layouts, stock-solution concentrations and a pipetting protocol, pass <code>design</code> to
+<code>agent.generate_lab_outputs(design)</code> (see its docstring for the returned structure).</p>
+<hr />
+<h2 id="basic-usage">Basic Usage</h2>
+<h3 id="1-defining-factors">1. Defining Factors</h3>
+<p>Factors define the experimental variables you want to vary. Each factor needs:
+- <code>name</code>: Factor identifier (string)
+- <code>min</code>: Minimum value (number)
+- <code>max</code>: Maximum value (number)
+- <code>unit</code>: Optional unit (string)</p>
+<p><strong>Example: M. extorquens Growth Media</strong></p>
+<pre><code class="language-json">[
+  {&quot;name&quot;: &quot;Methanol&quot;, &quot;min&quot;: 15, &quot;max&quot;: 500, &quot;unit&quot;: &quot;mM&quot;},
+  {&quot;name&quot;: &quot;Succinate&quot;, &quot;min&quot;: 0, &quot;max&quot;: 150, &quot;unit&quot;: &quot;mM&quot;},
+  {&quot;name&quot;: &quot;Total_Phosphate&quot;, &quot;min&quot;: 0.5, &quot;max&quot;: 50, &quot;unit&quot;: &quot;mM&quot;},
+  {&quot;name&quot;: &quot;(NH4)2SO4&quot;, &quot;min&quot;: 1, &quot;max&quot;: 100, &quot;unit&quot;: &quot;mM&quot;},
+  {&quot;name&quot;: &quot;PQQ&quot;, &quot;min&quot;: 0, &quot;max&quot;: 5000, &quot;unit&quot;: &quot;nM&quot;}
+]
+</code></pre>
+<p><strong>Tips:</strong>
+- Use meaningful names (they appear in outputs)
+- Choose ranges based on biological relevance
+- Include units for clarity (especially when mixing mM, µM, nM)
+- For wide ranges (&gt;100×), consider log transformation</p>
+<h3 id="2-choosing-sample-size">2. Choosing Sample Size</h3>
+<p><strong>Rule of Thumb:</strong> 20-50 × number of factors</p>
+<table>
+<thead>
+<tr>
+<th>Factors</th>
+<th>Minimum</th>
+<th>Good</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>10</td>
+<td>40</td>
+<td>100</td>
+</tr>
+<tr>
+<td>3</td>
+<td>15</td>
+<td>60</td>
+<td>150</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+<td>80</td>
+<td>200</td>
+</tr>
+<tr>
+<td>5</td>
+<td>25</td>
+<td>100</td>
+<td>250</td>
+</tr>
+<tr>
+<td>6</td>
+<td>30</td>
+<td>120</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For 96-well plates:</strong>
+- Account for 4 controls per plate → 92 conditions per plate
+- Example: 3 plates → 240 total samples → 276 wells (3×92)</p>
+<h3 id="3-generating-designs">3. Generating Designs</h3>
+<h4 id="python-api">Python API</h4>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+
+agent = MaxProOptBlockAgent()
+
+factors = [
+    {&quot;name&quot;: &quot;X&quot;, &quot;min&quot;: 0, &quot;max&quot;: 10, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;Y&quot;, &quot;min&quot;: 5, &quot;max&quot;: 50, &quot;unit&quot;: &quot;µM&quot;}
+]
+
+result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=50,
+    factors=factors,
+    seed=42  # For reproducibility
+)
+
+# Access design matrix
+design = result[&quot;data&quot;][&quot;design&quot;]
+print(design.head())
+
+# Check quality
+criterion = result[&quot;data&quot;][&quot;maxpro_criterion&quot;]
+print(f&quot;MaxPro criterion: {criterion:.2f}&quot;)
+</code></pre>
+<p>There is no packaged CLI equivalent of the call above — <code>microgrowagents skill
+design-maxpro-optblock</code> does not accept <code>--seed</code>/<code>--output_dir</code> or positional arguments
+(the packaged <code>skill</code> command only takes <code>--target</code>/<code>--schema-path</code>/<code>--target-class</code>), and
+its skill wrapper currently errors regardless (#627). Use the Python API above.</p>
+<h3 id="4-understanding-outputs">4. Understanding Outputs</h3>
+<h4 id="design_matrixcsv">design_matrix.csv</h4>
+<p>Raw design matrix (n_samples × n_factors)</p>
+<pre><code class="language-csv">Methanol,Succinate,PQQ
+125.3,45.2,1250.5
+387.1,12.8,3421.9
+...
+</code></pre>
+<h4 id="plate_n_layoutcsv">Plate_N_layout.csv</h4>
+<p>96-well plate layout (8×12 grid)</p>
+<pre><code class="language-csv">,1,2,3,4,5,6,7,8,9,10,11,12
+A,CTRL_NEGATIVE,Condition_001,Condition_002,...,CTRL_NEGATIVE
+B,,Condition_093,Condition_094,...
+...
+H,CTRL_MEDIA,Condition_091,Condition_092,...,CTRL_MEDIA
+</code></pre>
+<h4 id="quality_metricsjson">quality_metrics.json</h4>
+<p>Design quality assessment</p>
+<pre><code class="language-json">{
+  &quot;maxpro_criterion&quot;: 15.37,
+  &quot;n_samples&quot;: 50,
+  &quot;n_factors&quot;: 4,
+  &quot;optimization_history&quot;: {
+    &quot;n_iterations&quot;: 23,
+    &quot;converged&quot;: true,
+    &quot;history&quot;: [18.42, 16.91, 15.87, 15.45, 15.37]
+  }
+}
+</code></pre>
+<p><strong>Lower MaxPro criterion = better space-filling</strong></p>
+<hr />
+<h2 id="advanced-features">Advanced Features</h2>
+<h3 id="1-blocked-designs">1. Blocked Designs</h3>
+<p>When experiments span multiple plates, days, or batches, use blocking to account for batch effects.</p>
+<p><strong>Sequential Blocking (Recommended)</strong></p>
+<p>Optimizes blocks one at a time - good for sequential experiments.</p>
+<pre><code class="language-python">result = agent.run(
+    query=&quot;optimize blocked design&quot;,
+    n_samples=240,
+    factors=factors,
+    block_sizes=[92, 92, 56],  # 3 plates
+    strategy=&quot;sequential&quot;,
+    seed=42,
+    include_lab_outputs=True
+)
+
+# Block labels are preserved
+block_labels = result[&quot;data&quot;][&quot;block_labels&quot;]
+print(f&quot;Block 1: {sum(bl == 0 for bl in block_labels)} samples&quot;)
+print(f&quot;Block 2: {sum(bl == 1 for bl in block_labels)} samples&quot;)
+print(f&quot;Block 3: {sum(bl == 2 for bl in block_labels)} samples&quot;)
+</code></pre>
+<p><strong>Use Cases:</strong>
+- Multi-plate experiments (different days)
+- Batch manufacturing
+- Resource constraints (limited autoclave capacity)
+- Temporal experiments</p>
+<h3 id="2-constraint-handling">2. Constraint Handling</h3>
+<p>Ensure all generated designs satisfy experimental constraints.</p>
+<h4 id="built-in-mp-medium-constraints">Built-in MP Medium Constraints</h4>
+<pre><code class="language-python">from microgrowagents.utils.design_constraints import create_mp_medium_filter
+
+# Applies osmolarity (≤800 mOsm) and C:N ratio (2-100)
+constraint_filter = create_mp_medium_filter()
+
+factors = [
+    {&quot;name&quot;: &quot;Total_Phosphate&quot;, &quot;min&quot;: 0.5, &quot;max&quot;: 50, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;(NH4)2SO4&quot;, &quot;min&quot;: 1, &quot;max&quot;: 100, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;CoCl2&quot;, &quot;min&quot;: 0.01, &quot;max&quot;: 100, &quot;unit&quot;: &quot;µM&quot;},
+    {&quot;name&quot;: &quot;Succinate&quot;, &quot;min&quot;: 0, &quot;max&quot;: 150, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;Methanol&quot;, &quot;min&quot;: 15, &quot;max&quot;: 500, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;PQQ&quot;, &quot;min&quot;: 0, &quot;max&quot;: 5000, &quot;unit&quot;: &quot;nM&quot;}
+]
+
+result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=50,
+    factors=factors,
+    constraint_filter=constraint_filter,
+    n_candidates_multiplier=50,  # Increase for constraints!
+    seed=42
+)
+
+# All designs satisfy constraints
+design = result[&quot;data&quot;][&quot;design&quot;]
+# Verify osmolarity
+osm = design[&quot;Total_Phosphate&quot;] * 3 + design[&quot;(NH4)2SO4&quot;] * 3
+assert all(osm &lt;= 800)
+</code></pre>
+<h4 id="custom-constraints">Custom Constraints</h4>
+<p><strong>Example: Maximum Sum Constraint</strong></p>
+<pre><code class="language-python">from microgrowagents.utils.design_constraints import ConstraintFilter
+
+# Create filter
+constraint_filter = ConstraintFilter()
+
+# Define constraint: X + Y ≤ 100
+def sum_constraint(candidates, factor_indices):
+    return (candidates[:, 0] + candidates[:, 1]) &lt;= 100
+
+# Add to filter
+constraint_filter.add_constraint(
+    sum_constraint,
+    &quot;sum_limit&quot;,
+    factor_indices=[0, 1]
+)
+
+# Use in design generation
+result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=30,
+    factors=factors,
+    constraint_filter=constraint_filter,
+    n_candidates_multiplier=40
+)
+</code></pre>
+<p><strong>Common Constraint Types:</strong>
+- <strong>Osmolarity</strong>: Total ionic strength
+- <strong>Ratio constraints</strong>: C:N ratio, C:P ratio
+- <strong>Sum constraints</strong>: Total cost, total volume
+- <strong>Precipitation</strong>: Solubility limits
+- <strong>pH ranges</strong>: Buffering capacity</p>
+<h3 id="3-lab-ready-outputs">3. Lab-Ready Outputs</h3>
+<p>Generate complete experimental protocols automatically.</p>
+<pre><code class="language-python">result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=240,
+    factors=factors,
+    include_lab_outputs=True,  # Enable lab outputs
+    plate_prefix=&quot;Exp001&quot;,
+    seed=42
+)
+
+# Access lab outputs
+lab = result[&quot;data&quot;][&quot;lab_outputs&quot;]
+
+# Plate layouts (96-well format)
+plates = lab[&quot;plates&quot;]
+print(f&quot;Generated {len(plates)} plates&quot;)
+
+# Stock solutions (10× concentrates)
+stocks = lab[&quot;stocks&quot;]
+for component, info in stocks.items():
+    print(f&quot;{component}: {info['n_levels']} unique concentrations&quot;)
+    print(f&quot;  Range: {info['min_concentration']}-{info['max_concentration']} {info.get('unit', '')}&quot;)
+
+# Pipetting protocol
+protocol = lab[&quot;pipetting_protocol&quot;]
+print(f&quot;Pipetting instructions for {len(protocol)} wells&quot;)
+
+# Data collection template
+template = lab[&quot;data_collection_template&quot;]
+print(f&quot;Data template with {len(template)} measurement rows&quot;)
+</code></pre>
+<p><strong>Files Generated:</strong>
+- <code>Plate_1_layout.csv</code>, <code>Plate_2_layout.csv</code>, etc. - 8×12 grids
+- <code>stock_solutions.tsv</code> - Stock preparation recipes
+- <code>phosphate_stock_recipe.tsv</code> - Phosphate splitting (if applicable)
+- <code>pipetting_protocol.csv</code> - Well-by-well instructions
+- <code>data_collection_template.csv</code> - Measurement recording template</p>
+<hr />
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="1-reproducibility">1. Reproducibility</h3>
+<p><strong>Always use seeds:</strong></p>
+<pre><code class="language-python">result = agent.run(..., seed=42)
+</code></pre>
+<p>Document the seed in your lab notebook!</p>
+<h3 id="2-verifying-design-quality">2. Verifying Design Quality</h3>
+<p><strong>Check convergence:</strong></p>
+<pre><code class="language-python">history = result[&quot;data&quot;][&quot;optimization_history&quot;]
+if not history[&quot;converged&quot;]:
+    print(&quot;Warning: Optimization did not converge!&quot;)
+    print(f&quot;Ran for {history['n_iterations']} iterations&quot;)
+</code></pre>
+<p><strong>Compare to baseline:</strong></p>
+<pre><code class="language-python"># Generate LHS for comparison
+from scipy.stats.qmc import LatinHypercube
+import numpy as np
+
+lhs = LatinHypercube(d=len(factors), seed=42)
+lhs_design = lhs.random(n=50)
+
+# Scale to bounds
+for i, factor in enumerate(factors):
+    lhs_design[:, i] = lhs_design[:, i] * (factor[&quot;max&quot;] - factor[&quot;min&quot;]) + factor[&quot;min&quot;]
+
+# Evaluate both
+from microgrowagents.utils.maxpro_optblock import MaxProCriterion
+
+criterion = MaxProCriterion()
+maxpro_value = criterion.calculate(result[&quot;data&quot;][&quot;design&quot;].values)
+lhs_value = criterion.calculate(lhs_design)
+
+print(f&quot;MaxPro design: {maxpro_value:.2f}&quot;)
+print(f&quot;LHS design: {lhs_value:.2f}&quot;)
+print(f&quot;Improvement: {(lhs_value - maxpro_value) / lhs_value * 100:.1f}%&quot;)
+</code></pre>
+<h3 id="3-handling-constraints">3. Handling Constraints</h3>
+<p><strong>Test constraints first:</strong></p>
+<pre><code class="language-python"># Generate candidates
+from microgrowagents.utils.maxpro_optblock import CandidateSetGenerator
+
+gen = CandidateSetGenerator()
+candidates = gen.generate_sobol(
+    n_candidates=1000,
+    n_dimensions=len(factors),
+    bounds=[(f[&quot;min&quot;], f[&quot;max&quot;]) for f in factors],
+    seed=42
+)
+
+# Test filter
+valid, stats = constraint_filter.filter_candidates(candidates)
+
+print(f&quot;Valid: {stats['valid']}/{stats['total']} ({stats['valid']/stats['total']*100:.1f}%)&quot;)
+for name, info in stats['constraints'].items():
+    print(f&quot;  {name}: filtered {info['filtered']} candidates&quot;)
+
+# Adjust multiplier based on results
+if stats['valid'] / stats['total'] &lt; 0.5:
+    print(&quot;Warning: &lt;50% candidates valid - increase n_candidates_multiplier&quot;)
+</code></pre>
+<h3 id="4-choosing-candidate-method">4. Choosing Candidate Method</h3>
+<p><strong>Sobol (Recommended):</strong>
+- Best for MaxPro optimization
+- Low-discrepancy sequences
+- Superior space-filling</p>
+<pre><code class="language-python">result = agent.run(..., candidate_method=&quot;sobol&quot;)
+</code></pre>
+<p><strong>LHS:</strong>
+- Faster candidate generation
+- Good for quick exploratory designs</p>
+<pre><code class="language-python">result = agent.run(..., candidate_method=&quot;lhs&quot;)
+</code></pre>
+<p><strong>Random:</strong>
+- Baseline comparison
+- Not recommended for production</p>
+<h3 id="5-blocking-strategy">5. Blocking Strategy</h3>
+<p><strong>When to use sequential:</strong>
+- ✅ Experiments run at different times
+- ✅ Different batches
+- ✅ Temporal blocking important</p>
+<p><strong>When to use simultaneous (future):</strong>
+- Experiments run in parallel
+- Same batch, different plates
+- Block is just organizational</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="problem-insufficient-valid-candidates-after-constraint-filtering">Problem: "Insufficient valid candidates after constraint filtering"</h3>
+<p><strong>Symptoms:</strong></p>
+<pre><code>ValueError: Insufficient valid candidates: 35 available, 50 required
+</code></pre>
+<p><strong>Solutions:</strong>
+1. <strong>Increase multiplier:</strong>
+   <code>python
+   result = agent.run(..., n_candidates_multiplier=100)</code></p>
+<ol>
+<li>
+<p><strong>Check constraints:</strong>
+   <code>python
+   # Are constraints too restrictive?
+   valid, stats = filter.filter_candidates(candidates)
+   print(f"Pass rate: {stats['valid']/stats['total']*100:.1f}%")</code></p>
+</li>
+<li>
+<p><strong>Relax constraints:</strong>
+   <code>python
+   # Example: Increase osmolarity limit
+   osm = OsmolarityConstraint(max_osmolarity=1000)  # was 800</code></p>
+</li>
+</ol>
+<h3 id="problem-slow-optimization">Problem: Slow optimization</h3>
+<p><strong>Symptoms:</strong>
+- Takes &gt;5 minutes for 100-point design
+- High CPU usage</p>
+<p><strong>Solutions:</strong>
+1. <strong>Reduce candidates:</strong>
+   <code>python
+   result = agent.run(..., n_candidates_multiplier=10)  # default is 20</code></p>
+<ol>
+<li>
+<p><strong>Reduce iterations:</strong>
+   <code>python
+   result = agent.run(..., max_iterations=30)  # default is 50</code></p>
+</li>
+<li>
+<p><strong>Use LHS candidates:</strong>
+   <code>python
+   result = agent.run(..., candidate_method="lhs")</code></p>
+</li>
+</ol>
+<h3 id="problem-design-quality-not-improving">Problem: Design quality not improving</h3>
+<p><strong>Symptoms:</strong>
+- MaxPro criterion not decreasing
+- Flat optimization history</p>
+<p><strong>Solutions:</strong>
+1. <strong>Multiple restarts:</strong>
+   ```python
+   best_result = None
+   best_criterion = float('inf')</p>
+<p>for seed in range(10):
+       result = agent.run(..., seed=seed)
+       if result["data"]["maxpro_criterion"] &lt; best_criterion:
+           best_criterion = result["data"]["maxpro_criterion"]
+           best_result = result
+   ```</p>
+<ol>
+<li><strong>Increase candidates:</strong>
+   <code>python
+   result = agent.run(..., n_candidates_multiplier=50)</code></li>
+</ol>
+<h3 id="problem-block-sizes-dont-match-samples">Problem: Block sizes don't match samples</h3>
+<p><strong>Symptoms:</strong></p>
+<pre><code>Warning: sum(block_sizes)=276 != n_samples=240
+</code></pre>
+<p><strong>Solutions:</strong></p>
+<pre><code class="language-python"># Make sure they match!
+n_samples = sum(block_sizes)
+result = agent.run(
+    query=&quot;optimize blocked design&quot;,
+    n_samples=n_samples,  # Use calculated total
+    block_sizes=[92, 92, 56]
+)
+</code></pre>
+<hr />
+<h2 id="examples-gallery">Examples Gallery</h2>
+<h3 id="example-1-simple-2-factor-optimization">Example 1: Simple 2-Factor Optimization</h3>
+<p><strong>Goal:</strong> Optimize temperature and pH for enzyme activity</p>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+
+agent = MaxProOptBlockAgent()
+
+factors = [
+    {&quot;name&quot;: &quot;Temperature&quot;, &quot;min&quot;: 20, &quot;max&quot;: 40, &quot;unit&quot;: &quot;°C&quot;},
+    {&quot;name&quot;: &quot;pH&quot;, &quot;min&quot;: 5, &quot;max&quot;: 9}
+]
+
+result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=24,
+    factors=factors,
+    include_lab_outputs=True,
+    seed=42
+)
+
+# Save to file
+import pandas as pd
+result[&quot;data&quot;][&quot;design&quot;].to_csv(&quot;enzyme_optimization.csv&quot;, index=False)
+
+print(f&quot;MaxPro criterion: {result['data']['maxpro_criterion']:.2f}&quot;)
+print(f&quot;Generated {len(result['data']['lab_outputs']['plates'])} plate&quot;)
+</code></pre>
+<h3 id="example-2-m-extorquens-6-factor-design">Example 2: M. extorquens 6-Factor Design</h3>
+<p><strong>Goal:</strong> Optimize MP medium for M. extorquens AM-1</p>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+from microgrowagents.utils.design_constraints import create_mp_medium_filter
+
+agent = MaxProOptBlockAgent()
+
+factors = [
+    {&quot;name&quot;: &quot;Total_Phosphate&quot;, &quot;min&quot;: 0.5, &quot;max&quot;: 50, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;(NH4)2SO4&quot;, &quot;min&quot;: 1, &quot;max&quot;: 100, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;CoCl2&quot;, &quot;min&quot;: 0.01, &quot;max&quot;: 100, &quot;unit&quot;: &quot;µM&quot;},
+    {&quot;name&quot;: &quot;Succinate&quot;, &quot;min&quot;: 0, &quot;max&quot;: 150, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;Methanol&quot;, &quot;min&quot;: 15, &quot;max&quot;: 500, &quot;unit&quot;: &quot;mM&quot;},
+    {&quot;name&quot;: &quot;PQQ&quot;, &quot;min&quot;: 0, &quot;max&quot;: 5000, &quot;unit&quot;: &quot;nM&quot;}
+]
+
+# Apply MP constraints
+constraint_filter = create_mp_medium_filter()
+
+result = agent.run(
+    query=&quot;optimize blocked design&quot;,
+    n_samples=240,
+    factors=factors,
+    block_sizes=[92, 92, 56],
+    strategy=&quot;sequential&quot;,
+    constraint_filter=constraint_filter,
+    n_candidates_multiplier=50,
+    include_lab_outputs=True,
+    seed=42
+)
+
+# Verify constraints satisfied
+design = result[&quot;data&quot;][&quot;design&quot;]
+osm = design[&quot;Total_Phosphate&quot;] * 3 + design[&quot;(NH4)2SO4&quot;] * 3
+cn_ratio = (design[&quot;Methanol&quot;] + design[&quot;Succinate&quot;]) / design[&quot;(NH4)2SO4&quot;]
+
+print(f&quot;All osmolarity ≤ 800: {all(osm &lt;= 800)}&quot;)
+print(f&quot;All C:N ratio 2-100: {all((cn_ratio &gt; 2) &amp; (cn_ratio &lt; 100))}&quot;)
+print(f&quot;MaxPro criterion: {result['data']['maxpro_criterion']:.2f}&quot;)
+</code></pre>
+<h3 id="example-3-design-augmentation">Example 3: Design Augmentation</h3>
+<p><strong>Goal:</strong> Add 50 more points to existing 100-point design</p>
+<pre><code class="language-python"># Generate initial design
+result1 = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=100,
+    factors=factors,
+    seed=42
+)
+
+initial_design = result1[&quot;data&quot;][&quot;design&quot;]
+
+# For augmentation (future Phase 7 feature):
+# result2 = agent.run(
+#     query=&quot;augment design&quot;,
+#     existing_design=initial_design,
+#     n_additional=50,
+#     factors=factors,
+#     seed=43
+# )
+
+# Current workaround: Generate larger design
+result2 = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=150,
+    factors=factors,
+    seed=42
+)
+
+combined_design = result2[&quot;data&quot;][&quot;design&quot;]
+</code></pre>
+<h3 id="example-4-comparing-methods">Example 4: Comparing Methods</h3>
+<p><strong>Goal:</strong> Compare MaxPro vs LHS</p>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+from microgrowagents.utils.maxpro_optblock import MaxProCriterion
+from scipy.stats.qmc import LatinHypercube
+import pandas as pd
+import numpy as np
+
+# Setup
+agent = MaxProOptBlockAgent()
+criterion = MaxProCriterion()
+
+factors = [
+    {&quot;name&quot;: &quot;X1&quot;, &quot;min&quot;: 0, &quot;max&quot;: 10},
+    {&quot;name&quot;: &quot;X2&quot;, &quot;min&quot;: 0, &quot;max&quot;: 10},
+    {&quot;name&quot;: &quot;X3&quot;, &quot;min&quot;: 0, &quot;max&quot;: 10}
+]
+
+n_samples = 50
+
+# Generate MaxPro design
+maxpro_result = agent.run(
+    query=&quot;generate design&quot;,
+    n_samples=n_samples,
+    factors=factors,
+    seed=42
+)
+
+# Generate LHS design
+lhs = LatinHypercube(d=3, seed=42)
+lhs_design_scaled = lhs.random(n=n_samples) * 10  # Scale to [0, 10]
+
+# Compare
+maxpro_criterion = maxpro_result[&quot;data&quot;][&quot;maxpro_criterion&quot;]
+lhs_criterion = criterion.calculate(lhs_design_scaled)
+
+print(&quot;Design Comparison&quot;)
+print(&quot;=&quot; * 40)
+print(f&quot;MaxPro criterion: {maxpro_criterion:.2f}&quot;)
+print(f&quot;LHS criterion:    {lhs_criterion:.2f}&quot;)
+print(f&quot;Improvement:      {(lhs_criterion - maxpro_criterion) / lhs_criterion * 100:.1f}%&quot;)
+
+# Visualize (requires matplotlib)
+import matplotlib.pyplot as plt
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+# MaxPro
+maxpro_data = maxpro_result[&quot;data&quot;][&quot;design&quot;].values
+ax1.scatter(maxpro_data[:, 0], maxpro_data[:, 1], alpha=0.6)
+ax1.set_title(f&quot;MaxPro Design (criterion={maxpro_criterion:.2f})&quot;)
+ax1.set_xlabel(&quot;X1&quot;)
+ax1.set_ylabel(&quot;X2&quot;)
+
+# LHS
+ax2.scatter(lhs_design_scaled[:, 0], lhs_design_scaled[:, 1], alpha=0.6, color='orange')
+ax2.set_title(f&quot;LHS Design (criterion={lhs_criterion:.2f})&quot;)
+ax2.set_xlabel(&quot;X1&quot;)
+ax2.set_ylabel(&quot;X2&quot;)
+
+plt.tight_layout()
+plt.savefig(&quot;maxpro_vs_lhs.png&quot;, dpi=300)
+print(&quot;\nSaved comparison plot to maxpro_vs_lhs.png&quot;)
+</code></pre>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Tutorial notebooks</strong>: See <code>docs/notebooks/</code> for interactive examples</li>
+<li><strong>API reference</strong>: See <code>docs/API_REFERENCE.md</code> for complete API documentation</li>
+<li><strong>Migration guide</strong>: See <code>docs/MIGRATING_FROM_LHS.md</code> for switching from LHS</li>
+<li><strong>Advanced features</strong>: See Phase 7 documentation for latest features</li>
+</ul>
+<hr />
+<p><strong>Questions or issues?</strong> Check the troubleshooting section or review test files in <code>tests/test_agents/test_maxpro_optblock_agent.py</code> for more examples.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

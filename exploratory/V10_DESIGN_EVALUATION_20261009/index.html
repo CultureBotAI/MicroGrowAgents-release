@@ -1,0 +1,3016 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/exploratory/V10_DESIGN_EVALUATION_20261009/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Design-only evaluation of the two executed designs, v10 and matrix_20260129 (2026-10-09) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#design-only-evaluation-of-the-two-executed-designs-v10-and-matrix_20260129-2026-10-09" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design-only evaluation of the two executed designs, v10 and matrix_20260129 (2026-10-09)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bottom line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-evaluated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was evaluated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-and-run-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks and run record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bounds-and-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bounds and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q1-space-filling-in-full-dimension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. Space filling in full dimension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-projections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. Projections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-estimability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Estimability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-reference-medium-ctrl_media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. Reference medium (ctrl_media)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-typicality-of-v10-the-seed-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. Typicality of v10: the seed sweep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-executed-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Executed layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterion-scale-the-generators-raw-mm-criterion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterion scale: the generator's raw-mM criterion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blinding-and-exposures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blinding and exposures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-round-2-and-to-earlier-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to round 2 and to earlier records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="design-only-evaluation-of-the-two-executed-designs-v10-and-matrix_20260129-2026-10-09">Design-only evaluation of the two executed designs, v10 and matrix_20260129 (2026-10-09)</h1>
+<p><strong>Status:</strong> new, post hoc, exploratory and design-only analysis, pre-specified before any design metric was computed on either real matrix in this branch.
+- <strong>Plan:</strong> <code>provenance/exploratory/v10_design_evaluation_v1.yaml</code>, sha256 <code>c0e5141bb491ebf403ba0a0cc3451d8a8dab32df6379884c4b7eeecd4e8c6c83</code>. It was committed at <code>482cd02</code> (2026-10-08 22:40 UTC), then pushed, and has not been edited since.
+- <strong>Amendments:</strong> <code>provenance/exploratory/v10_design_evaluation_v1_amendments.yaml</code>, sha256 <code>f9d67ed5fc3c2ef088a8be56ccd15237d7de71767e4a670a62fc5b09aa5c55e9</code>. They were pinned as <code>AMENDMENTS_SHA256</code> in <code>1455ef9</code>, before the canary.
+  - A1–A5 settle contradictions and gaps inside the plan. The file also records the implementation's literal readings of ambiguous keys and an exposure after the freeze (see <a href="#blinding-and-exposures">Blinding</a>).
+  - None of them changes an input, a metric definition, a baseline, a seed or a run-size setting.
+- <strong>Reviews:</strong>
+  - The draft plan had an independent, read-only review on synthetic data before the freeze: #1291, 29 findings (14 statistics, 15 provenance), all applied before the plan was committed.
+  - The implementation had two independent, read-only reviews against the plan before the canary, one for plan conformance and one for correctness and safety, on synthetic data only: #1293. Every finding was fixed in <code>1455ef9</code>.
+- <strong>Scope:</strong> design-only. No growth, Nd, fit or other response is read anywhere. Nothing here changes a frozen input, output, pin, golden, <code>frozen_baseline.json</code> entry, reported result or manuscript claim.
+- <strong>Names</strong> are fixed by the plan:
+  - <code>v10</code> is round 1's executed matrix, generated 2026-01-30, methanol 15–150 mM.
+  - <code>matrix_20260129</code> is the matrix round 2 executed, methanol 15–500 mM. It is never called v10 here, although its archive member is named <code>design_matrix_v10.csv</code>.
+  - <code>round1</code> and <code>round2</code> are their executed plate layouts.
+  - <code>MPOB_k</code> is row k of one design only. The same ID names different media in the two rounds.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p><strong>Both executed designs lie inside their own boxes and constraints. Against designs drawn the way the generator drew its candidates, each sits at or near the extreme of its own baselines on MaxPro, D-efficiency and mean SPV, and on maximin except v10's log-scale value against filtered Sobol (79.2), in each metric's stated direction. The largest VIF is near that extreme only for v10 on the log scale (0.5–4.4) and elsewhere sits at 6.2–60.4. Their projections give a mixed picture that depends on the baseline type and the scale.</strong></p>
+<p>Every result below is a descriptive position within a stated reference distribution. No design is called better, no composite score is formed, and v10 and matrix_20260129 are reported in parallel, each against its own baselines and box, never ranked against each other.</p>
+<ul>
+<li><strong>Bounds and constraints.</strong> Neither design has a value outside its declared bounds, an osmolarity above 800 or a C:N ratio outside the strict 2–100 window: 0 violations in 69 rows each. This is a computed check, which the generator's fixed "100%" string is not (#1287).</li>
+<li><strong>Full-dimensional space filling (Q1).</strong> On both the unit and the log scale, each design's MaxPro (lower is better) is below all 1,000 replicates of its pool-subset, filtered-LHS and uniform baselines (percentile 0).</li>
+<li>Against filtered Sobol, MaxPro sits at percentile 3.2 (unit) and 3.3 (log) for v10, and 6.6 and 5 for matrix_20260129.</li>
+<li>Maximin (higher is better) is at percentile 97.1–100 against pool-subset, filtered-LHS and uniform baselines.</li>
+<li>Two qualifications. With ε = 0, v10's MaxPro sits at percentile 46.7 among filtered-Sobol replicates on the unit scale (80.5 against a median of 82.1; 3.3 points below 50, just outside the 3.2-point band) and at 60.6 on the log scale, so that comparison depends on ε. v10's unit-scale CD2² is above the filtered-Sobol median (61.2).</li>
+<li><strong>Projections (Q2): a trade-off, not a verdict.</strong></li>
+<li><strong>Unit scale.</strong> The most thinly covered factor is PQQ in both designs (40 and 45 of 69 bins occupied), and the thinnest pair occupies 38 of 64 cells in both. Against filtered Sobol these sit at percentile 0 (v10's factor and both pairs) and 2.95 (matrix_20260129's factor). Against pool-subset and uniform baselines they are at or above the median.</li>
+<li><strong>Log scale.</strong> The thinnest pair occupies more cells than nearly every baseline replicate's thinnest pair (percentile 99.85–100).</li>
+<li>The largest KS distance from uniform is at percentile 0–10 for both designs on both scales (lower is closer to uniform).</li>
+<li><strong>Estimability (Q3).</strong> For the full quadratic model, each design's D-efficiency is above every baseline replicate (percentile 100), and its mean scaled prediction variance is below every one (0). This holds on both scales and both reference sets.</li>
+<li><strong>ctrl_media (Q4), descriptive.</strong></li>
+<li>v10's nearest condition to the reference medium is closer than in most baselines on both scales (percentile 9.1–27).</li>
+<li>matrix_20260129's is farther than in most on the unit scale (79.9–89.2) and closer than in most on the log scale (26.65–35.8).</li>
+<li>Both designs put more points in PQQ's lowest decade (14 and 12) than the median of any baseline type (6).</li>
+<li><strong>Typicality of v10 (Q5).</strong> On the optimiser's own objective, the raw-mM criterion, v10 is lower than 26 of the 49 sweep designs (95% Wilson interval for the share, 0.394–0.663). The plan's precision rule does not separate that from the middle.</li>
+<li>On unit and log MaxPro, v10 is lower than 40 of 49 (0.686–0.900).</li>
+<li>On the smallest 2-D distance, it is higher than only 3 (unit) and 2 (log) of 49.</li>
+<li><strong>Layouts (Q6).</strong></li>
+<li><strong>Round 1's plates</strong> are the matrix's row order cut into thirds, with each condition in one half-column.</li>
+<li><strong>The primary objective.</strong> On the primary within-plate objective, J_maxpro_unit, the realised partitions sit at the 68.95th (round 1) and 67.72nd (round 2) percentile of 10,000 random partitions.</li>
+<li><strong>Near 5 and 95.</strong> Round 1's NH4 Kruskal-Wallis H is at 95.37 and its Total_Phosphate H at 5.71; both are within the layout null's 1.0-point precision of the 5–95 limits, and every other layout percentile lies inside them. About two of the 18 are expected outside 5–95 by chance.</li>
+<li><strong>The plan's caveat.</strong> Under a random partition the percentile is uniform on 0–100. No single layout percentile is therefore evidence for or against a within-plate objective.</li>
+<li><strong>Criterion scale.</strong> The raw-mM criteria the generators recorded are reproduced: 0.962 for v10 and 0.665 for matrix_20260129, both within 3×10⁻¹² absolute.</li>
+<li>That criterion is lower-is-better and depends on units and on the box.</li>
+<li>Its PQQ term is set by ε in a third of all pairs.</li>
+<li>The 0.665 → 0.962 pair therefore does not measure a change in quality (#1286).</li>
+<li><strong>Blinding.</strong> A reviewer computed four MaxPro values after the freeze, and the operator saw them (incident D1 in the deviation log).</li>
+<li>They equal this run's unit and log MaxPro for both designs to two decimals, so those four values were not blind.</li>
+<li>D1 included no baseline, percentile, projection, estimability, layout or seed-sweep value. What was known before the freeze, including a layout-percentile record and a qualitative probe against the baselines, is listed under <a href="#blinding-and-exposures">Blinding</a>.</li>
+</ul>
+<h2 id="what-was-evaluated">What was evaluated</h2>
+<p><strong>Designs and boxes.</strong> Each design is scaled by the bounds in its own factors JSON.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Declared bounds, mM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total_Phosphate</td>
+<td>0.5–50</td>
+</tr>
+<tr>
+<td>(NH4)2SO4</td>
+<td>1–100</td>
+</tr>
+<tr>
+<td>CoCl2</td>
+<td>0.0002–0.1</td>
+</tr>
+<tr>
+<td>Succinate</td>
+<td>0.4–150</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>15–150 (v10); 15–500 (matrix_20260129)</td>
+</tr>
+<tr>
+<td>PQQ</td>
+<td>0.00005–0.005</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Constraints.</strong> The repository's medium filter (<code>create_mp_medium_filter</code>) is applied in raw mM:
+- osmolarity: 3·Total_Phosphate + 3·(NH4)2SO4 + 3·Succinate + Methanol ≤ 800;
+- C:N: 2 &lt; (Methanol + Succinate) / (NH4)2SO4 &lt; 100, strict.</p>
+<p><strong>Scales.</strong>
+- <strong>unit:</strong> u = (x − lo) / (hi − lo).
+- <strong>log:</strong> v = (log10 x − log10 lo) / (log10 hi − log10 lo). Methanol spans one decade for v10 and 1.52 decades for matrix_20260129.
+- <strong>Sampling.</strong> The designs and every baseline were sampled uniformly on the linear scale, as the generator sampled. The log scale re-expresses the same points. Neither scale is privileged.</p>
+<p><strong>Baselines.</strong> There are four types, each with 1,000 replicates of 69 points per design, drawn under that design's own bounds and constraints:
+- <strong>pool_subset:</strong> 69 random rows of the design's own regenerated candidate pool (1,402 rows for v10, 1,147 for matrix_20260129);
+- <strong>sobol_filtered:</strong> the first 69 feasible points of a scrambled Sobol sequence. After filtering, it is not a balanced net.
+- <strong>lhs_filtered:</strong> Latin hypercube draws with the infeasible points removed. The result is stratified, then filtered; it is not a Latin hypercube.
+- <strong>uniform_feasible:</strong> uniform on the feasible region, by rejection.</p>
+<p>The plan includes no log-uniform baseline and no design optimised for maximin, MaxPro or discrepancy. The question is how the executed designs compare with designs drawn as the generator drew its candidates.</p>
+<p><strong>Percentiles.</strong>
+- <strong>Definition.</strong> "pct" in the tables is the plan's <code>pct_asc</code>: the percentage of reference values below the design's value, ties counted half.
+- <strong>Reading.</strong> For a metric marked ↓ (lower is better), a small percentile means the design's value is below most references. For ↑ (higher is better), a large percentile means it is above most.
+- <strong>Precision rule (the plan's).</strong> The Monte Carlo standard error of a share is at most 0.016 for baselines (B = 1,000), 0.005 for the layout null (N = 10,000) and 0.071 for the seed sweep (K_run = 49). A percentile is not read as differing from 50, or from another percentile, by less than two standard errors of that difference:
+  - 3.2 points from 50 for a baseline percentile (marked ° in the tables);
+  - 4.5 points between two baseline percentiles with independent references;
+  - 1.0 point for the layout null;
+  - 14.3 points from 50 for the seed sweep.</p>
+<p><strong>Metrics.</strong> The plan's metrics a–g, all on the unit and log scales unless stated:
+- bounds and constraints (raw mM);
+- MaxPro with ε = 10⁻⁶ and with ε = 0, maximin, and the squared centred L2 discrepancy (CD2²);
+- 1-D bins, KS distances and gaps; 2-D distances, 8 × 8 cells and Pearson correlations;
+- D-efficiency, scaled prediction variance (SPV) and VIF, for the full quadratic model. The model has 28 columns, box-centred coding and no plate term. SPV uses 2¹⁴ Sobol reference points: those that pass the design's bounds and filter ("feasible", primary) or all of them ("box", secondary).
+- the distance to ctrl_media, and counts in each factor's lowest decade;
+- the raw-mM criterion, which documents units and ranks nothing;
+- the executed layouts.</p>
+<p>The plan names twelve headline metrics, each on both scales; every other metric stays in the full tables.</p>
+<p><strong>Seed sweep (v10 only).</strong>
+- <strong>The call.</strong> The repository's exchange optimiser runs on the regenerated v10 pool with the generator's settings: at most 50 iterations, 400 sampled candidates and ε = 10⁻⁶ in raw mM. It is called once per seed, for seeds 0–49 except 42 (K = 49).
+- <strong>The gate.</strong> Seed 42 must reproduce v10 (gate c11).
+- <strong>The informational run.</strong> A separate run with the 2026-01-29 bounds and pool and seed 42 tests whether today's code reproduces matrix_20260129. It gates nothing.</p>
+<p><strong>Layouts.</strong> The plate membership of the designed conditions is compared with 10,000 random partitions of the 69 conditions into groups of the observed sizes:
+- round 1: three plates of 23;
+- round 2: 18, 17, 17 and 17.</p>
+<p>Edge-well positions and each factor's Kruskal-Wallis H across plates are reported alongside.</p>
+<p><strong>Inputs.</strong> Every input is read-only from the maintainer checkout, under the sha256 the plan pins. Archive members are read in memory and never extracted.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/designs/MP_latinhypercube/plate_designs_v10_maxprooptblock_long/design_matrix_v10.csv</code> (<code>ent:r1_design_matrix</code>)</td>
+<td>v10</td>
+</tr>
+<tr>
+<td><code>factors_v10.json</code> and <code>candidate_points_v10.csv</code> in the same directory</td>
+<td>v10's box; the pool identity check</td>
+</tr>
+<tr>
+<td><code>data/experimental/plate_designs_v10_maxprooptblock_long__results/plate{1,2,3}.tsv</code></td>
+<td>round 1's executed levels and layout (factor and layout columns only)</td>
+</tr>
+<tr>
+<td>members <code>design_matrix_v10.csv</code>, <code>factors_v10.json</code> and <code>candidate_points_v10.csv</code> of <code>MP_latinhypercube_v10_maxprooptblock_long_20260129.tar.gz</code></td>
+<td>matrix_20260129, its box and the pool identity check</td>
+</tr>
+<tr>
+<td><code>data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/condition_design_outputs_merged.csv</code> (<code>ent:r2_condition_rollup</code>)</td>
+<td>round 2's executed levels (check only)</td>
+</tr>
+<tr>
+<td><code>data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/well_assignment.xlsx</code> (<code>ent:r2_well_assignment</code>)</td>
+<td>round 2's layout (authoritative)</td>
+</tr>
+<tr>
+<td><code>outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv</code></td>
+<td>layout cross-check only (A4), layout columns only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never used:</strong>
+- the mis-linked round-2 design entities (errata E2);
+- <code>design_matrix_v10_CORRECTED.csv</code>;
+- the transposed round-1 sheets, the generated protocols, the block assignments and the generated control mapping (<code>control_mapping_v10.csv</code>);
+- the non-authoritative copies of the round-1 plates;
+- every response column;
+- the 2026-01-28, 2026-01-30 and v9 archives, whose sha256 values the plan records for reference; the run neither reads nor hashes them.</p>
+<h2 id="checks-and-run-record">Checks and run record</h2>
+<p>Checks c01–c11 run in order before any metric. A failure of c01–c10 stops the run. A c11 failure does not: the canary records it and finishes so that the owner can decide whether to run without the seed sweep (amendments, <code>interpretations</code>), and in the full run it would only have disabled the seed sweep. All of them passed in canary attempt 1 and in the full run, and c01–c03 passed again in summarize. At <code>1455ef9</code>, summarize's c01 checked the plan pin but not the amendments pin. The committed amendments file matched its pin, as canary's and full's c01 confirmed (#1305, #1312).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed (full run; the canary matched)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c01 plan and amendments</td>
+<td>both sha256 values equal the pins in <code>src/microgrowagents/analysis/design_evaluation.py</code></td>
+</tr>
+<tr>
+<td>c02 tree</td>
+<td>HEAD <code>1455ef9</code>, clean; the package and library imported from this worktree's <code>src/</code></td>
+</tr>
+<tr>
+<td>c03 hashes</td>
+<td>all 13 inputs and archive members match; the 590 nm table is verified</td>
+</tr>
+<tr>
+<td>c04 archive members</td>
+<td>only the three named regular members were read, in memory (8,020, 875 and 132,296 bytes); nothing was extracted</td>
+</tr>
+<tr>
+<td>c05 factor order</td>
+<td>both headers follow the factors JSON order; the declared bounds are as tabled above</td>
+</tr>
+<tr>
+<td>c06 shape</td>
+<td>69 × 6 finite, strictly positive values in each matrix</td>
+</tr>
+<tr>
+<td>c07 executed levels</td>
+<td>round 1: largest relative difference 9.9×10⁻¹⁵ over 69 conditions and 276 wells; round 2: largest absolute difference 5.0×10⁻⁸ mM, inside each token's half-unit allowance</td>
+</tr>
+<tr>
+<td>c08 layouts</td>
+<td>round 1: 3 plates of 96 wells, each with 23 conditions and 4 ctrl_media wells (A01–D01); round 2: 340 rows, 48 Nd standards excluded (row B), 76/72/72/72 culture wells, 18/17/17/17 conditions, and the 590 nm layout equal (292 rows each)</td>
+</tr>
+<tr>
+<td>c09 ctrl_media</td>
+<td>25 / 50 / 0.001 / 15 / 125 / 0.001 mM in all 12 round-1 plate rows and in the round-2 rollup (<code>n_reps</code> 16)</td>
+</tr>
+<tr>
+<td>c10 regeneration</td>
+<td>the pools regenerated from seed 42 equal the archived pools (largest relative difference 0.0); every matrix row is a pool member, once, at relative tolerance 10⁻¹² (amendment A1)</td>
+</tr>
+<tr>
+<td>c11 reproduction</td>
+<td>seed 42 reproduces v10's 69 rows in order (largest relative difference 6.96×10⁻¹³) and its criterion (relative difference 0.0) in 13 iterations</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Regeneration.</strong></li>
+<li>v10: 2,048 raw Sobol points gave 1,402 feasible ones. The osmolarity limit removed 112, then C:N removed 534.</li>
+<li>matrix_20260129: 2,048 gave 1,147, with 708 and 193 removed.</li>
+<li>Both regenerated pools match the float64 reference hashes in the plan (<code>full/regeneration.json</code>).</li>
+<li><strong>Canary.</strong> Attempt 1 covered v10 and round 1 only, with B = 20, N = 200 and sweep seeds 42 and 0. It met every pass condition:</li>
+<li>every listed file was present, non-empty and in the attempt's manifest with a matching sha256;</li>
+<li>the root files were present, and the plan copy equalled the pin;</li>
+<li>c01–c11 passed, so no owner decision about the sweep was needed.</li>
+</ul>
+<p>The canary computed v10 and round-1 metrics before the full run. The plan allows no change to a metric definition, baseline, seed or setting after the canary, and none was made:
+  - the canary and the full run ran at the same code revision and pins (c02);
+  - summarize ran at that revision too, by the analysis worktree's HEAD reflog (see <a href="#reproduce">Reproduce</a>; #1304, #1310).
+- <strong>Determinism.</strong> The full run recomputed the canary's 20 replicates of each v10 baseline and its 200 round-1 permutations, with a largest relative difference of 0.0 (tolerance 10⁻¹²). Sweep seed 0 gave the same criterion in both runs (0.9657331082043864, 8 iterations).
+- <strong>What the full run added.</strong> The matrix_20260129 and round-2 outputs, full B and N, the sweep summaries, 8 concurrent sweep workers and the sweep's total wall time were beyond the canary's reach; the full run produced them.</p>
+<h2 id="results">Results</h2>
+<h3 id="bounds-and-constraints">Bounds and constraints</h3>
+<ul>
+<li><strong>Violations.</strong> Neither design has any (<code>designs/&lt;design&gt;/metrics_scalar.tsv</code>): none of the six bounds, the osmolarity limit or the C:N window is broken in any of the 69 rows.</li>
+<li><strong>Closeness to the limits.</strong> Both designs reach close to the constraint boundaries (<code>bounds_constraints.tsv</code>):</li>
+<li>the largest row osmolarity is 799.96 for v10 and 798.89 for matrix_20260129, against a limit of 800;</li>
+<li>the smallest C:N ratio is 2.005 and 2.013, against the strict lower limit of 2.</li>
+<li><strong>#1287.</strong> That issue records that the generator writes "100%" constraint satisfaction as a fixed string. This evaluation supplies the computed check that the issue's first item asks for. The generator's string is unchanged.</li>
+</ul>
+<h3 id="q1-space-filling-in-full-dimension">Q1. Space filling in full dimension</h3>
+<p>Percentiles are given against the pool-subset / filtered-Sobol / filtered-LHS / uniform baselines, in that order.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Metric</th>
+<th>Unit value</th>
+<th>Unit pct</th>
+<th>Log value</th>
+<th>Log pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10</td>
+<td>MaxPro ↓</td>
+<td>64.7</td>
+<td>0 / 3.2 / 0 / 0</td>
+<td>327</td>
+<td>0 / 3.3 / 0 / 0</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>MaxPro, ε = 0 ↓</td>
+<td>80.5</td>
+<td>0 / 46.7 / 0 / 0</td>
+<td>481</td>
+<td>0.1 / 60.6 / 0 / 0</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>maximin ↑</td>
+<td>0.349</td>
+<td>100 / 99.4 / 100 / 100</td>
+<td>0.133</td>
+<td>97.1 / 79.2 / 97.7 / 98</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>CD2² ↓</td>
+<td>0.0437</td>
+<td>6 / 61.2 / 18.6 / 6.2</td>
+<td>1.19</td>
+<td>1.1 / 0 / 0 / 1.8</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>MaxPro ↓</td>
+<td>69.7</td>
+<td>0 / 6.6 / 0 / 0</td>
+<td>298</td>
+<td>0 / 5 / 0 / 0</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>MaxPro, ε = 0 ↓</td>
+<td>71.7</td>
+<td>0 / 8.3 / 0 / 0</td>
+<td>336</td>
+<td>0 / 17.6 / 0 / 0</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>maximin ↑</td>
+<td>0.338</td>
+<td>100 / 98.6 / 100 / 100</td>
+<td>0.158</td>
+<td>100 / 97.3 / 100 / 100</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>CD2² ↓</td>
+<td>0.0499</td>
+<td>1.6 / 14.6 / 7.1 / 2.5</td>
+<td>1.10</td>
+<td>5.9 / 0.1 / 4 / 9.2</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>summary/percentile_overview.tsv</code>; the ε = 0 rows are from <code>full/baselines/percentiles.tsv</code>.</p>
+<ul>
+<li><strong>Filtered Sobol is the closest reference.</strong> Its median unit-scale MaxPro is 80.3 in v10's box and 86.0 in matrix_20260129's. The other three types have medians of 158–341 and 163–347 respectively.</li>
+<li><strong>MaxPro, ε = 10⁻⁶.</strong> For v10, the four percentiles (0 to 3.3) are not separable from each other under the 4.5-point rule. For matrix_20260129, the filtered-Sobol percentile (6.6 unit, 5 log) is the only one above 0, and it is separable from 0 under that rule.</li>
+<li><strong>Sensitivity to ε.</strong> With ε = 0, v10's percentile among filtered-Sobol replicates moves to 46.7 (unit, 3.3 points from 50) and 60.6 (log); matrix_20260129's moves to 8.3 and 17.6. Without ε, a pair that nearly coincides in any single coordinate dominates the criterion; ε = 10⁻⁶ bounds each such term.</li>
+<li><strong>CD2².</strong> It is low against most baselines. The exception is v10 on the unit scale against filtered Sobol (61.2), with its other three unit-scale percentiles at 6–18.6.</li>
+</ul>
+<h3 id="q2-projections">Q2. Projections</h3>
+<p>The summaries take the worst factor or pair, which is named in brackets. The plan reads them against the baselines, not against U(0, 1).</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Metric</th>
+<th>Unit value</th>
+<th>Unit pct</th>
+<th>Log value</th>
+<th>Log pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10</td>
+<td>fewest of 69 bins occupied ↑</td>
+<td>40 (PQQ)</td>
+<td>47.05° / 0 / 0 / 57.95</td>
+<td>28 (Succinate)</td>
+<td>98.25 / 83.7 / 90.85 / 98.45</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>largest KS distance ↓</td>
+<td>0.156 ((NH4)2SO4)</td>
+<td>1.1 / 1.1 / 2.4 / 1</td>
+<td>0.553 (Succinate)</td>
+<td>1.6 / 0 / 0.8 / 1</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>smallest 2-D distance ↑</td>
+<td>0.00391 (Methanol:PQQ)</td>
+<td>21 / 1.1 / 56.1 / 84.1</td>
+<td>0.00114 (Methanol:PQQ)</td>
+<td>13.4 / 0.2 / 32.3 / 57.2</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>fewest of 64 cells occupied ↑</td>
+<td>38 ((NH4)2SO4:PQQ)</td>
+<td>73.7 / 0 / 54.15 / 82.4</td>
+<td>22 (Total_Phosphate:Succinate)</td>
+<td>100 / 100 / 100 / 99.95</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>largest abs r ↓</td>
+<td>0.257 ((NH4)2SO4:Succinate)</td>
+<td>26.9 / 74.4 / 25.5 / 25.7</td>
+<td>0.262 ((NH4)2SO4:Succinate)</td>
+<td>38 / 78 / 37.1 / 34.2</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>fewest of 69 bins occupied ↑</td>
+<td>45 (PQQ)</td>
+<td>99.9 / 2.95 / 2.6 / 100</td>
+<td>30 (CoCl2)</td>
+<td>96.55 / 67.05 / 84.9 / 96.7</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>largest KS distance ↓</td>
+<td>0.168 (PQQ)</td>
+<td>0.5 / 10 / 3.7 / 0.6</td>
+<td>0.517 (CoCl2)</td>
+<td>2.3 / 0.5 / 2.2 / 2.3</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>smallest 2-D distance ↑</td>
+<td>0.00822 (Succinate:PQQ)</td>
+<td>97.55 / 18.6 / 98.6 / 99.9</td>
+<td>0.00282 (CoCl2:Succinate)</td>
+<td>75.65 / 7.2 / 89.1 / 97.8</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>fewest of 64 cells occupied ↑</td>
+<td>38 (Succinate:PQQ)</td>
+<td>85.05 / 0 / 69.85 / 91.8</td>
+<td>23 (CoCl2:Succinate)</td>
+<td>100 / 99.85 / 99.95 / 100</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>largest abs r ↓</td>
+<td>0.447 (Succinate:Methanol)</td>
+<td>51.7° / 56.3 / 52.6° / 54.3</td>
+<td>0.344 (Succinate:Methanol)</td>
+<td>43.6 / 48.1° / 44.6 / 41.3</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>summary/percentile_overview.tsv</code>; per-factor and per-pair values are in <code>designs/&lt;design&gt;/projections_1d.tsv</code> and <code>projections_2d.tsv</code>.</p>
+<ul>
+<li><strong>One dimension.</strong></li>
+<li><strong>Ten bins.</strong> On the unit scale every factor of both designs occupies all ten bins, as the median replicate of every baseline type does. As the plan notes, ten bins rarely discriminate at n = 69.</li>
+<li><strong>69 bins.</strong> v10's fewest occupied bins over its six factors (PQQ, 40) is below that minimum in every filtered-Sobol and filtered-LHS replicate (percentiles 0 and 0). It equals both the pool-subset and the uniform median (40), at percentiles 47.05 (within 3.2 points of 50) and 57.95; the uniform percentile is above 50 only through ties (467 of 1,000 uniform replicates below 40, 225 at 40).</li>
+<li>matrix_20260129's minimum (PQQ, 45) sits at 2.95 and 2.6 against those two types, and at 99.9 and 100 against the others.</li>
+<li><strong>Log scale.</strong> The thinnest factors are at 67.05–98.45.</li>
+<li><strong>PQQ, per factor (<code>full/baselines/percentiles.tsv</code>).</strong></li>
+<li><strong>Unit scale.</strong> Both designs' PQQ values are farther from uniform than most baseline replicates' PQQ values: KS percentiles 88.2–100 for v10 and 96.6–100 for matrix_20260129.</li>
+<li><strong>Log scale.</strong> They are closer to uniform than most: 0–5 and 0.1–4.7.</li>
+<li><strong>Low decade.</strong> With the low-decade counts in Q4, this means both designs place relatively more PQQ values at low concentration than designs drawn uniformly on the linear scale. This describes the designs; it does not explain them.</li>
+<li><strong>Two dimensions.</strong></li>
+<li><strong>Smallest pair distance.</strong> v10's (Methanol:PQQ on both scales) sits at 1.1 (unit) and 0.2 (log) among filtered-Sobol replicates, and at 13.4–84.1 among the other three types. matrix_20260129's sits at 18.6 and 7.2 among filtered Sobol, and at 75.65–99.9 among the others.</li>
+<li><strong>Thinnest pair's cells.</strong> On the unit scale the thinnest pair is at 0 against filtered Sobol for both designs. On the log scale it is at 99.85–100 against all four types for both.</li>
+<li><strong>Correlation.</strong></li>
+<li>v10's largest |r| is (NH4)2SO4:Succinate: 0.257 (unit) and 0.262 (log), at percentiles 25.5–78.</li>
+<li>matrix_20260129's is Succinate:Methanol, r = −0.447 (unit) and −0.344 (log), at 41.3–56.3; three of those eight percentiles are within 3.2 points of 50.</li>
+<li>The baselines drawn in the same feasible region show a similar pair correlation (medians −0.439 to −0.444 on the unit scale; the design's per-pair percentiles are 43.7–47.9). This describes the design; it does not explain it.</li>
+<li><strong>The trade-off.</strong> Against filtered Sobol, the baseline type whose full-dimensional MaxPro values lie closest to the designs', the full-dimensional criteria and the unit-scale occupancy summaries point in opposite directions:</li>
+<li>MaxPro sits near the low end (3.2–6.6), and maximin mostly near the high end (79.2–99.4);</li>
+<li>on the unit scale, 1-D and 2-D occupancy sit at or near the bottom (0–2.95).</li>
+</ul>
+<p>Against pool-subset and uniform baselines, both kinds of metric sit mostly at or beyond the median in each metric's own direction. The exceptions are v10's smallest 2-D distance against pool subsets (21 unit, 13.4 log) and matrix_20260129's unit-scale largest |r| against uniform baselines (54.3, lower is better). Under the plan this is a trade-off between criteria and between baseline types, not a verdict on either design.</p>
+<h3 id="q3-estimability">Q3. Estimability</h3>
+<p>Full quadratic model, 28 columns, box-centred coding, no plate term. Percentiles are in the same baseline order as above.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Metric</th>
+<th>Unit value</th>
+<th>Unit pct</th>
+<th>Log value</th>
+<th>Log pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10</td>
+<td>D-efficiency ↑</td>
+<td>14.4</td>
+<td>100 / 100 / 100 / 100</td>
+<td>4.47</td>
+<td>100 / 100 / 100 / 100</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>mean SPV, feasible set ↓</td>
+<td>30.1</td>
+<td>0 / 0 / 0 / 0</td>
+<td>574</td>
+<td>0 / 0 / 0 / 0</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>mean SPV, box set ↓</td>
+<td>47.7</td>
+<td>0 / 0 / 0 / 0</td>
+<td>664</td>
+<td>0 / 0 / 0 / 0</td>
+</tr>
+<tr>
+<td>v10</td>
+<td>largest VIF ↓</td>
+<td>2.59 ((NH4)2SO4 × Succinate)</td>
+<td>7.2 / 60.4 / 9.4 / 6.2</td>
+<td>4.57 (CoCl2²)</td>
+<td>1 / 4.4 / 0.5 / 0.7</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>D-efficiency ↑</td>
+<td>13.3</td>
+<td>100 / 100 / 100 / 100</td>
+<td>3.74</td>
+<td>100 / 100 / 100 / 100</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>mean SPV, feasible set ↓</td>
+<td>28.5</td>
+<td>0 / 0 / 0 / 0</td>
+<td>663</td>
+<td>0 / 0 / 0 / 0</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>mean SPV, box set ↓</td>
+<td>59.5</td>
+<td>0 / 0 / 0 / 0</td>
+<td>720</td>
+<td>0 / 0 / 0 / 0</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>largest VIF ↓</td>
+<td>3.50 (Succinate × Methanol)</td>
+<td>16.7 / 41.6 / 14.4 / 13.9</td>
+<td>5.78 (Succinate²)</td>
+<td>11.8 / 36.5 / 10.7 / 12.3</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>summary/percentile_overview.tsv</code>, <code>full/baselines/percentiles.tsv</code>, <code>designs/&lt;design&gt;/estimability.tsv</code> and <code>vif.tsv</code>.</p>
+<ul>
+<li><strong>Rank.</strong> All four model matrices have full rank (28).</li>
+<li><strong>Feasible reference sets.</strong> They keep 11,252 (unit) and 12,108 (log) of the 16,384 points for v10, and 9,269 and 12,040 for matrix_20260129.</li>
+<li><strong>D-efficiency.</strong> It is relative to an orthogonal design that no design attains for this model, so the values are read only against the reference distributions, never as percentages of an attainable optimum. The baseline medians are:</li>
+<li>v10: 8.85–10.1 (unit) and 1.90–2.27 (log);</li>
+<li>matrix_20260129: 8.11–9.29 and 1.92–2.30.</li>
+<li><strong>VIF.</strong> The largest VIF uses main effects centred at the design's own mean.</li>
+<li><strong>The box-centred VIF</strong> in <code>vif.tsv</code> is for reference only, as the plan requires. It mainly measures the collinearity between a term and its square that box centring creates when points crowd one end of a range. On the log scale it reaches 44.3 (v10, the PQQ linear term) and 53.4 (matrix_20260129, the methanol linear term).</li>
+<li><strong>What these numbers cover.</strong> They hold for the stated model, coding and absence of a plate term. They do not speak to the exploratory ANOVA's fits.</li>
+</ul>
+<h3 id="q4-reference-medium-ctrl_media">Q4. Reference medium (ctrl_media)</h3>
+<p>The distance is descriptive: lower means closer to ctrl_media, not better.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Unit distance (nearest condition)</th>
+<th>Unit pct</th>
+<th>Log distance (nearest condition)</th>
+<th>Log pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10</td>
+<td>0.287 (MPOB_048)</td>
+<td>24 / 9.1 / 9.6 / 10.3</td>
+<td>0.352 (MPOB_048)</td>
+<td>27 / 24.3 / 23.4 / 23.9</td>
+</tr>
+<tr>
+<td>matrix_20260129</td>
+<td>0.476 (MPOB_021)</td>
+<td>82.8 / 89.2 / 81.4 / 79.9</td>
+<td>0.364 (MPOB_021)</td>
+<td>26.65 / 35.8 / 30.4 / 29.8</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>summary/percentile_overview.tsv</code> and <code>designs/&lt;design&gt;/ctrl_media_coverage.tsv</code>.</p>
+<ul>
+<li><strong>Different positions in each box.</strong> ctrl_media sits at a different place in each design's box. Its 125 mM methanol is at 0.815 of v10's unit range and at 0.227 of matrix_20260129's (<code>points.tsv</code>).</li>
+<li><strong>IDs.</strong> The nearest-condition IDs belong to their own designs and are not compared across rounds.</li>
+</ul>
+<p>Points with x below ten times the lower bound, that is, in each factor's lowest decade (raw mM; <code>full/baselines/percentiles.tsv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Factor (lowest decade)</th>
+<th>v10 count</th>
+<th>v10 baseline medians</th>
+<th>v10 pct</th>
+<th>matrix_20260129 count</th>
+<th>matrix_20260129 baseline medians</th>
+<th>matrix_20260129 pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total_Phosphate (&lt; 5 mM)</td>
+<td>9</td>
+<td>6 / 7 / 7 / 6.5</td>
+<td>83.8–98.5</td>
+<td>9</td>
+<td>7 / 7 / 8 / 7</td>
+<td>74–89.8</td>
+</tr>
+<tr>
+<td>(NH4)2SO4 (&lt; 10 mM)</td>
+<td>11</td>
+<td>8 / 9 / 8 / 8</td>
+<td>81.5–99.85</td>
+<td>9</td>
+<td>7 / 7 / 7 / 7</td>
+<td>73.75–90.55</td>
+</tr>
+<tr>
+<td>CoCl2 (&lt; 0.002 mM)</td>
+<td>5</td>
+<td>1 / 1 / 1 / 1</td>
+<td>99.65–100</td>
+<td>2</td>
+<td>1 / 1 / 1 / 1</td>
+<td>71.3–80.05</td>
+</tr>
+<tr>
+<td>Succinate (&lt; 4 mM)</td>
+<td>2</td>
+<td>1 / 1 / 1 / 1</td>
+<td>82.65–88.35</td>
+<td>4</td>
+<td>2 / 2 / 2 / 2</td>
+<td>86.1–99.35</td>
+</tr>
+<tr>
+<td>Methanol (&lt; 150 mM)</td>
+<td>69, degenerate (the whole range is one decade)</td>
+<td>69 for every type</td>
+<td>50</td>
+<td>24</td>
+<td>23 / 23 / 23 / 23</td>
+<td>56.9–66.5</td>
+</tr>
+<tr>
+<td>PQQ (&lt; 0.0005 mM)</td>
+<td>14</td>
+<td>6 / 6 / 6 / 6</td>
+<td>99.7–100</td>
+<td>12</td>
+<td>6 / 6 / 6 / 6</td>
+<td>98.65–100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>PQQ.</strong> Both designs' PQQ counts exceed every baseline type's median.</li>
+<li>v10 also places 5 points in CoCl2's lowest decade, against medians of 1.</li>
+<li>The 49 sweep designs place 8–22 points in PQQ's lowest decade (median 12; 2.5–97.5%: 8–18), all above the baseline medians of 6; v10's 14 sits at percentile 71.4 among them (<code>full/seed_sweep/percentiles.tsv</code>). The sweep runs on v10's pool only.</li>
+<li><strong>The log-scale companion count</strong> (v &lt; 0.1) is 0–3 per factor in both designs; methanol's is 3 in each.</li>
+</ul>
+<h3 id="q5-typicality-of-v10-the-seed-sweep">Q5. Typicality of v10: the seed sweep</h3>
+<ul>
+<li><strong>The sweep ran in full.</strong> K_run is 49 of 49: no seed failed or was left unstarted, and the 3-hour cap was not reached.</li>
+<li><strong>Convergence.</strong> Every run converged, in 4–18 iterations; seed 42 needed 13.</li>
+<li><strong>The raw criterion.</strong> Across the sweep it runs from 0.931 to 1.016, with a median of 0.964; v10's is 0.962 (<code>full/seed_sweep/runs.tsv</code>).</li>
+<li><strong>How r is defined.</strong> r is the number of the 49 sweep designs that v10 is ahead of in the metric's own direction, ties counted half. The Wilson interval is for the share r/49. By the plan's precision rule, a percentile within 14.3 points of 50 (r between 17.5 and 31.5) is not read as differing from the middle.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Scale</th>
+<th>v10</th>
+<th>Sweep median</th>
+<th>r of 49</th>
+<th>Wilson 95% for r/49</th>
+<th>pct</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw-mM criterion ↓ (the optimiser's objective)</td>
+<td>raw</td>
+<td>0.962</td>
+<td>0.964</td>
+<td>26</td>
+<td>0.394–0.663</td>
+<td>46.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>MaxPro ↓</td>
+<td>unit</td>
+<td>64.7</td>
+<td>69.7</td>
+<td>40</td>
+<td>0.686–0.900</td>
+<td>18.4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MaxPro ↓</td>
+<td>log</td>
+<td>327</td>
+<td>370</td>
+<td>40</td>
+<td>0.686–0.900</td>
+<td>18.4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maximin ↑</td>
+<td>unit</td>
+<td>0.349</td>
+<td>0.341</td>
+<td>28</td>
+<td>0.433–0.700</td>
+<td>57.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>maximin ↑</td>
+<td>log</td>
+<td>0.133</td>
+<td>0.147</td>
+<td>11</td>
+<td>0.130–0.359</td>
+<td>22.4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>CD2² ↓</td>
+<td>unit</td>
+<td>0.0437</td>
+<td>0.0460</td>
+<td>29</td>
+<td>0.452–0.718</td>
+<td>40.8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>CD2² ↓</td>
+<td>log</td>
+<td>1.19</td>
+<td>1.16</td>
+<td>19</td>
+<td>0.264–0.528</td>
+<td>61.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>fewest of 69 bins ↑</td>
+<td>unit</td>
+<td>40</td>
+<td>41</td>
+<td>16.5</td>
+<td>0.221–0.477</td>
+<td>33.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>fewest of 69 bins ↑</td>
+<td>log</td>
+<td>28</td>
+<td>28</td>
+<td>20</td>
+<td>0.282–0.548</td>
+<td>40.8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>largest KS ↓</td>
+<td>unit</td>
+<td>0.156</td>
+<td>0.157</td>
+<td>27</td>
+<td>0.413–0.681</td>
+<td>44.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>largest KS ↓</td>
+<td>log</td>
+<td>0.553</td>
+<td>0.560</td>
+<td>35</td>
+<td>0.576–0.822</td>
+<td>28.6</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>smallest 2-D distance ↑</td>
+<td>unit</td>
+<td>0.00391</td>
+<td>0.00460</td>
+<td>3</td>
+<td>0.021–0.165</td>
+<td>6.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>smallest 2-D distance ↑</td>
+<td>log</td>
+<td>0.00114</td>
+<td>0.00226</td>
+<td>2</td>
+<td>0.011–0.137</td>
+<td>4.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>fewest of 64 cells ↑</td>
+<td>unit</td>
+<td>38</td>
+<td>38</td>
+<td>22</td>
+<td>0.319–0.587</td>
+<td>44.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>fewest of 64 cells ↑</td>
+<td>log</td>
+<td>22</td>
+<td>20</td>
+<td>45</td>
+<td>0.808–0.968</td>
+<td>91.8</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>largest abs r ↓</td>
+<td>unit</td>
+<td>0.257</td>
+<td>0.219</td>
+<td>6</td>
+<td>0.057–0.242</td>
+<td>87.8</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>largest abs r ↓</td>
+<td>log</td>
+<td>0.262</td>
+<td>0.225</td>
+<td>8</td>
+<td>0.085–0.290</td>
+<td>83.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>D-efficiency ↑</td>
+<td>unit</td>
+<td>14.4</td>
+<td>15.0</td>
+<td>10</td>
+<td>0.115–0.336</td>
+<td>20.4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>D-efficiency ↑</td>
+<td>log</td>
+<td>4.47</td>
+<td>4.25</td>
+<td>31</td>
+<td>0.493–0.753</td>
+<td>63.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>mean SPV, feasible ↓</td>
+<td>unit</td>
+<td>30.1</td>
+<td>27.8</td>
+<td>7</td>
+<td>0.071–0.267</td>
+<td>85.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>mean SPV, feasible ↓</td>
+<td>log</td>
+<td>574</td>
+<td>705</td>
+<td>36</td>
+<td>0.597–0.838</td>
+<td>26.5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>largest VIF ↓</td>
+<td>unit</td>
+<td>2.59</td>
+<td>2.74</td>
+<td>32</td>
+<td>0.513–0.771</td>
+<td>34.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>largest VIF ↓</td>
+<td>log</td>
+<td>4.57</td>
+<td>6.08</td>
+<td>43</td>
+<td>0.758–0.943</td>
+<td>12.2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>distance to ctrl_media (descriptive)</td>
+<td>unit</td>
+<td>0.287</td>
+<td>0.410</td>
+<td>—</td>
+<td>—</td>
+<td>24.5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>distance to ctrl_media (descriptive)</td>
+<td>log</td>
+<td>0.352</td>
+<td>0.359</td>
+<td>—</td>
+<td>—</td>
+<td>42.9</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>summary/summary.json</code> (<code>seed_sweep_headline</code>) and <code>full/seed_sweep/percentiles.tsv</code>.</p>
+<ul>
+<li><strong>On its own objective, the seed-42 outcome is typical of this optimiser on this pool</strong> (r = 26).</li>
+<li><strong>On other metrics it sits on both sides of the middle.</strong></li>
+<li><strong>Ahead of most sweep designs:</strong> MaxPro on both scales (40), the log-scale VIF (43), the log-scale 2-D cell count (45), the log-scale mean SPV (36) and KS distance (35), and the unit-scale VIF (32).</li>
+<li><strong>Behind most:</strong> the smallest 2-D distance (3 and 2), the largest |r| (6 and 8), the unit-scale mean SPV (7) and D-efficiency (10), the log-scale maximin (11) and the unit-scale 69-bin count (16.5).</li>
+<li><strong>Descriptive:</strong> on the unit scale, v10's nearest condition is closer to ctrl_media than in most sweep designs (percentile 24.5).</li>
+<li><strong>Scope of the sweep.</strong> It describes this optimiser's spread on this pool. It does not rank v10 against other design methods, and the plan runs no sweep for matrix_20260129.</li>
+<li><strong>Informational reproduction.</strong> With the 2026-01-29 bounds and pool, seed 42 reproduces matrix_20260129 exactly: largest relative difference 0.0, criterion 0.6650877629782945, 15 iterations (<code>full/seed_sweep/reproduction.json</code>). So today's code can produce that matrix. It is not a record of how the matrix was produced (see <a href="#what-is-not-covered">What is not covered</a>).</li>
+</ul>
+<h3 id="q6-executed-layouts">Q6. Executed layouts</h3>
+<ul>
+<li><strong>Round 1.</strong> Each of the three plates holds 23 conditions and 4 ctrl_media wells (A01–D01).</li>
+<li>The plates hold MPOB_001–023, MPOB_024–046 and MPOB_047–069. Each condition's four wells form one half-column (rows A–D or E–H), filled in ID order (<code>layout/round1/plate_membership.tsv</code>).</li>
+<li>Round 1's partition is therefore the matrix's row order, which is the order the optimiser's seed-42 run returns (c11 reproduces the rows in order).</li>
+<li><strong>Round 2.</strong> The four plates hold 18, 17, 17 and 17 conditions spread across the ID range, with four ctrl_media wells per plate at plate-specific positions and 12 Nd-standard wells per plate in row B (excluded). How the round-2 wells were assigned is not recorded.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Objective (lower = …)</th>
+<th>Round 1 observed</th>
+<th>Round 1 null median (2.5–97.5%)</th>
+<th>Round 1 pct</th>
+<th>Round 2 observed</th>
+<th>Round 2 null median (2.5–97.5%)</th>
+<th>Round 2 pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J_maxpro_unit, primary (more space-filling within plates)</td>
+<td>191</td>
+<td>182 (157–212)</td>
+<td>68.95</td>
+<td>266</td>
+<td>256 (216–299)</td>
+<td>67.72</td>
+</tr>
+<tr>
+<td>J_maxpro_log (the same, log scale)</td>
+<td>843</td>
+<td>881 (739–1,052)</td>
+<td>31.2</td>
+<td>972</td>
+<td>1,037 (845–1,268)</td>
+<td>27.84</td>
+</tr>
+<tr>
+<td>H_sum (plates more alike, summed over factors)</td>
+<td>11.9</td>
+<td>11.3 (4.40–23.0)</td>
+<td>54.54</td>
+<td>15.7</td>
+<td>17.4 (8.38–31.5)</td>
+<td>37.99</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Round 1 H (df 2)</th>
+<th>Round 1 pct</th>
+<th>Round 2 H (df 3)</th>
+<th>Round 2 pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total_Phosphate</td>
+<td>0.113</td>
+<td>5.71</td>
+<td>3.66</td>
+<td>68.81</td>
+</tr>
+<tr>
+<td>(NH4)2SO4</td>
+<td>6.16</td>
+<td>95.37</td>
+<td>1.24</td>
+<td>24.84</td>
+</tr>
+<tr>
+<td>CoCl2</td>
+<td>2.72</td>
+<td>74.235</td>
+<td>1.94</td>
+<td>40.47</td>
+</tr>
+<tr>
+<td>Succinate</td>
+<td>0.498</td>
+<td>21.89</td>
+<td>3.23</td>
+<td>64.17</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>0.300</td>
+<td>13.845</td>
+<td>0.498</td>
+<td>7.86</td>
+</tr>
+<tr>
+<td>PQQ</td>
+<td>2.11</td>
+<td>64.83</td>
+<td>5.15</td>
+<td>83.67</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>layout/&lt;round&gt;/partition_summary.tsv</code> and <code>plate_factor_kw.tsv</code>; N = 10,000 random partitions per round.</p>
+<p><strong>The plan's caveat, applied literally.</strong>
+- <strong>No within-plate objective.</strong> The reported generators took the unblocked selection path and optimised no within-plate objective.
+- <strong>Uniform null.</strong> Under a random partition each percentile is uniform on 0–100: its mean is 50, but 20% of random layouts fall in 40–60 and 10% outside 5–95. About two of these 18 percentiles are therefore expected outside 5–95 by chance. Round 1's NH4 H (95.37) and Total_Phosphate H (5.71) lie within 1.0 point, the layout null's precision, of those limits.
+- <strong>Conclusion.</strong> No single percentile, near 50 or not, is evidence for or against a within-plate objective.</p>
+<p>Three further points:
+- The exploratory ANOVA plan (<code>provenance/exploratory/anova_factor_decomposition_v1.yaml</code>, endpoint E2) lists as a caveat that round 1's plates are imbalanced on NH4. The NH4 H here (6.16, percentile 95.37) is a position in a null distribution; it neither confirms nor tests that caveat.
+- <code>plate_factor_kw.tsv</code> also carries the asymptotic Kruskal-Wallis p. It is a descriptive statistic of the realised partition, not a test, and it is not used here.
+- The two rounds are reported in parallel. Their objectives use different plate counts and boxes and are not compared.</p>
+<p><strong>Edge wells</strong> (row A or H, or column 1 or 12; <code>layout/&lt;round&gt;/edge_wells.tsv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Round 1</th>
+<th>Round 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>designed wells at the edge</td>
+<td>96 of 276 (0.348)</td>
+<td>109 of 276 (0.395)</td>
+</tr>
+<tr>
+<td>conditions with at least one edge well</td>
+<td>69 of 69</td>
+<td>61 of 69 (0.884)</td>
+</tr>
+<tr>
+<td>conditions with 0 / 1 / 2 / 3 / 4 edge wells</td>
+<td>0 / 60 / 0 / 0 / 9</td>
+<td>8 / 26 / 23 / 11 / 1</td>
+</tr>
+<tr>
+<td>ctrl_media wells at the edge</td>
+<td>12 of 12</td>
+<td>8 of 16</td>
+</tr>
+<tr>
+<td>Spearman ρ, a condition's edge wells vs each factor's level, all plates</td>
+<td>−0.0756 to 0.127</td>
+<td>−0.0137 to 0.147</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In round 1 a condition's edge count is fixed by its column. It is 1 in columns 2–11 and 4 for the half-columns in columns 1 and 12, so edge position follows the ID order.</li>
+<li>Within single plates, ρ reaches 0.749 (round 2, plate 4, NH4, 17 conditions). ρ is descriptive, with no null.</li>
+</ul>
+<h2 id="criterion-scale-the-generators-raw-mm-criterion">Criterion scale: the generator's raw-mM criterion</h2>
+<p>The plan computes the generator's own criterion only to document how it depends on units; it never ranks anything.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>v10</th>
+<th>matrix_20260129</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw-mM MaxPro, ε = 10⁻⁶ (the generator's scale)</td>
+<td>0.96153774175387818</td>
+<td>0.66508776298117844</td>
+</tr>
+<tr>
+<td>recorded by the generator</td>
+<td>0.9615377417536678</td>
+<td>0.66508776297829453</td>
+</tr>
+<tr>
+<td>absolute difference (limit 10⁻⁹ relative)</td>
+<td>2.1×10⁻¹³</td>
+<td>2.9×10⁻¹²</td>
+</tr>
+<tr>
+<td>raw-mM MaxPro, ε = 0</td>
+<td>2.20</td>
+<td>1.28</td>
+</tr>
+<tr>
+<td>box range factor, ∏ₖ (hiₖ − loₖ)^(1/3)</td>
+<td>36.6</td>
+<td>56.0</td>
+</tr>
+<tr>
+<td>raw ε = 0 value × range factor</td>
+<td>80.4917291871</td>
+<td>71.6600712849</td>
+</tr>
+<tr>
+<td>unit MaxPro, ε = 0</td>
+<td>80.4917291871</td>
+<td>71.6600712849</td>
+</tr>
+<tr>
+<td>identity check, relative difference (limit 10⁻⁹)</td>
+<td>3.6×10⁻¹⁴</td>
+<td>1.0×10⁻¹⁴</td>
+</tr>
+<tr>
+<td>unit MaxPro, ε = 10⁻⁶</td>
+<td>64.7</td>
+<td>69.7</td>
+</tr>
+<tr>
+<td>log MaxPro, ε = 10⁻⁶ and ε = 0</td>
+<td>327 and 481</td>
+<td>298 and 336</td>
+</tr>
+<tr>
+<td>share of the 2,346 pairs whose term ε sets: PQQ</td>
+<td>0.334</td>
+<td>0.330</td>
+</tr>
+<tr>
+<td>the same share: CoCl2</td>
+<td>0.0175</td>
+<td>0.0166</td>
+</tr>
+<tr>
+<td>the same share: the other four factors</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>designs/&lt;design&gt;/criterion_scale.tsv</code>.</p>
+<p><strong>Why the 0.665 → 0.962 pair does not measure a change in quality.</strong> <code>notes/V10_UPDATES_COMPLETE_2026-01-30.md</code> calls this rise an improvement, and #1286 records that; PR #1290 adds a dated correction to the note. The outputs above show four reasons it is not one:
+1. <strong>Direction.</strong> The criterion is lower-is-better, as the docstring in <code>src/microgrowagents/utils/maxpro_optblock.py</code> says. By the code's own definition, a rise from 0.665 to 0.962 cannot be an improvement.
+2. <strong>Different boxes.</strong>
+   - <strong>The identity.</strong> Without ε, the raw criterion is the unit criterion divided by the box's range factor. The identity check confirms this to 4×10⁻¹⁴ for both designs.
+   - <strong>The two factors.</strong> The range factors are 36.6 for v10's box and 56.0 for matrix_20260129's. Their ratio, about 1.53 = (485/135)^(1/3), comes from the methanol bound alone.
+   - <strong>The consequence.</strong> Two designs identical on the unit cube would differ by that factor in raw mM, so raw values from the two boxes cannot be compared in either direction.
+3. <strong>ε dominates the small factors.</strong> With ε = 10⁻⁶ mM², a factor's term in a pair is set by ε whenever the pair's raw difference in that factor is below 0.001 mM.
+   - That happens for PQQ in a third of all pairs (0.334 and 0.330) and for CoCl2 in under 2%, and never for the other four factors.
+   - The criterion the optimiser minimised therefore barely registers PQQ spacing.
+4. <strong>Box-normalised scales do not make the pair a ranking either.</strong>
+   - The unit and log scales are each relative to the design's own box, and the two designs fill different boxes and feasible regions, so their unit and log values are not compared across designs either.
+   - The plan therefore reports each design against its own baselines (Q1–Q4) and ranks neither.</p>
+<h2 id="blinding-and-exposures">Blinding and exposures</h2>
+<p><strong>Seen before the freeze.</strong> The plan quotes these verbatim under <code>blinding.not_blind_to</code>:
+1. <strong>A scratch probe by a planning agent.</strong> It indicated that v10 beats the random-pool, LHS and uniform baselines on full-dimensional criteria, ties filtered Sobol on unit-cube MaxPro and CD2, and is worse on 1-D and 2-D projections, with PQQ the most thinly covered. The plan records it as not a result and not reproduced in this branch.
+2. <strong>The exploratory ANOVA's design-only stage:</strong> full rank, 42 residual df, a largest VIF of 2.83 (round 1) and 4.02 (round 2), and a smallest detectable interaction of 0.61–0.89 σ in round 1.
+3. <strong>The recorded generator values,</strong> including v10's raw-mM MaxPro of 0.9615377417536678, and the v10 note's description of 0.665 → 0.962 as an improvement.
+4. <strong>A session record</strong> that the realised plates score like random partitions: round 1 at the 42nd percentile and round 2 at the 64th, with the objective unspecified.</p>
+<p>The plan also lists the file heads, documents, report sections, a session memory record and pre-freeze checks read while drafting (<code>blinding.also_seen_while_drafting</code>). It records that no optimiser ran on real data before the freeze; one timing run used a synthetic pool.</p>
+<p>Three consequences follow:
+- Item 1 was known, so the qualitative pattern it describes is not blind in this report. The probe is not scored here, and its terms are not this plan's definitions.
+- Item 4's objective is unrecorded, so its percentiles are not compared with this run's.
+- <code>also_seen_while_drafting</code> includes the exploratory ANOVA's caveat that round 1's plates are imbalanced on NH4. So round 1's NH4 layout result (Kruskal-Wallis H at the 95.37th percentile) is not blind either (#1310).</p>
+<p><strong>After the freeze: incident D1.</strong>
+- <strong>What happened.</strong> The plan was committed at <code>482cd02</code> (2026-10-08 22:40 UTC). After that and before any canary attempt, a reviewer of PR #1290 checked the correction that PR adds to the v10 note (#1286) by computing the MaxPro criterion of both real matrices on the unit and log scales. The operator read the values.
+- <strong>Settings.</strong> The reviewer's settings were not recorded.</p>
+<table>
+<thead>
+<tr>
+<th>Value seen (D1)</th>
+<th>This run's MaxPro, ε = 10⁻⁶ (<code>designs/&lt;design&gt;/metrics_scalar.tsv</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unit, matrix_20260129: 69.67</td>
+<td>69.667797671437711</td>
+</tr>
+<tr>
+<td>unit, v10: 64.69</td>
+<td>64.690873540743794</td>
+</tr>
+<tr>
+<td>log, matrix_20260129: 298.15</td>
+<td>298.15177834892165</td>
+</tr>
+<tr>
+<td>log, v10: 326.77</td>
+<td>326.76533346751648</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The match.</strong> All four equal this run's MaxPro with ε = 10⁻⁶ to the two decimals shown. None matches the ε = 0 values (80.5, 71.7, 481 and 336).</li>
+<li><strong>What was exposed.</strong> Four of this run's 48 headline values for the real designs (12 headline metrics × 2 scales × 2 designs) were known before the run, and they are not blind. Nothing else was seen after the freeze: no baseline, percentile, projection, estimability, layout or seed-sweep value.</li>
+<li><strong>No effect on what was computed.</strong> Every metric definition, baseline, seed and setting was fixed in the plan at <code>482cd02</code>, and the amendments change none of them.</li>
+<li><strong>The record.</strong></li>
+<li>The exposure is disclosed in the pinned amendments (<code>exposures_after_freeze</code>, committed in <code>1455ef9</code> at 02:29:53 UTC, before the canary started at 02:30:29) and in #1291.</li>
+<li>It was appended to the deviation log as incident D1 at 02:35:46 UTC, with <code>decided_before_full_run</code> true. That was after canary attempt 1 had finished and before the full run started at 02:56:04.</li>
+<li>The plan makes the run-start record R0 the log's first line, so D1 follows it, as the amendments say. #1291's own text expected the log entry before the canary.</li>
+</ul>
+<h2 id="interpretation-limits">Interpretation limits</h2>
+<p>These are the plan's interpretation rules, applied literally.
+- <strong>Descriptive positions only.</strong> Each percentile is a position within a stated reference distribution: a baseline type, the design's own box and constraints, and n = 69. No p-value, significance or "better design" claim is made.
+- <strong>No primary metric, no composite.</strong> No design metric is primary, and no composite design score is formed. J_maxpro_unit, J_maxpro_log and H_sum are layout objectives only. Where a design leads on full-dimensional criteria and trails on projections (Q1 against Q2, filtered Sobol), that is a trade-off, not a verdict.
+- <strong>Scales.</strong> The unit and log scales are reported side by side, and neither is privileged. The raw-mM criterion documents unit dependence only and ranks nothing. The 0.665 → 0.962 change is never described as an improvement.
+- <strong>No ranking across rounds is a judgement of round 2.</strong>
+  - Its matrix was not chosen as a response to round 1. It existed before v10 was generated: byte-identical copies are in the v9 archive of 2026-01-27 and the 2026-01-28 archive, and it was delivered in the 2026-01-29 archive.
+  - At the freeze, whether its use in round 2 was deliberate was not recorded. The round-2 bench operator has since said that round 2 repeated round 1's design, so the substitution was not deliberate; see "Order of events" below.
+  - The two designs fill different boxes and feasible regions and are reported in parallel.
+- <strong>Condition IDs.</strong> Like condition IDs are never compared across rounds.
+- <strong>Layouts.</strong> Partition percentiles describe the realised plates only (Q6).
+- <strong>Estimability.</strong> The estimability metrics hold for the stated quadratic model, box-centred coding and absence of a plate term. They do not speak to the exploratory ANOVA's fits, which use sample z-scores, a plate term and cell means.
+- <strong>Sweep.</strong> The seed sweep describes this optimiser's spread on this pool. It does not rank v10 against other design methods.
+- <strong>Precision.</strong> Differences below the plan's precision thresholds are not interpreted: 3.2 points from 50 and 4.5 points between independent baseline percentiles, 1.0 point for the layout null, and 14.3 points from 50 for the sweep.
+- <strong>Manuscript.</strong> Any manuscript use goes through the author, and decisions go to the author-facing task register. This report quotes no manuscript text.</p>
+<h2 id="what-is-not-covered">What is not covered</h2>
+<p>From the plan's <code>not_covered</code> list:
+- the responses of either round (growth, Nd, fits). Nothing here bears on effects.
+- <strong>blocking that never ran.</strong>
+  - No within-plate objective was optimised. The reported generators call the unblocked path; only the superseded v7 and v8 generators called the blocked optimiser.
+  - The layout metrics describe the realised partitions only.
+- <strong>the unused generated layouts:</strong>
+  - the well layout of the generator's <code>pipetting_protocol_v10.csv</code> (<code>assign_randomized_wells</code>) and its well collisions (#1272);
+  - the generated ctrl_media positions G02, G06, G09 and H11 (round 1 used A1–D1);
+  - the generated replicate spread of <code>block_assignments_v10.csv</code> (2/1/1 over three plates).
+- <strong>the 2026-01-29 matrix's missing generation record:</strong> no run log, script revision or decision record.
+  - The v9 archive (2026-01-27) and the 2026-01-28 archive hold earlier byte-identical copies. They show how the matrix could have been produced but are not a record of the 2026-01-29 run.
+  - The informational reproduction (Q5) shows only that today's code reproduces it.
+- <strong>the physical correctness of round 1's Methanol and Succinate labels (#181).</strong> The evaluation inherits the executed labelling, whose internal consistency with the plate files it verifies.
+- measured concentrations (both rounds record targets only), the round-2 well-randomisation procedure (not recorded) and the fixed background medium;
+- the 48-well validation conditions, the v16 proposal, the superseded designs v2–v9 and v11–v13, and robustness to dispensing error.</p>
+<p>Also outside this evaluation, by the plan's design:
+- the positions of the designs among log-uniform designs, or among designs optimised for maximin, MaxPro or discrepancy;
+- a seed sweep for matrix_20260129.</p>
+<h2 id="relation-to-round-2-and-to-earlier-records">Relation to round 2 and to earlier records</h2>
+<p><strong>Round 2.</strong>
+- <strong>What it executed.</strong> Round 2 executed matrix_20260129 under the same condition IDs, MPOB_001–MPOB_069, at different factor levels (<a href="../../DESIGN_LINEAGE_ERRATA/">design-lineage errata</a>).
+- <strong>Shared pool draw.</strong> Both candidate pools are filtered scalings of the same 2,048 seed-42 Sobol points and differ only in the methanol bound (c10).
+- <strong>Replication.</strong> No designed condition is replicated across the rounds (errata E8): by like ID no round-2 condition shares any factor level with its round-1 counterpart, and across IDs four round-2 conditions share all five non-methanol levels of a round-1 condition but differ in methanol. ctrl_media is replicated: it has the same recipe in both executed tables (c09).
+- <strong>Order of events.</strong>
+  - <strong>Before v10:</strong> round 2's matrix predates v10, so nothing in it responds to round 1.
+  - <strong>After this plan was frozen:</strong> the round-2 bench operator said (2026-10-08) that round 2 repeated round 1's design with only the Nd dose changed. The owner relayed the answer, and #1302 records it.
+  - <strong>So</strong> running matrix_20260129 was not a deliberate design change.</p>
+<p><strong>Earlier records.</strong>
+- <strong>The exploratory ANOVA</strong> (<a href="../ANOVA_FACTOR_DECOMPOSITION_20261007/"><code>ANOVA_FACTOR_DECOMPOSITION_20261007.md</code></a>). Its design-only stage uses a different model and coding: sample z-scores, a plate term, the control cells, cell means, and empirical quartiles for its corners. That stage covers VIFs in M3 plus plate, leverage, outer-quartile corners and the minimum detectable interaction. Those numbers are not compared like for like with this run's VIFs, cells or SPV.
+- <strong>The v10 note and the raw-mM pair</strong> (#1286). See <a href="#criterion-scale-the-generators-raw-mm-criterion">Criterion scale</a>. This report changes no note.
+- <strong>The fixed constraint-satisfaction string</strong> (#1287). This report gives the computed result: 0 violations in either design.
+- <strong>Well collisions in generated protocols</strong> (#1272). These layouts were never executed and are not evaluated.
+- <strong>Design lineage.</strong>
+  - Issue #1216 reported the lineage discrepancies; PR #1240 corrected the tracked records and recorded the frozen ones as errata.
+  - #1238 holds the deferred post-submission lineage items.
+  - This evaluation reads round 2's matrix from the 2026-01-29 archive and never uses the mis-linked round-2 entities. It changes no lineage record.
+- <strong><a href="../../V10_DELIVERED_COVERAGE/">The delivered-coverage record</a>.</strong> Check c07 uses its step-2 half-unit rule for the round-2 rollup.</p>
+<p><strong>Routing notes for the authors.</strong> These go to the external, author-facing manuscript task register. They are routing notes, not decisions, and this report quotes and proposes no manuscript text.
+1. <strong>The raw-mM pair.</strong> Any use of 0.665 and 0.962, or of the direction of their change, needs an author check against #1286 and the criterion-scale section.
+2. <strong>Space filling.</strong> Any statement about how the executed designs fill their space needs checking against these descriptive positions and their limits: each design against its own baselines, trade-offs as trade-offs, and no verdict.
+3. <strong>Constraint satisfaction.</strong> Any statement about it can rest on the computed check (0 violations in both designs), not on the generator's fixed string (#1287).
+4. <strong>Blocking and plate layouts.</strong> Any statement about them needs checking against Q6 and its caveat that the reported generators optimised no within-plate objective.
+5. <strong>Round 2's design.</strong> It is matrix_20260129 (methanol 15–500 mM), not v10. Any text implying otherwise is an author check (see the lineage errata).</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Run from a clean checkout at the code revision below (<code>1455ef9</code>; since the #1299 merge it is in main's history).
+- <strong>Revisions with the #1305 fix (PR #1311's merge or later).</strong>
+  - summarize also writes to <code>summary.json</code> what its own c01–c03 observed: <code>summarize_checks</code>, including the HEAD it ran at, <code>summarize_code_revision</code>, <code>same_code_revision_as_full</code> and <code>summarize_checks_not_run</code>.
+  - Before creating <code>summary/</code>, it also refuses a planned file missing from <code>full/</code> and an existing tracked manifest (#1312).
+  - The run of record's <code>summary.json</code>, written at <code>1455ef9</code>, predates those fields.
+- <code>--data-root</code> is a separate checkout holding the plan's inputs. The runner refuses to write under it, so run from a different checkout (or pass <code>--out</code> outside it).
+- Each stage refuses on any hash mismatch or a dirty tree. It never writes into an existing stage directory.
+- A new output root is named for the UTC date on which the first canary attempt starts. <code>full</code> and <code>summarize</code> find that root themselves, or take <code>--out</code>.</p>
+<pre><code class="language-bash">uv run python scripts/run_design_evaluation.py canary    --data-root &lt;checkout&gt;
+uv run python scripts/run_design_evaluation.py full      --data-root &lt;checkout&gt;
+uv run python scripts/run_design_evaluation.py summarize --data-root &lt;checkout&gt;
+uv run pytest tests/test_design_evaluation.py tests/scripts/test_run_design_evaluation.py
+</code></pre>
+<p><strong>Outputs</strong> are in <code>outputs/exploratory/v10_design_evaluation_20261009/</code> of the maintainer checkout. That location is gitignored. The files were copied from the analysis worktree, and the copy was checked file by file against the tracked manifest, <code>provenance/exploratory/v10_design_evaluation_20261009_outputs.sha256</code>: all 95 files match.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan/</code></td>
+<td>the plan copy and its sha256</td>
+</tr>
+<tr>
+<td><code>inputs_manifest.json</code></td>
+<td>every input, archive and member, with expected and observed sha256</td>
+</tr>
+<tr>
+<td><code>deviations.jsonl</code></td>
+<td>the deviation log</td>
+</tr>
+<tr>
+<td><code>canary/attempt_1/</code></td>
+<td>the canary (v10 and round 1; B = 20, N = 200, seeds 42 and 0), its manifest and <code>canary_check.json</code></td>
+</tr>
+<tr>
+<td><code>full/designs/&lt;design&gt;/</code></td>
+<td>metrics a–f per design</td>
+</tr>
+<tr>
+<td><code>full/baselines/</code></td>
+<td>1,000 replicates per type and design, and <code>percentiles.tsv</code> (1,472 rows)</td>
+</tr>
+<tr>
+<td><code>full/layout/&lt;round&gt;/</code></td>
+<td>plate membership, Kruskal-Wallis, edge wells, the 10,000 null partitions and their summary</td>
+</tr>
+<tr>
+<td><code>full/seed_sweep/</code></td>
+<td>the reproduction record, runs, designs, metrics, percentiles and runtime</td>
+</tr>
+<tr>
+<td><code>full/plots/</code></td>
+<td>projections per design and scale, baseline percentiles per design, partition nulls per round, and the seed sweep</td>
+</tr>
+<tr>
+<td><code>full/checks.json</code>, <code>regeneration.json</code>, <code>determinism.json</code>, <code>run_metadata.json</code></td>
+<td>the gates and the run record</td>
+</tr>
+<tr>
+<td><code>summary/</code></td>
+<td><code>summary.json</code> and <code>percentile_overview.tsv</code> (192 headline rows)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deviation log.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>UTC</th>
+<th>Kind</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0</td>
+<td>2026-10-09 02:30:29</td>
+<td>run_start</td>
+<td>canary attempt 1 started</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>02:35:46</td>
+<td>incident</td>
+<td>the MaxPro exposure after the freeze (see <a href="#blinding-and-exposures">Blinding</a>)</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>02:56:05</td>
+<td>run_start</td>
+<td>full run started (canary attempt 1; seed sweep allowed)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>03:32:44</td>
+<td>run_start</td>
+<td>summarize started</td>
+</tr>
+</tbody>
+</table>
+<p>The log holds no amendment, deviation or gate-failure record.
+- <strong>A3.</strong> No reference held +inf or NaN (<code>n_inf</code> and <code>n_nan</code> are 0 in every row of <code>full/baselines/percentiles.tsv</code>), so amendment A3's logging never fired.
+- <strong>A4.</strong> The 590 nm layout was equal, so A4's logging never fired either.
+- <strong>A5.</strong> No full or summarize run stopped, so its rename-and-rerun rule was not needed. The full run applied A5's refusals before creating <code>full/</code>: the amendments half of c01, c02 and c03. At <code>1455ef9</code>, summarize's refusals lacked the amendments half of c01 (#1305, #1312).</p>
+<p><strong>Timeline (UTC):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-10-08 22:40:55</td>
+<td>plan committed (<code>482cd02</code>), then pushed</td>
+</tr>
+<tr>
+<td>after 22:40:55, before 02:30:29</td>
+<td>exposure D1 (time not recorded)</td>
+</tr>
+<tr>
+<td>2026-10-09 01:36:05</td>
+<td>implementation committed (<code>4be3054</code>)</td>
+</tr>
+<tr>
+<td>02:29:53</td>
+<td>review fixes (#1293) and the amendments pin committed (<code>1455ef9</code>)</td>
+</tr>
+<tr>
+<td>02:30:29</td>
+<td>canary attempt 1 started (R0)</td>
+</tr>
+<tr>
+<td>02:34:59</td>
+<td>canary finished; <code>canary_check.json</code> (passed) written at 02:35:00</td>
+</tr>
+<tr>
+<td>02:35:46</td>
+<td>D1 appended to the deviation log</td>
+</tr>
+<tr>
+<td>02:56:04</td>
+<td>full run started (R2 logged at 02:56:05)</td>
+</tr>
+<tr>
+<td>03:32:18</td>
+<td>full run finished</td>
+</tr>
+<tr>
+<td>03:32:44</td>
+<td>summarize started (R3); summary and tracked manifest written</td>
+</tr>
+</tbody>
+</table>
+<p>The operator reports holding the full run until the machine load fell below 30. The outputs do not record this.</p>
+<p><strong>Code revisions and checks.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Code revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plan frozen</td>
+<td><code>482cd02</code></td>
+</tr>
+<tr>
+<td>implementation</td>
+<td><code>4be3054</code></td>
+</tr>
+<tr>
+<td>review fixes and amendments pin</td>
+<td><code>1455ef9</code></td>
+</tr>
+<tr>
+<td>canary attempt 1 and full</td>
+<td><code>1455ef9</code> (clean tree, c02)</td>
+</tr>
+<tr>
+<td>summarize</td>
+<td><code>1455ef9</code>: summarize's c02 passed, but at that revision summarize recorded no HEAD; revisions with the #1305 fix record it. On 2026-10-09 the analysis worktree's HEAD reflog showed HEAD at <code>1455ef9</code> from 02:29:53 to 04:31:18 UTC, with no entry between, and summarize ran at 03:32:44 UTC. The reflog is local to that worktree; #1305 keeps a copy of its two lines.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No code change between the canary and the full run.</strong> The full run's determinism check reproduced the canary's draws exactly.</li>
+<li><strong>Stage timings of the full run</strong> (<code>full/run_metadata.json</code>):</li>
+<li>checks: 148 s;</li>
+<li>baselines: 206 s;</li>
+<li>layouts: 51.7 s;</li>
+<li>plots: 2.30 s;</li>
+<li>seed sweep: 1,764 s. The 49 seeds took 1,576 s on 8 workers (<code>runtime.json</code>), and the informational round-2 run took 186 s.</li>
+<li><strong>The sweep ran longer than the canary projected.</strong> The projection was 592 s, from the canary's single seed-0 run of 84.5 s. With 8 concurrent workers, the per-seed wall times were 98.1–481 s. The 3-hour cap was far away.</li>
+</ul>
+<p><strong>Seeds and environment.</strong>
+- <strong>Baselines.</strong> The base seed is 20261008. Replicate b of baseline type t for design d is seeded 20261008 + 10000·(100·d + t) + b.
+  - d: v10 1, matrix_20260129 2.
+  - t: pool_subset 1, sobol_filtered 2, lhs_filtered 3, uniform_feasible 4.
+  - So v10's pool-subset seeds run from 21271008 to 21272007, and matrix_20260129's uniform seeds from 22301008 to 22302007.
+- <strong>Other seeds:</strong>
+  - layout null: one generator per round, seeded 23271008 (round 1) and 23281008 (round 2);
+  - reference set: 24261008;
+  - candidate pools: 42, the generator's own;
+  - sweep: numpy's legacy global seed s, for s in 0–49 except 42.
+- <strong>Environment.</strong>
+  - Python 3.13.12, numpy 2.2.6, scipy 1.16.3, pandas 2.3.3, matplotlib 3.10.8, openpyxl 3.1.5 and PyYAML 6.0.3, on macOS 26.5.1 (arm64).
+  - <code>uv.lock</code> sha256 <code>3950bc168e748ef0b9f3bfa0fb92f92f0c52545f6ca77d608c55b8c50971b2cb</code>; each stage's <code>run_metadata.json</code> records it.
+  - The pools regenerated in this environment equal the archived pools and the plan's float64 reference hashes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

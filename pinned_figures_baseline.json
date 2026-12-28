@@ -1,0 +1,41 @@
+{
+  "_comment": "Committed derived facts for the pinned-figure gate (#109): the values prose may quote, recorded from their local-only source artifacts so CI has evidence. Regenerate ONLY via `just pin-figures`, and only when a figure legitimately changed \u2014 the gate fails on live-vs-baseline drift.",
+  "figures": {
+    "dunnett_significant": {
+      "value": 33,
+      "source": "outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+      "source_sha256": "b9e9df7862890adc0c846034e1395845adb2039c3b6c7c07972e7a33c1da04c7",
+      "recorded_at": "2026-08-07"
+    },
+    "dunnett_upward": {
+      "value": 4,
+      "source": "outputs/round2_metric_sensitivity/primary_endpoint_dunnett.tsv",
+      "source_sha256": "b9e9df7862890adc0c846034e1395845adb2039c3b6c7c07972e7a33c1da04c7",
+      "recorded_at": "2026-08-07"
+    },
+    "nd_primary_worse": {
+      "value": 47,
+      "source": "outputs/round2_nd_within_plate/nd_within_plate_t2.tsv",
+      "source_sha256": "e68de11199c92208e55683b5687a9a0c0979ecf1b089a799945371cfb41f44a2",
+      "recorded_at": "2026-08-07"
+    },
+    "sobol_pqq_st_round1": {
+      "value": 244,
+      "source": "outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv",
+      "source_sha256": "864b473180c0654c96aa27e9059b7840269c03b0a54d08837080755483b57d10",
+      "recorded_at": "2026-08-11"
+    },
+    "sobol_pqq_st_round2": {
+      "value": 60,
+      "source": "outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv",
+      "source_sha256": "38f4b87857c4c9df6681755549ee491db1fd5d8975896d345c63c8fb4ee3e944",
+      "recorded_at": "2026-08-11"
+    },
+    "nd_primary_better": {
+      "value": 0,
+      "source": "outputs/round2_nd_within_plate/nd_within_plate_t2.tsv",
+      "source_sha256": "e68de11199c92208e55683b5687a9a0c0979ecf1b089a799945371cfb41f44a2",
+      "recorded_at": "2026-08-07"
+    }
+  }
+}

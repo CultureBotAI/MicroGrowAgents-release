@@ -1,0 +1,12 @@
+# Broken markdown links that PRE-DATE the link checker (added 2026-07-31).
+#
+# The checker was written for PR #102 and found these already in the tree; they are
+# unrelated to that PR's document move, which is why they are recorded rather than
+# fixed there. Tracked as issue #107.
+#
+# This file only ever shrinks. Adding a line to silence a NEW broken link defeats the
+# gate — fix the link instead. `just check-links` fails if a line here has been fixed
+# but not removed, so the baseline cannot rot.
+#
+# format: <source md, repo-relative> -> <link target, verbatim>
+# (All 10 pre-existing broken links from #107 have been resolved as of 2026-10-25.)

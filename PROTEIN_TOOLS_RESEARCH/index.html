@@ -1,0 +1,1872 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/PROTEIN_TOOLS_RESEARCH/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Protein structure, sequence-search and coevolution tools for MicroGrowAgents — Research & Recommendation - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protein-structure-sequence-search-and-coevolution-tools-for-microgrowagents-research-recommendation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protein structure, sequence-search and coevolution tools for MicroGrowAgents — Research &amp; Recommendation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR / verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-mga-identifies-proteins-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How MGA identifies proteins today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How MGA identifies proteins today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#annotation-only-identification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotation-only identification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lanthanide-and-pqq-gene-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanthanide and PQQ gene calls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curated-am1-model-gene-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curated AM1 model gene identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes-that-need-no-new-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes that need no new tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-high-value-post-submission-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: high value (post-submission release)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-useful-for-specific-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: useful for specific questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-low-value-for-mga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: low value for MGA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lanthanide-vs-calcium-what-structure-tools-can-and-cannot-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanthanide vs calcium: what structure tools can and cannot show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licences-code-versus-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licences: code versus weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-runs-on-this-mac-and-data-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What runs on this Mac, and data privacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-none-of-these-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where none of these help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constraints-manuscript-freeze-and-preregistration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints: manuscript freeze and preregistration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#follow-up-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow-up issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="protein-structure-sequence-search-and-coevolution-tools-for-microgrowagents-research-recommendation">Protein structure, sequence-search and coevolution tools for MicroGrowAgents — Research &amp; Recommendation</h1>
+<p><strong>Date:</strong> 2026-10-07 · <strong>Status:</strong> research / design input · <strong>Audience:</strong> MGA maintainers</p>
+<p>This report asks which of these tools would be useful for MicroGrowAgents (MGA):
+- AlphaFold 2 / AlphaFold-Multimer
+- AlphaFold 3
+- ColabFold / LocalColabFold
+- OpenFold / OpenFold3
+- Boltz-1 / Boltz-2
+- Chai-1
+- RoseTTAFold / RoseTTAFold All-Atom
+- Protenix
+- HHblits / HH-suite
+- JackHMMER / HMMER
+- MMseqs2 (standalone)
+- coevolution / DCA analysis</p>
+<p>It combines two research threads:
+1. A read-only map of how MGA identifies genes and proteins today. Where the map makes a database claim, it was checked on a read-only copy of the frozen database.
+2. Current facts about each tool, taken from primary sources: capabilities, ion and cofactor support, licences of code and weights, compute needs, and data privacy.</p>
+<p>An independent review checked the claims; its findings and corrections are in #1215.</p>
+<p>Related research reports are open as pull requests #75 (task managers) and #73 (long-term memory).</p>
+<blockquote>
+<p><strong>Caveat on sources.</strong> Tool facts were checked against official repositories, licence files,
+documentation and papers on 2026-10-07. Licences and weight terms change; re-check before
+adopting a tool. Statements that rest on inference rather than a primary source say so.
+Repository citations refer to <code>main</code> at 7a363e3.</p>
+</blockquote>
+<hr />
+<h2 id="tldr-verdict">TL;DR / verdict</h2>
+<p><strong>MGA's weak point is identifying proteins, not modelling their structure.</strong>
+- Every agent finds genes by matching gene symbols, product keywords and EC/GO substrings in annotation rows.
+- No protein sequences reach the database. No agent runs a sequence search, HMM, multiple sequence alignment (MSA) or structure prediction directly for gene identification:
+  - GEMsemblerAgent calls <code>blastp</code>, and CarveMe runs DIAMOND, but only inside model reconstruction.</p>
+<p>So the profile-HMM and sequence-search tools are worth having. HMMER first, then MMseqs2 or the already-installed DIAMOND. The structure predictors and coevolution tools mostly do not answer media-design questions.</p>
+<p><strong>Pick one in each group:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Pick</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequence search</td>
+<td>HMMER (via pyhmmer), with MMseqs2 or the installed DIAMOND</td>
+<td>Domain-level calls; permissive licences; native on Apple silicon</td>
+</tr>
+<tr>
+<td>MSA builders</td>
+<td>jackhmmer, not HHblits</td>
+<td>Smaller databases; BSD licence</td>
+</tr>
+<tr>
+<td>Co-folding</td>
+<td>Boltz-2, if any</td>
+<td>MIT code and weights; takes ligands by CCD code or SMILES, including lanthanide and cobalamin codes; runs (slowly) on this Mac</td>
+</tr>
+<tr>
+<td>Apo structures</td>
+<td>AlphaFold Database download, then ColabFold</td>
+<td>Cheapest first</td>
+</tr>
+<tr>
+<td>DCA</td>
+<td>none</td>
+<td>No path to a media recommendation</td>
+</tr>
+</tbody>
+</table>
+<p>All new capabilities belong in the post-submission release (see <a href="#constraints-manuscript-freeze-and-preregistration">Constraints</a>).</p>
+<hr />
+<h2 id="how-mga-identifies-proteins-today">How MGA identifies proteins today</h2>
+<h3 id="annotation-only-identification">Annotation-only identification</h3>
+<p><strong>Lookups only.</strong> Agents identify proteins by looking up Bakta-derived annotation rows. Homology search happens only in:
+- Bakta itself;
+- the genome-scale metabolic model (GEM) builders;
+- the GapMind wrapper, which has never run end to end. It lists HMMER 3 and DIAMOND as requirements (<code>src/microgrowagents/utils/gapmind_wrapper.py:197-201</code>), its reference databases are not installed, and the <code>gapmind_results</code> table is empty.</p>
+<p><strong>Annotation vintages:</strong>
+- <strong>The 57 CMM genomes</strong> were annotated with Bakta v1.9.4 and database v5.1 <em>full</em>. That database is not on disk.
+- <strong>AM1 (SAMN02604258),</strong> the study organism, was annotated with Bakta 1.12.0 and the local database v6.0 <em>light</em>. Light skips the UPS/IPS steps that assign most functional terms.
+  - Only 3 of AM1's 6,484 coding sequences carry an EC number, and none carries GO, KO or COG terms.
+  - About a third of AM1's coding sequences are hypothetical proteins.</p>
+<p><strong>The AM1 import</strong> (<code>scripts/import_am1_bakta_annotations.py:54-88</code>):
+- keeps gene symbols, products and EC/GO/KEGG/COG terms;
+- never fills <code>protein_id</code> or <code>dbxref</code>, so it drops the Pfam hits (501 coding sequences) and the UniRef50 cross-references (4,660) that the Bakta JSON holds.</p>
+<h3 id="lanthanide-and-pqq-gene-calls">Lanthanide and PQQ gene calls</h3>
+<p><strong>Pattern defects in <code>LanthanideGenesAgent</code>.</strong> These are configuration errors, fixable without any new tool:
+- EC 1.3.5.1 is used as the "PQQ synthase" pattern (<code>src/microgrowagents/agents/lanthanide_genes_agent.py:266</code>). It is succinate dehydrogenase; PQQ synthase is EC 1.3.3.11.
+- GO:0008718, a D-amino-acid dehydrogenase term, is used as a methanol-dehydrogenase pattern (<code>lanthanide_genes_agent.py:97</code>).
+- EC 1.1.99.8 is used for the XoxF, ExaF and MxaF categories. It is a transferred entry, now EC 1.1.2.7 and 1.1.2.8.
+- The <code>lanM</code> symbol also names type-2 lanthipeptide synthetases. The database has 10 such rows, and a symbol match is scored HIGH (<code>lanthanide_genes_agent.py:659-660</code>).</p>
+<p><strong>Misses verified by sequence.</strong> Exact sequence matches between AM1 Bakta proteins and UniProt locate three proteins that match no agent pattern:
+- lanmodulin at MEAM_01755 (UniProt C5B164, annotated "hypothetical protein");
+- ExaF at MEAM_01112 (C5AXV8);
+- MxaF at MEAM_04411 (P16027).</p>
+<p>The agent does list both XoxF paralogs, MEAM_01710 and MEAM_02673.</p>
+<p><strong>The curated table.</strong> <code>outputs/lanthanide_genes/lanthanide_genes_am1_curated.tsv</code>, separate from the agent:
+- maps XoxF2 and ExaF to the XoxF1 locus (MEAM_01710);
+- maps lanmodulin to an unrelated EF-hand protein (MEAM_01272).</p>
+<p><strong>The EC→cofactor map</strong> (<code>src/microgrowagents/data/ec_to_cofactor_map.yaml:105-107</code>):
+- assigns "lanthanides" to EC 1.1.2.7, the calcium-dependent MxaF methanol dehydrogenase;
+- has no entry for EC 1.1.2.10, the lanthanide-dependent methanol dehydrogenase.</p>
+<p>The repository cites the lanthanide biochemistry (<code>src/microgrowagents/data/cofactor_hierarchy.yaml:34-35</code>), but no code checks the sequence marker discussed below.</p>
+<h3 id="curated-am1-model-gene-identifiers">Curated AM1 model gene identifiers</h3>
+<p><code>scripts/build_am1_curated_v1.py</code> hand-types <code>META1_</code> identifiers. Checked against RefSeq GCF_000022685.1 via the old locus tags, 8 of its 10 gene rules point to the wrong gene:
+- <strong>The PQQ-operon rule (:268)</strong> points to six unrelated loci: three ribosomal-protein genes, an AAA+ ATPase, a Nudix hydrolase and a MarR regulator.
+- <strong>The "mxaF" rule (:278)</strong> names <code>META1_4534</code>, the MoxR-like regulator MxaR. The real MxaF is <code>META1_4538</code>.</p>
+<p>An identifier or sequence crosswalk with the installed DIAMOND or BLAST would have caught this.</p>
+<h3 id="fixes-that-need-no-new-tool">Fixes that need no new tool</h3>
+<p>Several of the worst errors are plain code or configuration fixes:
+- the GO-prefix mismatch: the GFF3 parser stores GO IDs without the <code>GO:</code> prefix, while the agents query with it;
+- misrouted EC queries in <code>GenomeFunctionAgent</code>;
+- EC substring over-matching (<code>1.1.1.1</code> also matches <code>1.1.1.10</code>);
+- the substrate keyword in <code>TransporterAgent</code>, which is ORed where it should be required;
+- the wrong EC/GO patterns above;
+- the hand-typed AM1 model gene identifiers.</p>
+<p>These are tracked as issues (see <a href="#follow-up-issues">Follow-up issues</a>).</p>
+<hr />
+<h2 id="recommendations">Recommendations</h2>
+<h3 id="tier-1-high-value-post-submission-release">Tier 1: high value (post-submission release)</h3>
+<p><strong>1. HMMER (hmmsearch, hmmalign, jackhmmer) through pyhmmer</strong>
+- <strong>What it would do:</strong> replace the keyword categories in <code>LanthanideGenesAgent</code> with HMM searches on each proteome.
+  - Use the Pfam 37.2 HMMs in the local Bakta database.
+  - Add curated HMMs for the XoxF clades, MxaF, ExaF, lanmodulin, PqqA–E and the lanthanophore-uptake proteins.
+  - Proteomes come first. Only AM1 and a few other genomes have a protein FASTA on disk, so the CMM proteins must be translated from GFF3 files with their embedded genome sequence.
+- <strong>Lanthanide vs calcium:</strong> use <code>hmmalign</code> to check for the extra aspartate proposed as an indicator of lanthanide-dependent type-I PQQ alcohol dehydrogenases.
+  - Origin: Keltjens et al. 2014, https://doi.org/10.1007/s00253-014-5766-8; supporting evidence in https://doi.org/10.1128/jb.00478-16.
+  - It is the established, structure-free heuristic. No study compares it with co-folding.
+- <strong>Also unblocks:</strong> half of the GapMind pipeline's needs (#57).
+- <strong>Licence and compute:</strong>
+  - HMMER is BSD-3 and pyhmmer is MIT.
+  - HMMER 3.4 supports Apple silicon natively (https://github.com/EddyRivasLab/hmmer/blob/master/release-notes/RELEASE-3.4.md).
+  - HMMER, including <code>hmmalign</code>, is already installed in several local conda environments, though not on <code>PATH</code>. The "not installed" note in <code>docs/MANUSCRIPT_RELEASE_FUNCTIONALITY_AUDIT.md</code> is out of date.
+- <strong>Caveat:</strong> curated HMMs need hand-checked seed sequences.</p>
+<p><strong>2. MMseqs2 (standalone), or the installed DIAMOND</strong>
+- <strong>What it would do:</strong>
+  - Crosswalk the <code>META1_</code>, <code>WP_</code> and <code>MEAM_</code> identifiers. This fixes the curated AM1 model.
+  - Cluster the proteins of the 58 genomes into families that work for any organism.
+  - Search Swiss-Prot or UniRef90 to restore AM1's missing EC/GO terms.
+- <strong>Licence and compute:</strong>
+  - MMseqs2 is MIT since 2024-11-10 (https://github.com/soedinglab/MMseqs2/commit/fc28a05); its server app is still GPL-3.
+  - It ships as a universal macOS binary and is already present in some local conda environments.
+  - DIAMOND and BLAST are on <code>PATH</code>, so MMseqs2 is a convenience, not a requirement.</p>
+<h3 id="tier-2-useful-for-specific-questions">Tier 2: useful for specific questions</h3>
+<p><strong>3. Evolutionary analysis: phylogeny and gene neighbourhoods (not DCA)</strong>
+- <strong>What it would do:</strong>
+  - Call XoxF5 / XoxF4 / MxaF / ExaF / PedH clades from a tree of the PQQ-dependent dehydrogenases.
+  - Check gene neighbourhoods, for example lanmodulin (MEAM_01755) next to a TonB-dependent receptor (MEAM_01754).
+  - This is the principled fix for the EC→cofactor map entries above.
+- <strong>Caveat:</strong> <code>hmmalign</code> and MMseqs2 are available, but no multiple-sequence aligner or tree tool was found: no MAFFT, MUSCLE, Clustal Omega, FAMSA, IQ-TREE, FastTree or RAxML-NG.</p>
+<p><strong>4. Co-folding (pick Boltz-2, if any)</strong>
+- <strong>What it would do:</strong> form structural hypotheses for a handful of proteins, such as lanmodulin, or an XoxF variant with PQQ plus La³⁺ or Nd³⁺.
+- <strong>Why Boltz-2 rather than the other co-folding models:</strong>
+  - MIT licence for code <em>and</em> weights.
+  - Takes ligands by Chemical Component Dictionary (CCD) code or SMILES (https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md). Its constants list lanthanide and cobalamin codes. PQQ can be supplied by its CCD code or as SMILES; I did not run a test.
+  - Runs on CPU on this Mac, slowly. The CPU precision fix merged on 2026-05-29, after the last PyPI release, so use the GitHub main branch (https://github.com/jwohlwend/boltz/issues/662).
+- <strong>Alternatives:</strong>
+  - <strong>Local AlphaFold 3</strong> is the widely used reference. Protenix's README claims to outperform it.
+    - Its weights require non-commercial <em>use</em> by non-commercial organisations. The terms name research institutes and government bodies, and the outputs fall under separate Output Terms that bar training structure-prediction models (https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md).
+    - Whether LBNL use qualifies is a question for legal counsel.
+    - CPU-only mode is not officially supported, and the install guide is Linux-only.
+  - <strong>AlphaFold Server</strong> cannot take lanthanides or PQQ.
+  - <strong>Chai-1</strong> needs Linux and CUDA.
+  - <strong>Protenix</strong> falls back to CPU, but its packaging is Linux-only (manylinux, triton, deepspeed). It also sends sequences to its MSA server by default, and its README contradicts itself on whether the newest weights are proprietary.
+- <strong>Main caveat:</strong> read the next section before trusting any co-folded metal site.</p>
+<p><strong>5. Apo structures: AlphaFold 2, ColabFold / LocalColabFold, OpenFold</strong>
+- <strong>Pick:</strong> download existing models from the AlphaFold Database, then add AlphaFill if ion or cofactor placement is needed.
+  - The 57 CMM genomes carry UniRef100, UniParc and RefSeq identifiers in <code>dbxref</code>.
+  - AM1's light annotation holds only UniRef50 cluster identifiers, which name a cluster representative rather than the AM1 protein, and the import drops even those. AM1 loci must first be mapped to UniProt accessions, by sequence or via the RefSeq old locus tag.
+- <strong>Only if predicting:</strong> use ColabFold with locally precomputed MSAs. Its default MSA server sends sequences off the machine; the genomes are public, but run it anonymously. Local batch MSA searches need about 128 GB RAM, twice this Mac's memory.
+- <strong>OpenFold</strong> adds nothing over ColabFold for MGA.</p>
+<h3 id="tier-3-low-value-for-mga">Tier 3: low value for MGA</h3>
+<ul>
+<li><strong>HH-suite (HHblits):</strong></li>
+<li>Could give remote homology for AM1's hypothetical proteins.</li>
+<li>But it is GPL-3, not installed, and its UniRef30/BFD databases are large.</li>
+<li>HMMER/jackhmmer plus Pfam covers the realistic cases.</li>
+<li><strong>DCA / coevolution:</strong> predicts residue contacts, for example XoxF–XoxG. It says nothing about ligands or metals and has no path to a medium recommendation.</li>
+<li><strong>Do not use:</strong></li>
+<li>RoseTTAFold (2021), whose weights are non-commercial and which is dormant.</li>
+<li>RoseTTAFold All-Atom. Its install routes are a CUDA 11.8 Mamba environment or a GPU Docker image, and its metal placement was reported as poor (https://doi.org/10.1101/2024.05.28.596236).</li>
+<li>OpenFold3. It does not document ion support, and by default it sends sequences to the ColabFold MSA server.</li>
+<li>AlphaFold-Multimer, unless a specific complex question comes up.</li>
+</ul>
+<hr />
+<h2 id="lanthanide-vs-calcium-what-structure-tools-can-and-cannot-show">Lanthanide vs calcium: what structure tools can and cannot show</h2>
+<p><strong>The question that matters for media design is selectivity:</strong> does an enzyme need La³⁺/Nd³⁺, or Ca²⁺? Co-folding is not evidence either way.
+- <strong>No benchmark.</strong> I found no published benchmark of any listed co-folding model on lanthanide sites (Europe PMC, 2024–2026). A search cannot prove one is absent.
+- <strong>Pose memorisation.</strong>
+  - Co-folding models can keep a ligand's original pose after every binding-site residue is mutated to glycine. This was shown for small molecules (ATP–CDK2 and an inhibitor–MEK1), not for ions (https://doi.org/10.1038/s41467-025-63947-5).
+  - Lanthanides also bind calcium-binding loops in vitro (https://doi.org/10.1039/d5sc02315g).
+  - So a modelled Ln³⁺ in a Ca²⁺ site is not evidence of selectivity.
+  - One study found AlphaFold 3's metal placements consistent with expected physico-chemical trends (https://doi.org/10.1101/2024.05.28.596236). It did not test lanthanide-versus-calcium selectivity.
+- <strong>Training overlap.</strong>
+  - Eight PDB entries pair PQQ with a lanthanide:
+    - seven dehydrogenase structures (4MAE, 6FKW, 6DAM, 6OC6, 6ZCV, 6ZCW, 7O6Z), released 2013–2021;
+    - 9B1V, PqqT with PQQ and Gd³⁺, released 2024.
+  - The seven dehydrogenase structures predate the training cutoffs of AlphaFold 3 and the default Protenix v1 model (2021-09-30) and of Boltz-2 (PDB entries before 2023-06-01).
+  - By release date, 9B1V could be in the training data of models with 2025 cutoffs, such as a Protenix model with a 2025-06-30 cutoff and OpenFold3's OpenBind-0 weights. That is an inference from dates, not a confirmed inclusion.
+  - So good results on XoxF homologs would not show that a model generalises.
+- <strong>Published precedent.</strong> A 2026 preprint searching for lanthanide-dependent PQQ enzymes used AlphaFold 3 co-folding plus coordination-sphere comparison. The Ln³⁺-versus-Ca²⁺ selectivity came from a quantum-mechanical step (https://doi.org/10.64898/2026.07.14.738520).
+- <strong>Affinity outputs.</strong> Boltz-2's affinity head is documented only for small molecules binding protein targets, and is called unreliable for co-factor targets. Metals are not mentioned, so applying it to them is unsupported.
+- <strong>Sequence alternative.</strong> The aspartate marker can be checked from an HMMER or MMseqs2 alignment without any structure prediction.</p>
+<hr />
+<h2 id="licences-code-versus-weights">Licences: code versus weights</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Code</th>
+<th>Weights</th>
+<th>Commercial use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlphaFold 2</td>
+<td>Apache-2.0</td>
+<td>CC BY 4.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AlphaFold 3</td>
+<td>Apache-2.0 (since 2026-06-09)</td>
+<td>AF3 Model Parameters Terms</td>
+<td>no — non-commercial use by non-commercial organisations</td>
+</tr>
+<tr>
+<td>AlphaFold Server</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>non-commercial only</td>
+</tr>
+<tr>
+<td>ColabFold / LocalColabFold</td>
+<td>MIT</td>
+<td>AlphaFold 2 (CC BY 4.0)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>OpenFold / OpenFold3</td>
+<td>Apache-2.0</td>
+<td>CC BY 4.0 / Apache-2.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Boltz-1 / Boltz-2</td>
+<td>MIT</td>
+<td>MIT</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Chai-1</td>
+<td>Apache-2.0</td>
+<td>Apache-2.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>RoseTTAFold (2021)</td>
+<td>MIT</td>
+<td>Rosetta-DL, non-commercial</td>
+<td>no</td>
+</tr>
+<tr>
+<td>RoseTTAFold All-Atom</td>
+<td>BSD</td>
+<td>BSD</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Protenix v0.5 / v1</td>
+<td>Apache-2.0</td>
+<td>Apache-2.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Protenix v2</td>
+<td>Apache-2.0</td>
+<td>README contradicts itself (proprietary vs Apache)</td>
+<td>unclear</td>
+</tr>
+<tr>
+<td>HH-suite</td>
+<td>GPL-3.0</td>
+<td>n/a</td>
+<td>yes (copyleft)</td>
+</tr>
+<tr>
+<td>HMMER / pyhmmer</td>
+<td>BSD-3 / MIT</td>
+<td>n/a</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MMseqs2</td>
+<td>MIT (since 2024-11-10)</td>
+<td>n/a</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>DCA tools</td>
+<td>mostly permissive; CCMpred is AGPL-3</td>
+<td>n/a</td>
+<td>mostly yes</td>
+</tr>
+</tbody>
+</table>
+<p>MGA's own code licence is non-commercial (<code>pyproject.toml</code>). A tool's licence still has to be compatible with how MGA redistributes outputs.</p>
+<hr />
+<h2 id="what-runs-on-this-mac-and-data-privacy">What runs on this Mac, and data privacy</h2>
+<ul>
+<li><strong>The machine:</strong> Apple M1 Max, 64 GB unified memory, no NVIDIA GPU, about 340 GiB free disk on 2026-10-07.</li>
+<li><strong>Runs natively:</strong></li>
+<li>HMMER 3.4;</li>
+<li>MMseqs2;</li>
+<li>HH-suite (bioconda osx-arm64);</li>
+<li>ColabFold, on CPU at roughly 5–10× slower than a GPU;</li>
+<li>OpenFold3, with Apple GPU (MPS) support;</li>
+<li>Boltz, on CPU.</li>
+<li><strong>Unsupported, but possible:</strong> AlphaFold 3 on CPU, roughly 100× slower than a GPU, or with an experimental Apple-GPU backend that is about 3× faster than CPU.</li>
+<li><strong>Does not run here:</strong></li>
+<li>Chai-1, which needs CUDA;</li>
+<li>Protenix, whose packaging is Linux-only;</li>
+<li>RoseTTAFold All-Atom, which needs CUDA;</li>
+<li>official AlphaFold 2, which is Linux-only.</li>
+<li><strong>Database sizes:</strong></li>
+<li>AlphaFold 3: about 630 GB;</li>
+<li>ColabFold: about 940 GB;</li>
+<li>full AlphaFold 2: about 2.6 TB;</li>
+<li>OpenFold3: about 330 GB or more.</li>
+</ul>
+<p>Full local MSAs therefore need external storage, a Linux host, or smaller databases such as UniRef90.
+- <strong>What sends sequences off the machine by default:</strong> ColabFold and OpenFold3, both through the ColabFold MSA server, and Protenix, through its own server. Everything else is local once its downloads are done. The MGA genomes are public, so this is a reproducibility and etiquette concern more than a confidentiality one.</p>
+<hr />
+<h2 id="where-none-of-these-help">Where none of these help</h2>
+<p>None of these tools predicts:
+- ingredient concentrations;
+- growth outcomes;
+- nutrient-uptake rates;
+- which medium components are essential.</p>
+<p>Their value to MGA is indirect: finding the right proteins, such as lanthanide-dependent dehydrogenases, PQQ biosynthesis, transporters and cofactor pathways, so that the agents' genome evidence is correct. Structure tools are worth using only after that.</p>
+<hr />
+<h2 id="constraints-manuscript-freeze-and-preregistration">Constraints: manuscript freeze and preregistration</h2>
+<ul>
+<li><strong>Release timing:</strong> everything above belongs in the post-submission release. New capabilities may ship earlier only if they leave every frozen result unchanged, for example as separate, non-default outputs that do not feed the lanthanide, cofactor or GEM paths.</li>
+<li><strong>Preregistered evidence:</strong></li>
+<li>The preregistered agent arms bind the AM1 product strings through <code>provenance/prereg/evidence_v1/MANIFEST.json</code>, and the registered regexes through <code>provenance/prereg/d1_rules_v1.yaml</code>.</li>
+<li>Any new genome evidence for them needs a new preregistration version.</li>
+<li><strong>No re-annotation:</strong></li>
+<li>AM1's frozen rows came from the local Bakta database v6.0 light. Re-annotating AM1 with a full database would change them.</li>
+<li>The CMM genomes' database, v5.1 full, is not on disk.</li>
+<li><strong>Packaging:</strong></li>
+<li>Add Python bindings such as pyhmmer as a <code>uv</code> optional dependency with lazy imports (<code>AGENTS.md</code> requires lazy imports at optional boundaries).</li>
+<li>HMMER, MMseqs2 and DIAMOND are binaries, so pin them as external tools.</li>
+<li>Canary one genome (AM1) before running all 58.</li>
+<li><strong>KEGG terms:</strong> EC/GO terms derived from KofamScan or KEGG would fall under the not-distributed rule (<code>provenance/input_availability.json</code>). Pfam, NCBIfam and InterPro terms avoid that.</li>
+</ul>
+<hr />
+<h2 id="follow-up-issues">Follow-up issues</h2>
+<p>The code defects found while preparing this report are filed as issues. Each is for the post-submission release unless the owner decides otherwise, because fixing it changes agent outputs or database content:
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1207">#1207</a>: curated AM1 model gene rules point to the wrong genes (8 of 10, including the PQQ operon and mxaF). Verified against RefSeq and fixed in <code>scripts/build_am1_curated_v1.py</code> (without regenerating local ignored SBML outputs during the freeze).
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1208">#1208</a>: <code>LanthanideGenesAgent</code> uses wrong EC/GO patterns and a colliding <code>lanM</code> symbol, and misses lanmodulin, ExaF and MxaF. #1215 corrects its XoxF statement: the collapse is in the curated table, not in the agent.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1209">#1209</a>: the EC→cofactor map gives lanthanides to EC 1.1.2.7 and lacks EC 1.1.2.10.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1210">#1210</a>: GO lookups never match, because of the <code>GO:</code> prefix mismatch.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1211">#1211</a>: <code>GenomeFunctionAgent</code> misroutes queries containing "ec" and over-matches EC numbers.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1212">#1212</a>: <code>TransporterAgent</code> ORs the substrate instead of requiring it.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1213">#1213</a>: the AM1 Bakta import drops Pfam and UniRef cross-references.
+- <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1215">#1215</a>: review findings for this report, all addressed here.
+- Related existing issues: #57 (GapMind), #680 (read-write connections), #1043 (AM1 lowercase <code>cds</code>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

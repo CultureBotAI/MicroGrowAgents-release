@@ -1,0 +1,1679 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/SOBOL_NAMED_RESPONSE/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Sobol on named responses — the response-dependence result (#544) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sobol-on-named-responses-the-response-dependence-result-544" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sobol on named responses — the response-dependence result (#544)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-was-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What was wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-harness-and-its-canary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The harness and its canary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-matrix-sobol-total-order-index-st-by-named-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The matrix — Sobol total-order index (ST) by named response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-two-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Two findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-600-nm-auc-is-degenerate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The 600 nm AUC is degenerate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-this-handed-downstream-settled-2026-09-07-544-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What this handed downstream — SETTLED 2026-09-07 (#544 closed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-producer-fix-545-547-merged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The producer fix (#545 → #547, merged)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Artifacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sobol-on-named-responses-the-response-dependence-result-544">Sobol on named responses — the response-dependence result (#544)</h1>
+<p><strong>Purpose.</strong> The manuscript's Sobol sensitivity indices were fit to a response nobody
+named. <code>generate_optimization_report.py</code> falls back to a <code>max_{measurement}_{mode}</code>
+column — the maximum across timepoints — and cached the fitted GP <strong>without recording
+which response it was fit to</strong> (#545, the root cause). So a table captioned as a
+sensitivity analysis of, say, "740 nm growth" was actually the sensitivity of <em>max over
+{3, 24, 47.67} h of Abs740</em>, and that provenance was unrecoverable from the artifact.</p>
+<p>This one-pager is the <strong>analysis home</strong> for the fix: it records what the named-response
+recompute found, how it reproduces the published numbers, and how to rerun it. The
+manuscript-facing <em>decisions</em> it raises (which cells to ship, which figure to relabel)
+live in the manuscript session's <code>NEXT_TASKS.md</code> (§"#544"), cross-referenced in §6 — not
+duplicated here.</p>
+<p><strong>One-line status (2026-09-07).</strong> The recompute is done and its canary reproduces the
+published round-2 table within ±0.012, rank-identical. Two findings stand: <strong>the
+top-sensitivity factor is response-dependent</strong> (Phosphate leads at 740 nm; NH₄/succinate
+lead at 600 nm), and <strong>PQQ is robustly bottom-2 on every response tested</strong>. The root-cause
+producer defect is fixed and merged (#547). <strong>All four reporting decisions are now settled
+and carried downstream (§6); #544 is CLOSED.</strong></p>
+<hr />
+<h2 id="1-what-was-wrong">1. What was wrong</h2>
+<ul>
+<li><strong>Unnamed response.</strong> The published indices were fit to <code>max_Abs740_absolute</code> (the
+  max-across-timepoints fallback), but the artifact recorded no response column, so the
+  table could not be captioned truthfully.</li>
+<li><strong>Keyless GP cache.</strong> The producer reloaded <code>gp_models_absolute.pkl</code> without checking
+  the response, so changing the response silently reused a GP fit to the <em>old</em> one.</li>
+<li><strong>Unseeded sampler.</strong> The SALib Sobol sampler was unseeded, so "the same" analysis
+  drifted run to run (the #501/#503 drift), on the order of the ±0.012 residue below.</li>
+</ul>
+<h2 id="2-the-harness-and-its-canary">2. The harness and its canary</h2>
+<p><code>scripts/recompute_sobol_named_response.py</code> makes the response an <strong>explicit, required
+argument</strong> (no fallback — that is the whole point) and holds the GP config <em>identical</em> to
+the producer (isotropic RBF, <code>alpha=1e-6</code>, 10 restarts, <code>normalize_y</code>), so any difference
+in the indices is attributable to the <strong>response choice</strong>, not to a model or sampler
+change. Every run writes <code>RUN_METADATA.json</code> naming the response column, wavelength,
+wavelength evidence, elapsed-time-as-reported, input SHA256, seed, sample count, and
+library versions.</p>
+<p><strong>Canary (the guarantee).</strong> Run it against the published response and it reproduces the
+published table within the ±0.012 residue of the producer's unseeded sampler, rank order
+identical:</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Published ST</th>
+<th>Recompute (canary)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phosphate</td>
+<td>0.653</td>
+<td>0.665</td>
+</tr>
+<tr>
+<td>(NH₄)₂SO₄</td>
+<td>0.258</td>
+<td>0.249</td>
+</tr>
+<tr>
+<td>Succinate</td>
+<td>0.203</td>
+<td>0.207</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>0.155</td>
+<td>0.160</td>
+</tr>
+<tr>
+<td>CoCl₂</td>
+<td>0.103</td>
+<td>0.113</td>
+</tr>
+<tr>
+<td>PQQ</td>
+<td>0.060</td>
+<td>0.057</td>
+</tr>
+</tbody>
+</table>
+<p>All six within ±0.012; rank order identical. The frozen baseline reported <strong>0 drifted</strong>
+both before and after the recompute. Test: <code>tests/test_recompute_sobol_named_response.py</code>.</p>
+<h2 id="3-the-matrix-sobol-total-order-index-st-by-named-response">3. The matrix — Sobol total-order index (ST) by named response</h2>
+<p>Each column is a <em>distinct, named</em> response; the rank (#) is beside each value because the
+<strong>ordering is what changes</strong>, not just the magnitudes.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>740 peak¹</th>
+<th>740 AUC²</th>
+<th>600 peak³</th>
+<th>600 AUC⁴</th>
+<th>Round 1⁵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phosphate</strong></td>
+<td><strong>0.665 #1</strong></td>
+<td><strong>0.646 #1</strong></td>
+<td>0.122 #3</td>
+<td>0.116 #3</td>
+<td>0.282 #3</td>
+</tr>
+<tr>
+<td><strong>(NH₄)₂SO₄</strong></td>
+<td>0.249 #2</td>
+<td>0.356 #2</td>
+<td><strong>0.515 #1</strong></td>
+<td><strong>0.508 #1</strong></td>
+<td><strong>0.526 #1</strong></td>
+</tr>
+<tr>
+<td><strong>Succinate</strong></td>
+<td>0.207 #3</td>
+<td>0.220 #3</td>
+<td><strong>0.473 #2</strong></td>
+<td><strong>0.437 #2</strong></td>
+<td>0.380 #2</td>
+</tr>
+<tr>
+<td><strong>Methanol</strong></td>
+<td>0.160 #4</td>
+<td>0.159 #4</td>
+<td>0.094 #4</td>
+<td>0.112 #4</td>
+<td>0.280 #4</td>
+</tr>
+<tr>
+<td><strong>CoCl₂</strong></td>
+<td>0.113 #5</td>
+<td>0.101 #5</td>
+<td>0.015 #6</td>
+<td>0.020 #6</td>
+<td>0.214 #6</td>
+</tr>
+<tr>
+<td><strong>PQQ</strong></td>
+<td>0.057 #6</td>
+<td>0.058 #6</td>
+<td>0.022 #5</td>
+<td>0.021 #5</td>
+<td>0.238 #5</td>
+</tr>
+</tbody>
+</table>
+<p>¹ <code>max_Abs740_absolute</code> — round-2 Biolog 740 nm, max over {3.00, 24.00, 47.67} h (the published response).
+² <code>AUC_740_mean</code> — round-2 740 nm area-under-curve.
+³ <code>max_OD600_absolute</code> — round-2 600 nm peak.
+⁴ 600 nm AUC by 3-point trapezoid (<code>AUC600_trap_3pt</code>, over 3/6/9 h) — <strong>degenerate</strong>, see §5.
+⁵ <code>max_OD600_absolute</code>, round 1 — endpoint labelled "maximum over {17, 30, 46} h" (undecided; see §6).</p>
+<h2 id="4-two-findings">4. Two findings</h2>
+<p><strong>(a) The top factor is response-dependent.</strong> On the 740 nm responses <strong>Phosphate</strong>
+dominates (ST ≈ 0.65, roughly 2.5× the next factor). On every 600 nm response — round 2
+peak, round 2 AUC, and round 1 — <strong>(NH₄)₂SO₄ and succinate</strong> lead and Phosphate drops to
+third. A sentence of the form "phosphate is the most sensitive factor" is therefore
+<strong>only true of the 740 nm readout</strong> and must name it. This is the substantive consequence
+of §1's unnamed-response defect: the headline depends entirely on the response that was
+never written down.</p>
+<p><strong>(b) PQQ is robustly bottom.</strong> PQQ is <strong>last (#6) on both 740 nm responses</strong> and
+<strong>5th of 6 on all three 600 nm responses</strong> (above only CoCl₂). It is never above 5th on
+any response tested. This is consistent with — and independent evidence for — the
+manuscript's "PQQ is the lowest-importance <em>endpoint</em> factor" thread (see
+<code>docs/PQQ_STORY.md</code> §4), and it does <strong>not</strong> contradict keeping PQQ variable, because
+these are all endpoint/summary responses and the PQQ case rests on <em>rate</em>, which they miss.</p>
+<h2 id="5-the-600-nm-auc-is-degenerate">5. The 600 nm AUC is degenerate</h2>
+<p>The 600 nm AUC column is computed by a <strong>3-point trapezoid</strong> over three equally-spaced
+timepoints (3/6/9 h), which is algebraically a <strong>1:2:1 weighted mean</strong> of the endpoints —
+a rescaled average, not an independent integral. Empirically it is near-collinear with the
+600 nm peak: <strong>Pearson ρ = 0.981, Spearman ρ = 0.964 (n = 70 wells)</strong>. Its ranking is a
+near-copy of the 600 peak column (identical top-4 and bottom-2 order). It is reported here
+for completeness but should <strong>not</strong> be presented as an independent integral of the growth
+curve; there is no true area-under-curve for round 2 at 600 nm in these data.</p>
+<h2 id="6-what-this-handed-downstream-settled-2026-09-07-544-closed">6. What this handed downstream — SETTLED 2026-09-07 (#544 closed)</h2>
+<p>The recompute raised four reporting decisions that were the <strong>authors' call</strong>, not the
+analysis'. All four are now decided. The working copy, with the recommendations that led
+here, is <code>repo-research-writer/manuscript/MicroGrowAgents_v8/NEXT_TASKS.md</code> (§"#544 — Sobol
+on named responses"). The outcomes, so this doc is self-contained:</p>
+<ol>
+<li><strong>600 nm AUC — ✅ SETTLED as recommended: three real cells plus a stated absence.</strong> The
+   740 peak, 740 AUC and 600 peak are reported; the 600 nm AUC is not shipped as a fourth
+   cell, because it is degenerate (§5, Pearson ρ = 0.981 against the 600 peak) and placing it
+   beside a 144-point kinetic integral under one "AUC" header is exactly the
+   <code>gap:metric_heterogeneity_across_layers</code> error. That the 600 nm axis <strong>has no independent
+   integral to offer</strong> is itself the reportable finding.</li>
+<li><strong>Which AUC — ⚠️ SETTLED AGAINST the recommendation: the raw <code>AUC_740_mean</code> is kept, and
+   named as raw.</strong> The recommendation was the baseline-subtracted variant; the decision was
+   to keep the computed cell and <strong>label it explicitly as the raw, not baseline-subtracted,
+   integrated run</strong> rather than recompute. That is defensible, because naming rather than the
+   choice of integral was the defect — but it means the reported 740 AUC index still carries
+   the starting-inoculum contribution, and the label is now load-bearing. If a
+   baseline-subtracted index is ever wanted, recompute that cell here first; do not silently
+   reinterpret the existing number as baseline-subtracted.</li>
+<li><strong>Round-1 response — ✅ SETTLED as recommended: labelled "maximum over {17, 30, 46} h",
+   never "the endpoint".</strong> The bimodal peak timing (45 of 69 conditions peak at 30 h, 23 at
+   46 h) is disclosed, and the round-1 PQQ Sₜ = 0.244 is quoted with both its round and its
+   response attached. No round-1 Sobol value is quoted downstream without them.</li>
+<li><strong>Figure S3 inset — ⚠️ SETTLED AGAINST the recommendation: KEEP the 740 nm ranking and
+   disclose the mismatch.</strong> The inset was <em>not</em> swapped to the 600 nm axis of the panel it
+   sits in. The stated rationale is that the 740 nm response is instrument-recorded while the
+   600 nm read is attested by the experimentalists without an instrument record, so 740 nm is
+   designated the headline factor-sensitivity measure. The disclosure that carries this: the
+   inset is fit to a different measurement from the frontier in its own panel, and the
+   ranking is response-dependent (Phosphate leads at 740 nm; ammonium and succinate lead at
+   600 nm, Phosphate falling to 0.122).
+   <em>(2026-10-09: the manuscript session reports that the figure this inset sits in, the
+   output of <code>scripts/figures/dbtl_summary_figure.py</code>, is not in the SI. The 740 nm headline
+   designation is not revisited here; where the paper now quotes factor sensitivity is an
+   author check (<code>STATUS.md</code>, "Added 2026-10-09"). The record above is kept; the inset's
+   issue is #964.)</em></li>
+</ol>
+<p><strong>A coupling to hold on to:</strong> the headline designation in (4) and the raw-AUC label in (2)
+are load-bearing on each other. If the inset is ever regenerated on the 600 nm axis, the
+headline changes with it — the leading factor becomes ammonium/succinate rather than
+Phosphate — and that is a scientific statement, not a formatting fix. Reopen this section
+rather than editing the figure alone.</p>
+<p>Related: the PQQ half of this result — bottom-2 on every response tested, which is what makes
+the "#502 PQQ least important" claim response-robust — is written up in <code>docs/PQQ_STORY.md</code>
+§4. The phrasing that follows from it is "among the least influential", not "the least",
+because CoCl₂ is marginally lower on the 600 nm axis.</p>
+<h2 id="7-the-producer-fix-545-547-merged">7. The producer fix (#545 → #547, merged)</h2>
+<p><code>scripts/generate_optimization_report.py</code> was fixed so this defect cannot recur:</p>
+<ul>
+<li><strong>Response-aware cache</strong> — <code>_training_cache_key()</code> (sha256 of the measurement→column
+  mapping + a hash of the ingredient and response columns) is stored in the pickle; the
+  load path <strong>refits</strong> unless the saved key matches. An old-format keyless pickle is
+  treated as stale and refit.</li>
+<li><strong>Loud fallback</strong> — <code>_warn_max_over_time_fallback()</code> prints a <code>RESPONSE FALLBACK …
+  MAXIMUM ACROSS TIMEPOINTS</code> banner whenever a <code>max_{measurement}</code> column is used, so the
+  fallback is never again silent.</li>
+<li><strong>Seeded sampler</strong> — <code>SOBOL_SEED = 42</code> threads through all SALib <code>sample</code>/<code>analyze</code>
+  calls, so runs are reproducible.</li>
+</ul>
+<p>Tests: <code>tests/test_optreport_cache_and_seed.py</code> (refit-on-response-change,
+old-format-pickle-stale, loud fallback, seeded reproducibility).</p>
+<h2 id="8-reproduce">8. Reproduce</h2>
+<pre><code class="language-bash"># One named response (canary — reproduces the published 740 nm table):
+python scripts/recompute_sobol_named_response.py \
+    --stats outputs/plate_designs_v10_maxprooptblock_long__round2_results_experimental_analysis_absolute/v10_maxprooptblock_long__round2_results_replicate_statistics_absolute.tsv \
+    --response max_Abs740_absolute --wavelength 740 \
+    --evidence RECORDED_BY_INSTRUMENT \
+    --elapsed &quot;max over 3.00/24.00/47.67 h&quot; \
+    --out-dir outputs/sobol_named_response/CANARY_r2_max740 \
+    --seed 0 --n-samples 1024
+</code></pre>
+<p>Swap <code>--response</code> (and <code>--wavelength</code>/<code>--elapsed</code>) for the other rows in §3. The harness
+<strong>refuses to write into an existing analysis dir</strong> and records <code>RUN_METADATA.json</code>
+alongside each CSV.</p>
+<h2 id="9-artifacts">9. Artifacts</h2>
+<ul>
+<li><strong>Harness:</strong> <code>scripts/recompute_sobol_named_response.py</code> (PR #546).</li>
+<li><strong>Producer fix:</strong> <code>scripts/generate_optimization_report.py</code> (PR #547).</li>
+<li><strong>Tests:</strong> <code>tests/test_recompute_sobol_named_response.py</code>,
+  <code>tests/test_optreport_cache_and_seed.py</code>.</li>
+<li><strong>Local-only outputs (gitignored):</strong> <code>outputs/sobol_named_response/</code> — one cell per
+  named response (<code>CANARY_r2_max740*</code>, <code>r1_max600</code>, <code>r2_600_peak</code>, <code>r2_600_AUC_trap</code>,
+  <code>r2_740_24h</code>, <code>r2_740_AUC</code>), each with its CSV + <code>RUN_METADATA.json</code>.</li>
+<li><strong>Manuscript decisions:</strong> <code>repo-research-writer/manuscript/MicroGrowAgents_v8/NEXT_TASKS.md</code>
+  §"#544".</li>
+<li><strong>Related:</strong> <code>docs/PQQ_STORY.md</code> §4 (PQQ ST-by-round, the rate-vs-endpoint tension);
+  <code>docs/ROUND2_PARETO_ROBUSTNESS_CHECKS.md</code> (plate-blocked Nd response surface and
+  corrected MC-Pareto resampling, #732/#733/#737 — the other round-2 robustness one-pager);
+  <code>repo-research-writer/manuscript/MicroGrowAgents_v8/MANUSCRIPT_REVISIONS_FROM_AUDIT.md</code> §2.8 (the response-dependence note).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

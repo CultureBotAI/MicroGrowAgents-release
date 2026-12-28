@@ -1,0 +1,1559 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/DATABASE_SNAPSHOT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Frozen database snapshot - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frozen-database-snapshot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frozen database snapshot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#not-part-of-the-public-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not part of the public release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#download-and-adoption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download and adoption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#included-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Included content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-and-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publication-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publication history
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="frozen-database-snapshot">Frozen database snapshot</h1>
+<p>The publication snapshot for #1021 copies the reviewed production state into a new
+DuckDB file. It does not rebuild the graph or annotations. The source fingerprint
+is <code>6e174600d34ef15c68f7c8ef68ec6e7eb3f661ff606dddae77967edb9707c763</code>;
+the publication commands refuse any other source bytes. Use the locked DuckDB
+1.4.3 environment.</p>
+<h2 id="not-part-of-the-public-release">Not part of the public release</h2>
+<p>The frozen database is not distributed with the public release of this repository
+(owner decision of 2026-11-24, <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1779">#1779</a>). It is not a file of the data
+deposit, and the public copy of this repository carries a placeholder in place of its
+download location (#1602). There, <code>just download</code> cannot fetch it, and <code>just verify-db</code>
+fails while no database file exists. The rest of this page describes the snapshot and
+how it is obtained in the development repository, through the project's shared drive.</p>
+<p>What a reader of the public release has instead:</p>
+<ul>
+<li>the result files of the Det-MD ablation, which was computed from the database, are
+  deposit members, together with the provenance records of how they were made; its
+  <code>RESULTS.json</code> ships as a masked copy, which the deposit's views record maps to its
+  original;</li>
+<li>the KG-Microbe node and edge tables are deposit members under
+  <code>data/raw/kg_microbe_core/</code>: those of 2026-01-24 (<code>historical/</code>, <code>ent:kg_microbe_0124</code>),
+  the documented lineage of the database's partially loaded graph, and those of
+  2026-01-31; so are the embedding files;</li>
+<li><code>just build-db</code> builds a new database from raw inputs. It is not this snapshot: the
+  frozen graph is a partial load with internal additions (see "Included content"), so
+  a rebuild does not reproduce it. Whether a build from the released inputs alone
+  completes has not been tested.</li>
+</ul>
+<h2 id="download-and-adoption">Download and adoption</h2>
+<p><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/download.yaml">The download manifest</a> selects the published snapshot: a
+3,645,386,752-byte file (about 3.4 GiB) with SHA256
+<code>673248c026312efbf9442d72d9fcc4223d420c795a5eb42bbdb8698077282805</code>
+(Drive ID <code>withheld-1602-32-not-public</code>, published 2026-10-07). It
+carries the seventeen distributed sheet tabs. Earlier prebuilt files remain
+available at their original Drive IDs, recorded beside the entry in the
+manifest and in <a href="#publication-history">Publication history</a>. Authenticated and
+anonymous readback matched the snapshot's recorded bytes.</p>
+<p><code>just download</code> installs it only when no database or WAL occupies the processed
+destination. Otherwise, it retains the existing files and leaves the new
+download in <code>data/raw/</code>. To adopt it, follow the
+<a href="../GETTING_STARTED/#option-b-manual-download">database backup procedure</a>.
+Keep the backup: the snapshot does not carry a collaborator's local additions.
+After installation, <code>just verify-db</code> must pass all eleven required-table checks.</p>
+<p><strong>Upgrading from an earlier prebuilt.</strong> The downloader skips files that already
+exist, so <code>just download</code> can reuse an earlier file in <code>data/raw/</code>. Before
+adoption, the setup adapter checks the downloaded file's SHA256 against
+the <code>sha256</code> field beside its URL in <code>download.yaml</code> (#1234). A stale cached
+download is refused and retained. Move <code>data/raw/microgrow.duckdb</code> aside, then
+rerun <code>just download</code> to fetch the selected snapshot; do not edit the pin to
+accept the cache. This identity check applies when installing the download.
+Existing databases and WALs remain untouched, including locally modified ones.
+<code>just verify-db</code> checks populated tables and does not establish snapshot identity.
+When publishing a later snapshot, update its URL and SHA256 together after
+verifying the published bytes.</p>
+<h2 id="included-content">Included content</h2>
+<p>Seventeen tables retain every source row: <code>chemical_properties</code>,
+<code>gapmind_pathway_steps</code>, <code>gapmind_results</code>, <code>genome_annotations</code>, <code>genome_metadata</code>,
+<code>ingredient_effects</code>, <code>ingredients</code>, <code>kegg_cofactor_pathways</code>, <code>kg_edges</code>,
+<code>kg_hierarchies</code>, <code>kg_nodes</code>, <code>kg_predicate_index</code>, <code>media</code>, <code>media_ingredients</code>,
+<code>mediadive_media</code>, <code>organism_media</code> and <code>organisms</code>.</p>
+<p>The frozen graph retains 1,509,463 nodes and 5,173,205 edges. Its documented
+partial-load lineage is <code>ent:kg_microbe_0124</code>, with internal additions and
+unresolved residual rows; it is not an exact copy of either raw archive. The
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/gaps/kg_edges_production_load_loss.yaml">load-loss record</a> and
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/435#issuecomment-5520395259">the final #435 resolution</a>
+own that attribution. What the partial load changes in the Det-MD baseline's outputs is in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/reproduction/det_md_on_complete_kg_load_2026-12-23.json">the comparison of 2026-12-23</a>:
+one arm's entry counts are lower than a complete load gives, and its selected factors are the same.
+The currently downloadable <code>ent:kg_microbe_0131</code> raw
+archive has members byte-identical to release 20260120 (#448 records its release-report
+comparison); that archive identity does not establish a production reload.
+No file from the current KG-Microbe checkout supplies this snapshot.</p>
+<p>The snapshot also copies the <code>sheet_tables</code> and <code>sheet_data</code> rows for seventeen
+BER-CMM "Data for AI" sheet tabs. Sixteen are the tracked TSVs under
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/tree/a3b18b2/provenance/prereg/evidence_v1/sheets">the preregistration evidence directory</a>.
+The seventeenth is the publications tab: 93 rows of bibliographic metadata
+(URL, title, journal, year, authors, download link and source note). Most rows link to a
+public page: 61 doi.org, 22 PubMed, 4 PMC, 2 arXiv, 2 bioRxiv and 1 nature.com address.
+One row gives a bare DOI string instead of a link, and the download column is empty in
+30 rows. That frozen
+evidence directory must stay byte-identical, so the publications tab is tracked
+separately in <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/sheets_cmm/MANIFEST.json"><code>provenance/sheets_cmm/</code></a>
+with its SHA256, row count, columns and export record.
+Loading the seventeen tracked TSVs with <code>scripts/load_sheets.py</code> into a scratch
+database must reproduce all 1,746 production rows, including row order and cell
+content; the verifier repeats that comparison. Corresponding <code>sheet_collections</code>
+rows are retained if present; the approved production source has none. The build
+does not fabricate collection attribution.</p>
+<p>Publication full texts remain excluded: no publisher full text is tracked, loaded
+by the fallback or copied into the snapshot. These eleven tables retain their schemas with
+zero rows: <code>sheet_publications</code>, <code>sheet_publication_references</code>,
+<code>provenance_sessions</code>, <code>provenance_events</code>, <code>provenance_tool_calls</code>,
+<code>provenance_decisions</code>, <code>provenance_transformations</code>, <code>provenance_entity_links</code>,
+<code>media_recommendations</code>, <code>hybrid_growth_predictions</code> and <code>grodon_predictions</code>.
+Sequences associated with empty tables restart at one. Other sequence counters,
+constraints and secondary indexes come from the source.</p>
+<p>The previously published snapshot (2026-10-01) excluded the publications tab under the
+earlier decision to keep it local (#1039; reversed on 2026-10-07, #1237). It holds the
+sixteen bundle tabs (1,653 rows) and none of the publications-tab rows; production has held
+the tab since 2026-08-10.
+The 2026-10-07 snapshot adds the publications tab's 93 rows (see
+<a href="#publication-history">Publication history</a>).</p>
+<h2 id="build-and-verify">Build and verify</h2>
+<p>First obtain approval for a staging location. Check that production has no open
+handles or WAL, make an APFS copy there, set the copy to mode <code>0444</code>, and verify
+both hashes. Never build from the live maintainer database. The builder requires
+a read-only regular source file without a WAL and refuses an existing target or
+target WAL, including dangling symlinks.
+The build uses a private directory beside the destination and publishes the
+completed file exclusively, so a destination created concurrently is preserved.</p>
+<p>From the repository worktree, with paths pointing into the approved staging
+directory:</p>
+<pre><code class="language-bash">uv run python scripts/build_database_snapshot.py FROZEN_SOURCE NEW_SNAPSHOT SPILL_DIRECTORY
+uv run python scripts/verify_database_snapshot.py FROZEN_SOURCE NEW_SNAPSHOT SPILL_DIRECTORY
+uv run python scripts/scan_database_snapshot_residue.py NEW_SNAPSHOT
+uv run python scripts/verify_db_tables.py --database NEW_SNAPSHOT
+</code></pre>
+<p>The builder copies schema into a new file before inserting only approved rows.
+It rejects unreviewed table names, extra schemas, user views and macros. Never
+substitute a production copy with tables dropped: excluded data can remain in
+free blocks.</p>
+<p>Verification attaches both databases read-only, checks catalog parity, compares
+exact row multisets in both directions, checks all seventeen sheet tabs and empty
+tables, and evaluates the frozen graph/annotation invariants. It loads the
+seventeen tracked TSVs into a scratch database under the spill directory and
+requires production's exact sheet rows, row order and cells. It also checks
+sequence behavior and compares index lookups with scans. The byte scan rejects
+known publication full-text and runtime markers, which publications-tab titles,
+DOIs and URLs do not contain; this supplements the construction and
+SQL checks and is not a general proof that arbitrary private bytes are absent.</p>
+<p>Run the genome integration tests only against a separate writable copy in a
+scratch checkout. Publication additionally requires the eleven required-table
+checks, fresh-clone download acceptance, and the user's separate upload and
+link-sharing approvals. Upload a new Drive file, retain the previous prebuilt,
+and keep the manifest unchanged until the uploaded bytes are verified. #1020's
+download safeguard must land before the new manifest is published.</p>
+<h2 id="publication-history">Publication history</h2>
+<table>
+<thead>
+<tr>
+<th>Published</th>
+<th>Drive ID</th>
+<th>Bytes</th>
+<th>SHA256</th>
+<th>Sheet tabs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-10-07 (current)</td>
+<td><code>withheld-1602-32-not-public</code></td>
+<td>3,645,386,752</td>
+<td><code>673248c026312efbf9442d72d9fcc4223d420c795a5eb42bbdb8698077282805</code></td>
+<td>17: the sixteen bundle tabs and the publications tab metadata (1,746 rows)</td>
+</tr>
+<tr>
+<td>2026-10-01</td>
+<td><code>withheld-1602-14-not-public</code></td>
+<td>3,643,027,456</td>
+<td><code>bfc1101ce167e3de6343d393487ab3f66ccd074f723567597050a077ec5d94f9</code></td>
+<td>16 (1,653 rows)</td>
+</tr>
+<tr>
+<td>2026-05-13 (original prebuilt)</td>
+<td><code>withheld-1602-03-not-public</code></td>
+<td>2,450,796,544</td>
+<td><code>1bcf8be0b4312e758d6e9a5eb45f8b175f7d1eb969ba63e8bf28a634771aef84</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Every file stays on the shared drive under its own ID; none was replaced in place. A
+direct Drive API check on 2026-10-07 found all three files untrashed under their IDs,
+each with a matching size and SHA256, link-readable and with discovery off (#1235).</p>
+<p>The 2026-10-07 file was built with the current builder from the same approved frozen
+source (SHA256 <code>6e174600d34ef15c68f7c8ef68ec6e7eb3f661ff606dddae77967edb9707c763</code>)
+in an approved staging directory. Checks on it before publication:
+- <code>verify_database_snapshot.py</code>: 216 checks passed, 0 failed. That includes the tracked-TSV load, which reproduced all 1,746 production sheet rows.
+- The digest of those production rows is recorded in <code>provenance/sheets_cmm/MANIFEST.json</code>. CI compares the fallback load from the tracked TSVs against it, so loader drift is caught without the production database (#1236).
+- <code>scan_database_snapshot_residue.py</code>: every marker found 0 times.
+- <code>verify_db_tables.py</code>: all eleven required tables populated.</p>
+<p>After upload, Drive's size, MD5 and SHA256 matched the local file, and an anonymous
+download matched its SHA256.</p>
+<p><strong>Fresh-clone acceptance (2026-10-08 UTC, #1235).</strong> A fresh clone of the publishing branch ran
+the documented steps, and the installed database's SHA256 matched
+<code>673248c026312efbf9442d72d9fcc4223d420c795a5eb42bbdb8698077282805</code>:
+- <code>just install</code>;
+- an unmodified <code>just download</code>, which fetched all ten manifest files and installed the
+  database into <code>data/processed/</code>;
+- <code>just verify-db</code>, with all eleven required tables populated.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

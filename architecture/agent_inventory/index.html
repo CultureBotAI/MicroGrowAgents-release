@@ -1,0 +1,1769 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/architecture/agent_inventory/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Agent inventory (GENERATED — do not hand-edit) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#agent-inventory-generated-do-not-hand-edit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Agent inventory (GENERATED — do not hand-edit)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#role-overrides-curated-with-reasons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role overrides (curated, with reasons)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="agent-inventory-generated-do-not-hand-edit">Agent inventory (GENERATED — do not hand-edit)</h1>
+<p>Generated by <code>scripts/build_agent_inventory.py</code> (#726); <code>--check</code> fails when this file is stale.
+One row per class under <code>src/microgrowagents/agents/</code>, excluding dataclasses, data-only list records,
+and <code>BaseAgent</code> itself. The exact exclusions and column sources are in the script docstring.</p>
+<p><strong>33 classes</strong>: 27 subclass <code>BaseAgent</code>; 24 are in the
+Figure 1 taxonomy (24 released), 5 carry the <code># EXPERIMENTAL</code> held-back marker,
+4 are in code but in neither list. <strong>0 construct a prompt or call a model.</strong>
+Campaign record names <strong>3</strong> as used (AnalogyReasoningAgent, MaxProOptBlockAgent, SQLAgent) and
+<strong>2</strong> as failed (GapMindAgent, LiteratureAgent); 0 are only mentioned in a record's text (none); 28 are cited nowhere in it.</p>
+<p><em><code>calls model</code> is a regex over each module for LLM SDK imports, known model endpoints and
+prompt-construction identifiers. It cannot see a model call made through a generic HTTP client
+to an endpoint it does not name; read the <code>external</code> column's <code>http</code> flag beside it. <code>held-back</code>
+keys on the release audit's <code># EXPERIMENTAL</code> comment marker. Campaign use: <code>used</code> needs a replayed
+script that imports the class or a decision-log entry; a text mention in a record is <code>cited</code>.</em></p>
+<blockquote>
+<p>⚠️ v13 decision log agents_used names that match no class under agents/: ['ExperimentalDataAnalysis']</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>BaseAgent</th>
+<th>taxonomy</th>
+<th>release</th>
+<th>role (source)</th>
+<th>calls model</th>
+<th>external</th>
+<th>campaign use</th>
+<th>contribution map</th>
+<th>skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AlternateIngredientAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>find-alternates, optimize-medium</td>
+</tr>
+<tr>
+<td><code>AnalogyReasoningAgent</code></td>
+<td>yes</td>
+<td>Analysis &amp; Interpretation</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>act:r1_v13_agentic: cited<br>ent:r1_v13_alternates: cited<br>act:r1_v13_agentic (decision log agents_used): used</td>
+<td>INCLUDE</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DesignRecommendationAgent</code></td>
+<td>no</td>
+<td>not listed</td>
+<td>not-in-taxonomy</td>
+<td>harness-invoked (override)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE <em>(memo frozen as delivered; its “Cell-pellet ICP-MS is the only assay that settles "biology vs chemistry"” (L57) is corrected by docs/INSTRUMENT_ASSAY_MAP.md §Terminology: only a paired fractionated mass balance attributes the loss — #373)</em></td>
+<td>recommend-next-design</td>
+</tr>
+<tr>
+<td><code>ExperimentalInterpretationAgent</code></td>
+<td>no</td>
+<td>not listed</td>
+<td>not-in-taxonomy</td>
+<td>harness-invoked (override)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>not in map</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ResearchAuditor</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>not-in-taxonomy</td>
+<td>orchestrator (override)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE (operational)</td>
+<td>base_skill (every skill)</td>
+</tr>
+<tr>
+<td><code>SchemaReviewAgent</code></td>
+<td>no</td>
+<td>not listed</td>
+<td>not-in-taxonomy</td>
+<td>orchestrator (override)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>not in map</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ChemistryAgent</code></td>
+<td>yes</td>
+<td>Chemistry &amp; Analysis</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>calculate-chemistry, ingredient-report</td>
+</tr>
+<tr>
+<td><code>CofactorMediaAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>not in map</td>
+<td>analyze-cofactors</td>
+</tr>
+<tr>
+<td><code>CSVAllDOIsEnrichmentAgent</code></td>
+<td>yes</td>
+<td>Evidence &amp; Enrichment</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EnsembleOptimizationAgent</code></td>
+<td>no</td>
+<td>Chemistry &amp; Analysis</td>
+<td>released</td>
+<td>model-wrapper (override)</td>
+<td>no</td>
+<td>model</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>design/media/optimize_growth_conditions.py</td>
+</tr>
+<tr>
+<td><code>EvidenceExtractionOrchestrator</code></td>
+<td>yes</td>
+<td>Evidence &amp; Enrichment</td>
+<td>released</td>
+<td>orchestrator (override)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>GapMindAgent</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>held-back</td>
+<td>model-wrapper (override)</td>
+<td>no</td>
+<td>db, subprocess</td>
+<td>act:r1_v13_agentic (decision log agents_used): FAILED -- Returned placeholder data (0 pathways found); supplemented with expert biochemistry knowledge</td>
+<td>HELD BACK (unimplemented ≠ scientific negative result)</td>
+<td>analyze-gaps, check-carbon-sources, compare-auxotrophy-methods, compare-gap-fba</td>
+</tr>
+<tr>
+<td><code>GEMsemblerAgent</code></td>
+<td>yes</td>
+<td>Modeling</td>
+<td>released</td>
+<td>model-wrapper (override)</td>
+<td>no</td>
+<td>model, subprocess</td>
+<td>—</td>
+<td>INCLUDE (negative result)</td>
+<td>compare-auxotrophy-methods, growth-prediction-dashboard, predict-growth, reconstruct-model</td>
+</tr>
+<tr>
+<td><code>GenMediaConcAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>ingredient-report, optimize-medium, predict-concentration</td>
+</tr>
+<tr>
+<td><code>GenomeFunctionAgent</code></td>
+<td>yes</td>
+<td>Modeling</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE (core)</td>
+<td>analyze-genome, compare-auxotrophy-methods</td>
+</tr>
+<tr>
+<td><code>GrowthCodonAgent</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>held-back</td>
+<td>model-wrapper (override)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>HELD BACK</td>
+<td>analyze-limitations, growth-prediction-dashboard, predict-growth-cub, predict-growth-hybrid</td>
+</tr>
+<tr>
+<td><code>IngredientCooccurrenceAgent</code></td>
+<td>yes</td>
+<td>Experimental Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE (core)</td>
+<td>analyze-ingredient-cooccurrence</td>
+</tr>
+<tr>
+<td><code>IngredientEffectsEnrichmentAgent</code></td>
+<td>yes</td>
+<td>Evidence &amp; Enrichment</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>KGReasoningAgent</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>held-back</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>HELD BACK</td>
+<td>query-knowledge-graph</td>
+</tr>
+<tr>
+<td><code>LanthanideGenesAgent</code></td>
+<td>yes</td>
+<td>Modeling</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>analyze-lanthanide-genes</td>
+</tr>
+<tr>
+<td><code>LiteratureAgent</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>held-back</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>http</td>
+<td>act:r1_v13_agentic (decision log agents_used): FAILED -- HTTP 429 Too Many Requests (rate limit); supplemented with expert knowledge of published M. extorquens media</td>
+<td>HELD BACK</td>
+<td>ingredient-report, search-literature</td>
+</tr>
+<tr>
+<td><code>MaxProOptBlockAgent</code></td>
+<td>yes</td>
+<td>Experimental Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>act:r1_design_generation (via scripts/generate_v10_maxpro_design_long.py): used</td>
+<td>INCLUDE</td>
+<td>design-maxpro-optblock</td>
+</tr>
+<tr>
+<td><code>MediaFormulationAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>orchestrator (override)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>recommend-media-comprehensive</td>
+</tr>
+<tr>
+<td><code>MediaPhCalculator</code></td>
+<td>no</td>
+<td>Chemistry &amp; Analysis</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE (small-but-used effect)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MediaRoleAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>classify-role, ingredient-report</td>
+</tr>
+<tr>
+<td><code>MediaMatchAgent</code></td>
+<td>yes</td>
+<td>Media Design</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>recommend-media, recommend-media-quick, search-mediadive, validate-media</td>
+</tr>
+<tr>
+<td><code>MetabolicSourceAgent</code></td>
+<td>yes</td>
+<td>Analysis &amp; Interpretation</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>analyze-carbon-sources, analyze-electron-balance, analyze-metabolic-requirements, analyze-nitrogen-sources, analyze-phosphate-sources, analyze-sulfur-sources</td>
+</tr>
+<tr>
+<td><code>PDFEvidenceExtractor</code></td>
+<td>no</td>
+<td>Evidence &amp; Enrichment</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>http</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ReconcileAgent</code></td>
+<td>yes</td>
+<td>not listed</td>
+<td>held-back</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>HELD BACK</td>
+<td>reconcile-growth-predictions</td>
+</tr>
+<tr>
+<td><code>SensitivityAnalysisAgent</code></td>
+<td>yes</td>
+<td>Chemistry &amp; Analysis</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>INCLUDE</td>
+<td>analyze-sensitivity, optimize-medium</td>
+</tr>
+<tr>
+<td><code>SheetQueryAgent</code></td>
+<td>yes</td>
+<td>Knowledge &amp; Database</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE (core)</td>
+<td>sheet-query</td>
+</tr>
+<tr>
+<td><code>SQLAgent</code></td>
+<td>yes</td>
+<td>Knowledge &amp; Database</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>act:r1_v13_agentic (decision log agents_used): used</td>
+<td>INCLUDE (core)</td>
+<td>analyze-ingredient-cooccurrence, query-database</td>
+</tr>
+<tr>
+<td><code>TransporterAgent</code></td>
+<td>yes</td>
+<td>Modeling</td>
+<td>released</td>
+<td>deterministic-tool (default)</td>
+<td>no</td>
+<td>db</td>
+<td>—</td>
+<td>INCLUDE (core)</td>
+<td>analyze-transporters, annotate-transporters, predict-transport-requirements</td>
+</tr>
+</tbody>
+</table>
+<h2 id="role-overrides-curated-with-reasons">Role overrides (curated, with reasons)</h2>
+<ul>
+<li><code>DesignRecommendationAgent</code> → <strong>harness-invoked</strong>: invoked from a session, not from a replayed activity; its contribution-map evidence is flagged for owner review (#1282)</li>
+<li><code>ExperimentalInterpretationAgent</code> → <strong>harness-invoked</strong>: assembles the interpretation report an analyst session writes up (act:r1_interpretation / act:r2_interpretation are agent:claude_code activities); not a BaseAgent subclass, no campaign script runs it</li>
+<li><code>ResearchAuditor</code> → <strong>orchestrator</strong>: cross-cutting workflow monitor that runs ProvenanceAuditor and the report generator over other agents' executions (base_skill routes every skill through it)</li>
+<li><code>SchemaReviewAgent</code> → <strong>orchestrator</strong>: runs SchemaReviewSkill and ValidateLinkMLSkill over every schema file and merges their reports; a development aid, never a campaign step</li>
+<li><code>EnsembleOptimizationAgent</code> → <strong>model-wrapper</strong>: fits GP + polynomial + random-forest response surfaces and returns their R2-weighted prediction; not a BaseAgent subclass</li>
+<li><code>EvidenceExtractionOrchestrator</code> → <strong>orchestrator</strong>: coordinates OrganismExtractor and EvidenceSnippetExtractor over the DOI-mapped markdown corpus and merges the extractions into the ingredient CSV</li>
+<li><code>GapMindAgent</code> → <strong>model-wrapper</strong>: wraps the GapMind pathway-completeness tool via subprocess; held back because the reference databases are not installed (v13 returned placeholder 0 pathways)</li>
+<li><code>GEMsemblerAgent</code> → <strong>model-wrapper</strong>: wraps CarveMe/GEMsembler reconstruction and COBRA FBA; the FBA solution is the result (recorded as a negative result in the contribution map)</li>
+<li><code>GrowthCodonAgent</code> → <strong>model-wrapper</strong>: wraps gRodon2 codon-usage growth prediction; held back because gRodon2 is absent and the wrapper returns a mock 0.0</li>
+<li><code>MediaFormulationAgent</code> → <strong>orchestrator</strong>: composes ingredient selection with the compatibility validators (CompetitiveInteractionValidator, ContradictionDetector) and merges their verdicts into one formulation</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

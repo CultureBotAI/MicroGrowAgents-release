@@ -1,0 +1,2415 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/exploratory/ANOVA_FACTOR_DECOMPOSITION_20261007/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Exploratory ANOVA of ingredient effects on growth (2026-10-07) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exploratory-anova-of-ingredient-effects-on-growth-2026-10-07" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exploratory ANOVA of ingredient effects on growth (2026-10-07)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bottom line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-available" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was available
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-and-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model and scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-only-findings-stage-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design-only findings (stage A)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e1-round-2a-590-nm-auc-above-each-wells-first-read-primary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E1: round 2a, 590 nm AUC above each well's first read (primary)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e2-round-1-sparse-auc-above-the-17-h-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E2: round 1, sparse AUC above the 17 h read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e4-round-2-arsenazo-culture-6-h-od600-net-of-the-matched-abiotic-well" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E4: round 2 arsenazo culture, 6 h OD600 net of the matched abiotic well
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparing-e1-and-e4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing E1 and E4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supplementary-bh-across-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supplementary: BH across endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-hoc-review-supplements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post hoc review supplements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-earlier-results-and-decisions-for-the-authors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to earlier results and decisions for the authors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="exploratory-anova-of-ingredient-effects-on-growth-2026-10-07">Exploratory ANOVA of ingredient effects on growth (2026-10-07)</h1>
+<p><strong>Status:</strong> new, post hoc, exploratory analysis.
+- <strong>Plan:</strong> <code>provenance/exploratory/anova_factor_decomposition_v1.yaml</code> (prose companion: <a href="../../EXPLORATORY_ANOVA_PLAN/"><code>EXPLORATORY_ANOVA_PLAN.md</code></a>). It was committed and pushed before any response was fitted.
+- <strong>Amendments:</strong> <code>provenance/exploratory/anova_factor_decomposition_v1_amendments.yaml</code>. They were decided from the design alone, before any response fit. Amendment A2 decides whether E1 and E4 get pair-level results at all (see the bottom line).
+- <strong>Review:</strong> two independent, read-only reviewers checked the work, one for statistics and code and one for interpretation and provenance.
+  - Their findings are filed as #1218–#1226. A final pre-merge review added #1229–#1232.
+  - The post hoc robustness checks they asked for run in a separate review stage and never change a label.
+- <strong>Scope:</strong> nothing here changes a frozen input, output, pin, reported result or manuscript claim.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p><strong>Feasibility: conditionally feasible.</strong> A regression ANOVA is defensible for each round separately. It uses nested-model F-tests and coefficient intervals for a pre-declared quadratic-plus-interaction surface, fitted to cell means with plate as a fixed effect. A classical factorial ANOVA is not possible, because the design is a 69-point space-filling design with no crossed levels. The 48-well validation and the residual Nd were not decomposed (see the plan).</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Global non-additivity (pre-specified label)</th>
+<th>Pairs labelled "interaction evidence"</th>
+<th>Of those, stable under the post hoc checks</th>
+<th>Fallback as amended / under the frozen trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1</strong> round 2a, 590 nm AUC above own baseline (primary)</td>
+<td>evidence</td>
+<td>Phosphate:NH4, Phosphate:Succinate, NH4:Succinate, NH4:Methanol</td>
+<td>Phosphate:NH4; Phosphate:Succinate (scale-ambiguous)</td>
+<td>none / <strong>F1</strong></td>
+</tr>
+<tr>
+<td><strong>E2</strong> round 1, sparse AUC above the 17 h read</td>
+<td>uncertain</td>
+<td>none</td>
+<td>—</td>
+<td>none / none</td>
+</tr>
+<tr>
+<td><strong>E4</strong> round 2, 6 h OD600 (sibling culture)</td>
+<td>in-sample only</td>
+<td>none (4 suggestive)</td>
+<td>—</td>
+<td>none / <strong>F1</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>E1 meets the pre-specified evidence rule for non-additivity.</strong></li>
+<li>The test: F(15, 42) = 4.83, p = 3×10⁻⁵, with bootstrap p 0.0005.</li>
+<li>It holds in every sensitivity fit (p ≤ 0.025) and is stronger without the fit-gate wells (F = 8.0, p = 6×10⁻⁸).</li>
+<li>Out of sample, the interaction model predicts better (Q² 0.67 against 0.56). However, the interval for the gain (0.004–0.206) falls below zero when any one of MPOB_058, MPOB_008 or MPOB_041 is left out.</li>
+<li><strong>Two of the four labelled E1 pairs are robust.</strong></li>
+<li><strong>Phosphate:NH4</strong> is the most stable: it survives every standard-error choice, the exclusion of fit-gate wells, leave-one-out, and both scale checks.</li>
+<li><strong>Phosphate:Succinate</strong> is stable but scale-ambiguous.</li>
+<li><strong>The other two depend on one condition, MPOB_009.</strong></li>
+<li><strong>The pairs:</strong> NH4:Succinate and NH4:Methanol.</li>
+<li><strong>The condition:</strong> MPOB_009 is the lowest-growth condition, and all four of its wells failed the 590 nm curve-fit gate.</li>
+<li><strong>Robust inference:</strong> with heteroskedasticity-robust (HC2) errors, their Holm p are 0.16 and 0.11. Without the fit-gate wells they are 0.094 and 0.053.</li>
+<li><strong>Leave-one-out:</strong> leaving MPOB_009 out lowers them by 47% and 40%.</li>
+<li><strong>Amendment A2 decides whether pair-level results exist.</strong></li>
+<li>The frozen standard-error trigger (HC3) exceeds its limit for 6 of 15 terms in E1 and 5 of 15 in E4. Under the frozen plan, both endpoints would therefore have moved to fallback F1, which reports neither pair attribution nor interaction fractions.</li>
+<li>A2 replaced HC3 with HC2. It was fixed from design-only simulations, in which HC3 fired in 53–56% of pure-noise runs, before any response was fitted (see the timeline under Reproduce).</li>
+<li>A1 and A3 change no label.</li>
+<li><strong>Size of the interaction share.</strong> D is the plate-adjusted between-condition variation of the E1 cell means, 52.5 (OD·h)².</li>
+<li>The 15 product terms take 0.18 of D after the linear and quadratic terms, or 0.22 if entered before the quadratic terms.</li>
+<li>Subtracting their null expectation leaves 0.14.</li>
+<li>These intervals are biased upward (see the fraction table).</li>
+<li><strong>Absence of an interaction is never claimed.</strong> E2's interaction intervals are finite but wide (95% t intervals from −1.06 to +1.41 OD·h per SD × SD): they allow sizeable effects of either sign as well as none. E4's interactions are at most suggestive.</li>
+</ul>
+<h2 id="what-was-available">What was available</h2>
+<p><strong>Inputs and their checks.</strong> Every input was read from the maintainer checkout without modification. Each must match the sha256 recorded in the plan, or the runner refuses to start.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Used for</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv</code></td>
+<td>E1 response (<code>AUC_above_baseline</code>); fit-gate flags</td>
+<td>292 culture wells, 73 cells × 4</td>
+</tr>
+<tr>
+<td><code>…round2_results/condition_design_outputs_merged.csv</code> (<code>ent:r2_condition_rollup</code>)</td>
+<td>round-2 factor levels (E1, E4)</td>
+<td>69 designs + control</td>
+</tr>
+<tr>
+<td><code>…round2_results_asezuran/master_wide_with_nd_predictions.csv</code></td>
+<td>E4 response (<code>OD600_net_t2</code>)</td>
+<td>Same layout as the Odin plates (stage A). Factor columns match the rollup within six-decimal rounding.</td>
+</tr>
+<tr>
+<td><code>…__results/plate{1,2,3}.tsv</code> (<code>ent:r1_plate{1,2,3}</code>)</td>
+<td>E2 response and round-1 factor levels</td>
+<td>Recomputed with <code>scripts/analyze_growth_auc_primary.py</code>. Equal to the adopted per-well table within 1e-12. That table came from the same script, so this checks determinism, not independent validation.</td>
+</tr>
+<tr>
+<td><code>…/factors_v10.json</code></td>
+<td>round-1 units and bounds</td>
+<td>All designed levels within the declared bounds</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never used:</strong>
+- the defective round-1 Nd Sobol and BO artifacts;
+- the mis-linked round-2 design entities and the transposed sheets (#1216);
+- the non-authoritative arsenazo copies of the round-1 plates;
+- retracted outputs.</p>
+<p><strong>Prior work.</strong> None of it decomposes growth into ingredient main effects and interactions (see the plan's inventory, and the Sobol comparison below).</p>
+<h2 id="model-and-scope">Model and scope</h2>
+<p><strong>Unit of analysis.</strong>
+- The unit is the cell mean: one condition on one plate.
+- Every cell holds 4 technical-replicate wells, so OLS on cell means equals the well-level REML fixed effects of <code>y ~ terms + C(plate) + (1|cell)</code>. The largest difference was 1.5×10⁻¹³ (E1).
+- Factor terms are therefore tested against between-condition error, never against well-to-well noise.</p>
+<p><strong>Coding.</strong>
+- Linear mM, z-scored over the 69 designed conditions.
+- Quadratic terms are <code>z²</code> and interactions are <code>z_a·z_b</code>, neither re-centred.
+- Plate is a treatment-coded fixed effect.
+- Coefficients are in response units per SD (or per SD × SD).</p>
+<p><strong>Models.</strong> Every model includes the intercept and plate. Marginality is always kept.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>plate only</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>+ 6 linear</td>
+</tr>
+<tr>
+<td>MQ</td>
+<td>M1 + 6 quadratic</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>M1 + 15 interactions</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>M1 + 6 quadratic + 15 interactions: 31 parameters in round 2 and 30 in round 1, 42 residual df in each</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tests.</strong> All are Type II nested F-tests that use M3's residual mean square:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H_int</td>
+<td>M3 vs MQ, 15 df</td>
+</tr>
+<tr>
+<td>H_curv</td>
+<td>M3 vs M2, 6 df</td>
+</tr>
+<tr>
+<td>H_ab</td>
+<td>each interaction, 1 df</td>
+</tr>
+<tr>
+<td>H_aa</td>
+<td>each quadratic term, 1 df</td>
+</tr>
+<tr>
+<td>H_tot</td>
+<td>each factor's 7-df set</td>
+</tr>
+<tr>
+<td>H_add</td>
+<td>each factor's linear and quadratic pair, within MQ</td>
+</tr>
+</tbody>
+</table>
+<p>Holm and BH adjustments apply within each family. A restricted-residual wild bootstrap checks the global tests. Rademacher weights are used, with the control cells sharing one draw, B = 9,999 and seed 20261007.</p>
+<p><strong>Intervals.</strong> Each coefficient gets three intervals:
+- a t interval with 42 df;
+- an HC3 interval;
+- a wild-bootstrap percentile interval with leverage-adjusted residuals (amendment A1).</p>
+<p><strong>Variance fractions.</strong>
+- <strong>Denominator:</strong> D = RSS(P0), the plate-adjusted between-condition variation of the cell means.
+- <strong>Sequential fractions</strong> are shown in both orders. They sum to 1 by construction.
+- <strong>Unique fractions</strong> are shown for each block, term and factor set, together with the overlap.
+- <strong>Adjusted fractions and partial η²</strong> are reported alongside.
+- Nothing is clipped or renormalized.</p>
+<p><strong>Out-of-sample check.</strong>
+- Grouped 10-fold cross-validation, 50 repeats.
+- Folds are stratified by plate, and control cells always train.
+- The models compared are P0, M1, MQ, M2, M3, and M3 with a ridge penalty on the 15 interaction coefficients.
+- The paired comparison is d = squared error(MQ) − squared error(M3) per condition, with a bootstrap interval over conditions.</p>
+<p><strong>Decision rules (pre-specified).</strong> "Interaction evidence (exploratory)" needs all of:
+- a passed H_int gate;
+- Holm p &lt; 0.05 on classical errors;
+- a bootstrap interval excluding 0;
+- the same sign, at half the size or more, in four sensitivity fits: no plate, controls excluded, cell medians, and REML;
+- the same sign in all 69 leave-one-condition-out refits.</p>
+<p><strong>Qualifiers:</strong>
+- <strong>scale_dependent:</strong> the pair is not significant, or flips sign, on the log response scale (normal scores if the log is undefined).
+- <strong>scale_ambiguous:</strong> the same, under log10 factor coding.
+- <strong>extrapolation_limited:</strong> an outer-quartile corner of the pair holds one design point or none.</p>
+<p><strong>Known weaknesses of these rules</strong> (#1219, #1225). The REML refit equals cell-mean OLS by construction when cells are balanced, so it cannot disagree. The leave-one-out check reads sign only. The Holm step uses classical errors. "Suggestive" is not corrected for multiplicity: the canary labelled two pairs with no planted effect as suggestive.</p>
+<h2 id="design-only-findings-stage-a">Design-only findings (stage A)</h2>
+<ul>
+<li><strong>Layouts and units.</strong></li>
+<li>The round-2 Odin and arsenazo layouts are identical.</li>
+<li>Round-1 levels are within the declared bounds.</li>
+<li>Full rank and 42 residual df in both rounds.</li>
+<li>Largest VIF in M3+plate: 4.02 in round 2 (Succinate:Methanol) and 2.83 in round 1 (NH4:Succinate). The plan quoted 3.86 and 2.90 from discovery; no rule depends on these numbers.</li>
+<li><strong>High leverage.</strong> Mean leverage in M3+plate is 0.42, and the largest single-condition leverage is 0.76 in round 2 and 0.81 in round 1.</li>
+<li><strong>Bootstrap residuals (A1).</strong> Raw-residual wild-bootstrap intervals would have been about a quarter too narrow: their expected SE ratio is 0.69–0.76 for the interaction terms. The bootstrap therefore uses leverage-adjusted residuals.</li>
+<li><strong>Standard-error trigger (A2).</strong> The plan's HC3-based trigger fired in 53–56% of simulated pure-noise responses over the real designs, against 0% for HC2. It therefore uses HC2.</li>
+<li><strong>Not simulated:</strong> the HC2 trigger's ability to fire under unequal variance or a single outlier (#1218).</li>
+<li><strong>Cook's distance trigger is nearly inert.</strong> With 31 parameters and 73 cells it can exceed 1 only at leverage above about 0.43, and it fired in none of 800 simulations. No trigger reacts to a single gross outlier such as MPOB_009 (#1218, #1225).</li>
+<li><strong>Fraction-stability trigger kept as frozen.</strong> It fires in 4.5–5% of pure-noise simulations. With a correctly specified surface it fires in 28.5% (round 2) and 67% (round 1), because single high-leverage conditions move unique fractions. It did not fire for any real endpoint.</li>
+<li><strong>Sparse corners.</strong></li>
+<li>Round 2 Succinate:Methanol has 0 points in its high/high corner.</li>
+<li>Round 1 NH4:Succinate has 1 point in its sparsest corner.</li>
+<li>Round 1 Methanol:PQQ is named in the plan and is qualified as well (A3), although it holds 2 points under the empirical-quartile reading.</li>
+<li><strong>Minimum detectable interaction.</strong> At the first Holm step with 80% power, it is 0.58–1.07 σ in round 2 and 0.61–0.89 σ in round 1, where σ is the between-condition residual SD of a cell mean.</li>
+</ul>
+<h2 id="results">Results</h2>
+<h3 id="e1-round-2a-590-nm-auc-above-each-wells-first-read-primary">E1: round 2a, 590 nm AUC above each well's first read (primary)</h3>
+<ul>
+<li><strong>Range:</strong> cell means run from 1.42 to 7.07 OD·h; the control cells from 3.50 to 4.14.</li>
+<li><strong>Fit:</strong> plate-adjusted R² is 0.897, and the residual SD of a cell mean is 0.36 OD·h.</li>
+<li><strong>Technical noise:</strong> within-cell noise is 7% of the well-level variation and about 16% of a cell mean's residual variance.</li>
+</ul>
+<p><strong>Global and factor-level tests</strong> (F, with df 42 in the denominator):</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>F</th>
+<th>p</th>
+<th>Holm p</th>
+<th>Bootstrap p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H_int (15 df)</td>
+<td>4.83</td>
+<td>3×10⁻⁵</td>
+<td>—</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>H_curv (6 df)</td>
+<td>2.33</td>
+<td>0.049</td>
+<td>—</td>
+<td>0.023</td>
+</tr>
+<tr>
+<td>H_tot Phosphate (7 df)</td>
+<td>30.6</td>
+<td>2×10⁻¹⁴</td>
+<td>1×10⁻¹³</td>
+<td></td>
+</tr>
+<tr>
+<td>H_tot NH4</td>
+<td>15.9</td>
+<td>5×10⁻¹⁰</td>
+<td>3×10⁻⁹</td>
+<td></td>
+</tr>
+<tr>
+<td>H_tot Succinate</td>
+<td>8.70</td>
+<td>1×10⁻⁶</td>
+<td>6×10⁻⁶</td>
+<td></td>
+</tr>
+<tr>
+<td>H_tot Methanol</td>
+<td>2.73</td>
+<td>0.020</td>
+<td>0.059</td>
+<td></td>
+</tr>
+<tr>
+<td>H_tot Co</td>
+<td>2.27</td>
+<td>0.047</td>
+<td>0.094</td>
+<td></td>
+</tr>
+<tr>
+<td>H_tot PQQ</td>
+<td>1.96</td>
+<td>0.084</td>
+<td>0.094</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The additive-model tests, H_add, drop a factor's linear and quadratic terms from MQ. They carry the plan's mis-specification caveat, because interactions are present. Their Holm p-values:
+- phosphate, NH4 and succinate below 0.001;
+- PQQ 0.018, although PQQ's H_tot, which includes its interactions, has Holm p 0.094;
+- Co and methanol 0.055 each.</p>
+<p>H_curv is not stable across the sensitivity fits: its p ranges from 1×10⁻⁸ (log10 coding) to 0.10. Curvature is not claimed.</p>
+<p><strong>Interactions</strong> (coefficient per SD × SD of the two factors, in OD·h). The labels follow the pre-specified rules. The Holm columns for HC2 and HC3 errors and for the fit with the fit-gate wells excluded are post hoc.</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Estimate</th>
+<th>t 95% CI</th>
+<th>HC3 95% CI</th>
+<th>Holm p: classical / HC2 / HC3</th>
+<th>Holm p, fit-gate wells excluded</th>
+<th>Label</th>
+<th>Qualifiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phosphate:NH4</td>
+<td>+0.367</td>
+<td>0.256, 0.479</td>
+<td>0.184, 0.551</td>
+<td>7×10⁻⁷ / 1×10⁻⁵ / 0.003</td>
+<td>2×10⁻⁹</td>
+<td>interaction evidence (exploratory)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Phosphate:Succinate</td>
+<td>+0.253</td>
+<td>0.135, 0.371</td>
+<td>0.102, 0.404</td>
+<td>0.001 / 0.0004 / 0.022</td>
+<td>2×10⁻⁶</td>
+<td>interaction evidence (exploratory)</td>
+<td>scale_ambiguous</td>
+</tr>
+<tr>
+<td>NH4:Succinate</td>
+<td>+0.320</td>
+<td>0.179, 0.460</td>
+<td>−0.028, 0.667</td>
+<td>0.0006 / 0.16 / 0.80</td>
+<td>0.094</td>
+<td>interaction evidence (exploratory)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>NH4:Methanol</td>
+<td>+0.268</td>
+<td>0.121, 0.416</td>
+<td>−0.002, 0.538</td>
+<td>0.008 / 0.11 / 0.67</td>
+<td>0.053</td>
+<td>interaction evidence (exploratory)</td>
+<td>scale_ambiguous</td>
+</tr>
+<tr>
+<td>NH4:Co</td>
+<td>−0.146</td>
+<td>−0.265, −0.027</td>
+<td>−0.303, 0.010</td>
+<td>0.19 / 0.14 / 0.80</td>
+<td>0.053</td>
+<td>suggestive</td>
+<td>scale_dependent, scale_ambiguous</td>
+</tr>
+<tr>
+<td>other 10 pairs</td>
+<td>−0.09 to +0.11</td>
+<td>all within −0.21, +0.27</td>
+<td></td>
+<td>≥ 0.90 (classical)</td>
+<td></td>
+<td>uncertain</td>
+<td>Succinate:Methanol also extrapolation_limited</td>
+</tr>
+</tbody>
+</table>
+<p>The HC2 wild-bootstrap 95% intervals exclude 0 for all four evidence pairs. They are listed in <code>coefficients_M3_plate.tsv</code>.</p>
+<p><strong>Reading the "uncertain" pairs.</strong> Their 95% t intervals together span −0.212 to +0.266 OD·h per SD × SD. The wider HC3 intervals span −0.30 to +0.39, and given the leverage they are the safer bounds:
+- effects outside a pair's interval are not supported by these data;
+- smaller effects in either direction, including zero, remain possible.</p>
+<p>For scale, the minimum detectable interaction at 80% power after Holm is 0.21–0.38 OD·h per SD × SD.</p>
+<p><strong>Main effects and curvature at the design centre:</strong>
+- <strong>Linear:</strong> Phosphate −0.59 (CI −0.70, −0.49); NH4 −0.32 (−0.46, −0.18); Co +0.14 (0.04, 0.23).
+- <strong>Curvature:</strong> suggestive only, for Succinate² (−0.15) and PQQ² (+0.20). Neither survives Holm adjustment over 6 terms.</p>
+<p><strong>Influential cells.</strong>
+- <strong>MPOB_009</strong> has a studentized residual of −7.05 and a Cook's D of 0.62, below the trigger of 1.
+  - It is the lowest-growth condition: 88.5 mM NH4 and 1.3 mM succinate.
+  - It carries 30% of the residual SS. All four of its wells failed the 590 nm curve-fit gate; that gate concerns the Gompertz fits, not the AUC, so the plan kept them.
+  - Leaving it out lowers NH4:Succinate from 0.32 to 0.17 (−47%) and NH4:Methanol from 0.27 to 0.16 (−40%), with their signs kept.
+  - Phosphate:NH4 (0.30–0.39 across all leave-one-out refits) and Phosphate:Succinate (0.23–0.30) are stable.
+- <strong>Other cells above the Cook's flag of 0.095:</strong>
+  - MPOB_049: 0.24, studentized residual −3.16;
+  - MPOB_004: 0.17;
+  - MPOB_007: 0.13, leverage 0.76 (also leverage-flagged);
+  - MPOB_041: 0.097.</p>
+<p><strong>Lack of fit.</strong> Against pure error, the lack-of-fit test gives F(42, 219) = 6.4, p = 1×10⁻²⁰. The between-condition scatter is larger than technical noise alone predicts. With technical replicates only, model misfit cannot be separated from condition-level preparation error, which is why the tests use between-condition error.</p>
+<p><strong>Position covariates</strong> (edge fraction, mean row and mean column) show no detectable association with the residual variation (p = 0.68, 0.85 and 0.74). Adding them shifts interaction estimates by at most 0.012, raises H_int p from 3×10⁻⁵ to 8×10⁻⁵, and raises H_curv p from 0.049 to 0.10.</p>
+<p><strong>Variance fractions.</strong> D = 52.5 (OD·h)², and the bootstrap bias of D itself is +3.9. Intervals use the leverage-adjusted wild bootstrap. The basic limits (2 × estimate − percentile limits) are a first-order bias correction, computed post hoc; they are not calibrated intervals.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Percentile 95%</th>
+<th>Bias</th>
+<th>Basic 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential, linear</td>
+<td>0.646</td>
+<td>0.522–0.730</td>
+<td>−0.026</td>
+<td>0.561–0.769</td>
+</tr>
+<tr>
+<td>Sequential, curvature (before interactions)</td>
+<td>0.073</td>
+<td>0.023–0.156</td>
+<td>+0.009</td>
+<td>−0.010–0.123</td>
+</tr>
+<tr>
+<td>Sequential, interactions (after curvature) = unique interactions</td>
+<td>0.178</td>
+<td>0.129–0.282</td>
+<td>+0.025</td>
+<td>0.074–0.227</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>0.103</td>
+<td>0.060–0.134</td>
+<td>−0.008</td>
+<td>0.072–0.147</td>
+</tr>
+<tr>
+<td>Interactions before curvature</td>
+<td>0.217</td>
+<td>0.146–0.337</td>
+<td>+0.023</td>
+<td>0.097–0.288</td>
+</tr>
+<tr>
+<td>Curvature after interactions = unique curvature</td>
+<td>0.034</td>
+<td>0.013–0.088</td>
+<td>+0.011</td>
+<td>−0.019–0.056</td>
+</tr>
+<tr>
+<td>Adjusted unique interactions (minus 15·MS_res)</td>
+<td>0.141</td>
+<td>0.090–0.254</td>
+<td>+0.028</td>
+<td>0.028–0.193</td>
+</tr>
+</tbody>
+</table>
+<p>How to read these intervals:
+- <strong>Bias.</strong> Percentile intervals of non-negative shares cannot reach 0, and they are biased upward for small shares. A simulation on this design run by the independent review found the following, though it is not among the committed outputs (#1221). The 95% percentile interval for the interaction share covered the truth 90% of the time at the observed strength, 37% at half of it, and never when the true share was zero.
+- <strong>Lower bounds.</strong> A lower bound above zero is therefore not evidence of a non-zero share. The curvature share is an example: its percentile interval is 0.023–0.156, but its basic limits include 0.</p>
+<p>Two further cautions:
+- <strong>Factor sets.</strong> The unique fractions of each factor's 7-df set are 0.53 for Phosphate, 0.27 for NH4, 0.15 for Succinate, 0.047 for Methanol, 0.039 for Co and 0.034 for PQQ. They do not depend on the coding origin. They overlap, and sum to 1.07.
+- <strong>Coding-dependent quantities, not interpreted</strong> (#1220). These drop linear terms while their squares and products stay. The plan's own rule excludes that for linear terms, and the values move with the arbitrary origin of the coding.
+  - The unique linear fraction is 0.434, ranging 0.23–0.51 across four origins.
+  - The single-linear-term fractions also move.
+  - The overlap is 0.25 of D, which is 0.28 of the 0.90 explained, ranging 0.17–0.46.
+  - Fallback trigger 3 reads the unique linear fraction, but it stays below 0.10 at every origin (largest 0.085; deviation P7).</p>
+<p><strong>Out of sample</strong> (out-of-fold Q², range over 50 repeats):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Q²</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>0.56</td>
+<td>0.52–0.60</td>
+</tr>
+<tr>
+<td>MQ</td>
+<td>0.56</td>
+<td>0.51–0.61</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>0.67</td>
+<td>0.62–0.73</td>
+</tr>
+<tr>
+<td>M3 with ridge-penalized interactions</td>
+<td>0.66</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Paired d (MQ − M3) is 0.096 (OD·h)², with a 95% interval of 0.004–0.206. All 50 repeats favour M3.</li>
+<li>The interval rests on a few conditions. MPOB_058 supplies 33% of the total gain, MPOB_008 30% and MPOB_041 15%. With any one of them left out, the lower bound falls to −0.013, −0.014 or −0.008.</li>
+<li>The condition bootstrap also treats conditions as independent although they share training sets, so the interval is likely too narrow (#1225).</li>
+<li>The out-of-fold RMSE of M3 is 0.53, against a technical-noise floor of 0.14.</li>
+</ul>
+<h3 id="e2-round-1-sparse-auc-above-the-17-h-read">E2: round 1, sparse AUC above the 17 h read</h3>
+<p>This endpoint is very imprecise:
+- <strong>Technical noise.</strong> Within-cell noise is 51% of the well-level variation, and the pooled within-cell SD is 2.87 OD·h against cell means of −2.2 to 13.5. Technical noise is still only about 39% of a cell mean's residual variance (REML between-cell variance 3.27, against 2.06 for the within-cell variance over 4).
+- <strong>Lack of fit.</strong> The rest is condition-level scatter that the surface does not capture: F(42, 216) = 2.59, p = 4×10⁻⁶.
+- <strong>Controls.</strong> The control cells differ by plate: 0.53, 2.62 and −2.23. That is consistent with the major deviation <code>dev:r1_cell_clumping</code>.</p>
+<p>The results:
+- <strong>Global tests.</strong> H_int F = 0.38, p = 0.98; H_curv p = 0.16. No H_tot test survives Holm.
+- <strong>Interactions.</strong> All 15 pairs are labelled uncertain. Their minimum detectable size is 1.4–2.1 OD·h per SD × SD.
+- <strong>Out of sample.</strong> M3 predicts worse than MQ (Q² −0.67 against 0.09; paired d −4.8, interval −7.2 to −2.7). The ridge chose the strongest penalty in 495 of 500 folds.
+- <strong>Fractions.</strong> D = 427 (OD·h)².</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Percentile 95%</th>
+<th>Basic limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential, linear</td>
+<td>0.23</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sequential, curvature</td>
+<td>0.17</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sequential, interactions</td>
+<td>0.07</td>
+<td>0.086–0.297 (lies wholly above the estimate; bias +0.11)</td>
+<td>−0.15–0.06</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>0.52</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Plate-adjusted R²</td>
+<td>0.48</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Adjusted unique interactions</td>
+<td>−0.12</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sensitivity responses.</strong> The unblanked <code>sparse_auc_observed_17_46</code> and the 46 h OD give the same picture (H_int p = 0.90 for each).</li>
+</ul>
+<p>So the round-1 intervals are finite but wide: from −1.06 to +1.41 OD·h per SD × SD (−1.31 to +1.86 with HC3 errors). They allow sizeable interactions of either sign as well as none. The "No Interaction Analysis" limitation recorded for round 1 is in the archival original report, <code>data/provenance/historical_recovery/r1_interpretation_20260213/original_report.md</code> (gitignored, line 401). This attempt does not resolve it.</p>
+<h3 id="e4-round-2-arsenazo-culture-6-h-od600-net-of-the-matched-abiotic-well">E4: round 2 arsenazo culture, 6 h OD600 net of the matched abiotic well</h3>
+<ul>
+<li><strong>Range and noise.</strong> The cell means span 0.054–0.119 OD, and technical noise is 22% of the variation.</li>
+<li><strong>Lack of fit.</strong> The lack-of-fit test is not significant (F = 1.06, p = 0.39).</li>
+<li><strong>REML.</strong> The between-cell variance is at its boundary (≈ 0). So the cell-mean tests are exact but use 42 df rather than about 260; they are less powerful, not invalid.</li>
+<li><strong>Factor tests.</strong> Strong for NH4 (F = 31.2), succinate (34.4), phosphate (8.6) and methanol (7.7); Co and PQQ do not survive Holm.</li>
+<li><strong>Linear effects at 6 h.</strong> Phosphate, NH4, succinate, methanol and PQQ are negative with intervals excluding 0. Co's interval spans 0.</li>
+<li><strong>Interactions in sample.</strong></li>
+<li>H_int F = 2.05, p = 0.035, with bootstrap p 0.026.</li>
+<li>It is not stable across the sensitivity fits: p exceeds 0.05 in 3 of 8 (controls excluded 0.058, position covariates 0.075, log response 0.078), and is 0.0500 without the plate term.</li>
+<li><strong>Out of sample.</strong> There is no detectable gain from M3: Q² 0.78 against 0.83 for MQ. The paired d is −8×10⁻⁶, with an interval of −1.6×10⁻⁵ to +1.7×10⁻⁶ that still includes a small gain. So non-additivity is "in-sample only".</li>
+<li><strong>Pairs.</strong> Four are suggestive, none at the evidence level (Holm p 0.13–0.30).</li>
+<li><strong>Fractions.</strong> D = 0.0112 OD².</li>
+<li>Sequential: linear 0.875 (percentile 0.806–0.890), curvature 0.018, interactions 0.045, residual 0.062.</li>
+<li>Interactions: percentile 0.030–0.107, bias +0.021, basic −0.016 to 0.060.</li>
+<li>Adjusted unique interactions 0.023. The overlap is coding-dependent (0.54–0.71 across origins).</li>
+</ul>
+<h3 id="comparing-e1-and-e4">Comparing E1 and E4</h3>
+<p>The two culture sets are siblings that share a preculture (<code>provenance/instruments/arsenazo_plate_reader.yaml</code>, <code>provenance/plans/round2.yaml</code>). They differ in three ways:
+- the Odin plates were static and the arsenazo plates shaken;
+- E1 integrates 48 h, while E4 is a single 6 h read;
+- E1 is read at 590 nm and E4 at 600 nm, net of the matched abiotic well.</p>
+<table>
+<thead>
+<tr>
+<th>E1 pair (label)</th>
+<th>E4 estimate (p)</th>
+<th>E4 label and qualifiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phosphate:NH4 (evidence)</td>
+<td>+0.0004 (0.56)</td>
+<td>uncertain; scale_dependent, scale_ambiguous; sign not stable under leave-one-out</td>
+</tr>
+<tr>
+<td>Phosphate:Succinate (evidence)</td>
+<td>−0.0018 (0.008)</td>
+<td>suggestive, <strong>opposite sign</strong></td>
+</tr>
+<tr>
+<td>NH4:Succinate (evidence)</td>
+<td>+0.0020 (0.013)</td>
+<td>suggestive; scale_dependent, scale_ambiguous</td>
+</tr>
+<tr>
+<td>NH4:Methanol (evidence)</td>
+<td>+0.0020 (0.022)</td>
+<td>suggestive; scale_ambiguous; fails the half-size sensitivity check</td>
+</tr>
+</tbody>
+</table>
+<p>Three of the four signs agree, but only NH4:Succinate and NH4:Methanol reach even the suggestive level in E4, and they are the two E1 pairs that depend on MPOB_009. E1's most stable pair, Phosphate:NH4, is positive but near zero at 6 h (p = 0.56). Phosphate:Succinate reverses.</p>
+<h3 id="supplementary-bh-across-endpoints">Supplementary: BH across endpoints</h3>
+<p>Across all 81 term-level tests (H_ab, H_aa and H_tot for E1, E2 and E4), E1's four evidence pairs keep q &lt; 0.01. Three other interactions have q &lt; 0.10:
+- E4 Phosphate:Succinate (0.057);
+- E4 NH4:Succinate (0.081);
+- E1 NH4:Co (0.095).</p>
+<h2 id="post-hoc-review-supplements">Post hoc review supplements</h2>
+<p>The <code>review</code> stage (code <code>2af52b0</code>) writes <code>review/post_hoc_supplements/</code>. It was computed after unblinding and never feeds a label, rule or trigger. It holds:</p>
+<table>
+<thead>
+<tr>
+<th>Contents</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holm over interactions and curvature with classical, HC2 and HC3 errors</td>
+<td><code>E*_interactions_holm_by_se.tsv</code>, <code>E*_curvature_holm_by_se.tsv</code></td>
+</tr>
+<tr>
+<td>The standard-error trigger as frozen and as amended, on the real estimates</td>
+<td><code>summary.json</code></td>
+</tr>
+<tr>
+<td>Percentile and basic limits, bias, and whether an interval excludes its estimate</td>
+<td><code>E*_fraction_intervals.tsv</code></td>
+</tr>
+<tr>
+<td>Every fraction under four coding origins (design mean, median, range midpoint, control)</td>
+<td><code>E*_fractions_by_origin.tsv</code></td>
+</tr>
+<tr>
+<td>The E1 fit-gate-excluded tests</td>
+<td><code>E1_fit_gate_excluded_tests.tsv</code></td>
+</tr>
+<tr>
+<td>The per-condition paired differences, and the interval without each of the three largest contributors</td>
+<td><code>E1_cv_paired_*</code></td>
+</tr>
+</tbody>
+</table>
+<p>The cross-validation is recomputed with the same seeds and reproduces the stage-B interval exactly.</p>
+<h2 id="interpretation-limits">Interpretation limits</h2>
+<ul>
+<li><strong>The fractions are conditional.</strong> They depend on this design's distribution of points, on the coding (linear mM), on the response scale and on the model. An "interaction fraction" is the variation explained by product terms beyond the additive-plus-quadratic model under this coding. It is not mechanistic synergy.</li>
+<li><strong>Scale matters.</strong> Under log10 factor coding, both global tests strengthen (H_int F = 9.6, H_curv F = 13.7), but two of the four E1 pairs lose significance. Which product terms carry the non-additivity depends on the factor scale.</li>
+<li><strong>The osmolarity pattern fits in sign only.</strong></li>
+<li><strong>What matches.</strong> In E1, all six cross-terms among phosphate, ammonium sulfate, succinate and methanol are positive. These are the four factors bound by the design constraint 3·P + 3·NH4 + 3·Succ + MeOH ≤ 800. The signs alone are compatible with a response to a shared composite such as total osmolarity.</li>
+<li><strong>What does not.</strong> A single composite implies two things. First, linear terms of one sign, in proportion to each factor's per-SD weight (about 45, 88, 138 and 137 mM). Second, cross-terms in proportion to the products of those weights. Neither holds:<ul>
+<li>the linear terms differ in sign: phosphate −0.59, NH4 −0.32, succinate +0.06, methanol +0.10;</li>
+<li>the largest cross-term is Phosphate:NH4 (0.37), not Succinate:Methanol (0.07). The composite predicts their ratio at about 0.2, against 5.2 observed.</li>
+</ul>
+</li>
+<li><strong>Alternatives, untested:</strong><ul>
+<li>factor-specific interactions;</li>
+<li>non-additivity created by the response scale among the factors with the largest effects;</li>
+<li>curvature and interaction trading off where the constraint shapes the design;</li>
+<li>the influence of MPOB_009.</li>
+</ul>
+</li>
+<li><strong>Corners.</strong> Only the Succinate:Methanol high/high corner is empty. Each of the four evidence pairs holds at least 3 points in every outer-quartile corner.</li>
+<li><strong>One preculture and one run.</strong> The four wells per condition are technical replicates from one preculture, plate and run. Inference is limited to this run and preculture. Plate effects are estimable mainly through the one control cell per plate.</li>
+<li><strong>Round-2 well positions are descriptive only.</strong> Their randomization is not recorded.</li>
+<li><strong>Blinding record gaps.</strong> The plan's blinding record omits two exposures that the discovery notes disclose. The pinned plan cannot change, so the disclosure is in the deviation log (entry P2, #1224):</li>
+<li>the drop-factor shares in <code>provenance/prereg/response_surface_reference_v1.json</code>;</li>
+<li>the OD600_net ranges at 3, 6 and 9 h printed by a discovery script.</li>
+</ul>
+<h2 id="relation-to-earlier-results-and-decisions-for-the-authors">Relation to earlier results and decisions for the authors</h2>
+<p><strong>No frozen result decomposes growth by ingredient.</strong> The closest earlier results are the round-2 named-response Sobol indices: <code>outputs/sobol_named_response/</code>, documented in <a href="../../SOBOL_NAMED_RESPONSE/"><code>SOBOL_NAMED_RESPONSE.md</code></a>.
+- <strong>Not frozen.</strong> These tables are not pinned in <code>frozen_baseline.json</code>, which pins only the round-1 Sobol entities.
+- <strong>Different method and readout.</strong> They are Gaussian-process surrogate indices at 740 nm and 600 nm, not 590 nm, and they use a different method. So the comparison below is loose.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Total-order indices (ST)</th>
+<th>First-order indices (S1)</th>
+<th>Relation to this analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw 740 nm AUC</td>
+<td>phosphate 0.65, NH4 0.36, succinate 0.22, methanol 0.16, Co 0.10, PQQ 0.06</td>
+<td>phosphate 0.40; every other factor about 0.05 or less</td>
+<td>Phosphate leads, as in E1's factor sets</td>
+</tr>
+<tr>
+<td>Baseline-subtracted 740 nm AUC (the closer analogue of E1's response)</td>
+<td>0.22–0.46 for every factor</td>
+<td>near 0</td>
+<td>The surrogate attributes most variance to non-additive structure. That agrees in direction with E1, but it is not an independent test, because the Gaussian process interpolates its own training data. Its ranking, with NH4, succinate and phosphate nearly tied, differs from E1's phosphate-first ranking.</td>
+</tr>
+<tr>
+<td>6 h OD600 (absolute, not net)</td>
+<td>NH4 0.49 and succinate 0.42 lead</td>
+<td>mostly first order</td>
+<td>Consistent with E4's succinate and NH4 lead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisions</strong> (repository owner, 2026-10-07; items 3 and 5, first made as analyst recommendations, were accepted the same day):</p>
+<ol>
+<li><strong>Use only the defensible findings.</strong></li>
+<li><strong>The findings:</strong> E1's in-sample non-additivity, Phosphate:NH4, and Phosphate:Succinate with its scale qualifier.</li>
+<li><strong>Not used as findings:</strong> the two NH4 pairs, which depend on MPOB_009, and the predictive gain, which is fragile.</li>
+<li><strong>Routing:</strong> this decision goes to the manuscript task register. No manuscript claim changes here.</li>
+<li><strong>Amendments A1–A3:</strong> accepted.</li>
+<li>A1 and A3 change no label.</li>
+<li>A2 decides whether E1 and E4 report pair-level results at all. Under the frozen HC3 trigger, 6 of 15 terms (E1) and 5 of 15 (E4) exceed the limit, so both would have moved to fallback F1. It would have been F1, not F2, because no cell of the additive-plus-quadratic fit has Cook's D above 1 (maxima 0.34 and 0.25; deviation P5).</li>
+<li><strong>MPOB_009 and the 590 nm fit gate.</strong> <em>Accepted 2026-10-07:</em> keep fit-failed wells in AUC-based analyses and exclude them only from fitted-parameter analyses (μmax, lag, A). That is how <code>scripts/fit_kinetic_curves.py</code> already separates <code>fit_ok</code> from <code>fit_quality_ok</code>. The reasons:</li>
+<li>The AUC integrates the measured curve and does not depend on the Gompertz fit.</li>
+<li>MPOB_009's four wells agree (AUC above baseline 1.12–1.78, fit RMSE at most 0.005). Their R² is low because there is little growth to fit, not because the measurement is poor.</li>
+<li>Excluding such wells would bias every AUC analysis against low-growth conditions.</li>
+<li>Within-cell outliers should instead go to trace inspection. MPOB_001's two fit-failed wells, for example, have half the AUC of its other two.</li>
+<li>Results that hinge on one such condition should be reported with the fit-gate-excluded sensitivity, as done here.</li>
+<li>This choice changes no frozen result.</li>
+<li>One consumer does not follow it yet: Figure 6's builder (<code>scripts/figures/build_figure6.py</code>) also gates its AUC column. On the pinned 590 nm per-well table that changes no number, because no top-5 or <code>ctrl_media</code> well fails the gate. Aligning it waits for the post-freeze release (#1267).</li>
+<li><strong>Composite-variable follow-up:</strong> approved and run as a separate, pre-specified analysis (#1227, merged in #1239). Its pre-specified rule, that the composites "account for the non-additivity", was met in E1 only. Post hoc checks show the rule is not specific on this design at the noise levels and effect sizes simulated, so the follow-up adds a description, not a finding. See <a href="../ANOVA_COMPOSITE_FOLLOWUP_20261007/">the follow-up report</a>.</li>
+<li><strong>Round-1 interactions in the gap register.</strong> <em>Accepted 2026-10-07, tracked in #1256:</em> record the limitation as a gap ("round-1 factor interactions are estimable but too imprecise to characterize with the existing data") once the manuscript freeze ends.</li>
+<li><strong>Where it lives now:</strong> in the gitignored archival report, in this report and in #1256.</li>
+<li><strong>What a gap record adds:</strong> it would make the limitation discoverable and stop a repeat attempt.</li>
+<li><strong>Why not now:</strong> adding a gap changes the generated gap counts, which manuscript text may cite.</li>
+<li><strong>Design lineage (#1216):</strong> #1240 corrected the tracked text that the freeze allowed it to change. The records it left in place, including builder text pinned by <code>SEMANTIC_GOLDEN</code>, are listed in <a href="../../DESIGN_LINEAGE_ERRATA/">the design-lineage errata</a>, whose entry numbers are unrelated to this report's endpoint labels. The remaining work is tracked in #1238.</li>
+</ol>
+<h2 id="reproduce">Reproduce</h2>
+<p>Run from a clean checkout of the analysis branch. <code>--data-root</code> is a checkout holding the plan's inputs; each stage refuses to run on any hash mismatch. Re-running into an existing output directory needs a fresh <code>--out</code>.</p>
+<pre><code class="language-bash">uv run python scripts/run_exploratory_anova.py stage-a    --data-root &lt;checkout&gt;
+uv run python scripts/run_exploratory_anova.py canary     --data-root &lt;checkout&gt;
+uv run python scripts/run_exploratory_anova.py stage-b    --data-root &lt;checkout&gt; --endpoint E1
+uv run python scripts/run_exploratory_anova.py stage-b    --data-root &lt;checkout&gt; --endpoint E2
+uv run python scripts/run_exploratory_anova.py stage-b    --data-root &lt;checkout&gt; --endpoint E4
+uv run python scripts/run_exploratory_anova.py summarize  --data-root &lt;checkout&gt;
+uv run python scripts/run_exploratory_anova.py review     --data-root &lt;checkout&gt;
+uv run pytest tests/test_exploratory_anova.py tests/scripts/test_run_exploratory_anova.py
+</code></pre>
+<p><strong>Outputs</strong> are in <code>outputs/exploratory/anova_factor_decomposition_20261007/</code> of the maintainer checkout. That location is gitignored. The files were copied from the analysis worktree, and the copy was verified file by file against the committed sha256 manifest, <code>provenance/exploratory/anova_factor_decomposition_20261007_outputs.sha256</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan/</code></td>
+<td>the plan copy</td>
+</tr>
+<tr>
+<td><code>inputs_manifest.json</code></td>
+<td>the input manifest</td>
+</tr>
+<tr>
+<td><code>deviations.jsonl</code></td>
+<td>the deviation log</td>
+</tr>
+<tr>
+<td><code>design_only/</code></td>
+<td>stage A</td>
+</tr>
+<tr>
+<td><code>canary/</code></td>
+<td>the canary, which recovered every planted term within 3 SE and labelled the planted pair "evidence"</td>
+</tr>
+<tr>
+<td><code>results/E1</code>, <code>results/E2</code>, <code>results/E4</code></td>
+<td>per endpoint: coefficients, tests, fractions, CV, sensitivity fits, leave-one-out refits, influence, classifications, <code>decision.json</code>, <code>run_metadata.json</code> and <code>plots/</code></td>
+</tr>
+<tr>
+<td><code>summary/</code></td>
+<td>the cross-endpoint BH table</td>
+</tr>
+<tr>
+<td><code>review/post_hoc_supplements/</code></td>
+<td>the post hoc checks</td>
+</tr>
+</tbody>
+</table>
+<p>The deviation log holds the amendments, the clarification and the run incidents:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1–A3</td>
+<td>amendments</td>
+</tr>
+<tr>
+<td>R0</td>
+<td>a first stage-A attempt stopped on the factor cross-check</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>the first E2 attempt stopped in plotting</td>
+</tr>
+<tr>
+<td>R1-time</td>
+<td>when R1 ran versus when it was logged</td>
+</tr>
+<tr>
+<td>P1–P3</td>
+<td>post hoc reporting and disclosure entries</td>
+</tr>
+<tr>
+<td>P4–P7</td>
+<td>the post-run code changes and their re-run check; the A2 counterfactual's outcome; the pre-existing amendment machinery; the trigger-3 check across coding origins</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timeline (UTC, 2026-10-07):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:57:00</td>
+<td>plan committed, then pushed</td>
+</tr>
+<tr>
+<td>22:18:53</td>
+<td>first stage-A attempt stopped, design-only (R0)</td>
+</tr>
+<tr>
+<td>22:20:06</td>
+<td>stage A</td>
+</tr>
+<tr>
+<td>22:24:05</td>
+<td>amendments committed</td>
+</tr>
+<tr>
+<td>22:24:15</td>
+<td>canary</td>
+</tr>
+<tr>
+<td>22:24:49</td>
+<td>E1</td>
+</tr>
+<tr>
+<td>22:26:30</td>
+<td>first E2 attempt stopped in plotting (R1)</td>
+</tr>
+<tr>
+<td>22:28:52</td>
+<td>E2</td>
+</tr>
+<tr>
+<td>22:29:21</td>
+<td>E4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Code revisions and checks.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Code revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage A</td>
+<td><code>2f37de7</code> (first attempt at <code>6f8e4f2</code>)</td>
+</tr>
+<tr>
+<td>canary and E1</td>
+<td><code>9a4e71e</code></td>
+</tr>
+<tr>
+<td>E2, E4 and the summary</td>
+<td><code>aac3da1</code></td>
+</tr>
+<tr>
+<td>review</td>
+<td><code>2af52b0</code></td>
+</tr>
+<tr>
+<td>after all runs (no stage re-run)</td>
+<td><code>2996a8d</code> and <code>47c3c84</code> (REML check), <code>47c3c84</code> (review-stage provenance)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Between <code>9a4e71e</code> and <code>aac3da1</code> only plotting code changed. The first E2 attempt's 27 tables and JSON files are byte-identical to the completed run's; they are kept under <code>results/_incomplete/</code>.</li>
+<li>The canary exercised only E1's code path. E2's own path later stopped in plotting (R1).</li>
+<li>The REML check changed after every stage had run. An in-memory re-run of stage B at <code>47c3c84</code> reproduces every compared table within 5×10⁻¹⁰ relative (the output precision), with identical labels (deviation P4).</li>
+<li>The machinery behind amendments A1 and A2 was already in the code at <code>6f8e4f2</code>, before stage A ran: the bootstrap-scheme and trigger settings, and the stage-A trigger simulation. The amendments were anticipated as options and decided only from stage-A output, before any response was fitted (deviation P6).</li>
+</ul>
+<p><strong>Seeds and environment.</strong>
+- Seeds: 20261007 for every bootstrap, and 20261007 + r for CV repeat r.
+- Each stage's <code>run_metadata.json</code> records the environment and the <code>uv.lock</code> sha256.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

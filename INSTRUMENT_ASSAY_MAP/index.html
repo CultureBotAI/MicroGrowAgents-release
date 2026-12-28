@@ -1,0 +1,1836 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/INSTRUMENT_ASSAY_MAP/">
+      
+      
+        <link rel="prev" href="../DESIGN_LINEAGE_ERRATA/">
+      
+      
+        <link rel="next" href="../TECHNICAL_GAPS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Measurement and assay map - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instrument-assay-map-authoritative" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Measurement and assay map
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#biomass-growth-readout-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biomass (growth) readout, per round
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nd-arsenazo-iii-readout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nd (arsenazo III) readout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-quantities-named-mu_max-691" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two quantities named mu_max (#691)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-joint-growth-nd-axis-241-resolved-gap-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The joint growth-×-Nd axis (#241) — RESOLVED (gap closed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-reconciliation-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ OPEN / reconciliation needed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#biomass-growth-readout-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biomass (growth) readout, per round
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nd-arsenazo-iii-readout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nd (arsenazo III) readout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-quantities-named-mu_max-691" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two quantities named mu_max (#691)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-joint-growth-nd-axis-241-resolved-gap-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The joint growth-×-Nd axis (#241) — RESOLVED (gap closed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-reconciliation-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ OPEN / reconciliation needed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="instrument-assay-map-authoritative">Instrument &amp; assay map (authoritative)</h1>
+<p>Single source of truth for <strong>which instrument and which wavelength produced each
+biomass and each Nd number, per round.</strong> It exists because instrument/assay/wavelength
+facts were scattered across email, gdoc comments, an evidence dossier, prose inside
+<code>scripts/build_provenance_manifest.py</code>, and STATUS.md caveats — and were repeatedly
+re-derived, re-asked, and occasionally contradicted (the #241 / #249 / #250 thread).</p>
+<p>The structured records this file was the precursor to now exist (<strong>#254</strong>):
+<code>provenance/instruments/</code>, <code>provenance/assay_types/</code>, <code>provenance/plans/</code> (schema:
+<code>src/microgrowagents/schema/instrument_assay.yaml</code>), coherence-checked by
+<code>just check-instrument-assay</code> — referential integrity, wavelength-vs-channel,
+enum values, the <code>measurement_modalities.yaml</code> cross-check, and refusal of
+cross-instrument joint pairings. (Full LinkML schema validation is not yet wired;
+the schema documents the shape, the checker enforces the semantics.) This file
+remains the narrative source the records cite; for machine-readable facts, read
+the records.</p>
+<blockquote>
+<p><strong>Provenance of the facts below:</strong> answered directly by the project owner on
+<strong>2026-08-05</strong> (verbatim in <code>outputs/codex_reviews/EVIDENCE_241_axis_decision.md</code>
+§8). Anything not stated by the owner is marked ❓ OPEN and must not be treated as
+settled.</p>
+</blockquote>
+<h2 id="biomass-growth-readout-per-round">Biomass (growth) readout, per round</h2>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Instrument</th>
+<th>Plate format</th>
+<th>Biomass wavelength(s)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>round 1</strong></td>
+<td><strong>Hamilton</strong> system; reader a <strong>BioTek Synergy H4</strong> (operator, 2026-12-11; <a href="../EXPERIMENTALIST_QS_RESOLVED/#the-reply-of-2026-12-11">§0h</a>, answer 3)</td>
+<td>—</td>
+<td><strong>600 nm</strong></td>
+<td>No export header: the reader's serial, firmware and settings are not recorded (<code>gap:missing_instrument_detail</code>).</td>
+</tr>
+<tr>
+<td><strong>round 2a</strong></td>
+<td><strong>Biolog "Odin", used as a plate reader only</strong></td>
+<td>96-well <strong>standard</strong> plates</td>
+<td><strong>590 nm and 740 nm</strong></td>
+<td><strong>Report 590 nm as standalone growth axis (#258).</strong> ART's numbers are reported on their own AUC_740 basis with disclosure; no 590 nm ART refit; ART 740 nm metrics are never ranked against 590 nm metrics in either direction (owner-delegated decision 2026-10-11, #1315). <strong>Reversed in part (owner; confirmed 2026-11-24, #1785):</strong> the "no 590 nm ART refit" part no longer holds. Current state: open item 1 below.</td>
+</tr>
+<tr>
+<td><strong>round 2b</strong></td>
+<td><strong>BioTek microplate reader</strong></td>
+<td>48-well</td>
+<td><strong>600 nm</strong></td>
+<td>Orthogonal growth validation. <strong>Not the Odin.</strong> Carries OD600 only — no arsenazo / Nd column in any file (verified 2026-08-05).</td>
+</tr>
+<tr>
+<td><strong>round 3</strong></td>
+<td><strong>Biolog "Odin"</strong> (kinetics); <strong>plate reader</strong> (deep-well)</td>
+<td>96-well standard plates; 96 deep-well plates</td>
+<td><strong>590 nm and 740 nm</strong> (Odin); <strong>600 nm</strong> (deep-well)</td>
+<td>Primary growth readout is <strong>Odin 590 nm AUC</strong> against own-plate ctrl_media (#1314). ART predicted-vs-observed compared on ART's own <strong>AUC_740</strong> basis at condition level (#1314, #1315). Deep-well OD600 sampled at ~3, 7, 22 h (supplement).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>The Odin runs STANDARD plates here, not Biolog phenotype-microarray plates</strong> (owner,
+2026-08-05). There is <strong>no tetrazolium dye</strong>, so 590 nm and 740 nm are <strong>both plain
+OD/absorbance (turbidity) readouts of cell density</strong> — neither is the Biolog redox
+phenotype. This removes the earlier "590 = metabolic activity, not biomass" worry:
+reporting 590 nm as biomass is a straightforward OD measurement. The 590-vs-740 choice
+is only which OD wavelength to report, both measuring the same thing.</p>
+</blockquote>
+<p><strong>Settles "is round2b (48-well) also the Odin?" → No.</strong> round2b is a BioTek reader at
+600 nm. round2a is the Odin at 590/740 nm.</p>
+<h2 id="nd-arsenazo-iii-readout">Nd (arsenazo III) readout</h2>
+<p>The arsenazo assays are a <strong>separate set of plates</strong> from the biomass plates above.</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Nd data?</th>
+<th>Sampling</th>
+<th>Nd wavelength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>round 1</strong></td>
+<td>✅ yes</td>
+<td>—</td>
+<td>660 nm (arsenazo III)</td>
+</tr>
+<tr>
+<td><strong>round 2a</strong></td>
+<td>✅ yes</td>
+<td><strong>sampled from the 96 deep-well plate</strong></td>
+<td>660 nm (arsenazo III)</td>
+</tr>
+<tr>
+<td><strong>round 2b</strong></td>
+<td>❌ none</td>
+<td>—</td>
+<td>— (growth-only)</td>
+</tr>
+<tr>
+<td><strong>round 3</strong></td>
+<td>✅ yes</td>
+<td><strong>sampled from the 96 deep-well plate</strong> at ~3, 7, 22 h</td>
+<td>650 nm (arsenazo III; 15 µM starting Nd spike)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ <strong>SETTLED 2026-12-11 — 660 nm for rounds 1 and 2.</strong> On
+2026-12-10 the operator named a Synergy H4 at 650 nm without saying which round or assay
+that covered. Asked again, the operator answered "yes same wavelength for both rounds. the
+data files value are correct". The "yes" is read as answering whether the Synergy H4 read
+both rounds; the files name the reads <code>Abs660</code> and <code>abs660</code>. So the 660 nm in the rows
+above rests on the operator's July 2026
+answer ("abs660nm for arsenazo") and on this pointer to the column names; no instrument
+header records it. Round 3's 650 nm is not affected. See §0h of
+<a href="../EXPERIMENTALIST_QS_RESOLVED/">the resolved bench questions</a>, answer 2.</p>
+<p>The structured records give the same status (#2075): the instrument records
+<code>provenance/instruments/arsenazo_plate_reader.yaml</code> and <code>provenance/instruments/plate_reader_r1.yaml</code>
+name the Synergy H4 for rounds 1 and 2, and the round-1 Nd modality in
+<code>src/microgrowagents/schema/measurement_modalities.yaml</code> records its 660 nm as attested by
+the operator. Round 1's 600 nm growth wavelength is attested there as well, since the
+operator's reply of 2026-12-14 (#2234): asked what wavelength round 1's growth was read at
+on the H4, the operator answered 600 nm on the Synergy H4. The answer of 2026-12-11 had
+named the reader, not the wavelength, and the owner's 600 nm of 2026-08-05 (the table
+above) is in that record's basis but is not recorded as first-hand, so the class stayed
+inferred until the operator answered (#2112). The same reply puts round 2's undyed OD600
+biomass read on the same Synergy H4 as the arsenazo read. Round 3's deep-well and 650 nm reads have their own reader record,
+<code>provenance/instruments/arsenazo_plate_reader_r3.yaml</code>, which no answer covers (#2095).</p>
+</blockquote>
+<p><strong>round 2a Nd was sampled from the 96 deep-well plate.</strong> ⚠️ This is <em>not</em> the same as "the
+Odin read the same culture the Nd came from." The harvested C4b answer is explicit that the
+two round-2 sets were <strong>sibling cultures, separately incubated in different machines</strong> (the
+Biolog set in the Odin, the other in an incubator — static vs shaken), sharing only a
+preculture. "Sampled from the 96 deep-well plate" narrows the provenance but does not
+establish a same-well pairing between the <strong>Odin</strong> growth and the arsenazo Nd. This is why
+the joint analysis was moved off that cross-instrument pairing entirely: it uses the
+<strong>arsenazo plate's own 600 nm OD600</strong>, which IS same-well with the Nd (#241 fully resolved,
+gap closed; the last residual B6 — mislabeled-740 cross-plate Pareto artifacts — was fixed by
+relabeling the biomass column Abs740, #306).</p>
+<h2 id="terminology">Terminology</h2>
+<p><strong>Scope: this defines "Nd uptake" ONLY for ARSENAZO-DERIVED readouts</strong> — the round-2 arsenazo
+Nd columns, the round-1 Abs660 proxy (<code>100·Abs660 − 8.57</code>, one fixed line whose calibration
+status is unverified, as the closed <code>gap:od600_is_a_placeholder_name</code> records; #1533), and
+labels built from them (docs, plot labels, the "top-Nd-uptake cluster" name, session logs).
+It does <strong>not</strong> cover genuine transport/mechanism uses of "uptake" elsewhere (e.g. transporter
+annotations in <code>scripts/build_am1_curated_v1.py</code>), which mean biological transport in the
+literature sense.</p>
+<p>For those arsenazo-derived labels, <strong>"Nd uptake" / "REE uptake" is shorthand for soluble-Nd
+DEPLETION</strong> — Nd that disappeared from the soluble phase — and is <strong>not</strong> confirmed biological
+uptake. Two cautions, because a blanket "just say depletion" is itself insufficient
+(<code>docs/TECHNICAL_GAPS.md</code> says so):</p>
+<p><strong>(1) Depletion has more than one route.</strong> Arsenazo reports <strong>soluble Nd remaining</strong>; Nd can
+leave the soluble phase by at least three:
+- <strong>biological</strong> — cellular uptake AND cell-surface association/biosorption (the pellet-associated
+  fraction is not necessarily intracellular);
+- <strong>precipitation/complexation</strong> — e.g. the <strong>PQQ-Nd</strong> confound (Lumpe 2020): it lowers soluble
+  Nd, so <strong>any soluble-only assay (arsenazo AND LanM alike) reads it as "uptake"</strong> even when no
+  cell took up anything (#281);
+- <strong>vessel/plate adsorption</strong> — Nd binding to the plate walls, abiotic and cell-free.</p>
+<p>The abiotic terms are large, not negligible: see the ~90% abiotic contribution in
+<code>gap:r2_abiotic_controls_precipitate</code>.</p>
+<p><strong>(2) Not every "uptake" number is even the same quantity.</strong> Depending on the artifact the
+value may be <em>soluble Nd remaining</em>, <em>apparent depletion from the nominal dose</em>, or a
+<em>biotic-minus-abiotic contrast</em> (which reflects relative solubilisation/retention, not raw
+depletion). Read each in the context of the file that produced it.</p>
+<p><strong>What would actually attribute the loss:</strong> a paired, <strong>fractionated</strong> mass balance — input,
+supernatant, washed cell pellet, and recovered vessel/precipitate — by ICP-MS, planned on the
+round-3 anchor wells (#275). Pellet Nd from that is "cell-associated" (surface + intracellular)
+unless intracellular localisation is independently established. Until it runs, read an
+arsenazo-derived "uptake" number as <strong>soluble-Nd depletion of unresolved biological vs abiotic
+origin</strong>. This section is the single definition; the arsenazo-derived uses across the repo are
+not individually reworded (#292) — they resolve here.</p>
+<h2 id="two-quantities-named-mu_max-691">Two quantities named <code>mu_max</code> (#691)</h2>
+<p>Both of these appear in committed tables, joined on <code>Condition_ID</code>, and neither column
+name says which is which. They are <strong>not the same measurement</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Method</th>
+<th>Produced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mu_max</code> (per-well fits)</td>
+<td>maximum absolute slope of the fitted curve — this is <strong>not a growth rate</strong></td>
+<td><strong>OD/h</strong></td>
+<td>3-parameter Zwietering-parameterised logistic or Gompertz fit</td>
+<td><code>scripts/fit_kinetic_curves.py</code></td>
+</tr>
+<tr>
+<td><code>mu_max_*_mean_per_h</code></td>
+<td>specific growth rate</td>
+<td><strong>1/h</strong></td>
+<td>sliding 4-h log-linear regression on ln(Δabs) after Savitzky–Golay smoothing</td>
+<td>delivered; <code>data/experimental/round2_validation/48well/README.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>A slope divided by the biomass at which it was measured is not the slope, so the two sit
+<strong>~30–40× apart</strong> for the same wells and neither converts to the other without that
+biomass.</p>
+<p><strong>What this already cost.</strong> "The top-five µ_max winners span PQQ …" resolves to
+0.118–4.972 µM (<strong>42×</strong>, conditions 041/058/008/020/063) on the collaborator's column and
+0.118–4.167 µM (<strong>35×</strong>, conditions 041/024/058/009/008) on this repository's. Two
+published numbers, both correct, different top-five sets, neither naming its estimator
+(<code>docs/PQQ_STORY.md</code> §4.1).</p>
+<p><strong>Rules.</strong></p>
+<ul>
+<li><strong>Never difference them.</strong> OD/h minus 1/h has no unit. <code>delta_mu_max</code> in the comparison
+  table is retained only because saved outputs reference it; the ratio beside it is the
+  number that characterises the separation.</li>
+<li>A <strong>correlation</strong> between them across conditions measures agreement in <em>ordering</em>, not
+  in value.</li>
+<li>This repository's value is also emitted as <strong><code>max_slope_od_per_h</code></strong>, a correctly-named
+  duplicate; select on that name in new code. <code>mu_max</code> stays because saved outputs
+  reference it — the same treatment <code>AUC_above_baseline</code> and <code>inverse_max_slope_h_per_OD</code>
+  already get.</li>
+<li>Prose is gated separately: calling the Zwietering <code>mu_max</code> a growth rate is a retired
+  phrasing (#683/#684). Artifacts are guarded by
+  <code>microgrowagents.analysis.mu_max_estimators.assert_single_estimator</code>, which refuses a
+  frame carrying both.</li>
+</ul>
+<h2 id="the-joint-growth-nd-axis-241-resolved-gap-closed">The joint growth-×-Nd axis (#241) — RESOLVED (gap closed)</h2>
+<blockquote>
+<p>✅ <strong>RESOLVED 2026-08-06 (#241, gap:r2_joint_axis_unconfirmed CLOSED).</strong> Three things settled
+it: (1) the cross-cluster double-winner analysis uses the <strong>arsenazo plate's own 600 nm OD600
+same-well</strong> read — <code>join_round2_double_winners.py</code> was rewritten to cluster observed wells and
+join per well (strict: MPOB_020, MPOB_063; majority: MPOB_008, MPOB_058, MPOB_068); (2) the
+standalone growth-axis reporting is <strong>Odin 590 nm</strong> (#258); (3) the last residual — B6, the
+cross-plate Pareto artifacts carrying 740 nm values under <code>OD600</code> names — is <strong>fixed (#306)</strong>:
+<code>three_way_pareto_round2.py</code> and <code>mc_pareto_round2.py</code> now name the biomass column by its
+resolved wavelength (Abs740 for the Biolog file, OD600 for the same-well file), so nothing
+mislabels 740 as OD600; <code>check-wavelength-labels</code> passes.</p>
+</blockquote>
+<p>The question: <em>for the joint growth-×-Nd analysis, can the Odin cell-density readout be
+paired with the arsenazo plate's Nd, or must biomass come from the same well as the Nd?</em></p>
+<p>Owner, 2026-08-05: <strong>"there might be correlation between Nd and cell biomass measured at
+740 nm."</strong> <strong>Clarified same day</strong> (the operator): <em>"by correlation I mean that more biomass could
+mean more uptake of Nd. Nd is invisible if we don't do the arsenazo assay and add the
+dye!"</em></p>
+<p>So the correlation is <strong>biological, not optical</strong> — more cells → more Nd uptake — <strong>not</strong>
+a claim that the 740 nm signal contains an Nd component. The 740 nm (and 590 nm) readouts
+carry <strong>no Nd information at all</strong>; Nd is measurable <em>only</em> via the arsenazo assay (660 nm,
+dye added). Growth and Nd-uptake are therefore expected to be <strong>positively correlated by
+biology</strong>, which matters when reading the joint Pareto: the two objectives are not
+independent.</p>
+<p>The owner's position is that the round-2a <strong>standalone</strong> growth axis to report is the
+<strong>Odin 590 nm</strong> OD (resolved as #258, below). The <strong>double-winner join</strong> was rewritten to
+the arsenazo plate's own <strong>600 nm same-well</strong> read on observed wells (#241; it no longer reads
+740). <strong>#241 is now fully RESOLVED (gap closed):</strong> the last residual — B6, the cross-plate
+Pareto artifacts (<code>round2_3way_pareto</code>, <code>round2_mc_pareto</code>) carrying <strong>740 nm values under
+<code>OD600</code> names</strong> — was fixed by naming the biomass column by its resolved wavelength (Abs740),
+so no figure/table describes that axis as OD600/600 nm (#306; <code>check-wavelength-labels</code> passes).</p>
+<h2 id="open-reconciliation-needed">❓ OPEN / reconciliation needed</h2>
+<ol>
+<li>590-vs-740 scope. <strong>Resolved 2026-08-06 by the owner (#258); resolved for ART reporting 2026-10-11 (#1315); reversed for ART reporting 2026-11-24 (#1785, #1787): ART is reported at 590 nm.</strong>
+   The <strong>manuscript reports Odin 590 nm</strong> as the standalone round-2 growth axis.</li>
+<li><strong>ART is in the paper</strong> (owner, 2026-10-09).</li>
+<li><strong>Settled 2026-10-11 (owner-delegated decision, #1315):</strong> Report ART's numbers on their own AUC_740 basis,
+     with disclosure. Do not ask for a 590 nm ART reanalysis. ART was trained on AUC_740, and the reported ART
+     result describes that model. A 590 nm refit would be a new model fitted after outcomes were known, and the
+     original fit cannot be reproduced anyway (<code>gap:r2_art_artifacts_external</code>). The 590 nm leave-one-condition-out
+     benchmark already tests whether the six factors predict growth on the 590 nm axis. ART's 740 nm quantities
+     are exempt from 590 nm reconciliation because they are reported on their own AUC_740 basis, with disclosure;
+     they are never ranked against 590 nm metrics, in either direction. Odin 590 nm remains the standalone round-2
+     growth axis (#258). <em>(Update 2026-10-12: the owner relayed that the operator would run ART with 590 nm and
+     report back. That plan is outside the paper's analysis and does not change this decision; any 590 nm ART
+     results are not part of the paper's analysis unless the owner decides otherwise, #1422.)</em>
+     <strong>Reversed in part (owner; confirmed 2026-11-24, #1785).</strong> The instruction "do not ask for a 590 nm
+     ART reanalysis" no longer holds. The 2026-10-12 note kept 590 nm ART results out of the paper's
+     analysis "unless the owner decides otherwise"; on 2026-11-24 the owner said that the new 590 nm ART
+     results are available and asked for them to be analysed and the results updated (#1787). The two
+     delivered files behind ART's held-out score at 590 nm were added on 2026-11-24, with a summary of
+     their prediction errors, in <code>provenance/art_590_prediction_errors/</code> (see its <code>README.md</code>).
+     <strong>Decided by the owner on 2026-11-24 (#1787): the 590 nm run replaces the 740 nm run as ART's
+     reported result.</strong> ART is reported on AUC_590, so the "own AUC_740 basis" clause above no longer
+     describes what is reported. Wherever the 590 nm score is given, two things are said with it: the
+     run was made in November 2026, and it left design <code>MPOB_001</code> out. ART may be set beside the 590 nm
+     benchmark at condition level, on the conditions both have, with no claim that one model predicts
+     better than another; the well-level score is still not ranked against condition-level metrics.
+     State on 2026-11-24: the round-2 manifest builder records the 590 nm run (<code>act:r2_art_590_run</code>),
+     and the folder's results hold the score and the condition-level comparison. The 740 nm run's
+     record and its two files are still in the manifest of record and in the 2026-11-22 deposit
+     candidate; they leave the public release with the successor candidate (#1755), which completes
+     the replacement. State on 2026-11-25 (#1805): the prediction-error supplement was regenerated
+     without its ART rows and its README carries no note on the reversal any more; the 590 nm
+     folder's factor check reads the 590 nm condition table of that supplement. The owner
+     decided the same day that this repository keeps the 740 nm run and the release drops it:
+     the public tree now carries no record, file or score of that run (the list of dropped
+     records is <code>provenance/deposit/round2_release_view_records.json</code>; see "The earlier ART
+     run leaves the release" in <code>docs/PUBLIC_RELEASE_CLEAN_TREE.md</code>). The successor deposit
+     candidate, recorded on 2026-11-26 (<code>docs/DEPOSIT_CANDIDATE_20261126.md</code>, #1755, kept in the
+     development repository), carries the two 590 nm files and neither file of the 740 nm run.
+     So does the candidate of 2026-12-01 (<code>docs/DEPOSIT_CANDIDATE_20261201.md</code>, owner decision
+     of that day), which also carries five more files of the 590 nm run and its three model
+     objects (#1847, #1852). The current candidate, of 2026-12-24
+     (<a href="../DEPOSIT_CANDIDATE_20261224/"><code>DEPOSIT_CANDIDATE_20261224.md</code></a>), keeps the two files and the
+     five, and leaves the three model objects out (owner decision of 2026-12-22, #1852). <strong>This
+     paragraph is the current state of the reversal;</strong> the other dated notes on it, in
+     <code>STATUS.md</code>, <code>NEXT_TASKS.md</code> and the instrument and plan records,
+     point here. Those notes were written when only the "no 590 nm refit" part was reversed; where they
+     say ART is reported on its AUC_740 basis, this paragraph supersedes them.</li>
+<li><strong>The ART-guided round 3</strong> (650 nm arsenazo, Odin 590/740 nm): the owner decided on
+     2026-10-12 (#1314) how it would be reported, subject to the pre-specified 3-part inclusion gate.
+     The gate's outcome is in the Round-3 records (#1672), and the round is outside this release
+     (owner, 2026-11-16).
+     Raw data registered in <code>data/experimental/dbtl2/</code> with checksums in <code>round3_primary_data_manifest.json</code>.
+     Primary growth readout is 590 nm AUC against own-plate <code>ctrl_media</code>; ART predicted-versus-observed
+     is evaluated on ART's own AUC_740 basis at condition level with disclosure (#1314, #1315).</li>
+<li>~~590 is redox, not turbidity.~~ <strong>RESOLVED 2026-08-05:</strong> standard plates are used, not
+   Biolog phenotype plates, so there is no tetrazolium dye and 590/740 nm are both plain
+   OD readouts of cell density. No redox interpretation applies. One survivor is
+   deliberate: the collaborator's delivered
+   <code>data/experimental/plate_designs_v10_maxprooptblock_long__round2_results/README.md</code>
+   still calls 590 nm a redox / dye-reduction read (and gives PQQ in µM where the file
+   is in mM). That README is hash-pinned as delivered and is <strong>not</strong> edited; the
+   corrections travel with its checksum in the <code>errata</code> field of
+   <code>round2_primary_data_manifest.json</code> (#683, 2026-09-06).</li>
+<li>~~Does a true same-well biomass+Nd exist for round 2a?~~ <strong>RESOLVED 2026-08-06.</strong> Yes:
+   the arsenazo plate carries its own <strong>600 nm OD600</strong> per well, which joins <strong>1:1</strong> with the
+   arsenazo Nd across all <strong>292 wells</strong> (Condition_ID/Replicate/Plate/Well). The double-winner
+   join now uses exactly that (<code>..._asezuran_samewell_od600_...</code> processed data).</li>
+<li>~~Downstream 740 references.~~ <strong>RESOLVED (#306).</strong> <code>join_round2_double_winners.py</code> uses the
+   same-well <code>biomass_600</code> (#241), and the cross-plate Pareto artifacts (<code>round2_3way_pareto</code>,
+   <code>round2_mc_pareto</code>) were relabeled: their biomass column is now <code>Abs740_*</code> (it holds 740 nm
+   values), so <strong>nothing remains 740-under-<code>OD600</code></strong> and <code>gap:r2_joint_axis_unconfirmed</code> is
+   CLOSED. <code>check-wavelength-labels</code> passes.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

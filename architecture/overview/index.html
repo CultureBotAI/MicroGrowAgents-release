@@ -1,0 +1,3510 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/architecture/overview/">
+      
+      
+        <link rel="prev" href="../../tutorials/MAXPRO_USER_GUIDE/">
+      
+      
+        <link rel="next" href="../../AGENTS_SKILLS_TOOLS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Overview - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#microgrowagents-architecture-diagrams" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-which-diagram-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start: Which Diagram Should I Use?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagram-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram Versions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagram Versions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-abstract-version-new-recommended-for-presentations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Abstract Version ⭐ NEW - RECOMMENDED FOR PRESENTATIONS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-simplified-version-accessible-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Simplified Version (ACCESSIBLE LANGUAGE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-detailed-version-v2-comprehensive-technical-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Detailed Version (v2) (COMPREHENSIVE TECHNICAL REFERENCE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-legacy-versions-historical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Legacy Versions (HISTORICAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abstract-version-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract Version (NEW)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simplified-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simplified Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detailed-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#color-scheme-consistent-across-all-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Color Scheme (Consistent Across All Versions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-use-cases-by-diagram-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Use Cases by Diagram Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example Use Cases by Diagram Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-conference-presentation-20-minute-talk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 1: Conference Presentation (20-minute talk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-methods-section-in-scientific-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 2: Methods Section in Scientific Paper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-3-developer-onboarding-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 3: Developer Onboarding Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-4-grant-application-nsf-nih-doe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 4: Grant Application (NSF, NIH, DOE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Organization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regenerating-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerating Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#system-architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Architecture Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="System Architecture Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-components-abstract-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Components (Abstract View)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dbtl-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DBTL Cycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-modularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Modularity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-evidence-based" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Evidence-Based
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-data-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Technology Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-technologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Technologies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search &amp; Embeddings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-interaction-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Interaction Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent Interaction Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sequential-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iterative-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iterative Refinement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orchestrated-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orchestrated Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skills-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills &amp; Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Skills &amp; Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-70" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills (70+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-design-medium-for-new-organism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Design Medium for New Organism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generate-experimental-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generate Experimental Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-analyze-experimental-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Analyze Experimental Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-generate-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Generate Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-recommend-next-design-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommend Next Design Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-paths-detailed-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Paths (Detailed Examples)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow Paths (Detailed Examples)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#path-1-media-recommendation-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 1: Media Recommendation (DESIGN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-2-experimental-analysis-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 2: Experimental Analysis (TEST)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-3-optimization-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 3: Optimization (LEARN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-4-evidence-extraction-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 4: Evidence Extraction (SUPPORT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editing Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#svg-files-recommended-for-modifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SVG Files (Recommended for Modifications)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regenerating-from-code-recommended-for-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerating from Code (Recommended for Consistency)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Extensions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Future Extensions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#potential-diagram-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential Diagram Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential-system-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential System Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-which-diagram-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start: Which Diagram Should I Use?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagram-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram Versions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagram Versions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-abstract-version-new-recommended-for-presentations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Abstract Version ⭐ NEW - RECOMMENDED FOR PRESENTATIONS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-simplified-version-accessible-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Simplified Version (ACCESSIBLE LANGUAGE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-detailed-version-v2-comprehensive-technical-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Detailed Version (v2) (COMPREHENSIVE TECHNICAL REFERENCE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-legacy-versions-historical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Legacy Versions (HISTORICAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abstract-version-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract Version (NEW)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simplified-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simplified Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detailed-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#color-scheme-consistent-across-all-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Color Scheme (Consistent Across All Versions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-use-cases-by-diagram-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Use Cases by Diagram Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example Use Cases by Diagram Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-conference-presentation-20-minute-talk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 1: Conference Presentation (20-minute talk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-methods-section-in-scientific-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 2: Methods Section in Scientific Paper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-3-developer-onboarding-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 3: Developer Onboarding Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-4-grant-application-nsf-nih-doe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 4: Grant Application (NSF, NIH, DOE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Organization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regenerating-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerating Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#system-architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Architecture Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="System Architecture Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-components-abstract-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Components (Abstract View)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dbtl-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DBTL Cycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-modularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Modularity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-evidence-based" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Evidence-Based
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-data-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Technology Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-technologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Technologies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search &amp; Embeddings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-interaction-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Interaction Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent Interaction Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sequential-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iterative-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iterative Refinement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orchestrated-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orchestrated Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skills-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills &amp; Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Skills &amp; Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-skills-70" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Skills (70+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-design-medium-for-new-organism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Design Medium for New Organism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generate-experimental-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generate Experimental Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-analyze-experimental-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Analyze Experimental Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-generate-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Generate Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-recommend-next-design-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommend Next Design Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-paths-detailed-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Paths (Detailed Examples)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow Paths (Detailed Examples)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#path-1-media-recommendation-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 1: Media Recommendation (DESIGN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-2-experimental-analysis-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 2: Experimental Analysis (TEST)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-3-optimization-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 3: Optimization (LEARN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-4-evidence-extraction-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path 4: Evidence Extraction (SUPPORT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editing Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#svg-files-recommended-for-modifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SVG Files (Recommended for Modifications)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regenerating-from-code-recommended-for-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerating from Code (Recommended for Consistency)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Extensions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Future Extensions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#potential-diagram-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential Diagram Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential-system-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential System Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="microgrowagents-architecture-diagrams">MicroGrowAgents Architecture Diagrams</h1>
+<p>This directory contains multiple versions of the MicroGrowAgents architecture diagrams, optimized for different audiences and purposes.</p>
+<h2 id="quick-start-which-diagram-should-i-use">Quick Start: Which Diagram Should I Use?</h2>
+<table>
+<thead>
+<tr>
+<th>Use Case</th>
+<th>Recommended Diagram</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conference presentation</strong></td>
+<td><code>architecture_abstract.png</code></td>
+<td>Large text (18-28pt), minimal boxes, excellent readability</td>
+</tr>
+<tr>
+<td><strong>Grant application</strong></td>
+<td><code>workflow_abstract.png</code></td>
+<td>Clear DBTL cycle, professional appearance</td>
+</tr>
+<tr>
+<td><strong>Paper methods section</strong></td>
+<td><code>architecture_simplified.svg</code></td>
+<td>Balances detail with accessibility, no jargon</td>
+</tr>
+<tr>
+<td><strong>Developer documentation</strong></td>
+<td><code>architecture_v2.svg</code></td>
+<td>Shows all 29 agents, 70+ skills, complete reference. ⚠️ <strong>NOT for the manuscript</strong>: it (and <code>workflows_v2.svg</code>) names the held-back agents (GapMind, GrowthCodon/CUB, KGReasoning, Reconcile — #57–#60); the paper's figures are <code>fig1_concept</code> / <code>architecture_v3</code> (#62, #418)</td>
+</tr>
+<tr>
+<td><strong>Teaching materials</strong></td>
+<td><code>workflows_simplified.svg</code></td>
+<td>Accessible language, clear examples</td>
+</tr>
+<tr>
+<td><strong>Quick README overview</strong></td>
+<td><code>workflow_abstract.png</code></td>
+<td>Minimal text, maximum clarity</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="diagram-versions">Diagram Versions</h2>
+<h3 id="1-abstract-version-new-recommended-for-presentations">1. <strong>Abstract Version</strong> ⭐ NEW - RECOMMENDED FOR PRESENTATIONS</h3>
+<p><strong>Best for:</strong> High-level presentations, executive summaries, posters, slides</p>
+<p><strong>Files:</strong>
+- <code>microgrow_agents_architecture_abstract.png</code> - System architecture
+- <code>microgrow_agents_workflow_abstract.png</code> - Workflow diagram</p>
+<p><strong>Characteristics:</strong>
+- ✅ <strong>Minimal boxes:</strong> 5-6 major components (vs 30+ in other versions)
+- ✅ <strong>Large fonts:</strong> 18-28pt for categories, 13-16pt for details
+- ✅ <strong>Category-level grouping:</strong> DATA → AI AGENTS → DESIGN/TEST → LEARN → OUTPUT
+- ✅ <strong>Clear DBTL cycle:</strong> Design → Build → Test → Learn with feedback loop
+- ✅ <strong>Single-label boxes:</strong> "AI AGENTS (29 Specialized Agents)" instead of listing each one
+- ✅ <strong>High readability:</strong> Works well in presentations, posters, conference talks</p>
+<p><strong>Example:</strong>
+<img alt="Abstract Architecture Preview" src="../microgrow_agents_architecture_abstract.png" /></p>
+<p><strong>Generate with:</strong></p>
+<pre><code class="language-bash">uv run python scripts/generate_architecture_diagrams_abstract.py
+</code></pre>
+<hr />
+<h3 id="2-simplified-version-accessible-language">2. <strong>Simplified Version</strong> (ACCESSIBLE LANGUAGE)</h3>
+<p><strong>Best for:</strong> Broader scientific audience, documentation, teaching</p>
+<p><strong>Files:</strong>
+- <code>microgrow_agents_architecture_simplified.svg</code> - System layers
+- <code>microgrow_agents_workflows_simplified.svg</code> - Example workflows</p>
+<p><strong>Characteristics:</strong>
+- Accessible language (avoids jargon like "TF-IDF", "FAISS", "FBA")
+- Layered architecture (Data Sources → Core Analysis → Specialists → Integration)
+- ~20-30 boxes organized in layers
+- Font size: 9-11pt for labels, 11-13pt for headers
+- Shows data flow between layers</p>
+<p><strong>Use cases:</strong>
+- Documentation
+- Teaching materials
+- Collaboration with biologists
+- Internal presentations</p>
+<p><strong>Generate with:</strong></p>
+<pre><code class="language-bash">uv run python scripts/generate_architecture_diagrams_simplified.py
+</code></pre>
+<hr />
+<h3 id="3-detailed-version-v2-comprehensive-technical-reference">3. <strong>Detailed Version (v2)</strong> (COMPREHENSIVE TECHNICAL REFERENCE)</h3>
+<p><strong>Best for:</strong> Technical documentation, developer onboarding, system audit</p>
+<p><strong>Files:</strong>
+- <code>microgrow_agents_architecture_v2.svg</code> - Complete system architecture
+- <code>microgrow_agents_workflows_v2.svg</code> - DBTL workflow paths</p>
+<p><strong>Characteristics:</strong>
+- <strong>Comprehensive:</strong> All 29 agents, 70+ skills, 6-step analysis pipeline
+- <strong>Color-coded:</strong> External data (dashed borders), Agents (bold borders), Skills, Tools
+- <strong>Technical details:</strong> File names (<code>kg_reasoning_agent.py</code>), script names, specific methods
+- <strong>Small fonts:</strong> 8-11pt (designed for large displays or printed posters)
+- <strong>Multiple sections:</strong> Data Sources, Agents, Skills, Analysis Pipeline, Optimization Stack
+- <strong>Legend:</strong> Visual guide to box types and categories</p>
+<p><strong>Use cases:</strong>
+- Developer documentation
+- Technical deep-dives
+- System audit and compliance (bbop-skills)
+- Complete reference guide</p>
+<p><strong>Generate with:</strong></p>
+<pre><code class="language-bash">uv run python scripts/generate_architecture_diagrams_v2.py
+</code></pre>
+<hr />
+<h3 id="4-legacy-versions-historical">4. <strong>Legacy Versions</strong> (HISTORICAL)</h3>
+<p><strong>Files:</strong>
+- <code>microgrow_agents_architecture.svg</code> - Original architecture
+- <code>microgrow_agents_architecture_edit.svg</code> - Manually edited version
+- <code>microgrow_agents_workflows_edit.svg</code> - Manually edited workflows</p>
+<p><strong>Status:</strong> Superseded by newer versions, kept for reference</p>
+<hr />
+<h2 id="comparison-table">Comparison Table</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Abstract ⭐</th>
+<th>Simplified</th>
+<th>Detailed (v2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Number of boxes</strong></td>
+<td>5-6</td>
+<td>20-30</td>
+<td>50+</td>
+</tr>
+<tr>
+<td><strong>Font size (main)</strong></td>
+<td>18-28pt</td>
+<td>11-13pt</td>
+<td>8-11pt</td>
+</tr>
+<tr>
+<td><strong>Technical jargon</strong></td>
+<td>None</td>
+<td>Minimal</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Presentations</td>
+<td>Documentation</td>
+<td>Developer reference</td>
+</tr>
+<tr>
+<td><strong>Target audience</strong></td>
+<td>General/Executive</td>
+<td>Scientists</td>
+<td>Developers/Engineers</td>
+</tr>
+<tr>
+<td><strong>File size (PNG)</strong></td>
+<td>~470 KB</td>
+<td>~235 KB</td>
+<td>~582 KB</td>
+</tr>
+<tr>
+<td><strong>Readability</strong></td>
+<td>Excellent</td>
+<td>Good</td>
+<td>Requires zoom</td>
+</tr>
+<tr>
+<td><strong>Detail level</strong></td>
+<td>High-level categories</td>
+<td>System layers</td>
+<td>All components</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="design-principles">Design Principles</h2>
+<h3 id="abstract-version-new">Abstract Version (NEW)</h3>
+<ol>
+<li><strong>Minimize cognitive load:</strong> Focus on 5-6 major categories</li>
+<li><strong>Maximize font size:</strong> 18-28pt ensures readability in presentations</li>
+<li><strong>Group by function:</strong> Clear DBTL workflow (Design → Build → Test → Learn)</li>
+<li><strong>Visual hierarchy:</strong> Box size and color reflect importance</li>
+<li><strong>Simple flow:</strong> Arrows show data flow and feedback loops</li>
+</ol>
+<p><strong>Key insight:</strong> Viewers should understand the system in 30 seconds</p>
+<h3 id="simplified-version">Simplified Version</h3>
+<ol>
+<li><strong>Avoid jargon:</strong> "Database Query" instead of "DuckDB SQL Agent"</li>
+<li><strong>Layered architecture:</strong> Show information flow through system layers</li>
+<li><strong>Accessible terms:</strong> "Growth Simulation" instead of "FBA with GEMSembler"</li>
+<li><strong>Clear examples:</strong> Four workflow paths with step-by-step descriptions</li>
+</ol>
+<p><strong>Key insight:</strong> Scientists should understand how the system works without learning technical details</p>
+<h3 id="detailed-version">Detailed Version</h3>
+<ol>
+<li><strong>Complete coverage:</strong> Every agent, skill, tool, and script documented</li>
+<li><strong>Technical precision:</strong> Exact file names and method names</li>
+<li><strong>Color coding:</strong> Visual distinction between external data, agents, skills, tools</li>
+<li><strong>Sectioned layout:</strong> Logical grouping (Knowledge Agents, Modeling Agents, etc.)</li>
+</ol>
+<p><strong>Key insight:</strong> Developers should be able to navigate the codebase using the diagram</p>
+<hr />
+<h2 id="color-scheme-consistent-across-all-versions">Color Scheme (Consistent Across All Versions)</h2>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Usage</th>
+<th>Hex Code</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blue</strong></td>
+<td>Data Sources, Knowledge</td>
+<td><code>#64B5F6</code> / <code>#1565C0</code></td>
+<td>KG-Microbe, Literature, Databases</td>
+</tr>
+<tr>
+<td><strong>Purple</strong></td>
+<td>AI Agents, Design</td>
+<td><code>#BA68C8</code> / <code>#6A1B9A</code></td>
+<td>Media Design, Specialist Agents</td>
+</tr>
+<tr>
+<td><strong>Green</strong></td>
+<td>Testing, Analysis</td>
+<td><code>#81C784</code> / <code>#2E7D32</code></td>
+<td>Experimental Analysis, Clustering</td>
+</tr>
+<tr>
+<td><strong>Orange</strong></td>
+<td>Learning, Optimization</td>
+<td><code>#FFB74D</code> / <code>#E65100</code></td>
+<td>Bayesian Optimization, Sensitivity</td>
+</tr>
+<tr>
+<td><strong>Red</strong></td>
+<td>Outputs, Results</td>
+<td><code>#E57373</code> / <code>#C62828</code></td>
+<td>Media Recipes, Reports, Designs</td>
+</tr>
+<tr>
+<td><strong>Gray</strong></td>
+<td>Supporting Services</td>
+<td><code>#90A4AE</code> / <code>#37474F</code></td>
+<td>Validation, Evidence Extraction</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="example-use-cases-by-diagram-version">Example Use Cases by Diagram Version</h2>
+<h3 id="scenario-1-conference-presentation-20-minute-talk">Scenario 1: Conference Presentation (20-minute talk)</h3>
+<p><strong>Recommended:</strong> Abstract workflow diagram</p>
+<p><strong>Why:</strong>
+- Audience sees clear DBTL cycle
+- Large fonts readable from back of room
+- Focuses on "what" not "how"
+- Professional, polished appearance</p>
+<p><strong>Slide structure:</strong>
+1. Problem slide → Need for AI-driven media design
+2. <strong>Abstract workflow diagram</strong> → Our solution (DBTL cycle)
+3. Results slide → Performance metrics</p>
+<h3 id="scenario-2-methods-section-in-scientific-paper">Scenario 2: Methods Section in Scientific Paper</h3>
+<p><strong>Recommended:</strong> Simplified architecture diagram</p>
+<p><strong>Why:</strong>
+- Shows system structure without overwhelming detail
+- Uses scientific language (not developer jargon)
+- Reviewers can understand agent interactions
+- Fits in 1-column or 2-column layout</p>
+<p><strong>Caption example:</strong></p>
+<blockquote>
+<p>"Figure 2: MicroGrowAgents architecture. The system integrates multiple data sources (blue) to train 29 specialized AI agents (purple) that design growth media (pink), analyze experimental results (green), and optimize designs through Bayesian optimization (orange)."</p>
+</blockquote>
+<h3 id="scenario-3-developer-onboarding-documentation">Scenario 3: Developer Onboarding Documentation</h3>
+<p><strong>Recommended:</strong> Detailed v2 architecture diagram</p>
+<p><strong>Why:</strong>
+- Shows exact file locations (<code>agents/kg_reasoning_agent.py</code>)
+- New developers can navigate codebase
+- See relationships between agents, skills, tools
+- Understand data flow through pipeline</p>
+<p><strong>Documentation structure:</strong>
+1. README overview → Abstract workflow
+2. Architecture deep-dive → <strong>Detailed v2 diagram</strong>
+3. API reference → Individual agent docs</p>
+<h3 id="scenario-4-grant-application-nsf-nih-doe">Scenario 4: Grant Application (NSF, NIH, DOE)</h3>
+<p><strong>Recommended:</strong> Abstract architecture + Abstract workflow</p>
+<p><strong>Why:</strong>
+- Reviewers (often non-experts) need quick understanding
+- Emphasize DBTL cycle (familiar to reviewers)
+- Show AI integration clearly
+- Professional appearance increases credibility</p>
+<p><strong>Figures:</strong>
+- Figure 1: <strong>Abstract architecture</strong> (system overview)
+- Figure 2: <strong>Abstract workflow</strong> (DBTL cycle)
+- Figure 3: Results (performance comparison)</p>
+<hr />
+<h2 id="file-organization">File Organization</h2>
+<pre><code>docs/architecture/
+├── overview.md                                  # This file
+├── microgrow_agents_architecture_abstract.png  # ⭐ NEW - Presentations
+├── microgrow_agents_architecture_abstract.svg
+├── microgrow_agents_workflow_abstract.png      # ⭐ NEW - Workflow overview
+├── microgrow_agents_workflow_abstract.svg
+├── microgrow_agents_architecture_simplified.png
+├── microgrow_agents_architecture_simplified.svg
+├── microgrow_agents_workflows_simplified.png
+├── microgrow_agents_workflows_simplified.svg
+├── microgrow_agents_architecture_v2.png        # Technical reference
+├── microgrow_agents_architecture_v2.svg
+├── microgrow_agents_workflows_v2.png
+└── microgrow_agents_workflows_v2.svg
+</code></pre>
+<p><strong>File sizes:</strong>
+- Abstract PNG: ~470 KB (high resolution, 300 DPI)
+- Simplified PNG: ~235 KB
+- Detailed v2 PNG: ~582 KB</p>
+<p><strong>Formats:</strong>
+- <strong>PNG:</strong> Presentation-ready, high resolution (300 DPI), for slides/posters
+- <strong>SVG:</strong> Vector format, infinitely scalable, editable in Inkscape/Illustrator</p>
+<hr />
+<h2 id="regenerating-diagrams">Regenerating Diagrams</h2>
+<p>All diagrams can be regenerated from Python scripts:</p>
+<pre><code class="language-bash"># Abstract version (NEW - large fonts, minimal boxes)
+uv run python scripts/generate_architecture_diagrams_abstract.py
+
+# Simplified version (accessible language)
+uv run python scripts/generate_architecture_diagrams_simplified.py
+
+# Detailed v2 version (complete technical reference)
+uv run python scripts/generate_architecture_diagrams_v2.py
+</code></pre>
+<p><strong>Output location:</strong> <code>docs/architecture/</code></p>
+<p><strong>Dependencies:</strong> matplotlib, numpy (installed via <code>uv</code>)</p>
+<hr />
+<h2 id="system-architecture-overview">System Architecture Overview</h2>
+<h3 id="main-components-abstract-view">Main Components (Abstract View)</h3>
+<ol>
+<li><strong>DATA SOURCES</strong></li>
+<li>Knowledge Graphs (KG-Microbe: 40K+ organisms, 1800+ media)</li>
+<li>Literature (PubMed, DOIs, PDFs)</li>
+<li>Genomes (NCBI, Bakta annotations)</li>
+<li>
+<p>Experimental Data (Plate reader CSV files)</p>
+</li>
+<li>
+<p><strong>AI AGENTS (29 Specialized)</strong></p>
+</li>
+<li><strong>Knowledge &amp; Database Agents:</strong> Query KG-Microbe, literature, SQL databases</li>
+<li><strong>Genomics &amp; Modeling Agents:</strong> GEMSembler (FBA), GAPMind (pathway gaps), genome annotation</li>
+<li><strong>Chemistry &amp; Analysis Agents:</strong> Osmolarity, ionic strength, sensitivity analysis</li>
+<li><strong>Specialist Agents:</strong> Lanthanide genes, codon bias, analogy reasoning</li>
+<li><strong>Media Design Agents:</strong> Formulation, concentration prediction, ingredient substitution</li>
+<li>
+<p><strong>Orchestration Agents:</strong> Evidence extraction, design recommendations</p>
+</li>
+<li>
+<p><strong>DESIGN</strong></p>
+</li>
+<li>Media formulation (ingredient selection)</li>
+<li>Concentration prediction (with confidence intervals)</li>
+<li>
+<p>Experimental design (DoE: MaxPro OptBlock)</p>
+</li>
+<li>
+<p><strong>TEST</strong></p>
+</li>
+<li>Experimental analysis (plate reader data)</li>
+<li>Statistical analysis (replicates; outlier flag only, no well removal — #719)</li>
+<li>Visualization (growth curves, heatmaps, PCA)</li>
+<li>
+<p>Clustering (hierarchical, Ward linkage)</p>
+</li>
+<li>
+<p><strong>LEARN</strong></p>
+</li>
+<li>Response surface modeling (Gaussian Processes)</li>
+<li>Bayesian optimization (Expected Improvement)</li>
+<li>Sensitivity analysis (Sobol indices)</li>
+<li>Pareto frontier analysis (multi-objective)</li>
+<li>
+<p>Next design recommendations (v14 YAML)</p>
+</li>
+<li>
+<p><strong>OUTPUTS</strong></p>
+</li>
+<li>Media recipes (JSON/TSV/Markdown with citations)</li>
+<li>Plate designs (96/384-well layouts, Hamilton protocols)</li>
+<li>Analysis reports (interpretation, evidence, recommendations)</li>
+<li>Optimization reports (Sobol, Pareto, boundary effects)</li>
+</ol>
+<h3 id="dbtl-cycle">DBTL Cycle</h3>
+<pre><code>DESIGN → BUILD → TEST → LEARN
+   ↑                        ↓
+   └────── ITERATE ←────────┘
+</code></pre>
+<p><strong>Feedback loop:</strong> LEARN phase generates recommendations for next DESIGN iteration</p>
+<hr />
+<h2 id="key-design-principles">Key Design Principles</h2>
+<h3 id="1-modularity">1. Modularity</h3>
+<ul>
+<li>Each agent has a specific, well-defined responsibility</li>
+<li>Agents can be composed in different workflows</li>
+<li>Easy to add new agents without changing existing ones</li>
+</ul>
+<h3 id="2-evidence-based">2. Evidence-Based</h3>
+<ul>
+<li>All recommendations include citations (DOI links)</li>
+<li>Multi-tier confidence scoring (HIGH/MEDIUM/LOW)</li>
+<li>Transparent reasoning paths</li>
+<li>90.5% citation coverage for MP medium ingredients</li>
+</ul>
+<h3 id="3-data-integration">3. Data Integration</h3>
+<ul>
+<li>KG-Microbe integrates multiple data sources</li>
+<li>External tools (Bakta, GAPMind, GEMSembler) seamlessly integrated</li>
+<li>Hierarchical search across ingredient ontologies</li>
+<li>Graph embeddings for similarity search</li>
+</ul>
+<h3 id="4-validation">4. Validation</h3>
+<ul>
+<li>LinkML schema validation for all outputs</li>
+<li>Constraint checking (osmolarity, pH, element balance)</li>
+<li>FBA simulation for growth predictions</li>
+<li>Multi-objective optimization with Pareto frontiers</li>
+</ul>
+<h3 id="5-reproducibility">5. Reproducibility</h3>
+<ul>
+<li>All outputs include provenance tracking</li>
+<li>Deterministic DoE generation with seeds</li>
+<li>Version-controlled schemas and workflows</li>
+<li>SHA256 checksums for input data</li>
+</ul>
+<hr />
+<h2 id="technology-stack">Technology Stack</h2>
+<h3 id="core-technologies">Core Technologies</h3>
+<ul>
+<li><strong>Language:</strong> Python 3.10+</li>
+<li><strong>Dependency Management:</strong> uv</li>
+<li><strong>Schemas:</strong> LinkML (with validation)</li>
+<li><strong>Database:</strong> DuckDB (KG-Microbe queries)</li>
+<li><strong>CLI:</strong> Click</li>
+</ul>
+<h3 id="external-tools">External Tools</h3>
+<ul>
+<li><strong>Bakta:</strong> Genome annotation</li>
+<li><strong>GAPMind:</strong> Pathway gap prediction</li>
+<li><strong>GEMSembler:</strong> Metabolic modeling (wraps CarveMe + COBRApy)</li>
+<li><strong>BLAST:</strong> Sequence alignment</li>
+</ul>
+<h3 id="analysis-stack">Analysis Stack</h3>
+<ul>
+<li><strong>DoE:</strong> MaxPro + OptBlock algorithms (R via rpy2)</li>
+<li><strong>Optimization:</strong> Gaussian Processes (scikit-learn), Bayesian Optimization</li>
+<li><strong>Sensitivity:</strong> Sobol analysis (SALib)</li>
+<li><strong>Clustering:</strong> Hierarchical clustering (scipy, Ward linkage)</li>
+<li><strong>Visualization:</strong> matplotlib, seaborn</li>
+</ul>
+<h3 id="search-embeddings">Search &amp; Embeddings</h3>
+<ul>
+<li><strong>Graph Embeddings:</strong> DeepWalk SkipGram (512 dimensions)</li>
+<li><strong>Similarity Search:</strong> FAISS (optional, falls back to NumPy)</li>
+<li><strong>Embedding Index:</strong> 208,811 chemicals with graph-based representations</li>
+</ul>
+<hr />
+<h2 id="agent-interaction-patterns">Agent Interaction Patterns</h2>
+<h3 id="sequential-pipeline">Sequential Pipeline</h3>
+<p>Used when output of one agent is input to next:</p>
+<pre><code>SQL Agent → GenomeFunction → GAPMind → MediaFormulation
+</code></pre>
+<h3 id="parallel-aggregation">Parallel Aggregation</h3>
+<p>Multiple agents contribute data to orchestrator:</p>
+<pre><code>Cooccurrence ─────┐
+MetabolicSource ──├→ GenMediaConc → Output
+AnalogyReasoning ─┘
+</code></pre>
+<h3 id="iterative-refinement">Iterative Refinement</h3>
+<p>Agent revisits earlier agents based on results:</p>
+<pre><code>GenMediaConc → Validation → [fail] → Cooccurrence → GenMediaConc
+</code></pre>
+<h3 id="orchestrated-workflow">Orchestrated Workflow</h3>
+<p>High-level agent coordinates multiple sub-agents:</p>
+<pre><code>MediaFormulationAgent:
+  ├─ SQLAgent (find organism)
+  ├─ GenomeFunctionAgent (analyze genome)
+  ├─ GAPMindAgent (find gaps)
+  ├─ MediaRoleAgent (classify ingredients)
+  ├─ GenMediaConcAgent (predict concentrations)
+  ├─ ChemistryAgent (validate)
+  └─ LiteratureAgent (gather evidence)
+</code></pre>
+<hr />
+<h2 id="skills-workflows">Skills &amp; Workflows</h2>
+<h3 id="core-skills-70">Core Skills (70+)</h3>
+<ul>
+<li><strong>Modeling:</strong> predict-growth, analyze-gaps, reconstruct-model, compare-gap-fba</li>
+<li><strong>Genome:</strong> analyze-genome, analyze-lanthanide-genes, analyze-transporters</li>
+<li><strong>Chemistry:</strong> calculate-chemistry, analyze-electron-balance, predict-concentration</li>
+<li><strong>Knowledge:</strong> query-knowledge-graph, query-database, search-literature</li>
+<li><strong>Design:</strong> recommend-media, find-alternates, optimize-growth-conditions</li>
+<li><strong>DoE:</strong> design-maxpro-optblock</li>
+<li><strong>Validation:</strong> validate-media, classify-role, validate-formulation-comprehensive</li>
+<li><strong>Analysis:</strong> analyze-sensitivity, analyze-cooccurrence, recommend-next-design</li>
+<li><strong>Experimental:</strong> interpret-experimental-results, reconcile-growth-predictions</li>
+</ul>
+<h3 id="workflows">Workflows</h3>
+<ul>
+<li><strong>recommend-media-comprehensive:</strong> Full organism → medium pipeline</li>
+<li><strong>optimize-medium:</strong> Iterative improvement of existing media</li>
+<li><strong>ingredient-report:</strong> Evidence extraction for specific ingredients</li>
+</ul>
+<hr />
+<h2 id="example-usage">Example Usage</h2>
+<h3 id="1-design-medium-for-new-organism">1. Design Medium for New Organism</h3>
+<p><code>recommend-media-comprehensive</code> is a skill, not a packaged CLI subcommand — the packaged
+<code>microgrowagents skill</code> command only accepts <code>--target</code>/<code>--schema-path</code>/<code>--target-class</code>
+(LinkML validation flags), not skill-specific parameters like <code>--organism</code>. Call the
+workflow directly instead:</p>
+<pre><code class="language-python">from microgrowagents.skills.workflows.recommend_media_comprehensive import (
+    RecommendMediaComprehensiveWorkflow,
+)
+
+result = RecommendMediaComprehensiveWorkflow().run(
+    query=&quot;Design new medium for methanotrophic bacteria&quot;,
+    organism=&quot;Methylorubrum extorquens AM1&quot;,
+    output_format=&quot;markdown&quot;,
+)
+</code></pre>
+<p>⚠️ This currently fails with a DuckDB foreign-key constraint error unrelated to the call
+itself — tracked in #628.</p>
+<h3 id="2-generate-experimental-design">2. Generate Experimental Design</h3>
+<p><code>design-maxpro-optblock</code> is likewise a skill, not a packaged CLI subcommand. Call
+<code>MaxProOptBlockAgent</code> directly (see <code>docs/tutorials/MAXPRO_USER_GUIDE.md</code> for a full,
+verified-working walkthrough):</p>
+<pre><code class="language-python">from microgrowagents.agents import MaxProOptBlockAgent
+
+agent = MaxProOptBlockAgent()
+factors = [{&quot;name&quot;: &quot;X&quot;, &quot;min&quot;: 0, &quot;max&quot;: 10}]  # one row per factor
+result = agent.run(&quot;generate design&quot;, n_samples=50, factors=factors, seed=42)
+design = result[&quot;data&quot;][&quot;design&quot;]  # pandas DataFrame
+design.to_csv(&quot;plate_design.csv&quot;, index=False)
+</code></pre>
+<h3 id="3-analyze-experimental-results">3. Analyze Experimental Results</h3>
+<pre><code class="language-bash"># Dual analysis (absolute + relative)
+just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results
+</code></pre>
+<h3 id="4-generate-optimization-report">4. Generate Optimization Report</h3>
+<pre><code class="language-bash"># Sobol sensitivity + Bayesian optimization + Pareto
+python scripts/generate_optimization_report.py \
+  outputs/experimental_analysis_absolute/ \
+  --mode absolute
+</code></pre>
+<h3 id="5-recommend-next-design-version">5. Recommend Next Design Version</h3>
+<pre><code class="language-bash"># v14 recommendations from v13 results
+python scripts/recommend_v14_design.py \
+  outputs/optimization_report_absolute/ \
+  --output data/designs/v14_recommendations.yaml
+</code></pre>
+<hr />
+<h2 id="workflow-paths-detailed-examples">Workflow Paths (Detailed Examples)</h2>
+<h3 id="path-1-media-recommendation-design">Path 1: Media Recommendation (DESIGN)</h3>
+<pre><code>User Query: &quot;Design medium for Methylorubrum extorquens AM1&quot;
+  ↓
+KGReasoningAgent → Query KG-Microbe for organism data
+  ↓
+GEMSemblerAgent + GAPMindAgent → FBA growth prediction + pathway gaps
+  ↓
+MediaRoleAgent → Classify essential roles (C/N/P/S/cofactors)
+  ↓
+GenMediaConcAgent → Predict ingredient concentrations
+  ↓
+ChemistryAgent → Validate osmolarity, pH, precipitation
+  ↓
+LiteratureAgent → Gather citation evidence
+  ↓
+Output: Complete medium recipe (JSON) with evidence and confidence scores
+</code></pre>
+<h3 id="path-2-experimental-analysis-test">Path 2: Experimental Analysis (TEST)</h3>
+<pre><code>Input: Plate reader CSV (raw OD600 time series)
+  ↓
+analyze_plate_replicates.py → Replicate statistics (mean/std/CV/SEM)
+  ↓
+cluster_heatmap_replicates.py → Hierarchical clustering (Ward linkage)
+  ↓
+visualize_plate_data.py → Growth curves, PCA, heatmaps
+  ↓
+analyze_response_surfaces.py → Gaussian Process fitting
+  ↓
+interpret_experimental_results.py → Biological interpretation
+  ↓
+Output: Analysis reports (TSV, PDF plots, interpretation report)
+</code></pre>
+<h3 id="path-3-optimization-learn">Path 3: Optimization (LEARN)</h3>
+<pre><code>Input: GP models + experimental data from TEST phase
+  ↓
+Pareto frontier on GP surface → 10K-point grid, non-dominated sort
+  ↓
+Sobol sensitivity analysis → SALib S1 + ST indices, ingredient ranking
+  ↓
+Bayesian optimization → Expected Improvement, top 20 next experiments
+  ↓
+Boundary effect detection → +/-5% threshold, EXPAND triggers
+  ↓
+recommend_v14_design.py → Factor adjustments (YAML)
+  ↓
+Output: v14 design recommendations (LinkML validated)
+</code></pre>
+<h3 id="path-4-evidence-extraction-support">Path 4: Evidence Extraction (SUPPORT)</h3>
+<pre><code>Input: Ingredient CSV with DOI citations (158 ingredients)
+  ↓
+DOIMappingService → DOI to PDF path, abstract fallback
+  ↓
+OrganismExtractor → 21 organism context columns, NLP extraction
+  ↓
+EvidenceSnippetExtractor → 25 property columns, text snippets
+  ↓
+CSV Update → Incremental saves, dry-run mode, resume support
+  ↓
+Output: Enriched CSV (90.5% DOI coverage, evidence snippets)
+</code></pre>
+<hr />
+<h2 id="editing-diagrams">Editing Diagrams</h2>
+<h3 id="svg-files-recommended-for-modifications">SVG Files (Recommended for Modifications)</h3>
+<p><strong>Tools:</strong>
+- Inkscape (free, open-source) - <a href="https://inkscape.org/">Download</a>
+- Adobe Illustrator (commercial)
+- Any vector graphics editor</p>
+<p><strong>Advantages:</strong>
+- Infinitely scalable (no quality loss)
+- Edit text, colors, shapes
+- Export to PNG at any resolution</p>
+<h3 id="regenerating-from-code-recommended-for-consistency">Regenerating from Code (Recommended for Consistency)</h3>
+<p><strong>Advantages:</strong>
+- Version controlled
+- Consistent styling
+- Easy to update all diagrams at once</p>
+<p><strong>Workflow:</strong>
+1. Modify Python script in <code>scripts/generate_architecture_diagrams_*.py</code>
+2. Run script: <code>uv run python scripts/generate_architecture_diagrams_abstract.py</code>
+3. Review output in <code>docs/architecture/</code>
+4. Commit both script changes and generated diagrams</p>
+<hr />
+<h2 id="version-history">Version History</h2>
+<ul>
+<li><strong>2026-02-24:</strong> Added abstract version with large fonts (18-28pt) and minimal boxes (5-6)</li>
+<li><strong>2026-02-20:</strong> Created detailed v2 version with all 29 agents and 70+ skills</li>
+<li><strong>2026-02-09:</strong> Created simplified version with accessible language</li>
+<li><strong>2026-02-07:</strong> Original architecture diagrams</li>
+</ul>
+<hr />
+<h2 id="future-extensions">Future Extensions</h2>
+<h3 id="potential-diagram-enhancements">Potential Diagram Enhancements</h3>
+<ul>
+<li>Interactive web version with clickable agents (D3.js, Cytoscape.js)</li>
+<li>Animated workflow showing data flow</li>
+<li>Agent dependency graph (directed acyclic graph)</li>
+<li>Performance profiling overlay (execution time per agent)</li>
+</ul>
+<h3 id="potential-system-enhancements">Potential System Enhancements</h3>
+<ul>
+<li><strong>Growth Prediction:</strong> Integrate GrowthCodon for codon usage bias</li>
+<li><strong>Transporter Matching:</strong> Match media ingredients to organism uptake systems</li>
+<li><strong>Multi-Objective Optimization:</strong> Balance cost, complexity, performance</li>
+<li><strong>Active Learning:</strong> Update predictions from experimental results</li>
+<li><strong>Federated Agents:</strong> Distribute computation across multiple nodes</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><strong>Project overview:</strong> <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/README.md">README.md</a></li>
+<li><strong>Development guidelines:</strong> <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Skills documentation:</strong> <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/.claude/skills">.claude/skills/</a></li>
+<li><strong>Agents Documentation:</strong> <a href="../../AGENTS_SKILLS_TOOLS/">docs/AGENTS_SKILLS_TOOLS.md</a></li>
+<li><strong>Optimization Guide:</strong> <a href="../../OPTIMIZATION_GUIDE/">docs/OPTIMIZATION_GUIDE.md</a></li>
+<li><strong>Audit Report:</strong> <a href="../../AUDIT_REPORT_BBOP_SKILLS/">docs/AUDIT_REPORT_BBOP_SKILLS.md</a></li>
+</ul>
+<hr />
+<p><strong>Last updated:</strong> 2026-02-24
+<strong>Diagram versions:</strong> Abstract v1, Simplified v1, Detailed v2</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

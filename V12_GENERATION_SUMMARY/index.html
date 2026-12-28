@@ -1,0 +1,2014 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/V12_GENERATION_SUMMARY/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>v12 Design Generation Summary - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#v12-design-generation-summary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              v12 Design Generation Summary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v10-informed-factor-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v10-Informed Factor Ranges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ctrl_media-baseline-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ctrl_media Baseline Concentrations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-components-all-wells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Components (All Wells)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed Components (All Wells)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lanthanides-chelators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanthanides &amp; Chelators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-metals-protocol-specified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace Metals (Protocol-Specified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buffer-magnesium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buffer &amp; Magnesium
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Specifications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Specifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimental-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimental Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-files-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Files Generated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output Files Generated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-design-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Design Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stock-solution-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stock Solution Recipes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#factor-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factor Ranges ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Concentrations ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Components ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation-updated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation Updated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Documentation Updated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agentic-workflow-demonstrated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agentic Workflow Demonstrated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-achievements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Achievements
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="v12-design-generation-summary">v12 Design Generation Summary</h1>
+<p><strong>Date:</strong> 2026-02-11
+<strong>Status:</strong> ✅ COMPLETED
+<strong>Output:</strong> <code>data/designs/MP_latinhypercube/plate_designs_v12_maxprooptblock_long/</code></p>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>Successfully generated v12 experimental design incorporating:
+1. <strong>v10 experimental analysis recommendations</strong> (data-driven factor ranges)
+2. <strong>Protocol-aligned fixed components</strong> (trace metals, buffer, lanthanides)
+3. <strong>Updated baseline MP medium</strong> (ctrl_media with v10-informed mid-range values)</p>
+<hr />
+<h2 id="v10-informed-factor-ranges">v10-Informed Factor Ranges</h2>
+<p>All variable factor ranges updated based on v10 experimental analysis (<code>outputs/recommendations_for_v11.yaml</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>v10 Design</th>
+<th>v10 Peak</th>
+<th>v12 Design</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total_Phosphate</strong></td>
+<td>0.67-49.88 mM</td>
+<td>49.27 mM</td>
+<td><strong>15-75 mM</strong></td>
+<td>Shift Higher (+30 mM)</td>
+</tr>
+<tr>
+<td><strong>(NH₄)₂SO₄</strong></td>
+<td>1.36-99.99 mM</td>
+<td>85.11 mM</td>
+<td><strong>30-150 mM</strong></td>
+<td>Shift Higher (+30/+50)</td>
+</tr>
+<tr>
+<td><strong>Succinate</strong></td>
+<td>1.69-148.96 mM</td>
+<td>59.82 mM</td>
+<td><strong>0.8-150 mM</strong></td>
+<td>Expand Downward (-50%)</td>
+</tr>
+<tr>
+<td><strong>Methanol</strong></td>
+<td>15.83-149.28 mM</td>
+<td>140.76 mM</td>
+<td><strong>55-225 mM</strong></td>
+<td>Shift Higher (+40/+75)</td>
+</tr>
+<tr>
+<td><strong>CoCl₂</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>0.2-100 µM</strong></td>
+<td>New factor</td>
+</tr>
+<tr>
+<td><strong>PQQ</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>50-5000 nM</strong></td>
+<td>New factor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rationale:</strong>
+- Phosphate, ammonium, methanol: Peaks at upper boundary → shift higher
+- Succinate: Strong growth at low end → expand downward
+- CoCl₂, PQQ: New factors with conservative ranges</p>
+<hr />
+<h2 id="ctrl_media-baseline-concentrations">ctrl_media Baseline Concentrations</h2>
+<p>Control samples use <strong>mid-range values</strong> from v10-informed factor ranges:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Concentration</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total_Phosphate</strong></td>
+<td>45.0 mM</td>
+<td>Mid-range of 15-75 mM</td>
+</tr>
+<tr>
+<td><strong>(NH₄)₂SO₄</strong></td>
+<td>90.0 mM</td>
+<td>Mid-range of 30-150 mM</td>
+</tr>
+<tr>
+<td><strong>CoCl₂</strong></td>
+<td>1.0 µM</td>
+<td>Mid-range of 0.2-100 µM</td>
+</tr>
+<tr>
+<td><strong>Succinate</strong></td>
+<td>75.0 mM</td>
+<td>Mid-range of 0.8-150 mM</td>
+</tr>
+<tr>
+<td><strong>Methanol</strong></td>
+<td>140.0 mM</td>
+<td>Mid-range of 55-225 mM (near v10 optimal: 140.76 mM)</td>
+</tr>
+<tr>
+<td><strong>PQQ</strong></td>
+<td>1.0 µM (1000 nM)</td>
+<td>Mid-range of 50-5000 nM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changes from previous baseline:</strong>
+- Phosphate: 25 → 45 mM (reflects shifted range)
+- Ammonium sulfate: 50 → 90 mM (reflects shifted range)
+- Succinate: 15 → 75 mM (reflects expanded range)
+- Methanol: 125 → 140 mM (closer to v10 optimal)</p>
+<hr />
+<h2 id="fixed-components-all-wells">Fixed Components (All Wells)</h2>
+<p>Present at constant concentration in all experimental and control wells:</p>
+<h3 id="lanthanides-chelators">Lanthanides &amp; Chelators</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Concentration</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Citrate</strong> (Na₃C₆H₅O₇)</td>
+<td>45.6 µM (0.0456 mM)</td>
+<td>Trace metal chelator</td>
+</tr>
+<tr>
+<td><strong>NdCl₃</strong></td>
+<td>2 µM (0.002 mM)</td>
+<td>XoxF-MDH lanthanide cofactor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trace-metals-protocol-specified">Trace Metals (Protocol-Specified)</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Concentration</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ZnSO₄</strong></td>
+<td>1.2 µM</td>
+<td>Metalloenzymes</td>
+</tr>
+<tr>
+<td><strong>MnCl₂</strong></td>
+<td>1 µM</td>
+<td>Manganese cofactor</td>
+</tr>
+<tr>
+<td><strong>FeSO₄</strong></td>
+<td>18 µM</td>
+<td>Cytochromes, Fe-S clusters</td>
+</tr>
+<tr>
+<td><strong>Mo</strong> (ammonium molybdate)</td>
+<td>2 µM</td>
+<td>Molybdoenzymes</td>
+</tr>
+<tr>
+<td><strong>CuSO₄</strong></td>
+<td>1 µM</td>
+<td>Oxidases</td>
+</tr>
+<tr>
+<td><strong>Na₂WO₄</strong></td>
+<td>0.33 µM</td>
+<td>Tungsten enzymes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="buffer-magnesium">Buffer &amp; Magnesium</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Concentration</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PIPES</strong> buffer</td>
+<td>30 mM (pH 6.75)</td>
+<td>pH control</td>
+</tr>
+<tr>
+<td><strong>MgCl₂</strong></td>
+<td>0.5 mM</td>
+<td>Mg²⁺ for enzymes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total fixed osmolarity:</strong> ~31.7 mOsm</p>
+<hr />
+<h2 id="design-specifications">Design Specifications</h2>
+<h3 id="experimental-structure">Experimental Structure</h3>
+<ul>
+<li><strong>Unique conditions:</strong> 69</li>
+<li><strong>Replicates per condition:</strong> 4</li>
+<li><strong>Total experimental runs:</strong> 276</li>
+<li><strong>Control wells:</strong> 12 (4 ctrl_media per plate)</li>
+<li><strong>Total wells:</strong> 288</li>
+<li><strong>Plates:</strong> 3 × 96-well plates</li>
+</ul>
+<h3 id="design-method">Design Method</h3>
+<ul>
+<li><strong>Method:</strong> MaxPro Optimal with Optimal Blocking (MAXPRO_OPTBLOCK_WITH_CONTROLS)</li>
+<li><strong>Space-filling quality:</strong> MaxPro criterion optimized</li>
+<li><strong>Blocking:</strong> Optimal blocking across 3 plates</li>
+<li><strong>Randomization:</strong> Well positions randomized (seed: 42)</li>
+</ul>
+<h3 id="constraints">Constraints</h3>
+<ul>
+<li><strong>Osmolarity:</strong> Max 768.3 mOsm for variables (accounts for 31.7 mOsm fixed)</li>
+<li><strong>C:N ratio:</strong> Optimized for M. extorquens</li>
+<li><strong>Minimum pipetting:</strong> 10 µL</li>
+</ul>
+<hr />
+<h2 id="output-files-generated">Output Files Generated</h2>
+<h3 id="core-design-files">Core Design Files</h3>
+<pre><code>data/designs/MP_latinhypercube/plate_designs_v12_maxprooptblock_long/
+├── factors_v12.json                   # Factor definitions with v10-informed ranges
+├── design_matrix_v12.csv              # 69 unique conditions
+├── pipetting_protocol_v12.csv         # 288 wells with formulations
+├── replicate_mapping_v12.csv          # Replicate assignments
+├── control_mapping_v12.csv            # 12 ctrl_media wells
+├── block_assignments_v12.csv          # Plate blocking structure
+├── complete_formulations_v12.json     # Full ingredient breakdown
+└── validation_report_v12.yaml         # Schema validation results
+</code></pre>
+<h3 id="stock-solution-recipes">Stock Solution Recipes</h3>
+<pre><code>├── stock_solutions_v12.tsv            # All stock solutions
+├── citrate_stock_recipe.tsv           # Citrate + trace metals (1000×)
+├── ndcl3_stock_recipe.tsv             # NdCl₃ stock (1000×)
+├── phosphate_stock_recipe.tsv         # Phosphate buffer (10×)
+├── pipes_buffer_stock_recipe.tsv      # PIPES + MgCl₂ (10×)
+└── trace_metal_stock_recipe.tsv       # Trace metal solution (1000×)
+</code></pre>
+<h3 id="documentation">Documentation</h3>
+<pre><code>├── README_v12.md                      # Quick reference
+├── DESIGN_CRITERIA_v12.md             # Design strategy &amp; rationale
+├── design_quality_metrics_v12.yaml    # Quality assessment
+└── data_collection_template_v12.csv   # Experimental data template
+</code></pre>
+<hr />
+<h2 id="verification">Verification</h2>
+<h3 id="factor-ranges">Factor Ranges ✅</h3>
+<pre><code class="language-bash">$ cat data/designs/MP_latinhypercube/plate_designs_v12_maxprooptblock_long/factors_v12.json
+</code></pre>
+<ul>
+<li>Total_Phosphate: 15-75 mM ✓</li>
+<li>(NH₄)₂SO₄: 30-150 mM ✓</li>
+<li>Succinate: 0.8-150 mM ✓</li>
+<li>Methanol: 55-225 mM ✓</li>
+<li>CoCl₂: 0.0002-0.1 mM (0.2-100 µM) ✓</li>
+<li>PQQ: 0.00005-0.005 mM (50-5000 nM) ✓</li>
+</ul>
+<h3 id="control-concentrations">Control Concentrations ✅</h3>
+<pre><code class="language-bash">$ grep &quot;ctrl_media&quot; data/designs/.../pipetting_protocol_v12.csv | head -1
+</code></pre>
+<ul>
+<li>Total_Phosphate: 45.0 mM ✓</li>
+<li>(NH₄)₂SO₄: 90.0 mM ✓</li>
+<li>CoCl₂: 1.0 µM ✓</li>
+<li>Succinate: 75.0 mM ✓</li>
+<li>Methanol: 140.0 mM ✓</li>
+<li>PQQ: 1000 nM (1 µM) ✓</li>
+<li>Citrate: 0.0456 mM (45.6 µM) ✓</li>
+</ul>
+<h3 id="fixed-components">Fixed Components ✅</h3>
+<p>All wells include protocol-specified trace metals, PIPES buffer, MgCl₂, citrate, and NdCl₃.</p>
+<hr />
+<h2 id="documentation-updated">Documentation Updated</h2>
+<h3 id="files-modified">Files Modified</h3>
+<ol>
+<li><strong><code>scripts/generate_v12_maxpro_design_long.py</code></strong></li>
+<li>Factor ranges updated with v10 recommendations</li>
+<li>ctrl_media updated to v10-informed mid-range values</li>
+<li>
+<p>Docstring updated with v10-informed rationale</p>
+</li>
+<li>
+<p><strong><code>docs/MP_MEDIUM_BASELINE_v12.md</code></strong></p>
+</li>
+<li>Variable factor ranges updated (15-75 phosphate, 30-150 ammonium, etc.)</li>
+<li>ctrl_media baseline values updated (45, 90, 75, 140 mM)</li>
+<li>Version updated to "v12 (Protocol-Aligned + v10-Informed Ranges)"</li>
+</ol>
+<h3 id="files-created">Files Created</h3>
+<ol>
+<li><strong><code>docs/V12_DESIGN_RATIONALE.md</code></strong></li>
+<li>Complete rationale for v10-informed factor ranges</li>
+<li>Comparison table: v10 design → v10 analysis → v12 design</li>
+<li>
+<p>Workflow integration documentation</p>
+</li>
+<li>
+<p><strong><code>docs/V12_GENERATION_SUMMARY.md</code></strong> (this file)</p>
+</li>
+<li>Summary of all v12 updates</li>
+<li>Verification checklist</li>
+<li>Complete design specifications</li>
+</ol>
+<hr />
+<h2 id="agentic-workflow-demonstrated">Agentic Workflow Demonstrated</h2>
+<p>This v12 design demonstrates the complete data-driven workflow:</p>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│ v10 Experimental Results (288 measurements)                  │
+└──────────────────────────┬───────────────────────────────────┘
+                           ↓
+┌──────────────────────────────────────────────────────────────┐
+│ ExperimentalAnalysisAgent                                    │
+│ outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis/                           │
+│ - Processed data (normalized, raw)                           │
+│ - Growth curves, dose-response                               │
+│ - Statistical analysis                                       │
+└──────────────────────────┬───────────────────────────────────┘
+                           ↓
+┌──────────────────────────────────────────────────────────────┐
+│ ClusteringAgent                                              │
+│ outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_clustering/                │
+│ - Cluster assignments (growth, ingredients)                  │
+│ - Clustered heatmaps                                         │
+│ - Pattern identification                                     │
+└──────────────────────────┬───────────────────────────────────┘
+                           ↓
+┌──────────────────────────────────────────────────────────────┐
+│ DesignRecommendationAgent (NEW!)                             │
+│ outputs/recommendations_for_v11.yaml                         │
+│ - Factor range recommendations                               │
+│ - Priorities (high/medium/low)                               │
+│ - Design strategy                                            │
+│ - Quality assessment (HIGH confidence)                       │
+└──────────────────────────┬───────────────────────────────────┘
+                           ↓
+┌──────────────────────────────────────────────────────────────┐
+│ Human Review &amp; Protocol Alignment                            │
+│ - Validate recommendations                                   │
+│ - Incorporate protocol specifications                        │
+│ - Balance empirical data with constraints                    │
+└──────────────────────────┬───────────────────────────────────┘
+                           ↓
+┌──────────────────────────────────────────────────────────────┐
+│ v12 Design Generation                                        │
+│ scripts/generate_v12_maxpro_design_long.py                   │
+│ data/designs/MP_latinhypercube/plate_designs_v12_..._long/   │
+│ - 69 conditions × 4 replicates = 276 runs                    │
+│ - v10-informed factor ranges                                 │
+│ - Protocol-aligned fixed components                          │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<ol>
+<li><strong>Review design files</strong> in <code>data/designs/MP_latinhypercube/plate_designs_v12_maxprooptblock_long/</code></li>
+<li><strong>Prepare stock solutions</strong> using recipes in <code>*_stock_recipe.tsv</code> files</li>
+<li><strong>Set up plate layout</strong> according to <code>pipetting_protocol_v12.csv</code></li>
+<li><strong>Run experiment</strong> and collect OD600 data using <code>data_collection_template_v12.csv</code></li>
+<li><strong>Analyze v12 results</strong> using ExperimentalAnalysisAgent and ClusteringAgent</li>
+<li><strong>Generate v13 recommendations</strong> using DesignRecommendationAgent</li>
+</ol>
+<hr />
+<h2 id="key-achievements">Key Achievements</h2>
+<p>✅ <strong>Data-driven design</strong>: Factor ranges informed by v10 experimental results
+✅ <strong>Protocol alignment</strong>: Fixed components match experimental protocol
+✅ <strong>Baseline updated</strong>: ctrl_media reflects v10-informed mid-range values
+✅ <strong>Documentation complete</strong>: All changes documented with rationale
+✅ <strong>Schema compliant</strong>: Follows naming conventions and LinkML validation
+✅ <strong>Reproducible</strong>: Random seed (42) ensures reproducible randomization
+✅ <strong>Agentic workflow</strong>: Demonstrates agent → recommendations → human → design loop</p>
+<hr />
+<p><strong>Generation Time:</strong> 46.1 seconds (MaxPro optimization)
+<strong>Quality:</strong> HIGH confidence (based on v10 analysis)
+<strong>Status:</strong> ✅ READY FOR EXPERIMENTAL USE</p>
+<hr />
+<p><em>Generated by MicroGrowAgents v12 design pipeline</em>
+<em>Date: 2026-02-11</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

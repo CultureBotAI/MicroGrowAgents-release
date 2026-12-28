@@ -1,0 +1,1827 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/UPSTREAM_BINARY_SOURCE_AUDIT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Upstream binary/source audit - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#upstream-binarysource-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Upstream binary/source audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#candidate-and-delivery-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Candidate and delivery boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-evidence-establishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evidence establishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exceptions-are-component-specific" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions are component-specific
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-incorporation-investigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source-incorporation investigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#work-still-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work still required
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rechecking-and-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rechecking and retention
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="upstream-binarysource-audit">Upstream binary/source audit</h1>
+<p>Technical scope, source-incorporation evidence and remaining work for
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1457">#1457</a>, assessed
+2026-10-19. This is a reconciliation of the retained October 14 publication
+dependency candidate and October 15 source review, extended with passive source,
+compiler-record and native-symbol inspections. Exhaustive source closure and
+closed-source licensing clearance remain pending.</p>
+<p>The owner's selected licensing model and newly relayed third-party distribution
+conditions are recorded in <a href="../LICENSING_MODEL/">Licensing model and decision context</a>.
+That policy includes an unmodified-library condition for the stated GCC exception
+allowance; it does not settle the separately recorded Bison or LLVM exceptions.</p>
+<h2 id="candidate-and-delivery-boundary">Candidate and delivery boundary</h2>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/audit-scope.json">scope record</a> identifies
+candidate code <code>8a85667ce82e3a4648c2dc5c525bcfd51d0b5702</code>. The candidate is separate
+from the current development environment. The owner intends to supply MGA and
+installation instructions, with customers obtaining dependencies and supplying
+Python and the operating system themselves. No bundled interpreter or container
+is assumed. On October 19 the owner selected the retained Linux and macOS ARM64
+profiles, including their custom builds, for this audit. This does not establish
+support for other platforms or finalize a customer installation specification.</p>
+<p>User downloads change which artifacts MGA redistributes. They do not, by
+themselves, establish compatibility of the combined software or grant an exception
+for unrelated code. The retained candidate also uses custom dependency builds:
+Requests, SciPy on macOS, and NumPy, SciPy and scikit-learn on Linux. Ordinary PyPI
+versions are not interchangeable with those exact candidate artifacts. An
+immutable installation specification remains required before release. The
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/custom-acquisition-plan.md">selected acquisition plan</a>
+uses separate project-hosted, hash-pinned downloads for these five artifacts.
+The specific host, URLs, approved accompanying materials and hosted-install
+acceptance remain pending; planning approval does not authorize publication.
+The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/custom-acquisition-contract">draft acquisition contract</a>
+binds those exact custom wheels and their metadata to supported profiles. It
+refuses installation, leaves publication fields unset and does not replace the
+still-required complete manifest of accepted upstream artifacts.
+The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/upstream-acquisition-inventory">upstream acquisition inventory</a>
+adds the candidate's complete locked runtime dependency closure for each selected
+profile. It distinguishes retained artifacts and reviewed metadata from proposed
+downloads and unresolved archive choices. Its historical-identity limitations
+remain explicit; this draft neither selects replacements nor authorizes installation.
+No dependency or scientific-result change is made by this audit.</p>
+<h2 id="what-the-evidence-establishes">What the evidence establishes</h2>
+<p>Fresh results are retained with their original-to-portable hash bindings in the
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/records/retention.json">retention manifest</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux archives</td>
+<td>163/163 hashes match: 15 upstream wheels, 3 custom wheels, 18 package sources, 4 native sources, 123 crate sources</td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/records/upstream-audit-linux-full-v3/summary.json">Linux summary</a></td>
+</tr>
+<tr>
+<td>Linux native inventory</td>
+<td>332/332 previous hashes match; 334 native members detected</td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/records/upstream-audit-linux-full-v3/verification-manifest.json">Verification manifest</a></td>
+</tr>
+<tr>
+<td>macOS native inventory</td>
+<td>332/332 previous hashes match; 17/18 package inventories complete; NumPy has two extra archives</td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/records/mac-native-audit-final/summary.json">macOS summary</a></td>
+</tr>
+<tr>
+<td>Retained Linux publisher attestations</td>
+<td>9 cryptographically verified; 6 unavailable in the prior retrieval record; 3 independently scoped custom builds</td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/records/publisher-signature-new-final-v2.json">Publisher receipt</a></td>
+</tr>
+</tbody>
+</table>
+<p>The six unavailable publisher records are not a claim that no attestations exist
+today. No publisher-signature coverage is asserted for the macOS wheels by the
+Linux verification run.</p>
+<p>The previous Linux review records 18 compiled distributions and 332 native-file
+entries. Its source inventory covers 18 package archives, four additional native
+source components and 123 locked Rust crate versions. Those crate versions are a
+conservative lockfile union, including development and other-target dependencies;
+they are not a compiler inclusion graph. Representative runtime probes mapped
+276 native records. The 56 not mapped by those probes cannot be excluded on that
+basis.</p>
+<p>Fresh wheel inspection checks every member for native signatures and library,
+object or archive suffixes. It preserves the previous inventory and reports
+unexpected members. The earlier native inventory omitted NumPy's
+<code>numpy/_core/lib/libnpymath.a</code> and <code>numpy/random/lib/libnpyrandom.a</code> on both
+platforms; this is tracked in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1458">#1458</a>. Both comparison
+runs correctly remain nonzero for that omission, even where every previously
+recorded hash matches.</p>
+<p>The matching macOS NumPy payload belongs to the <code>macosx_14_0_arm64</code> wheel. The
+<code>macosx_11_0_arm64</code> alternative has different native bytes and additional GNU
+runtime libraries. Platform compatibility alone does not establish historical
+identity. The checks establish native-payload agreement with a retained installed
+inventory, not recovery of an original installer log or proof that every Python
+file in the original installation matched the selected wheel.</p>
+<p>The omitted NumPy archives have identifiable source targets in the retained
+<code>numpy/_core/meson.build</code> and <code>numpy/random/meson.build</code>. The source records include
+NumPy BSD terms and relevant permissive notices for the math and random sources.
+Their omission is not evidence of a newly discovered GPL component. Exact object,
+generated-header and compiler-input attribution remains part of #1457.</p>
+<p>Publisher verification uses the pinned official <code>pypi-attestations==0.0.30</code>
+verifier against wheel bytes and retained provenance, with an independently
+specified expected repository. Matplotlib's source repository and release
+publisher repository differ: its
+<a href="https://matplotlib.org/devdocs/devel/release_guide.html#build-binaries">official release guide</a>
+documents <code>matplotlib/matplotlib-release</code>. That relationship must be recorded
+explicitly, not inferred solely from an attestation's own claim. As explained in
+the <a href="https://docs.pypi.org/attestations/consuming-attestations/">PyPI verification guide</a>,
+verification binds an artifact to its expected publisher. It does not supply a
+complete list of inputs incorporated into a build.</p>
+<h2 id="exceptions-are-component-specific">Exceptions are component-specific</h2>
+<p>The retained Linux profile contains GCC runtime libraries. The
+<a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html">GCC Runtime Library Exception</a>
+permits qualifying combinations with independent modules under other terms,
+subject to its conditions. That is not an exception for every dependency.</p>
+<p>DuckDB 1.4.3 also contains a generated Bison 2.3 parser skeleton. Its recorded
+grant is <code>GPL-2.0-or-later WITH Bison-exception-2.2</code>, a separate
+<a href="https://spdx.org/licenses/Bison-exception-2.2.html">Bison exception</a>. A description
+limited to the GCC exception would omit this component. Notice, source-delivery
+and exception requirements must be evaluated for the actual selected components
+and delivery model by the designated licensing reviewer. MGA's licence is
+unchanged.</p>
+<h2 id="source-incorporation-investigation">Source-incorporation investigation</h2>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/incorporation">component records</a>
+separate observed binary references, recorded build inputs, release-recipe
+selection and unresolved historical inputs. A source listed in an archive is
+not automatically a source compiled into the wheel. A compiled source is not
+automatically code retained by the final linker. The records preserve these
+distinctions and source-specific licence expressions for review.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/component-material-matrix">component/material matrix</a>
+joins the existing component records to exact artifact identities and retained
+notice/source materials. Coverage of recorded components is separate from proof
+that all historically incorporated sources are known. The matrix retains unresolved
+bindings and reviewer actions; it does not elect grants or establish that approved
+materials accompany an actual release.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/numerical-source-notices">numerical source-grant supplement</a>
+preserves literal source-specific notices and alternatives from retained NumPy,
+SciPy and scikit-learn sources. It joins those source identities to the recorded
+Linux compile/link roles, retaining the weaker macOS source-correlation boundary.
+Its receipt owns the exact selection and missing-text actions. It supplements the
+project-level summaries without changing prior evidence, selecting a licence
+alternative or claiming complete release-notice coverage.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/numerical-notice-associations">bounded numerical notice associations</a>
+connect specific retained component records to exact whole notices or selected
+source excerpts. The packet records its finite scope, profile qualifications and
+generated-input relationships. It supplements the original component/material
+matrix without changing its recorded coverage or resolving complete component
+obligations.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/ryu-source-notice">Ryu source-notice follow-up</a>
+recovers the full upstream Apache text at immutable source revisions whose
+selected files match the pinned SciPy sources. SciPy's own pinned bundled-licence
+record describes Ryu under Boost. Both facts are retained as source and publisher
+evidence; this audit makes no licence election and does not identify a unique
+historically consumed Ryu checkout. The original missing-text record is preserved.</p>
+<table>
+<thead>
+<tr>
+<th>Components</th>
+<th>Additional evidence</th>
+<th>Remaining limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux NumPy, SciPy and scikit-learn</td>
+<td>Retained compiler databases, Ninja dependency records, source-member hashes and Meson installation maps bind respectively 21, 114 and 69 raw native wheel members to retained build outputs. All repaired native payloads match the final candidate.</td>
+<td>System headers outside the retained build root, final static archive selection and some compiler-runtime contributions remain unresolved. Auditwheel changes raw bytes; raw-to-final equality is not asserted.</td>
+</tr>
+<tr>
+<td>macOS numerical packages</td>
+<td>Exact selected wheel identities and retained custom SciPy compiler/build records are assessed separately. NumPy's two additional static archives are retained in the inventory.</td>
+<td>Linux build records do not establish macOS incorporation. The original macOS build directories were not present at their recorded paths; this is not a claim that no other copy exists.</td>
+</tr>
+<tr>
+<td>Pillow</td>
+<td>Exact source archives and release recipes identify nested libavif codecs, vendored sources and defined symbols. macOS zlib-ng and Linux's external zlib are distinguished.</td>
+<td>The complete historical moving dependency cache, generated configuration and final link records remain unavailable.</td>
+</tr>
+<tr>
+<td>Pydantic Core and rpds</td>
+<td>Native references identify Rust compiler revisions; offline target graph resolution distinguishes libraries, host tools and generators. Compiler-library sources and their individual licence exceptions are retained separately from package lockfiles.</td>
+<td>Current recipe resolution does not recover historical generated outputs, macro expansion, PGO data or every linked object.</td>
+</tr>
+<tr>
+<td>Header and generated-code consumers</td>
+<td>Wheel metadata, native version references, source recipes and vendored notices narrow Cython, mypyc, cppy, pybind11 and LibYAML attribution.</td>
+<td>Version agreement alone does not prove the exact generated source and header bytes used historically.</td>
+</tr>
+<tr>
+<td>DuckDB, Matplotlib, HiGHS and RapidFuzz</td>
+<td>Release source selection, pinned subprojects and native observations distinguish incorporated components from optional targets and dynamically loaded extras.</td>
+<td>Source configuration is conditional evidence; it does not alone prove every historical exclusion. Optional code remains scoped explicitly.</td>
+</tr>
+</tbody>
+</table>
+<p>The corrected NumPy compiler database contains <strong>173 native object outputs and
+nine generated-source outputs</strong>, not 182 native objects. The corresponding SciPy
+and scikit-learn databases contain 1,153 and 73 native object outputs. These are
+build-database counts, not counts of distinct linked objects. Dependency headers
+outside the retained <code>/work</code> tree were not substituted with files from this Mac.
+The recorded Docker image could not be inspected because its daemon endpoint was
+unavailable; no engine, container or candidate program was started.</p>
+<p>A separate <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/linux-link-feasibility.json">retained-link feasibility record</a>
+identifies the explicit Ninja prerequisites for the final shared targets. The
+subsequent <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/link-lineage">Linux link-lineage records</a>
+verify supported retained link-command templates and distinguish actual object and
+archive arguments from prerequisites and option operands. They join source and
+generated-input identities, object bytes, regular/thin archive membership, final
+targets and raw/repaired/candidate wheel payloads. The indexed records own the
+package counts, including SciPy's compiled objects outside the shared-link input
+lists. A compilation database is not the final inclusion list.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/openblas-link-lineage">OpenBLAS supplement</a>
+joins the retained static archive to object bytes and the subset of intact logged
+compile-command candidates whose source files match the pinned source archive.
+It records explicit whole-archive submission and matching executable sections in
+the raw and repaired libraries, while retaining every changed ELF section.
+Unresolved command mappings, implicit LLVM runtime inputs and final source-section
+survival remain separate limitations. Full selected notices accompany the record.</p>
+<p>Link-recipe inputs do not establish which archive members were extracted or which
+sections survived. A <code>find</code> search, including ignored files, found no retained
+response files or link maps in the three inspected build trees. Supported response
+contents are derived from the retained rule templates and bindings; they are not
+recovered historical response-file bytes. No build command was executed.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/debian-headers">Debian header records</a>
+recover the exact declared Clang, glibc, Linux userspace and libstdc++ development
+packages from the official snapshot service. Binary controls, source descriptor
+identity and the selected source archive checksums agree. Matched header paths and
+source notices narrow the external-input gap. They do not prove the original
+installed header bytes or that inline/template code survived linking. Large
+original-source archives were not downloaded. A later
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/debian-signatures">signature supplement</a>
+authenticates all four retained source descriptors against the official Debian
+key service, with separate current key-state checks. It preserves the earlier
+unsigned-recovery receipts and does not authenticate source payloads, binary
+packages or historical installed bytes. Complete byte-level historical
+system-input closure remains open.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/ubuntu-runtime-base-lineage">Ubuntu runtime base packet</a>
+recovers the immutable image index recorded by the retained Linux runtime build,
+its ARM64 manifest and base layer. The layer's uncompressed digest matches the
+first layer in the retained final-image inspection. Its libgcc and libstdc++
+members match their in-layer package inventories; full notices and the four
+original build/image/package records accompany their hashes. These Ubuntu runtime
+packages are distinct from the Debian development headers above. The packet does
+not recover the final tested runtime's native bytes or establish that the upstream
+GCC source was unmodified. No container or candidate binary was executed.</p>
+<p>A <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/header-crosswalk">correlated header crosswalk</a>
+joins the recovered Debian header-package paths to the recorded Linux compilation
+and link inputs. It retains literal file-comment evidence and distinguishes direct object
+inputs, submitted archive candidates, separately shipped archives and objects
+outside the shared-link input lists. Unmarked files and unresolved package
+symlinks remain explicit. Observed grant/exception text supports file-specific
+review; it does not elect a licence or establish original installed-header
+equality, archive extraction or final machine-code survival. The packet's summary
+owns the coverage counts. Its offline verifier binds the reviewed extraction
+record; repeating source extraction additionally requires the retained recovered
+headers. CPython and macOS SDK/header questions remain separate.</p>
+<p>A separate <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/header-symlink-targets">package-symlink supplement</a>
+resolves the seven recorded Linux userspace-header links within the same pinned
+Debian archive, without following host filesystem links. It preserves the target
+bytes and their literal notices. The crosswalk keeps its original unresolved-link
+states; this supplementary package correlation does not establish historical
+installed bytes or final code survival.</p>
+<p>The separate review under <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1468">#1468</a>
+checks duplicate-input handling, literal comment extraction and the offline
+binding to independently reviewed source extractions. Failed probes and their
+corrected outcomes remain in retained evidence.</p>
+<p>Pillow's upstream <a href="https://github.com/python-pillow/Pillow/pull/10194">PR 10194</a>
+clarifies the FriBiDi shim's MIT-CMU licence and explicitly corrects the 12.3.0
+SBOM's LGPL label. The audit retains that upstream statement and the exact
+release-file evidence. It does not assert byte equality with the later shim:
+intervening functional changes exist. This clarification does not change the
+terms of an actual GNU FriBiDi library if one is separately incorporated.</p>
+<p>All-member scans of the inspected Matplotlib and DuckDB wheels identify notice
+aggregation questions under <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1462">#1462</a>
+for the release reviewer. Those observations describe the
+contents of the inspected archives; external documentation may supply notices,
+and applicable obligations depend on the selected grants and delivery model.
+They are not a finding that a permissively licensed component is GPL-covered.</p>
+<p>A <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/notice-review">technical notice packet</a>
+records source-specific conditions and a proposed PostgreSQL notice. The parser's
+immutable import history identifies the PostgreSQL 10.x family; retrieved mutable
+PR metadata identifies a libpg_query commit whose source declarations agree on
+10.5. The corresponding upstream COPYRIGHT is retained at its exact hash. Later
+imports, final binary selection and the applicable accompanying materials remain
+for review. This notice does not replace the wrapper's BSD notice or the Bison
+exception, and the packet is not an approved release-notice collection.</p>
+<p>A separate <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/notice-collection">draft notice collection</a>
+preserves the bound wheel notices and supplemental source notices as exact bytes.
+Its recipe maps each material to the selected artifact and component, retaining
+unelected alternatives, platform distinctions and unresolved delivery actions.
+The offline verifier checks file integrity and those bindings; optional wheel
+inputs are checked against their exact identities. This is a draft for the four
+inspected Matplotlib/DuckDB wheels, not an approved or exhaustive release collection.
+The selected distribution and licensing-review decisions remain required under #1462.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/header-package-notices">additional package notice draft</a>
+extends this review to the retained header/generated-code consumers. Its authored
+selection owns the package scope, complete named wheel notices, source-specific
+grants and candidate/build/generator roles. The FontTools entry preserves the
+Apache declarations for the selected cu2qu and qu2cu sources and the complete
+external notice already present in both wheels. Replay checks exact input and
+output identities; it does not recover missing historical generated code or
+approve the draft for distribution.</p>
+<p>A <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/remaining-native-notices">further draft notice collection</a>
+binds retained Pillow, HiGHS, Pydantic Core and rpds-py wheel notices and supplemental
+source texts to their platform and component scopes. It keeps Cargo target, host
+build and proc-macro roles distinct, preserves unelected alternatives and records
+unavailable historical evidence. The HiGHS pdqsort grant correction is tracked in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1471">#1471</a>; binding checks
+and their review findings are tracked in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1472">#1472</a>. Exact notice
+bytes and source correspondence do not establish historical source selection or
+approve the collection for a release.</p>
+<p>The follow-up review under <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1463">#1463</a>
+separately tests link-argument classification, source-descriptor identity/checksums
+and metadata filename containment. Original receipts and failed probes are retained.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/macos-publisher-lineage">macOS publisher/runtime supplement</a>
+binds the exact scikit-learn wheel to verified publisher provenance and matching
+staging metadata. Its build recipe names a fixed OpenMP package. The recovered
+package, source archive, patch and full notice are tied to byte-level runtime
+section comparisons. Publication identity, matching payload sections and a source
+recipe remain separate evidence; they are not a historical build attestation.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/flang-package-lineage">Flang package supplement</a>
+recovers the exact cached macOS compiler-runtime package named by the original
+acquisition record. Its file-backed runtime sections match the selected SciPy
+wheel; whole-file differences remain confined to load-command/signature regions.
+The full package and wheel notices match. This later evidence supersedes the
+original ledger's unrecovered-package-runtime limitation without rewriting it.
+Separately retained LLVM and Z3 formula/notice records concern compiler
+dependencies. They do not replace SciPy's recorded Apple Clang C/C++ compiler or
+establish Z3 inclusion in the wheel. Exact historical source/object participation,
+package signature authentication and final delivery decisions remain unresolved.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/flang-runtime-sources">runtime-source supplement</a>
+retains source-specific comments, complete notices and CMake declarations from
+the exact archive named by that package's formula. Its separate static archive
+has 88 object members with candidate source-name matches; these do not prove
+source-to-object identity or final linker extraction. The
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/flang-runtime-symbols">passive symbol supplement</a>
+shows matching complete runtime symbols and two complex-division helpers defined
+in both shared runtimes, with matching names in a separately retained compiler-rt
+archive. That archive is a candidate provider, not a verified historical input.
+Full native captures and selected compiler-rt source/grant records preserve the
+evidence without treating absent optional-library names as an exclusion proof.
+Configured source trees, generated/header inputs and exact shared-runtime
+incorporation remain unresolved.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/flang-helper-correspondence">bounded helper comparison</a>
+adds raw byte-span comparisons for the two candidate compiler helpers. Package
+and wheel spans match, while both recovered archive spans differ. Padding and
+literals remain included; no instruction differences were masked. This leaves
+historical provider identity unresolved and does not establish different source
+code. The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/llvm-source-signature">LLVM signature record</a>
+separately authenticates the package-declared source archive against a key in
+the official release key set. It establishes archive authenticity within that
+record's key-acquisition scope, not consumption by a historical build.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/libxau-lineage">Linux libXau supplement</a>
+recovers the exact declared AlmaLinux binary/source packages, spec, source archive
+and complete notices. ELF code/data/build-ID correspondence narrows Pillow's
+libXau lineage while preserving the differing dynamic-link metadata. Original
+image consumption, compiler execution and RPM signature verification remain
+unestablished. The source's name-use restriction must not disappear behind the
+short package licence label.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/provenance/license_audit/20261019/pillow-build-metadata">Pillow CI metadata supplement</a>
+distinguishes successful platform build jobs from the aggregate run outcome and
+records the pinned build-tool requirement and its image defaults. The current
+artifact inventory yielded no cache recovery. Mutable job/tag metadata and
+source-recipe defaults do not establish historical consumed inputs.</p>
+<p>The separate review under <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1465">#1465</a>
+checks those supplements' receipt, package-identity and redirect bindings. The
+complete original notices control the source descriptions where abbreviated
+registry labels are insufficient; final grant and delivery decisions remain open.</p>
+<p>Separate adversarial review of this continuation found incorrect source-member
+hash labelling, generated-source/object conflation, a wrong libsvm notice locator,
+native-inventory validation gaps, a missing zlib-ng map entry, unbound derived
+string evidence and licence expressions that omitted source-notice distinctions.
+Findings and dispositions are tracked in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1461">#1461</a>. Corrected
+receipts are new artifacts; failed canaries and earlier records remain retained.</p>
+<h2 id="work-still-required">Work still required</h2>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/license_audit/20261019/completeness-ledger.json">completeness ledger</a>
+owns the detailed open requirements. The source-incorporation records narrow
+these requirements but do not close them collectively. Principal gaps include
+exact historical Pillow dependency-cache inputs; generated source/configuration
+and selected headers; historical Rust build-script, PGO and final-link outputs;
+historical LibYAML input binding; and final build-selection evidence for optional
+or unexercised code. A matching-version source archive or package-level licence
+cannot settle these questions alone.</p>
+<p>Completion requires a per-component source, patch, generated-code, static-link,
+licence and obligation ledger tied to the exact artifacts, followed by independent
+technical review and the licensing reviewer's disposition. Source-pattern scans,
+publisher signatures and passing functional probes are complementary evidence,
+not substitutes for that ledger. Missing historical inputs may require upstream
+confirmation or a separately approved controlled build; no replacement build is
+authorized or represented as complete here.</p>
+<p>The planning estimate is <strong>5–10 engineer-days for the fixed Linux profile</strong>, plus
+<strong>2–4 engineer-days for macOS</strong>, using the retained material. This estimates
+evidence assembly, incorporation and notice review, and independent technical
+review. It excludes upstream response delays, unresolved historical recovery,
+replacement builds and their validation, additional target profiles, and legal
+review turnaround. It is not a guaranteed clearance date. #1457 remains open.</p>
+<p>The technical reviewer handoff, <code>provenance/license_audit/20261019/REVIEW_HANDOFF.md</code>
+(untracked; see <code>docs/RELEASE_CONTENT_POLICY_AUDIT.md</code> for how to restore it), maps the reviewed evidence to the remaining historical-input, notice and delivery
+decisions for both retained platforms. It preserves the five custom-artifact
+identities and does not authorize publication, substitution or licensing changes.</p>
+<h2 id="rechecking-and-retention">Rechecking and retention</h2>
+<p>The dated helpers are under <code>scripts/adhoc/</code>:</p>
+<ul>
+<li><code>audit_upstream_binary_evidence_20261019.py</code>: retained Linux archive/member
+  identity and complete wheel-native membership comparison.</li>
+<li><code>audit_macos_wheel_identity_20261019.py</code>: macOS native-payload reconciliation
+  against exact downloaded or retained wheels; does not install them.</li>
+<li><code>verify_publisher_attestations_20261019.py</code>: expected-publisher and cryptographic
+  verification with recorded tool/environment identity.</li>
+<li><code>retain_binary_audit_records_20261019.py</code>: portable JSON copies binding original
+  and transformed record hashes; local root paths become explicit placeholders,
+  and upstream document text is represented by its verified hash and immutable URL.</li>
+</ul>
+<p>Each helper provides <code>--help</code>. Supply the retained local evidence root and a new
+output path. The old evidence is local prior-session material; a fresh clone
+does not contain its full archives. New JSON receipts preserve the inputs and
+hashes actually checked. Binary/source archives remain local and are not included
+in this PR. No audited package is installed or executed by these checks. No
+production database, frozen output or source pin is touched.</p>
+<p>Separate adversarial review found fail-closed input/classification defects and a
+misleading aggregate count in the new helpers. They were reproduced with failing
+tests and fixed under
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1459">#1459</a>. The original
+nonzero inventory outcomes remain preserved. DuckDB, contourpy and publisher
+canaries preceded their respective batches; input hashes and output paths were
+checked before expanding each run. A retention canary produced only its JSON
+copy and hash manifest, with the source unchanged.</p>
+<p>The first publisher canary created Sigstore trust metadata under
+<code>~/Library/Caches/sigstore-python</code> and
+<code>~/Library/Application Support/sigstore-python</code>. These incidental caches were
+left intact; subsequent runs confined trust caches to the owned worktree. They
+contain verifier trust metadata, not installed candidate dependencies.</p>
+<p>A scoped historical-workspace search was incomplete because this command met a
+filesystem denial at <code>/private/tmp/codex-daemon-501</code>:</p>
+<pre><code class="language-bash">find /private/tmp -maxdepth 2 -type d -iname '*permissive*' -print
+</code></pre>
+<p>That path was not retried or bypassed. Archive verification used the retained
+repository-side copies; availability of every old external build directory was
+not established. The final portable records were searched with
+<code>rg --no-ignore --hidden</code>; no user-home absolute paths or credential values were
+found. The matched technical strings were a source annotation token and part of
+a library member name.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

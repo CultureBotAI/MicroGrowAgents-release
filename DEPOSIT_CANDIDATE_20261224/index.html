@@ -1,0 +1,2114 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/DEPOSIT_CANDIDATE_20261224/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Candidate technical README: the deposit specification of 2026-12-24 (#2338) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#candidate-technical-readme-the-deposit-specification-of-2026-12-24-2338" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Candidate technical README: the deposit specification of 2026-12-24 (#2338)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-payload-by-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The payload by group
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-files-that-the-execution-accounts-index-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the files that the execution accounts index are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-derived-copies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The derived copies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The derived copies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-five-kg-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the five KG files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-provenance-manifests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The provenance manifests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-public-readers-verifier-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a public reader's verifier reports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regenerating-the-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerating the records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-stage-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local stage (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-known-limit-a-clause-in-five-recorded-notes-2235" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A known limit: a clause in five recorded notes (#2235)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-page-does-not-settle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this page does not settle
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="candidate-technical-readme-the-deposit-specification-of-2026-12-24-2338">Candidate technical README: the deposit specification of 2026-12-24 (#2338)</h1>
+<p>This page records the deposit candidate of 2026-12-24 (<code>mga-deposit-2026-12-24</code>). It is the
+current specification and the only candidate the public clean tree carries. It holds 97
+payload entries, 6,487,338,675 bytes. It is the 2026-12-23 candidate with two changes, both by
+the owner's decisions of 2026-12-23
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338">#2338</a>):</p>
+<ul>
+<li><strong>One archive is added: the evaluation reports of one registered cohort of trials.</strong>
+  <code>outputs/agentic_evaluation_reports/codex_units_v1_1_evaluation_reports_2026-12-24.zip</code>
+  (4,097,919 bytes) holds what the execution account of the Codex units cohort v1.1
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/agentic_program_units_v1_1_execution_account.json"><code>agentic_program_units_v1_1_execution_account.json</code></a>)
+  indexes and neither release held: four report folders and two receipts, its 21 files, and a
+  README. The folders are the report of the completed cohort (the scores of each trial and of the
+  deterministic comparators, the table by model group and arm, the summary and the audit of the
+  traces), the descriptive statistics by model group, arm and endpoint, a diagnostic of the
+  concentration units in the selected factors, and two plots of the frozen scores. The receipts are
+  those of the cohort's audit and of its preservation. Each file is in the archive under the path
+  the account gives it, so the account's hashes can be checked against it.</li>
+<li><strong>One receipt ships as a masked copy.</strong> The preservation receipt holds a home path with a user
+  name and is not released. The copy differs from it only in that path, where the user name is
+  <code>&lt;user&gt;</code>, so it does not have the SHA-256 the account gives. The archive's
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/evaluation_reports_archive_2026-12-24.json">record</a>
+  gives the SHA-256 of both, and of every other file.</li>
+<li><strong>One archive, not 21 files.</strong> Zenodo takes at most 100 files in one record, and the candidate
+  already had 96 entries.</li>
+<li><strong>Terms.</strong> The reports, the plots and the receipts were written by the project's code and carry
+  the project's CC BY 4.0 data licence. The factor selections that the reports score and repeat
+  were written by AI models in the trials and keep the terms of the trial records (below). These
+  terms apply the owner's earlier decisions to the new files; the owner made no separate decision
+  about them.</li>
+<li><strong>The deposit copies of the provenance manifests were built again</strong>
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2337">#2337</a>). The Round-1 and Round-2
+  manifests describe one gap, about the knowledge-graph edges that the production database lost
+  on loading, with a corrected text. The four copies, the masked result file beside them and
+  their record have this candidate's date: <code>data/provenance/deposit_views/2026-12-24/</code> and
+  <code>manifest_views_2026-12-24.json</code>. The masked result file has the bytes it had.</li>
+<li><strong>Everything else is carried.</strong> The other 90 entries have the path, size and SHA-256 they had
+  in the 2026-12-23 candidate.</li>
+</ul>
+<p>A second record made for this candidate is not a payload entry: it says where each file that
+the three execution accounts index is (<a href="#where-the-files-that-the-execution-accounts-index-are">below</a>).</p>
+<p><strong>The Codex trial records have their own terms</strong> (owner decision of 2026-12-03). The responses and the
+tool calls were written by an AI model, every record says so, and the records are not covered by
+the project's CC BY 4.0 data licence. They are in the deposit only: neither the development
+repository nor the public tree carries them. The records of the Claude trials are not in this
+candidate. They are in the repository, in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/trial_records/README.md"><code>provenance/trial_records</code></a>.</p>
+<p>At least 55 of the Codex trial records repeat short excerpts copied from papers, which were part of the evidence
+the model was given. The owner decided on 2026-12-04 that the excerpts can be published as they are
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1917">#1917</a>).</p>
+<p>The 2026-12-23 candidate and its records are history in the development repository. This page
+repeats what a reader needs from that candidate's page, since the public tree does not carry it.</p>
+<p><strong>What the rest of the payload holds.</strong> It applies the owner's decisions of 2026-11-29 to
+2026-12-23:</p>
+<ul>
+<li><strong>The archive of the fault-review surveys</strong>
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2334">#2334</a>;
+  <code>outputs/fault_review/fault_review_surveys_2026-12-23.zip</code>). It holds the two blank surveys of
+  the fault-handling review as they were issued, and one table for each of the four returned
+  copies with the marks in it. Under <code>model_reviewers/</code> it holds twelve more files: for each of
+  three AI models and each survey, one table of marks and the model's reply that the table was
+  read from, which gives the model's reason for each mark. Its README describes all of them.</li>
+<li><strong>The model reviewers are an exploratory addition, not human review.</strong> They were asked after the
+  returned copies were scored, they are not part of either round's declared review, and no
+  registered result rests on them. A fourth model gave no copy, because another model answered in
+  its place on every run; its replies are not in the archive.
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/fault_review/README.md"><code>provenance/fault_review/README.md</code></a> says how the
+  models were asked and what limits the addition has.</li>
+<li><strong>The surveys' terms.</strong> The surveys' own text and the four tables of marks of the returned copies
+  carry CC BY 4.0. The answers the surveys quote, and the model reviewers' tables and replies, were
+  written by AI models and keep the terms of the trial records. No file names a reviewer:
+  each returned copy's table has a role label. The
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/fault_review_surveys_decisions_2026-12-23.json">decisions</a>
+  say which files, how the copies are labelled and under which terms, and the
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/fault_review_surveys_archive_2026-12-23.json">record</a>
+  gives each file's identity. Not in the archive: the four returned Word files, the reviewers'
+  written comments, the keys the copies were compared with, the model reviewers' filled Word copies
+  and the tools' raw output.</li>
+<li><strong>The three saved model objects of ART's 590 nm run are left out</strong>
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852">#1852</a>), by the owner's
+  decision of 2026-12-22. The candidates of 2026-12-01 to 2026-12-21 carried them. The person who
+  ran ART gave no terms for them and said that they may be left out, and ART's academic licence
+  does not mention trained models. The record that describes only these three files is not a
+  payload entry either. It stays in the repository, where it gives their sizes and SHA-256
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/art_590_model_objects_2026-12-01.json"><code>art_590_model_objects_2026-12-01.json</code></a>).</li>
+<li><strong>The terms of the two ingredient tables, as one archive</strong> (added on 2026-12-21). The original
+  sheet and the roles table carry CC BY 4.0 by the owner's decision of 2026-12-04
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_tables_licence_2026-12-04.json">record</a>),
+  which the owner confirmed on 2026-12-20.
+  <code>outputs/deposit_terms/ingredient_tables_terms_2026-12-21.zip</code> holds that record, the tables'
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_tables_label_2026-12-04.json">label</a>
+  and the five files of their
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_citation_updates_2026-12-04/README.md">citation updates</a>,
+  each under its repository path, with a README. Read the tables with the label: their notes
+  appear to have been drafted by an AI model, many of the papers cited beside the notes do not
+  support them, and the tables keep their bytes.</li>
+<li><strong>The owner's clearance of 2026-12-20</strong>
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/deposit_clearance_2026-12-20.json">record</a>)
+  covers the deposit's content, the records of the Codex trials among it. No statement by Berkeley
+  Lab's Intellectual Property Office is on record.</li>
+<li><strong>The ingredient-roles table</strong> (added on 2026-12-04).
+  <code>data/processed/mp_medium_ingredient_properties_with_roles.csv</code> lists the 20 ingredients of the
+  MP medium with their roles and properties. The paper calls it available, so the deposit carries
+  it.</li>
+<li><strong>The records of the 160 Codex trials, as one archive</strong> (added on 2026-12-04;
+  <code>outputs/agentic_trial_records/codex_trial_records_2026-12-04.zip</code>). There is one JSON file for
+  each of the 120 fault trials and the 40 factor-selection trials run with OpenAI's Codex CLI:
+  what the model was given, its tool calls, its answer and the registered score. The raw session
+  logs are not included.</li>
+<li><strong>Terms stated by the person who ran the experiments</strong> (2026-11-30,
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/operator_terms_2026-11-30.json"><code>operator_terms_2026-11-30.json</code></a>):
+  CC BY 4.0 for the delivered Round-2 collection, the Round-1 results, the two 590 nm tables,
+  the 590 nm run's five files and the two Round-1 workbooks. Two groups carry those terms by
+  inference, as the record says: the cited result files that derive from the Round-2
+  collection, and the six Round-1 plate tables extracted from the workbooks. The wording of
+  the attribution is still open (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411">#1411</a>).</li>
+<li><strong>The Round-1 data</strong> (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846">#1846</a>):
+  the two workbooks, the six plate tables and the marker file that tells the Nd tables'
+  reader what they measure. The five Round-1 results regenerate from these files only with
+  that marker.</li>
+<li><strong>The two workbooks ship as copies without a person's name</strong> (owner decisions of
+  2026-12-01): the arsenazo workbook's last editor is emptied, and both workbooks' record of
+  the folder they were saved in has its user name masked as <code>&lt;user&gt;</code>.</li>
+<li><strong>ART's 590 nm run</strong>: its five tracked files
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1847">#1847</a>). The run's saved model
+  objects, its local change to ART, its archive as it is and its checkpoints folder stay out.</li>
+<li><strong>The KG members</strong> (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1831">#1831</a>):
+  CC BY-NC-SA 4.0 with the credit of every source the
+  <a href="../KG_EMBEDDINGS_TERMS_REVIEW/">KG review</a> lists. The 2026-04-25 v2 embedding is not
+  deposited. The two edge files ship as copies without their stray carriage returns
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1842">#1842</a>). The cache record's
+  <code>metadata.json</code> is kept and said to describe a later build
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1843">#1843</a>).</li>
+<li><strong>The curated inputs' licence item</strong> cites #1779's decision that the data record lists
+  every licence that applies
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1835">#1835</a>), and the embedding
+  gap's coverage follows its amendment
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1858">#1858</a>,
+  <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1859">#1859</a>).</li>
+</ul>
+<p>Round 3 (the ART-guided round, operator folder <code>dbtl2/</code>) and ART's recommendations are not
+part of this release (owner decisions of 2026-11-16 and 2026-11-19). The owner cleared the
+deposit's content on 2026-12-20; the upload waits for the owner's go-ahead
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83">#83</a>). Nothing here uploads,
+reserves a DOI or publishes; the owner does those steps.</p>
+<h2 id="records">Records</h2>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What it is</th>
+<th>Made by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>provenance/deposit/candidate_2026-12-24.json</code></td>
+<td>The per-file inventory.</td>
+<td><code>scripts/adhoc/prepare_deposit_candidate_20261224.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/successor_additions_2026-12-24.json</code></td>
+<td>The selection record: each selected file's size, SHA-256, pin, scan result and open items, each derived member with both identities, and the eight files that are held: the three model objects and their record, the surveys archive of 2026-12-21, the preservation receipt as the account indexes it, and two result files held by the owner's decision of 2026-11-24 (#1778). Eight files that no manifest pins (four cited results, four Round-1 result files) rest on the fingerprints the 2026-11-26 selection took, which the row repeats.</td>
+<td><code>scripts/adhoc/prepare_deposit_candidate_20261224.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/manifest_views_2026-12-24.json</code></td>
+<td>How each manifest copy was made from its manifest of record, and which original each derived member stands for. A payload entry.</td>
+<td><code>scripts/adhoc/build_deposit_manifest_views_20261201.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/evaluation_reports_archive_2026-12-24.json</code></td>
+<td>The identity of the archive of the evaluation reports and of each file in it, the account that indexes them, and the SHA-256 of the preservation receipt and of its masked copy.</td>
+<td><code>scripts/adhoc/archive_evaluation_reports_20261224.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/account_index_check_2026-12-24.json</code></td>
+<td>Where each path that the three execution accounts index is: in the code release, in the deposit or in neither.</td>
+<td><code>scripts/adhoc/check_account_index_paths_20261224.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/fault_review_surveys_archive_2026-12-23.json</code> and <code>fault_review_surveys_decisions_2026-12-23.json</code></td>
+<td>The identity of the surveys archive and of each file in it, the archive it replaced, and the decisions about its files, labels and terms.</td>
+<td>the first by <code>scripts/adhoc/archive_fault_review_surveys_20261223.py</code>; the second written by hand</td>
+</tr>
+<tr>
+<td><code>provenance/deposit/deposit_clearance_2026-12-20.json</code></td>
+<td>The owner's clearance of 2026-12-20: what it covers, what it settles and what it does not do.</td>
+<td>written by hand</td>
+</tr>
+<tr>
+<td><code>provenance/deposit/ingredient_tables_licence_2026-12-04.json</code>, <code>ingredient_tables_label_2026-12-04.json</code> and <code>ingredient_citation_updates_2026-12-04/</code></td>
+<td>The licence of the two ingredient tables, their label and their citation updates. The archive of terms holds a copy of each.</td>
+<td>written by hand; the updates by <code>scripts/adhoc/build_ingredient_citation_updates_20261204.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/kg_edges_cleaned_2026-12-01/</code> (two records)</td>
+<td>Each edge file's identity and its cleaned copy's, the rule and the counts removed. Payload entries, unchanged.</td>
+<td><code>scripts/adhoc/clean_kg_edge_carriage_returns_1842.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/workbooks_redacted_2026-12-01/</code> (two records)</td>
+<td>Each Round-1 workbook's identity and its copy's, and what was emptied or masked. Payload entries, unchanged.</td>
+<td><code>scripts/adhoc/redact_round1_workbooks_20261201.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/art_590_model_objects_2026-12-01.json</code></td>
+<td>The sizes and SHA-256 of the three model objects, which the deposit leaves out. Not a payload entry since the 2026-12-22 candidate.</td>
+<td><code>scripts/adhoc/extract_art_590_model_objects_1852.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/private_strings_stage_mentions_20261224.json</code></td>
+<td>The reviewed result of the scan of the local stage for home paths, addresses and author fields.</td>
+<td><code>scripts/adhoc/write_stage_reviewed_lists_20261224.py</code></td>
+</tr>
+<tr>
+<td><code>provenance/deposit/release_scope_2026-11-16.json</code></td>
+<td>The release-scope registry: what the public clean tree leaves out, withholds or masks, each with its decision.</td>
+<td>edited by hand</td>
+</tr>
+</tbody>
+</table>
+<p>The archive of the evaluation reports is made by
+<code>scripts/adhoc/archive_evaluation_reports_20261224.py</code>. It reads each folder's <code>MANIFEST.json</code>
+and each receipt at the hash the account gives, and each other file of a folder at the hash and
+size that the folder's <code>MANIFEST.json</code> lists, and it refuses a folder that holds a file its
+manifest does not list. It masks the user name in the preservation receipt with the function the
+public tree uses. Like the other archives it stores its files uncompressed with fixed times, so it
+gives the same bytes each time, and its <code>check</code> step compares an archive with its record.</p>
+<p>The archive of the ingredient tables' terms is made by
+<code>scripts/adhoc/archive_ingredient_terms_20261221.py</code> from seven tracked files, and its <code>check</code>
+step compares an archive with the tracked files. The archive of trial records was made by
+<code>scripts/adhoc/archive_trial_records_20261204.py</code>. The surveys archive is made by
+<code>scripts/adhoc/archive_fault_review_surveys_20261223.py</code>, which takes each file only at the hash
+a tracked record gives: a survey at the hash in its receipt, a returned copy's table at the hash
+in the record of the copies, and a model's table and reply at the hashes in the record of the
+model reviewers' runs. It refuses a table that does not list its survey's items in order, and a
+reply whose judgements are not its table's. All three are carried as they were.</p>
+<h2 id="the-payload-by-group">The payload by group</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Members</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>art_590_run</code></td>
+<td>5</td>
+<td>9,966</td>
+</tr>
+<tr>
+<td><code>art_artifacts</code></td>
+<td>2</td>
+<td>85,300</td>
+</tr>
+<tr>
+<td><code>cited_results</code></td>
+<td>15</td>
+<td>517,191</td>
+</tr>
+<tr>
+<td><code>curated_inputs</code></td>
+<td>20</td>
+<td>179,647</td>
+</tr>
+<tr>
+<td><code>derivation_records</code></td>
+<td>4</td>
+<td>4,870</td>
+</tr>
+<tr>
+<td><code>evaluation_reports</code></td>
+<td>1</td>
+<td>4,097,919</td>
+</tr>
+<tr>
+<td><code>fault_review_surveys</code></td>
+<td>1</td>
+<td>166,142</td>
+</tr>
+<tr>
+<td><code>ingredient_roles</code></td>
+<td>1</td>
+<td>34,755</td>
+</tr>
+<tr>
+<td><code>ingredient_terms</code></td>
+<td>1</td>
+<td>254,736</td>
+</tr>
+<tr>
+<td><code>kg_caches</code></td>
+<td>2</td>
+<td>448,527,630</td>
+</tr>
+<tr>
+<td><code>kg_sources</code></td>
+<td>5</td>
+<td>6,010,932,921</td>
+</tr>
+<tr>
+<td><code>provenance_manifests</code></td>
+<td>5</td>
+<td>627,000</td>
+</tr>
+<tr>
+<td><code>redaction_records</code></td>
+<td>1</td>
+<td>2,893</td>
+</tr>
+<tr>
+<td><code>round1_data</code></td>
+<td>9</td>
+<td>268,630</td>
+</tr>
+<tr>
+<td><code>round1_results</code></td>
+<td>5</td>
+<td>2,201</td>
+</tr>
+<tr>
+<td><code>round2_collection</code></td>
+<td>19</td>
+<td>3,132,308</td>
+</tr>
+<tr>
+<td><code>trial_records</code></td>
+<td>1</td>
+<td>18,494,566</td>
+</tr>
+</tbody>
+</table>
+<p>The groups are those of the 2026-12-23 candidate and one new one, <code>evaluation_reports</code>, whose
+only member is the new archive. <code>provenance_manifests</code> holds the four manifest copies and their
+record, built again; the masked result file beside the copies is one of the <code>cited_results</code>.
+Zenodo takes at most 100 files in one record.</p>
+<h2 id="where-the-files-that-the-execution-accounts-index-are">Where the files that the execution accounts index are</h2>
+<p>Three execution accounts index files and report folders of the evaluation cohorts by SHA-256:
+128 paths in all. By the owner's decision of 2026-12-23
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2338">#2338</a>),
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/account_index_check_2026-12-24.json"><code>account_index_check_2026-12-24.json</code></a>
+records a mechanical check of where each of them is.</p>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Indexed paths</th>
+<th>In the code release</th>
+<th>In the deposit</th>
+<th>In the deposit as a masked copy</th>
+<th>In neither</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>provenance/agentic_program_execution_account.json</code></td>
+<td>88</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>86</td>
+</tr>
+<tr>
+<td><code>provenance/agentic_program_units_v1_1_execution_account.json</code></td>
+<td>11</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>provenance/agentic_program_claude_v1_execution_account.json</code></td>
+<td>29</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>All three</td>
+<td>128</td>
+<td>25</td>
+<td>5</td>
+<td>1</td>
+<td>97</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The six paths in the deposit</strong> are the four report folders and the two receipts in the new
+  archive. With them, no path that the account of the Codex units cohort v1.1 indexes is in
+  neither release. One of the six, the preservation receipt, is in the deposit only as a copy
+  with the user name masked.</li>
+<li><strong>Six of the 25 paths in the code release</strong> are there under another name: each is a run
+  register, and the release holds a tracked copy with the same bytes under <code>provenance/</code>. The
+  record gives both paths.</li>
+<li><strong>The 97 paths in neither release</strong> were each found on the development machine with the
+  indexed hash. None was found with another hash, and none was missing. A reader cannot check
+  them: only someone who has the files can.</li>
+<li><strong>The check compares hashes and nothing else.</strong> Nobody opened or read a file for it. A folder
+  was checked by its <code>MANIFEST.json</code>, and by its <code>summary.json</code> where the account gives that hash.
+  The record says "checked" for that reason.</li>
+<li><strong>It was made for one commit.</strong> The code release it names is a public tree built from commit
+  <code>606501a2</code>, and the deposit is this candidate. A later candidate or release commit needs the
+  check again: <code>scripts/adhoc/check_account_index_paths_20261224.py</code> makes the record, and its
+  <code>check</code> step compares a record with a new run.</li>
+</ul>
+<h2 id="the-derived-copies">The derived copies</h2>
+<p>Four members are copies made by a saved producer, after a one-file canary; each producer
+refuses a source that is not its pinned original, and each copy's derivation record gives
+the identity of the original and of the copy. No record holds a name or a home path. All were
+made for the 2026-12-01 candidate and are unchanged.</p>
+<ul>
+<li><strong>The two KG edge files.</strong> The producer removes only the carriage returns #1842 found:
+  inside a line, directly before a TAB, one in the header and at most one per row. It checked
+  the row counts #1842 gives (190,505 and 425,974) before writing. Every other byte is
+  unchanged, so each copy is its original less those bytes. <code>kg_artifacts_manifest.json</code>
+  keeps pinning the originals.</li>
+<li><strong>The two Round-1 workbooks.</strong> In the arsenazo workbook the one <code>cp:lastModifiedBy</code> element
+  is emptied; in both, the user name in <code>xl/workbook.xml</code>'s <code>x15ac:absPath</code> becomes <code>&lt;user&gt;</code>,
+  written <code>&amp;lt;user&amp;gt;</code> as XML requires. Every other member keeps its content. The first
+  copies of 2026-12-01 held the placeholder unescaped, so no reader could open them; they
+  were made again after the review of the 2026-12-01 candidate
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1862">#1862</a>). Every part of each
+  copy parses, and openpyxl, pandas and LibreOffice read the same values from each copy as
+  from its original (<code>scripts/adhoc/check_workbook_copies_open_1862.py</code>).</li>
+</ul>
+<p>The views record maps every member that records an original to that original
+(<code>derived_members</code>): these four copies and the 48-well workbook's redacted view carried from
+earlier candidates. The Round-1 manifest copy marks the two original workbooks
+<code>NOT_RELEASED</code>. The masked copy of the preservation receipt is a file inside an archive, not a
+member; the archive's record maps it to its original.</p>
+<h3 id="checking-the-five-kg-files">Checking the five KG files</h3>
+<p><code>just verify-kg-artifacts</code> does not pass on an installation from this deposit: it expects the
+v2 embedding and the original edge files, which the deposit does not carry. Check the three
+files deposited unchanged (the 2026-02-01 embedding and the two node files) with
+<code>uv run python scripts/hash_kg_artifacts.py verify --paths &lt;their three paths&gt;</code>. Check each
+cleaned edge copy against the size and SHA-256 that this candidate and its derivation record
+give.</p>
+<h2 id="the-provenance-manifests">The provenance manifests</h2>
+<p>The manifests of record were built once with <code>scripts/build_provenance_manifest.py</code> in the
+development repository at commit <code>606501a2</code>, in a clean worktree with the local data copied in.
+<code>just verify-provenance-manifest</code> and the LinkML validation pass on them, and each one's semantic
+digest equals the pin in <code>tests/test_provenance_builder_modules.py</code>. They equal the build of the
+main checkout at the same commit apart from the build time. This candidate starts from the same
+commit.</p>
+<p>They replace the manifests of record of the candidates of 2026-12-21 to 2026-12-23, which were
+built at <code>c5861fd1</code>. The two sets differ in 19 fields: the build stamps (the build time, and the
+commit and version in each round), the two texts of one gap in Rounds 1 and 2 that say what
+follows from it and what was decided (<code>gap:kg_edges_production_load_loss</code>, corrected for
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2337">#2337</a>), and the five digests that
+follow from those.</p>
+<p><strong>A rebuild does not reproduce their bytes.</strong> Every build stamps <code>generated_at</code>, and a build at a
+later commit also changes the recorded commit and version, and with them the digests. So the build
+of record is archived: the four files and a <code>SHA256SUMS</code> are at
+<code>tmp/handoffs/deposit-staging-20261224/manifests-of-record/</code> in the development checkout (local and
+gitignored), and the views record holds their hashes
+and the commit they were built at.</p>
+<p>The copies were made by <code>scripts/adhoc/build_deposit_manifest_views_20261201.py</code>. Each copy
+is its manifest of record with four kinds of change, made in this order:</p>
+<ol>
+<li><strong>Round 2 is a release view.</strong> It drops the 10 records that
+   <code>provenance/deposit/round2_release_view_records.json</code> lists: ART's earlier run, the
+   records of its four files and of ART's recommendations, the closed gap about those files,
+   and the three claims about ART's recommendations. The 9 references to them from kept
+   records are pruned and listed. A kept record that would lose every reference in a list
+   is refused (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1754">#1754</a>); none
+   was. The derived keys of the stored reproducibility summary are recomputed.</li>
+<li><strong>Availability.</strong> The manifests of record mark every file that was on the build machine
+   <code>IN_REPO</code>. A copy marks such a file <code>NOT_RELEASED</code> unless its path is in the public tree
+   or is a deposit member
+   (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1776">#1776</a>). Hash, size and
+   path stay, so the copy still says which file an activity used.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Copy</th>
+<th>Marked <code>NOT_RELEASED</code></th>
+<th>Left checked: deposit member</th>
+<th>Left checked: public tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round 0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Round 1</td>
+<td>46</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Round 2</td>
+<td>84</td>
+<td>30</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Every record left checked was compared with the bytes a reader gets: the candidate's
+   hash for a member, the file in a built public tree for a tree file.
+3. <strong>Pins.</strong> Each round's <code>derived_from_manifests</code> digest and the campaign index's
+   per-round digests are rewritten to the copies' canonical digests, so the deposited set
+   verifies on its own; the record keeps both digests.
+4. <strong>Drive IDs and user names.</strong> Private Drive IDs carry the same
+   <code>withheld-1602-NN-not-public</code> placeholders as the public clean tree (#1602, #1733), and
+   user names in home paths are masked (#1732): two IDs and six paths in the Round-1 copy,
+   two IDs in the Round-2 copy.</p>
+<ul>
+<li><strong>Prose is kept as recorded.</strong> The views record lists the 30 fields of the Round-2 copy
+  that say ART and the one field that names a path into the output directory of ART's
+  earlier run (a gap's remediation text). No kept field names a dropped record.</li>
+<li><strong>Checked against the records.</strong> Before writing, the script walks each copy against its
+  manifest of record and refuses any difference beyond the four kinds above, and checks the
+  availability step with the functions of <code>scripts/adhoc/deposit_copy_availability_1776.py</code>.</li>
+<li><strong>One held result file ships as a masked copy</strong>
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1778">#1778</a>):
+  <code>ablation_det_md_RESULTS.json</code> in the views folder, whose one home path has its user name
+  masked.</li>
+</ul>
+<p>In the deposit the copies sit at <code>repository_files/data/provenance/deposit_views/2026-12-24/</code>
+(the deposit path of every member is <code>repository_files/</code> plus its repository path). The folder and
+the views record have this candidate's date. To use the copies with the code, copy them to
+<code>data/provenance/</code>.</p>
+<p>A copy depends on four things at a commit: the private-ID set, the public tree's file list,
+the deposit's member list, and the bytes of the files it leaves checked. Four of those are
+tracked files that are not members (<code>uv.lock</code>, twice; <code>input_data_manifest.json</code>;
+<code>provenance/v10_delivered_source.json</code>), and seven are tracked files as well as members: the
+two 590 nm tables and the run's five files. If one of them changes before the release, the
+released verifier reports a mismatch to every reader. A test compares their bytes with the
+record, in a public tree only. Before the release, check the copies at the release commit,
+in the development repository, with that commit checked out and a public tree built from it.
+A difference means a new dated candidate; so does a refusal to rebuild, unless the tree
+given was built from another commit:</p>
+<pre><code class="language-bash">uv run python scripts/adhoc/build_deposit_manifest_views_20261201.py \
+  --candidate-module prepare_deposit_candidate_20261224 \
+  --records tmp/handoffs/deposit-staging-20261224/manifests-of-record \
+  --repository . --commit &lt;full release commit&gt; --data-root . \
+  --public-tree &lt;a public tree built from that commit&gt; \
+  --output data/provenance/deposit_views/2026-12-24 \
+  --record provenance/deposit/manifest_views_2026-12-24.json --check
+</code></pre>
+<h2 id="what-a-public-readers-verifier-reports">What a public reader's verifier reports</h2>
+<p><code>scripts/adhoc/check_reader_verifies_deposit_copies_20261126.sh</code>, given <code>2026-12-24</code> as its
+third argument (the date of the copies), runs the released verifier on the three round copies
+in a built public tree, twice.</p>
+<table>
+<thead>
+<tr>
+<th>Reader has</th>
+<th>Round 0</th>
+<th>Round 1</th>
+<th>Round 2</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The public tree and the four copies</td>
+<td>0 matched, 0 missing</td>
+<td>2 matched, 8 missing</td>
+<td>9 matched, 23 missing</td>
+<td>pass on all three</td>
+</tr>
+<tr>
+<td>The public tree and all 97 deposit members</td>
+<td>0 matched, 0 missing</td>
+<td>10 matched, 0 missing</td>
+<td>32 matched, 0 missing</td>
+<td>pass on all three</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No hash mismatched in either run.</strong> With every member in place the verifier matches
+  exactly the records the copies leave checked (10 and 32), and reports nothing missing.
+  With the tree alone, the Round-2 copy matches its two tree files and the seven tracked
+  members.</li>
+<li><strong>A missing deposit member is a warning, not a failure,</strong> where every file a copy expects
+  under <code>data/</code> or <code>outputs/</code> is absent: the verifier then treats those folders as never
+  built. A reader who has some of those files and not others gets errors for the others.</li>
+<li><strong>The LinkML validation passes</strong> on the three round copies and the campaign index.</li>
+<li>These counts were found on 2026-12-24, in a public tree built from this candidate's branch.
+  They equal those of the 2026-12-23 candidate.</li>
+</ul>
+<h2 id="regenerating-the-records">Regenerating the records</h2>
+<p><code>scripts/adhoc/mint_deposit_candidate_20261224.sh</code> runs the steps in order in the development
+repository, with the local files:</p>
+<ol>
+<li><code>archive</code> packs the archive of the evaluation reports from the files the account indexes, which
+   are in the development checkout only, and writes its record. <code>records</code> makes the selection
+   record, the manifest copies and their record, and the candidate.</li>
+<li><code>check</code> makes each of them again and compares it with the tracked file. It also reads the carried
+   files again, against the manifests of record: their rows must be those of the 2026-12-01
+   selection, apart from the bytes of the two regenerated metric files, which must be the recorded
+   ones. It compares each archive with its record. And it confirms that the public tree holds no
+   Codex trial record.</li>
+<li><code>stage</code>, <code>scans</code> and <code>stage-checks</code> make a local stage and check it.</li>
+</ol>
+<p>Tests assert that the tracked records regenerate exactly from their inputs. None of this runs in
+the public tree: the scripts that ship there are the record of how the records were made, and they
+need earlier records and local files that the public tree does not have. The driver is left out,
+because it runs scripts that the tree leaves out.</p>
+<h2 id="local-stage-2026-12-24">Local stage (2026-12-24)</h2>
+<p>A local stage was made from this candidate in the development checkout, at
+<code>tmp/handoffs/deposit-staging-20261224/r1/</code> (local and gitignored). It is a rehearsal of the byte
+preparation, not a deposit. Its checks are in the <code>checks-</code> folder there.</p>
+<ul>
+<li><strong>Sources.</strong> 90 members were read from the 2026-12-23 candidate's stage, which was first hashed
+  again against that candidate (96 of 96 matched). The other seven are the new archive, the four
+  manifest copies, the masked result file and the record of the copies.</li>
+<li><strong>Staged in two steps.</strong> The new archive first, compared with its source, then the rest.</li>
+<li><strong>Verified.</strong> All 97 members match this candidate, 6,487,338,675 bytes. Nothing is missing,
+  different or unlisted.</li>
+<li><strong>Scanned for ART files that do not ship.</strong> The scan looks for the three model objects too, by
+  path and by hash. None was found, apart from the recorded exception:
+  the redaction record <code>data/redacted/frozen/derivation.json</code> names two ART files that do not ship,
+  with their hashes. Six members above 64 MiB (KG tables, the embedding and a cache file) were not
+  read by this scan and the next one.</li>
+<li><strong>Scanned for ART's earlier run.</strong> No member holds a file of that run or states its score. Digits
+  of the run's figures occur by chance in 21 members: the new archive, and 20 that the previous
+  stage also had, each reviewed for an earlier candidate. Two of the 20 are in this candidate's
+  folder of copies, under a new path: the masked Det-MD result, with the same bytes, and the copy
+  of the Round 2 manifest, built again, with the same matches. In the new archive one value of the
+  project's own reference surface begins with the digits of a figure the earlier run reported; the
+  code release ships the same value in <code>provenance/prereg/response_surface_reference_v1.json</code>. The
+  new archive is stored uncompressed, so the scan reads its JSON and TSV files. The streams of its
+  two PDF files are compressed, so their text was taken out and searched with the same scan, and
+  nothing was found. Its two PNG files show the same two plots as images, which no scan reads;
+  both were looked at and name neither ART run.</li>
+<li><strong>Scanned for home paths, addresses and author fields.</strong> The scan read all 97 members whole, and the
+  287 parts inside zip files, the trial records and the files of the two other archives among them.
+  It found what <code>provenance/deposit/private_strings_stage_mentions_20261224.json</code> lists: what the
+  previous stage held, and two places in the new archive where a home path has the placeholder
+  <code>&lt;user&gt;</code> in place of a user name. One is the masked copy of the preservation receipt; the other
+  is the archive's README, where it describes that copy. The new archive has no other match, and
+  the surveys archive, the archive of trial records and the roles table have none. The text of the
+  two PDF files holds no home path either.
+  Three members hold hits, each ruled on or read in place: the Round-2 well-assignment workbook (its
+  author fields hold the spreadsheet program's default user name, and its one absolute path ships as
+  it is by the owner's decision of 2026-11-26), and the two Round-1 workbook copies, whose author
+  fields hold that default name.</li>
+</ul>
+<h2 id="a-known-limit-a-clause-in-five-recorded-notes-2235">A known limit: a clause in five recorded notes (#2235)</h2>
+<p>Five recorded sidecar files that describe Round-2 measurements carry a note with the clause that
+Round 1's 600 nm is inferred, not recorded. Since the attestation of 2026-12-14 that wavelength is
+attested (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2234">#2234</a>), and the modality registry says so. Each sidecar's own fields,
+which describe its Round-2 measurement, are right.</p>
+<ul>
+<li><strong>The sidecars are not members of this deposit.</strong> Redacted views of two of them are members of the
+  separately distributed archive of replay inputs, which
+  <code>provenance/replay_inputs/matched_culture_pareto.json</code> pins.</li>
+<li><strong>The owner decided on 2026-12-20 not to supersede that archive.</strong> So the five sidecars stay as
+  recorded and the clause stays in them. The candidate's record states this under <code>known_limits</code>.</li>
+</ul>
+<h2 id="what-this-page-does-not-settle">What this page does not settle</h2>
+<ul>
+<li>The wording of the attribution for the operator's data
+  (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1411">#1411</a>).</li>
+<li>A data licence from KG-Microbe (Knowledge-Graph-Hub/kg-microbe#1900) and the licences of two
+  upstream repositories (KG review decision 5).</li>
+<li>Current acquisition and identity verification for the retained cache records.</li>
+<li>The upload itself. The owner cleared the content on 2026-12-20; uploading, reserving a DOI and
+  publishing are the owner's steps (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/83">#83</a>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

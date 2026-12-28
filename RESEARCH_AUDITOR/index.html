@@ -1,0 +1,2012 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/RESEARCH_AUDITOR/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>ResearchAuditor: Continuous Workflow Monitoring and Multi-Scale Audit System - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#researchauditor-continuous-workflow-monitoring-and-multi-scale-audit-system" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ResearchAuditor: Continuous Workflow Monitoring and Multi-Scale Audit System
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-scales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Scales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit Scales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tool-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tool-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-agent-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Agent-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-workflow-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Workflow-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-pipeline-level-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pipeline-Level Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checkpoint System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating Checkpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-with-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration with Workflows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison Capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comparison Capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-checksums-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Checksums (Required)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistical-data-validation-high-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical Data Validation (High Priority)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance-trace-analysis-medium-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance Trace Analysis (Medium Priority)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#semantic-interpretation-future-enhancement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantic Interpretation (Future Enhancement)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-audit-experimental-analysis-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Audit Experimental Analysis Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-audit-complete-experimental-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: Audit Complete Experimental Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-custom-python-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3: Custom Python Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="researchauditor-continuous-workflow-monitoring-and-multi-scale-audit-system">ResearchAuditor: Continuous Workflow Monitoring and Multi-Scale Audit System</h1>
+<p>The ResearchAuditor provides real-time monitoring, incremental feedback, and multi-scale auditing for scientific workflows in the MicroGrowAgents system.</p>
+<h2 id="overview">Overview</h2>
+<p><strong>Purpose:</strong> Ensure scientific accuracy, transparency, and reproducibility through systematic auditing at multiple scales.</p>
+<p><strong>Key Features:</strong>
+- <strong>Real-time monitoring:</strong> Track agent execution as workflows progress
+- <strong>Incremental feedback:</strong> Store audit snapshots continuously during execution
+- <strong>Multi-scale auditing:</strong> Support tool → agent → workflow → pipeline auditing
+- <strong>Checkpoint system:</strong> Enable pause/assess/apply pattern between workflow steps
+- <strong>Scientific provenance:</strong> Track data, methods, logic, and reasoning quality</p>
+<h2 id="architecture">Architecture</h2>
+<pre><code>ResearchAuditor (inherits BaseAgent)
+├── WorkflowMonitor        # Real-time workflow execution monitoring
+├── FileAuditor            # File-level comparisons and validation
+├── DataAuditor            # Statistical data analysis and comparisons
+├── ProvenanceAuditor      # Session trace and decision analysis
+├── CheckpointManager      # Pause/assess/apply workflow control
+└── ReportGenerator        # JSON + Markdown audit reports
+</code></pre>
+<h2 id="audit-scales">Audit Scales</h2>
+<h3 id="1-tool-level-audit">1. Tool-Level Audit</h3>
+<p>Validates individual skill/tool outputs.</p>
+<p><strong>Checks:</strong>
+- File existence
+- Schema validation (column names, data types)
+- Checksum verification</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash"># Audit tool output
+just audit-tool \
+    analyze_plate_data \
+    outputs/experimental_analysis/processed_data.tsv \
+    &quot;well_id condition replicate OD600&quot;
+
+# Or use Python directly
+python scripts/run_research_audit.py \
+    --scope tool \
+    --tool-name analyze_plate_data \
+    --output-path outputs/experimental_analysis/processed_data.tsv \
+    --expected-columns well_id condition replicate OD600
+</code></pre>
+<p><strong>Example Output:</strong></p>
+<pre><code>Verdict: PASS
+Message: Tool output validation passed: analyze_plate_data
+</code></pre>
+<h3 id="2-agent-level-audit">2. Agent-Level Audit</h3>
+<p>Monitors single agent execution.</p>
+<p><strong>Checks:</strong>
+- Expected output files exist
+- Provenance trace analysis
+- Session consistency</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash"># Audit agent execution
+just audit-agent \
+    session-abc123 \
+    &quot;result.tsv plot.png&quot; \
+    outputs/experimental_analysis
+
+# Or use Python
+python scripts/run_research_audit.py \
+    --scope agent \
+    --session-id session-abc123 \
+    --expected-outputs result.tsv plot.png \
+    --agent-output-dir outputs/experimental_analysis
+</code></pre>
+<h3 id="3-workflow-level-audit">3. Workflow-Level Audit</h3>
+<p>Tracks multi-agent sequences.</p>
+<p><strong>Checks:</strong>
+- Checkpoint aggregation
+- Session hierarchy analysis
+- Multi-agent consistency</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash"># Audit multi-agent workflow
+just audit-workflow \
+    wf-2026-03-09 \
+    session-root-001
+
+# Or use Python
+python scripts/run_research_audit.py \
+    --scope workflow \
+    --workflow-id wf-2026-03-09 \
+    --root-session-id session-root-001
+</code></pre>
+<h3 id="4-pipeline-level-audit">4. Pipeline-Level Audit</h3>
+<p>End-to-end validation (data → analysis → interpretation).</p>
+<p><strong>Checks:</strong>
+- Input data checksums
+- File structure integrity
+- Data drift analysis
+- Complete provenance chain</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash"># Audit complete pipeline
+just audit-pipeline \
+    pipeline-v10-analysis \
+    data/experimental/plate_designs_v10_results
+
+# Or audit experimental analysis pipeline specifically
+just audit-experimental-pipeline plate_designs_v10_maxprooptblock_long__results
+</code></pre>
+<p><strong>Example Output:</strong></p>
+<pre><code>Verdict: PASS
+Message: Pipeline input validation: PASS
+Verified files: 3/3
+</code></pre>
+<h2 id="checkpoint-system">Checkpoint System</h2>
+<p>The checkpoint system enables incremental feedback and pause/assess/apply workflow control.</p>
+<h3 id="creating-checkpoints">Creating Checkpoints</h3>
+<p>Checkpoints are created automatically during workflow execution:</p>
+<pre><code class="language-python">from microgrowagents.agents.analysis.research_auditor import ResearchAuditor
+
+auditor = ResearchAuditor(enable_provenance=True)
+
+# Register workflow
+auditor.workflow_monitor.register_workflow(
+    workflow_id=&quot;wf-001&quot;,
+    config={&quot;steps&quot;: 3, &quot;workflow_type&quot;: &quot;experimental_analysis&quot;}
+)
+
+# Create checkpoint at step 1
+checkpoint = auditor.create_checkpoint(
+    workflow_id=&quot;wf-001&quot;,
+    step_number=1,
+    session_id=&quot;session-001&quot;
+)
+
+# Assess checkpoint
+proceed, reason = auditor.checkpoint_manager.assess_proceed(
+    checkpoint,
+    rules={&quot;halt_on_fail&quot;: True}
+)
+
+if not proceed:
+    print(f&quot;Workflow halted: {reason}&quot;)
+</code></pre>
+<h3 id="checkpoint-structure">Checkpoint Structure</h3>
+<p>Checkpoints are stored as JSON:</p>
+<pre><code class="language-json">{
+  &quot;checkpoint_id&quot;: &quot;ckpt-wf-001-001&quot;,
+  &quot;workflow_id&quot;: &quot;wf-001&quot;,
+  &quot;step_number&quot;: 1,
+  &quot;timestamp&quot;: &quot;2026-03-09T12:00:00Z&quot;,
+  &quot;agent_type&quot;: &quot;DataAnalysisAgent&quot;,
+  &quot;session_id&quot;: &quot;session-001&quot;,
+  &quot;verdict&quot;: &quot;PASS&quot;,
+  &quot;requires_human_review&quot;: false,
+  &quot;audit_results&quot;: {
+    &quot;file_audit&quot;: {...},
+    &quot;data_audit&quot;: {...}
+  }
+}
+</code></pre>
+<h3 id="verdicts">Verdicts</h3>
+<ul>
+<li><strong>PASS:</strong> All checks passed, proceed to next step</li>
+<li><strong>WARNING:</strong> Issues found but can proceed with caution</li>
+<li><strong>FAIL:</strong> Critical issues, halt workflow for review</li>
+</ul>
+<h2 id="output-directory-structure">Output Directory Structure</h2>
+<p>Audit outputs are stored in <code>.claude/audits/</code>:</p>
+<pre><code>.claude/audits/{workflow_id}/
+├── audit_metadata.json           # Workflow info, config
+├── checkpoints/
+│   ├── checkpoint_001.json       # Step 1 audit state
+│   ├── checkpoint_002.json       # Step 2 audit state
+│   └── checkpoint_003.json       # Step 3 audit state
+├── file_audits/
+│   ├── checksums_step_001.json
+│   └── file_structure_final.json
+├── data_audits/
+│   ├── statistics_step_001.json
+│   └── outliers_step_002.json
+├── provenance_audits/
+│   ├── session_trace_step_001.json
+│   └── hierarchy_final.json
+└── reports/
+    ├── AUDIT_REPORT.md           # Human-readable summary
+    ├── AUDIT_EVIDENCE.md         # Evidence snippets
+    └── audit_report.json         # Machine-readable complete result
+</code></pre>
+<h2 id="integration-with-workflows">Integration with Workflows</h2>
+<p>To integrate auditing into workflow orchestration:</p>
+<pre><code class="language-python">from microgrowagents.agents.analysis.research_auditor import ResearchAuditor
+
+class MyWorkflowOrchestrator:
+    def __init__(self, enable_audit=True):
+        self.auditor = ResearchAuditor() if enable_audit else None
+
+    def execute_workflow(self, config):
+        if self.auditor:
+            workflow_id = str(uuid.uuid4())
+            self.auditor.workflow_monitor.register_workflow(workflow_id, config)
+
+        for step in workflow_steps:
+            # Execute agent
+            result = agent.execute(query, **kwargs)
+
+            # Create checkpoint
+            if self.auditor:
+                checkpoint = self.auditor.create_checkpoint(
+                    workflow_id=workflow_id,
+                    step_number=step.number,
+                    session_id=result[&quot;session_id&quot;]
+                )
+
+                # Assess checkpoint
+                proceed, reason = self.auditor.checkpoint_manager.assess_proceed(
+                    checkpoint,
+                    rules={&quot;halt_on_fail&quot;: True}
+                )
+
+                if not proceed:
+                    return {&quot;error&quot;: f&quot;Audit failed: {reason}&quot;}
+
+        return {&quot;result&quot;: result}
+</code></pre>
+<h2 id="comparison-capabilities">Comparison Capabilities</h2>
+<h3 id="file-checksums-required">File Checksums (Required)</h3>
+<ul>
+<li>SHA256 verification of all input/output files</li>
+<li>Structure comparison (expected vs actual files)</li>
+<li>Size and modification time tracking</li>
+</ul>
+<h3 id="statistical-data-validation-high-priority">Statistical Data Validation (High Priority)</h3>
+<ul>
+<li>Schema validation (column names, types)</li>
+<li>Summary statistics (mean, std, min, max, percentiles)</li>
+<li>Outlier detection (IQR method)</li>
+<li>Distribution comparison (future: KS test, correlation)</li>
+</ul>
+<h3 id="provenance-trace-analysis-medium-priority">Provenance Trace Analysis (Medium Priority)</h3>
+<ul>
+<li>Session hierarchy tracking</li>
+<li>Tool call frequency analysis</li>
+<li>Decision pattern logging</li>
+<li>Anomaly detection (future enhancement)</li>
+</ul>
+<h3 id="semantic-interpretation-future-enhancement">Semantic Interpretation (Future Enhancement)</h3>
+<ul>
+<li>Result interpretation comparison</li>
+<li>Reasoning quality assessment</li>
+<li>Recommendation validation</li>
+</ul>
+<h2 id="schema">Schema</h2>
+<p>Audit outputs follow the LinkML schema defined in:
+<code>src/microgrowagents/schema/audit_outputs_schema.yaml</code></p>
+<p>Key classes:
+- <code>WorkflowAuditResult</code> - Complete workflow audit
+- <code>AuditCheckpoint</code> - Step-level snapshot
+- <code>FileAuditResult</code> - File-level findings
+- <code>DataAuditResult</code> - Statistical findings
+- <code>ProvenanceAuditResult</code> - Provenance findings</p>
+<h2 id="cli-reference">CLI Reference</h2>
+<pre><code class="language-bash"># Tool audit
+just audit-tool TOOL_NAME OUTPUT_PATH [EXPECTED_COLUMNS]
+
+# Agent audit
+just audit-agent SESSION_ID [EXPECTED_OUTPUTS] [OUTPUT_DIR]
+
+# Workflow audit
+just audit-workflow WORKFLOW_ID ROOT_SESSION_ID
+
+# Pipeline audit
+just audit-pipeline PIPELINE_ID INPUT_DIR
+
+# Experimental pipeline audit
+just audit-experimental-pipeline SOURCE_DATA_ID
+</code></pre>
+<h2 id="configuration">Configuration</h2>
+<p>Audit behavior can be customized via configuration:</p>
+<pre><code class="language-python">auditor = ResearchAuditor(
+    audit_config={
+        &quot;halt_on_warning&quot;: False,       # Continue on warnings
+        &quot;halt_on_fail&quot;: True,           # Halt on failures
+        &quot;require_checksums&quot;: True,      # Require checksum verification
+        &quot;require_human_approval&quot;: False, # Auto-proceed without human review
+        &quot;min_consistency_score&quot;: 0.8,   # Minimum provenance consistency
+    }
+)
+</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-1-audit-experimental-analysis-tool">Example 1: Audit Experimental Analysis Tool</h3>
+<pre><code class="language-bash"># Validate processed data output
+just audit-tool \
+    analyze_plate_data \
+    outputs/plate_designs_v10_experimental_analysis_absolute/v10_processed_data_absolute.tsv \
+    &quot;well_id condition replicate time_h OD600&quot;
+</code></pre>
+<h3 id="example-2-audit-complete-experimental-pipeline">Example 2: Audit Complete Experimental Pipeline</h3>
+<pre><code class="language-bash"># End-to-end validation
+just audit-experimental-pipeline plate_designs_v10_maxprooptblock_long__results
+
+# Output:
+# ✅ Pipeline audit complete
+# Checksums verified: 3/3 files
+# Data integrity: PASS
+# Provenance chain: Complete
+</code></pre>
+<h3 id="example-3-custom-python-audit">Example 3: Custom Python Audit</h3>
+<pre><code class="language-python">from pathlib import Path
+from microgrowagents.agents.analysis.research_auditor import ResearchAuditor
+
+auditor = ResearchAuditor(enable_provenance=True)
+
+# Audit specific tool output
+result = auditor.run(
+    query=&quot;Validate clustering output&quot;,
+    scope=&quot;tool&quot;,
+    tool_name=&quot;cluster_heatmap_replicates&quot;,
+    output_path=Path(&quot;outputs/clustering/clustered_heatmap_growth.pdf&quot;),
+)
+
+print(f&quot;Verdict: {result['verdict']}&quot;)
+print(f&quot;Message: {result['message']}&quot;)
+</code></pre>
+<h2 id="testing">Testing</h2>
+<p>Run comprehensive test suite:</p>
+<pre><code class="language-bash"># Run all audit tests
+uv run pytest tests/agents/test_research_auditor.py -v
+
+# Run specific test class
+uv run pytest tests/agents/test_research_auditor.py::TestToolAudit -v
+
+# Run with coverage
+uv run pytest tests/agents/test_research_auditor.py --cov=src/microgrowagents
+</code></pre>
+<h2 id="implementation-status">Implementation Status</h2>
+<p><strong>✅ Implemented (v1.0):</strong>
+- Core ResearchAuditor agent
+- Multi-scale auditing (tool/agent/workflow/pipeline)
+- Checkpoint system
+- File auditing (checksums, structure)
+- Data auditing (schema, statistics, outliers)
+- Provenance auditing (session analysis, hierarchy)
+- Report generation (JSON, Markdown)
+- CLI utilities
+- Comprehensive test suite (26 tests)</p>
+<p><strong>🚧 Future Enhancements:</strong>
+- Workflow orchestrator integration hooks
+- Advanced statistical testing (KS test, drift detection)
+- Pattern-based anomaly detection
+- Semantic interpretation comparison
+- Real-time monitoring UI
+- Automated cleanup policies</p>
+<h2 id="references">References</h2>
+<ul>
+<li><strong>BaseAgent Pattern:</strong> <code>src/microgrowagents/agents/base_agent.py</code></li>
+<li><strong>Provenance Queries:</strong> <code>src/microgrowagents/provenance/queries.py</code></li>
+<li><strong>Checksum Utilities:</strong> <code>src/microgrowagents/utils/checksums.py</code></li>
+<li><strong>bbop-skills Compliance:</strong> <code>docs/AUDIT_REPORT_BBOP_SKILLS.md</code></li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../AGENTS_SKILLS_TOOLS/">Agents, Skills &amp; Tools Reference</a></li>
+<li><a href="../PROVENANCE_MANIFEST/">Provenance Tracking</a></li>
+<li><a href="../ARTIFACT_CLEANUP_POLICY/">Artifact Cleanup Policy</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

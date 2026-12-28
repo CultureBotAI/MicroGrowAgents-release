@@ -1,0 +1,2414 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/MANUSCRIPT_RELEASE_FUNCTIONALITY_AUDIT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MGA Manuscript-Release Functionality Audit - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mga-manuscript-release-functionality-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MGA Manuscript-Release Functionality Audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-criterion-the-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion criterion (the bar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-tldr-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. TL;DR — decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. TL;DR — decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#headline-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Headline finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-per-capability-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Per-capability classification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Per-capability classification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#headline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents (29)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills-58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills (58)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partial-cases-how-each-could-be-resolved-author-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PARTIAL cases — how each could be resolved (author decision)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-gapmind-assessment-and-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GapMind — assessment and recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-figure-caption-doc-impact-of-any-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Figure / caption / doc impact of any removal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Figure / caption / doc impact of any removal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-existing-caption-issue-to-settle-at-the-same-time-57-vs-58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-existing caption issue to settle at the same time (57 vs 58)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-was-done-this-session-auxotrophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What was done this session (auxotrophy)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-new-since-v100-keep-out-of-the-manuscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. "New since v1.0.0" — keep out of the manuscript
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. &#34;New since v1.0.0&#34; — keep out of the manuscript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-exception-dbtl-provenance-manifest-author-decision-2026-07-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Exception — DBTL Provenance Manifest (author decision 2026-07-25)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-remediation-plan-ordered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Remediation plan (ordered)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-manuscript-release-removal-tracker-finalized-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Manuscript-Release Removal Tracker (finalized set)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Manuscript-Release Removal Tracker (finalized set)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-held-back-skills-14-experimentaltrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Held-back SKILLS (14) — experimental=True
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-held-back-agents-4-experimental-marker-catalog-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Held-back AGENTS (4) — # EXPERIMENTAL marker + catalog removal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-watchlist-resolution-2026-07-07-each-investigated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Watchlist resolution (2026-07-07) — each investigated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-coordinated-recount-done-2026-07-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Coordinated recount — DONE (2026-07-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-nutrient-tracing-nutrient-sourcing-2026-07-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 "Nutrient Tracing" → "Nutrient Sourcing" (2026-07-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-literatureagent-held-back-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 LiteratureAgent held back (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-concept-figure-prediction-reconciliation-box-swapped-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Concept-figure "Prediction Reconciliation" box swapped (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mga-manuscript-release-functionality-audit">MGA Manuscript-Release Functionality Audit</h1>
+<p><strong>Created:</strong> 2026-07-06 · <strong>Updated:</strong> 2026-07-07 · <strong>Status:</strong> living document · <strong>Owner:</strong> (authors)</p>
+<blockquote>
+<p><strong>Finalized removal set (2026-07-07, updated 2026-07-19): see §8.</strong> Authors decided:
+release must be <strong>fully functional</strong>; keep functional PARTIAL skills/agents; keep the
+structural/operational/process skills. Net held-back set = <strong>15 skills</strong>
+(<code>experimental=True</code>) and <strong>5 agents</strong> (<code>GapMindAgent</code>, <code>GrowthCodonAgent</code>,
+<code>KGReasoningAgent</code>, <code>ReconcileAgent</code>, <code>LiteratureAgent</code>), giving a release count of
+<strong>43 skills / 24 agents</strong>. §2 below is the underlying evidence sweep; §8 is the
+authoritative tracker of what is actually held back;
+<code>docs/MANUSCRIPT_CONTRIBUTION_MAP.md</code> is the trace-based contribution basis.</p>
+</blockquote>
+<h2 id="purpose">Purpose</h2>
+<p>Define exactly which MGA capabilities may appear in the <strong>v1.0.0 manuscript</strong> and
+which must be held back. This exists so the paper's claims, Figure 1 counts, and
+the shipped package all describe the <em>same, validated</em> system.</p>
+<h3 id="inclusion-criterion-the-bar">Inclusion criterion (the bar)</h3>
+<blockquote>
+<p><strong>A skill or agent may be presented in the manuscript only if it was actually
+exercised and returned documented, real results.</strong> Anything else — stubs,
+silently-failing code, capabilities whose integration path was never run — is
+<strong>removed from the manuscript release</strong> and instead <strong>discussed as future
+work</strong> in the Discussion. Such code stays in the repository and is re-enabled
+<strong>immediately after</strong> the manuscript release.</p>
+</blockquote>
+<p>"Documented results" means concrete evidence the capability ran and produced
+output that lives in the repo: files under <code>outputs/</code>, result write-ups in
+<code>notes/</code> or <code>docs/</code>, session records in <code>.claude/provenance/sessions/</code>, or tests
+that pass against <strong>real</strong> data (not mocks/placeholders).</p>
+<p>Corollary — <strong>freeze date.</strong> Functionality added <em>after</em> the v1.0.0 release
+(≈2026-06-26, per <code>notes/PROJECT_UPDATE_2026-07.md</code>) is <strong>new work</strong> and does not
+belong in the manuscript even if it works. See §6.</p>
+<hr />
+<h2 id="1-tldr-decisions">1. TL;DR — decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Documented results?</th>
+<th>Manuscript decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>compare-auxotrophy-methods</code></strong> (multi-method auxotrophy)</td>
+<td><strong>No</strong> — never ran; every branch silently returned <code>'unknown'</code></td>
+<td><strong>REMOVED</strong> (done this session — marked <code>experimental</code>, now fails honestly). Discuss as future work.</td>
+</tr>
+<tr>
+<td><strong>GapMind</strong> (<code>GapMindAgent</code>, <code>analyze-gaps</code>, <code>compare-gap-fba</code>)</td>
+<td><strong>No</strong> — zero output files, reference DBs not installed, all tests mocked</td>
+<td><strong>REMOVE from manuscript + Figure 1 counts.</strong> Discuss as future work (see §3).</td>
+</tr>
+<tr>
+<td><strong>Metabolic modeling / FBA</strong> (<code>GEMsemblerAgent</code>, <code>reconstruct-model</code>)</td>
+<td><strong>Yes</strong> — real SBML models in <code>data/processed/models/**</code></td>
+<td><strong>Keep</strong> — the figure's "Metabolic Modeling" box is justified by reconstructed models. (Verify which FBA <em>growth-prediction</em> claims are documented.)</td>
+</tr>
+<tr>
+<td>Everything else</td>
+<td>see §2 classification table</td>
+<td>see §2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 1 is safe to keep as drawn.</strong> Its boxes are <em>conceptual and generic</em>
+("Metabolic Modeling", "Genome Function", …); it names no concrete agent/skill,
+so no box needs redrawing. The <strong>only</strong> figure exposure is the <strong>legend count</strong>
+("29 agents · 58 skills · 7 categories") and the backing docs/taxonomy that feed
+it — see §4.</p>
+<blockquote>
+<h3 id="headline-finding">⚠️ Headline finding</h3>
+<p>The evidence sweep (§2) classifies <strong>19 of 58 skills and 4 of 29 agents as
+UNVALIDATED</strong> (no documented results — stubs/placeholders/dead paths), with a
+further 13 skills / 8 agents PARTIAL (author decision). So the honest,
+<strong>validated</strong> manuscript count is <strong>~26–39 skills and ~21–25 agents, not
+"58 skills / 29 agents."</strong> The caption and prose should report the validated
+number and the removed capabilities should move to the Discussion as future
+work. A whole functional area still stands on validated capabilities — no
+Figure 1 <em>box</em> is emptied (verified in §3–4).</p>
+</blockquote>
+<hr />
+<h2 id="2-per-capability-classification">2. Per-capability classification</h2>
+<p>Method: for each of the 29 agents and 58 registry skills, searched <code>outputs/</code>,
+<code>notes/</code>, <code>docs/</code>, <code>.claude/provenance/sessions/</code>, and test status for evidence of
+a <strong>real (non-mocked) run producing documented output</strong>. "Implementation-complete"
+notes do <strong>not</strong> count.</p>
+<ul>
+<li><strong>VALIDATED</strong> — documented real results exist.</li>
+<li><strong>PARTIAL</strong> — code (or the delegated agent) runs, but no result artifact is
+  attributable to the capability itself, or it is gated by a broken dependency.
+  <strong>Author decision</strong> whether these clear the manuscript bar (see §6).</li>
+<li><strong>UNVALIDATED</strong> — stub, dead path, placeholder output, or zero evidence it ran.
+  <strong>Remove from the manuscript release.</strong></li>
+</ul>
+<h3 id="headline">Headline</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>VALIDATED</th>
+<th>PARTIAL (author call)</th>
+<th>UNVALIDATED (remove)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agents</strong></td>
+<td>17</td>
+<td>8</td>
+<td><strong>4</strong></td>
+<td>29</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>26</td>
+<td>13</td>
+<td><strong>19</strong></td>
+<td>58</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Manuscript skill count lands between 26 (validated only) and 39 (validated +
+partial) — not 58.</strong> Agents land between ~21 and 25, not 29. This is the single
+biggest manuscript-integrity finding: the "29 agents · 58 skills" caption
+substantially overstates the <em>validated</em> system.</p>
+<h3 id="agents-29">Agents (29)</h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maxpro_optblock_agent</td>
+<td>VALIDATED</td>
+<td>real design tarballs + provenance sessions v5/v6/v8/v10; <code>notes/MAXPRO_IMPLEMENTATION_COMPLETE.md</code>; 62 tests</td>
+</tr>
+<tr>
+<td>evidence_extraction_orchestrator</td>
+<td>VALIDATED</td>
+<td><code>notes/FULL_EXTRACTION_RESULTS.md</code> (20 ingredients, 89.3% coverage)</td>
+</tr>
+<tr>
+<td>pdf_evidence_extractor</td>
+<td>VALIDATED</td>
+<td>engine behind <code>FULL_EXTRACTION_RESULTS.md</code>, <code>csv_all_dois_report.md</code> (92/158 PDFs)</td>
+</tr>
+<tr>
+<td>csv_all_dois_enrichment_agent</td>
+<td>VALIDATED</td>
+<td><code>notes/csv_all_dois_report.md</code> (158 DOIs, 92 downloads); 12 tests</td>
+</tr>
+<tr>
+<td>ingredient_effects_enrichment_agent</td>
+<td>VALIDATED</td>
+<td><code>notes/ENRICHMENT_SUMMARY.md</code> (20/20 enriched)</td>
+</tr>
+<tr>
+<td>ingredient_cooccurrence_agent</td>
+<td>VALIDATED</td>
+<td>ran on 3,327 real MediaDive formulations; 21 tests</td>
+</tr>
+<tr>
+<td>genome_function_agent</td>
+<td>VALIDATED</td>
+<td>57 genomes/667K features, real EC 1.1.* enzymes; 17 integration tests (2 methods stubbed)</td>
+</tr>
+<tr>
+<td>lanthanide_genes_agent</td>
+<td>VALIDATED</td>
+<td>real AM1 xoxF/xoxG genes; real-DB test</td>
+</tr>
+<tr>
+<td>gen_media_conc_agent</td>
+<td>VALIDATED</td>
+<td>59 real-data tests (0 mocks); <code>MEDIADIVE_CONCENTRATION_ANALYSIS.md</code></td>
+</tr>
+<tr>
+<td>sql_agent</td>
+<td>VALIDATED</td>
+<td>12 tests on real <code>microgrow.duckdb</code>; core DB engine</td>
+</tr>
+<tr>
+<td>sheet_query_agent</td>
+<td>VALIDATED</td>
+<td>27 tests loading real sheets; real <code>data/sheets_cmm/</code></td>
+</tr>
+<tr>
+<td>sensitivity_analysis_agent</td>
+<td>VALIDATED</td>
+<td><code>notes/SENSITIVITY_ANALYSIS_GUIDE.md</code>; 23 tests</td>
+</tr>
+<tr>
+<td>transporter_agent</td>
+<td>VALIDATED</td>
+<td>real-DB tests; consumed by metabolic_source</td>
+</tr>
+<tr>
+<td>chemistry_agent</td>
+<td>VALIDATED</td>
+<td>real deterministic tests, 0 mocks</td>
+</tr>
+<tr>
+<td>media_role_agent</td>
+<td>VALIDATED</td>
+<td>real agent tests; <code>notes/media_role_classification_report.md</code></td>
+</tr>
+<tr>
+<td>mediamatch_agent</td>
+<td>VALIDATED</td>
+<td>real-DB skill tests delegate to it</td>
+</tr>
+<tr>
+<td>media_formulation_agent</td>
+<td>VALIDATED*</td>
+<td>32 real-data tests (0 mocks); *only documented e2e run errored pre-fix, no post-fix artifact (see §6)</td>
+</tr>
+<tr>
+<td>analogy_reasoning_agent</td>
+<td>PARTIAL</td>
+<td>ran on real KG embeddings (timing only); no discovered-analogy result</td>
+</tr>
+<tr>
+<td>cofactor_media_agent</td>
+<td>PARTIAL</td>
+<td>own tests mocked; <code>cofactor_enhancement_*.md</code> produced by scripts, not the agent</td>
+</tr>
+<tr>
+<td>ensemble_optimization_agent</td>
+<td>PARTIAL</td>
+<td>real sklearn impl, but no test and no output file</td>
+</tr>
+<tr>
+<td>gemsembler_agent</td>
+<td>PARTIAL</td>
+<td>real CarveMe model + FBA table exist (built by bypass script); <code>detect_auxotrophies</code>/Phase 4–5 are stubs</td>
+</tr>
+<tr>
+<td>literature_agent</td>
+<td>PARTIAL</td>
+<td>real PubMed impl; tests heavily mocked; no documented real search</td>
+</tr>
+<tr>
+<td>media_ph_calculator</td>
+<td>PARTIAL</td>
+<td>real Henderson–Hasselbalch; mocked in its only test</td>
+</tr>
+<tr>
+<td>metabolic_source_agent</td>
+<td>PARTIAL</td>
+<td>39 unit tests; source methods mocked; C/N branches call placeholder GapMind</td>
+</tr>
+<tr>
+<td>reconcile_agent</td>
+<td>PARTIAL</td>
+<td>default <code>use_real_predictions=False</code>; "real" tests use Mock sub-agents; depends on placeholder GapMind + stub GEMsembler</td>
+</tr>
+<tr>
+<td><strong>gapmind_agent</strong></td>
+<td><strong>UNVALIDATED</strong></td>
+<td>only outputs are empty placeholder caches (<code>pathways:[]</code>, <code>complete:0</code>); never integration-tested (§3)</td>
+</tr>
+<tr>
+<td><strong>growthcodon_agent</strong></td>
+<td><strong>UNVALIDATED</strong></td>
+<td><code>_run_grodon2</code> placeholder returns mock 0.0; gRodon2 absent</td>
+</tr>
+<tr>
+<td><strong>kg_reasoning_agent</strong></td>
+<td><strong>UNVALIDATED</strong></td>
+<td>all 40 tests skipped (no GRAPE); reasoner "not yet implemented"; no output</td>
+</tr>
+<tr>
+<td><strong>gemsembler auxotrophy/Phase 4–5 methods</strong></td>
+<td><strong>UNVALIDATED</strong></td>
+<td>explicit "not yet implemented" stubs (<code>gemsembler_agent.py</code> L558/600/638/683)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skills-58">Skills (58)</h3>
+<p><strong>VALIDATED (26):</strong> analyze-cofactors, analyze-electron-balance, analyze-genome,
+analyze-ingredient-cooccurrence, analyze-lanthanide-genes, analyze-sensitivity,
+analyze-transporters, annotate-transporters, calculate-chemistry, classify-role,
+fba-gene-knockout-lanthanophore, predict-concentration,
+predict-transport-requirements, interpret-experimental-results,
+design-maxpro-optblock, recommend-media, search-mediadive, sheet-query,
+query-knowledge-graph, create-skill, document-skill, test-skill, validate-skill,
+validate-linkml, review-schema, systematic-debugging. <em>(each backed by a produced
+artifact and/or a passing real-data test — see the evidence sweep for per-item
+citations.)</em></p>
+<p><strong>PARTIAL — author decision (13):</strong> predict-growth, reconstruct-model,
+reconcile-growth-predictions, find-alternates, recommend-media-quick,
+validate-media, search-literature, query-database, recommend-media-comprehensive,
+ingredient-report, optimize-medium, validate-formulation-comprehensive,
+initialize-database. <em>(Mostly thin wrappers over validated agents with no
+skill-level test/artifact, or real artifacts produced by a bypass script rather
+than a demonstrated skill invocation.)</em></p>
+<p><strong>UNVALIDATED — remove from manuscript (19):</strong>
+- <em>GapMind-dependent (7):</em> analyze-gaps, analyze-carbon-sources,
+  check-carbon-sources, compare-gap-fba, <strong>compare-auxotrophy-methods</strong> (dead —
+  already resolved, §5), analyze-nitrogen-sources, analyze-metabolic-requirements
+- <em>CUB / gRodon2-dependent (4):</em> predict-growth-cub, predict-growth-hybrid,
+  analyze-limitations, growth-prediction-dashboard
+- <em>MetabolicSource mock-only (2):</em> analyze-phosphate-sources, analyze-sulfur-sources
+- <em>No test + no output (6):</em> recommend-next-design, validate-ingredient,
+  export-results, code-review, test-driven-development,
+  verification-before-completion</p>
+<h3 id="partial-cases-how-each-could-be-resolved-author-decision">PARTIAL cases — how each could be resolved (author decision)</h3>
+<p>Each PARTIAL can be promoted to VALIDATED (kept in the manuscript) by producing
+<strong>one</strong> recorded real run; otherwise treat as future work:
+- <strong>predict-growth / reconstruct-model / gemsembler_agent:</strong> real FBA models +
+  <code>fba_validation_report.json</code> exist but were produced by a direct COBRApy/bypass
+  script, not a demonstrated skill invocation → <em>record one skill-driven FBA run
+  in provenance.</em>
+- <strong>thin wrappers</strong> (recommend-media-quick, validate-media, query-database,
+  search-literature, find-alternates): validated at the <em>agent</em> level but no
+  <em>skill</em>-wiring test/artifact → <em>decide whether an agent-level test suffices, or
+  add a skill test.</em>
+- <strong>media_formulation_agent:</strong> 32 real tests pass but no successful end-to-end
+  <em>output artifact</em> post-bugfix → <em>save one documented formulation output.</em>
+- <strong>analogy_reasoning_agent:</strong> ran on real embeddings but no discovered-analogy
+  result → <em>record one analogy inference.</em>
+- <strong>cofactor_media_agent:</strong> agent tests mocked, but delegated skill
+  <code>analyze-cofactors</code> has a passing real-DB test → <em>decide if that validates the
+  agent.</em>
+- <strong>reconcile_agent / reconcile-growth-predictions:</strong> cannot be trustworthy until
+  GapMind + GEMsembler auxotrophy are real → treat as future work.
+- <strong>ensemble_optimization_agent, media_ph_calculator, literature_agent:</strong> real
+  impls, mocked/absent tests, no output → <em>one recorded real run each.</em></p>
+<blockquote>
+<p>Note: <code>interpret-experimental-results</code> is VALIDATED on its real
+<code>INTERPRETATION_REPORT.md</code> artifacts, but its <strong>own pytest suite currently
+skips</strong> (a glob mismatch on the <code>_absolute</code>/<code>_relative</code> dir suffix). The result
+artifacts carry it; the test does not — worth fixing so CI actually exercises it.</p>
+</blockquote>
+<hr />
+<h2 id="3-gapmind-assessment-and-recommendation">3. GapMind — assessment and recommendation</h2>
+<p><strong>Recommendation: remove GapMind from the manuscript release and Figure 1; keep
+the code; discuss as future work in the Discussion.</strong></p>
+<p>Evidence it has <strong>no documented results</strong>:
+- <strong>No output artifacts.</strong> No files under <code>outputs/</code> reference GapMind or gap
+  analysis; no <code>outputs/**gapmind**</code>.
+- <strong>Cannot run here.</strong> GapMind's phase-3 reference databases (<code>tmp/path.&lt;set&gt;/</code>
+  from papers.genomics.lbl.gov) and HMMer/diamond are not installed;
+  <code>external_tools/gapmind/PaperBLAST</code> holds only the Perl code (<code>bin/</code>, <code>cgi/</code>).
+  Per <code>NEXT_TASKS.md</code>, the rewritten <code>run_gapmind_analysis</code> pipeline has <strong>never
+  been integration-tested end-to-end</strong>.
+- <strong>All tests are mocked.</strong> Every GapMind reference in <code>tests/</code> patches
+  <code>analyze_amino_acid_pathways</code> with a canned return
+  (<code>tests/test_agents/test_metabolic_source_agent.py</code>,
+  <code>tests/test_reconcile_agent*.py</code> — incl. <code>test_gapmind_prediction_placeholder</code>).
+  No test exercises the real GapMind pipeline.
+- The dead <code>compare-auxotrophy-methods</code> skill (now removed) depended on a
+  non-existent <code>GapMindAgent.analyze_gaps</code>.</p>
+<p><strong>Transitive impact.</strong> GapMind being unvalidated also poisons every capability
+that depends solely on it: agents <code>metabolic_source_agent</code> (C/N branches) and
+<code>reconcile_agent</code>, and skills <code>analyze-gaps</code>, <code>analyze-carbon-sources</code>,
+<code>check-carbon-sources</code>, <code>compare-gap-fba</code>, <code>compare-auxotrophy-methods</code>,
+<code>analyze-nitrogen-sources</code>, <code>analyze-metabolic-requirements</code>. All are in the
+remove/PARTIAL sets in §2 for this reason.</p>
+<p><strong>Why the figure survives without it:</strong> GapMind is not drawn in Figure 1 (the
+figure auditor confirmed it appears nowhere as an SVG label). It is only <em>counted</em>
+in the legend and <em>listed</em> in <code>docs/AGENTS_SKILLS_TOOLS.md</code> /
+<code>architecture_taxonomy.json</code>. Removing it therefore changes <strong>counts and prose</strong>,
+not the diagram. The generic "Metabolic Modeling" box remains valid because
+<code>GEMsemblerAgent</code> produced real reconstructed models.</p>
+<p><strong>Discussion framing (suggested):</strong> "Genome-scale gap analysis (GapMind) is
+integrated architecturally and is a priority for the next release, pending
+installation of its reference databases; results are not reported here."</p>
+<hr />
+<h2 id="4-figure-caption-doc-impact-of-any-removal">4. Figure / caption / doc impact of any removal</h2>
+<p>Removing a capability from the manuscript set touches these coupled artifacts
+(all data-driven, so most regenerate). This is the checklist to run <strong>once the
+final removal set is approved</strong>:</p>
+<ol>
+<li><strong><code>docs/AGENTS_SKILLS_TOOLS.md</code></strong> — remove the agent/skill catalog entries for
+   the removed capabilities (the single source of truth the validator parses).</li>
+<li><strong><code>scripts/validate_architecture_taxonomy.py</code></strong> — <code>EXPECTED_SKILLS</code> (currently
+   58, registry-grounded) drops by the number of removed <em>registry</em> skills. Also
+   its docstring "57 skills".</li>
+<li><strong><code>docs/architecture/architecture_taxonomy.json</code></strong> — regenerate:
+   <code>uv run python scripts/validate_architecture_taxonomy.py</code>.</li>
+<li><strong><code>docs/architecture/architecture_concept.json</code></strong> — update
+   <code>totals.skills</code> (58) in the legend, then regenerate the figure:
+   <code>uv run python scripts/generate_architecture_fig1_concept.py</code>
+   → refreshes <code>microgrow_agents_architecture_fig1_concept.{svg,png}</code> legend
+   ("29 agents · N skills · 7 categories").</li>
+<li><strong>Tests</strong> pinning counts: <code>tests/test_skill_count.py</code> (<code>EXPECTED_SKILLS</code>),
+   <code>tests/test_architecture_taxonomy.py</code> (<code>doc_catalog_unique</code>, <code>doc_catalog_listed</code>,
+   <code>duplicate_skills</code>, and the registry-derived scientific / infrastructure /
+   development-meta breakdown — #721). Update to the new numbers.</li>
+<li><strong>Docs quoting the count:</strong> <code>docs/MGA_AGENTIC_PRINCIPLES.md</code>,
+   <code>docs/GETTING_STARTED.md</code>, <code>REPRODUCIBILITY.md</code>, <code>docs/AUDIT_REPORT_BBOP_SKILLS.md</code>.</li>
+<li><strong>Outreach agent cards</strong> (<code>outreach/DOE_NNSA/*.md</code>) — these make forward
+   capability claims (e.g. "detect auxotrophies", <code>detect_auxotrophies=True</code>).
+   They are marketing, not the manuscript, but should be reconciled so they don't
+   over-claim relative to the paper.</li>
+</ol>
+<h3 id="pre-existing-caption-issue-to-settle-at-the-same-time-57-vs-58">Pre-existing caption issue to settle at the same time (57 vs 58)</h3>
+<p>Independently of any removal, the caption number is already inconsistent:
+- <strong>58</strong> = canonical registry count (<code>SkillRegistry.discover_skills()</code>), printed
+  in the figure legend and pinned in tests.
+- <strong>57</strong> = <em>unique doc slugs</em> (the catalog lists 58 but cross-lists
+  <code>recommend-media-comprehensive</code> twice → 57 unique).
+- The two figure scripts' <em>docstrings</em> say "57" while the legend + code constant
+  say "58".</p>
+<p><code>notes/PROJECT_UPDATE_2026-07.md</code> already flags "standardize the skill count" as
+an open author decision. <strong>Recommendation:</strong> the manuscript caption should report
+the <strong>validated</strong> count (registry total minus the removed experimental skills),
+and the docstrings/legend/tests should all be brought to that one number in the
+same pass as §4.1–6.</p>
+<hr />
+<h2 id="5-what-was-done-this-session-auxotrophy">5. What was done this session (auxotrophy)</h2>
+<p><code>compare-auxotrophy-methods</code> is resolved:
+- <strong>Root cause confirmed:</strong> all three methods failed silently — <code>analyze_gaps</code>
+  and <code>test_auxotrophy</code> don't exist, and even the pathway call used wrong kwargs;
+  a broad <code>try/except</code> turned each into <code>'unknown'</code>, so the skill returned
+  <code>success=True</code> with a meaningless <code>0/3 methods agree</code> consensus for every
+  compound. It never produced a real result.
+- <strong>Fix (additive, reversible):</strong>
+  - Added an <code>experimental: bool = False</code> field to <code>SkillMetadata</code>
+    (<code>base_skill.py</code>) — the standard marker for "excluded from the manuscript
+    release" (default <code>False</code>, non-breaking).
+  - Marked the skill <code>experimental=True</code>.
+  - <code>execute()</code> now returns an <strong>explicit not-validated error</strong> instead of the
+    misleading fake-success <code>'unknown'</code>, so no manuscript claim can rest on it.
+    The consensus/method helpers are retained as scaffolding for the post-release
+    implementation.
+  - <code>tests/test_agent_smoke.py</code> continues to guard the agent-method contract.
+- <strong>Not yet changed:</strong> the registry still counts it (58) — see §4. The actual
+  registry removal + count/figure recount is deferred to the coordinated pass so
+  the caption is updated <strong>once</strong>, to the final approved number.</p>
+<hr />
+<h2 id="6-new-since-v100-keep-out-of-the-manuscript">6. "New since v1.0.0" — keep out of the manuscript</h2>
+<p>The release was ~2026-06-26 (<code>notes/PROJECT_UPDATE_2026-07.md</code>: "MGA v1.0.0
+released"). Work dated <strong>after</strong> that is new and must not be presented as a
+manuscript result. Known post-release additions (from <code>NEXT_TASKS.md</code> /
+<code>NEXT_TASKS.md</code> / this session), for exclusion tracking:</p>
+<ul>
+<li>Curated <strong>input-data provenance manifest</strong> + <code>hash_input_data.py</code>
+  (2026-07-06) — infrastructure/provenance, not a scientific result.</li>
+<li>The <strong>type/lint/test-health remediation</strong> (2026-07-05) — engineering hygiene.</li>
+<li>The rewritten <strong>GapMind pipeline</strong> (2026-07-04) — still unvalidated (see §3).</li>
+</ul>
+<p>These are legitimately in the codebase and support reproducibility, but they are
+<strong>not</strong> manuscript capability claims.</p>
+<h3 id="61-exception-dbtl-provenance-manifest-author-decision-2026-07-25">6.1 Exception — DBTL Provenance Manifest (author decision 2026-07-25)</h3>
+<p>One post-v1.0.0 addition is <strong>promoted to a manuscript capability</strong> rather than
+excluded under the rule above: the <strong>DBTL provenance manifest</strong> (2026-07-24/25) —
+LinkML schema, reproducibility model, builder, verifier, and the round-1/round-2
+manifests.</p>
+<p>Rationale for the exception: unlike <code>hash_input_data.py</code> (which checksums curated
+inputs), this contributes a <strong>method</strong> rather than hygiene — per-activity determinism
+classification with output-freezing at nondeterministic boundaries, which makes the
+reproducibility claim of an agentic-AI-in-the-loop DBTL campaign computable and
+bounded. That is a presentable result, not just infrastructure.</p>
+<p>Consequences:</p>
+<ul>
+<li>Registered in <code>MANUSCRIPT_CONTRIBUTION_MAP.md</code> (evidence <strong>A + S</strong>) with its
+  limits enumerated. <em>(Corrected 2026-10-08: this said no replay had been executed and
+  compared, which was already false on 2026-07-28; each specification records its status,
+  and each round manifest's <code>reproducibility</code> block records the counts.)</em></li>
+<li><strong>No change to the 24 agents / 43 skills counts</strong> — none of its components is an
+  agent or a skill, so §8 and every caption citing those counts stand unmodified.</li>
+<li>Ships in the code release. The manifests themselves are local-only (gitignored
+  under <code>data/</code>); the <strong>generator</strong> is the tracked artifact of record.</li>
+<li>Open: whether Figure 1 gains a provenance element (author/figure call).</li>
+</ul>
+<p><code>hash_input_data.py</code> and the curated input-data manifest remain <strong>excluded</strong> as
+capability claims — they are the hygiene layer beneath this one, and this exception
+does not extend to them.</p>
+<hr />
+<h2 id="7-remediation-plan-ordered">7. Remediation plan (ordered)</h2>
+<ol>
+<li><strong>[done]</strong> Resolve <code>compare-auxotrophy-methods</code> (§5).</li>
+<li><strong>Approve the removal set</strong> from §2 (authors decide any borderline cases).</li>
+<li><strong>Mark</strong> each removed skill <code>experimental=True</code> (one line in its
+   <code>get_metadata</code>); make any dead <code>execute()</code> fail honestly (as in §5).</li>
+<li><strong>Filter</strong> experimental skills from the manuscript-release registry (add an
+   <code>include_experimental=False</code> default to <code>SkillRegistry.discover_skills</code>), OR
+   keep them discoverable but excluded from the caption count — authors' choice.</li>
+<li><strong>Recount + regenerate</strong> the figure/taxonomy/docs/tests in one pass (§4),
+   settling 57-vs-58 to the single validated number.</li>
+<li><strong>Reconcile outreach cards</strong> so they don't over-claim vs the paper.</li>
+<li>Run <code>just test</code> — the suite must stay green at the new counts.</li>
+<li><strong>Post-release:</strong> flip the <code>experimental</code> flags back to <code>False</code> as each
+   capability is implemented + validated, and restore its catalog entry.</li>
+</ol>
+<hr />
+<h2 id="8-manuscript-release-removal-tracker-finalized-set">8. Manuscript-Release Removal Tracker (finalized set)</h2>
+<p><strong>Author decisions applied (2026-07-07):</strong></p>
+<ul>
+<li><strong>Bar for the release:</strong> every skill/agent shipped as a manuscript-release
+  capability must be <strong>fully functional</strong>. Anything not functional is held back
+  (<code>experimental=True</code> for skills; <code>EXPERIMENTAL</code> marker + catalog removal for
+  agents) and re-added in commits <strong>after</strong> the paper code release.</li>
+<li><strong>PARTIAL skills/agents are kept</strong> <em>provided they are functional</em> (thin wrappers
+  over validated agents, real impls with light test coverage). PARTIALs that are
+  only functional via a <strong>held-back dependency</strong> are on the <strong>watchlist</strong> below —
+  they need a real run or they, too, get held back.</li>
+<li><strong>Kept despite the earlier "unvalidated" label</strong> — structural / operational /
+  process skills that provided key operational context even without a manuscript
+  artifact: <code>recommend-next-design</code>, <code>validate-ingredient</code>, <code>export-results</code>,
+  <code>code-review</code>, <code>test-driven-development</code>, <code>verification-before-completion</code>.</li>
+</ul>
+<p><strong>Mechanism:</strong> skills carry <code>experimental=True</code> in <code>get_metadata()</code>;
+<code>SkillRegistry.discover_skills(include_experimental=False)</code> enumerates the release
+set. Agents carry <strong>both</strong> a grep-able <code># EXPERIMENTAL:</code> marker above the class —
+for a reader — and, since #792, a machine-readable
+<code>EXPERIMENTAL: ClassVar[bool] = True</code> on the class itself, which is what
+<code>scripts/build_agent_inventory.py</code> derives release status from; the two are
+cross-checked and a class carrying one without the other is reported. Held-back
+agents are also dropped from the <code>docs/AGENTS_SKILLS_TOOLS.md</code> catalog (which
+drives the agent count). Nothing is deleted from the repo. Counts are pinned in
+<code>tests/test_skill_count.py</code> (<code>EXPECTED_RELEASE_SKILLS = 44</code>,
+<code>EXPECTED_EXPERIMENTAL_SKILLS</code>).</p>
+<p><strong>Release counts:</strong> skills <strong>58 → 44</strong> (14 held back); agents <strong>29 → 25</strong>
+(4 held back). Figure 1 legend, <code>architecture_concept.json</code> /
+<code>architecture_taxonomy.json</code>, and the taxonomy/count tests are all regenerated to
+these numbers (see §8.4). Note: the doc catalog (<code>AGENTS_SKILLS_TOOLS.md</code>) is
+informational and lists <strong>45 unique / 46 entries</strong> after the trim — a pre-existing
+±1 drift vs the canonical registry count (44), left as a separate cleanup.</p>
+<h3 id="81-held-back-skills-14-experimentaltrue">8.1 Held-back SKILLS (14) — <code>experimental=True</code></h3>
+<blockquote>
+<p><strong>Two held-back categories.</strong> This table is the <strong>dependency-blocked</strong> set — skills that cannot run until an external tool/DB is installed and validated. Separately, a small number of <strong>post-release tooling/analysis</strong> skills are also <code>experimental=True</code> for a different reason: they work, but were not exercised to produce documented v1.0.0 results, so they are held back from the manuscript's validated set rather than blocked on a dependency — <code>manuscript-contribution-review</code> and <code>analyze-reasoning-trace</code> (added 2026-08-12). The machine-checked held-back set is <code>EXPECTED_EXPERIMENTAL_SKILLS</code> in <code>tests/test_skill_count.py</code>; it is the union of both categories.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Category</th>
+<th>Blocker</th>
+<th>Functional when…</th>
+<th>Physical-removal candidate?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>analyze-gaps</td>
+<td>modeling</td>
+<td>GapMind ref DBs absent; tests mocked</td>
+<td>GapMind DBs + HMMer/diamond installed &amp; pipeline integration-tested</td>
+<td>optional (dep-gated)</td>
+</tr>
+<tr>
+<td>analyze-carbon-sources</td>
+<td>modeling</td>
+<td>GapMind pathway dependence</td>
+<td>same as above</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>check-carbon-sources</td>
+<td>design/validation</td>
+<td>GapMind pathway dependence</td>
+<td>same as above</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>compare-gap-fba</td>
+<td>modeling</td>
+<td>GapMind side unvalidated</td>
+<td>GapMind validated</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>analyze-nitrogen-sources</td>
+<td>modeling</td>
+<td>GapMind pathway dependence</td>
+<td>GapMind validated</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>analyze-metabolic-requirements</td>
+<td>modeling</td>
+<td>aggregates C/N/S/P incl. GapMind</td>
+<td>GapMind + source branches validated</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>compare-auxotrophy-methods</td>
+<td>genome</td>
+<td><strong>dead</strong> — called non-existent methods; now fails honestly</td>
+<td>GapMind + FBA auxotrophy real</td>
+<td><strong>yes</strong> (was non-functional)</td>
+</tr>
+<tr>
+<td>predict-growth-cub</td>
+<td>modeling</td>
+<td>gRodon2 absent; <code>_run_grodon2</code> mock 0.0</td>
+<td>gRodon2 installed &amp; wired</td>
+<td>optional (dep-gated)</td>
+</tr>
+<tr>
+<td>predict-growth-hybrid</td>
+<td>modeling</td>
+<td>depends on predict-growth-cub + FBA</td>
+<td>CUB path real</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>analyze-limitations</td>
+<td>modeling</td>
+<td>CUB/FBA ratio; CUB side mock</td>
+<td>CUB path real</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>growth-prediction-dashboard</td>
+<td>analysis/experimental</td>
+<td>cross-validates FBA+CUB+Hybrid; CUB side mock</td>
+<td>CUB path real</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>analyze-phosphate-sources</td>
+<td>modeling</td>
+<td>MetabolicSource branch mock-only; no real run</td>
+<td>one recorded real run</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>analyze-sulfur-sources</td>
+<td>modeling</td>
+<td>MetabolicSource branch mock-only; no real run</td>
+<td>one recorded real run</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>reconcile-growth-predictions</td>
+<td>analysis/experimental</td>
+<td>reconciles <strong>placeholder</strong> predictions by default; real path needs held-back GapMind + GEMsembler auxotrophy; no result artifact in <code>outputs/</code></td>
+<td>GapMind + auxotrophy real, one recorded reconcile run</td>
+<td>optional (dep-gated)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-held-back-agents-4-experimental-marker-catalog-removal">8.2 Held-back AGENTS (4) — <code># EXPERIMENTAL</code> marker + catalog removal</h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Blocker</th>
+<th>Functional when…</th>
+<th>Physical-removal candidate?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GapMindAgent</td>
+<td>reference DBs not installed; all tests mocked; pipeline never integration-tested e2e</td>
+<td>DBs installed + one real e2e run recorded</td>
+<td><strong>strong</strong> (pure infra-gated; no real output)</td>
+</tr>
+<tr>
+<td>GrowthCodonAgent</td>
+<td>gRodon2 absent; <code>_run_grodon2</code> returns mock 0.0</td>
+<td>gRodon2 installed + one real prediction</td>
+<td><strong>strong</strong></td>
+</tr>
+<tr>
+<td>KGReasoningAgent</td>
+<td>reasoner "not yet implemented"; all 40 tests skipped (no GRAPE)</td>
+<td>reasoner implemented + GRAPE present</td>
+<td><strong>strong</strong> (stub)</td>
+</tr>
+<tr>
+<td>ReconcileAgent</td>
+<td><code>use_real_predictions=False</code> by default (placeholder inputs); real path needs held-back GapMind + GEMsembler auxotrophy; no reconciliation artifact exists</td>
+<td>those deps real + one recorded reconcile run</td>
+<td>moderate (framework real, inputs placeholder)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-watchlist-resolution-2026-07-07-each-investigated">8.3 Watchlist resolution (2026-07-07) — each investigated</h3>
+<p>The three transitively-dependent PARTIALs were checked against their actual code
+paths and any documented output:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Functional for the manuscript?</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reconcile_agent / reconcile-growth-predictions</td>
+<td><strong>No</strong> — defaults to placeholder inputs; real path needs held-back GapMind + auxotrophy; zero result artifacts in <code>outputs/</code></td>
+<td><strong>Held back</strong> (added to §8.1/§8.2)</td>
+</tr>
+<tr>
+<td>metabolic_source_agent (C/N branches)</td>
+<td><strong>Partially yes</strong> — <code>_load_mp_medium_sources</code> returns the real, validated MP role classifications; GapMind pathway enrichment is additive and fails soft (confidence 0.9→0.7)</td>
+<td><strong>Agent kept</strong> (see §8.5); its GapMind-based <strong>"Nutrient Tracing"</strong> is post-release future work — already reflected: all its dedicated source skills (<code>analyze-carbon/nitrogen/sulfur/phosphate-sources</code>, <code>analyze-metabolic-requirements</code>) are <code>experimental=True</code></td>
+</tr>
+<tr>
+<td>gemsembler_agent — <code>detect_auxotrophies</code> / Phase 4–5</td>
+<td><strong>No, but fail honestly</strong> — hard stubs returning <code>success=False, "not yet implemented"</code>; can't fabricate a claim</td>
+<td><strong>Kept</strong> — the agent's real CarveMe+FBA core is validated; the stub methods are safe as-is (optional <code># EXPERIMENTAL</code> marker per method)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-coordinated-recount-done-2026-07-07">8.4 Coordinated recount — DONE (2026-07-07)</h3>
+<blockquote>
+<p><strong>Superseded 2026-07-19:</strong> these were the counts <em>at that time</em>; LiteratureAgent
+was subsequently held back, so the current release count is <strong>43 skills / 24
+agents</strong> (see §8.6). Post-release re-enablement of the held-back capabilities is
+tracked in issues <strong>#57–#62</strong>.</p>
+</blockquote>
+<p>The manuscript-facing recount to <strong>44 skills / 25 agents</strong> is complete and green:
+- <code>docs/AGENTS_SKILLS_TOOLS.md</code> catalog trimmed (4 agents + 12 listed skills
+  removed; agents renumbered 1→25).
+- <code>scripts/validate_architecture_taxonomy.py</code>: <code>EXPECTED_AGENTS 29→25</code>,
+  <code>EXPECTED_SKILLS 58→44</code> (+ docstring/doctest).
+- <code>tests/test_architecture_taxonomy.py</code>: <code>n_agents 25</code>, <code>EXPECTED_SKILLS 44</code>,
+  <code>skills_unique 45</code>, <code>skills_listed 46</code>.
+- Regenerated <code>docs/architecture/architecture_taxonomy.json</code> and
+  <code>architecture_concept.json</code> (<code>totals: 25 agents / 44 skills</code>); re-rendered
+  <code>microgrow_agents_architecture_fig1_concept.{svg,png}</code> — legend now
+  "25 agents · 44 skills · 7 categories".
+- Count docs updated: <code>AGENTS_SKILLS_TOOLS.md</code>, <code>GETTING_STARTED.md</code>,
+  <code>MGA_AGENTIC_PRINCIPLES.md</code>, <code>AUDIT_REPORT_BBOP_SKILLS.md</code>, <code>STATUS.md</code>,
+  <code>REPRODUCIBILITY.md</code> (also re-pointed its Figure 1 row to the concept script).</p>
+<p><strong>The <code>v2_simplified</code> detailed-view diagram — resolved.</strong> The original
+<code>scripts/generate_architecture_diagrams_v2_simplified.py</code> renders a hand-laid
+diagram whose committed SVG <strong>names GapMind, GrowthCodon and KGReasoning as boxes</strong>.
+A release-safe replacement in the identical visual style and layout is now provided
+as the <strong>v3</strong> detailed view:
+- <strong><code>scripts/generate_architecture_diagrams_v3.py</code></strong> →
+  <code>docs/architecture/microgrow_agents_architecture_v3.{svg,png}</code>.
+- The three held-back boxes are removed and every arrow re-laid onto validated /
+  kept agents: <code>KGReasoning → Knowledge Graph (SQL Agent)</code> in the Core row, and the
+  Specialized row redistributed to Chemistry / GEMsembler / Transporter / Lanthanide
+  / Analogy (GapMind pathway analysis and CUB growth prediction have no validated
+  stand-in and are intentionally not depicted). Layers stay balanced (6 data · 5
+  core · 5 specialized · 5 decision · 4 services · 3 tasks) and no arrow terminates
+  on a removed box.
+- ~~The old <code>v2_simplified</code> script/SVG are left in place (git history) but should be
+  treated as superseded for manuscript use.~~ <em>(Corrected 2026-08-10, #62/PR #417:
+  the script and its four committed images are now REMOVED — git history retains
+  them. The v2 developer-reference diagrams remain, carrying an explicit
+  not-for-manuscript warning in <code>docs/architecture/overview.md</code>, #418.)</em> <strong>Author call:</strong> whether Figure 1 is the
+  conceptual figure (<code>fig1_concept</code>) or this detailed view (<code>v3</code>).</p>
+<h3 id="85-nutrient-tracing-nutrient-sourcing-2026-07-07">8.5 "Nutrient Tracing" → "Nutrient Sourcing" (2026-07-07)</h3>
+<p>Author decision: the GapMind-based <strong>Nutrient Tracing</strong> capability (tracing whether
+an organism can synthesise/utilise each nutrient via pathway completeness /
+auxotrophy) is <strong>held for post-release</strong>. The conceptual Figure 1 box was therefore
+relabeled <strong>"Nutrient Tracing" → "Nutrient Sourcing"</strong> so it reflects only what is
+<strong>validated and used in the manuscript</strong>: identifying <em>which medium ingredients
+supply each nutrient role</em> (carbon / nitrogen / sulfur / phosphate source, pH
+buffer, trace element, …).</p>
+<ul>
+<li><strong>What the box now covers (validated):</strong> ingredient nutrient-role classification —
+  <code>MediaRoleAgent</code> / the <code>classify-role</code> skill (VALIDATED; <code>notes/media_role_classification_report.md</code>),
+  which populates the MP-medium role columns. This is real, manuscript-used work.</li>
+<li><strong>What is deferred (post-release):</strong> GapMind pathway tracing in
+  <code>MetabolicSourceAgent</code> — already reflected in code, since its dedicated source
+  skills are all <code>experimental=True</code> (§8.1).</li>
+<li><strong>Why <code>MetabolicSourceAgent</code> is NOT held back as an agent:</strong> the VALIDATED
+  <code>analyze-electron-balance</code> skill wraps it for electron donor/acceptor + redox
+  (Eh/pE) analysis. Holding back the agent would break that validated skill, so the
+  agent stays in the release; only its GapMind <em>tracing</em> pathway (exposed via the
+  already-experimental source skills) is future work. <strong>No count change</strong> (no agent
+  or non-experimental skill added/removed).</li>
+<li><strong>Figure:</strong> <code>docs/architecture/architecture_concept.json</code> box renamed; concept
+  figure re-rendered (<code>microgrow_agents_architecture_fig1_concept.{svg,png}</code>) and
+  re-validated.</li>
+</ul>
+<h3 id="86-literatureagent-held-back-2026-07-19">8.6 LiteratureAgent held back (2026-07-19)</h3>
+<p>Trace evidence (<code>skills_usage_v13.tsv</code>) shows <code>LiteratureAgent</code> <strong>failed at runtime</strong>
+(Semantic Scholar HTTP 429 / PubMed 0 results) and fell back to hand-entered expert
+knowledge. A runtime failure is <strong>not</strong> a negative result (unlike GEM/FBA, which ran
+and produced a "not useful" finding) — so, like GapMind, it is <strong>held back as future
+work</strong>.</p>
+<ul>
+<li><code>LiteratureAgent</code> → <code># EXPERIMENTAL</code>; <code>search-literature</code> → <code>experimental=True</code>.</li>
+<li>Removed from the <code>AGENTS_SKILLS_TOOLS.md</code> catalog; <strong>release counts 25→24 agents /
+  44→43 skills</strong>; taxonomy JSON + concept-figure legend + count pins updated.</li>
+<li><strong>v3 detailed figure:</strong> the "Literature Agent" box was replaced with <strong>PDF Evidence
+  Extractor</strong> — the validated agent that actually turned the curated <code>data/pdfs/</code>
+  corpus (154 PDFs) into manuscript evidence. The curated-literature contribution is
+  thus retained (credited to <code>PDFEvidenceExtractor</code> / <code>EvidenceExtractionOrchestrator</code>),
+  and the "Scientific Literature" data-source box stays.</li>
+<li><strong>Near-future addition:</strong> wire <code>LiteratureAgent</code> to fall back to the local
+  <code>data/pdfs/</code> corpus instead of the live API, then re-enable.</li>
+</ul>
+<h3 id="87-concept-figure-prediction-reconciliation-box-swapped-2026-07-19">8.7 Concept-figure "Prediction Reconciliation" box swapped (2026-07-19)</h3>
+<p>Follow-up figure-consistency fix: the conceptual Figure 1's "Experimental Analysis
+&amp; Interpretation" layer still named <strong>"Prediction Reconciliation"</strong>, which maps to
+the held-back <code>ReconcileAgent</code>. It was swapped to <strong>"Sensitivity Analysis"</strong>
+(validated <code>SensitivityAnalysisAgent</code>). After this, both the conceptual figure and
+the v3 detailed figure are <strong>free of held-back capability names</strong>. ("Literature
+Retrieval" is retained — a generic capability fulfilled by the validated PDF/DOI
+evidence-extraction path, not the held-back live <code>LiteratureAgent</code>.)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

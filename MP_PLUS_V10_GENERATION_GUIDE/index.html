@@ -1,0 +1,2314 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/MP_PLUS_V10_GENERATION_GUIDE/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MP_plus v10 Generation with ResearchAuditor - Guide - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mp_plus-v10-generation-with-researchauditor-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MP_plus v10 Generation with ResearchAuditor - Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Philosophy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-pipeline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two-Pipeline Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two-Pipeline Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-a-ingredient-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline A: Ingredient Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-b-experimental-design-future" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline B: Experimental Design (Future)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Teams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent Teams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-a-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline A Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline A Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-kgreasoningagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. KGReasoningAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-literatureagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. LiteratureAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-analogyreasoningagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. AnalogyReasoningAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-chemistryagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. ChemistryAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Interactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checkpoint System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pauseassessapply-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pause/Assess/Apply Pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assessment-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assessment Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running the Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primary-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primary Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Primary Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-recommendations_v10_auditedyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. recommendations_v10_audited.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-decision_log_v10_auditedjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. decision_log_v10_audited.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-audit_reportjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. audit_report.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-audit_reportmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. AUDIT_REPORT.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Checkpoints/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#report-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-audit-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Audit Reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integration-with-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration with Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-workflow-halted-at-step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue: Workflow Halted at Step 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-missing-agent-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue: Missing Agent Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-audit-report-not-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue: Audit Report Not Generated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Future Enhancements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-b-experimental-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline B: Experimental Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enhanced-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enhanced Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mp_plus-v10-generation-with-researchauditor-guide">MP_plus v10 Generation with ResearchAuditor - Guide</h1>
+<p>Comprehensive guide to generating MP medium enhancement recommendations using multi-agent workflows with full audit trails.</p>
+<p><strong>Version:</strong> 1.0
+<strong>Last Updated:</strong> 2026-03-12
+<strong>Target Organism:</strong> <em>Methylorubrum extorquens</em> AM1</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#two-pipeline-architecture">Two-Pipeline Architecture</a></li>
+<li><a href="#agent-teams">Agent Teams</a></li>
+<li><a href="#checkpoint-system">Checkpoint System</a></li>
+<li><a href="#running-the-generation">Running the Generation</a></li>
+<li><a href="#output-files">Output Files</a></li>
+<li><a href="#audit-reports">Audit Reports</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>The MP_plus v10 generation system uses a multi-agent approach with integrated ResearchAuditor monitoring to create scientifically-grounded medium enhancement recommendations.</p>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li><strong>Multi-Agent Coordination:</strong> 5 specialized agents working in sequence</li>
+<li><strong>Continuous Monitoring:</strong> ResearchAuditor tracks each step</li>
+<li><strong>Checkpoint Validation:</strong> Pause/assess/apply pattern ensures quality</li>
+<li><strong>Complete Audit Trails:</strong> Full provenance and validation records</li>
+<li><strong>Reproducible Science:</strong> SHA256 checksums and comprehensive reports</li>
+</ul>
+<h3 id="design-philosophy">Design Philosophy</h3>
+<p><strong>v10 vs v11:</strong>
+- <strong>v10 (This version):</strong> Demonstration of audit integration patterns
+- <strong>v11:</strong> Full agentic orchestration with LLM-driven decisions</p>
+<p>This v10 implementation focuses on demonstrating the audit infrastructure rather than production-ready recommendations.</p>
+<hr />
+<h2 id="two-pipeline-architecture">Two-Pipeline Architecture</h2>
+<h3 id="pipeline-a-ingredient-recommendations">Pipeline A: Ingredient Recommendations</h3>
+<p><strong>Purpose:</strong> Generate MP medium enhancement recommendations using multiple knowledge sources.</p>
+<p><strong>Steps:</strong>
+1. <strong>KG-Microbe Analysis</strong> - Query knowledge graph for organism requirements
+2. <strong>Literature Discovery</strong> - Search scientific literature for growth factors
+3. <strong>Analogy Reasoning</strong> - Transfer knowledge from related organisms
+4. <strong>Chemistry Validation</strong> - Verify ingredient compatibility
+5. <strong>Output Generation</strong> - Write recommendations and decision logs</p>
+<p><strong>Duration:</strong> ~5-15 minutes (depending on database queries)</p>
+<h3 id="pipeline-b-experimental-design-future">Pipeline B: Experimental Design (Future)</h3>
+<p><strong>Purpose:</strong> Generate MaxPro-optimized plate layouts for recommendations.</p>
+<p><strong>Status:</strong> Planned for future implementation</p>
+<hr />
+<h2 id="agent-teams">Agent Teams</h2>
+<h3 id="pipeline-a-agents">Pipeline A Agents</h3>
+<h4 id="1-kgreasoningagent">1. <strong>KGReasoningAgent</strong></h4>
+<ul>
+<li><strong>Role:</strong> Knowledge graph analysis</li>
+<li><strong>Input:</strong> Organism name, genome ID</li>
+<li><strong>Output:</strong> Metabolic requirements, biosynthesis pathways</li>
+<li><strong>Audit:</strong> Session tracking, expected outputs validation</li>
+</ul>
+<h4 id="2-literatureagent">2. <strong>LiteratureAgent</strong></h4>
+<ul>
+<li><strong>Role:</strong> Scientific literature discovery</li>
+<li><strong>Input:</strong> Organism name, search query</li>
+<li><strong>Output:</strong> Relevant papers, evidence snippets</li>
+<li><strong>Audit:</strong> Source tracking, citation validation</li>
+</ul>
+<h4 id="3-analogyreasoningagent">3. <strong>AnalogyReasoningAgent</strong></h4>
+<ul>
+<li><strong>Role:</strong> Cross-organism knowledge transfer</li>
+<li><strong>Input:</strong> Source and target organisms</li>
+<li><strong>Output:</strong> Transferred growth factors, similarity justifications</li>
+<li><strong>Audit:</strong> Transfer rationale, confidence scores</li>
+</ul>
+<h4 id="4-chemistryagent">4. <strong>ChemistryAgent</strong></h4>
+<ul>
+<li><strong>Role:</strong> Chemical compatibility validation</li>
+<li><strong>Input:</strong> Ingredient list</li>
+<li><strong>Output:</strong> Compatible ingredients, pH effects, interaction warnings</li>
+<li><strong>Audit:</strong> Compatibility checks, validation rules</li>
+</ul>
+<h3 id="agent-interactions">Agent Interactions</h3>
+<pre><code>KGReasoningAgent
+    ↓ (organism requirements)
+LiteratureAgent
+    ↓ (literature evidence)
+AnalogyReasoningAgent
+    ↓ (analogy knowledge)
+    ↓
+merge_recommendations()
+    ↓ (merged list)
+ChemistryAgent
+    ↓ (validated ingredients)
+write_recommendations_yaml()
+    ↓
+✅ Output Files
+</code></pre>
+<hr />
+<h2 id="checkpoint-system">Checkpoint System</h2>
+<h3 id="pauseassessapply-pattern">Pause/Assess/Apply Pattern</h3>
+<p>Each major step creates a checkpoint for validation:</p>
+<p><strong>Step 1 Checkpoint:</strong></p>
+<pre><code class="language-python">checkpoint_1 = auditor.create_checkpoint(
+    workflow_id=workflow_id,
+    step_number=1,
+    session_id=kg_result.get(&quot;session_id&quot;)
+)
+
+# Save checkpoint
+auditor.checkpoint_manager.save_checkpoint(checkpoint_1, audit_dir)
+
+# Assess whether to proceed
+proceed, reason = auditor.checkpoint_manager.assess_proceed(
+    checkpoint_1,
+    rules={&quot;halt_on_fail&quot;: True}
+)
+
+if not proceed:
+    raise WorkflowHaltedError(f&quot;Step 1 failed: {reason}&quot;)
+</code></pre>
+<h3 id="checkpoint-structure">Checkpoint Structure</h3>
+<pre><code class="language-json">{
+  &quot;checkpoint_id&quot;: &quot;checkpoint_001&quot;,
+  &quot;workflow_id&quot;: &quot;abc123...&quot;,
+  &quot;step_number&quot;: 1,
+  &quot;timestamp&quot;: &quot;2026-03-12T10:30:45Z&quot;,
+  &quot;session_id&quot;: &quot;kg-reasoning-session-xyz&quot;,
+  &quot;audit_results&quot;: {
+    &quot;verdict&quot;: &quot;PASS&quot;,
+    &quot;message&quot;: &quot;KG reasoning completed successfully&quot;
+  },
+  &quot;metadata&quot;: {
+    &quot;agent_type&quot;: &quot;KGReasoningAgent&quot;,
+    &quot;query&quot;: &quot;Methylorubrum AM1 requirements&quot;
+  }
+}
+</code></pre>
+<h3 id="assessment-rules">Assessment Rules</h3>
+<p>Default rules:
+- <code>halt_on_fail: True</code> - Stop workflow on FAIL verdict
+- <code>halt_on_warning: False</code> - Continue on WARNING verdict
+- <code>require_human_approval: False</code> - Auto-proceed without manual review</p>
+<p>Custom rules can be specified per-checkpoint.</p>
+<hr />
+<h2 id="running-the-generation">Running the Generation</h2>
+<h3 id="quick-start">Quick Start</h3>
+<pre><code class="language-bash"># Generate MP_plus v10 with full audit
+just generate-mp-plus-v10-audited
+</code></pre>
+<h3 id="advanced-usage">Advanced Usage</h3>
+<pre><code class="language-bash"># Run the script directly
+uv run python scripts/generate_mp_plus_v10_with_audit.py
+
+# With custom Python environment
+python scripts/generate_mp_plus_v10_with_audit.py
+</code></pre>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li><strong>Database:</strong> DuckDB with MP medium ingredient data</li>
+<li><strong>Knowledge Graph:</strong> KG-Microbe access (optional, will gracefully degrade)</li>
+<li><strong>Literature Access:</strong> PubMed API (optional)</li>
+<li><strong>Python:</strong> 3.10+ with dependencies installed</li>
+</ul>
+<h3 id="expected-output">Expected Output</h3>
+<pre><code>================================================================================
+MP_plus v10 Generation with ResearchAuditor - DEMONSTRATION
+================================================================================
+
+▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶
+Starting Pipeline A: Ingredient Recommendations
+▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶
+
+=== Step 1/5: Organism Requirements (KG-Microbe) ===
+✅ Step 1 complete: True
+
+=== Step 2/5: Literature Discovery ===
+✅ Step 2 complete: True
+
+=== Step 3/5: Analogy Reasoning ===
+✅ Step 3 complete: True
+
+=== Step 4/5: Merge &amp; Validate ===
+  Merged 12 ingredient recommendations
+✅ Step 4 complete: Validated 10 compatible ingredients
+
+=== Step 5/5: Generate Output Files ===
+✅ Recommendations written to: data/designs/MP_plus/MP_plus_v10_audited/recommendations_v10_audited.yaml
+
+=== Final Pipeline Audit ===
+✅ Pipeline A Complete!
+   Recommendations: data/designs/MP_plus/MP_plus_v10_audited/recommendations_v10_audited.yaml
+   Decision log: data/designs/MP_plus/MP_plus_v10_audited/decision_log_v10_audited.json
+   Audit report (JSON): data/designs/MP_plus/MP_plus_v10_audited/audits/{workflow_id}/audit_report.json
+   Audit report (MD): data/designs/MP_plus/MP_plus_v10_audited/audits/{workflow_id}/AUDIT_REPORT.md
+   Overall verdict: PASS
+
+================================================================================
+✅ MP_plus_v10 Generation Complete with Full Audit Trail
+================================================================================
+</code></pre>
+<hr />
+<h2 id="output-files">Output Files</h2>
+<h3 id="primary-outputs">Primary Outputs</h3>
+<h4 id="1-recommendations_v10_auditedyaml">1. <strong>recommendations_v10_audited.yaml</strong></h4>
+<p>Ingredient recommendations with validation status:</p>
+<pre><code class="language-yaml">version: v10_audited
+generated_at: '2026-03-12T10:45:30Z'
+organism: Methylorubrum extorquens AM1
+base_medium: MP
+recommended_supplements:
+  - ingredient: Biotin
+    source: literature
+    rationale: Essential cofactor for carboxylase enzymes
+    concentration_range: 0.1-1.0 µM
+  - ingredient: Thiamine
+    source: knowledge_graph
+    rationale: Required for central carbon metabolism
+    concentration_range: 1-10 µM
+  # ... more ingredients
+validation_status: passed
+</code></pre>
+<h4 id="2-decision_log_v10_auditedjson">2. <strong>decision_log_v10_audited.json</strong></h4>
+<p>Complete decision trail:</p>
+<pre><code class="language-json">{
+  &quot;workflow_id&quot;: &quot;abc123-def456-...&quot;,
+  &quot;generated_at&quot;: &quot;2026-03-12T10:45:30Z&quot;,
+  &quot;steps&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;agent&quot;: &quot;KGReasoningAgent&quot;,
+      &quot;status&quot;: &quot;completed&quot;
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;agent&quot;: &quot;LiteratureAgent&quot;,
+      &quot;status&quot;: &quot;completed&quot;
+    }
+    // ... more steps
+  ],
+  &quot;checkpoints&quot;: 4,
+  &quot;recommendations_count&quot;: 10
+}
+</code></pre>
+<h3 id="audit-outputs">Audit Outputs</h3>
+<h4 id="3-audit_reportjson">3. <strong>audit_report.json</strong></h4>
+<p>Machine-readable audit report:</p>
+<pre><code class="language-json">{
+  &quot;verdict&quot;: &quot;PASS&quot;,
+  &quot;pipeline_id&quot;: &quot;mp_plus_v10_recommendations_abc123...&quot;,
+  &quot;workflow_id&quot;: &quot;abc123-def456-...&quot;,
+  &quot;timestamp&quot;: &quot;2026-03-12T10:45:30Z&quot;,
+  &quot;file_audit&quot;: {
+    &quot;files_expected&quot;: [],
+    &quot;files_found&quot;: [],
+    &quot;validation_status&quot;: &quot;PASS&quot;
+  },
+  &quot;verification&quot;: {
+    &quot;valid&quot;: true,
+    &quot;verified_files&quot;: []
+  }
+}
+</code></pre>
+<h4 id="4-audit_reportmd">4. <strong>AUDIT_REPORT.md</strong></h4>
+<p>Human-readable audit report (example excerpt):</p>
+<pre><code class="language-markdown"># Audit Report: MP_plus v10 Recommendations
+
+**Workflow ID:** abc123-def456-...
+**Generated:** 2026-03-12 10:45:30 UTC
+**Overall Verdict:** ✅ PASS
+
+## Pipeline Summary
+
+- **Type:** mp_plus_v10_recommendations
+- **Steps:** 5
+- **Checkpoints:** 4
+- **Duration:** 12.3 minutes
+
+## Checkpoint Results
+
+### Checkpoint 1: KG-Microbe Analysis
+- **Status:** ✅ PASS
+- **Agent:** KGReasoningAgent
+- **Timestamp:** 2026-03-12 10:32:15 UTC
+
+### Checkpoint 2: Literature Discovery
+- **Status:** ✅ PASS
+- **Agent:** LiteratureAgent
+- **Timestamp:** 2026-03-12 10:38:42 UTC
+
+...
+</code></pre>
+<h4 id="5-checkpoints">5. <strong>Checkpoints/</strong></h4>
+<p>Individual checkpoint files:</p>
+<pre><code>audits/{workflow_id}/checkpoints/
+├── checkpoint_001.json  # KG-Microbe step
+├── checkpoint_002.json  # Literature step
+├── checkpoint_003.json  # Analogy step
+└── checkpoint_004.json  # Validation step
+</code></pre>
+<hr />
+<h2 id="audit-reports">Audit Reports</h2>
+<h3 id="report-types">Report Types</h3>
+<ol>
+<li><strong>JSON Reports:</strong> Machine-readable, suitable for automation</li>
+<li><strong>Markdown Reports:</strong> Human-readable, suitable for documentation</li>
+<li><strong>Checkpoint Files:</strong> Per-step validation records</li>
+</ol>
+<h3 id="using-audit-reports">Using Audit Reports</h3>
+<p><strong>Verify workflow completed successfully:</strong></p>
+<pre><code class="language-bash">jq '.verdict' audits/*/audit_report.json
+# Output: &quot;PASS&quot;
+</code></pre>
+<p><strong>Check individual checkpoints:</strong></p>
+<pre><code class="language-bash">jq '.verdict' audits/*/checkpoints/checkpoint_*.json
+# Output: &quot;PASS&quot; (for each checkpoint)
+</code></pre>
+<p><strong>View human-readable summary:</strong></p>
+<pre><code class="language-bash">cat audits/*/AUDIT_REPORT.md
+</code></pre>
+<h3 id="integration-with-documentation">Integration with Documentation</h3>
+<p>Audit reports can be directly included in scientific manuscripts or documentation:</p>
+<pre><code class="language-markdown"># Methods: MP Medium Enhancement
+
+Medium enhancement recommendations were generated using a multi-agent
+workflow with continuous audit monitoring (ResearchAuditor v1.0).
+
+The workflow consisted of 5 steps with checkpoint validation at each stage
+(see Audit Report: audits/{workflow_id}/AUDIT_REPORT.md).
+
+All steps completed successfully (verdict: PASS), with full provenance
+tracking enabled.
+</code></pre>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-issues">Common Issues</h3>
+<h4 id="issue-workflow-halted-at-step-1">Issue: Workflow Halted at Step 1</h4>
+<p><strong>Error:</strong></p>
+<pre><code>❌ Workflow halted: Step 1 failed: KG-Microbe unavailable
+</code></pre>
+<p><strong>Solution:</strong>
+- Check KG-Microbe connection
+- Verify database access
+- Review checkpoint_001.json for detailed error</p>
+<h4 id="issue-missing-agent-dependencies">Issue: Missing Agent Dependencies</h4>
+<p><strong>Error:</strong></p>
+<pre><code>ModuleNotFoundError: No module named 'microgrowagents.agents.kg_reasoning_agent'
+</code></pre>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-bash"># Reinstall dependencies
+uv sync
+
+# Verify installation
+uv run python -c &quot;from microgrowagents.agents.kg_reasoning_agent import KGReasoningAgent; print('OK')&quot;
+</code></pre>
+<h4 id="issue-audit-report-not-generated">Issue: Audit Report Not Generated</h4>
+<p><strong>Error:</strong></p>
+<pre><code>FileNotFoundError: audit_report.json not found
+</code></pre>
+<p><strong>Solution:</strong>
+- Check if workflow completed (look for "Pipeline A Complete" message)
+- Verify output directory: <code>data/designs/MP_plus/MP_plus_v10_audited/audits/</code>
+- Check for WorkflowHaltedError in console output</p>
+<h3 id="debug-mode">Debug Mode</h3>
+<p>Enable verbose logging:</p>
+<pre><code class="language-python"># In scripts/generate_mp_plus_v10_with_audit.py
+import logging
+logging.basicConfig(level=logging.DEBUG)
+</code></pre>
+<h3 id="support">Support</h3>
+<ul>
+<li><strong>Tests:</strong> Run <code>uv run pytest tests/agents/test_research_auditor.py -v</code></li>
+<li><strong>Documentation:</strong> See <code>docs/AGENTS_SKILLS_TOOLS.md</code></li>
+<li><strong>Issues:</strong> Check <code>.claude/provenance/sessions/</code> for session logs</li>
+</ul>
+<hr />
+<h2 id="future-enhancements">Future Enhancements</h2>
+<h3 id="pipeline-b-experimental-design">Pipeline B: Experimental Design</h3>
+<p><strong>Planned Features:</strong>
+- MaxPro-optimized plate layouts
+- Blocking strategy for batch effects
+- Concentration range optimization
+- Pipetting protocol generation</p>
+<p><strong>Integration Point:</strong></p>
+<pre><code class="language-python"># Future: Pipeline B
+design_result = generate_mp_plus_v10_plate_design(
+    recommendations=rec_result[&quot;recommendations&quot;]
+)
+</code></pre>
+<h3 id="enhanced-validation">Enhanced Validation</h3>
+<p><strong>Planned:</strong>
+- LinkML schema validation for recommendations
+- Chemical compatibility scoring
+- Cost optimization
+- Literature citation verification</p>
+<h3 id="real-time-monitoring">Real-Time Monitoring</h3>
+<p><strong>Planned:</strong>
+- Live progress dashboard
+- Email notifications on checkpoint failures
+- Slack/Teams integration
+- Workflow resumption after interruption</p>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><strong>ResearchAuditor Documentation:</strong> <code>docs/RESEARCH_AUDITOR.md</code></li>
+<li><strong>Agents Reference:</strong> <code>docs/AGENTS_SKILLS_TOOLS.md</code></li>
+<li><strong>Test Suite:</strong> <code>tests/agents/test_research_auditor.py</code></li>
+<li><strong>Checkpoint Manager:</strong> <code>src/microgrowagents/utils/checkpoint_manager.py</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

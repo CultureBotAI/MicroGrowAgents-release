@@ -1,0 +1,2256 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/MP_PLUS_VERSIONING_STRATEGY/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MP_plus Versioning and Reproducibility Strategy - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mp_plus-versioning-and-reproducibility-strategy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MP_plus Versioning and Reproducibility Strategy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#current-status-reproducibility-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Status: Reproducibility Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current Status: Reproducibility Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-reproducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ What IS Reproducible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-fully-reproducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ What Is NOT Fully Reproducible
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposed-versioning-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed Versioning Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proposed Versioning Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#version-numbering-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version Numbering Convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-naming-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Naming Convention
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Naming Convention">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-schema-files-always-consistent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Schema Files (Always Consistent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#version-specific-files-include-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version-Specific Files (Include version)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach-specific-files-optional-include-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approach-Specific Files (Optional, include approach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-versioning-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Versioning Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schema Versioning Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#current-schema-v121" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Schema: v1.2.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-compatibility-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Compatibility Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ensuring-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ensuring Reproducibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ensuring Reproducibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-deterministic-reproducibility-v10-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Deterministic Reproducibility (v10-style)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-agentic-reproducibility-v11-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Agentic Reproducibility (v11-style)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-hybrid-reproducibility-v12-future" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Hybrid Reproducibility (v12-future)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-format-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Format Standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Format Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tsv-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TSV Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-migration-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version Migration Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Version Migration Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrading-from-v10-v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading from v10 → v11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-v12-future" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating v12 (Future)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validation Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-validation-every-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Validation (Every Version)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-count-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Count Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducibility-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducibility Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reproducibility Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-each-new-version-v12-v13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For Each New Version (v12, v13, ...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-reproducibility-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary: Reproducibility Guarantees
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary: Reproducibility Guarantees">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guaranteed-reproducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Guaranteed Reproducible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach-dependent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Approach-Dependent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices-for-future-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Best Practices for Future Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-creating-v12-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Creating v12 (Step by Step)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mp_plus-versioning-and-reproducibility-strategy">MP_plus Versioning and Reproducibility Strategy</h1>
+<p><strong>Date:</strong> 2026-02-11
+<strong>Purpose:</strong> Ensure consistent output formats across versions</p>
+<hr />
+<h2 id="current-status-reproducibility-analysis">Current Status: Reproducibility Analysis</h2>
+<h3 id="what-is-reproducible">✅ What IS Reproducible</h3>
+<p><strong>1. File Names (Standard Schema)</strong>
+- Core 10 files follow fixed schema pattern
+- Pattern: <code>{base_name}_v{N}.{ext}</code> or <code>{base_name}_v{N}_{variant}.{ext}</code>
+- Examples:
+  - <code>recommendations_v10.yaml</code> → <code>recommendations_v11_agentic.yaml</code>
+  - <code>recommendations_additional.tsv</code> (no version suffix - consistent)
+  - <code>prioritization_ranking.tsv</code> (no version suffix - consistent)</p>
+<p><strong>2. File Formats</strong>
+- YAML: LinkML schema-compliant (<code>mp_plus_schema.yaml</code>)
+- TSV: Tab-separated, consistent headers
+- CSV: Comma-separated, consistent columns
+- JSON: Structured with <code>version</code> field
+- MD: Markdown with consistent sections</p>
+<p><strong>3. Directory Structure</strong></p>
+<pre><code>data/designs/MP_plus/
+├── MP_plus_v10/              # Deterministic
+├── MP_plus_v11_agentic/      # Agentic
+└── MP_plus_v{N}_{approach}/  # Future versions
+</code></pre>
+<p><strong>4. Content Structure</strong>
+- All versions follow <code>mp_plus_schema.yaml</code> v1.2.1
+- Required fields remain consistent
+- Additional fields are additive (backward compatible)</p>
+<h3 id="what-is-not-fully-reproducible">⚠️ What Is NOT Fully Reproducible</h3>
+<p><strong>1. Agentic Decision Variability</strong>
+- LLM may make different decisions on each run
+- Query generation could vary
+- Threshold selection might differ
+- <strong>Solution:</strong> Decision log provides audit trail</p>
+<p><strong>2. Version-Specific Naming</strong>
+- Some files include version in name: <code>recommendations_v11_agentic.yaml</code>
+- Some files don't: <code>recommendations_additional.tsv</code>
+- <strong>Issue:</strong> Inconsistent versioning pattern</p>
+<p><strong>3. Agentic-Specific Files</strong>
+- <code>decision_log_v11_agentic.json</code> - unique to agentic approach
+- <code>comparison_v10_v11.tsv</code> - specific to comparing versions
+- <code>skills_usage_v11.tsv</code> - unique to agentic approach
+- <strong>Issue:</strong> Not in standard schema</p>
+<hr />
+<h2 id="proposed-versioning-strategy">Proposed Versioning Strategy</h2>
+<h3 id="version-numbering-convention">Version Numbering Convention</h3>
+<pre><code>MP_plus_v{MAJOR}_{approach}/
+</code></pre>
+<p><strong>Examples:</strong>
+- <code>MP_plus_v10/</code> - Deterministic (no suffix needed, default)
+- <code>MP_plus_v11_agentic/</code> - Agentic approach
+- <code>MP_plus_v12_hybrid/</code> - Hybrid approach (future)
+- <code>MP_plus_v13/</code> - Deterministic v2</p>
+<p><strong>Rules:</strong>
+1. Major version increments with significant changes
+2. Approach suffix when using non-default method
+3. Default (deterministic) doesn't need suffix</p>
+<h3 id="file-naming-convention">File Naming Convention</h3>
+<h4 id="standard-schema-files-always-consistent">Standard Schema Files (Always Consistent)</h4>
+<p><strong>Core Files (3) - NO version suffix:</strong></p>
+<pre><code>recommendations_additional.tsv
+recommendations_summary_table.csv
+tier_2d_toxicity_flagging_report.tsv
+</code></pre>
+<p><strong>Category Files (2) - NO version suffix:</strong></p>
+<pre><code>recommendations_alternates.tsv
+analogy_discovery_details.tsv
+</code></pre>
+<p><strong>Analysis Files (2) - NO version suffix:</strong></p>
+<pre><code>prioritization_ranking.tsv
+discovery_method_summary.tsv
+</code></pre>
+<p><strong>Literature Files (2) - NO version suffix:</strong></p>
+<pre><code>recommendations_literature_discovered.tsv
+literature_search_log.json
+</code></pre>
+<p><strong>Documentation (3) - NO version suffix:</strong></p>
+<pre><code>README.md
+GENERATION_SUMMARY.md
+FILE_MANIFEST.md
+</code></pre>
+<h4 id="version-specific-files-include-version">Version-Specific Files (Include version)</h4>
+<p><strong>Main YAML - ALWAYS includes version:</strong></p>
+<pre><code>recommendations_v10.yaml          # Deterministic
+recommendations_v11_agentic.yaml  # Agentic
+recommendations_v12_hybrid.yaml   # Hybrid (future)
+</code></pre>
+<p><strong>Rationale:</strong> Main file serves as version identifier</p>
+<h4 id="approach-specific-files-optional-include-approach">Approach-Specific Files (Optional, include approach)</h4>
+<p><strong>Agentic-specific:</strong></p>
+<pre><code>decision_log_v11_agentic.json     # Only for agentic
+comparison_v10_v11.tsv             # Only for comparisons
+skills_usage_v11.tsv               # Only for agentic
+</code></pre>
+<p><strong>Deterministic-specific:</strong></p>
+<pre><code>(none currently - deterministic is baseline)
+</code></pre>
+<p><strong>Future approach-specific:</strong></p>
+<pre><code>reinforcement_log_v12_hybrid.json  # Only for RL-based
+multi_agent_consensus_v13.json     # Only for multi-agent
+</code></pre>
+<hr />
+<h2 id="schema-versioning-strategy">Schema Versioning Strategy</h2>
+<h3 id="current-schema-v121">Current Schema: v1.2.1</h3>
+<p>Location: <code>src/microgrowagents/schema/mp_plus_schema.yaml</code></p>
+<p><strong>Core Structure (DO NOT CHANGE):</strong></p>
+<pre><code class="language-yaml"># Required fields (v1.0+)
+recommendations:
+  - ingredient: string
+    chebi_id: string (optional)
+    category: string
+    discovery_method: string
+
+# Extended fields (v1.2+)
+metadata:
+  version: string
+  generated: datetime
+  organism: string
+</code></pre>
+<p><strong>Adding Fields (Backward Compatible):</strong></p>
+<pre><code class="language-yaml"># v1.3 could add:
+metadata:
+  decision_count: integer      # NEW (agentic-specific)
+  skills_used: array[string]   # NEW (agentic-specific)
+  # Old fields still present
+</code></pre>
+<h3 id="schema-compatibility-matrix">Schema Compatibility Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Schema Version</th>
+<th>v10</th>
+<th>v11_agentic</th>
+<th>v12 (future)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0 (core)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v1.2 (extended)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v1.3 (agentic)</td>
+<td>⚠️ Optional</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rules:</strong>
+1. Never remove required fields
+2. New fields are optional (backward compatible)
+3. Schema version in all YAML files
+4. Validate against schema on generation</p>
+<hr />
+<h2 id="ensuring-reproducibility">Ensuring Reproducibility</h2>
+<h3 id="1-deterministic-reproducibility-v10-style">1. Deterministic Reproducibility (v10-style)</h3>
+<p><strong>Guaranteed Same Output:</strong></p>
+<pre><code class="language-python"># Fixed seed
+SEED = 42
+
+# Fixed parameters
+factors = [
+    {&quot;name&quot;: &quot;Methanol&quot;, &quot;min&quot;: 15.0, &quot;max&quot;: 750.0, ...}
+]
+
+# Deterministic algorithm
+result = agent.run(seed=SEED, factors=factors)
+# → Same input → Same output
+</code></pre>
+<p><strong>File Output:</strong> Identical every time</p>
+<h3 id="2-agentic-reproducibility-v11-style">2. Agentic Reproducibility (v11-style)</h3>
+<p><strong>Variable Output BUT Logged:</strong></p>
+<pre><code class="language-python"># Variable decisions (LLM-based)
+queries = llm_generate_queries(context)
+
+# LOG DECISION
+self.log_decision(
+    decision=queries,
+    rationale=&quot;Why this decision was made&quot;
+)
+
+# Output varies, but decisions are logged
+</code></pre>
+<p><strong>File Output:</strong>
+- Content may vary (LLM decisions)
+- Decision log provides audit trail
+- Can analyze why decisions were made</p>
+<h3 id="3-hybrid-reproducibility-v12-future">3. Hybrid Reproducibility (v12-future)</h3>
+<p><strong>Best of Both:</strong></p>
+<pre><code class="language-python"># Phase 1: Agentic discovery (variable)
+optimal_params = agentic_discovery(context)
+log_decisions(optimal_params)
+
+# Phase 2: Deterministic execution (reproducible)
+result = deterministic_run(params=optimal_params, seed=SEED)
+# → Same params → Same output
+</code></pre>
+<p><strong>File Output:</strong>
+- Deterministic results (reproducible)
+- Agentic decision log (explains parameter choice)</p>
+<hr />
+<h2 id="file-format-standards">File Format Standards</h2>
+<h3 id="yaml-files">YAML Files</h3>
+<p><strong>Required Structure:</strong></p>
+<pre><code class="language-yaml">version: &quot;v{N}_{approach}&quot;     # REQUIRED
+generated: &quot;ISO-8601-datetime&quot;  # REQUIRED
+organism: &quot;string&quot;              # REQUIRED
+approach: &quot;deterministic|agentic|hybrid&quot;  # REQUIRED
+recommendations: [...]          # REQUIRED
+metadata: {...}                 # OPTIONAL
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">version: &quot;v11_agentic&quot;
+generated: &quot;2026-02-11T20:46:10.215323&quot;
+organism: &quot;Methylorubrum extorquens AM-1&quot;
+approach: &quot;agentic_skills_framework&quot;
+recommendations:
+  - ingredient: &quot;Lanthanum&quot;
+    # ...
+metadata:
+  decision_count: 3
+  skills_used: [&quot;recommend-media&quot;, &quot;predict-growth&quot;]
+</code></pre>
+<h3 id="tsv-files">TSV Files</h3>
+<p><strong>Standard Headers (DO NOT CHANGE ORDER):</strong></p>
+<pre><code class="language-tsv">Ingredient\tCHEBI_ID\tCategory\tDiscovery_Method\tNotes
+</code></pre>
+<p><strong>Adding Columns (Backward Compatible):</strong></p>
+<pre><code class="language-tsv"># v10
+Ingredient\tCHEBI_ID\tCategory\tDiscovery_Method\tNotes
+
+# v11 (add to end)
+Ingredient\tCHEBI_ID\tCategory\tDiscovery_Method\tNotes\tDecision_Rationale
+</code></pre>
+<p><strong>Rules:</strong>
+1. Never reorder existing columns
+2. Never remove existing columns
+3. Add new columns to end
+4. Document in FILE_MANIFEST.md</p>
+<h3 id="json-files">JSON Files</h3>
+<p><strong>Required Structure:</strong></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;v{N}_{approach}&quot;,
+  &quot;generated&quot;: &quot;ISO-8601-datetime&quot;,
+  &quot;total_*&quot;: 0,
+  &quot;data&quot;: [...]
+}
+</code></pre>
+<p><strong>Agentic-Specific (decision_log):</strong></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;v11_agentic&quot;,
+  &quot;generated&quot;: &quot;2026-02-11T20:46:10.215323&quot;,
+  &quot;total_decisions&quot;: 3,
+  &quot;decisions&quot;: [
+    {
+      &quot;timestamp&quot;: &quot;ISO-8601&quot;,
+      &quot;phase&quot;: &quot;string&quot;,
+      &quot;decision_type&quot;: &quot;string&quot;,
+      &quot;decision&quot;: &quot;any&quot;,
+      &quot;rationale&quot;: &quot;string&quot;
+    }
+  ]
+}
+</code></pre>
+<hr />
+<h2 id="version-migration-guide">Version Migration Guide</h2>
+<h3 id="upgrading-from-v10-v11">Upgrading from v10 → v11</h3>
+<p><strong>Automatically Compatible:</strong>
+- All 10 standard schema files have same structure
+- Can read v10 files with v11 code
+- Can compare v10 and v11 outputs</p>
+<p><strong>New in v11:</strong>
+- 3 agentic-specific files (additive, not breaking)
+- Enhanced metadata in YAML (optional fields)
+- Decision log (new feature)</p>
+<p><strong>Migration Script:</strong></p>
+<pre><code class="language-python"># Read v10 YAML
+with open(&quot;MP_plus_v10/recommendations_v10.yaml&quot;) as f:
+    v10_data = yaml.safe_load(f)
+
+# Convert to v11 format (add agentic fields)
+v11_data = {
+    **v10_data,
+    &quot;version&quot;: &quot;v11_agentic&quot;,
+    &quot;approach&quot;: &quot;agentic_skills_framework&quot;,
+    &quot;metadata&quot;: {
+        **v10_data.get(&quot;metadata&quot;, {}),
+        &quot;decision_count&quot;: 0,  # No decisions in v10
+        &quot;skills_used&quot;: []      # No skills in v10
+    }
+}
+
+# Write v11 YAML
+with open(&quot;MP_plus_v11/recommendations_v11_agentic.yaml&quot;, &quot;w&quot;) as f:
+    yaml.dump(v11_data, f)
+</code></pre>
+<h3 id="creating-v12-future">Creating v12 (Future)</h3>
+<p><strong>Copy and Modify:</strong></p>
+<pre><code class="language-bash"># 1. Copy v11 agentic script
+cp scripts/generate_mp_plus_v11_agentic.py \
+   scripts/generate_mp_plus_v12_hybrid.py
+
+# 2. Update version references
+sed -i 's/v11/v12/g' scripts/generate_mp_plus_v12_hybrid.py
+sed -i 's/agentic/hybrid/g' scripts/generate_mp_plus_v12_hybrid.py
+
+# 3. Modify approach-specific code
+# (Add hybrid-specific features)
+
+# 4. Test
+uv run python scripts/generate_mp_plus_v12_hybrid.py
+
+# 5. Verify file structure matches pattern
+ls data/designs/MP_plus/MP_plus_v12_hybrid/
+</code></pre>
+<hr />
+<h2 id="validation-strategy">Validation Strategy</h2>
+<h3 id="schema-validation-every-version">Schema Validation (Every Version)</h3>
+<pre><code class="language-python">from microgrowagents.utils.mp_plus_validator import MPPlusValidator
+
+validator = MPPlusValidator()
+
+# Validate YAML against schema
+result = validator.validate_yaml(
+    &quot;data/designs/MP_plus/MP_plus_v11_agentic/recommendations_v11_agentic.yaml&quot;,
+    schema_version=&quot;1.2.1&quot;
+)
+
+assert result[&quot;valid&quot;], f&quot;Schema validation failed: {result['errors']}&quot;
+</code></pre>
+<h3 id="file-count-validation">File Count Validation</h3>
+<pre><code class="language-python">import os
+from pathlib import Path
+
+def validate_mp_plus_output(version_dir: Path, approach: str = &quot;deterministic&quot;):
+    &quot;&quot;&quot;Validate MP_plus output completeness.&quot;&quot;&quot;
+
+    # Standard files (required for ALL approaches)
+    required_files = [
+        &quot;recommendations_additional.tsv&quot;,
+        &quot;recommendations_summary_table.csv&quot;,
+        &quot;recommendations_alternates.tsv&quot;,
+        &quot;analogy_discovery_details.tsv&quot;,
+        &quot;tier_2d_toxicity_flagging_report.tsv&quot;,
+        &quot;prioritization_ranking.tsv&quot;,
+        &quot;discovery_method_summary.tsv&quot;,
+        &quot;recommendations_literature_discovered.tsv&quot;,
+        &quot;literature_search_log.json&quot;,
+        &quot;README.md&quot;,
+        &quot;GENERATION_SUMMARY.md&quot;,
+        &quot;FILE_MANIFEST.md&quot;
+    ]
+
+    # Version-specific main YAML
+    yaml_pattern = version_dir / &quot;recommendations_*.yaml&quot;
+    yaml_files = list(version_dir.glob(&quot;recommendations_*.yaml&quot;))
+    assert len(yaml_files) == 1, f&quot;Expected 1 YAML, found {len(yaml_files)}&quot;
+
+    # Approach-specific files
+    if approach == &quot;agentic&quot;:
+        required_files.extend([
+            &quot;decision_log_*_agentic.json&quot;,
+            &quot;skills_usage_*.tsv&quot;
+        ])
+
+    # Check all required files exist
+    missing = []
+    for fname in required_files:
+        if &quot;*&quot; in fname:
+            # Glob pattern
+            if not list(version_dir.glob(fname)):
+                missing.append(fname)
+        else:
+            if not (version_dir / fname).exists():
+                missing.append(fname)
+
+    assert not missing, f&quot;Missing files: {missing}&quot;
+
+    return True
+</code></pre>
+<h3 id="format-validation">Format Validation</h3>
+<pre><code class="language-python">def validate_tsv_format(file_path: Path, expected_headers: list[str]):
+    &quot;&quot;&quot;Validate TSV file format.&quot;&quot;&quot;
+    with open(file_path) as f:
+        headers = f.readline().strip().split('\t')
+
+    # Check headers match (order matters)
+    assert headers == expected_headers, \
+        f&quot;Headers mismatch: expected {expected_headers}, got {headers}&quot;
+
+    return True
+
+# Example usage
+validate_tsv_format(
+    Path(&quot;data/designs/MP_plus/MP_plus_v11_agentic/recommendations_additional.tsv&quot;),
+    expected_headers=[&quot;Ingredient&quot;, &quot;CHEBI_ID&quot;, &quot;Type&quot;, &quot;Source&quot;, &quot;Confidence&quot;, &quot;Notes&quot;]
+)
+</code></pre>
+<hr />
+<h2 id="reproducibility-checklist">Reproducibility Checklist</h2>
+<h3 id="for-each-new-version-v12-v13">For Each New Version (v12, v13, ...)</h3>
+<p><strong>Schema Compliance:</strong>
+- [ ] Validates against <code>mp_plus_schema.yaml</code>
+- [ ] Includes <code>version</code> field in all YAML/JSON
+- [ ] Uses ISO-8601 timestamps
+- [ ] Follows naming conventions</p>
+<p><strong>File Structure:</strong>
+- [ ] 10 standard schema files (same names as v10/v11)
+- [ ] 1 main YAML with version suffix
+- [ ] Approach-specific files (if applicable)
+- [ ] 3 documentation files (README, SUMMARY, MANIFEST)</p>
+<p><strong>Backward Compatibility:</strong>
+- [ ] Can read previous version YAMLs
+- [ ] New fields are optional (not required)
+- [ ] Column order unchanged in TSV files
+- [ ] File names follow conventions</p>
+<p><strong>Testing:</strong>
+- [ ] Schema validation passes
+- [ ] File count matches expected
+- [ ] Format validation passes
+- [ ] Can compare with previous versions</p>
+<p><strong>Documentation:</strong>
+- [ ] README includes version and approach
+- [ ] GENERATION_SUMMARY explains changes
+- [ ] FILE_MANIFEST lists all files
+- [ ] Comparison file (if applicable)</p>
+<hr />
+<h2 id="summary-reproducibility-guarantees">Summary: Reproducibility Guarantees</h2>
+<h3 id="guaranteed-reproducible">✅ Guaranteed Reproducible</h3>
+<ol>
+<li><strong>File Names</strong> - Standard schema files have fixed names</li>
+<li><strong>File Formats</strong> - TSV/CSV/JSON/YAML structures consistent</li>
+<li><strong>Schema Compliance</strong> - All versions follow <code>mp_plus_schema.yaml</code></li>
+<li><strong>Directory Structure</strong> - <code>MP_plus_v{N}_{approach}/</code> pattern</li>
+<li><strong>Required Fields</strong> - Core fields never removed</li>
+<li><strong>Backward Compatibility</strong> - Can read older versions</li>
+</ol>
+<h3 id="approach-dependent">⚠️ Approach-Dependent</h3>
+<ol>
+<li><strong>Deterministic (v10):</strong> Perfect reproducibility (same seed → same output)</li>
+<li><strong>Agentic (v11):</strong> Variable output, but decision log provides audit trail</li>
+<li><strong>Hybrid (future):</strong> Deterministic results with agentic decision log</li>
+</ol>
+<h3 id="best-practices-for-future-versions">📋 Best Practices for Future Versions</h3>
+<ol>
+<li><strong>Always validate against schema</strong> before committing</li>
+<li><strong>Never remove required fields</strong> from outputs</li>
+<li><strong>Add new fields as optional</strong> (backward compatible)</li>
+<li><strong>Follow naming conventions</strong> consistently</li>
+<li><strong>Include version in main YAML</strong> for tracking</li>
+<li><strong>Document changes</strong> in GENERATION_SUMMARY</li>
+<li><strong>Log agentic decisions</strong> for reproducibility analysis</li>
+<li><strong>Test backward compatibility</strong> with previous versions</li>
+</ol>
+<hr />
+<h2 id="example-creating-v12-step-by-step">Example: Creating v12 (Step by Step)</h2>
+<pre><code class="language-bash"># 1. Copy v11 script as template
+cp scripts/generate_mp_plus_v11_agentic.py scripts/generate_mp_plus_v12_hybrid.py
+
+# 2. Update all version references
+sed -i 's/v11/v12/g' scripts/generate_mp_plus_v12_hybrid.py
+sed -i 's/agentic/hybrid/g' scripts/generate_mp_plus_v12_hybrid.py
+
+# 3. Run generation
+uv run python scripts/generate_mp_plus_v12_hybrid.py
+
+# 4. Validate output
+uv run python -c &quot;
+from pathlib import Path
+from scripts.validate_mp_plus_output import validate_mp_plus_output
+
+validate_mp_plus_output(
+    Path('data/designs/MP_plus/MP_plus_v12_hybrid'),
+    approach='hybrid'
+)
+print('✅ Validation passed')
+&quot;
+
+# 5. Compare with v11
+cat data/designs/MP_plus/MP_plus_v12_hybrid/comparison_v11_v12.tsv
+</code></pre>
+<hr />
+<p><strong>Conclusion:</strong></p>
+<p>✅ <strong>YES</strong>, the output format is reproducible with:
+- Consistent file naming conventions
+- Schema-validated structures
+- Backward-compatible additions
+- Clear versioning strategy
+- Validation tooling</p>
+<p>⚠️ <strong>BUT</strong> with caveats:
+- Deterministic approach: perfect reproducibility
+- Agentic approach: decision variability (logged for audit)
+- Hybrid approach: best of both (future)</p>
+<p><strong>Recommendation:</strong> Follow this versioning strategy for v12+ to maintain consistency! 🎯</p>
+<hr />
+<p><strong>Last Updated:</strong> 2026-02-11
+<strong>Schema Version:</strong> v1.2.1
+<strong>Maintainer:</strong> MicroGrowAgents Team</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

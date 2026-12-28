@@ -1,0 +1,1625 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/CI_LINT_TYPE_DEBT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CI: lint & type-check debt - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ci-lint-type-check-debt" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CI: lint &amp; type-check debt
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ruff-cleared-2026-07-05-1409-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ ruff — CLEARED (2026-07-05): 1409 → 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ruff-historical-the-f601-investigation-kept-for-the-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ruff — historical (the F601 investigation, kept for the record)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paying-down-remaining-scoped-debt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paying down remaining scoped debt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-test-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The test gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-suite-health-green-with-full-data-2026-07-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Test-suite health — GREEN with full data (2026-07-05)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ Test-suite health — GREEN with full data (2026-07-05)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#failures-fixed-on-2026-07-05-117-failed-54-errors-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failures fixed on 2026-07-05 (117 failed + 54 errors → 0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-former-baseline-kept-for-context-now-historical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The former baseline (kept for context — now historical)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modules-gated-out-of-ci-by-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modules gated out of CI, by cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ci-lint-type-check-debt">CI: lint &amp; type-check debt</h1>
+<p><strong>Updated 2026-08-22 (issues #108 and #607): both gates now BLOCK.</strong> This document previously
+said CI gated on the test suite only, with <code>mypy</code> and <code>ruff</code> non-blocking. That is no
+longer true:</p>
+<ul>
+<li><strong>ruff blocks outright.</strong> It has been at 0 errors for some time, so there was
+  nothing left for <code>continue-on-error</code> to protect.</li>
+<li><strong>mypy blocks by ownership scope.</strong> Shipped source passes plain mypy with no baseline;
+  tests and maintained scripts use separate shrinking ledgers. See <code>docs/MYPY_SCOPES.md</code>.</li>
+<li><strong><code>check-phrasings</code> and <code>check-links</code> now run in CI too.</strong> They were listed in
+  <code>just test</code> but never ran: <code>just</code> stops at the first failing prerequisite, and
+  <code>mypy</code> sat ahead of them failing on the debt below. See #108.</li>
+</ul>
+<h2 id="snapshot">Snapshot</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Command</th>
+<th>Errors</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests</td>
+<td><code>just pytest</code></td>
+<td>blocking + green</td>
+<td>integration tests skip when data absent (<code>tests/conftest.py</code>)</td>
+</tr>
+<tr>
+<td>Types</td>
+<td><code>just mypy-scopes</code></td>
+<td>source: <strong>0</strong>; tests and maintained scripts: separate shrinking ledgers</td>
+<td>historical scripts classified separately; see <code>MYPY_SCOPES.md</code></td>
+</tr>
+<tr>
+<td>Lint</td>
+<td><code>just format</code> (<code>ruff check .</code>)</td>
+<td><strong>0</strong> (was 1409)</td>
+<td>blocking</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Script ownership was split in #607.</strong> Current command, CI, replay, and package-imported
+scripts are checked from an explicit manifest with their own baseline. Every remaining
+script is listed as historical/one-off. Classification completeness is itself a gate.</p>
+<h3 id="ruff-cleared-2026-07-05-1409-0">✅ ruff — CLEARED (2026-07-05): 1409 → 0</h3>
+<p>The whole tree now passes <code>ruff check .</code> with zero violations. <strong>Recommended
+next step: remove <code>continue-on-error</code> from the ruff CI step so new lint debt
+can't accumulate.</strong> How the last 167 were paid down:
+- <strong><code>src/</code> (58)</strong>: fixed by hand — E722 → <code>except Exception:</code>, E731 lambda → <code>def</code>,
+  rpy2 availability-probe imports <code># noqa: F401</code>. The 41 <code>src/</code> F841 were each
+  triaged: genuinely-dead pure assignments deleted; side-effecting calls (e.g.
+  <code>f.readline()</code> skip-header, <code>response.json()</code> validation, <code>importr()</code> probe)
+  kept as bare calls; a couple looked like latent logic bugs (<code>has_any_evidence</code>,
+  <code>total_metal_m</code> computed-but-unused) and were removed as dead.
+- <strong>DuckDB replacement scans</strong>: <code>database/loader.py</code> (11) and <code>genome_loader.py</code> (1)
+  build pandas DataFrames whose <em>names</em> are referenced inside SQL strings
+  (<code>... FROM media_df</code>). ruff can't see that use and flags them; blind removal
+  would break the loader. loader.py has a documented per-file <code>F841</code> ignore in
+  pyproject; genome_loader.py uses an inline <code># noqa: F841</code>. <strong>This is why F841
+  must never be bulk-<code>--fix</code>ed here.</strong>
+- <strong><code>scripts/</code> + <code>tests/</code> (104 F841 + tail)</strong>: cleared with the same per-site
+  discipline — ~55 pure-dead deletions, ~46 converted to bare calls (I/O, plot
+  draws, benchmark-timed calls, parse-to-validate), plus 4 E722, 4 E701, 2 F401
+  (1 removed, 1 probe-<code>noqa</code>), 1 E741 rename, and 2 tests-only E402 marked
+  <code># noqa: E402  # import after sys.path setup</code>. No replacement-scan sites were
+  found outside the loader.</p>
+<h3 id="ruff-historical-the-f601-investigation-kept-for-the-record">ruff — historical (the F601 investigation, kept for the record)</h3>
+<ul>
+<li><strong><code>F601</code> — FIXED</strong> ✅ The 4 duplicate keys were the visible tip of a broadly
+  broken <code>COMPOUND_MAPPING</code> in <code>media_conversion.py</code>. Cross-checking every entry
+  against the KG-Microbe node table found <strong>12 wrong CHEBI IDs</strong> (different
+  compounds entirely: copper→nickel, magnesium→sodium, manganese→magnesium,
+  molybdenum→oxonium, isoleucine→scopolamine, formate→xanthine-8-carboxylic acid,
+  ammonium→methanol, nitrate→ammonia, nicotinate→nicotinamide, + the 4 collisions)
+  plus 3 racemic/generic amino acids swapped for their L-forms. All corrected and
+  verified against the KG. The <strong>cobalt</strong> entry was doubly wrong (CHEBI:27638
+  cobalt-atom → <code>EX_co2_e</code>, the CO₂ exchange); fixed to <code>CHEBI:48828</code> (Co²⁺) →
+  <code>EX_cobalt2_e</code>, the exchange the AM1 consensus model actually defines
+  (<code>R_EX_cobalt2_e</code>, metabolite <code>cobalt2_e</code>).</li>
+</ul>
+<h2 id="paying-down-remaining-scoped-debt">Paying down remaining scoped debt</h2>
+<p>Shipped source is clean and blocks directly. Pay down tests and maintained scripts from
+their own ledgers, then run <code>just mypy-scopes-update</code>; the update refuses a one-for-one
+swap or any other new signature. Historical scripts move into the maintained manifest
+before becoming supported commands, at which point their current errors must be fixed or
+deliberately bootstrapped in a reviewed change.</p>
+<h2 id="the-test-gate">The test gate</h2>
+<p><code>tests/conftest.py</code> centrally skips data-dependent integration modules when their
+sentinel data file is absent (the DuckDB knowledge base, generated reference
+maps, design outputs). <code>just download</code> installs the prebuilt database; use
+<code>just verify-db</code> to check its required tables. Before downloading into an existing
+checkout or rebuilding, follow the <a href="../GETTING_STARTED/#4-use-the-database">backup guidance</a>.
+Run data-dependent tests only against a disposable copy of the database (#1031).
+To run them fully in CI, provide the required data through an authenticated
+(service-account) data-download step.</p>
+<h2 id="test-suite-health-green-with-full-data-2026-07-05">✅ Test-suite health — GREEN with full data (2026-07-05)</h2>
+<p>CI green was previously achieved by <strong>skipping</strong> modules that don't pass in a
+no-data runner, while the suite was <strong>substantially broken even with full data</strong>.
+That is now resolved.</p>
+<p><strong>Full local baseline history (all data present):</strong>
+- 2026-07-02: <code>117 failed, 1864 passed, 93 skipped, 54 errors</code>
+- <strong>2026-07-05: <code>2032 passed, 118 skipped, 0 failed, 0 errors</code></strong> ✅</p>
+<h3 id="failures-fixed-on-2026-07-05-117-failed-54-errors-0">Failures fixed on 2026-07-05 (117 failed + 54 errors → 0)</h3>
+<p>Much of the drop came from fuller local data + these repairs:
+- <strong><code>test_media_formulation_agent</code> (32 errors → pass):</strong> <code>MediaFormulationAgent()</code>
+  passed <code>db_path=None</code> straight to <code>KGReasoningAgent</code>, which rejects <code>None</code>, so the
+  whole module errored at fixture setup despite the docstring promising a default.
+  Fixed by resolving the default (<code>data/processed/microgrow.duckdb</code>) at the top of
+  <code>__init__</code> before constructing sub-agents. Also fixed two always-broken assertions
+  (<code>"temperature" in properties["target_temperature"]</code> — never satisfiable) to check
+  the key + value the agent actually returns.
+- <strong><code>test_genome_integration</code> (7 → pass):</strong> fixtures opened the DB <code>read_only=True</code>
+  while the same tests' agents open <code>read_only=False</code> → DuckDB mixed-config crash.
+  Made fixtures <code>read_only=False</code> to match. Also made the genome-count assertion
+  robust to legitimate data growth (57 → 58) via a lower bound + no-duplicate check.
+  (The underlying mixed-<code>read_only</code> policy is a real systemic fragility — see
+  <code>NEXT_TASKS.md</code>.)
+- <strong><code>test_fasta_extraction</code> (2 → pass):</strong> <code>extract_genome_fasta</code> short-circuits to a
+  real Bakta FASTA if <code>data/genomes/&lt;id&gt;/</code> exists (it now does locally), so the
+  placeholder-path tests never ran their asserted branch. Made them hermetic with
+  <code>monkeypatch.chdir(tmp_path)</code> so the probe deterministically misses.
+- <strong><code>test_predict_growth</code> + <code>test_reconstruct_model</code> (9 → pass):</strong> patched
+  <code>microgrowagents.skills.simple.&lt;mod&gt;.GEMsemblerAgent</code>, a legacy path that's now a
+  re-export shim; redirected to <code>skills.core.modeling.&lt;mod&gt;</code>.
+- <strong><code>test_mediamatch_agent</code> (7 → pass) &amp; <code>test_growthcodon_agent</code> (3 → pass):</strong> two
+  <strong>real agent bugs</strong> — <code>run()</code> did <code>kwargs.get("organism")</code> then
+  <code>method(organism, **kwargs)</code>, passing <code>organism</code> twice (<code>.get</code>→<code>.pop</code>). Plus:
+  <code>_rank_recommendations</code> <code>top_n</code> made optional; growthcodon routing gained a
+  <code>"ratio"</code> keyword (checked before <code>cub</code>/<code>fba</code>); <code>_categorize_limitation</code> boundaries
+  made inclusive to match the documented contract; stale mocks completed with the
+  keys/helpers the evolved methods require.
+- <strong><code>test_new_skills</code> (1 → pass):</strong> <code>_format_json</code> crashed on dataclass results
+  (<code>CofactorRequirement</code>). Added a <code>default=</code> serializer in <code>base_skill</code> that handles
+  dataclasses / sets / objects — resilient for <strong>all</strong> skills.
+- <strong><code>test_skill_framework</code> (1 → pass):</strong> two skills (<code>SchemaReviewSkill</code>,
+  <code>InterpretExperimentalResultsSkill</code>) lacked <code>examples</code> metadata → added.
+- <strong><code>test_fba_gene_deletion_lanthanophore</code> (2 → pass):</strong> the "no siderophore" proxy
+  tests used the shared <code>toy_model</code>, which <em>deliberately</em> has <code>R_siderophore</code>;
+  switched them to a purpose-built siderophore-free model.</p>
+<h3 id="the-former-baseline-kept-for-context-now-historical">The former baseline (kept for context — now historical)</h3>
+<p>A large fraction of the skipped-in-CI modules were not merely "needs data" — they
+were genuinely broken. The repairs above and in group (b) below closed that gap.</p>
+<h3 id="modules-gated-out-of-ci-by-cause">Modules gated out of CI, by cause</h3>
+<p><strong>(a) Resource-only — pass locally with data, fail only in the no-data CI runner.</strong>
+Legitimately skipped in CI; run fine locally (still gated on the DB sentinel):
+- <code>test_chemistry/test_equilibrator_client</code> (equilibrator SQLite cache)
+- <code>test_services/test_evidence_retrieval</code> (SQLite)
+- <code>test_utils/test_kg_validation_with_evidence</code></p>
+<p><strong>(b) Repaired or independently verified and ungated (run in CI).</strong> ✅
+- <code>integration/test_mp_plus_v10_audit</code>: checkpoint and report fixtures match the
+  current audit API; the component tests run without a production database (#985).
+- <code>test_evidence_extraction</code>: DOI and snippet unit tests run without downloaded
+  data. Organism tests accept any complete taxonomy source named by
+  <code>TaxonomyValidator.SOURCE_FILES</code>; paper tests gate on raw Markdown files in
+  <code>data/pdfs</code> or <code>data/abstracts</code>. The missing-taxonomy silent-empty behavior
+  remains tracked separately in #1027.
+- <code>test_reconcile_agent</code>, <code>test_reconcile_agent_predictions</code> and
+  <code>test_media_formulation_agent_validation</code> use placeholders or injected dependency
+  fixtures. Their caches are isolated; they need no downloaded database (#1031).
+- <code>scripts/visualize_plate_data.py</code> → <code>test_visualize_plate_data</code> (8): gave
+  <code>__plot_prefix__</code>/<code>__analysis_dir__</code> proper module defaults (they were only set
+  via a <code>builtins</code> hack in <code>main()</code>); also clears the F821s.
+- <code>test_model_growth_response</code> (12): fixture updated to the <code>_first</code>-suffixed
+  columns the loader reads.
+- <code>test_kg/test_graph_builder</code> (27): fixtures carry the full node/edge schema the
+  DuckDB loader inserts; two dangling edges redirected to existing nodes; fixed a
+  real filter-SQL bug in <code>graph_builder.build_from_duckdb</code> (dangling <code>AND</code> with no
+  <code>WHERE</code>). Graph-building tests self-skip when GRAPE (ensmallen, no local wheel)
+  is absent; one degenerate empty-TSV case is <code>@pytest.mark.skip</code>-documented.
+- <code>test_analyze_plate_replicates</code> (15): migrated from the deprecated
+  <code>use_normalized</code> flag to the <code>mode</code> API.
+- <code>test_analysis_output_validator</code> (11): create statistical output files with the
+  source-id prefix the validator expects.
+- <code>test_database/*</code> (69): <code>duckdb_indexes()</code> instead of the unsupported
+  <code>information_schema.indexes</code>; <code>create_schema()</code> before the private loader.</p>
+<h3 id="remaining">Remaining</h3>
+<ul>
+<li>Tighten each <strong>(a)</strong> module's gate to its specific resource sentinel (equilibrator
+  cache, BLAST availability, KG data) instead of the coarse DB proxy.</li>
+<li>Provide full data in CI (service-account download) to run the (a) modules too —
+  this is now the main lever: with full data the suite is fully green, so a CI data
+  step would exercise the complete data-backed surface instead of skipping it.</li>
+<li>Continue shrinking the separate test and maintained-script mypy ledgers.</li>
+<li>Unify the DuckDB <code>read_only</code> policy (see <code>NEXT_TASKS.md</code>) so multi-agent tests
+  can't hit the mixed-config crash intermittently.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

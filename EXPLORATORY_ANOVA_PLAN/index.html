@@ -1,0 +1,1547 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/EXPLORATORY_ANOVA_PLAN/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Exploratory ANOVA plan: ingredient main effects and interactions in growth responses - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exploratory-anova-plan-ingredient-main-effects-and-interactions-in-growth-responses" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exploratory ANOVA plan: ingredient main effects and interactions in growth responses
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-already-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What already exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feasibility-verdict-conditionally-feasible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feasibility verdict: conditionally feasible
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions-taken-for-this-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions taken for this plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related records
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Related records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runner-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="exploratory-anova-plan-ingredient-main-effects-and-interactions-in-growth-responses">Exploratory ANOVA plan: ingredient main effects and interactions in growth responses</h1>
+<p><strong>Date:</strong> 2026-10-07 · <strong>Status:</strong> pre-specified, post hoc, exploratory · <strong>Plan of record:</strong>
+<code>provenance/exploratory/anova_factor_decomposition_v1.yaml</code></p>
+<p>This plan was committed before any response-based model, test, effect estimate or variance
+fraction was computed.
+- <strong>It is a new, post hoc analysis.</strong> It is not part of the original campaign and does not change or update any frozen input, output, pin, reported result or manuscript claim.
+- <strong>Where its results go:</strong> a dated exploratory directory, plus a tracked report, <code>docs/exploratory/ANOVA_FACTOR_DECOMPOSITION_20261007.md</code>.</p>
+<h2 id="what-already-exists">What already exists</h2>
+<p>A read-only search, including ignored files and git history, found <strong>no existing model or table that decomposes growth responses into ingredient main effects and interactions</strong>:
+- <strong>One-way per-well ANOVAs.</strong> Both use condition as a single factor:
+  - <code>scripts/compare_round2_growth_axis.py</code>, used to choose the growth axis;
+  - the plate-drift check in <code>scripts/analyze_round2_nd_within_plate.py</code>.
+- <strong>A plate-blocked OLS with linear main effects only</strong> (<code>scripts/analyze_round2_plate_blocked_response_surface.py</code>). Its response is Nd (abs660), not growth.
+- <strong>A full-quadratic "drop-factor R² loss"</strong> in <code>src/microgrowagents/analysis/agentic_results.py:145-202</code> and <code>provenance/prereg/response_surface_reference_v1.json</code>. It is not comparable:
+  - it counts each interaction under both of its factors;
+  - it clips and renormalizes the shares;
+  - it has no plate term;
+  - it uses peak responses.
+- <strong>Sobol indices on GP surrogates,</strong> first and total order only, with no second-order indices. The defective round-1 Nd Sobol artifacts are excluded outright.
+- <strong>An archival round-1 interpretation report</strong> lists "No Interaction Analysis" as a limitation, because the design is space-filling, not factorial. It is in the gitignored <code>data/provenance/historical_recovery/r1_interpretation_20260213/original_report.md</code>.
+  - <em>Correction (2026-10-07, after the analysis ran, #1231):</em> this line first called it the frozen round-1 interpretation report. It is the archival original.</p>
+<h2 id="feasibility-verdict-conditionally-feasible">Feasibility verdict: conditionally feasible</h2>
+<p>A <strong>regression ANOVA</strong> is defensible for round 2a and for round 1, analysed separately. That means nested-model F-tests and coefficient confidence intervals for a pre-declared polynomial surface. A classical factorial ANOVA is <strong>not</strong> appropriate: the design is a 69-point space-filling (MaxPro) design with no crossed factor levels.</p>
+<p><strong>Why it holds:</strong>
+- <strong>Unit of analysis.</strong> The 4 wells per condition are technical replicates that share one preculture, plate and run. So the unit is the <strong>cell mean</strong> (one condition on one plate), and factor terms are tested against between-condition error.
+- <strong>Equivalence to a mixed model.</strong> Every cell has exactly 4 wells, so OLS on cell means equals the well-level REML fixed effects of <code>y ~ terms + C(plate) + (1|cell)</code>.
+- <strong>Estimability, from the design alone.</strong>
+  - The full model has 6 linear, 6 quadratic and 15 two-factor interaction terms plus plate. It has full rank, with 42 residual degrees of freedom in each round.
+  - The largest variance inflation factor is 3.86 in round 2 and 2.90 in round 1 on the linear scale.
+- <strong>Curvature comes first.</strong> Without quadratic terms, interaction coefficients absorb curvature. In round 2, Succinate×Methanol takes on most of the Methanol² term. So interactions are interpreted only in the full quadratic model.
+- <strong>Power is limited.</strong> The smallest detectable interaction is about 3.8 standard errors after Holm adjustment over 15 tests. A non-significant interaction is therefore uninformative, and absence of an interaction is never claimed.</p>
+<p><strong>Not feasible, and excluded:</strong>
+- a balanced factorial ANOVA;
+- pooling the two rounds: they share no factor points except the control, and their recipe, reader, wavelength, observation window, methanol bound and Nd dose differ;
+- condition × plate terms;
+- round-1 position effects, which are aliased with condition;
+- three-factor interactions;
+- any decomposition of the 48-well validation, which has fewer design points than an additive model has parameters.</p>
+<p>Inference is limited to this run and preculture.</p>
+<p><strong>What a variance fraction means here.</strong>
+- Fractions depend on the model, the coding, the response and factor scales, and this design's distribution of points.
+- With correlated terms there is no unique, model-independent decomposition. Unique and overlapping contributions are therefore reported against a stated denominator, and are not forced to sum to 100%.
+- An interaction fraction means "variation explained by product terms beyond additive-plus-quadratic, under this coding". It is not a claim of mechanistic synergy.</p>
+<h2 id="endpoints">Endpoints</h2>
+<p>Each endpoint is its own family and is never combined with another.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Role</th>
+<th>Response</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Primary</td>
+<td>Round 2a, 590 nm, <code>AUC_above_baseline</code> (own first read subtracted, 0–47.67 h)</td>
+<td><code>outputs/round2_kinetic_fits_590/per_well_gompertz_590nm.tsv</code></td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Secondary family (round 1)</td>
+<td><code>sparse_auc_above_17h</code>, recomputed and checked against the adopted per-well table</td>
+<td><code>…__results/plate{1,2,3}.tsv</code></td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Secondary family (6 h OD, separate culture)</td>
+<td><code>OD600_net_t2</code></td>
+<td>round-2 arsenazo wide table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E2's response choice.</strong> <code>sparse_auc_above_17h</code> is baseline-adjusted, like E1. The unblanked <code>sparse_auc_observed_17_46</code> would let medium absorbance that varies with factor levels pose as a main effect, so it and the 46 h OD are pre-specified sensitivities instead.</p>
+<p><strong>E2's limits.</strong> Round 1 carries the major deviation <code>dev:r1_cell_clumping</code> and a non-randomized layout, and its interpretation is limited accordingly.</p>
+<p><em>Note of 2026-12-17 (#2237).</em> The plan file labels E2's round "600 nm inferred". That was the registry's evidence class for round 1's growth wavelength when the plan was frozen. The operator attested 600 nm on 2026-12-14 (#2234; <code>mod:r1_od600</code> in <code>src/microgrowagents/schema/measurement_modalities.yaml</code>). The plan file is pinned by its sha256 and is left as written.</p>
+<p><strong>Residual Nd is excluded.</strong> It is not a growth response, and the pre-designated Nd analyses stand.</p>
+<h2 id="the-analysis">The analysis</h2>
+<p>The plan of record (the YAML) fixes every detail:
+- <strong>Models:</strong> plate-only → linear → plus quadratic → plus the 15 interactions, each including <code>C(plate)</code>. Marginality is always kept.
+- <strong>Tests:</strong> exact F-tests on cell means with the full model's residual df. They use Type II, marginality-respecting comparisons, plus a wild-bootstrap check of the global tests.
+- <strong>Coefficient intervals:</strong> t, HC3 and wild-bootstrap (B = 9,999, seed 20261007).
+- <strong>Multiplicity:</strong> Holm within families of 15 interaction, 6 curvature and 6 factor tests. A global gate on non-additivity is applied, and all 15 interaction estimates are reported regardless.
+- <strong>Variance fractions:</strong> the denominator is the plate-adjusted between-condition variation. Sequential fractions are shown in both orders; unique fractions and their (possibly negative) overlap are reported. Nothing is clipped or renormalized.
+- <strong>Predictive check:</strong> grouped 10-fold cross-validation, 50 repeats, stratified by plate, keeping each condition together. It compares the additive-plus-quadratic and interaction models out of sample.
+- <strong>Sensitivity fits and diagnostics:</strong>
+  - no plate term;
+  - control-referenced response;
+  - control cells excluded;
+  - log10 factor scale;
+  - log or normal-score response;
+  - cell medians;
+  - REML;
+  - leave-one-condition-out;
+  - fit-gate wells excluded;
+  - round-2 position covariates, which are descriptive only.
+- <strong>Decision rules:</strong>
+  - <strong>"Interaction evidence (exploratory)"</strong> requires all of: a passed global non-additivity gate, Holm significance, a bootstrap interval excluding zero, sign stability across the key sensitivity fits, and sign stability under leave-one-condition-out.
+  - <strong>"Suggestive"</strong> and <strong>"uncertain"</strong> are reported as such.
+  - <strong>Qualifiers</strong> are added for scale dependence and for extrapolation-limited corners. The latter apply to round 2 Succinate:Methanol, and round 1 NH4:Succinate and Methanol:PQQ.
+- <strong>Fallbacks:</strong> three triggers that do not depend on significance (influential cells, unstable standard errors, unstable fractions) move an endpoint to a narrower model with no pair attribution. The full model's results are still reported, labelled as not supported.</p>
+<h2 id="decisions-taken-for-this-plan">Decisions taken for this plan</h2>
+<p>The owner's request delegated these choices to the analyst:
+- <strong>Factor scale:</strong> linear mM is primary, because it is the scale the design was generated on and it is well conditioned. log10 is a sensitivity.
+- <strong>Wells failing the 590 nm fit gate:</strong> kept, because that gate applies to curve fits, not to AUC. Excluding them is a sensitivity.
+- <strong>Media preparation:</strong> unknown. The cell-mean analysis is valid either way, and within-cell variance is reported as technical noise only.
+- <strong>No equivalence margin is set,</strong> so "no interaction" and "small, if any" are never used.
+- <strong>Plan authors' exposure:</strong> they had seen prior control-contrast counts, two control standard deviations and Sobol summaries. They had not seen any factor-effect result, because none existed.
+- <strong>Review:</strong> an independent skeptical reviewer who did not write the code reviews the interpretation.</p>
+<h2 id="related-records">Related records</h2>
+<h3 id="runner-maintenance">Runner maintenance</h3>
+<p>The safeguards in #1226 apply to subsequent executions; they do not revise the frozen
+plan or rewrite recorded analyses. Cross-validation and leave-one-condition-out refits
+refuse a rank-deficient training design and identify the model and omitted group.
+Full-rank fits retain the same least-squares calculation.</p>
+<p>For E1, the already-pinned <code>r2_arsenazo_wide</code> input supplies an independent layout check:
+its six recorded ingredient levels must agree with the condition rollup, and its physical
+well/plate/condition assignments must match the 590 nm table. Its response measurements
+are not used for E1. This check runs whenever E1 is loaded, including design-only loads.</p>
+<p>New TSV writes retain 17 significant digits. When reloading them with pandas, use
+<code>float_precision="round_trip"</code> for exact binary64 recovery. Historical 10-digit tables
+remain unchanged; the composite runner's scalar reproduction check accepts their original
+precision as well as the new precision (#1258). New run receipts record <code>table_float_format</code>;
+older receipts use their original 10-digit contract. The composite table comparator reports
+agreement at that recorded precision separately from exact cell-text agreement (#1261).</p>
+<p>The output-registry gate checks markers in every locally present registered directory
+and reports unavailable directories. An unrelated new analysis does not require installing
+historical outputs; missing markers in present directories still fail the gate.</p>
+<h3 id="analysis-records">Analysis records</h3>
+<ul>
+<li><strong>Amendments before any response was fitted:</strong> <code>provenance/exploratory/anova_factor_decomposition_v1_amendments.yaml</code>. The design-only stage showed two settings reacted to design leverage rather than to the data, so they were changed before the canary and before any real response:</li>
+<li><strong>A1:</strong> the coefficient and fraction bootstrap uses leverage-adjusted (HC2) residuals. Raw residuals would have made the intervals about a quarter too narrow.</li>
+<li><strong>A2:</strong> the standard-error fallback trigger compares HC2 rather than HC3. With HC3 it fired in more than half of simulated pure-noise runs.</li>
+<li><strong>A3:</strong> the extrapolation qualifier covers both the pairs the plan names and the pairs the rule computes.</li>
+<li>The fraction-stability trigger is kept as frozen.</li>
+<li>Design-lineage discrepancies found during discovery are filed as #1216. The analysis reads factor levels only from the executed per-round tables, never from the mis-linked entities or the transposed sheets.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

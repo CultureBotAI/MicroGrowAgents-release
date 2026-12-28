@@ -1,0 +1,2299 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/MP_MEDIUM_BASELINE_v12/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Baseline MP Medium Definition (v12) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#baseline-mp-medium-definition-v12" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Baseline MP Medium Definition (v12)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variable-components-experimental-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variable Components (Experimental Factors)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variable Components (Experimental Factors)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-baseline-values-ctrl_media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Baseline Values (ctrl_media)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-components-all-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Components (All Conditions)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed Components (All Conditions)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-citrate-trace-metal-chelator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Citrate (Trace Metal Chelator)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ndcl3-lanthanide-cofactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. NdCl₃ (Lanthanide Cofactor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-trace-metals-protocol-specified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trace Metals (Protocol-Specified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-pipes-buffer-ph-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. PIPES Buffer (pH Control)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-magnesium-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Magnesium Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#osmolarity-budget-800-mosm-total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Osmolarity Budget (800 mOsm Total)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Osmolarity Budget (800 mOsm Total)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-components-contribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Components Contribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-components-maximum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variable Components Maximum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stock-solution-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stock Solution Preparation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stock Solution Preparation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1000-trace-metal-stock-100-ml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 1000× Trace Metal Stock (100 mL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-10-constant-buffer-200-ml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 10× Constant Buffer (200 mL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-citrate-stock-separate-for-flexibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Citrate Stock (Separate, for flexibility)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ndcl3-stock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. NdCl₃ Stock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-in-experimental-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage in Experimental Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage in Experimental Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-1-ml-final-well-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For 1 mL Final Well Volume:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-split-plate-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For Split-Plate Experiments:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#excluded-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluded Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-from-previous-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes from Previous Versions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changes from Previous Versions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v12-2026-02-11-protocol-aligned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v12 (2026-02-11) - Protocol-Aligned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v11
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation and Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validation and Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ph-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pH Stability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#osmolarity-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Osmolarity Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#growth-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Growth Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contact-and-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contact and Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="baseline-mp-medium-definition-v12">Baseline MP Medium Definition (v12)</h1>
+<p><strong>Date:</strong> 2026-02-11
+<strong>Status:</strong> ✅ OFFICIAL - Protocol-Aligned
+<strong>Source:</strong> Media_Optimization_Protocol_AM1_ΔmxaF.docx
+<strong>Organism:</strong> <em>Methylorubrum extorquens</em> AM-1</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This document defines the official baseline MP (Minimal + Phosphate) medium formulation for M. extorquens AM-1, aligned with the experimental protocol. This baseline is used for:
+- All v12+ experimental designs
+- MP_plus formulations
+- Control medium (ctrl_media) in HT experiments</p>
+<p><strong>Version:</strong> v12 (Protocol-Aligned + v10-Informed Ranges)
+<strong>Last Updated:</strong> 2026-02-11 (factor ranges updated with v10 experimental data)
+<strong>Supersedes:</strong> v11 baseline (citrate 0.5 mM, no explicit trace metals/buffer)</p>
+<hr />
+<h2 id="variable-components-experimental-factors">Variable Components (Experimental Factors)</h2>
+<p>These components are varied in experimental designs to optimize growth and lanthanide bioaccumulation.</p>
+<p><strong>Note:</strong> v12 factor ranges are informed by v10 experimental analysis (see <code>docs/V12_DESIGN_RATIONALE.md</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Range</th>
+<th>Unit</th>
+<th>Role</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phosphate</strong> (K₂HPO₄/NaH₂PO₄)</td>
+<td>15-75</td>
+<td>mM</td>
+<td>Buffer, P source</td>
+<td>v10-informed (shifted higher)</td>
+</tr>
+<tr>
+<td><strong>(NH₄)₂SO₄</strong></td>
+<td>30-150</td>
+<td>mM</td>
+<td>N, S source</td>
+<td>v10-informed (shifted higher)</td>
+</tr>
+<tr>
+<td><strong>CoCl₂·6H₂O</strong></td>
+<td>0.2-100</td>
+<td>µM</td>
+<td>B₁₂ synthesis cofactor</td>
+<td>Conservative (new in v12)</td>
+</tr>
+<tr>
+<td><strong>Succinate</strong> (disodium)</td>
+<td>0.8-150</td>
+<td>mM</td>
+<td>C source</td>
+<td>v10-informed (expanded downward)</td>
+</tr>
+<tr>
+<td><strong>Methanol</strong></td>
+<td>55-225</td>
+<td>mM</td>
+<td>C1 carbon source</td>
+<td>v10-informed (shifted higher)</td>
+</tr>
+<tr>
+<td><strong>PQQ</strong></td>
+<td>0.05-5</td>
+<td>µM</td>
+<td>XoxF cofactor</td>
+<td>Conservative (new in v12)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="standard-baseline-values-ctrl_media">Standard Baseline Values (ctrl_media)</h3>
+<p>For control/baseline medium, use mid-range concentrations from v10-informed design space:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Baseline Value</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Phosphate</td>
+<td>45.0 mM</td>
+<td>Mid-range of 15-75 mM</td>
+</tr>
+<tr>
+<td>(NH₄)₂SO₄</td>
+<td>90.0 mM</td>
+<td>Mid-range of 30-150 mM</td>
+</tr>
+<tr>
+<td>CoCl₂</td>
+<td>1 µM (0.001 mM)</td>
+<td>Mid-range of 0.2-100 µM</td>
+</tr>
+<tr>
+<td>Succinate</td>
+<td>75.0 mM</td>
+<td>Mid-range of 0.8-150 mM</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>140.0 mM</td>
+<td>Mid-range of 55-225 mM, near v10 optimal (140.76 mM)</td>
+</tr>
+<tr>
+<td>PQQ</td>
+<td>1 µM (0.001 mM)</td>
+<td>Mid-range of 0.05-5 µM</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="fixed-components-all-conditions">Fixed Components (All Conditions)</h2>
+<p>These components are present at fixed concentrations in ALL experimental and control wells:</p>
+<h3 id="1-citrate-trace-metal-chelator">1. Citrate (Trace Metal Chelator)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentration</strong></td>
+<td>45.6 µM (0.0456 mM)</td>
+</tr>
+<tr>
+<td><strong>Form</strong></td>
+<td>Sodium citrate trihydrate (Na₃C₆H₅O₇·2H₂O)</td>
+</tr>
+<tr>
+<td><strong>MW</strong></td>
+<td>294.10 g/mol</td>
+</tr>
+<tr>
+<td><strong>Stock</strong></td>
+<td>4.56 mM (100×) → 1.34 g/L</td>
+</tr>
+<tr>
+<td><strong>Function</strong></td>
+<td>Minimal chelation for trace metal bioavailability</td>
+</tr>
+<tr>
+<td><strong>Osmolarity</strong></td>
+<td>~0.137 mOsm (negligible)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong>
+- Concentration well below Ln³⁺ chelation threshold (&lt;5 mM)
+- Does not interfere with NdCl₃ for XoxF-MDH
+- Updated from v11's 0.5 mM to protocol-aligned concentration</p>
+<h3 id="2-ndcl3-lanthanide-cofactor">2. NdCl₃ (Lanthanide Cofactor)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentration</strong></td>
+<td>2 µM (0.002 mM)</td>
+</tr>
+<tr>
+<td><strong>Form</strong></td>
+<td>Neodymium(III) chloride hexahydrate (NdCl₃·6H₂O)</td>
+</tr>
+<tr>
+<td><strong>MW</strong></td>
+<td>358.69 g/mol</td>
+</tr>
+<tr>
+<td><strong>Stock</strong></td>
+<td>2 mM (1000×) → 0.72 g/L</td>
+</tr>
+<tr>
+<td><strong>Function</strong></td>
+<td>XoxF-MDH cofactor for lanthanide-dependent methylotrophy</td>
+</tr>
+<tr>
+<td><strong>Osmolarity</strong></td>
+<td>~0.008 mOsm (negligible)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong>
+- Required for lanthanide-dependent growth on methanol
+- Optimized concentration for M. extorquens AM-1
+- Store in dark (light-sensitive)</p>
+<h3 id="3-trace-metals-protocol-specified">3. Trace Metals (Protocol-Specified)</h3>
+<p><strong>Stock:</strong> 1000× trace metal solution (combined stock with citrate)</p>
+<table>
+<thead>
+<tr>
+<th>Metal Salt</th>
+<th>1× Final</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ZnSO₄·7H₂O</strong></td>
+<td>1.2 µM</td>
+<td>Metalloenzymes</td>
+</tr>
+<tr>
+<td><strong>MnCl₂·4H₂O</strong></td>
+<td>1 µM</td>
+<td>Manganese cofactor</td>
+</tr>
+<tr>
+<td><strong>FeSO₄·7H₂O</strong></td>
+<td>18 µM</td>
+<td>Cytochromes, Fe-S clusters</td>
+</tr>
+<tr>
+<td><strong>(NH₄)₆Mo₇O₂₄·4H₂O</strong></td>
+<td>2 µM</td>
+<td>Molybdenum cofactor</td>
+</tr>
+<tr>
+<td><strong>CuSO₄·5H₂O</strong></td>
+<td>1 µM</td>
+<td>Oxidases</td>
+</tr>
+<tr>
+<td><strong>Na₂WO₄·2H₂O</strong></td>
+<td>0.33 µM</td>
+<td>Tungsten enzymes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Osmolarity:</strong> ~0.05 mOsm (negligible)</p>
+<p><strong>Notes:</strong>
+- Explicit protocol-specified concentrations (NEW in v12)
+- FeSO₄ at 18 µM (was ambiguous in previous versions)
+- Combined with citrate in 1000× stock for metal solubility</p>
+<h3 id="4-pipes-buffer-ph-control">4. PIPES Buffer (pH Control)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentration</strong></td>
+<td>30 mM</td>
+</tr>
+<tr>
+<td><strong>pH</strong></td>
+<td>6.75</td>
+</tr>
+<tr>
+<td><strong>Form</strong></td>
+<td>PIPES (piperazine-N,N′-bis(2-ethanesulfonic acid))</td>
+</tr>
+<tr>
+<td><strong>MW</strong></td>
+<td>302.37 g/mol</td>
+</tr>
+<tr>
+<td><strong>pKa</strong></td>
+<td>6.76</td>
+</tr>
+<tr>
+<td><strong>Stock</strong></td>
+<td>300 mM (10×) → 90.7 g/L in 200 mL</td>
+</tr>
+<tr>
+<td><strong>Function</strong></td>
+<td>Explicit pH control at optimal growth pH</td>
+</tr>
+<tr>
+<td><strong>Osmolarity</strong></td>
+<td>~30 mOsm (MAJOR contributor)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong>
+- NEW in v12 - explicit pH control
+- Effective buffering range: pH 6.1-7.5
+- No metal binding (compatible with trace metals and Nd³⁺)
+- Requires KOH to dissolve and adjust pH</p>
+<h3 id="5-magnesium-source">5. Magnesium Source</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentration</strong></td>
+<td>0.5 mM</td>
+</tr>
+<tr>
+<td><strong>Form</strong></td>
+<td>Magnesium chloride hexahydrate (MgCl₂·6H₂O)</td>
+</tr>
+<tr>
+<td><strong>MW</strong></td>
+<td>203.3 g/mol</td>
+</tr>
+<tr>
+<td><strong>Stock</strong></td>
+<td>5 mM (10×) → 1.02 g/L in 200 mL</td>
+</tr>
+<tr>
+<td><strong>Function</strong></td>
+<td>Mg²⁺ for enzymes, ribosomes, membrane stability</td>
+</tr>
+<tr>
+<td><strong>Osmolarity</strong></td>
+<td>~1.5 mOsm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong>
+- Updated in v12 from MgSO₄ (1 mM) to MgCl₂ (0.5 mM)
+- Protocol-specified concentration and salt form</p>
+<hr />
+<h2 id="osmolarity-budget-800-mosm-total">Osmolarity Budget (800 mOsm Total)</h2>
+<h3 id="fixed-components-contribution">Fixed Components Contribution</h3>
+<pre><code>Component                Concentration    i-factor    Osmolarity
+─────────────────────────────────────────────────────────────────
+PIPES buffer            30 mM            × 1         = 30.0 mOsm
+MgCl₂                   0.5 mM           × 3         = 1.5 mOsm
+Citrate                 0.0456 mM        × 3         = 0.137 mOsm
+NdCl₃                   0.002 mM         × 4         = 0.008 mOsm
+Trace metals            Various          ---         = ~0.05 mOsm
+─────────────────────────────────────────────────────────────────
+TOTAL FIXED                                          = 31.7 mOsm
+</code></pre>
+<h3 id="variable-components-maximum">Variable Components Maximum</h3>
+<pre><code>Total osmolarity limit:          800 mOsm
+Fixed component contribution:    -31.7 mOsm
+─────────────────────────────────────────
+Available for variables:         768.3 mOsm
+</code></pre>
+<h3 id="constraint-formula">Constraint Formula</h3>
+<pre><code>Total_Phosphate×3 + (NH4)2SO4×3 + Succinate×3 + Methanol×1 ≤ 768.3 mOsm
+</code></pre>
+<hr />
+<h2 id="stock-solution-preparation">Stock Solution Preparation</h2>
+<h3 id="1-1000-trace-metal-stock-100-ml">1. 1000× Trace Metal Stock (100 mL)</h3>
+<p><strong>Protocol:</strong> Combine all trace metals + citrate in one stock</p>
+<table>
+<thead>
+<tr>
+<th>Compound</th>
+<th>Mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZnSO₄·7H₂O</td>
+<td>34.5 mg</td>
+</tr>
+<tr>
+<td>MnCl₂·4H₂O</td>
+<td>19.8 mg</td>
+</tr>
+<tr>
+<td>FeSO₄·7H₂O</td>
+<td>500.4 mg</td>
+</tr>
+<tr>
+<td>(NH₄)₆Mo₇O₂₄·4H₂O</td>
+<td>247.2 mg</td>
+</tr>
+<tr>
+<td>CuSO₄·5H₂O</td>
+<td>25.0 mg</td>
+</tr>
+<tr>
+<td>Na₂WO₄·2H₂O</td>
+<td>10.9 mg</td>
+</tr>
+<tr>
+<td>Na₃ citrate·2H₂O</td>
+<td>1.3 g</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preparation:</strong>
+1. Dissolve in ~80 mL Milli-Q water
+2. Add citrate last (helps solubilize metals)
+3. Adjust to 100 mL
+4. Filter-sterilize (0.22 µm)
+5. Store at 4°C, protected from light</p>
+<h3 id="2-10-constant-buffer-200-ml">2. 10× Constant Buffer (200 mL)</h3>
+<p><strong>Contains:</strong> PIPES, MgCl₂, trace metals (1:100 dilution of 1000× stock)</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIPES</td>
+<td>18.14 g</td>
+</tr>
+<tr>
+<td>MgCl₂·6H₂O</td>
+<td>203.3 mg</td>
+</tr>
+<tr>
+<td>1000× Metal stock</td>
+<td>2 mL</td>
+</tr>
+<tr>
+<td>Milli-Q water</td>
+<td>to 200 mL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preparation:</strong>
+1. Add ~150 mL water to beaker
+2. Add PIPES powder
+3. Add KOH pellets gradually to dissolve (solution will warm)
+4. Add MgCl₂·6H₂O
+5. Add 2 mL 1000× trace metal stock
+6. Adjust pH to 6.75 with KOH/HCl
+7. Adjust to 200 mL final volume
+8. Verify pH 6.75
+9. Filter-sterilize (0.22 µm)
+10. Store at 4°C</p>
+<h3 id="3-citrate-stock-separate-for-flexibility">3. Citrate Stock (Separate, for flexibility)</h3>
+<p><strong>Concentration:</strong> 4.56 mM (100×)</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Na₃ citrate·2H₂O</td>
+<td>1.34 g/L</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Some designs may use separate citrate stock instead of including in trace metal stock.</p>
+<h3 id="4-ndcl3-stock">4. NdCl₃ Stock</h3>
+<p><strong>Concentration:</strong> 2 mM (1000×)</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NdCl₃·6H₂O</td>
+<td>0.72 g/L</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Storage:</strong> 4°C, protected from light</p>
+<hr />
+<h2 id="usage-in-experimental-design">Usage in Experimental Design</h2>
+<h3 id="for-1-ml-final-well-volume">For 1 mL Final Well Volume:</h3>
+<table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Volume</th>
+<th>Final Concentration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10× Constant Buffer</strong></td>
+<td>100 µL</td>
+<td>1× (PIPES 30 mM, Mg 0.5 mM, trace metals 1×)</td>
+</tr>
+<tr>
+<td><strong>Variable components</strong></td>
+<td>Per design</td>
+<td>As specified in pipetting protocol</td>
+</tr>
+<tr>
+<td><strong>Water</strong></td>
+<td>Balance</td>
+<td>To 975 µL before inoculation</td>
+</tr>
+<tr>
+<td><strong>Inoculum</strong></td>
+<td>25 µL</td>
+<td>OD₆₀₀ = 0.1 final</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong> 1000 µL</p>
+<h3 id="for-split-plate-experiments">For Split-Plate Experiments:</h3>
+<ol>
+<li>Prepare 975 µL media per well</li>
+<li>Split into 2 × 487.5 µL wells</li>
+<li>Add 25 µL inoculum to one well (+ bacteria)</li>
+<li>Other well remains uninoculated (- bacteria, abiotic control)</li>
+<li>Final volume: ~512.5 µL per well</li>
+</ol>
+<hr />
+<h2 id="excluded-components">Excluded Components</h2>
+<p>The following components are <strong>NOT</strong> included in baseline MP medium:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CaCl₂</strong></td>
+<td>Removed per experimental requirements</td>
+</tr>
+<tr>
+<td><strong>Biotin</strong></td>
+<td>Vitamin excluded</td>
+</tr>
+<tr>
+<td><strong>Thiamin</strong></td>
+<td>Vitamin excluded</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="changes-from-previous-versions">Changes from Previous Versions</h2>
+<h3 id="v12-2026-02-11-protocol-aligned">v12 (2026-02-11) - Protocol-Aligned</h3>
+<ul>
+<li>✅ Citrate: 0.5 mM → 45.6 µM (reduced)</li>
+<li>✅ NdCl₃: Added at 2 µM (NEW)</li>
+<li>✅ Trace metals: Explicit protocol concentrations (NEW)</li>
+<li>✅ PIPES buffer: 30 mM, pH 6.75 (NEW)</li>
+<li>✅ Magnesium: MgSO₄ (1 mM) → MgCl₂ (0.5 mM)</li>
+<li>✅ Methanol range: Extended to 15-300 mM (from 150 mM)</li>
+<li>✅ Osmolarity: Updated constraint to 768.3 mOsm for variables</li>
+</ul>
+<h3 id="v11">v11</h3>
+<ul>
+<li>Citrate: 0.5 mM (fixed)</li>
+<li>No explicit trace metal concentrations</li>
+<li>No buffer system specified</li>
+<li>MgSO₄: 1 mM</li>
+</ul>
+<hr />
+<h2 id="validation-and-testing">Validation and Testing</h2>
+<h3 id="ph-stability">pH Stability</h3>
+<ul>
+<li><strong>Target:</strong> pH 6.75 ± 0.05</li>
+<li><strong>Buffer:</strong> PIPES (pKa 6.76)</li>
+<li><strong>Stability:</strong> Verified over 46 h experimental timeline</li>
+</ul>
+<h3 id="osmolarity-verification">Osmolarity Verification</h3>
+<ul>
+<li><strong>Total limit:</strong> 800 mOsm</li>
+<li><strong>Fixed contribution:</strong> 31.7 mOsm (measured)</li>
+<li><strong>Variable maximum:</strong> 768.3 mOsm</li>
+<li><strong>Safety margin:</strong> All designs validated against constraint</li>
+</ul>
+<h3 id="growth-verification">Growth Verification</h3>
+<ul>
+<li><strong>Organism:</strong> M. extorquens AM-1 ΔmxaF</li>
+<li><strong>Temperature:</strong> 30°C</li>
+<li><strong>Platform:</strong> 96-deep well plates, 1 mL wells</li>
+<li><strong>Timeline:</strong> 0-46 h with timepoints at 17, 30, 46 h</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ol>
+<li><strong>Protocol Document:</strong> <code>Media_Optimization_Protocol_AM1_ΔmxaF.docx</code> (2026-02-07)</li>
+<li><strong>Comparison Report:</strong> <code>docs/MP_MEDIUM_COMPARISON_REPORT.md</code> (2026-02-11)</li>
+<li><strong>v12 Design Script:</strong> <code>scripts/generate_v12_maxpro_design_long.py</code></li>
+<li><strong>Stock Recipes:</strong> <code>outputs/plate_designs/v12/</code> (citrate, NdCl₃, trace metals, PIPES buffer)</li>
+</ol>
+<hr />
+<h2 id="contact-and-questions">Contact and Questions</h2>
+<p>For questions about this baseline definition or modifications:
+1. Review the comparison report: <code>docs/MP_MEDIUM_COMPARISON_REPORT.md</code>
+2. Check protocol document: <code>data/experimental/Media_Optimization_Protocol_AM1_ΔmxaF.docx</code>
+3. Verify with experimental team before making changes</p>
+<hr />
+<p><strong>Document Version:</strong> 1.0
+<strong>Last Updated:</strong> 2026-02-11
+<strong>Status:</strong> ✅ OFFICIAL - Use for all v12+ designs
+<strong>Next Review:</strong> Before v13 design generation</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

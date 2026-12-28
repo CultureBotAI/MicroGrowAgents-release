@@ -1,0 +1,2812 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/OPTIMIZATION_GUIDE/">
+      
+      
+        <link rel="prev" href="../EXPERIMENTAL_ANALYSIS_PIPELINE/">
+      
+      
+        <link rel="next" href="../GENOME_FUNCTION/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Optimization - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#optimization-driven-experimental-design-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Optimization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-run-full-pipeline-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run Full Pipeline (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-check-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Check Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-review-visualizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Review Visualizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-5-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: v14 Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpreting-optimization-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting Optimization Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interpreting Optimization Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#section-1-executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-2-pareto-frontier-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Pareto Frontier Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-3-bayesian-optimization-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Bayesian Optimization Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-4-sensitivity-analysis-sobol-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Sensitivity Analysis (Sobol Indices)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-5-boundary-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Boundary Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-6-uncertainty-quantification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 6: Uncertainty Quantification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding v14 Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Understanding v14 Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjustment-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjustment Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Command Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standalone-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standalone Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feature-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#response-surface-analysis-skipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Response surface analysis skipped"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pareto-frontier-skipped-need-2-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Pareto frontier skipped (need 2+ measurements)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization-report-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Optimization report failed"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v14-recommendations-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "v14 recommendations failed"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linkml-validation-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkML Validation Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#custom-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjust-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjust Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-score-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Score Tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-run-full-pipeline-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run Full Pipeline (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-check-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Check Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-review-visualizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Review Visualizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-5-optimization-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Optimization Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: v14 Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpreting-optimization-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting Optimization Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interpreting Optimization Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#section-1-executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-2-pareto-frontier-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Pareto Frontier Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-3-bayesian-optimization-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Bayesian Optimization Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-4-sensitivity-analysis-sobol-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Sensitivity Analysis (Sobol Indices)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-5-boundary-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Boundary Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-6-uncertainty-quantification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 6: Uncertainty Quantification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-v14-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding v14 Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Understanding v14 Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjustment-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjustment Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Command Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standalone-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standalone Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feature-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#response-surface-analysis-skipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Response surface analysis skipped"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pareto-frontier-skipped-need-2-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Pareto frontier skipped (need 2+ measurements)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization-report-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Optimization report failed"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v14-recommendations-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "v14 recommendations failed"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linkml-validation-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkML Validation Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#custom-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjust-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjust Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-score-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Score Tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="optimization-driven-experimental-design-guide">Optimization-Driven Experimental Design Guide</h1>
+<p>Complete guide to using the MicroGrowAgents optimization system for data-driven v14 design generation.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#pipeline-architecture">Pipeline Architecture</a></li>
+<li><a href="#interpreting-optimization-reports">Interpreting Optimization Reports</a></li>
+<li><a href="#understanding-v14-recommendations">Understanding v14 Recommendations</a></li>
+<li><a href="#command-reference">Command Reference</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#advanced-usage">Advanced Usage</a></li>
+</ol>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>The optimization system converts experimental data into actionable recommendations for the next design iteration. It combines:</p>
+<ul>
+<li><strong>Gaussian Process (GP) models</strong> - Surrogate models for response surface prediction</li>
+<li><strong>Pareto frontier analysis</strong> - Multi-objective optimization (OD600 + Nd_uM)</li>
+<li><strong>Sobol sensitivity analysis</strong> - Variance decomposition to identify important factors</li>
+<li><strong>Bayesian optimization</strong> - Expected Improvement acquisition for next experiments</li>
+<li><strong>Boundary effect detection</strong> - Identify factors saturated at design space limits</li>
+<li><strong>LinkML validation</strong> - Structured, validated recommendations for v14 design</li>
+</ul>
+<p><strong>Scientific Goal:</strong> Identify which ingredient ranges to expand, contract, or shift for the next experimental design iteration based on quantitative evidence from v10/v12 data.</p>
+<hr />
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="1-run-full-pipeline-recommended">1. Run Full Pipeline (Recommended)</h3>
+<pre><code class="language-bash"># Start with experimental data directory
+just analyze-experimental-full data/experimental/plate_designs_v10_results/
+
+# This runs ALL steps:
+# Step 1: Analysis (replicate statistics)
+# Step 2: Clustering (hierarchical clustering)
+# Step 3: Visualization (growth curves, heatmaps, PCA)
+# Step 4: Response surfaces (GP model fitting)
+# Step 5: Optimization report (Pareto, Sobol, BO, boundaries)
+# Step 6: v14 recommendations (LinkML-validated YAML)
+</code></pre>
+<h3 id="2-check-outputs">2. Check Outputs</h3>
+<pre><code class="language-bash"># Optimization report
+cat outputs/plate_designs_v10_results_experimental_analysis_absolute/optimization/OPTIMIZATION_REPORT_absolute.md
+
+# v14 recommendations
+cat outputs/recommendations/recommendations_v14.yaml
+</code></pre>
+<h3 id="3-review-visualizations">3. Review Visualizations</h3>
+<pre><code class="language-bash"># Open key plots
+open outputs/.../optimization/sensitivity_tornado_absolute.pdf
+open outputs/.../optimization/acquisition_surface_absolute.pdf
+open outputs/.../optimization/uncertainty_heatmap_absolute.pdf
+</code></pre>
+<hr />
+<h2 id="pipeline-architecture">Pipeline Architecture</h2>
+<pre><code>Data Flow:
+  Raw Experimental Data (plate1.tsv, plate2.tsv, plate3.tsv)
+        ↓
+  [Step 1-3] Analysis + Clustering + Visualization
+        ↓
+  replicate_statistics_{mode}.tsv
+        ↓
+  [Step 4] Response Surface Analysis (GP Fitting)
+        ↓
+  GP models (pickled), surface predictions
+        ↓
+  [Step 5] Optimization Report Generation
+        ↓
+  Pareto frontier, Sobol indices, BO suggestions, boundary effects
+        ↓
+  [Step 6] v14 Recommendations (absolute mode only)
+        ↓
+  recommendations_v14.yaml (LinkML-validated)
+</code></pre>
+<h3 id="step-5-optimization-report">Step 5: Optimization Report</h3>
+<p><strong>Inputs:</strong>
+- <code>replicate_statistics_{mode}.tsv</code> - Experimental data with ingredient concentrations and measurements
+- GP models (fitted or refitted from experimental data)</p>
+<p><strong>Outputs:</strong></p>
+<pre><code>optimization/
+├── OPTIMIZATION_REPORT_{mode}.md              # 6-section comprehensive report
+├── pareto_experimental_{mode}.csv             # Experimental Pareto points (if 2+ measurements)
+├── pareto_predicted_{mode}.csv                # GP surface Pareto points (novel optima)
+├── next_experiments_bayesian_{mode}.csv       # Top 20 by Expected Improvement
+├── sensitivity_sobol_{mode}.csv               # Sobol indices (ST, S1)
+├── boundary_effects_{mode}.csv                # Boundary flags per ingredient
+├── uncertainty_grid_{mode}.csv                # GP σ predictions (5000 points)
+├── sensitivity_tornado_{mode}.pdf/png         # Ingredient ranking visualization
+├── acquisition_surface_{mode}.pdf/png         # EI surface with top-5 markers
+└── uncertainty_heatmap_{mode}.pdf/png         # GP uncertainty hexbin
+</code></pre>
+<p><strong>Analyses Performed:</strong></p>
+<ol>
+<li><strong>Pareto Frontier (2+ measurements only):</strong></li>
+<li>Computes non-dominated points on GP surface (10,000-point Sobol grid)</li>
+<li>Identifies novel optima not in experimental data</li>
+<li>
+<p>Compares experimental vs predicted Pareto frontiers</p>
+</li>
+<li>
+<p><strong>Bayesian Optimization:</strong></p>
+</li>
+<li>Computes Expected Improvement (EI) acquisition function</li>
+<li>Suggests top 20 next experiments by EI score</li>
+<li>
+<p>Balances exploitation (high predicted response) vs exploration (high uncertainty)</p>
+</li>
+<li>
+<p><strong>Sobol Sensitivity:</strong></p>
+</li>
+<li>Variance-based global sensitivity analysis</li>
+<li>Computes total-order (ST) and first-order (S1) indices</li>
+<li>
+<p>Ranks ingredients by importance (ST captures main + interaction effects)</p>
+</li>
+<li>
+<p><strong>Boundary Effects:</strong></p>
+</li>
+<li>Detects if optima clustered at design space boundaries (±5% margin)</li>
+<li>
+<p>Flags ingredients needing range expansion (UPPER, LOWER, BOTH)</p>
+</li>
+<li>
+<p><strong>Uncertainty Quantification:</strong></p>
+</li>
+<li>Evaluates GP prediction std (σ) across design space</li>
+<li>Identifies high-uncertainty regions for targeted exploration</li>
+</ol>
+<h3 id="step-6-v14-recommendations">Step 6: v14 Recommendations</h3>
+<p><strong>Inputs:</strong>
+- All optimization report outputs (CSV files)</p>
+<p><strong>Outputs:</strong></p>
+<pre><code>recommendations/
+├── recommendations_v14.yaml               # LinkML-validated recommendations
+├── v14_factor_recommendations.csv         # Tabular summary
+└── v14_generation_provenance.json         # Decision log
+</code></pre>
+<p><strong>Recommendation Logic:</strong></p>
+<pre><code class="language-python">for each ingredient:
+    if boundary_effect == 'UPPER':
+        adjustment_type = 'EXPAND_UPPER'
+        new_max = current_max * 1.5  # Expand by 50%
+
+    elif boundary_effect == 'LOWER':
+        adjustment_type = 'EXPAND_LOWER'
+        new_min = current_min * 0.5  # Expand by 50%
+
+    elif sobol_index &lt; 0.05:
+        adjustment_type = 'CONTRACT'
+        # Narrow to ±20% of median
+
+    elif pareto_optimal far from center:
+        adjustment_type = 'SHIFT'
+        # Center on Pareto median, keep width
+
+    else:
+        adjustment_type = 'MAINTAIN'
+        # No change needed
+
+    priority_score = 0.5*Sobol_ST + 0.3*(1-EI_rank/20) + 0.2*boundary_flag
+
+    if priority_score &gt; 0.6:
+        priority = 'VERY HIGH'
+    elif priority_score &gt; 0.4:
+        priority = 'HIGH'
+    elif priority_score &gt; 0.2:
+        priority = 'MEDIUM'
+    else:
+        priority = 'LOW'
+</code></pre>
+<hr />
+<h2 id="interpreting-optimization-reports">Interpreting Optimization Reports</h2>
+<h3 id="section-1-executive-summary">Section 1: Executive Summary</h3>
+<p><strong>What to look for:</strong>
+- Best experimental condition (highest observed response)
+- Best predicted condition (GP model optimum)
+- Number of Pareto frontier points (novel optima discovered)
+- Number of BO suggestions (high-EI candidates)</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-markdown">**Best Experimental Condition:** OD600 = 1.113
+**Best Predicted Condition:** OD600 = 0.912
+**Pareto Frontier Points:** 15 novel optima identified
+**Next Experiments Suggested:** 20 high-EI conditions
+</code></pre>
+<p><strong>Interpretation:</strong>
+- Experimental best (1.113) is higher than predicted best (0.912) → GP model may be underestimating optimal region
+- 15 novel Pareto points → GP surface suggests unexplored high-performing conditions
+- 20 BO suggestions → Next experiments to improve model accuracy</p>
+<h3 id="section-2-pareto-frontier-analysis">Section 2: Pareto Frontier Analysis</h3>
+<p><strong>Key Insights:</strong>
+- <strong>Experimental Pareto:</strong> Actual non-dominated conditions from v10 data
+- <strong>Predicted Pareto:</strong> GP-predicted non-dominated points (10,000-point grid)
+- <strong>Novel optima:</strong> Predicted points NOT in experimental data</p>
+<p><strong>What to look for:</strong>
+- Are predicted Pareto points far from experimental data? → Exploration opportunity
+- Do predictions cluster in specific ingredient regions? → Important factor
+- Are there multiple competing optima? → Trade-offs exist</p>
+<p><strong>Visualization: <code>pareto_comparison_{mode}.pdf</code></strong>
+- Blue circles = Experimental Pareto
+- Red triangles = Predicted Pareto
+- Look for red triangles away from blue → novel optima</p>
+<h3 id="section-3-bayesian-optimization-results">Section 3: Bayesian Optimization Results</h3>
+<p><strong>Top 20 Next Experiments:</strong>
+- Ranked by Expected Improvement (EI) score
+- Higher EI = Better balance of predicted performance + uncertainty</p>
+<p><strong>What to look for:</strong>
+- <strong>High EI (&gt;0.01):</strong> Strong candidates, likely to improve model
+- <strong>Clustered suggestions:</strong> Specific ingredient region worth exploring
+- <strong>Diverse suggestions:</strong> Model uncertain across design space</p>
+<p><strong>Example:</strong></p>
+<pre><code>1. EI=0.0108, OD600_pred=0.912, σ=0.145
+2. EI=0.0040, OD600_pred=0.874, σ=0.151
+</code></pre>
+<p><strong>Interpretation:</strong>
+- Top suggestion has high EI (0.0108) → Run this condition first in v14
+- High σ (0.145) → Model uncertain in this region, needs data</p>
+<p><strong>Visualization: <code>acquisition_surface_{mode}.pdf</code></strong>
+- Stars mark top-5 EI maxima
+- Color intensity = EI value
+- Look for star clusters → promising regions</p>
+<h3 id="section-4-sensitivity-analysis-sobol-indices">Section 4: Sensitivity Analysis (Sobol Indices)</h3>
+<p><strong>Sobol Indices Explained:</strong>
+- <strong>S1 (First-order):</strong> Main effect of ingredient alone
+- <strong>ST (Total-order):</strong> Main effect + all interactions
+- <strong>ST - S1:</strong> Interaction effects</p>
+<p><strong>Interpretation Guidelines:</strong>
+- <strong>ST &gt; 0.3:</strong> High impact factor (prioritize exploration)
+- <strong>ST 0.1-0.3:</strong> Moderate impact (standard exploration)
+- <strong>ST &lt; 0.1:</strong> Low impact (consider contracting range)</p>
+<p><strong>Example (round-1 v10 absolute run — <code>outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/optimization/sensitivity_sobol_absolute.csv</code>):</strong></p>
+<pre><code>| Rank | Ingredient      | ST    |
+|------|-----------------|-------|
+| 1    | (NH4)2SO4       | 0.521 |
+| 2    | Succinate       | 0.380 |
+| 3    | Phosphate       | 0.326 |
+| 4    | Methanol        | 0.272 |
+| 5    | PQQ             | 0.244 |
+| 6    | CoCl2           | 0.213 |
+</code></pre>
+<p><em>(Values corrected 2026-08-11, #501: this table previously carried four values — 0.322, 0.268, 0.249, 0.224 — matching no on-disk artifact; the sampler is unseeded (#503), so an earlier run's numbers had drifted from the kept CSV. Always quote WITH the round label: round-2's ranking is different in kind — Phosphate ST=0.653 dominates and PQQ collapses to ST=0.060.)</em></p>
+<p><strong>Interpretation:</strong>
+- (NH4)2SO4 is most important (ST=0.52) → Focus v14 optimization here
+- Sum of top 3 (1.23) &gt; 1.0 → Strong interaction effects
+- CoCl2 lowest (ST=0.21) → Less critical, could narrow range</p>
+<p><strong>Visualization: <code>sensitivity_tornado_{mode}.pdf</code></strong>
+- Horizontal bars ranked by ST
+- Color-coded by magnitude
+- Focus on top 3-5 ingredients</p>
+<h3 id="section-5-boundary-effects">Section 5: Boundary Effects</h3>
+<p><strong>Flags:</strong>
+- <strong>UPPER:</strong> Optima at upper boundary → Expand upper bound in v14
+- <strong>LOWER:</strong> Optima at lower boundary → Expand lower bound in v14
+- <strong>BOTH:</strong> Multiple optima at boundaries → Expand both bounds
+- <strong>NONE:</strong> Interior optimum → Range well-calibrated</p>
+<p><strong>Example:</strong></p>
+<pre><code>| Ingredient  | Boundary | Recommendation     |
+|-------------|----------|---------------------|
+| (NH4)2SO4   | UPPER    | Expand upper bound |
+| Succinate   | NONE     | Maintain range     |
+</code></pre>
+<p><strong>Interpretation:</strong>
+- (NH4)2SO4 at UPPER → Increase max from 100 mM to 150 mM in v14
+- Succinate NONE → Current range (10-100 mM) is good</p>
+<h3 id="section-6-uncertainty-quantification">Section 6: Uncertainty Quantification</h3>
+<p><strong>Metrics:</strong>
+- <strong>Mean σ:</strong> Average prediction uncertainty
+- <strong>Max σ:</strong> Highest uncertainty region
+- <strong>High-uncertainty fraction:</strong> % of design space with σ &gt; 50% of max</p>
+<p><strong>Example:</strong></p>
+<pre><code>OD600:
+- Mean σ: 0.179
+- Max σ: 0.193
+- High-uncertainty regions: 99.8%
+</code></pre>
+<p><strong>Interpretation:</strong>
+- Mean σ=0.179 relative to OD600 range (0-1.2) → ~15% uncertainty
+- 99.8% high-uncertainty → Sparse data coverage, model needs more data
+- Prioritize BO suggestions to reduce uncertainty</p>
+<p><strong>Visualization: <code>uncertainty_heatmap_{mode}.pdf</code></strong>
+- Hexbin color intensity = GP σ
+- White crosses = Experimental conditions
+- Dark regions (high σ) = Unexplored, run BO suggestions there</p>
+<hr />
+<h2 id="understanding-v14-recommendations">Understanding v14 Recommendations</h2>
+<h3 id="yaml-structure">YAML Structure</h3>
+<pre><code class="language-yaml">metadata:
+  version: v14_experimental
+  generation_date: '2026-02-15'
+  organism: Methylorubrum extorquens AM1
+
+optimization_recommendations:
+  - ingredient: (NH4)2SO4_mM_first
+    current_range_min: 1.73
+    current_range_max: 28.25
+    recommended_range_min: 1.73
+    recommended_range_max: 42.38    # EXPAND_UPPER: 28.25 * 1.5
+    adjustment_type: EXPAND_UPPER
+    sobol_index: 0.525
+    boundary_effect: UPPER
+    priority: HIGH
+    rationale: &quot;Optima clustered at upper boundary (UPPER). High impact factor (ST=0.525).&quot;
+</code></pre>
+<h3 id="adjustment-types">Adjustment Types</h3>
+<ol>
+<li><strong>EXPAND_UPPER</strong></li>
+<li>Trigger: &gt;50% of Pareto points at upper boundary</li>
+<li>Action: <code>new_max = current_max * 1.5</code></li>
+<li>
+<p>Example: (NH4)2SO4 range 1.73-28.25 → 1.73-42.38 mM</p>
+</li>
+<li>
+<p><strong>EXPAND_LOWER</strong></p>
+</li>
+<li>Trigger: &gt;50% of Pareto points at lower boundary</li>
+<li>Action: <code>new_min = max(0, current_min * 0.5)</code></li>
+<li>
+<p>Example: PQQ range 0.002-0.005 → 0.001-0.005 µM</p>
+</li>
+<li>
+<p><strong>CONTRACT</strong></p>
+</li>
+<li>Trigger: Sobol ST &lt; 0.05 (low impact)</li>
+<li>Action: Narrow to ±20% of median</li>
+<li>
+<p>Example: CoCl2 range 0.001-0.067 → 0.015-0.045 µM</p>
+</li>
+<li>
+<p><strong>SHIFT</strong></p>
+</li>
+<li>Trigger: Pareto optimal &gt;30% away from current center</li>
+<li>Action: Center on Pareto median, keep width</li>
+<li>
+<p>Example: Succinate 3-63 mM, optimal at 50 → shift to 20-80 mM</p>
+</li>
+<li>
+<p><strong>MAINTAIN</strong></p>
+</li>
+<li>Trigger: None of the above</li>
+<li>Action: Keep current range unchanged</li>
+<li>Example: Well-calibrated range with interior optimum</li>
+</ol>
+<h3 id="priority-levels">Priority Levels</h3>
+<p><strong>Scoring Formula:</strong></p>
+<pre><code class="language-python">score = 0.5 * Sobol_ST + 0.3 * (1 - EI_rank/20) + 0.2 * boundary_flag
+</code></pre>
+<p><strong>Thresholds:</strong>
+- <strong>VERY HIGH (&gt;0.6):</strong> High Sobol + top EI + boundary effect
+- <strong>HIGH (&gt;0.4):</strong> High Sobol or top EI
+- <strong>MEDIUM (&gt;0.2):</strong> Moderate Sobol or mid-range EI
+- <strong>LOW (≤0.2):</strong> Low Sobol, low EI, no boundary</p>
+<p><strong>Usage:</strong>
+- Focus v14 optimization on VERY HIGH and HIGH priority factors
+- Maintain or contract LOW priority factors</p>
+<h3 id="provenance-tracking">Provenance Tracking</h3>
+<p>Every recommendation includes complete provenance:</p>
+<pre><code class="language-yaml">provenance:
+  decisions:
+    - timestamp: '2026-02-15T00:03:21'
+      phase: v14_recommendation
+      decision_type: factor_range_adjustment
+      decision: Generated 6 optimization-driven recommendations
+      rationale: Applied optimization-driven range adjustments...
+
+  skills_used:
+    - skill_name: generate_optimization_report
+      invocation_count: 1
+      purpose: Compute Pareto frontier, Sobol sensitivity...
+
+  data_sources:
+    - source_type: experimental
+      path: outputs/.../optimization
+      description: Optimization analysis outputs (absolute mode)
+</code></pre>
+<hr />
+<h2 id="command-reference">Command Reference</h2>
+<h3 id="full-pipeline">Full Pipeline</h3>
+<pre><code class="language-bash"># Recommended: Run complete analysis
+just analyze-experimental-full data/experimental/v10_results/
+
+# Dual mode (absolute + relative)
+uv run python scripts/run_dual_analysis.py data/experimental/v10_results/
+
+# Absolute mode only (faster for testing)
+uv run python scripts/run_dual_analysis.py data/experimental/v10_results/ --skip-relative
+</code></pre>
+<h3 id="standalone-commands">Standalone Commands</h3>
+<pre><code class="language-bash"># Optimization report only (requires existing analysis)
+just generate-optimization-report outputs/v10_analysis_absolute/ absolute
+
+# v14 recommendations only (requires optimization report)
+just recommend-v14-design outputs/v10_analysis_absolute/optimization/ outputs/recommendations/ absolute
+
+# Validate v14 recommendations
+just validate-linkml outputs/recommendations/recommendations_v14.yaml
+</code></pre>
+<h3 id="feature-flags">Feature Flags</h3>
+<pre><code class="language-bash"># Disable optimization (Steps 5-6)
+uv run python scripts/run_dual_analysis.py DATA_DIR --disable-optimization-report
+
+# Disable v14 recommendations (Step 6 only)
+uv run python scripts/run_dual_analysis.py DATA_DIR --disable-v14-recommendations
+
+# Disable response surfaces (skips Steps 4-6)
+uv run python scripts/run_dual_analysis.py DATA_DIR --disable-response-surfaces
+</code></pre>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="response-surface-analysis-skipped">"Response surface analysis skipped"</h3>
+<p><strong>Cause:</strong> Missing measurements (e.g., Nd_uM not in data)</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-bash"># Run with single measurement
+uv run python scripts/generate_optimization_report.py ANALYSIS_DIR --mode absolute --measurements OD600
+</code></pre>
+<h3 id="pareto-frontier-skipped-need-2-measurements">"Pareto frontier skipped (need 2+ measurements)"</h3>
+<p><strong>Cause:</strong> Only 1 measurement available</p>
+<p><strong>Effect:</strong> Pareto analysis disabled, BO and Sobol still run</p>
+<p><strong>Solution:</strong> This is normal for single-objective data. Bayesian optimization and Sobol analysis still provide actionable insights.</p>
+<h3 id="optimization-report-failed">"Optimization report failed"</h3>
+<p><strong>Cause:</strong> GP model fitting failed (insufficient data, &lt;5 points)</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-bash"># Verify replicate statistics file exists and has &gt;5 rows
+wc -l outputs/v10_analysis_absolute/*replicate_statistics*.tsv
+</code></pre>
+<p><strong>Solution:</strong>
+- Need at least 5 experimental conditions for GP fitting
+- Check data quality (no all-NaN measurements)</p>
+<h3 id="v14-recommendations-failed">"v14 recommendations failed"</h3>
+<p><strong>Cause:</strong> Optimization report CSVs missing</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-bash">ls outputs/v10_analysis_absolute/optimization/*.csv
+</code></pre>
+<p><strong>Solution:</strong>
+- Run optimization report first
+- Check for errors in Step 5 output</p>
+<h3 id="linkml-validation-errors">LinkML Validation Errors</h3>
+<p><strong>Common Issues:</strong></p>
+<ol>
+<li>
+<p><strong>Missing required fields</strong>
+   <code>ERROR: 'purpose' is a required property</code>
+   Solution: Update script to include all required schema fields</p>
+</li>
+<li>
+<p><strong>Pattern mismatch</strong>
+   <code>ERROR: 'v14_optimization' does not match '^v[0-9]+(_agentic|_experimental)?$'</code>
+   Solution: Use valid version patterns (e.g., <code>v14_experimental</code>)</p>
+</li>
+<li>
+<p><strong>Type mismatch</strong>
+   <code>ERROR: {...} is not of type 'string'</code>
+   Solution: Convert dicts to JSON strings for parameters field</p>
+</li>
+</ol>
+<hr />
+<h2 id="advanced-usage">Advanced Usage</h2>
+<h3 id="custom-measurements">Custom Measurements</h3>
+<pre><code class="language-bash"># Multi-measurement optimization (OD600 + Nd_uM + custom)
+uv run python scripts/generate_optimization_report.py \\
+    outputs/analysis_absolute/ \\
+    --mode absolute \\
+    --measurements OD600 Nd_uM GFP_fluorescence
+</code></pre>
+<h3 id="adjust-constraints">Adjust Constraints</h3>
+<p>Edit <code>scripts/recommend_v14_design.py</code>:</p>
+<pre><code class="language-python"># Relaxed constraints (current default)
+osmolarity_limit = 900  # mOsm
+cn_ratio_range = (1.5, 120)
+
+# Strict constraints
+osmolarity_limit = 800
+cn_ratio_range = (2, 100)
+</code></pre>
+<h3 id="priority-score-tuning">Priority Score Tuning</h3>
+<p>Edit <code>scripts/recommend_v14_design.py</code>:</p>
+<pre><code class="language-python">def _compute_priority(self, sobol_index, ei_rank, boundary_effect):
+    # Current weights
+    sobol_score = 0.5 * sobol_index
+    ei_score = 0.3 * (1 - ei_rank / 20)
+    boundary_score = 0.2 if boundary_effect in ['UPPER', 'LOWER', 'BOTH'] else 0.0
+
+    # Alternative: Emphasize Sobol more
+    sobol_score = 0.7 * sobol_index  # Increased weight
+    ei_score = 0.2 * (1 - ei_rank / 20)
+    boundary_score = 0.1 if ...
+</code></pre>
+<h3 id="batch-processing">Batch Processing</h3>
+<pre><code class="language-bash"># Process multiple datasets
+for dataset in data/experimental/v*/; do
+    just analyze-experimental-full &quot;$dataset&quot;
+done
+
+# Compare v14 recommendations
+diff outputs/recommendations_v10/recommendations_v14.yaml \\
+     outputs/recommendations_v12/recommendations_v14.yaml
+</code></pre>
+<hr />
+<h2 id="workflow-summary">Workflow Summary</h2>
+<p><strong>Input:</strong> Experimental plate data (v10/v12 designs)</p>
+<p><strong>Process:</strong>
+1. Run full pipeline: <code>just analyze-experimental-full DATA_DIR</code>
+2. Review optimization report: <code>cat outputs/.../optimization/OPTIMIZATION_REPORT_absolute.md</code>
+3. Inspect visualizations: <code>open outputs/.../optimization/*.pdf</code>
+4. Check v14 recommendations: <code>cat outputs/recommendations/recommendations_v14.yaml</code>
+5. Generate v14 design using recommended ranges
+6. Run v14 experiments
+7. Iterate (run pipeline on v14 data for v15 recommendations)</p>
+<p><strong>Output:</strong> LinkML-validated v14 recommendations with full provenance</p>
+<p><strong>Timeline:</strong>
+- Pipeline runtime: ~2 minutes (69 conditions, 6 ingredients)
+- Manual review: ~15 minutes
+- v14 design generation: Variable (depends on DOE method)
+- Total: &lt;1 hour from data to v14 design ready</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://salib.readthedocs.io/">Sobol Sensitivity Analysis</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/gaussian_process.html">Gaussian Process Regression</a></li>
+<li><a href="https://github.com/fmfn/BayesianOptimization">Bayesian Optimization</a></li>
+<li><a href="https://linkml.io/">LinkML Schema</a></li>
+<li><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/src/microgrowagents/schema/mp_plus_schema.yaml">MicroGrowAgents schema</a></li>
+</ul>
+<hr />
+<p><strong>Generated:</strong> 2026-02-15
+<strong>Version:</strong> 1.0
+<strong>Optimization System:</strong> v14
+<strong>Contact:</strong> MicroGrowAgents Development Team</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

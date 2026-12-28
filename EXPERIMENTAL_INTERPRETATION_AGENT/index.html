@@ -1,0 +1,2380 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/EXPERIMENTAL_INTERPRETATION_AGENT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>ExperimentalInterpretationAgent & InterpretExperimentalResultsSkill - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#experimentalinterpretationagent-interpretexperimentalresultsskill" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ExperimentalInterpretationAgent &amp; InterpretExperimentalResultsSkill
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convenience-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convenience Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-skill-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Skill Directly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Input Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required-data-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Data Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-data-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional Data Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interpretation_reportmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. INTERPRETATION_REPORT.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-interpretation_evidencemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. INTERPRETATION_EVIDENCE.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-interpretation_report_evidencemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. INTERPRETATION_REPORT_evidence.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-interpretation_metadatajson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. interpretation_metadata.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-directory-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Directory Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-data-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Data Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-evidence-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Evidence Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-report-writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Report Writing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-with-other-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration with Other Agents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integration with Other Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upstream-experimentalanalysisagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream: ExperimentalAnalysisAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downstream-designrecommendationagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downstream: DesignRecommendationAgent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#customization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Customization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Customization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-custom-literature-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Custom Literature References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifying-interpretation-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifying Interpretation Content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing Output Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skill-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill Metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Future Enhancements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planned-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-could-not-locate-analysis-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: "Could not locate analysis directory"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-required-data-file-not-found-control_statisticstsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: "Required data file not found: *control_statistics.tsv"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warning-clustering-directory-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warning: "Clustering directory not found"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="experimentalinterpretationagent-interpretexperimentalresultsskill">ExperimentalInterpretationAgent &amp; InterpretExperimentalResultsSkill</h1>
+<p><strong>Version:</strong> 1.0.0
+<strong>Category:</strong> Analysis / Experimental
+<strong>Status:</strong> ✅ Production Ready</p>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>The <strong>ExperimentalInterpretationAgent</strong> orchestrates the generation of evidence-based biological interpretations from experimental growth data. It produces three publication-ready documents:</p>
+<ol>
+<li><strong>Main Interpretation Report</strong> - Comprehensive biological interpretation with recommendations</li>
+<li><strong>Evidence Companion File</strong> - Data snippets and literature citations</li>
+<li><strong>Citation-Based Report</strong> - Interpretation with inline [E#] and [L#] references</li>
+</ol>
+<p>These documents are designed for:
+- Scientific documentation and record-keeping
+- Publication preparation
+- Grant proposals and progress reports
+- Communicating results to stakeholders</p>
+<hr />
+<h2 id="architecture">Architecture</h2>
+<h3 id="components">Components</h3>
+<pre><code>ExperimentalInterpretationAgent (Orchestrator)
+    ↓
+InterpretExperimentalResultsSkill (Core Logic)
+    ↓
+Experimental Analysis Data (Input)
+    ↓
+Three Interpretation Reports (Output)
+</code></pre>
+<p><strong>Agent Responsibilities:</strong>
+- Directory discovery (auto-find analysis and clustering results)
+- Data validation (check required files exist)
+- Workflow orchestration (execute skill, save metadata)
+- User feedback (progress messages, summary statistics)</p>
+<p><strong>Skill Responsibilities:</strong>
+- Load experimental data (control stats, top conditions, clustering)
+- Detect boundary effects (identify peaks at design space limits)
+- Generate evidence data (structured data snippets + literature refs)
+- Write reports (three output formats)</p>
+<hr />
+<h2 id="usage">Usage</h2>
+<h3 id="quick-start">Quick Start</h3>
+<pre><code class="language-python">from microgrowagents.agents.analysis import ExperimentalInterpretationAgent
+
+# Initialize agent with version identifier
+agent = ExperimentalInterpretationAgent(source_version=&quot;v10&quot;)
+
+# Run the workflow
+result = agent.run()
+
+# Access generated files
+print(result['interpretation_report'])
+print(result['evidence_report'])
+print(result['citation_report'])
+</code></pre>
+<h3 id="convenience-function">Convenience Function</h3>
+<pre><code class="language-python">from microgrowagents.agents.analysis import run_interpretation
+
+# One-line execution
+result = run_interpretation(source_version=&quot;v10&quot;)
+</code></pre>
+<h3 id="using-the-skill-directly">Using the Skill Directly</h3>
+<pre><code class="language-python">from microgrowagents.skills.analysis.experimental import InterpretExperimentalResultsSkill
+
+skill = InterpretExperimentalResultsSkill()
+
+result = skill.execute(
+    source_version=&quot;v10&quot;,
+    organism_name=&quot;Methylorubrum extorquens AM-1&quot;,
+    include_literature=True,
+)
+</code></pre>
+<hr />
+<h2 id="configuration-options">Configuration Options</h2>
+<h3 id="agent-parameters">Agent Parameters</h3>
+<pre><code class="language-python">agent = ExperimentalInterpretationAgent(
+    source_version=&quot;v10&quot;,              # Version identifier for auto-discovery
+    analysis_dir=None,                 # Override auto-discovery with direct path
+    clustering_dir=None,               # Override auto-discovery for clustering
+    output_dir=None,                   # Output directory (defaults to analysis_dir)
+    organism_name=&quot;Methylorubrum extorquens AM-1&quot;,  # Organism name
+    include_literature=True,           # Include literature citations
+    base_dir=None,                     # Base directory (defaults to cwd)
+)
+</code></pre>
+<h3 id="skill-parameters">Skill Parameters</h3>
+<pre><code class="language-python">result = skill.execute(
+    source_version=&quot;v10&quot;,              # Required if analysis_dir not provided
+    analysis_dir=None,                 # Direct path to analysis results
+    clustering_dir=None,               # Direct path to clustering results
+    output_dir=None,                   # Output directory
+    organism_name=&quot;Methylorubrum extorquens AM-1&quot;,
+    include_literature=True,           # Include literature evidence
+)
+</code></pre>
+<hr />
+<h2 id="input-requirements">Input Requirements</h2>
+<h3 id="directory-structure">Directory Structure</h3>
+<p>The agent expects the following directory structure (auto-discovered by version):</p>
+<pre><code>outputs/
+  └── {source_design_id}_experimental_analysis/
+      ├── *control_statistics.tsv          # Required
+      ├── *replicate_statistics.tsv        # Required
+      ├── *processed_data_normalized.tsv   # Optional
+      └── ...
+  └── {source_design_id}_experimental_analysis_clustering/
+      ├── *cluster_descriptions_growth.txt # Optional
+      └── ...
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis/
+outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_clustering/
+</code></pre>
+<h3 id="required-data-files">Required Data Files</h3>
+<ol>
+<li><strong>Control Statistics TSV</strong> (<code>*control_statistics.tsv</code>)</li>
+<li>Control well statistics (mean, std, n)</li>
+<li>
+<p>OD600 measurements at each timepoint</p>
+</li>
+<li>
+<p><strong>Replicate Statistics TSV</strong> (<code>*replicate_statistics.tsv</code>)</p>
+</li>
+<li>Per-condition statistics</li>
+<li>Columns: Condition_ID, max_OD600_norm, Total_Phosphate_mM_first, (NH4)2SO4_mM_first, etc.</li>
+</ol>
+<h3 id="optional-data-files">Optional Data Files</h3>
+<ol>
+<li><strong>Cluster Descriptions</strong> (<code>*cluster_descriptions_growth.txt</code>)</li>
+<li>K-means clustering results</li>
+<li>Cluster summaries with mean nutrient levels</li>
+</ol>
+<hr />
+<h2 id="output-files">Output Files</h2>
+<h3 id="1-interpretation_reportmd">1. INTERPRETATION_REPORT.md</h3>
+<p><strong>Purpose:</strong> Main interpretation report without citations (clean, readable)</p>
+<p><strong>Content:</strong>
+- Executive Summary
+- Results Summary (quality, growth distribution)
+- Factor-by-Factor Interpretation (P, N, C sources)
+- Metabolic Insights (carbon utilization, stoichiometry)
+- Evidence-Based Hypotheses (testable predictions)
+- Recommendations for Next Design
+- Optimal Media Formulation</p>
+<p><strong>Format:</strong> Markdown with tables, lists, structured sections</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-markdown">## Executive Summary
+
+**Key Finding:** Growth is nutrient-limited with peaks at boundaries.
+
+## Factor-by-Factor Interpretation
+
+### 1. Phosphate (K₂HPO₄ + NaH₂PO₄)
+
+**v10 Range:** 0.675 - 49.881 mM
+**Optimal Growth:** 49.27 mM (near upper boundary)
+
+**Biological Interpretation:**
+- Phosphate is limiting at concentrations below 50 mM
+...
+</code></pre>
+<hr />
+<h3 id="2-interpretation_evidencemd">2. INTERPRETATION_EVIDENCE.md</h3>
+<p><strong>Purpose:</strong> Evidence companion file with data snippets and literature references</p>
+<p><strong>Content:</strong>
+- <strong>Data Evidence (E1-E#):</strong>
+  - E1: Dataset Quality and Completeness
+  - E2: Top Performing Conditions (table with nutrient compositions)
+  - E3: Clustering Analysis (growth patterns)
+  - E4: Boundary Effects (optimal concentrations)
+  - E5+: Additional evidence as needed</p>
+<ul>
+<li><strong>Literature Evidence (L1-L#):</strong></li>
+<li>L1: M. extorquens metabolism (Chistoserdova et al. 2003)</li>
+<li>L2: PQQ-dependent MDH (Anthony &amp; Williams 2003)</li>
+<li>L3: Rare earth elements (Pol et al. 2014)</li>
+<li>L4+: Additional references</li>
+</ul>
+<p><strong>Format:</strong> Markdown with code blocks, tables, citations with DOIs</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-markdown">### E2. Top Performing Conditions
+
+**Top 10 conditions by maximum normalized OD600:**
+
+| Rank | Condition | OD600 | Phosphate (mM) | ... |
+|------|-----------|-------|----------------|-----|
+| 1    | MPOB_040  | 0.9484| 45.38          | ... |
+...
+
+### L1. Methylorubrum extorquens AM-1 Metabolism
+
+**Citation:** Chistoserdova et al. (2003)
+**DOI:** [10.1128/JB.185.10.2980-2987.2003](https://doi.org/...)
+**Key Finding:** M. extorquens possesses complete methylotrophic pathways
+</code></pre>
+<hr />
+<h3 id="3-interpretation_report_evidencemd">3. INTERPRETATION_REPORT_evidence.md</h3>
+<p><strong>Purpose:</strong> Citation-based interpretation with inline evidence references</p>
+<p><strong>Content:</strong> Same structure as INTERPRETATION_REPORT.md but with:
+- Inline citations: [E1], [E2], [L1], [L2], etc.
+- Bibliography section at end
+- Complete evidence references</p>
+<p><strong>Format:</strong> Markdown with inline citations and bibliography</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-markdown">## Executive Summary
+
+**Key Finding:** Growth is nutrient-limited [E4], with peaks at boundaries [E4, L9].
+
+...
+
+### 1. Phosphate
+
+**Biological Interpretation:**
+- Phosphate is limiting below 50 mM [L4]
+- M. extorquens has high phosphate demand [L1, L4]
+
+**Evidence for Higher Range:**
+- Boundary effect: peak at 49.27 mM (99% of 49.88 mM) [E4, L9]
+
+...
+
+## Bibliography
+
+### Data Evidence Sources
+
+**E1.** Dataset Quality and Completeness
+Source: v10_maxprooptblock_long__results_control_statistics.tsv
+
+**E4.** Boundary Effects
+Source: DesignRecommendationAgent analysis
+
+### Literature Evidence Sources
+
+**L1.** Chistoserdova et al. (2003). Methylotrophy in M. extorquens AM1
+DOI: 10.1128/JB.185.10.2980-2987.2003
+</code></pre>
+<hr />
+<h3 id="4-interpretation_metadatajson">4. interpretation_metadata.json</h3>
+<p><strong>Purpose:</strong> Execution metadata for tracking and reproducibility</p>
+<p><strong>Content:</strong></p>
+<pre><code class="language-json">{
+  &quot;agent&quot;: &quot;ExperimentalInterpretationAgent&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;execution_timestamp&quot;: &quot;2026-02-12T19:19:29.299104&quot;,
+  &quot;source_version&quot;: &quot;v10&quot;,
+  &quot;organism&quot;: &quot;Methylorubrum extorquens AM-1&quot;,
+  &quot;directories&quot;: {
+    &quot;analysis&quot;: &quot;/path/to/analysis&quot;,
+    &quot;clustering&quot;: &quot;/path/to/clustering&quot;,
+    &quot;output&quot;: &quot;/path/to/output&quot;
+  },
+  &quot;outputs&quot;: {
+    &quot;interpretation_report&quot;: &quot;/path/to/INTERPRETATION_REPORT.md&quot;,
+    &quot;evidence_report&quot;: &quot;/path/to/INTERPRETATION_EVIDENCE.md&quot;,
+    &quot;citation_report&quot;: &quot;/path/to/INTERPRETATION_REPORT_evidence.md&quot;
+  },
+  &quot;summary&quot;: {
+    &quot;n_conditions&quot;: 10,
+    &quot;n_clusters&quot;: 6,
+    &quot;boundary_effects&quot;: 3,
+    &quot;evidence_snippets&quot;: 4,
+    &quot;literature_refs&quot;: 3
+  }
+}
+</code></pre>
+<hr />
+<h2 id="workflow-details">Workflow Details</h2>
+<h3 id="step-1-directory-discovery">Step 1: Directory Discovery</h3>
+<p><strong>Auto-discovery</strong> (if <code>source_version</code> provided):</p>
+<pre><code class="language-python"># Searches for directories matching pattern
+outputs/*{source_version}*experimental_analysis/
+outputs/*{source_version}*experimental_analysis_clustering/
+
+# Example matches for source_version=&quot;v10&quot;:
+outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis/
+outputs/experimental_analysis_v10/  # Fallback to old naming
+</code></pre>
+<p><strong>Direct paths</strong> (if <code>analysis_dir</code> provided):</p>
+<pre><code class="language-python">agent = ExperimentalInterpretationAgent(
+    analysis_dir=&quot;outputs/experimental_analysis_v10&quot;
+)
+</code></pre>
+<hr />
+<h3 id="step-2-data-loading">Step 2: Data Loading</h3>
+<p><strong>Control Statistics:</strong>
+- Loads <code>*control_statistics.tsv</code>
+- Extracts mean, std, n for OD600 at each timepoint
+- Used for data quality assessment</p>
+<p><strong>Top Conditions:</strong>
+- Loads <code>*replicate_statistics.tsv</code>
+- Sorts by <code>max_OD600_norm</code> descending
+- Extracts top 10 performers with nutrient compositions</p>
+<p><strong>Clustering Data:</strong>
+- Loads <code>*cluster_descriptions_growth.txt</code>
+- Parses cluster summaries
+- Extracts growth performance and nutrient profiles per cluster</p>
+<p><strong>Boundary Effects:</strong>
+- Currently uses placeholder data
+- Future: integrate with DesignRecommendationAgent for real boundary detection</p>
+<hr />
+<h3 id="step-3-evidence-generation">Step 3: Evidence Generation</h3>
+<p><strong>Data Evidence Snippets (E1-E#):</strong>
+- E1: Control statistics with quality metrics
+- E2: Top 10 conditions table
+- E3: Clustering results (if available)
+- E4: Boundary effects with optimal concentrations</p>
+<p><strong>Literature Evidence (L1-L#):</strong>
+- Template citations with DOIs
+- Key findings relevant to interpretation
+- User can customize/expand literature references</p>
+<p><strong>Evidence Structure:</strong></p>
+<pre><code class="language-python">{
+    &quot;data_evidence&quot;: [
+        {&quot;id&quot;: &quot;E1&quot;, &quot;title&quot;: &quot;...&quot;, &quot;type&quot;: &quot;...&quot;, &quot;data&quot;: {...}},
+        {&quot;id&quot;: &quot;E2&quot;, &quot;title&quot;: &quot;...&quot;, &quot;type&quot;: &quot;...&quot;, &quot;data&quot;: [...]},
+    ],
+    &quot;literature_evidence&quot;: [
+        {&quot;id&quot;: &quot;L1&quot;, &quot;citation&quot;: &quot;...&quot;, &quot;doi&quot;: &quot;...&quot;, &quot;key_finding&quot;: &quot;...&quot;},
+        {&quot;id&quot;: &quot;L2&quot;, &quot;citation&quot;: &quot;...&quot;, &quot;doi&quot;: &quot;...&quot;, &quot;key_finding&quot;: &quot;...&quot;},
+    ]
+}
+</code></pre>
+<hr />
+<h3 id="step-4-report-writing">Step 4: Report Writing</h3>
+<p><strong>Three parallel writes:</strong></p>
+<ol>
+<li><strong>INTERPRETATION_REPORT.md</strong> (no citations)</li>
+<li>Clean, readable format</li>
+<li>
+<p>For stakeholders who want biological insights without citation clutter</p>
+</li>
+<li>
+<p><strong>INTERPRETATION_EVIDENCE.md</strong> (evidence file)</p>
+</li>
+<li>Detailed evidence snippets</li>
+<li>Complete data tables and literature references</li>
+<li>
+<p>For researchers who want to verify claims</p>
+</li>
+<li>
+<p><strong>INTERPRETATION_REPORT_evidence.md</strong> (with citations)</p>
+</li>
+<li>Inline [E#] and [L#] references</li>
+<li>Bibliography at end</li>
+<li>For publication preparation</li>
+</ol>
+<hr />
+<h2 id="integration-with-other-agents">Integration with Other Agents</h2>
+<h3 id="upstream-experimentalanalysisagent">Upstream: ExperimentalAnalysisAgent</h3>
+<pre><code class="language-python"># 1. Run experimental analysis (generates data files)
+from microgrowagents.agents.analysis import ExperimentalAnalysisAgent
+
+analysis_agent = ExperimentalAnalysisAgent(source_version=&quot;v10&quot;)
+analysis_result = analysis_agent.run()
+
+# 2. Run interpretation (uses analysis outputs)
+from microgrowagents.agents.analysis import ExperimentalInterpretationAgent
+
+interp_agent = ExperimentalInterpretationAgent(source_version=&quot;v10&quot;)
+interp_result = interp_agent.run()
+</code></pre>
+<h3 id="downstream-designrecommendationagent">Downstream: DesignRecommendationAgent</h3>
+<pre><code class="language-python"># 1. Generate interpretation (understand biology)
+interp_result = run_interpretation(source_version=&quot;v10&quot;)
+
+# 2. Generate recommendations (design next experiment)
+from microgrowagents.agents.analysis import DesignRecommendationAgent
+
+rec_agent = DesignRecommendationAgent(source_version=&quot;v10&quot;)
+recommendations = rec_agent.generate_recommendations()
+</code></pre>
+<hr />
+<h2 id="customization">Customization</h2>
+<h3 id="adding-custom-literature-references">Adding Custom Literature References</h3>
+<p>Edit the <code>_generate_evidence_data</code> method in the skill:</p>
+<pre><code class="language-python">literature_evidence = [
+    {
+        &quot;id&quot;: &quot;L1&quot;,
+        &quot;title&quot;: &quot;Your Title&quot;,
+        &quot;citation&quot;: &quot;Author et al. (2020)&quot;,
+        &quot;doi&quot;: &quot;10.xxxx/xxxxx&quot;,
+        &quot;key_finding&quot;: &quot;Description of key finding&quot;,
+    },
+    # Add more...
+]
+</code></pre>
+<h3 id="modifying-interpretation-content">Modifying Interpretation Content</h3>
+<p>Override the <code>_write_interpretation_report</code> method:</p>
+<pre><code class="language-python">class CustomInterpretationSkill(InterpretExperimentalResultsSkill):
+    def _write_interpretation_report(self, output_file, evidence_data, ...):
+        # Custom report generation logic
+        pass
+</code></pre>
+<h3 id="changing-output-format">Changing Output Format</h3>
+<p>Subclass and override writer methods:</p>
+<pre><code class="language-python">class JSONInterpretationSkill(InterpretExperimentalResultsSkill):
+    def _write_evidence_file(self, output_file, evidence_data, ...):
+        # Write JSON instead of Markdown
+        import json
+        with open(output_file.with_suffix('.json'), 'w') as f:
+            json.dump(evidence_data, f, indent=2)
+</code></pre>
+<hr />
+<h2 id="testing">Testing</h2>
+<h3 id="unit-tests">Unit Tests</h3>
+<pre><code class="language-bash"># Run tests for skill and agent
+uv run pytest tests/agents/test_experimental_interpretation_agent.py -v
+</code></pre>
+<h3 id="manual-testing">Manual Testing</h3>
+<pre><code class="language-python"># Test with v10 data
+from microgrowagents.agents.analysis import run_interpretation
+
+result = run_interpretation(source_version=&quot;v10&quot;)
+
+# Verify files exist
+from pathlib import Path
+assert Path(result['interpretation_report']).exists()
+assert Path(result['evidence_report']).exists()
+assert Path(result['citation_report']).exists()
+</code></pre>
+<hr />
+<h2 id="skill-metadata">Skill Metadata</h2>
+<pre><code class="language-python">metadata = InterpretExperimentalResultsSkill().get_metadata()
+
+{
+    &quot;name&quot;: &quot;interpret-experimental-results&quot;,
+    &quot;description&quot;: &quot;Generate evidence-based biological interpretation&quot;,
+    &quot;category&quot;: &quot;analysis/experimental&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;dependencies&quot;: [&quot;analyze-od600&quot;],
+    &quot;triggers&quot;: [
+        &quot;interpret results&quot;,
+        &quot;biological interpretation&quot;,
+        &quot;explain experimental data&quot;,
+        &quot;analyze growth patterns&quot;,
+        &quot;generate interpretation report&quot;,
+    ],
+    &quot;workflow_stage&quot;: &quot;review&quot;,
+    &quot;supports_parallel&quot;: True,
+    &quot;tags&quot;: [&quot;interpretation&quot;, &quot;biology&quot;, &quot;evidence&quot;, &quot;documentation&quot;],
+}
+</code></pre>
+<hr />
+<h2 id="future-enhancements">Future Enhancements</h2>
+<h3 id="planned-features">Planned Features</h3>
+<ol>
+<li><strong>Real Boundary Detection Integration</strong></li>
+<li>Replace placeholder boundary effects with DesignRecommendationAgent results</li>
+<li>
+<p>Automatically detect peaks at design space limits</p>
+</li>
+<li>
+<p><strong>Time-Course Analysis</strong></p>
+</li>
+<li>Distinguish growth rate vs final yield</li>
+<li>Identify fast vs slow growers</li>
+<li>
+<p>Lag phase analysis</p>
+</li>
+<li>
+<p><strong>Statistical Significance Testing</strong></p>
+</li>
+<li>ANOVA for factor effects</li>
+<li>Tukey HSD for pairwise comparisons</li>
+<li>
+<p>Confidence intervals for optima</p>
+</li>
+<li>
+<p><strong>Interactive Visualization</strong></p>
+</li>
+<li>Generate Plotly/Altair interactive plots</li>
+<li>Embed in HTML report</li>
+<li>
+<p>Drill-down to condition details</p>
+</li>
+<li>
+<p><strong>Multi-Organism Support</strong></p>
+</li>
+<li>Compare interpretation across organisms</li>
+<li>Identify organism-specific vs universal patterns</li>
+<li>
+<p>Phylogenetic context</p>
+</li>
+<li>
+<p><strong>Automated Literature Search</strong></p>
+</li>
+<li>Use PubMed API to fetch relevant papers</li>
+<li>Extract key findings with LLM</li>
+<li>Automatically populate literature evidence</li>
+</ol>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="error-could-not-locate-analysis-directory">Error: "Could not locate analysis directory"</h3>
+<p><strong>Cause:</strong> Auto-discovery failed (wrong version or missing directory)</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Use direct path instead
+agent = ExperimentalInterpretationAgent(
+    analysis_dir=&quot;outputs/your_analysis_directory&quot;
+)
+</code></pre>
+<hr />
+<h3 id="error-required-data-file-not-found-control_statisticstsv">Error: "Required data file not found: *control_statistics.tsv"</h3>
+<p><strong>Cause:</strong> Missing required data file</p>
+<p><strong>Solution:</strong> Run experimental analysis first:</p>
+<pre><code class="language-python">from microgrowagents.agents.analysis import ExperimentalAnalysisAgent
+analysis_agent = ExperimentalAnalysisAgent(source_version=&quot;v10&quot;)
+analysis_agent.run()
+</code></pre>
+<hr />
+<h3 id="warning-clustering-directory-not-found">Warning: "Clustering directory not found"</h3>
+<p><strong>Cause:</strong> Clustering analysis was not run (optional)</p>
+<p><strong>Impact:</strong> Report will not include clustering evidence (E3)</p>
+<p><strong>Solution (optional):</strong> Run clustering analysis or proceed without it</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><strong>Related Agents:</strong></li>
+<li>ExperimentalAnalysisAgent (upstream data provider)</li>
+<li>
+<p>DesignRecommendationAgent (downstream consumer)</p>
+</li>
+<li>
+<p><strong>Related Skills:</strong></p>
+</li>
+<li>analyze-od600 (dependency)</li>
+<li>
+<p>recommend-next-design (downstream)</p>
+</li>
+<li>
+<p><strong>Documentation:</strong></p>
+</li>
+<li>DESIGN_RECOMMENDATION_AGENT.md</li>
+<li>NAMING_CONVENTIONS.md</li>
+</ul>
+<hr />
+<p><strong>Document Status:</strong> ✅ Production Ready
+<strong>Last Updated:</strong> 2026-02-12
+<strong>Author:</strong> MicroGrowAgents
+<strong>Version:</strong> 1.0.0</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

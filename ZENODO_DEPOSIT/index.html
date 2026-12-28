@@ -1,0 +1,1942 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/ZENODO_DEPOSIT/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Zenodo deposit preparation for the MGA campaign data (#83) - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zenodo-deposit-preparation-for-the-mga-campaign-data-83" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zenodo deposit preparation for the MGA campaign data (#83)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="zenodo-deposit-preparation-for-the-mga-campaign-data-83">Zenodo deposit preparation for the MGA campaign data (#83)</h1>
+<p>Two MAJOR provenance gaps (<code>gap:r2_embedding_not_distributable</code>,
+<code>gap:r2_primary_data_no_recovery_path</code>) stay open until the campaign's data
+artifacts carry a <strong>citable DOI</strong>. Approved public downloads now provide access
+to pinned artifacts, but a Drive link is not a DOI. The download and distribution
+contracts record the available files; they do not authorize a new deposit.</p>
+<p><strong>Part A preserves the historical artifact inventory and round mapping. It is
+not an upload allowlist or a README to publish verbatim.</strong> Part B explains how to
+prepare a candidate under the current privacy and distribution policies. Actual
+deposit creation, upload and publication require the owner's specific approval
+of that candidate and access to the selected account. The earlier deposit
+deferral does not prevent local preparation.</p>
+<p>The initial source-bound candidate specification (<code>DEPOSIT_CANDIDATE_20261013.md</code>) records
+the selected file identities, exclusions, terms matrix and preparation limits
+under #1406, and the revised specification (<code>DEPOSIT_CANDIDATE_20261015.md</code>,
+<code>provenance/deposit/candidate_2026-10-15.json</code>) applies the 2026-10-14 terms
+decisions under #1440. Both list the Round-3 files and are left out of the public release
+(#1709). The 2026-11-16 candidate applied the owner's release-scope decision of that date
+(Round 3 is not part of this release), and the 2026-11-19 candidate moved the 2026-01-24
+KG-Microbe core snapshot to <code>data/raw/kg_microbe_core/historical/</code>; both are history here and
+left out of the public release (#1713). The specification of 2026-11-22 (<code>docs/DEPOSIT_CANDIDATE_20261122.md</code>)
+(<code>provenance/deposit/candidate_2026-11-22.json</code>) keeps the two ART files behind ART's held-out
+score (#1745), drops ART's recommendations, training-fit metrics and index (#1670), and adds
+deposit copies of the provenance manifests with their record (#1601, #1733).
+<em>(2026-11-25, <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1805">#1805</a>: that
+specification is superseded. ART's 590 nm run replaces the earlier run, so the two files of
+the earlier run leave the deposit and the two 590 nm files enter it. The successor is not
+recorded yet; the 2026-11-22 records are history here and left out of the public release.)</em>
+<em>(2026-11-26, <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1755">#1755</a>: the successor is the specification of 2026-11-26,
+<code>provenance/deposit/candidate_2026-11-26.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261126.md</code>. It was the current candidate until 2026-12-01; its
+records are history here and left out of the public release.)</em>
+<em>(2026-12-01, owner decision of that day: the specification of 2026-12-01,
+<code>provenance/deposit/candidate_2026-12-01.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261201.md</code>. It was the current candidate until 2026-12-02; its
+candidate record, selection record, private-strings list and page are history here and left
+out of the public release. Its derivation records ship with the later candidates, and its views
+record shipped until 2026-12-04.)</em>
+*(2026-12-02, owner decision of that day: until 2026-12-04 the current candidate was the
+specification of 2026-12-02, <code>provenance/deposit/candidate_2026-12-02.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261202.md</code>. Its payload is the
+2026-12-01 candidate's, byte for byte; two of that candidate's records are corrected (#1866,</p>
+<h1 id="1869">1869).)*</h1>
+<p><em>(2026-12-04, #1411: until 2026-12-21 the current candidate was the specification of
+2026-12-04, <code>provenance/deposit/candidate_2026-12-04.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261204.md</code>.)</em>
+<em>(2026-12-21, #2054: until 2026-12-22 the current candidate was the specification of
+2026-12-21, <code>provenance/deposit/candidate_2026-12-21.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261221.md</code>. The owner cleared the deposit's content on 2026-12-20
+(<code>provenance/deposit/deposit_clearance_2026-12-20.json</code>).)</em>
+<em>(2026-12-22, #2316, #1852: until 2026-12-23 the current candidate was the specification of
+2026-12-22, <code>provenance/deposit/candidate_2026-12-22.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261222.md</code>. It added the archive of the fault-review surveys and left
+out the 590 nm run's three model objects.)</em>
+<em>(2026-12-23, #2334: until 2026-12-24 the current candidate was the specification of 2026-12-23,
+<code>provenance/deposit/candidate_2026-12-23.json</code>, described in
+<code>docs/DEPOSIT_CANDIDATE_20261223.md</code>. Its surveys archive also holds the marks and replies of
+three model reviewers (owner decision of 2026-12-23); every other entry was the 2026-12-22
+candidate's.)</em>
+<em>(2026-12-24, #2338, #2337: the current candidate is the specification of 2026-12-24,
+<code>provenance/deposit/candidate_2026-12-24.json</code>, described in
+<a href="../DEPOSIT_CANDIDATE_20261224/"><code>DEPOSIT_CANDIDATE_20261224.md</code></a>. It is the only one in the
+public release. It adds one archive with the evaluation reports that the execution account of
+the Codex units cohort v1.1 indexes (owner decision of 2026-12-23), and its deposit copies of
+the provenance manifests were built again from manifests with a corrected gap text. Uploading
+it is still the owner's step.)</em>
+All are metadata-only specifications. The local stage built from the
+initial specification under #1411 is described in <a href="../DEPOSIT_STAGING_1411/">the staging record</a>;
+it still holds the Round-3 files and the model, and is not a stage of the current
+specification. The stage of the current specification is the local one recorded in
+its page, re-hashed clear against the record. None is an
+approved deposit.</p>
+<p>The <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/722#issuecomment-5945003208">recorded licensing plan</a>
+retains the existing Berkeley Lab software licence and plans CC BY 4.0 for
+project data after submission, subject to third-party terms. This document does
+not assign a new licence or reopen that choice. Source-specific terms and
+attributions still need to be checked for the actual candidate.</p>
+<p>Maintenance note (#390-M5, accepted residual): the historical hashes, sizes,
+dates and node counts below were copied from the artifact manifests and gap
+records. Bind a candidate to the existing manifests and a specific source
+commit; do not regenerate frozen pins or scientific data to make it match.</p>
+<h2 id="current-payload-boundary">Current payload boundary</h2>
+<p>Apply <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/frozen_distribution/availability.json">frozen-input availability</a>
+and <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/input_availability.json">curated-input availability</a> before
+selecting files. A retained original's manifest entry records its identity; it
+does not imply permission to distribute that original.</p>
+<p>In particular, the historical 19-file primary-data inventory includes a withheld
+workbook. Keep that original private. Use only its separately named derivative
+and derivation record from the
+<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/frozen_distribution/redacted_manifest.json">redacted-view contract</a>.
+Preserve the original manifest and the separate derivative pins. Do not rename
+the derivative onto the original path or claim all 19 original bytes are shipped.
+The current primary-data verification contract is 18 originals verified and one
+original withheld, with the required derivative and record present and valid.</p>
+<p>The KG manifest also distinguishes two absent-but-regenerable cache entries
+from the six KG/embedding files it pins. <em>(2026-12-01,
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1859">#1859</a>: the current candidate
+deposits five of those files, as the embedding gap amended by
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/pull/1858">#1858</a> requires: the 2026-02-01
+embedding and the two node files unchanged, and the two edge files as cleaned copies
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1842">#1842</a>). The v2 embedding is
+identified by size and SHA-256 only. <code>just verify-kg-artifacts</code> therefore does not pass on
+an installation from the deposit, which lacks the v2 embedding and the original edge files.
+Check the three unchanged files with
+<code>uv run python scripts/hash_kg_artifacts.py verify --paths &lt;their three paths&gt;</code> (3 of 3
+verified on the local stage, 2026-12-01), and each cleaned copy against the size and SHA-256
+that the candidate record and its derivation record under
+<code>provenance/deposit/kg_edges_cleaned_2026-12-01/</code> give; the derivation record also gives the
+identity of the original.)</em>
+Rebuilding a later cache record does not recover historical metadata bytes.
+If the deposit candidate includes retained cache artifacts, list their exact
+pins and provenance separately; do not silently substitute newly built bytes.</p>
+<blockquote>
+<p><strong>Superseded in part, 2026-11-16 (owner; recorded on #1411).</strong> Round 3, the ART-guided
+round, is not part of this release. The "Round 3 delivered collection" entry below is no
+longer a deposit entry: neither the candidates of 2026-11-22 and 2026-11-26
+(<code>docs/DEPOSIT_CANDIDATE_20261122.md</code> and <code>docs/DEPOSIT_CANDIDATE_20261126.md</code>, kept in the
+development repository), the candidate of 2026-12-01 (<code>docs/DEPOSIT_CANDIDATE_20261201.md</code>,
+kept there too) nor the current one, of 2026-12-24
+(<a href="../DEPOSIT_CANDIDATE_20261224/"><code>DEPOSIT_CANDIDATE_20261224.md</code></a>), carries or
+checksum-lists it. <em>(2026-11-19, #1670, and 2026-11-22, #1745: ART's recommendations move
+to the follow-up paper; ART's held-out score stays, so of the ART entry below only the
+cross-validated metrics and the training table are deposit entries. 2026-11-25, #1805:
+those two are the files of the 590 nm run in the successor candidate, recorded on
+2026-11-26 (#1755); the earlier run's files are not deposit entries.)</em> The text below is
+kept as the record of 2026-10-12.</p>
+</blockquote>
+<p>Candidate entries (2026-10-12, #1314): ART and the ART-guided round are in
+the paper (owner). The candidate entries for deposit are:
+- <strong>Round 3 delivered collection:</strong> 42 measurement and supporting-analysis artifacts
+  under <code>data/experimental/dbtl2/</code>, including raw reads, processed tables, scripts,
+  figures and documentation, cataloged in <code>round3_primary_data_manifest.json</code>. <em>(2026-11-20,
+  #1713: its size and combined checksum are removed from this record; they stay in the
+  development repository and are left out of the public release.)</em> Deposited only once the operator gives terms
+  (Part B step 2, 2026-10-14).
+- <strong>ART DBTL3 bundle:</strong> retained recommendation and model artifacts under
+  <code>outputs/round3_recommendations/art_dbtl3/</code> (recommendations, model, training data
+  and metric tables with recorded identities). Under the 2026-10-14 terms decisions the
+  model (<code>art.cpkl</code>) stays out of any new published archive unless ART's terms allow it
+  (Part B step 2; #1411, #1440). The original <code>ARTIFACTS_INDEX.md</code>
+  remains withheld. Propose its approved separate view at
+  <code>data/redacted/frozen/ARTIFACTS_INDEX.redacted.md</code> with
+  <code>data/redacted/frozen/derivation.json</code>. The wider bundle, including
+  <code>dbtl3_analysis.md</code>, needs a complete candidate member inventory before inclusion.</p>
+<p><strong>Deposit deferral (owner decision, 2026-10-12):</strong> Public deposit on Zenodo
+(#83) is deferred until submission. The candidate entries define the round 3
+scope if deposited at submission alongside rounds 1 and 2.</p>
+<hr />
+<h2 id="part-a-historical-inventory-and-attribution">Part A — historical inventory and attribution</h2>
+<p>The original paths and counts below describe the retained inventory. The
+current payload boundary above takes precedence when preparing a deposit.</p>
+<blockquote>
+<h3 id="microgrowagents-dbtl-campaign-data-kg-snapshots-embeddings-and-round-2-primary-data">MicroGrowAgents DBTL campaign data — KG snapshots, embeddings, and round-2 primary data</h3>
+<p>Data artifacts behind the MicroGrowAgents (MGA) Design–Build–Test–Learn
+campaign for <em>Methylorubrum extorquens</em> AM1 ΔmxaF lanthanide-dependent
+growth-media optimisation. Code, analysis pipeline, and full provenance
+manifests: https://github.com/CultureBotAI/MicroGrowAgents</p>
+<h4 id="contents">Contents</h4>
+<p>Filenames are <strong>verbatim from the repository, build timestamps included</strong> —
+they are the manifest keys and the names <code>download.yaml</code> pins, and the two
+embeddings are distinguishable <em>only</em> by filename (a Drive copy once served
+one under the other's name; see the repository's
+<code>gap:r2_embedding_not_distributable</code>).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Deposit path</th>
+<th style="text-align: right;">Bytes</th>
+<th>SHA256 (prefix)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>kg_microbe_core_2026-01-24/merged-kg_nodes.tsv</code></td>
+<td style="text-align: right;">209,096,591</td>
+<td><code>e7f82ff13d2aa601…</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>kg_microbe_core_2026-01-24/merged-kg_edges.tsv</code></td>
+<td style="text-align: right;">1,077,184,974</td>
+<td><code>22ba418c21809b67…</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>kg_microbe_core_2026-01-31/merged-kg_nodes.tsv</code></td>
+<td style="text-align: right;">209,545,218</td>
+<td><code>8b4cda73ca7e9d02…</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>kg_microbe_core_2026-01-31/merged-kg_edges.tsv</code></td>
+<td style="text-align: right;">1,034,256,091</td>
+<td><code>d13812a436bd0b1c…</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01.tsv.gz</code></td>
+<td style="text-align: right;">3,481,466,528</td>
+<td><code>f95729c1ce4d2b9c…</code></td>
+</tr>
+<tr>
+<td>3a</td>
+<td><code>derived_index_2026-02-01/combined_ingredients.npz</code></td>
+<td style="text-align: right;">448,526,550</td>
+<td><code>0ef4ab2216975a8b…</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reconciling the KG members against upstream KG-Hub (#456):</strong> the
+download-date directory names are local labels; the graphs are upstream
+<strong>release 20260117</strong> (<code>…2026-01-24/</code>) and <strong>release 20260120</strong>
+(<code>…2026-01-31/</code>). The 01-31 pair is byte-identical to its release members,
+so its SHA256s reconcile directly. The 01-24 <strong>edges</strong> file CANNOT
+byte-match release 20260117 — edge <code>id</code>s are <code>urn:uuid:</code> minted per merge
+run — and reconciles at the triple level instead: sorting
+<code>(subject, predicate, object)</code> over either file yields SHA256
+<code>4ad4456be10ab476…</code>, zero triples unique to either side (recorded per file
+as <code>semantic_digest</code> in <code>kg_artifacts_manifest.json</code>; recheck with
+<code>python scripts/hash_kg_artifacts.py verify --semantic</code>, #447). The 01-24
+<strong>nodes</strong> file is a strict subset of the release's — 1,509,390 rows vs
+1,509,418, the 28 absent ids all GO/OBO annotation-property housekeeping
+terms referenced by no edge (<code>gap:kg_snapshot_release_id_unrecorded</code>,</p>
+<h1 id="435-a-depositor-comparing-raw-hashes-against-kg-hub-should-expect">435). A depositor comparing raw hashes against KG-Hub should expect</h1>
+<p>exactly these two divergences and no others.
+| 4 | <code>DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_v2_2026-04-25_20_44_08.tsv.gz</code> | 5,693,643,085 | <code>0de03c4d059be089…</code> |
+| 4a | <code>current_cache_2026-05-04/metadata.json</code> | 1,080 | <code>8b5a13f85c66b4ee…</code> |
+| 5 | <code>round2_primary_data/</code> (19 files, three groups — see below) | 3,199,583 | combined <code>b3a8cd96f1b62496…</code> |
+| 6 | <code>round3_primary_data/</code> (42 files in <code>data/experimental/dbtl2/</code>, candidate) | withheld (#1713) | withheld (#1713) |
+| 7 | <code>art_dbtl3_bundle/</code> (<code>outputs/round3_recommendations/art_dbtl3/</code>, candidate) | ~26 MB | see bundle index |</p>
+<p>Per-file checksums ship alongside as <code>kg_artifacts_manifest.json</code>,
+<code>round2_primary_data_manifest.json</code>, and <code>round3_primary_data_manifest.json</code> (the last stays in the
+development repository and is left out of the public release, #1574; these JSON files are the manifests
+themselves; the <code>combined_sha256</code> values recorded <strong>inside</strong> them are
+<code>2e9e1d275a1b9550…</code> and <code>b3a8cd96f1b62496…</code> for the first two, the latter being the
+fingerprint shown for bundle 5 above; the Round-3 value is left out of the public release, #1713).</p>
+<h4 id="verifying-against-the-mga-repository">Verifying against the MGA repository</h4>
+<p>The manifests key files by <strong>repository paths</strong>. To verify a download with
+the repo's own gates (<code>just verify-kg-artifacts</code>,
+<code>just verify-data-integrity</code> — both need a repo checkout, not the deposit
+alone), place the deposit contents at:</p>
+<table>
+<thead>
+<tr>
+<th>Deposit path</th>
+<th>Repository path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kg_microbe_core_2026-01-24/*</code></td>
+<td><code>data/raw/kg_microbe_core/historical/</code></td>
+</tr>
+<tr>
+<td><code>kg_microbe_core_2026-01-31/*</code></td>
+<td><code>data/raw/kg_microbe_core/</code></td>
+</tr>
+<tr>
+<td><code>…512_2026-02-01_05_54_01.tsv.gz</code></td>
+<td><code>data/embeddings/</code></td>
+</tr>
+<tr>
+<td><code>derived_index_2026-02-01/combined_ingredients.npz</code></td>
+<td><code>data/cache/embeddings/DeepWalkSkipGramEnsmallen_degreenorm_embedding_512_2026-02-01_05_54_01/</code></td>
+</tr>
+<tr>
+<td><code>…512_v2_2026-04-25_20_44_08.tsv.gz</code></td>
+<td><code>data/embeddings/</code></td>
+</tr>
+<tr>
+<td><code>current_cache_2026-05-04/metadata.json</code></td>
+<td><code>data/cache/embeddings/</code></td>
+</tr>
+<tr>
+<td><code>round2_primary_data/&lt;group&gt;/*</code></td>
+<td>per group: see <code>round2_primary_data_manifest.json</code> <code>recovery[].path_prefix</code></td>
+</tr>
+<tr>
+<td><code>round3_primary_data/*</code></td>
+<td><code>data/experimental/dbtl2/</code> (candidate)</td>
+</tr>
+<tr>
+<td><code>art_dbtl3_bundle/*</code></td>
+<td><code>outputs/round3_recommendations/art_dbtl3/</code> (candidate)</td>
+</tr>
+</tbody>
+</table>
+<p>With all eight KG-artifact files placed, <code>just verify-kg-artifacts</code> passes
+(8 of 8, combined <code>2e9e1d27…</code>).</p>
+<h4 id="artifact-identity-and-recorded-activity-dependencies">Artifact identity and recorded activity dependencies</h4>
+<p>The two KG snapshots are <strong>not interchangeable and neither is a superset of
+the other</strong>: the 2026-01-24 edges file is <em>larger</em> than the 2026-01-31 one,
+and the two embeddings are demonstrably different builds (3.48 vs 5.69 GB;
+derived ingredient indexes of 208,811 vs 208,857 nodes).</p>
+<ul>
+<li><strong>Frozen database:</strong> retained production state with documented partial-load
+  lineage to snapshot <strong>1</strong>, internal additions and unresolved residual rows.
+  Neither raw archive is an exact replacement; see
+  <a href="../DATABASE_SNAPSHOT/#included-content">the snapshot source record</a>.</li>
+<li><strong>v10 design generation (2026-01-30):</strong> <code>ent:kg_microbe_0124</code> is a declared
+  input of <code>act:r1_range_selection</code>. This retrospective dependency declaration
+  is not an original byte-consumption receipt.</li>
+<li><strong>v13 agentic run (2026-02-17):</strong> snapshot <strong>2</strong> is a retrospectively declared
+  input, but the retained decision log supports embedding-index attribution,
+  not demonstrated raw-archive consumption. <strong>Automated v14 recommendation
+  (2026-02-23):</strong> the current activity declares Nd Sobol and Bayesian-optimization
+  artifacts, with no direct graph or embedding input. Availability of snapshot
+  <strong>2</strong> by either date does not demonstrate consumption or a database reload.</li>
+<li><strong>Embedding 3 (2026-02-01) and its derived index 3a:</strong> the index
+  (<code>combined_ingredients.npz</code>, 208,811 ingredient embeddings — rows whose
+  ids begin <code>CHEBI:</code>, <code>mediadive.ingredient:</code>, <code>mediadive.medium:</code>) is what
+  the v13 decision log reports reading. The original index was lost before it was hashed;
+  the deposited copy regenerates from embedding 3, reproducing exactly
+  208,811 nodes — <em>strong evidence of equivalence, not proof of
+  byte-identity</em>, stated here exactly as the provenance record states it.
+  Source and reconstruction have separate hashes; present checksum matches do
+  not recover the overwritten original index.</li>
+<li><strong>Embedding 4 (v2, 2026-04-25):</strong> a later rebuild (208,857-node index).
+  <strong>No recorded activity in either round's manifest consumes it</strong> — it is
+  the round-2-era distribution copy, deposited for completeness because it
+  is what a collaborator obtains today; its consumption is unrecorded, and
+  the deposit does not assert one. It is <strong>not</strong> the build behind the
+  round-1 agentic outputs.
+  Its recovered graph-run label is <code>20260423_nometatraits</code>; exact training-graph
+  bytes and an executed training command bound to this hash remain unverified.
+  The <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/reproduction/embedding_identity_2026-10-06.json">embedding identity record</a>
+  owns the primary commit links and attribution limits.</li>
+<li><strong>Cache metadata 4a (2026-05-04 rebuild):</strong> this record names embedding
+  <strong>4</strong> as its source and reports 208,857 combined ingredient nodes. It
+  describes the later cache, not the 208,811-node historical index <strong>3a</strong>.
+  The retained artifact manifest includes no historical metadata sidecar
+  for index 3a; this later record must not be presented as that sidecar or
+  as evidence of byte-identity with the original index.</li>
+<li><strong>Bundle 5:</strong> the wet lab's delivered round-2 primary data, hashed as
+  delivered; no code regenerates it. The 19-file count deliberately excludes
+  the repo's <code>.measurement_type</code> marker files (pipeline bookkeeping, not
+  data — the manifest's <code>exclude</code> field, #93). Its three groups have
+  <strong>different recovery standings</strong> (recorded in
+  <code>round2_primary_data_manifest.json</code>'s <code>recovery</code> block):</li>
+<li><code>biolog_raw</code> (7 files) — <strong>already publicly archived</strong>:
+    github.com/saadnaseem/mga_experimental_data_V1 (<code>SN1_RawReads</code>),
+    CC-BY-4.0 with <code>CITATION.cff</code>.</li>
+<li><code>validation_48well</code> (8 files) — <strong>already publicly archived</strong> (same
+    repository, <code>48wellData</code>); the local copy is pinned to revision
+    <code>4f299a769e152561b17ab84e8fda4c72a85667c1</code>.</li>
+<li><code>arsenazo</code> (4 files) — originally delivered locally; current distribution
+    and recovery are recorded by the primary-data manifest and download
+    contracts. A citable deposit is still a separate step.
+    <code>master_wide_with_nd_predictions.csv</code> is the primary record of the
+    neodymium arm and cannot be regenerated from code.</li>
+<li><strong>Bundle 6 (Candidate):</strong> the wet lab's delivered round-3 primary data (42 files
+  under <code>data/experimental/dbtl2/</code>, cataloged in <code>round3_primary_data_manifest.json</code>;
+  its combined checksum is left out of the public release, #1713). Delivered via collaborator Google
+  Drive (<code>dbtl2/</code>). Zenodo deposit deferred until submission (owner decision, 2026-10-12).</li>
+<li><strong>Bundle 7 (Candidate):</strong> the ART DBTL3 bundle (<code>outputs/round3_recommendations/art_dbtl3/</code>),
+  containing ART's 70 recommendations, training inputs, CV evaluation, and analysis memos.
+  Zenodo deposit deferred until submission (owner decision, 2026-10-12).</li>
+</ul>
+<h4 id="reconciling-the-deposit-against-upstream-kg-microbe-456">Reconciling the deposit against upstream KG-Microbe (#456)</h4>
+<p>The deposit directory names above are <strong>our download dates</strong>, which identify
+nothing upstream. The upstream releases are:</p>
+<table>
+<thead>
+<tr>
+<th>Deposit bundle</th>
+<th>Upstream release</th>
+<th>Reconciles by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kg_microbe_core_2026-01-24/</code></td>
+<td><strong>20260117</strong></td>
+<td>triple digest (edges); subset note (nodes) — see below</td>
+</tr>
+<tr>
+<td><code>kg_microbe_core_2026-01-31/</code></td>
+<td><strong>20260120</strong></td>
+<td>file SHA256 — byte-identical to the release members</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not expect the 2026-01-24 edges file to byte-match release 20260117.</strong>
+It cannot: KG-Microbe mints each edge's <code>id</code> as a fresh <code>urn:uuid:</code> per merge
+run, so every one of its 6,369,983 rows differs on that column and, while
+that id scheme holds upstream, no two builds of the same graph agree
+byte-for-byte. Equivalence is established at the triple level instead — sorting <code>(subject, predicate, object)</code> over our
+file and the release member yields the same SHA256 <code>4ad4456b…</code>, with zero
+triples unique to either side:</p>
+<p><code>LC_ALL=C tail -n +2 merged-kg_edges.tsv | cut -f2,3,4 | sort | shasum -a 256</code></p>
+<p>The 2026-01-24 <strong>nodes</strong> file is a strict subset of release 20260117's:
+1,509,390 rows against 1,509,418. The 28 absent ids are GO/OBO
+annotation-property housekeeping terms (<code>goslim_*</code>, <code>gocheck_*</code>, <code>OIO:status</code>,
+<code>IAO:0000233</code>, <code>RO:0002161</code>, <code>RO:0002175</code>); none appears as a subject or an
+object in the edges file, so no query can reach them and no reported number
+depends on them. The deficit's origin is unexplained
+(<code>gap:kg_snapshot_release_id_unrecorded</code>).</p>
+<h4 id="licence">Licence</h4>
+<p>Apply the recorded release plan and retain source-specific terms:</p>
+<ol>
+<li>Project-owned primary data: CC BY 4.0 is planned after submission, as
+   recorded in #722. This is a future plan, not a current licence assignment.
+   Decided on 2026-10-25 (#1411, Part B step 2): the four operator-delivered round-2
+   files (<code>round2_delivered_collection</code>) require explicit operator terms and
+   attribution as well, matching the round-3 delivery policy.</li>
+<li>Biolog + 48-well groups: <strong>already published CC-BY-4.0 by their
+   author</strong> (github.com/saadnaseem/mga_experimental_data_V1) — this deposit
+   redistributes them under that licence with attribution; MGA is not the
+   licensor and cannot relicense them.</li>
+<li>KG-Microbe snapshots and DeepWalk embeddings: review redistribution and
+   derivative terms separately for the sources actually included. A
+   project-level data licence cannot replace third-party terms. <em>(Reviewed on
+   2026-11-29, <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1831">#1831</a>:
+   <a href="../KG_EMBEDDINGS_TERMS_REVIEW/">KG_EMBEDDINGS_TERMS_REVIEW.md</a>. The graph files,
+   the 2026-02-01 embedding and its cache go under CC BY-NC-SA 4.0, because BactoTraits
+   is merged in; the 2026-04-25 embedding leaves the next dated candidate.)</em></li>
+<li>Round 3 primary data: delivered by the operator with no licence stated. Superseded on
+   2026-10-14 (Part B step 2): deposited only once the operator gives terms and
+   attribution, with CC BY 4.0 as the target.</li>
+<li>ART DBTL3 bundle: the ART run's outputs (<code>act:r2_art_run</code>: recommendations, model and
+   metric tables), its training input (<code>ent:r3_art_training_data</code>, derived from round-2
+   data) and the ART session's scripts and memos; none of it is an MGA output.
+   Superseded on 2026-10-14 (Part B step 2): each CSV is deposited with its own source's
+   attribution, and the model pickle stays out unless ART's terms allow it.</li>
+<li>Ingredient tables (<code>mp_medium_ingredient_properties_original.csv</code> and
+   <code>mp_medium_ingredient_properties_with_roles.csv</code>): their notes appear to have been drafted
+   by an AI model, and many of the papers cited beside the notes do not support them. The
+   <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_tables_label_2026-12-04.json">label of 2026-12-04</a>
+   gives the review's counts. The owner decided on 2026-12-04 that both tables can carry
+   CC BY 4.0, the licence the project gives its own data (#722), in place of the curated-input
+   notice's "planned" for the original sheet
+   (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_tables_licence_2026-12-04.json">record</a>).
+   Their <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/ingredient_citation_updates_2026-12-04/README.md">citation updates</a>
+   ship beside them under the same licence; the tables themselves are not changed.
+   <em>(2026-12-21, #2054: the candidate of that day gives both tables these terms and carries
+   the licence record, the label and the citation updates in one archive.)</em></li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="part-b-prepare-review-and-publish">Part B — prepare, review and publish</h2>
+<h3 id="local-preparation">Local preparation</h3>
+<ol>
+<li>Record the selected source commit, existing manifests and per-file
+   availability/derivative contracts. Select the candidate's exact paths,
+   sizes and full hashes from those records. Keep withheld originals out of
+   the candidate even when they exist locally. Record missing inputs as missing;
+   do not rebuild or repin them during packaging.</li>
+<li>Review source-specific terms and attribution against that file list. The
+   #722 decision names CAS-derived columns, the Lumpe excerpt, KEGG-derived
+   maps and GTDB/LPSN as exceptions requiring separate handling. LPSN remains
+   local-only under the recorded decision. Check the remaining named source
+   contributions rather than assigning the planned project licence to them.
+   <strong>Release scope (owner, 2026-11-16, #1411):</strong> Round 3 is not part of this release. Its
+   delivery, its scripts and its external analysis are no longer deposit entries, so the
+   operator's terms for them are not needed for this deposit. The round-3 bullets below are
+   kept as the record of 2026-10-14. Still needed: the operator's terms and attribution for
+   the four delivered round-2 files (decision of 2026-10-25, below). <em>(2026-11-30,
+   <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1787">#1787</a>: the operator gave
+   CC BY 4.0 for these four files, for the five Round-1 result files, and for the two 590 nm
+   ART tables and five of that run's files, but not for the local change to ART it ran with.
+   In a second reply the same day (US Pacific), the operator also gave CC BY 4.0 for the two
+   Round-1 workbooks (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1846">#1846</a>).
+   Attribution text is still needed. See
+   <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/deposit/operator_terms_2026-11-30.json">the terms record</a>.)</em></li>
+</ol>
+<p><strong>Terms decisions (owner, 2026-10-14, #1411)</strong> for the staged candidate:
+   - <strong>Round-3 delivery</strong> (the 42 files of the operator's <code>dbtl2</code> folder; no licence stated):
+     deposited only after the operator gives explicit terms and attribution text, with
+     CC BY 4.0 as the target, the licence of the published round-2 Biolog and 48-well groups
+     (Part A, Licence item 2). The owner routes the request; this repository contacts no one.
+   - <strong>The external analysis in that delivery</strong> (<code>biologOdin/analysis/</code>): included only if
+     the operator's terms cover it, and then labelled "external, not adopted"; otherwise it
+     is listed by checksum only.
+   - <strong>ART outputs:</strong> <em>(2026-11-22, #1745 and #1670: only the cross-validated metric table
+     and the training table are deposited, for ART's held-out score. The recommendations and
+     the training-fit metric table are not. 2026-11-25, #1805: in the successor candidate,
+     recorded on 2026-11-26 (#1755), the two deposited files are those of the 590 nm run.
+     2026-11-30, #1787: the person who ran it gave CC BY 4.0 for both tables and released
+     five of the run's files, tracked under <code>provenance/art_590_run/</code>; the local change to
+     ART it ran with, and the run's archive as it is, since it holds a copy of that change,
+     stay out at their request. The owner decided the same day to deposit the run's three saved
+     model objects under CC BY 4.0, without its checkpoints folder
+     (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1852">#1852</a>). 2026-12-22, #1852:
+     the owner took that decision back, so the candidate of that day leaves the three model
+     objects out.)</em> As written on
+     2026-10-14: the CSV outputs
+     (recommendations, metric tables, training table) are deposited with attribution. The pickled model <code>art.cpkl</code> stays out of any new published
+     archive unless ART's terms allow redistributing it. The local stage still holds the
+     model, so the archive build must drop it.
+   - <strong><code>art.cpkl</code> in the existing frozen archive:</strong> the model is already in the frozen
+     supporting-artifacts archive (<code>provenance/frozen_distribution/manifest.json</code>), which is
+     shared by link. The project downloader fetches that archive anonymously, so restricting
+     the link would break <code>just download-project</code>. The owner decided to keep the sharing
+     until after submission (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1439">#1439</a>).
+     <em>(2026-11-30: the operator said the saved ART model objects may also be left out, and
+     gave no reason for them. The owner decided the same day that <code>art.cpkl</code> stays shared
+     until submission; a removal plan,
+     <a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1850">#1850</a>, was closed.)</em>
+   - <strong>MGA-produced items:</strong> the #722 plan applies, the Berkeley Lab software licence for code
+     and CC BY 4.0 for MGA-generated data. It does not relicense third-party files.
+   - <strong>Round names:</strong> the README's round-name table is §0e of
+     <a href="../EXPERIMENTALIST_QS_RESOLVED/">the resolved bench questions</a>, which includes the
+     manuscript's labels (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1302">#1302</a>).
+     Re-check that column against the manuscript before the archive is built.
+     §0e owns the map. The wording derived from it for the deposit README, with the release
+     scope of 2026-11-16 applied, is in
+     <a href="../DEPOSIT_README_ROUND_NAMES/">DEPOSIT_README_ROUND_NAMES.md</a>: Part A is the text to
+     paste, Part B is notes for the README's author.
+   - <strong>Still open:</strong> whether the bench operator is named as data creator is an author
+     input. The author list with ORCID iDs is the preprint's, recorded in <code>CITATION.cff</code>
+     (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1604">#1604</a>); all five
+     authors have an iD since the owner confirmed the last one on 2026-11-22
+     (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1726">#1726</a>). Publication stays at
+     submission.</p>
+<p><strong>Review refinements (#1438, #1443).</strong> These apply the decisions above to the candidate.
+   They are not owner decisions:
+   - <strong>Listing the round-3 delivery before its terms arrive:</strong> by path, size and sha256 only,
+     with no download location. The listing is generated at
+     <code>provenance/deposit/round3_primary_data_checksums_only.json</code> as a privacy-reviewed
+     derivative of <code>round3_primary_data_manifest.json</code>, because that source manifest records
+     a local root path, file mtimes and the delivery location, so it cannot ship as the
+     Part A listing describes.
+   - <strong>Code in the round-3 delivery:</strong> its Python scripts need code terms as well, since a
+     data licence grants nothing for code.
+   - <strong>Attribution of the ART CSVs:</strong> the recommendations and the two metric tables are the
+     ART run's outputs and carry ART's attribution. The training table is a curated input
+     (<code>ent:r3_art_training_data</code>) built from round-2 AUC_740 values, so it carries the
+     round-2 data's attribution and terms.
+   - <strong>ART's licence:</strong> its academic licence permits redistribution in source or binary form
+     with its copyright notice, for internal, research and non-commercial use by academic,
+     non-profit or US-government users. It does not mention trained models.
+   - <strong>MGA-produced members of this candidate:</strong> the redaction derivation record
+     (<code>data/redacted/frozen/derivation.json</code>) and the two KG cache records (<code>kg_caches</code>: an
+     index computed from the 2026-02-01 embedding, and a cache build record written by
+     <code>scripts/filter_embeddings.py</code>). The cache records derive from the embeddings, so they
+     also follow the KG and embedding review (<code>kg_and_embeddings</code>). The two redacted views
+     (of the withheld round-2 workbook and of ART's index) carry their sources' content and
+     keep their sources' terms; redaction does not relicense.
+   - <strong>Owner decision on delivered round-2 files (2026-10-25, #1411):</strong> the four
+     operator-delivered round-2 files (<code>round2_delivered_collection</code>, the
+     <code>plate_designs_v10_maxprooptblock_long__round2_results_asezuran/</code> folder) carry no
+     licence from the operator and require explicit operator terms and attribution before
+     publication, matching the round-3 delivery policy rather than being relicensed under
+     the #722 project-data plan. <em>(2026-11-30, #1787: the operator gave CC BY 4.0 for the
+     four files; the attribution text is still needed.)</em>
+   - <strong>Tooling:</strong> <code>scripts/adhoc/prepare_deposit_candidate_1440.py</code> (left out of the public
+     release with its output, #1709) generates the revised
+     candidate specification (<code>provenance/deposit/candidate_2026-10-15.json</code>,
+     <code>DEPOSIT_CANDIDATE_20261015.md</code>; both left out of the public release, #1709) and the privacy-reviewed
+     Round 3 derivative (<code>provenance/deposit/round3_primary_data_checksums_only.json</code>),
+     excluding <code>art.cpkl</code> (<code>withheld_pending_licence</code>), moving the 42 round-3 files into
+     <code>listed_checksum_only</code>, and assigning <code>round2_public_collection</code> to
+     <code>art_training_dbtl12.csv</code> (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1440">#1440</a>).
+     Restaging the final archive awaits the operator's terms and attribution for both the
+     round-3 delivery and the four delivered round-2 files. <em>(2026-11-16: only the four
+     delivered round-2 files; the round-3 delivery is outside this release. 2026-11-30,
+     #1787: their terms are given; only the attribution text is awaited.)</em>
+3. Prepare only a new, owned staging tree from reviewed copies. Preserve
+   originals and verify their hashes and metadata before and after copying.
+   For each archive, inventory every member, reject unsafe paths and links,
+   and remove owner names and absolute local paths from archive metadata.
+   Preserve already published pinned archives; a changed payload requires a
+   separately identified candidate.
+4. If the candidate contains the legacy design directory, generate its
+   provenance note <strong>in staging only</strong>, then check it with
+   <code>uv run python scripts/write_design_dir_readme.py --check --dir &lt;staged-design-directory&gt;</code>.
+   The generator uses the same <code>--dir</code> option without <code>--check</code>. Add the note
+   only if that staging path is absent and inventory it as new metadata. If
+   an existing README differs, stop for review instead of overwriting it.
+   Never invoke its default write against original data. See
+   <a href="../DESIGN_DIRECTORY_PROVENANCE/">the design-directory provenance</a>.
+5. Write a technical deposit README for the actual candidate. Include the
+   historical attribution limits from Part A, exact member hashes, original
+   versus derivative paths, distribution notices and the separately reviewed
+   terms. Review metadata and content for private material before publication.
+   The final version and repository URL must identify the selected release;
+   do not copy the old <code>1.0.0</code> placeholder or expose this private repository.
+6. Validate the candidate in an isolated repository checkout with its existing
+   policy contracts. Use <code>just verify-kg-artifacts</code> for a KG payload and
+   <code>uv run python scripts/hash_input_data.py --dataset round2-primary --verify</code>
+   for primary data. Assert the candidate's promised files and derivatives are
+   present in addition to recording verifier exit status. The complete supported
+   installation should also pass <code>just verify-data-integrity</code>. Record verified,
+   withheld, regenerable and missing counts separately; a policy-aware pass
+   does not mean every historical original was installed.
+7. Check the current download manifests' Drive sharing with
+   <code>just deposit-sharing-checkpoint</code> (#705). This read-only command runs
+   <code>audit_manifest_sharing.py --check --require-complete</code>: exit 0 means every
+   discovered Drive target was checked and conforms to the recorded policy;
+   exit 1 means a complete audit found confirmed drift; exit 2 means the audit
+   is incomplete, including absent credentials, unreadable manifests, no discovered
+   targets or failed lookups. Incompleteness takes precedence when drift is also
+   found. Preserve
+   the full report and actual exit status in a dated preparation receipt,
+   alongside the source commit and names and SHA256 hashes of the inspected
+   <code>download*.yaml</code> manifests. Interpret exit 1 as confirmed drift only with a
+   completed audit report; a traceback or command failure is not a completed receipt.
+   A passing receipt covers sharing at preparation time only. It is not continuous
+   monitoring or approval to change permissions,
+   upload or publish. Keep account credentials outside the candidate and receipt;
+   the existing <a href="../GETTING_STARTED/">Drive audit setup</a> describes access.</p>
+<p>A primary-data-only deposit is an option after the same checks and approval;
+its size does not exempt it from the privacy or terms review. Existing package
+archive checks cover the software wheel/sdist, not a scientific-data deposit.</p>
+<h3 id="final-authorization-and-account-actions">Final authorization and account actions</h3>
+<p>Present the exact candidate inventory, archive hashes, technical README,
+source-specific terms, version, destination account and intended visibility
+for the owner's approval. Creation/upload and final publication are distinct
+actions; a reviewed local candidate does not authorize either. After approval,
+use the selected account, preserve filenames that the download contracts pin,
+and record the resulting DOI and verified remote identities.</p>
+<p>The code repository remains private. A public code release uses a new repository
+with a clean tree and no inherited history, following the
+<a href="../RELEASE_CONTENT_POLICY_AUDIT/#disposition-and-owner-decision">release-content decision</a>.
+Select that destination and its release settings before publication. Local
+preparation does not create the repository or change existing access controls.</p>
+<p><strong>Post-DOI repo steps</strong> (tracked under #83; do not close it until these land):</p>
+<ul>
+<li>Update only the applicable entries in <code>download.yaml</code> and
+  <code>download_ber_cmm_am1.yaml</code> for the approved DOI payload, keeping pinned
+  filenames and hashes. Do not imply that a partial deposit contains every
+  artifact served by those manifests.</li>
+<li>Verify on a clean machine: download from the DOI, place per the path-mapping
+  table and derivative contracts, then verify the declared scope <strong>from a repo
+  checkout</strong> using the commands above. Run the full supported installation
+  integrity check when all of its datasets have been acquired.</li>
+<li>Record the DOI in the repository gap evidence and hand off any external
+  availability-statement update to its separate repository. Close each gap in
+  <code>provenance/gaps/</code> only when its own required artifacts have DOI-backed
+  delivery and the corresponding fresh-acquisition and integrity evidence.
+  A primary-data-only deposit does not close
+  <code>gap:r2_embedding_not_distributable</code>; evaluate
+  <code>gap:r2_primary_data_no_recovery_path</code> against its separate requirements.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

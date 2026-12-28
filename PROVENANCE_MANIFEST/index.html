@@ -1,0 +1,2385 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/PROVENANCE_MANIFEST/">
+      
+      
+        <link rel="prev" href="../MGA_AGENTIC_PRINCIPLES/">
+      
+      
+        <link rel="next" href="../DESIGN_LINEAGE_ERRATA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Provenance model - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dbtl-provenance-manifest" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Provenance model
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-central-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-rounds-actually-look-like" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the rounds actually look like
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-record-is-designed-to-make-impossible-to-hide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this record is designed to make impossible to hide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What this record is designed to make impossible to hide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-corrections-stay-in-the-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Corrections stay in the record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-refuted-claims-stay-in-the-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Refuted claims stay in the record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cross-round-comparability-is-a-typed-fact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cross-round comparability is a typed fact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-gaps-are-declared-never-filled-with-plausible-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Gaps are declared, never filled with plausible values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declared-breaks-vs-silent-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declared breaks vs. silent breaks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-gaps-wavelength-claims-are-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A gap's wavelength claims are fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timestamps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timestamps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaining-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaining rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintaining-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintaining it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Maintaining it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a round
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-existing-provenance-in-this-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to existing provenance in this repo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replay-script-bindings-across-checkouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay script bindings across checkouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#declared-key-exclusions-and-bound-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declared key exclusions and bound source files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-central-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-rounds-actually-look-like" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the rounds actually look like
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-record-is-designed-to-make-impossible-to-hide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this record is designed to make impossible to hide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What this record is designed to make impossible to hide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-corrections-stay-in-the-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Corrections stay in the record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-refuted-claims-stay-in-the-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Refuted claims stay in the record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cross-round-comparability-is-a-typed-fact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cross-round comparability is a typed fact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-gaps-are-declared-never-filled-with-plausible-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Gaps are declared, never filled with plausible values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declared-breaks-vs-silent-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declared breaks vs. silent breaks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-gaps-wavelength-claims-are-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A gap's wavelength claims are fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timestamps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timestamps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaining-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaining rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintaining-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintaining it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Maintaining it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a round
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-existing-provenance-in-this-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to existing provenance in this repo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replay-script-bindings-across-checkouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay script bindings across checkouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#declared-key-exclusions-and-bound-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declared key exclusions and bound source files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dbtl-provenance-manifest">DBTL Provenance Manifest</h1>
+<p>A standardized, machine-checkable record of how each DBTL round's
+<strong>recommendations</strong>, <strong>experimental design</strong>, and <strong>results interpretation</strong>
+were produced — and precisely how much of that can be reproduced.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schema</strong></td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/src/microgrowagents/schema/provenance_manifest.yaml"><code>src/microgrowagents/schema/provenance_manifest.yaml</code></a></td>
+</tr>
+<tr>
+<td><strong>Instances</strong></td>
+<td><code>data/provenance/round0_manifest.yaml</code>, <code>round1_manifest.yaml</code>, <code>round2_manifest.yaml</code>, <code>campaign_index.yaml</code> — <strong>local-only, generated</strong></td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/src/microgrowagents/provenance/manifest.py"><code>src/microgrowagents/provenance/manifest.py</code></a></td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td><a href="https://github.com/CultureBotAI/MicroGrowAgents/tree/main/src/microgrowagents/provenance/builder"><code>src/microgrowagents/provenance/builder/</code></a> with <code>scripts/build_provenance_manifest.py</code> as the CLI adapter</td>
+</tr>
+<tr>
+<td><strong>Verifier</strong></td>
+<td><code>scripts/verify_provenance_manifest.py</code></td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td><code>tests/test_provenance_manifest.py</code> and <code>tests/test_provenance_builder_modules.py</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">just build-provenance-manifest      # generate manifests from repository state
+just verify-provenance-manifest     # integrity + checksums + summary drift
+just validate-provenance-manifest   # linkml-validate against the schema
+just provenance-replay-plan         # ordered commands to reproduce each round
+</code></pre>
+<blockquote>
+<p><strong>The manifests are internal artifacts, not repository content.</strong> They live
+under <code>data/</code>, which is gitignored by the 2026-06-15 local-only policy, and
+they describe artifacts that are themselves local. Start with
+<code>just build-provenance-manifest</code> — nothing in <code>data/provenance/</code> exists until
+you do. The schema, model, builder, verifier and tests <em>are</em> tracked, so the
+record is reproducible on any machine that has the campaign data.</p>
+<p>Everything the manifests assert is re-derivable from local state, so this
+costs nothing in auditability: <code>just verify-provenance-manifest</code> re-hashes
+every artifact and recomputes the reproducibility summary from scratch.
+Instance-layer tests skip cleanly where the manifests have not been built.</p>
+</blockquote>
+<hr />
+<h2 id="the-central-idea">The central idea</h2>
+<p>The requirement is traceability and reproducibility <strong>up to but excluding
+nondeterministic steps</strong>. That phrase only becomes meaningful if "nondeterministic
+step" is a typed property of the record rather than a caveat in prose. So every
+<code>Activity</code> carries a required <code>determinism</code> class, and the classes fall into two
+disjoint groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Classes</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Replayable</strong></td>
+<td><code>DETERMINISTIC</code>, <code>SEEDED_STOCHASTIC</code>, <code>TOLERANCE_REPRODUCIBLE</code></td>
+<td>Must carry a <code>ReplaySpec</code>: exact command, pinned environment, every random seed, expected output checksums, comparison method</td>
+</tr>
+<tr>
+<td><strong>Boundary</strong></td>
+<td><code>NONDETERMINISTIC_COMPUTATIONAL</code>, <code>NONDETERMINISTIC_GENERATIVE</code>, <code>HUMAN_JUDGEMENT</code>, <code>PHYSICAL_EXECUTION</code></td>
+<td>Cannot be re-executed to the same result. Must carry a <code>NondeterminismRecord</code> <strong>and freeze its outputs</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Freezing is the mechanism.</strong> A boundary activity's outputs must be marked
+<code>frozen: true</code> with a <code>sha256</code>. A frozen artifact is then a <em>pinned input</em> for
+everything downstream — which means the deterministic closure can reach <strong>past</strong> a
+nondeterministic step instead of terminating at it.</p>
+<pre><code>  curated inputs ──▶ [HUMAN_JUDGEMENT]  ──frozen──▶ factor ranges
+                        range selection              │
+                                                     ▼
+                                          [SEEDED_STOCHASTIC] ──▶ design matrix
+                                            MaxPro, seed=42          │
+                                                                     ▼
+   plate reader ──▶ [PHYSICAL_EXECUTION] ──frozen──▶ raw workbook ──▶ [DETERMINISTIC]
+                       wet lab + measure                               statistics
+                                                                          │
+                                                                          ▼
+                                            [NONDETERMINISTIC_GENERATIVE] ──frozen──▶ report
+                                                 LLM interpretation
+</code></pre>
+<p>Every arrow crossing a boundary passes through a checksum. That is the whole
+reproducibility argument, and it is computed, not asserted:</p>
+<pre><code class="language-python">from microgrowagents.provenance.manifest import deterministic_closure, load_manifest
+
+m = load_manifest(&quot;data/provenance/round2_manifest.yaml&quot;)
+deterministic_closure(m)   # → activity ids, in dependency order
+</code></pre>
+<p>An activity joins the closure only when (1) its class is replayable, (2) it has a
+runnable command and pinned environment, and (3) every entity it uses is pinned or
+produced by an activity already in the closure. Computed as a least fixed point.</p>
+<p>Structured YAML/JSON replay comparisons allow the declared numeric tolerance and
+exclude timing metadata. For the v10 design validation report, a changed absolute
+<code>schema_path</code> can also match when both references use the expected relative schema
+location, the new reference resolves inside the active checkout, and both schema
+files have identical SHA-256 hashes. The comparison records that hash. Missing or
+changed schema files remain unverified, and all other substantive report values
+must still match. This scoped relocation check preserves both report files
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/891">#891</a>); it does not
+recover unavailable historical schema bytes.</p>
+<hr />
+<h2 id="what-the-rounds-actually-look-like">What the rounds actually look like</h2>
+<blockquote>
+<p><strong>Three rounds, one of them a design round (added 2026-08-12, #518).</strong> The campaign
+now spans <strong>DBTL0 → DBTL1 → DBTL2</strong>. DBTL0 is the knowledge-driven MP_plus medium
+design (2026-01-24) that produced <code>ctrl_media</code>, the control every DBTL1/2 plate
+carries: a single boundary-class activity <code>act:r0_mp_plus_design</code> that freezes its
+output <code>ent:ctrl_media_recipe</code> under a SHA256, with no data-driven Build/Test/Learn of
+its own — so its deterministic closure is empty by construction, not omission. It is a
+<code>PRECEDING_ROUND</code> of DBTL1 in <code>campaign_index.yaml</code>. DBTL1 and DBTL2 are the two
+executed rounds described below; where this document says "both rounds" it means those
+two, and DBTL0 is the design step they depart from.</p>
+<p><strong>Counts are deliberately not printed here.</strong> They were, and they drifted: this
+table once read 21 activities / 12 closure / 22 frozen / 43 checksums / one
+blocking gap for round 2, none of which was still true. A hand-maintained copy of
+a generated fact is a liability — the same failure <code>NEXT_TASKS.md</code> hit three
+times. For live figures run:</p>
+<p><code>bash
+just verify-provenance-manifest     # activities, closure, boundary, frozen, checksums
+just gaps                           # open gaps, by severity, plus the loss ledger</code></p>
+<p>Both read the built manifests, so they cannot disagree with them.</p>
+</blockquote>
+<p>Boundary steps are not failures of rigour — they are the irreducible parts of an
+experimental campaign. Round 1's <strong>eight</strong>: factor-range selection, the v13 agentic
+run, wet-lab execution, instrument measurement, the plate-label correction, the LLM
+interpretation, the v14 recommendation, and the v15 plan adjudication. All freeze
+their outputs, in both rounds. For a period round 2's orthogonal 48-well validation
+had no raw data in the repository and surfaced as an <em>acknowledged</em>
+<code>UNFROZEN_BOUNDARY_OUTPUT</code> backed by <code>gap:r2_48well_raw_data_missing</code>, then rated
+BLOCKING — that was the mechanism working,
+the hole visible on every verification run rather than absent from the record. The
+raw export arrived on 2026-07-26, the gap is CLOSED, and Figure 7 is now rebuilt
+from data. <strong>Run <code>just gaps</code> for the current blocking set rather than trusting this
+paragraph.</strong></p>
+<hr />
+<h2 id="what-this-record-is-designed-to-make-impossible-to-hide">What this record is designed to make impossible to hide</h2>
+<p>The schema exists to force four things into the open that narrative documentation
+lets slide.</p>
+<h3 id="1-corrections-stay-in-the-record">1. Corrections stay in the record</h3>
+<p>On 2026-02-23 round 1's condition labels were judged swapped, relative to a pipetting
+protocol that turned out to be a generated suggestion the bench never used. The swap was
+applied and reverted the same day. The record keeps both sides of that decision:
+- the <code>plate*_INCORRECT_LABELS_*.tsv</code> archives are entities with <code>superseded: true</code>;
+- the current plate files are their successors;
+- <code>act:r1_label_correction</code> links the two;
+- <code>corr:r1_plate_label_swap</code> cites the mismatch report as its evidence. It deliberately
+  lists no <code>superseded_entities</code>, since nothing was invalidated (#850).</p>
+<p>The correction was first recorded as <code>severity: BLOCKING</code>, with the consequence that <em>any
+round-1 analysis produced before 2026-02-23 is invalid</em>. The swap and that consequence
+were later refuted:
+- each current plate file is byte-identical to its archive;
+- <code>corr:r1_plate_label_swap</code> now begins "REFUTED", with severity MINOR;
+- <code>claim:r1_pre_correction_invalid</code> is REFUTED;
+- <code>act:r1_label_correction</code> is SUPERSEDED.</p>
+<p>The record keeps the reversed decision instead of deleting it, which is the point of this
+section (#1263).</p>
+<p>Some corrections cannot enter the record before submission, because they would change
+frozen entities or the test-pinned manifest digests. The design-lineage ones (#1216) are
+recorded in <a href="../DESIGN_LINEAGE_ERRATA/">the design-lineage errata</a>. Among them: round-2
+entities that point at the round-1 design files and a round-1 memo with the wrong
+methanol bound. Three descriptive ones were corrected before submission, on 2026-10-08,
+by the owner's decision of 2026-10-07 (#1238): the campaign note on which matrix each
+round executed, the round-1 seed labels and part of the round-1 wet-lab input. On
+2026-10-08 the owner extended that decision to two more record corrections in the same
+re-pin:
+- the records that still stated the refuted label swap, namely the campaign-index note and
+  the round-1 summary (#1263);
+- the rest of the wet-lab input (#1264).</p>
+<h3 id="2-refuted-claims-stay-in-the-record">2. Refuted claims stay in the record</h3>
+<p><code>InterpretiveClaim</code> has a <code>status</code> (<code>SUPPORTED</code> / <code>PROVISIONAL</code> / <code>REFUTED</code> /
+<code>SUPERSEDED</code> / <code>WITHDRAWN</code>), and refuted claims are retained rather than deleted.
+Round 2's NdPO₄ precipitation-risk hypothesis is recorded as <code>REFUTED</code>, with the
+refuting activity named and the refutation quantified (r = +0.23, wrong sign; 54 of
+62 model-HIGH-risk conditions show stable abiotic signal). The reasoning history is
+auditable, not silently rewritten.</p>
+<p>Claims also carry <code>falsification_test</code> — the observation that <em>would</em> refute them.</p>
+<h3 id="3-cross-round-comparability-is-a-typed-fact">3. Cross-round comparability is a typed fact</h3>
+<p>Round 1 read endpoint OD₆₀₀ at 600 nm; round 2 read kinetic AUC at 740 nm on a
+different instrument. <code>MeasurementModality</code> records wavelength, assay, instrument
+and timepoints, plus a <code>comparability_note</code> stating what may and may not be
+compared. The near-zero cross-round rank correlation was recorded as modality drift rather than
+rediscovered as a biological finding; that attribution is <strong>CONTESTED 2026-08-02</strong>,
+since round 2 also changed the media.</p>
+<h3 id="4-gaps-are-declared-never-filled-with-plausible-values">4. Gaps are declared, never filled with plausible values</h3>
+<p>The builder computes checksums, sizes and availability from disk. It does <strong>not</strong>
+invent operator names, instrument serials, package versions or timestamps. What
+isn't known becomes a <code>ProvenanceGap</code> with a severity, a consequence, and a
+remediation.</p>
+<p><strong>The open set is NOT restated here.</strong> It used to be, as a hand-maintained table, and
+it drifted: on 2026-07-28 that table still listed both <code>*_unverified_replay</code> gaps as
+open and MAJOR (they are CLOSED and MINOR) and asserted "No replay has been executed
+and compared" while every replay specification was VERIFIED. Restating a computed value
+in prose is how this document goes stale, so it no longer does it — and this very
+sentence proved the point on 2026-07-29, when it still read "24 of 24" after a
+twenty-fifth replayable activity was registered. The count is deliberately not written
+here now; run <code>just verify-provenance-manifest</code> for it.</p>
+<p>For the current set, with severities and consequences:</p>
+<pre><code>just gaps                          # regenerates docs/BENCH_GAPS.md + docs/TECHNICAL_GAPS.md
+just verify-provenance-manifest    # replay counts, gap references, drift
+</code></pre>
+<p><code>docs/TECHNICAL_GAPS.md</code> is the actionable backlog — every open technical gap with what
+closing it takes. <code>docs/BENCH_GAPS.md</code> adds the artifact-loss ledger and the bench-facing
+set.</p>
+<p><strong>Three examples resolved 2026-07-25</strong> (retained as CLOSED gaps, since how a gap
+closed is itself provenance). These are illustrative, not the full set — 18 gaps are
+now CLOSED; run <code>just gaps</code> for the current list. The <strong>Was</strong> column records the
+severity each carried AT THE TIME, which is deliberately not the severity the
+manifests carry now: a closed gap is re-rated by its remaining consequence, and all
+three are MINOR today.</p>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Was</th>
+<th>How it closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gap:r2_missing_recommendation_outputs</code></td>
+<td>was BLOCKING</td>
+<td><code>outputs/round2_recommendations/</code> recovered from git history at <code>4f161b3^</code> — and revealed a third document STATUS.md never cited, <code>v16_revised_recommendation.md</code>. That directory carries a RETRACTED_PAIRING.md marker: the recovery stands, the JOINT growth-vs-Nd reasoning inside it does not (#723)</td>
+</tr>
+<tr>
+<td><code>gap:r2_art_artifacts_external</code></td>
+<td>was BLOCKING</td>
+<td>False alarm: <code>ARTIFACTS_INDEX.md</code> cites collaborator paths, but the whole ART bundle is in-repo under <code>art_dbtl3/results/dbtl3/</code> and is now checksummed. <em>Corrected 2026-10-09: "in-repo" means the maintainer's checkout. <code>outputs/</code> is gitignored, so the bundle is not in git. Its pinned files are the <code>ent:r2_art_*</code> entries in <code>frozen_baseline.json</code>; all but the index install through <code>just download-project</code>, which needs CultureBot shared-drive access, and the index is withheld (a redacted view exists). The training table is unpinned (#1314).</em></td>
+</tr>
+<tr>
+<td><code>gap:r1_interpretation_narrative_not_retained</code></td>
+<td>was MAJOR</td>
+<td>Round-1 <code>INTERPRETATION_REPORT.md</code> recovered from git history; it lives under the older <code>_experimental_analysis</code> directory name</td>
+</tr>
+</tbody>
+</table>
+<h3 id="declared-breaks-vs-silent-breaks">Declared breaks vs. silent breaks</h3>
+<p>A manifest is <strong>not</strong> required to be unbroken — real campaigns have broken links.
+It is required to declare them. <code>check_manifest_integrity</code> marks an ERROR as
+<code>acknowledged</code> when a declared gap names the same subject and states the error's
+code in its <code>acknowledges</code> field, and the gate is:</p>
+<pre><code class="language-python">unacknowledged_errors(manifest) == []
+</code></pre>
+<p>A gap that states no code acknowledges nothing (#2250). Until 2026-12-15 any open gap
+excused every error on the activities and entities it named, whatever the gap was
+about; in a checkout with no data files, gaps about other things excused 25 of 44
+<code>UNFROZEN_BOUNDARY_OUTPUT</code> errors that way. The codes a gap may state are the
+schema's <code>IntegrityErrorCodeEnum</code>.</p>
+<p>Both rounds currently report <strong>zero</strong> integrity errors, acknowledged or otherwise —
+4 warnings each, no errors. Do not take that number from this paragraph; run the
+verifier.</p>
+<p><em>(Superseded, kept because it shows the mechanism: round 2 used to report two
+acknowledged <code>UNFROZEN_BOUNDARY_OUTPUT</code> errors for the unpinned ART model and
+recommendations. They were tolerated because they were declared, and closing
+<code>gap:r2_art_artifacts_external</code> is what cleared them. This paragraph asserted they
+were still present for three days after that gap closed — which is why the document
+no longer states counts it does not compute.)</em></p>
+<hr />
+<h3 id="a-gaps-wavelength-claims-are-fields">A gap's wavelength claims are fields</h3>
+<p>A gap record often says in prose how a wavelength is known: who stated it, or that an
+instrument wrote it. The verifier's prose check reads only a few assertion words, and it
+skips a whole record that carries a history marker such as "CORRECTED", which every
+record that discusses round 1's wavelengths does. So such a record also states the claim
+as fields:</p>
+<pre><code class="language-yaml">wavelength_claims:
+- modality: mod:r1_od600
+  wavelength_nm: 600.0
+  evidence_class: ATTESTED_BY_PARTICIPANT
+</code></pre>
+<p><code>verify_provenance_manifest.py</code> compares each claim with the modality's record: the
+manifest's own, then the other manifests it was given. It checks open
+and closed gaps, whatever their prose says. When the registry changes a wavelength or its
+evidence class, every gap that states the old one fails until it is brought up to date
+(#2242). The check does not read the prose: a record whose fields are right and whose
+sentence is wrong still passes.</p>
+<p>Verify the round manifests together. The verifier does not consult the registry for a
+claim, so a frozen manifest cannot fail because the registry moved later; a claim whose
+modality no supplied manifest declares is reported as not checked (#2258), and in the
+default run, which has every round, it is a failure (#2259). The tracked
+gap records are compared with the registry by <code>tests/test_gap_wavelength_claims_2242.py</code>.</p>
+<h2 id="structure">Structure</h2>
+<p>PROV-O aligned (<code>prov:Entity</code> / <code>prov:Activity</code> / <code>prov:Agent</code>, with <code>prov:used</code>,
+<code>prov:wasGeneratedBy</code>, <code>prov:wasDerivedFrom</code>, <code>prov:wasAssociatedWith</code>,
+<code>prov:wasInvalidatedBy</code> on the corresponding slots).</p>
+<p><strong>Core</strong>: <code>ProvenanceManifest</code> (tree root) · <code>CampaignIndex</code> · <code>Campaign</code> ·
+<code>Objective</code> · <code>DBTLRound</code> · <code>Entity</code> · <code>Activity</code> · <code>Agent</code></p>
+<p><strong>Reproducibility</strong>: <code>ReplaySpec</code> · <code>KeyExclusion</code> · <code>ExecutionEnvironment</code> · <code>PackageVersion</code> ·
+<code>RandomSeed</code> · <code>NondeterminismRecord</code> · <code>LanguageModelInvocation</code> ·
+<code>HumanDecisionRecord</code> · <code>ReproducibilitySummary</code></p>
+<p><strong>Domain</strong>: <code>WetLabExecution</code> · <code>ProtocolDeviation</code> · <code>DataCorrection</code> ·
+<code>MeasurementModality</code> · <code>DesignSpecification</code> · <code>FactorRange</code> · <code>ModelFitMetric</code></p>
+<p><strong>Interpretation</strong>: <code>InterpretiveClaim</code> · <code>Evidence</code></p>
+<p><strong>Honesty</strong>: <code>ProvenanceGap</code> · <code>Parameter</code> · <code>EntityUsage</code></p>
+<p>A few slots that carry more weight than their size suggests:</p>
+<ul>
+<li><code>Objective.proxy_for</code> / <code>proxy_caveat</code> — AUC₇₄₀ is a <em>growth proxy</em> for the REE
+  objective; the caveat travels with the objective definition so it cannot be
+  dropped from a downstream summary.</li>
+<li><code>ModelFitMetric.is_optimistic</code> — separates a training-fit R² from a cross-validated
+  one, so the honest number is unambiguous.</li>
+<li><code>InterpretiveClaim.generative_contribution</code> — records which part of a claim came
+  from an LLM versus deterministic computation.</li>
+<li><code>NondeterminismRecord.verification_strategy</code> — <strong>required</strong>. A boundary step must
+  say how a third party gains confidence in its output <em>without</em> replaying it.</li>
+<li><code>NondeterminismRecord.kind</code> — why the step cannot be replayed. <code>EXTERNAL_EXECUTION</code>
+  (the step was run outside this repository and its environment and intermediate files
+  are not held here) was added within schema version 1.9.0 on 2026-11-24 for the 590 nm
+  ART run (#1787), so a manifest that carries it needs the schema at or after that change.</li>
+<li><code>Entity.availability</code> — <code>IN_REPO</code> / <code>GITIGNORED</code> / <code>EXTERNAL</code> /
+  <code>COLLABORATOR_PRIVATE</code> / <code>NOT_RETAINED</code>. Lineage entries survive even when the
+  artifact does not. The builder sets <code>IN_REPO</code> for any file present on the build
+  machine, tracked or not; in a deposit copy <code>IN_REPO</code> therefore also covers a deposit
+  member placed at its repository path. A sixth value, <code>NOT_RELEASED</code>, is set only in
+  deposit copies, for a file that is in neither the public release nor the deposit. The
+  verifier skips it when it is absent. When a reader has regenerated it, the verifier
+  hashes it and reports a match, or warns of a difference without failing (#1776, #1794). The
+  value was added within schema version 1.9.0, so a copy that carries it needs the
+  schema at or after that change.</li>
+</ul>
+<h3 id="timestamps">Timestamps</h3>
+<p><code>IsoTimestamp</code> makes the UTC offset optional. Several timestamps were copied
+verbatim from artifacts storing naive local time; a missing offset means the offset
+was not recorded, <strong>not</strong> that it is UTC. Stamping one in would assert a fact the
+source doesn't support (<code>gap:naive_timestamps</code>).</p>
+<h3 id="chaining-rounds">Chaining rounds</h3>
+<p><code>ManifestReference.sha256</code> is a <em>canonical content digest</em> — SHA256 over the
+manifest with <code>generated_at</code> removed and keys sorted
+(<code>canonical_manifest_sha256</code>). File-level hashing would churn on every rebuild;
+this tracks meaning instead of build time.</p>
+<hr />
+<h2 id="maintaining-it">Maintaining it</h2>
+<p>The manifests are generated, not hand-edited. Versioned modules under
+<code>src/microgrowagents/provenance/builder/</code> hold the curated lineage — which activities
+ran, their determinism class, and their replay command — because only a human knows
+that. <code>round0.py</code>, <code>round1.py</code>, and <code>round2.py</code> own their respective records;
+<code>runtime.py</code> owns repository introspection and record factories; <code>assembly.py</code> owns
+shared assembly; and <code>orchestrator.py</code> owns campaign ordering and serialization. The
+tracked CLI script delegates to that API.</p>
+<p>Every assembled round and campaign index is validated against the LinkML schema before
+it crosses its module boundary. <code>contracts.py</code> is the single owner of schema and
+manifest versions. Everything mechanically checkable still comes from repository state
+at build time. Since the manifests are local-only, the builder (not the generated file)
+is the artifact of record.</p>
+<p><strong>Gap records live outside the builder</strong> (#219): one canonical, git-tracked YAML
+file per gap under <code>provenance/gaps/</code>, plus ordered per-round membership lists in
+<code>provenance/rounds/round{0,1,2}_gaps.yaml</code>. To add or amend a gap, edit those data
+files — never the builder. A gap shared by both rounds is one file listed in both
+membership lists, so the rounds cannot drift apart on its text, severity or
+status (this replaced the assembly-time "longest prose, worst severity"
+reconciliation heuristic). The builder's <code>load_gap_records</code> fails the build on a
+dangling id, a duplicate, a <code>gap_id</code>/filename mismatch, or an orphan file no
+round references.</p>
+<p>Re-run <code>just build-provenance-manifest</code> after changing any referenced artifact.
+Three tests guard this:</p>
+<ul>
+<li><code>test_builder_is_deterministic</code> — two builds of identical state must agree
+  (runs everywhere, including a fresh checkout with no data).</li>
+<li><code>test_local_manifests_are_not_stale</code> — a built copy must still match what the
+  builder produces now.</li>
+<li><code>test_in_repo_entity_checksums_match_disk</code> — recorded SHA256s must still
+  describe the files on disk.</li>
+<li><code>test_decomposed_builder_matches_the_pre_refactor_semantic_golden</code> — record IDs,
+  ordering, relationships, claim status/evidence, and replay specifications remain
+  identical to the #601 pre-refactor baseline after live checkout facts are removed.</li>
+</ul>
+<p>The optional <code>just audit-issue-states --check</code> command compares explicit issue-state
+assertions with GitHub in <code>docs/PQQ_STORY.md</code>, <code>docs/SOBOL_NAMED_RESPONSE.md</code>,
+<code>docs/TECHNICAL_GAPS.md</code> and <code>docs/DECISIONS_FOR_HUMANS.md</code> (#714). It reads the
+generated control document without rebuilding or editing it. Issue pairs, Markdown
+emphasis and dated state labels are recognized; later references such as "fixed via"
+are not assigned the earlier state. Fenced or indented code, single-line code spans,
+and historical "was open" wording are excluded. Literal comment markers inside
+those code examples do not hide later assertions (#1399). Findings identify
+locations for human review rather than correcting
+historically qualified prose automatically.</p>
+<p>Without <code>--check</code>, the command reports and exits zero. With it, mismatches exit 1 and
+incomplete lookups or unreadable documents exit 2, taking precedence over known
+mismatches. Missing authentication is explicitly <code>AUTH_UNAVAILABLE</code> and exits zero
+for credential-free environments; it is not a verified clean result. <code>--json</code> emits
+coverage and findings to stdout. This read-only network audit is not a default CI
+prerequisite and never changes documents, issue states or credentials. Both
+authentication and issue lookups explicitly target GitHub.com (#1398).</p>
+<h3 id="adding-a-round">Adding a round</h3>
+<ol>
+<li>Add <code>builder/roundN.py</code> with a <code>ROUND_DEFINITION_VERSION</code> and one
+   <code>build_roundN(previous_round)</code> function. Do not add the records to another round's
+   module.</li>
+<li>Add <code>provenance/rounds/roundN_gaps.yaml</code>; shared gaps stay single-source under
+   <code>provenance/gaps/</code> and are listed by every applicable round.</li>
+<li>Chain the round through <code>derived_from_manifests</code>, then register its build order and
+   campaign-index reference in <code>orchestrator.py</code>.</li>
+<li>If the schema changes, update the LinkML schema and the version in <code>contracts.py</code>
+   together.</li>
+<li>Run the builder, verifier, schema validator, replay checks, and frozen-baseline gate.
+   The semantic golden may change only when the lineage change is intentional and
+   reviewed; a purely structural refactor must leave it unchanged.</li>
+</ol>
+<p><strong>To record a new activity</strong>, decide its determinism class first — the rest follows:</p>
+<ul>
+<li>Replayable → add a <code>ReplaySpec</code> with command, environment, seeds, expected outputs.</li>
+<li>Boundary → add a <code>NondeterminismRecord</code> with a <code>verification_strategy</code>, and freeze
+  every output with a checksum.</li>
+</ul>
+<p>If an output genuinely cannot be pinned, do not fake <code>frozen: true</code>. Declare a
+<code>ProvenanceGap</code> naming the entity, with <code>acknowledges: [UNFROZEN_BOUNDARY_OUTPUT]</code>;
+the verifier will report the error as acknowledged and the record stays honest.</p>
+<hr />
+<h2 id="relationship-to-existing-provenance-in-this-repo">Relationship to existing provenance in this repo</h2>
+<p>This manifest is the round-level spine tying together machinery that already
+existed in pieces:</p>
+<table>
+<thead>
+<tr>
+<th>Existing</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input_data_manifest.json</code></td>
+<td>Curated-input checksums — referenced as a pinned <code>Entity</code></td>
+</tr>
+<tr>
+<td><code>data/checksums.txt</code>, <code>outputs/*/input_data_checksums.json</code></td>
+<td>Per-run experimental checksums — the per-analysis layer beneath this one</td>
+</tr>
+<tr>
+<td><code>mp_plus_schema.yaml</code> <code>ProvenanceMetadata</code> / <code>Decision</code> / <code>SkillUsage</code></td>
+<td>Generation-time decision logs — <code>v14_generation_provenance.json</code> is a frozen boundary output here</td>
+</tr>
+<tr>
+<td><code>microgrowagents/provenance/</code> (<code>ProvenanceTracker</code>)</td>
+<td>Session-level event tracking — the natural place to close <code>gap:missing_llm_invocation_detail</code></td>
+</tr>
+<tr>
+<td><code>scripts/provenance/harness_trace_hook.py</code>, <code>trace_session.py</code> (<a href="../HARNESS_TRACES/">trace guide</a>)</td>
+<td>The Claude Code hook writes a hashed, redacted tool-call log; <code>just trace-session</code> deposits the local transcript and derives model-call metadata. The <a href="../HISTORICAL_ACTIVITY_RECOVERY/">historical recovery audit</a> owns per-activity recovery and remaining input/context gaps. The active Codex account uses the separate adapter and registration in the <a href="../AGENTIC_EXECUTION_NOTES/#current-execution-state">execution notes</a>.</td>
+</tr>
+<tr>
+<td><code>provenance/agentic_program_runs.json</code>, <code>provenance/agentic_program_execution_account.json</code></td>
+<td>The completed prospective account attaches <code>LLMActivitySpec</code> records to the historical generative activities. The account index pins the original scores, separate diagnostics and local verification receipts. Complete execution and measured concordance do not establish historical equivalence or measured mandatory C2/C3 comparisons. Native re-audits use the retained frozen execution checkout and preserve original runtime paths.</td>
+</tr>
+<tr>
+<td><code>experimental_design_schema.yaml</code>, <code>experimental_analysis_outputs_schema.yaml</code></td>
+<td>Artifact-level schemas — referenced via <code>Entity.schema_ref</code> / <code>schema_target_class</code></td>
+</tr>
+</tbody>
+</table>
+<p>It also targets two open bbop-skills audit findings: input hashing (Criterion 4)
+now extends across the full round lineage rather than curated inputs alone, and
+artifact retention (Criterion 9) is expressed per-entity via <code>retention_tier</code>.</p>
+<h2 id="replay-script-bindings-across-checkouts">Replay script bindings across checkouts</h2>
+<p>New replay sidecars declare <code>code_hash_scheme: repo-relative-scripts-v2</code> and a
+<code>code_sha256</code> over framed repository-relative script names and their content hashes.
+The replay runner and manifest builder share this implementation. Moving identical
+scripts to another checkout preserves their binding; changing a recognized script's
+name or bytes invalidates it. The command string must still match exactly.</p>
+<p>Historical sidecars without a scheme retain their original absolute-path digest.
+The builder can verify that digest after relocation only when the sidecar's recorded
+absolute output paths and their matching manifest entity paths establish one consistent
+historical checkout prefix. It combines that recorded prefix with current script bytes
+and checks the original digest. It does not access the historical directory, rewrite the
+sidecar, backdate a new execution, or replace an accepted reproduction record.</p>
+<p>Missing or conflicting location evidence, missing script bytes, absent digests, and
+unsupported schemes are reported as an unverifiable code binding. Such records do not
+supply a current VERIFIED stamp. A digest mismatch with a verifiable binding is reported
+separately as stale. Existing historical outcomes remain preserved in their sidecars.</p>
+<p>This binding covers recognized command-line scripts and scripts named directly in one
+<code>just</code> recipe. It also covers a script the command reads from a pinned commit with
+<code>git show &lt;full hash&gt;:&lt;path&gt;</code>, as <code>act:r2_design_coverage_delivered</code> does (#2226). That
+script is bound by its bytes at the commit, read from the repository's object store, under
+the record name <code>git:&lt;hash&gt;:&lt;path&gt;</code>, so editing the working-tree copy does not change the
+digest. The hash must be a full commit hash and the path must be relative to the top of the
+repository with no <code>.</code>, <code>..</code> or empty segments. An abbreviated hash, a branch or tag name,
+or a <code>./</code> path could resolve differently later, so the command is then unresolvable. A
+checkout that lacks the commit, such as a shallow clone, reads the binding as
+unverifiable. Other commands' digests are unchanged, so the scheme name stays <code>v2</code>.
+It does not cover arbitrary shell behavior, imported modules, or configuration
+files. The existing <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/gaps/replay_binding_blind_to_imported_modules.yaml">imported-module binding gap</a>
+retains that separate limitation. Verify metadata changes with synthetic fixtures; this
+binding change does not require rerunning scientific producers or updating frozen pins.</p>
+<p>A replay runs in place: each step's write targets are the artifacts of record. To see which
+receipts are verified or stale without running anything, use <code>just replay-status</code>.</p>
+<p>Before a step copies anything it checks that the checkout's volume and the backups' have room
+for two copies of its write targets and a margin. A step that is refused did not run and is
+not recorded as a result; the run stops there with exit 4, and the recipe does not rebuild
+(steps before it are in the receipts, so build by hand once there is room). The restore
+copies the backup beside the target, compares the copy with the backup file by file and byte
+by byte, and swaps it in by rename, so a copy that fails or comes back short or different
+deletes nothing.</p>
+<p>From the moment a step's backup is complete until its targets are restored, the checkout
+holds a file for it under <code>data/provenance/replay_not_restored/</code>, naming the backup. A
+failure, an interrupt or a kill leaves that file. While any such file exists no replay
+starts, the manifest builder refuses to write (exit 3), <code>just verify-provenance-replay</code> does
+not rebuild, and <code>just replay-status</code> reports it: a rerun would delete the backup, and a
+rebuild would record the changed files (#2253). The record names the process that wrote it; while that process is
+alive the report says a replay is running, and the thing to do is wait. Otherwise restore the
+targets from the named backup by hand, then remove the file. The backups live in the system's temporary directory, in a folder per checkout; the
+system may clear that directory, so copy the backup somewhere durable first.</p>
+<p>After each step, <code>scripts/run_provenance_replay.py</code> restores the step's declared write
+targets, and only those: a write anywhere else is not undone. The round-1 analysis appends a
+block for its input directory to the central checksum log on every run (#2225). For every
+step, the runner names a scratch log in the step's backup directory through
+<code>MGA_CHECKSUM_MANIFEST</code>, and <code>append_to_central_manifest</code> writes there when its caller gives
+no explicit path. So a replay never writes the shared <code>data/checksums.txt</code>, unless its
+command names that file explicitly. The runner does not restore the shared log, because that
+would erase blocks other processes append during a step (#2231). The default destination
+also follows where the package is installed, not the checkout being replayed (#2233).
+<code>analyze_plate_replicates.py</code> still prints "Appended to data/checksums.txt" in that case;
+the script is left unchanged because its bytes are part of the round-1 receipts' code binding.</p>
+<p>The portability and fail-closed corrections are tracked in
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1266">#1266</a>,
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1385">#1385</a>, and
+<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1386">#1386</a>. A recognized <code>cd</code>
+changes the script's lookup directory; a same-named file at the repository root cannot
+stand in for a missing file in that directory.</p>
+<p>Legacy verification also requires its historical candidate set to cover every current
+resolved command script (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1387">#1387</a>).
+Recipe lookup is restricted to simple direct-script bodies. Directory changes and shell
+control flow inside a recipe yield an unverifiable binding instead of guessing which
+same-named script ran. This is distinct from the supported explicit <code>cd</code> command chain.
+Native quiet and ignore-error recipe-line modifiers are removed before portable command
+classification (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1388">#1388</a>);
+legacy token discovery retains its original behavior.
+The explicit command parser recognizes <code>cd</code> only at the start of a command or immediately
+after <code>&amp;&amp;</code>. A <code>cd</code> token in an argument position is not interpreted as a directory change
+and leaves the binding unverifiable (<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/1390">#1390</a>).</p>
+<h2 id="declared-key-exclusions-and-bound-source-files">Declared key exclusions and bound source files</h2>
+<p>Two optional <code>ReplaySpec</code> fields were added within schema version 1.9.0 on 2026-12-13
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2198">#2198</a>). A manifest that
+carries them needs the schema at or after that change.</p>
+<p><code>key_exclusions</code> names one expected YAML or JSON output, a list of dotted keys and the
+<code>recorded_sha256</code> of the frozen file. The replay leaves those keys out when it compares
+that output with the pinned file. The rule is narrow (tightened after two reviews of
+PR #2199, issues #2201 to #2213 and #2215 to #2224):</p>
+<ul>
+<li>the comparison is with the file whose hash the exclusion pins, read by the builder from
+  a tracked pin. The manifest's own <code>sha256</code> for the output is computed from the file on
+  disk, so without the pin a re-rendered file could become its own baseline. The
+  pre-replay copy of the file on disk must have the pinned hash before anything else is
+  compared, even when the regenerated file matches the pin;</li>
+<li>identical bytes then pass on their own, and no key is reported as left out;</li>
+<li>both files must parse without duplicate keys, YAML anchors, aliases or merge keys,
+  explicit YAML tags, non-string mapping keys, or JSON's non-standard <code>NaN</code> and
+  <code>Infinity</code>. A refusal names the construct's class, never content;</li>
+<li>every declared key must exist in both files, with the same value type;</li>
+<li>everything else must be equal exactly, with the same structure, types, values and
+  <code>repr</code> (so timestamp offsets and <code>-0.0</code> count), and no numeric tolerance. Key order and
+  YAML layout are not compared. Scalars are compared as PyYAML reads them, with YAML 1.1
+  typing, so <code>no</code> and <code>false</code> count as the same value (#2220);</li>
+<li>the activity's other outputs keep its <code>comparison_method</code>;</li>
+<li>the receipt in <code>data/provenance/replay_results.json</code> records the declaration the
+  replay ran under (<code>key_exclusions</code>: entity, keys and pin, without the reason), and each
+  output lists the keys left out (<code>excluded_keys</code>) and the pin (<code>recorded_sha256</code>). A
+  mismatch names paths from the recorded file and declared key names only, never values;
+  keys found only in the regenerated file are counted, not named;</li>
+<li>the runner and the manifest verifier share one validator. The runner refuses the step
+  before running the command, in a dry run too, when an exclusion names an output that is
+  not expected, has no path in the activity's own manifest, or is not YAML or JSON; names
+  an output a second time; declares no keys, or a key that is not a dotted path of
+  non-empty parts; or pins no valid hash. A refused step still records its declaration
+  and bound-source digest, so the manifest reads it as FAILED with the refusal;</li>
+<li>the manifest builder keeps a receipt only while the activity declares exactly the
+  exclusions the receipt ran under. Adding, removing, narrowing or widening one, or
+  changing its pin, makes the receipt STALE. A receipt written before receipts recorded
+  declarations counts as having run under none.</li>
+</ul>
+<p>It exists for a recorded output kept as the frozen record after a descriptive text it was
+rendered from changed. Round 2's Nd and same-well modality sidecars are the two cases:</p>
+<h1 id="2089-rewrote-their-wavelength_evidencebasis-and-attributed_by-in-the-modality">2089 rewrote their <code>wavelength_evidence.basis</code> and <code>attributed_by</code> in the modality</h1>
+<p>registry, and their July files are pinned by
+<code>provenance/replay_inputs/matched_culture_pareto.json</code> and the deposit views. The list of
+keys is declared in the builder rather than taken from that file's <code>redacted_keys</code>, which
+for the Nd sidecar names <code>attributed_by</code> only.</p>
+<p><code>bound_source_files</code> lists tracked files, other than the command's scripts, whose bytes the
+result depends on. The replay records their digest (<code>bound_sources_sha256</code>, scheme
+<code>repo-relative-sources-v1</code>) just before the command runs, and refuses to run when a
+declared file cannot be read. The manifest builder recomputes the digest: a changed file
+or a changed list makes the receipt STALE, removing the declaration included, and an
+outcome recorded without the digest is an unverifiable binding. The check also runs on
+a receipt that carries a digest without its list (#2224). A file changed during
+the replay and restored before the build is not detected
+(<a href="https://github.com/CultureBotAI/MicroGrowAgents-dev/issues/2212">#2212</a>). This is separate from the script binding above, whose scheme and
+digests are unchanged, so activities that declare no bound files behave as before. The
+five round-2 adapters bind the modality registry
+(<code>src/microgrowagents/schema/measurement_modalities.yaml</code>) they render their sidecars
+from. Binding the whole file is coarser than binding the records an activity renders: an
+edit to any record marks all five receipts STALE. It needs no hand-kept map from activity
+to modality. Other readers of the registry, and imported modules, are still outside any
+binding (<a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/provenance/gaps/replay_binding_blind_to_imported_modules.yaml">imported-module binding gap</a>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2466 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/GETTING_STARTED/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../NEW_PROJECT_SETUP/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Installation and setup - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#getting-started-with-microgrowagents" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Installation and setup
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-get-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Get the code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Get the code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-1a-clone-the-repo-recommended-for-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1a: Clone the repo (recommended for development)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-1b-install-from-a-release-archive-code-only-no-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1b: Install from a release archive (code only, no data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-unpacking-an-archive-make-a-git-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After unpacking an archive: make a Git checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-download-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Download data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Download data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-automated-setup-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: Automated setup (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Manual download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-direct-google-drive-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: Direct Google Drive download
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-use-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Use the database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verify-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verify setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-key-files-to-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Key files to read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-common-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Common workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Common workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run experimental analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-tests-for-a-specific-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run tests for a specific module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-plate-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate plate designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#literature-api-contact-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Literature-API contact address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#whats-in-git-tracked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's in git (tracked)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whats-on-google-drive-downloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's on Google Drive (downloaded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloaded-and-generated-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloaded and generated artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uv-sync-fails-with-python-version-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uv sync fails with Python version error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#just-download-fails-with-auth-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        just download fails with auth error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-fail-with-missing-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests fail with missing data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duckdb-import-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DuckDB import errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-get-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Get the code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Get the code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-1a-clone-the-repo-recommended-for-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1a: Clone the repo (recommended for development)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-1b-install-from-a-release-archive-code-only-no-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1b: Install from a release archive (code only, no data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-unpacking-an-archive-make-a-git-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After unpacking an archive: make a Git checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-download-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Download data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Download data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-automated-setup-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: Automated setup (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Manual download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-direct-google-drive-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: Direct Google Drive download
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-use-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Use the database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verify-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verify setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-key-files-to-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Key files to read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-common-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Common workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Common workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run experimental analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-tests-for-a-specific-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run tests for a specific module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-plate-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate plate designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#literature-api-contact-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Literature-API contact address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#whats-in-git-tracked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's in git (tracked)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whats-on-google-drive-downloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's on Google Drive (downloaded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloaded-and-generated-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloaded and generated artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uv-sync-fails-with-python-version-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uv sync fails with Python version error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#just-download-fails-with-auth-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        just download fails with auth error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-fail-with-missing-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests fail with missing data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duckdb-import-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DuckDB import errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="getting-started-with-microgrowagents">Getting Started with MicroGrowAgents</h1>
+<p>Guide for new users and collaborators to set up the repo and start working.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li><strong>Python 3.10+</strong> (3.11 or 3.12 recommended)</li>
+<li><strong>uv</strong> — fast Python package manager (<code>pip install uv</code> or <code>brew install uv</code>)</li>
+<li><strong>git</strong> (for the clone-based setup; not needed for the tarball setup)</li>
+<li><strong>just</strong> — command runner (<code>brew install just</code> or <code>cargo install just</code>)</li>
+<li>~20 GB disk space for code + data</li>
+</ul>
+<h2 id="1-get-the-code">1. Get the code</h2>
+<p>Two options — clone (best for development) or download a release tarball (code
+only, no data). A tree unpacked from any archive has no <code>.git</code>: make it a Git checkout
+first, as <a href="#after-unpacking-an-archive-make-a-git-checkout">described after option 1b</a>.</p>
+<h3 id="option-1a-clone-the-repo-recommended-for-development">Option 1a: Clone the repo (recommended for development)</h3>
+<pre><code class="language-bash">git clone https://github.com/CultureBotAI/MicroGrowAgents.git
+cd MicroGrowAgents
+</code></pre>
+<p>Collaborators with access to the private development repository, <code>CultureBotAI/MicroGrowAgents-dev</code>,
+clone that one instead.</p>
+<blockquote>
+<p><strong>Optional external tool — GapMind / PaperBLAST.</strong> Not a Python package (Perl +
+reference data), so it isn't managed by <code>uv</code>. It's optional — only GapMind
+pathway-analysis workflows use it; core install and tests don't need it. To
+install it, fetch the <strong>pinned snapshot</strong> on demand:</p>
+<p><code>bash
+just setup-gapmind   # downloads PaperBLAST at a pinned upstream commit,
+                     # extracts to external_tools/gapmind/PaperBLAST (gitignored)</code></p>
+<p>The pin lives in <code>download_gapmind.yaml</code> (upstream repo + commit SHA); bump the
+SHA there to update. The GapMind wrapper auto-detects the extracted directory
+(or set <code>GAPMIND_DIR</code>). GapMind also needs its reference databases at run time —
+see its upstream docs. The repo has <strong>no</strong> registered submodules
+(<code>--recurse-submodules</code> / <code>git submodule update --init</code> are no-ops here).</p>
+<p><strong>Other external (non-Python) tools — none required by the base wheel (#19).</strong>
+Python capabilities are selected with extras in step 2. Three workflows also use
+external tools that Python dependency metadata cannot install:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Needed by</th>
+<th>When absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R + gRodon2</strong> (via <code>rpy2</code>)</td>
+<td>the CUB/GrowthCodon growth-prediction agent — held back from the release (#58)</td>
+<td>the wrapper's availability probe fails its try/except and the agent reports unavailable; nothing else touches R</td>
+</tr>
+<tr>
+<td><strong>Bakta</strong> (+ its ~4 GB database)</td>
+<td>only <em>re-annotating</em> genomes from FASTA</td>
+<td>never needed for a fresh clone: the 57 pre-computed GFF3s ship via <code>bakta_annotations.tar.gz</code> (<code>just download</code>), and <code>just build-db</code>'s genome step loads those</td>
+</tr>
+<tr>
+<td><strong>GapMind / PaperBLAST</strong></td>
+<td>pathway-gap analysis — held back from the release (#57)</td>
+<td>see the pinned-snapshot block above; core install and tests don't need it</td>
+</tr>
+</tbody>
+</table>
+<p>If you are not deliberately re-enabling a held-back agent (#57–#60) or
+re-annotating genomes, you can ignore all three.</p>
+<p><strong>Container option (#22).</strong> `docker build -t microgrowagents .` builds the
+analysis image (Python 3.13 + uv + just, locked deps; no R/Perl — see the
+table above). Data is mounted, never baked:</p>
+<p><code>bash
+docker run --rm -it -v "$PWD/data":/workspace/data \
+    -v "$PWD/outputs":/workspace/outputs microgrowagents</code></p>
+<p>The image is <strong>linux/amd64-pinned</strong> (grape/ensmallen ships no linux-arm64
+wheel — the #232 platform constraint); Apple-silicon hosts run it under
+emulation, CI-class x86_64 hosts natively. A matching VS Code devcontainer
+lives in <code>.devcontainer/</code>.</p>
+</blockquote>
+<h3 id="option-1b-install-from-a-release-archive-code-only-no-data">Option 1b: Install from a release archive (code only, no data)</h3>
+<p>Use this if you just want the released code without cloning. The public repository's releases
+start at <code>v1.3.0</code> (#1603). Each has a source archive with the full project tree (<code>src/</code>,
+<code>scripts/</code>, <code>docs/</code>, <code>tests/</code>, <code>justfile</code>, <code>pyproject.toml</code>). It holds <strong>code and docs only, no
+MGA data</strong> (see step 3) and no <code>external_tools/gapmind/PaperBLAST</code> contents (optional, see the
+note above).</p>
+<p><strong>Recommended: full project tree (gives you <code>just</code> recipes + scripts):</strong></p>
+<pre><code class="language-bash">curl -L -o microgrowagents-1.3.0.tar.gz https://github.com/CultureBotAI/MicroGrowAgents/archive/refs/tags/v1.3.0.tar.gz
+tar -xzf microgrowagents-1.3.0.tar.gz
+cd MicroGrowAgents-1.3.0
+</code></pre>
+<p>Then make the tree a Git checkout, as <a href="#after-unpacking-an-archive-make-a-git-checkout">below</a>,
+and continue with step 2. The contributor install enables the dependencies needed by all
+<code>just</code> recipes; a narrower extra is sufficient for focused use.</p>
+<p><strong>Library / CLI only (no project tree, no <code>just</code> recipes):</strong></p>
+<pre><code class="language-bash">uv pip install &quot;microgrowagents @ git+https://github.com/CultureBotAI/MicroGrowAgents.git@v1.3.0&quot;
+MicroGrowAgents --help
+</code></pre>
+<p>The lowercase <code>microgrowagents</code> executable is equivalent and is the canonical spelling in
+new examples. The repository-root <code>run.py</code> is only a compatibility wrapper.</p>
+<blockquote>
+<p><strong>Building your own?</strong> The version is derived from Git tags (<code>uv-dynamic-versioning</code>). The
+archive of a tagged release carries its tag in <code>.git_archival.json</code>, so a build from it
+reports the release's version. A source tree without that tag and without <code>.git</code> builds as
+<code>0.0.0</code>.</p>
+</blockquote>
+<h3 id="after-unpacking-an-archive-make-a-git-checkout">After unpacking an archive: make a Git checkout</h3>
+<p>A tree unpacked from an archive has no <code>.git</code>. That includes the release archive above
+and the copy Zenodo keeps of a GitHub release.
+<code>just test</code> needs a Git checkout: some of its checks ask Git for the tracked files, and the
+link check also reads the tracked <code>.gitignore</code> rules through Git. Without one, those checks
+stop and say so (#1867). Make one right after unpacking, before installing anything or
+downloading data:</p>
+<pre><code class="language-bash">git init -q
+git -c core.autocrlf=false add --force --all
+git -c user.name=reader -c user.email=reader-local -c commit.gpgsign=false \
+    commit -q --no-verify -m &quot;release archive&quot;
+</code></pre>
+<p><code>--force</code> adds the few files of the archive that match <code>.gitignore</code> patterns, so the commit
+holds exactly what was unpacked. Run before <code>uv sync</code> and before any download, it cannot take
+in the environment or the data. If you have already installed or downloaded into the tree,
+unpack the archive again into a new directory and run these commands there first.</p>
+<h2 id="2-install-dependencies">2. Install dependencies</h2>
+<pre><code class="language-bash">uv sync --all-extras --group dev
+</code></pre>
+<p>This contributor install enables all published capabilities and the development tools.
+The default wheel is intentionally smaller; choose <code>analysis</code>, <code>kg</code>, <code>metabolic</code>,
+<code>grodon</code>, <code>documents</code>, <code>gdoc</code>, or <code>download</code> with <code>uv sync --extra &lt;name&gt;</code>. Use
+<code>uv sync --extra full</code> for every runtime capability without contributor tooling, or
+<code>uv sync --only-group docs</code> for a documentation-only checkout. The <code>grodon</code> extra
+installs the Python interface only; R and the gRodon2 R package remain external
+requirements.</p>
+<h2 id="3-download-data">3. Download data</h2>
+<p>The repo tracks code and docs in git but data is stored on Google Drive (~4 GB essential, ~15 GB full).</p>
+<blockquote>
+<p><strong>In the public copy of this repository</strong> the Drive IDs of the private downloads are
+withheld (#1602): <code>download.yaml</code> and <code>download_ber_cmm_am1.yaml</code> carry
+<code>withheld-1602-NN-not-public</code> placeholders, so <code>just download</code>, <code>just download-project</code>
+and a default <code>setup_collaborator.py</code> run fail there. Use
+<code>uv run python scripts/setup_collaborator.py --public-only</code> or <code>just download-public</code>,
+and the data deposit described in <a href="../ZENODO_DEPOSIT/">ZENODO_DEPOSIT.md</a>. Everything
+below about <code>just download</code> applies to the development repository. The frozen database
+in particular is not part of the public release, so there <code>just verify-db</code> fails until
+a database has been built; see
+<a href="../DATABASE_SNAPSHOT/#not-part-of-the-public-release">DATABASE_SNAPSHOT.md</a> for what
+the release offers instead.</p>
+</blockquote>
+<h3 id="option-a-automated-setup-recommended">Option A: Automated setup (recommended)</h3>
+<pre><code class="language-bash">uv run python scripts/setup_collaborator.py
+</code></pre>
+<p>This checks your environment, downloads data, builds the database, and runs a smoke test.</p>
+<h3 id="option-b-manual-download">Option B: Manual download</h3>
+<p><strong>Public data (no auth):</strong></p>
+<pre><code class="language-bash">just download-public
+</code></pre>
+<blockquote>
+<p><strong>Data sharing policy — link-readable by intent (decided 2026-09-08, issue #135).</strong>
+The manifest data files on Drive are <strong>deliberately readable by anyone with the link</strong>,
+with Drive <strong>discovery off</strong>. That is what makes <code>just download</code> work for a reviewer or
+a collaborator who is not a member of the <code>microgrowagents_drive</code> shared drive, without
+anyone having to be granted membership first. Shared-drive membership is still the
+supported path and grants everything; link access is the fallback that keeps the setup
+frictionless.</p>
+<p><strong>What "link-readable" does and does not mean here.</strong> Discovery is off on every file, so
+none of them is indexed or searchable — reaching one requires knowing its
+~33-character id. But those ids are checked into this repository, so anyone who can read
+the repo has every link. <strong>Treat this as "unlisted", not as access control.</strong> The repo
+is private today; if it is ever opened, this policy must be revisited before that
+happens, because the data includes unpublished experimental results.</p>
+<p><strong>The invariant is checked, not just written down.</strong> <code>#135</code> found the sharing
+inconsistent under <em>either</em> reading — 20 of 23 files link-readable and 3 not, which
+breaks <code>just download</code> for a non-member no matter which policy was intended. Run:</p>
+<p><code>bash
+just audit-sharing --check      # or: python scripts/audit_manifest_sharing.py --check</code></p>
+<p>It exits 1 on any manifest file that is not link-readable and has no recorded exemption,
+and on any file that is link-readable <em>and</em> discoverable (which the policy does not
+permit). It never changes a permission — granting access to other people's data is an
+owner action and is deliberately not automated.</p>
+<p><strong>The 20/3 split is closed (2026-09-08).</strong> The three files that were restricted —
+<code>kg_microbe_core_2026-01-24.tar.gz</code>, the v2 DeepWalk embedding, and
+<code>mp_medium_ingredient_properties.csv</code> — were opened to anyone-with-link reader,
+discovery off, to match the other twenty. <code>just download</code> now works end to end for a
+non-member, and the audit reports <strong>23 of 23 link-readable, 0 deviations</strong>. Two of the
+three were alternate versions of artifacts already link-readable
+(<code>kg_microbe_core.tar.gz</code> and the other DeepWalk embedding), so no new class of data was
+exposed; the split read as accumulated rather than deliberate.</p>
+<p>Every one of the twenty-three also carries a <strong>domain</strong> grant, so LBL-domain accounts
+could already read them before any of this. Link access widens the audience beyond that
+domain, which is the change to be aware of.</p>
+<p>A citable Zenodo deposit (#83) would eventually supersede link access as the intended
+public path.</p>
+</blockquote>
+<p><strong>Full data (requires Google Drive access):</strong></p>
+<ol>
+<li><strong>Ask to be added as a member of the <code>microgrowagents_drive</code> Google <em>shared drive</em>.</strong>
+   Contact: Marcin Joachimiak (mjoachimiak@lbl.gov). Membership grants <strong>everything</strong>:
+   verified against the Drive API on 2026-08-10 (#18), <strong>all 23 manifest files across
+   both <code>download.yaml</code> and <code>download_ber_cmm_am1.yaml</code> now live on the shared drive</strong>
+   (<code>just check-drive-locations --require-shared</code> re-verifies this, exiting 1 on any file off the shared drive). ~~Separately, ask for
+   <code>mediadive.tar.gz</code> and <code>ingredient_concentrations.tsv</code> — these two are not on the
+   shared drive.~~ <em>(struck 2026-08-10: those two were moved onto the shared drive; the
+   step below is no longer needed.)</em></li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-bash">just download
+</code></pre>
+<blockquote>
+<p><strong>Why the wording changed (2026-08-02, issue #18).</strong> This used to say "ask the maintainer
+to share the <code>MicroGrowAgents-data</code> folder". Verified against the Drive API, that is not
+where the data is:</p>
+<ul>
+<li>At the time, all 15 files in <code>download_ber_cmm_am1.yaml</code> and 6 of the 8 in <code>download.yaml</code> lived on a
+  <strong>shared drive</strong> named <strong><code>microgrowagents_drive</code></strong> (id <code>withheld-1602-01-not-public</code>). Shared-drive
+  files have <strong>no per-file owner</strong> — access is by drive <em>membership</em>, so "share the folder
+  with me" is not the request that works, and there is no "folder owner" to ask.</li>
+<li>~~The remaining <strong>2</strong> files in <code>download.yaml</code> are on a <strong>personal My Drive</strong>.~~
+  <em>(Resolved 2026-08-10, #18: both were moved onto the shared drive — the API audit now
+  shows </em><em>23 of 23</em><em> manifest files on <code>microgrowagents_drive</code>, so membership grants the
+  complete set and the personal-drive single point of failure is gone.)</em></li>
+</ul>
+</blockquote>
+<p>The <code>download</code> extra uses <code>kghub-downloader</code>, which handles Google Drive OAuth
+automatically on first run. The contributor and <code>full</code> installs include it.</p>
+<p>If a database or its <code>.wal</code> already exists, extraction keeps it and leaves the
+download at <code>data/raw/microgrow.duckdb</code>. It compares SHA256 values, so equal sizes
+do not imply equal content. To adopt the download, stop database writers, move
+the installed database and its <code>.wal</code> together outside <code>data/raw/</code> and
+<code>data/processed/</code>, and rerun <code>uv run python scripts/setup_collaborator.py --extract-only</code>.
+Keep the backup; adopting the prebuilt does not preserve local additions (#1020).</p>
+<p><strong>Upgrading from an earlier prebuilt download.</strong> The downloader skips files that already
+exist. If <code>data/raw/microgrow.duckdb</code> is left from an earlier <code>just download</code>, a new
+<code>just download</code> keeps those old bytes, and extraction would adopt them. Do one of two things:
+- move that file aside first;
+- or download with <code>uv run downloader download.yaml --output-dir data/raw --ignore-cache</code>.</p>
+<p>Before adopting, confirm that <code>shasum -a 256 data/raw/microgrow.duckdb</code> prints the SHA256
+given under <a href="../DATABASE_SNAPSHOT/#download-and-adoption">Download and adoption</a> (#1234).</p>
+<h3 id="option-c-direct-google-drive-download">Option C: Direct Google Drive download</h3>
+<p>If the automated tools don't work, download the contents of the <code>microgrowagents_drive</code> shared drive manually from Google Drive and unpack into <code>data/</code>:</p>
+<pre><code>data/
+├── raw/                    # KG-Microbe core, MediaDive, MP properties CSV
+├── experimental/           # Plate reader results (v10, asezuran)
+├── pdfs/                   # Research papers (PDF + markdown)
+├── designs/                # Plate design files (v7-v15)
+├── processed/models/       # SBML metabolic models
+├── bakta_cmm/              # Bakta genome annotations
+└── taxonomy/               # NCBI/LPSN/GTDB taxonomy
+</code></pre>
+<h2 id="4-use-the-database">4. Use the database</h2>
+<p><code>just download</code> installs a prebuilt database at
+<code>data/processed/microgrow.duckdb</code>. Check that its required tables are populated:</p>
+<pre><code class="language-bash">just verify-db
+</code></pre>
+<p>The prebuilt is a <a href="../DATABASE_SNAPSHOT/">snapshot of the frozen production state</a>,
+including seventeen sheet tabs: the sixteen tracked bundle tabs and the publications
+tab metadata (93 rows). Publication full texts are excluded. All required-table checks
+must pass.</p>
+<p><strong>Before adopting a new download:</strong> <code>just download</code> retains an existing database
+or WAL and leaves the downloaded database in <code>data/raw/</code> (#1020). Follow the
+<a href="#option-b-manual-download">adoption and backup procedure</a> to replace the
+installed copy deliberately. Keep the backup.</p>
+<p>To rebuild from raw source files, first stop database writers and move
+<code>microgrow.duckdb</code> and any <code>microgrow.duckdb.wal</code> together to a backup outside
+<code>data/raw/</code> and <code>data/processed/</code>, then run:</p>
+<pre><code class="language-bash">just build-db
+</code></pre>
+<p>A rebuild creates <code>data/processed/microgrow.duckdb</code> and can exceed 4 GB. Reserve
+space for the retained backup, the rebuilt database and temporary build files.
+The build refuses an existing database or WAL, including a partial previous
+build. Every loader writes to one private candidate in the destination directory.
+The candidate must have all required tables populated and no remaining WAL before
+exclusive publication at the final path. A failed stage leaves the final database
+absent. Existing or concurrently created destination entries are preserved and
+refused (#1023). Publication briefly reserves the final WAL path as an empty
+directory, preventing ordinary file creation or truncation at that path (#1098).</p>
+<p>Keep other database writers stopped until the build exits. The DB link and WAL
+reservation are separate filesystem operations, not an atomic transaction over
+both paths. Normal failures clean up the owned candidate and unchanged reservation.
+A changed or unremovable reservation is retained and reported as a failure; if the
+DB link already succeeded, that verified database is also retained for inspection.
+A hard process termination can leave an unpublished <code>.microgrow-build-*</code> directory
+or an empty WAL reservation. Inspect retained artifacts before attempting recovery.</p>
+<p><strong>Keep the backup.</strong> <code>just verify-db</code> checks only that required tables are
+populated. A rebuild does not recreate the frozen KG (#435), the legacy
+<code>mediadive_media</code> table, or runtime and pipeline tables, so passing verification
+does not establish that the backup's content was preserved.</p>
+<p>The raw-input build uses four chained loads plus two checks (#443): media/organism tables
+(DataLoader), the KG tables (KGLoader: kg_nodes/kg_edges/kg_hierarchies —
+preceded by a pin check that the two <code>merged-kg_*.tsv</code> inputs match
+<code>kg_artifacts_manifest.json</code>, so the build cannot silently bind a different
+graph than the manifest records), the genome tables (<code>scripts/load_genomes.py</code>:
+genome_metadata + genome_annotations from the Bakta GFF3 files — the tables the
+lanthanide-genes and transporter analyses query; added 2026-08-10, #437 F9,
+previously undocumented), and the sheet tables (<code>scripts/load_sheets.py</code>).
+An existing <code>data/sheets_cmm</code> directory takes precedence and is loaded as-is,
+including when its export manifest is absent. The build never refreshes or merges
+that local export. When the directory is absent, the build loads exactly the
+sixteen approved TSVs under <code>provenance/prereg/evidence_v1/sheets</code> plus the
+publications tab under <code>provenance/sheets_cmm</code>, verifying their <code>MANIFEST.json</code>
+sizes and SHA256 pins first (#1039). Missing, changed or unapproved fallback TSVs
+fail the build. The publications tab carries bibliographic metadata only; publisher
+full texts and derived publication references are excluded from that fallback. A deliberate
+live refresh remains the separate <code>just export-cmm-sheets</code> action.</p>
+<p>Before publication, the candidate receives the same check as <code>just verify-db</code>: per-table
+row counts, exiting 1 if any REQUIRED table is empty or missing — no more
+exit-0 success over a silently partial database. The genome step looks up
+organism names against a local biosample cache and falls back to live NCBI
+eutils queries on cache misses (~20 s for all 57 genomes; offline it degrades
+gracefully to NULL organism fields).</p>
+<h2 id="5-verify-setup">5. Verify setup</h2>
+<pre><code class="language-bash">just test
+</code></pre>
+<p>This runs pytest, mypy type checking, and ruff formatting checks. All tests should pass.</p>
+<p><code>just test</code> needs a Git checkout. A tree unpacked from an archive is made one right after
+unpacking, <a href="#after-unpacking-an-archive-make-a-git-checkout">before installing</a> (#1867).</p>
+<p>In a disposable checkout, <code>MGA_CHECKOUT_WRITE_GUARD=1 just test</code> also checks the
+checkout before collection and after final fixture teardown. Keep <code>TMPDIR</code> and
+captured test logs outside that checkout. CI enables this guard for its pytest
+step. It detects net changes to file contents, symlinks, hidden and ignored paths,
+and empty directories; it does not intercept writes that are fully undone before
+teardown. Only Git metadata, the active Python environment, and the named
+<code>__pycache__</code>, <code>.pytest_cache</code>, <code>.mypy_cache</code>, and <code>.ruff_cache</code> directories are
+exempt; <code>data/</code> and <code>outputs/</code> remain covered.</p>
+<h2 id="6-key-files-to-read">6. Key files to read</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATUS.md</code></td>
+<td>Current project state and metrics</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>Development practices and command reference</td>
+</tr>
+<tr>
+<td><code>docs/AGENTS_SKILLS_TOOLS.md</code></td>
+<td>Complete reference for the agents and skills (manuscript-release count: 24 agents / 43 skills; full registry 29 / 60 incl. held-back experimental)</td>
+</tr>
+<tr>
+<td><code>docs/OPTIMIZATION_GUIDE.md</code></td>
+<td>How the optimization pipeline works</td>
+</tr>
+<tr>
+<td><code>outputs/recommendations/proposed_ranges_v15.yaml</code></td>
+<td>Current experiment design ranges</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-common-workflows">7. Common workflows</h2>
+<h3 id="run-experimental-analysis">Run experimental analysis</h3>
+<pre><code class="language-bash"># Dual analysis (absolute + relative) on v10 plate data
+just analyze-experimental data/experimental/plate_designs_v10_maxprooptblock_long__results
+
+# View results
+ls outputs/plate_designs_v10_maxprooptblock_long__results_experimental_analysis_absolute/
+</code></pre>
+<h3 id="run-tests-for-a-specific-module">Run tests for a specific module</h3>
+<pre><code class="language-bash">uv run pytest tests/chemistry/ -v          # Chemistry tests
+uv run pytest tests/test_agents/ -v        # Agent tests
+</code></pre>
+<h3 id="generate-plate-designs">Generate plate designs</h3>
+<pre><code class="language-bash"># Generate LHS plate design from factor ranges
+just generate-lhs-design --version v15
+</code></pre>
+<h3 id="literature-api-contact-address">Literature-API contact address</h3>
+<p>These scripts send a contact address to literature APIs that ask for one (Unpaywall
+requires it): <code>scripts/doi_validation/validate_failed_dois.py</code>,
+<code>scripts/doi_validation/find_correct_dois.py</code>, <code>scripts/enrichment/run_enrichment_cleaned.py</code>,
+and <code>download_all_pdfs_automated.py</code>, <code>download_all_csv_pdfs.py</code>,
+<code>download_corrected_dois_pdfs.py</code>, <code>retry_failed_dois_with_fallbackpdf.py</code> and
+<code>test_fallbackpdf_integration.py</code> under <code>scripts/pdf_downloads/</code>. No address is stored in
+the repository (#1602): set your own, for example <code>export MGA_CONTACT_EMAIL=...</code>. Where a
+script takes <code>--email</code>, that flag overrides it. Without either, they stop with an error
+instead of reporting every paper as having no open-access copy.</p>
+<h2 id="data-architecture">Data architecture</h2>
+<h3 id="whats-in-git-tracked">What's in git (tracked)</h3>
+<ul>
+<li><code>src/</code> — Python source code (agents, skills, chemistry, database)</li>
+<li><code>tests/</code> — Test suite</li>
+<li><code>scripts/</code> — Analysis and utility scripts</li>
+<li><code>docs/</code> — Documentation</li>
+<li><code>.claude/skills/</code> — Claude Code skill definitions</li>
+<li><code>data/exports/</code> — Reproducible result artifacts</li>
+</ul>
+<h3 id="whats-on-google-drive-downloaded">What's on Google Drive (downloaded)</h3>
+<ul>
+<li><code>data/raw/</code> — Primary source data (KG-Microbe, MediaDive, ingredient properties)</li>
+<li><code>data/experimental/</code> — Plate reader results</li>
+<li><code>data/pdfs/</code> — Research papers</li>
+<li><code>data/designs/</code> — Plate design versions</li>
+<li><code>data/processed/models/</code> — SBML metabolic models</li>
+<li><code>data/taxonomy/</code> — Taxonomy databases</li>
+</ul>
+<h3 id="downloaded-and-generated-artifacts">Downloaded and generated artifacts</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>How to regenerate</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/processed/microgrow.duckdb</code></td>
+<td>See <a href="#4-use-the-database">database setup and backup guidance</a> before downloading or rebuilding</td>
+<td>Prebuilt: about 3.4 GiB; rebuild: can exceed 4 GB</td>
+</tr>
+<tr>
+<td><code>data/cache/*</code></td>
+<td>Auto-created on first API call</td>
+<td>2.6 GB</td>
+</tr>
+<tr>
+<td><code>data/embeddings/*</code></td>
+<td>Auto-created on first KG query (~30 min)</td>
+<td>3.2 GB</td>
+</tr>
+<tr>
+<td><code>data/bakta_db/</code></td>
+<td>Auto-downloaded by Bakta on first run</td>
+<td>4.0 GB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="uv-sync-fails-with-python-version-error"><code>uv sync</code> fails with Python version error</h3>
+<p>Ensure Python 3.10+ is installed. CI smoke-tests the declared minimum (3.10) and
+the primary development version (3.13).</p>
+<h3 id="just-download-fails-with-auth-error"><code>just download</code> fails with auth error</h3>
+<p>You need Google Drive access. Ask to be added as a <strong>member of the <code>microgrowagents_drive</code> shared drive</strong> (contact: mjoachimiak@lbl.gov) — not to have a folder shared, which is a different grant and will not work. ~~If <code>just download</code> still fails on exactly <code>mediadive.tar.gz</code> or <code>ingredient_concentrations.tsv</code>, those two are on a personal My Drive and need separate access.~~ <em>(struck 2026-08-10, #426: both moved onto the shared drive — membership grants all 23 manifest files; run <code>just check-drive-locations --require-shared</code> to verify.)</em></p>
+<h3 id="tests-fail-with-missing-data">Tests fail with missing data</h3>
+<p>For a fresh checkout, run <code>just download</code> to install the prebuilt database and
+its distributed inputs, then <code>just verify-db</code>. All required-table checks must
+pass. Some tests also require project data or local reference files;
+check the named missing input before rebuilding the database. Downloads into an
+existing checkout retain its database and WAL (#1020); follow the
+<a href="#4-use-the-database">backup guidance</a> before adopting the downloaded copy.</p>
+<h3 id="duckdb-import-errors">DuckDB import errors</h3>
+<p><code>just download</code> provides the prebuilt DuckDB database. If a rebuild is needed,
+stop database writers, move <code>microgrow.duckdb</code> and any
+<code>microgrow.duckdb.wal</code> together outside <code>data/raw/</code> and <code>data/processed/</code>, then run
+<code>just build-db</code>. Keep the backup: <code>just verify-db</code> checks only populated required
+tables, and a rebuild does not recreate the frozen KG (#435), legacy
+<code>mediadive_media</code>, or runtime and pipeline tables.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

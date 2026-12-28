@@ -1,0 +1,1977 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://CultureBotAI.github.io/MicroGrowAgents/COFACTOR_REFERENCE_V3_USAGE/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Cofactor Reference v3 Usage Guide - MicroGrowAgents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cofactor-reference-v3-usage-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MicroGrowAgents" class="md-header__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MicroGrowAgents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cofactor Reference v3 Usage Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MicroGrowAgents" class="md-nav__button md-logo" aria-label="MicroGrowAgents" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MicroGrowAgents
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NEW_PROJECT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start a new project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APPLY_MGA_TO_NEW_ORGANISM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apply MGA to a new organism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_PROJECT_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organism project format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ORGANISM_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isolated organism workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EXPERIMENTAL_ANALYSIS_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experimental analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPTIMIZATION_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GENOME_FUNCTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genome functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COFACTOR_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cofactors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/MAXPRO_USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaxPro tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AGENTS_SKILLS_TOOLS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents, skills, and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MGA_AGENTIC_PRINCIPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Provenance and reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROVENANCE_MANIFEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_LINEAGE_ERRATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-lineage errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INSTRUMENT_ASSAY_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement and assay map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TECHNICAL_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCH_GAPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARTIFACT_CLEANUP_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_GUIDELINES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NAMING_CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_VERSIONING_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_DIRECTORY_PROVENANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design directory provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/CultureBotAI/MicroGrowAgents/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub contribution guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Location
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-columns-v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Columns (v3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-media-formulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Media Formulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lanthanide-studies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lanthanide Studies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cofactor-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cofactor Stability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-cross-reference-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cross-Reference Lookups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-chemical-formula-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Chemical Formula Queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#load-as-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load as DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-design-lanthanide-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Design Lanthanide Experiment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-media-formulation-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Media Formulation Helper
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lanthanide-specific-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanthanide-Specific Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lanthanide-Specific Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systematic-lanthanide-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systematic Lanthanide Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#light-vs-heavy-lanthanide-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light vs Heavy Lanthanide Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-quality-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Quality and Coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Quality and Coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage Statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known Gaps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#literature-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Literature References
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Literature References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lanthanide-bioactivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanthanide Bioactivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reproducibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regenerate-enhanced-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regenerate Enhanced Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-with-microgrowagents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration with MicroGrowAgents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integration with MicroGrowAgents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#update-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="cofactor-reference-v3-usage-guide">Cofactor Reference v3 Usage Guide</h1>
+<p><strong>Version:</strong> v3
+<strong>Date:</strong> 2026-03-13
+<strong>Files:</strong> <code>cofactors_complete_v3.tsv</code>, <code>cofactors_metals_v3.tsv</code></p>
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="files-location">Files Location</h3>
+<pre><code>data/references/
+├── cofactors_complete_v3.tsv    # All 60 cofactors with enhancements
+├── cofactors_metals_v3.tsv      # 28 metal cofactors (14 lanthanides)
+└── cofactor_cross_references_curated.yaml  # Source data
+</code></pre>
+<h3 id="new-columns-v3">New Columns (v3)</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typical_concentration_range</code></td>
+<td>Bacterial media concentrations</td>
+<td>"0.1-5 µM for XoxF-MDH activation"</td>
+</tr>
+<tr>
+<td><code>stability_notes</code></td>
+<td>Storage and handling</td>
+<td>"stable as Nd3+ in solution"</td>
+</tr>
+<tr>
+<td><code>bioavailability_form</code></td>
+<td>Active forms and synthesis</td>
+<td>"functional in XoxF-MDH"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-use-cases">Common Use Cases</h2>
+<h3 id="1-media-formulation">1. Media Formulation</h3>
+<p><strong>Query: Get recommended concentration for a cofactor</strong></p>
+<pre><code class="language-bash"># Get biotin concentration
+grep &quot;^biotin&quot; data/references/cofactors_complete_v3.tsv | cut -f1,20
+# Output: biotin    0.01-1 µM sufficient for most bacteria
+</code></pre>
+<p><strong>Query: Find all cofactors with mM-range concentrations</strong></p>
+<pre><code class="language-bash">grep &quot;mM&quot; data/references/cofactors_complete_v3.tsv | cut -f1,20
+</code></pre>
+<h3 id="2-lanthanide-studies">2. Lanthanide Studies</h3>
+<p><strong>Query: List all lanthanides with activity levels</strong></p>
+<pre><code class="language-bash">grep -E &quot;(lanthanum|cerium|neodymium|samarium|europium|gadolinium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium)&quot; data/references/cofactors_metals_v3.tsv | cut -f1,20,22
+</code></pre>
+<p><strong>Query: Get XoxF-functional lanthanides</strong></p>
+<pre><code class="language-bash">grep &quot;XoxF-MDH&quot; data/references/cofactors_metals_v3.tsv | cut -f1,22
+</code></pre>
+<p><strong>Query: Compare light vs heavy lanthanides</strong></p>
+<pre><code class="language-bash"># Light lanthanides (La-Eu)
+grep -E &quot;^(lanthanum|cerium|praseodymium|neodymium|samarium|europium)&quot; data/references/cofactors_metals_v3.tsv | cut -f1,22
+
+# Heavy lanthanides (Gd-Lu)
+grep -E &quot;^(gadolinium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium)&quot; data/references/cofactors_metals_v3.tsv | cut -f1,22
+</code></pre>
+<h3 id="3-cofactor-stability">3. Cofactor Stability</h3>
+<p><strong>Query: Find light-sensitive cofactors</strong></p>
+<pre><code class="language-bash">grep -i &quot;light-sensitive&quot; data/references/cofactors_complete_v3.tsv | cut -f1,21
+</code></pre>
+<p><strong>Query: Find oxygen-sensitive cofactors</strong></p>
+<pre><code class="language-bash">grep -i &quot;oxygen-sensitive&quot; data/references/cofactors_complete_v3.tsv | cut -f1,21
+</code></pre>
+<h3 id="4-cross-reference-lookups">4. Cross-Reference Lookups</h3>
+<p><strong>Query: Get PubChem CID for a cofactor</strong></p>
+<pre><code class="language-bash"># Get PubChem CID for NAD+
+grep &quot;^nad&quot; data/references/cofactors_complete_v3.tsv | cut -f1,8
+# Output: nad    5892
+</code></pre>
+<p><strong>Query: Get CAS-RN for a cofactor</strong></p>
+<pre><code class="language-bash"># Get CAS-RN for thiamine pyrophosphate
+grep &quot;^thiamine_pyrophosphate&quot; data/references/cofactors_complete_v3.tsv | cut -f1,7
+# Output: thiamine_pyrophosphate    154-87-0
+</code></pre>
+<h3 id="5-chemical-formula-queries">5. Chemical Formula Queries</h3>
+<p><strong>Query: Get molecular formula</strong></p>
+<pre><code class="language-bash">grep &quot;^coenzyme_a&quot; data/references/cofactors_complete_v3.tsv | cut -f1,5
+# Output: coenzyme_a    C21H36N7O16P3S
+</code></pre>
+<h2 id="python-usage">Python Usage</h2>
+<h3 id="load-as-dataframe">Load as DataFrame</h3>
+<pre><code class="language-python">import pandas as pd
+
+# Load complete cofactors
+df = pd.read_csv('data/references/cofactors_complete_v3.tsv', sep='\t')
+
+# Filter for specific category
+vitamins = df[df['category'] == 'vitamins']
+
+# Get cofactors with concentration data
+with_conc = df[df['typical_concentration_range'].notna()]
+
+# Load metals only
+metals = pd.read_csv('data/references/cofactors_metals_v3.tsv', sep='\t')
+
+# Get lanthanides
+lanthanides = metals[metals['cofactor_id'].str.contains('lanthanum|cerium|neodymium|samarium|europium|gadolinium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium')]
+</code></pre>
+<h3 id="example-design-lanthanide-experiment">Example: Design Lanthanide Experiment</h3>
+<pre><code class="language-python">import pandas as pd
+
+# Load metals
+metals = pd.read_csv('data/references/cofactors_metals_v3.tsv', sep='\t')
+
+# Get all lanthanides
+lanthanides = metals[
+    metals['cofactor_id'].str.contains(
+        'lanthanum|cerium|neodymium|samarium|europium|gadolinium|'
+        'terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium'
+    )
+]
+
+# Extract concentration range and activity
+for _, row in lanthanides.iterrows():
+    print(f&quot;{row['chemical_name']} ({row['cofactor_id']})&quot;)
+    print(f&quot;  Concentration: {row['typical_concentration_range']}&quot;)
+    print(f&quot;  Activity: {row['bioavailability_form']}&quot;)
+    print()
+</code></pre>
+<h3 id="example-media-formulation-helper">Example: Media Formulation Helper</h3>
+<pre><code class="language-python">import pandas as pd
+
+def get_cofactor_concentration(cofactor_id):
+    &quot;&quot;&quot;Get recommended concentration for cofactor.&quot;&quot;&quot;
+    df = pd.read_csv('data/references/cofactors_complete_v3.tsv', sep='\t')
+    row = df[df['cofactor_id'] == cofactor_id]
+
+    if len(row) == 0:
+        return f&quot;Cofactor '{cofactor_id}' not found&quot;
+
+    conc = row.iloc[0]['typical_concentration_range']
+    stability = row.iloc[0]['stability_notes']
+
+    return {
+        'concentration': conc,
+        'stability': stability,
+        'pubchem_id': row.iloc[0]['pubchem_id'],
+        'cas_rn': row.iloc[0]['cas_rn']
+    }
+
+# Example usage
+info = get_cofactor_concentration('neodymium')
+print(info)
+# Output:
+# {
+#   'concentration': '0.1-5 µM for XoxF-MDH activation; most commonly used in studies',
+#   'stability': 'stable as Nd3+ in solution',
+#   'pubchem_id': '23934',
+#   'cas_rn': '7440-00-8'
+# }
+</code></pre>
+<h2 id="lanthanide-specific-workflows">Lanthanide-Specific Workflows</h2>
+<h3 id="systematic-lanthanide-testing">Systematic Lanthanide Testing</h3>
+<pre><code class="language-python">import pandas as pd
+
+# Load lanthanide data
+metals = pd.read_csv('data/references/cofactors_metals_v3.tsv', sep='\t')
+lanthanides = metals[metals['ec_associations'].str.contains('1.1.2.7', na=False)]
+
+# Create experimental design
+concentrations = [0.1, 0.5, 1.0, 2.5, 5.0]  # µM
+
+for _, ln in lanthanides.iterrows():
+    print(f&quot;Testing {ln['chemical_name']} ({ln['cofactor_id']})&quot;)
+    print(f&quot;  Expected activity: {ln['bioavailability_form']}&quot;)
+    print(f&quot;  Test concentrations: {concentrations} µM&quot;)
+    print()
+</code></pre>
+<h3 id="light-vs-heavy-lanthanide-comparison">Light vs Heavy Lanthanide Comparison</h3>
+<pre><code class="language-python">light_lanthanides = ['lanthanum', 'cerium', 'praseodymium', 'neodymium', 'samarium', 'europium']
+heavy_lanthanides = ['gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'thulium', 'ytterbium', 'lutetium']
+
+# Load data
+metals = pd.read_csv('data/references/cofactors_metals_v3.tsv', sep='\t')
+
+# Filter by group
+light = metals[metals['cofactor_id'].isin(light_lanthanides)]
+heavy = metals[metals['cofactor_id'].isin(heavy_lanthanides)]
+
+print(f&quot;Light lanthanides (La-Eu): {len(light)}&quot;)
+print(f&quot;Heavy lanthanides (Gd-Lu): {len(heavy)}&quot;)
+</code></pre>
+<h2 id="data-quality-and-coverage">Data Quality and Coverage</h2>
+<h3 id="coverage-statistics">Coverage Statistics</h3>
+<ul>
+<li><strong>PubChem CID:</strong> 47/60 (78.3%)</li>
+<li><strong>CAS-RN:</strong> 47/60 (78.3%)</li>
+<li><strong>Concentration data:</strong> 47/60 (78.3%)</li>
+<li><strong>Stability notes:</strong> 47/60 (78.3%)</li>
+<li><strong>Bioavailability data:</strong> 47/60 (78.3%)</li>
+<li><strong>Lanthanide series:</strong> 14/14 (100%)</li>
+</ul>
+<h3 id="known-gaps">Known Gaps</h3>
+<p>The following cofactors lack PubChem CID and CAS-RN (complex structures or protein cofactors):
+- iron_sulfur_clusters (complex structure)
+- heme_a, heme_c, heme_d1 (heme variants)
+- methanofuran, tetrahydromethanopterin (methanogen-specific)
+- coenzyme_b (methanogen-specific)
+- biotin_carboxyl_carrier_protein (protein complex)
+- mycofactocin (recently discovered)
+- f420, methanophenazine (specialized electron carriers)</p>
+<h2 id="literature-references">Literature References</h2>
+<h3 id="lanthanide-bioactivity">Lanthanide Bioactivity</h3>
+<ol>
+<li><strong>Good et al. (2019)</strong> - Science Advances</li>
+<li>DOI: 10.1126/sciadv.aax5136</li>
+<li>
+<p>All 14 lanthanides tested for XoxF-MDH activity</p>
+</li>
+<li>
+<p><strong>Pol et al. (2014)</strong> - Nature</p>
+</li>
+<li>DOI: 10.1038/nature12992</li>
+<li>
+<p>First demonstration of lanthanide requirement</p>
+</li>
+<li>
+<p><strong>Keltjens et al. (2014)</strong> - Trends in Biochemical Sciences</p>
+</li>
+<li>DOI: 10.1016/j.tibs.2014.02.002</li>
+<li>XoxF vs MxaFI pathway comparison</li>
+</ol>
+<h2 id="reproducibility">Reproducibility</h2>
+<h3 id="regenerate-enhanced-files">Regenerate Enhanced Files</h3>
+<pre><code class="language-bash"># Apply curated enhancements
+uv run python scripts/apply_curated_enhancements.py
+
+# Output:
+# - data/references/cofactors_complete_v3.tsv
+# - data/references/cofactors_metals_v3.tsv
+# - outputs/cofactor_enhancement_research_report.md
+</code></pre>
+<h3 id="provenance">Provenance</h3>
+<p>All enhancements are tracked in:
+- <strong>Curated data:</strong> <code>data/references/cofactor_cross_references_curated.yaml</code>
+- <strong>Enhancement script:</strong> <code>scripts/apply_curated_enhancements.py</code>
+- <strong>Research report:</strong> <code>outputs/cofactor_enhancement_research_report.md</code></p>
+<h2 id="integration-with-microgrowagents">Integration with MicroGrowAgents</h2>
+<h3 id="update-workflow">Update Workflow</h3>
+<ol>
+<li>Enhanced files are drop-in replacements for v2 files</li>
+<li>All existing tools compatible (new columns are additive)</li>
+<li>Update <code>cofactor_hierarchy.yaml</code> to include new lanthanides</li>
+<li>Extend <code>ec_to_cofactor_map.yaml</code> for lanthanide enzymes</li>
+</ol>
+<h3 id="example-integration">Example Integration</h3>
+<pre><code class="language-python"># Use in AnalyzeCofactorsSkill
+from pathlib import Path
+import pandas as pd
+
+def load_cofactors():
+    &quot;&quot;&quot;Load enhanced cofactor reference.&quot;&quot;&quot;
+    return pd.read_csv(
+        Path('data/references/cofactors_complete_v3.tsv'),
+        sep='\t'
+    )
+
+def get_lanthanide_media_composition():
+    &quot;&quot;&quot;Design media with all functional lanthanides.&quot;&quot;&quot;
+    metals = pd.read_csv(
+        Path('data/references/cofactors_metals_v3.tsv'),
+        sep='\t'
+    )
+
+    lanthanides = metals[
+        metals['ec_associations'].str.contains('1.1.2.7', na=False)
+    ]
+
+    media = {}
+    for _, ln in lanthanides.iterrows():
+        # Use mid-range concentration
+        media[ln['cofactor_id']] = 2.5  # µM
+
+    return media
+</code></pre>
+<h2 id="validation">Validation</h2>
+<p>All enhanced files have been validated:
+- ✓ All CHEBI IDs present
+- ✓ PubChem CIDs cross-referenced
+- ✓ CAS-RN verified
+- ✓ Chemical formulas validated
+- ✓ Lanthanide data based on Good et al. (2019)
+- ✓ No duplicate entries
+- ✓ Well-formed TSV files</p>
+<p>See: <code>outputs/cofactor_enhancement_validation.txt</code></p>
+<h2 id="support">Support</h2>
+<p>For questions or issues:
+1. Check <code>outputs/cofactor_enhancement_research_report.md</code> for detailed documentation
+2. Review <code>data/references/cofactor_cross_references_curated.yaml</code> for source data
+3. Validate files with <code>outputs/cofactor_enhancement_validation.txt</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
